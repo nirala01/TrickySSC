@@ -13,6 +13,7 @@ import 'render.dart';
 import 'report.dart';
 import '../ui/soft.dart';
 import 'result_screen.dart';
+import '../screens/revision.dart';
 
 /// Loads a mock, shows the instructions, runs the test, then opens the result.
 class TestFlow extends StatefulWidget {
@@ -548,7 +549,9 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
       // a live challenge attempt shows no score: only "submitted, result on Tuesday"
       builder: (_) => _live
           ? AicSubmitScreen(user: widget.user, exam: widget.exam, paper: p, progress: pr, result: r)
-          : ResultScreen(user: widget.user, exam: widget.exam, paper: p, progress: pr, result: r, title: widget.title),
+          : p.rev != null
+              ? RevResultScreen(user: widget.user, exam: widget.exam, paper: p, progress: pr, result: r) // TSSC-REVISION-V1: nothing is saved as an attempt
+              : ResultScreen(user: widget.user, exam: widget.exam, paper: p, progress: pr, result: r, title: widget.title),
     ));
     if (mounted) Navigator.of(context).pop();
   }
@@ -560,7 +563,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
         title: const Text('Leave the test?'),
         content: Text(_live
             ? 'Your answers are saved, but the challenge does not wait: it ends at ${aicClockText(_hardStop)} whether you are here or not. Come back before that to finish.'
-            : 'Your answers and time are saved. You can resume this mock from the mock list.'),
+            : (p.rev != null ? 'This practice will end here. Its questions stay on your revision lists.' : 'Your answers and time are saved. You can resume this mock from the mock list.')),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Stay')),
           FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Leave')),

@@ -134,6 +134,9 @@ class Rules {
   final bool aic; // an All India Challenge Mock (SSC CGL Tier 2 or SSC CHSL Tier 1)
   final bool aicParts; // the CGL Tier 2 one: Tier 2 marking, five separately timed parts (CHSL: four 15-minute parts)
   Rules(String mockId) : this._(mockId, examOfPaper(mockId));
+  /// TSSC-REVISION-V1: a practice mock made from My Revision. [tier] is tier1 / tier2 / paper2 / paper3, so the
+  /// marking is the one of that exam; nothing of it is saved as an attempt.
+  Rules.revision(Exam ex, String tier) : this._('rev_${tier}_${ex.id}', ex);
   Rules._(this.mockId, this.ex)
       : mts = ex?.timing == 'sessions',
         ntpc = ex?.timing == 'single',
@@ -191,10 +194,18 @@ class Paper {
   final String partD; // GD only: 'en' / 'hi' / ''
   ChapterInfo? chapter; // set for chapter tests
   AicRun? aic; // set for an All India Challenge paper: the live Sunday attempt or the free mock
+  RevRun? rev; // TSSC-REVISION-V1: set for a practice mock made from My Revision (never saved as an attempt)
   Paper(this.rules, this.questions, this.sections, this.units, this.title, this.partD);
 
   int unitSecs(int i) => units[i].seconds > 0 ? units[i].seconds : rules.unitSeconds;
   int get totalSecs => [for (var i = 0; i < units.length; i++) unitSecs(i)].fold(0, (a, b) => a + b);
+}
+
+/// TSSC-REVISION-V1: what a practice mock from My Revision was made of.
+class RevRun {
+  final String label; // "SSC CGL Tier 1 · Maths"
+  final int pool; // questions that were on the chosen lists when it started
+  RevRun(this.label, this.pool);
 }
 
 /// A chapter test (website: chapterwise-test.html): 25 questions, +2 / −0.5, 15 minutes or untimed.
@@ -375,6 +386,33 @@ Future<List<Question>> _fetch(String mockId) async {
   final list = [for (final d in snap.docs) Question({'id': d.id, ...d.data()})];
   list.sort((a, b) => a.qNum.compareTo(b.qNum));
   return list;
+}
+
+/// TSSC-REVISION-V1: a few questions of one paper by their numbers, without reading the whole paper.
+/// The number is stored as a number on some papers and as text on others, so both are asked for;
+/// anything not found that way is taken from the whole paper.
+Future<Map<int, Question>> fetchQuestionsByNum(String mockId, List<int> nums) async {
+  final out = <int, Question>{};
+  final col = FirebaseFirestore.instance.collection('questions');
+  final field = isPyqId(mockId) ? 'paperId' : 'mockId';
+  try {
+    for (var i = 0; i < nums.length; i += 15) {
+      final part = nums.sublist(i, i + 15 > nums.length ? nums.length : i + 15);
+      final snap = await col.where(field, isEqualTo: mockId).where('qNum', whereIn: [...part, for (final n in part) '$n']).get();
+      for (final d in snap.docs) {
+        final q = Question({'id': d.id, ...d.data()});
+        if (q.qNum > 0) out[q.qNum] = q;
+      }
+    }
+  } catch (_) {}
+  if (nums.any((n) => !out.containsKey(n))) {
+    try {
+      for (final q in await _fetch(mockId)) {
+        if (nums.contains(q.qNum)) out.putIfAbsent(q.qNum, () => q);
+      }
+    } catch (_) {}
+  }
+  return out;
 }
 
 String twinId(String mockId, String lang) =>

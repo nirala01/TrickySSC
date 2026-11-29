@@ -16,6 +16,7 @@ import 'compare.dart';
 import 'leaderboard.dart';
 import 'report.dart';
 import 'render.dart';
+import '../revision.dart';
 
 class ResultScreen extends StatefulWidget {
   final User user;
@@ -383,9 +384,68 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
         }
       }
     }
-    Compare.load(widget.paper, widget.progress).then((c) {
-      if (mounted && c != null) setState(() => _cmp = c);
-    });
+    if (widget.paper.rev == null) {
+      Compare.load(widget.paper, widget.progress).then((c) {
+        if (mounted && c != null) setState(() => _cmp = c);
+      });
+    }
+    // TSSC-REVISION-V1: which questions are saved already
+    final u = FirebaseAuth.instance.currentUser;
+    if (u != null && _canSave) {
+      RevStore.load(u.uid).then<void>((_) {
+        if (mounted) setState(() {});
+      }).catchError((_) {});
+    }
+  }
+
+  // ---- TSSC-REVISION-V1: Save button (mocks and previous-year papers; chapter tests are not on the revision lists)
+  bool get _canSave => widget.paper.chapter == null;
+  String? _savingKey;
+  String _revKeyOf(int i) {
+    final q = p.questions[i];
+    final own = '${q.raw['_rk'] ?? ''}';
+    return own.isNotEmpty ? own : revKey(p.rules.mockId, q.qNumOr(i + 1));
+  }
+
+  Future<void> _toggleSave(int i) async {
+    final u = FirebaseAuth.instance.currentUser;
+    if (u == null || _savingKey != null) return;
+    final key = _revKeyOf(i);
+    final on = !RevStore.isSaved(key);
+    setState(() => _savingKey = key);
+    final ok = await RevStore.setSaved(u.uid, key, on);
+    if (!mounted) return;
+    setState(() => _savingKey = null);
+    final m = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
+    m.showSnackBar(SnackBar(
+      duration: const Duration(seconds: 2),
+      content: Text(!ok ? 'Could not save just now. Check your internet and try again.' : (on ? 'Saved to My Revision (Dashboard › My Revision)' : 'Removed from Saved')),
+    ));
+  }
+
+  Widget _saveBtn(int i) {
+    final key = _revKeyOf(i);
+    final on = RevStore.isSaved(key);
+    final c = widget.exam.c1;
+    return Padding(
+      padding: const EdgeInsets.only(left: 6),
+      child: Material(
+        color: on ? c : Colors.white,
+        shape: StadiumBorder(side: BorderSide(color: c, width: 1.4)),
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          onTap: _savingKey == null ? () => _toggleSave(i) : null,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Icon(on ? Icons.bookmark : Icons.bookmark_border, size: 17, color: on ? Colors.white : c),
+              const SizedBox(width: 4),
+              Text(on ? 'Saved' : 'Save', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: on ? Colors.white : c)),
+            ]),
+          ),
+        ),
+      ),
+    );
   }
   final _items = ItemScrollController();
   final _strip = ScrollController();
@@ -518,7 +578,13 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
           const SizedBox(width: 6),
           Expanded(child: Text(_section(i), overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)))),
           if (secs > 0) Text('⏱ ${secs ~/ 60}:${(secs % 60).toString().padLeft(2, '0')}', style: const TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+          if (_canSave) _saveBtn(i),
         ]),
+        if ('${q.raw['_from'] ?? ''}'.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text('📌 From ${q.raw['_from']} · Q${q.raw['_fromQ']}', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: widget.exam.c1)),
+          ),
         // TSSC-CMP-INLINE-V1: You vs Topper is shown in full for every question (compact), no tap needed
         if (_cmp != null) CompareStrip(_cmp!.row(i), compact: true),
         if ('${q.raw['_month'] ?? ''}'.isNotEmpty)

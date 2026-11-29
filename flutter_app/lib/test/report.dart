@@ -37,8 +37,8 @@ Future<void> showReport(BuildContext context, {required Exam exam, required Pape
         final u = FirebaseAuth.instance.currentUser;
         try {
           await addWithApp('question_reports', {
-            if (paper.chapter != null) 'source': 'chapterwise' else if (isPyqId(paper.rules.mockId)) 'source': 'pyq',
-            'mockId': paper.rules.mockId,
+            if (paper.chapter != null) 'source': 'chapterwise' else if (isPyqId(_reportPaper(paper, q))) 'source': 'pyq',
+            'mockId': _reportPaper(paper, q), // TSSC-REVISION-V1: a revision practice question is reported against its own paper
             'qNum': '${q.qNumOr(index + 1)}',
             'position': index + 1,
             'subject': q.subjectRaw,
@@ -322,4 +322,11 @@ Future<void> showRatePopup(BuildContext context, {required Exam exam, required P
       );
     }),
   );
+}
+
+/// TSSC-REVISION-V1: the paper a question belongs to (a revision practice mixes questions of many papers).
+String _reportPaper(Paper paper, Question q) {
+  if (paper.rev == null) return paper.rules.mockId;
+  final m = '${q.raw['mockId'] ?? ''}', pid = '${q.raw['paperId'] ?? ''}';
+  return m.isNotEmpty ? m : (pid.isNotEmpty ? pid : paper.rules.mockId);
 }

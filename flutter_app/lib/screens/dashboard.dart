@@ -11,6 +11,7 @@ import 'dash/analysis.dart';
 import 'dash/logic.dart';
 import 'dash/pages.dart';
 import 'dash/ui.dart';
+import 'revision.dart';
 
 class DashboardTab extends StatefulWidget {
   final User user;
@@ -319,6 +320,9 @@ class _DashboardTabState extends State<DashboardTab> {
         section('📊', 'My tests', '${all.length} tests · tap any for its full analysis', (c) => AttemptsPage(x: c)),
         section('💪', 'Exam readiness', '${readiness(all)} / 100 · last ${all.length < 5 ? all.length : 5} tests', (c) => ReadinessPage(x: c)),
         section('📚', 'Chapter analysis', weakN > 0 ? '$weakN weak chapter${weakN == 1 ? '' : 's'} · subject-wise' : 'Subject-wise, weakest first', (c) => ChapterAnalysisPage(x: c)),
+        // TSSC-REVISION-V1: wrong, skipped and saved questions of this exam, and a timed practice mock of them
+        section('🔖', 'My revision', 'Wrong, skipped & saved questions · practise as a mock',
+            (c) => RevisionPage(user: widget.user, exam: c.exam, attempts: c.all, tier: _grp.contains('|') ? _grp.split('|')[1] : 'tier1', label: _label(_grp))),
       ]),
     );
   }
