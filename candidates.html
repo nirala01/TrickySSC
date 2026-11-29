@@ -158,6 +158,8 @@ body{font-family:'Noto Sans',sans-serif;background:var(--bg);color:var(--text);m
 .course-tbl tr.c-yr .c-tot{font-size:0.85rem;}
 .course-empty{font-size:0.8rem;color:var(--muted);font-style:italic;margin-top:0.6rem;}
 .course-scroll{overflow-x:auto;}
+.course-via-wrap{display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;}   /* TSSC-VIA-V1 */
+.course-via{padding:0.3rem 0.5rem;font-size:0.78rem;}
 .drill-tag.paid{background:rgba(255,107,0,0.22);color:var(--orange);}
 .drill-tag.free{background:rgba(107,114,128,0.25);color:#9CA3AF;}
 .drill-new{
@@ -403,7 +405,15 @@ body{font-family:'Noto Sans',sans-serif;background:var(--bg);color:var(--text);m
     <div class="stat-card course-card">
       <div class="stat-head">
         <div class="stat-label" style="margin-bottom:0;">📚 Mock Tests by Course Today</div>
-        <div class="stat-sub" id="courseMockSub" style="margin-top:0;">—</div>
+        <div class="course-via-wrap">
+          <!-- TSSC-VIA-V1: web / app split -->
+          <select class="filter-select course-via" id="via_mock" onchange="setCourseVia('mock',this.value)" title="Show attempts given on the website or in the app">
+            <option value="">🌐+📲 All data</option>
+            <option value="web">🌐 See Web data</option>
+            <option value="app">📲 See App data</option>
+          </select>
+          <div class="stat-sub" id="courseMockSub" style="margin-top:0;">—</div>
+        </div>
       </div>
       <div class="course-scroll" id="courseMockBody"><div class="course-empty">Loading…</div></div>
     </div>
@@ -411,7 +421,15 @@ body{font-family:'Noto Sans',sans-serif;background:var(--bg);color:var(--text);m
     <div class="stat-card course-card">
       <div class="stat-head">
         <div class="stat-label" style="margin-bottom:0;">📄 PYQ Tests by Course Today</div>
-        <div class="stat-sub" id="coursePyqSub" style="margin-top:0;">—</div>
+        <div class="course-via-wrap">
+          <!-- TSSC-VIA-V1: web / app split -->
+          <select class="filter-select course-via" id="via_pyq" onchange="setCourseVia('pyq',this.value)" title="Show attempts given on the website or in the app">
+            <option value="">🌐+📲 All data</option>
+            <option value="web">🌐 See Web data</option>
+            <option value="app">📲 See App data</option>
+          </select>
+          <div class="stat-sub" id="coursePyqSub" style="margin-top:0;">—</div>
+        </div>
       </div>
       <div class="course-scroll" id="coursePyqBody"><div class="course-empty">Loading…</div></div>
     </div>
@@ -715,6 +733,24 @@ function isAppSignup(u){
 // uids / doc ids of everyone who used the app inside the current report window.
 let appTodayIds = new Set();
 let drillSrc = '';   // '' | 'app' | 'web' — narrows the 'new' drill to one sign-up source
+
+// ── TSSC-VIA-V1: was this attempt given in the app or on the website? ───────
+// App builds from 2026-11-29 write via:'android-app' on every attempt. Older app
+// attempts carry the same fields as the website's, so they are told apart by
+// clientSubmittedAt: the app (Dart) writes microseconds (6 digits), the website
+// (JS) milliseconds (3 digits). The app also always writes a partD key, which
+// the website only does on SSC GD papers.
+function attemptVia(a){
+  if(a.via) return a.via === 'android-app' ? 'app' : 'web';
+  const m = String(a.clientSubmittedAt || '').match(/\.(\d+)Z?$/);
+  if(m && m[1].length > 3) return 'app';
+  if(Object.prototype.hasOwnProperty.call(a, 'partD') && !/^ssc-gd/i.test(String(a.exam || ''))) return 'app';
+  return 'web';
+}
+// Dropdown choice on each "by course" card: '' (all) | 'web' | 'app'.
+const courseVia = { mock:'', pyq:'' };
+const viaOk = (a, type) => !courseVia[type] || attemptVia(a) === courseVia[type];
+window.setCourseVia = (type, v) => { courseVia[type] = v || ''; renderCourseCard(); };
 
 // Entitlement docs (entitlements/{uid}) of today's mock takers — filled by loadStats().
 let entByUid = new Map();
@@ -1179,7 +1215,7 @@ function courseStats(type, courseOf, yearOf){
   const rows = new Map();
   const bump = (r, a) => { r.attempts++; if(a.uid) r.uids.add(a.uid); };
   todayCtx.attempts.forEach(a => {
-    if(attemptType(a) !== type) return;
+    if(attemptType(a) !== type || !viaOk(a, type)) return;   // TSSC-VIA-V1
     const c = courseOf(a);
     if(!rows.has(c.key)) rows.set(c.key, { course:c, uids:new Set(), attempts:0, years:new Map() });
     const r = rows.get(c.key);
@@ -1212,10 +1248,11 @@ function paintCourseCard(o){
   if(!body) return;
   const rows = courseStats(o.type, o.courseOf, o.yearOf);
   const allUids = new Set();
-  todayCtx.attempts.forEach(a => { if(attemptType(a) === o.type && a.uid) allUids.add(a.uid); });
-  sub.innerHTML = rows.length + ' course' + (rows.length===1?'':'s') + ' · ' + allUids.size + ' unique candidate' + (allUids.size===1?'':'s')
+  todayCtx.attempts.forEach(a => { if(attemptType(a) === o.type && viaOk(a, o.type) && a.uid) allUids.add(a.uid); });
+  const _via = courseVia[o.type];   // TSSC-VIA-V1
+  sub.innerHTML = (_via === 'app' ? '📲 App only · ' : _via === 'web' ? '🌐 Website only · ' : '') + rows.length + ' course' + (rows.length===1?'':'s') + ' · ' + allUids.size + ' unique candidate' + (allUids.size===1?'':'s')
     + (entReadFailed ? ' · <span style="color:var(--red);">⚠ pass status not readable — paid shows 0</span>' : '');
-  if(!rows.length){ body.innerHTML = '<div class="course-empty">' + o.empty + '</div>'; return; }
+  if(!rows.length){ body.innerHTML = '<div class="course-empty">' + o.empty + (_via === 'app' ? ' in the app' : _via === 'web' ? ' on the website' : '') + '</div>'; return; }
   const sum = k => rows.reduce((n,r) => n + r[k], 0);
   const cells = r => `<td class="c-tot">${r.total}</td>
       <td class="c-new">${r.newC}</td>
@@ -1404,13 +1441,13 @@ function drillAttempts(){
   // TSSC-COURSEMOCK-V1: one course row from the "Mock Tests by Course" card
   if(drillKind.startsWith('course:')){
     const k = drillKind.slice(7);
-    return todayCtx.attempts.filter(a => attemptType(a) === 'mock' && mockCourse(a).key === k);
+    return todayCtx.attempts.filter(a => attemptType(a) === 'mock' && viaOk(a, 'mock') && mockCourse(a).key === k);
   }
   // TSSC-COURSEPYQ-V1: one course row from the "PYQ Tests by Course" card
   if(drillKind.startsWith('pyqcourse:')){
     const [k, yr] = drillKind.slice(10).split('@');   // TSSC-PYQYEAR-V1: optional @year
     const y = yr === undefined ? null : decodeURIComponent(yr);
-    return todayCtx.attempts.filter(a => attemptType(a) === 'pyq' && pyqCourse(a).key === k && (y === null || pyqYear(a) === y));
+    return todayCtx.attempts.filter(a => attemptType(a) === 'pyq' && viaOk(a, 'pyq') && pyqCourse(a).key === k && (y === null || pyqYear(a) === y));
   }
   if(drillKind === 'pyq')     return todayCtx.attempts.filter(a => attemptType(a) === 'pyq');
   if(drillKind === 'mock')    return todayCtx.attempts.filter(a => attemptType(a) === 'mock');
@@ -1495,7 +1532,7 @@ window.renderDrill = () => {
   const _py = _pq && drillKind.includes('@') ? decodeURIComponent(drillKind.split('@')[1]) : '';   // TSSC-PYQYEAR-V1
   const _ck = _pq ? pyqCourseByKey(drillKind.slice(10).split('@')[0])
     : drillKind.startsWith('course:') ? (COURSE_BY_KEY[drillKind.slice(7)] || { label:'Other / untagged' }) : null;
-  document.getElementById('drillTitle').textContent = _ck ? _ck.label + (_py ? ' ' + _py : '') + (_pq ? ' — PYQ tests today' : ' — mock tests today')
+  document.getElementById('drillTitle').textContent = _ck ? _ck.label + (_py ? ' ' + _py : '') + (_pq ? ' — PYQ tests today' : ' — mock tests today') + ({app:' (📲 app)', web:' (🌐 website)'}[courseVia[_pq ? 'pyq' : 'mock']] || '')
     : (drillKind === 'new' && drillSrc) ? (drillSrc === 'app' ? '📲 New app candidates today' : '🌐 New website candidates today')
     : DRILL_TITLES[drillKind];
   document.getElementById('drillNote').textContent =
