@@ -84,7 +84,7 @@ class _TestFlowState extends State<TestFlow> {
         await Navigator.of(context).push(MaterialPageRoute(
           builder: (_) => AicSubmitScreen(user: widget.user, exam: widget.exam, paper: p, progress: _saved!, result: scorePaper(p, _saved!)),
         ));
-        if (mounted) Navigator.of(context).pop();
+        if (mounted && (ModalRoute.of(context)?.isCurrent ?? false)) Navigator.of(context).pop(); // not after Home: goHome already closed this screen, a second pop removed the home screen (black screen)
         return;
       }
       if (why != null) {
@@ -128,7 +128,7 @@ class _TestFlowState extends State<TestFlow> {
     await Navigator.of(context).push(MaterialPageRoute(
       builder: (_) => TestScreen(user: widget.user, exam: widget.exam, paper: p, progress: pr, lang: widget.lang, title: widget.title),
     ));
-    if (mounted) Navigator.of(context).pop();
+    if (mounted && (ModalRoute.of(context)?.isCurrent ?? false)) Navigator.of(context).pop(); // not after Home: goHome already closed this screen, a second pop removed the home screen (black screen)
   }
 
   /// Live challenge: null = may start / resume, 'submit' = past the hard stop, otherwise the reason it cannot start.
@@ -645,7 +645,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
               ? RevResultScreen(user: widget.user, exam: widget.exam, paper: p, progress: pr, result: r) // TSSC-REVISION-V1: nothing is saved as an attempt
               : ResultScreen(user: widget.user, exam: widget.exam, paper: p, progress: pr, result: r, title: widget.title),
     ));
-    if (mounted) Navigator.of(context).pop();
+    if (mounted && (ModalRoute.of(context)?.isCurrent ?? false)) Navigator.of(context).pop(); // not after Home: goHome already closed this screen, a second pop removed the home screen (black screen)
   }
 
   Future<bool> _confirmLeave() async {
