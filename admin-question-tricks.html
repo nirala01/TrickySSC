@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Short Trick Maker — TrickySSC admin</title>
+<style>
+  :root{--bg:#0f172a;--panel:#fff;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;
+        --ok:#16a34a;--ok-bg:#f0fdf4;--warn:#d97706;--warn-bg:#fffbeb;--bad:#dc2626;--bad-bg:#fef2f2;--chip:#f1f5f9}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",Arial,sans-serif;color:var(--ink);background:#f8fafc}
+  header{background:var(--bg);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+  header h1{font-size:16px;margin:0;font-weight:600}
+  header .spacer{flex:1}
+  header .who{font-size:12px;color:#cbd5e1}
+  main{max-width:1200px;margin:0 auto;padding:18px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+  .panel h2{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:0 0 12px}
+  .step{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:700;margin-right:8px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+  label.f{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+  input[type=text],input[type=password],input[type=number],select{padding:8px 10px;border:1px solid var(--line);border-radius:7px;font:inherit;background:#fff;min-width:150px}
+  input[type=number]{min-width:90px;width:100px}
+  button{padding:8px 14px;border:1px solid transparent;border-radius:7px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+  button.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  button.ghost:hover{background:#f8fafc}
+  button.sm{padding:4px 9px;font-size:12px;font-weight:500}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button.danger{background:var(--bad)}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+  .chip{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;margin:2px 4px 2px 0}
+  .chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.warn{background:var(--warn-bg);color:var(--warn)} .chip.bad{background:var(--bad-bg);color:var(--bad)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);background:#f8fafc}
+  .st{font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;white-space:nowrap}
+  .st.todo{background:var(--chip);color:var(--muted)} .st.run{background:#dbeafe;color:#1d4ed8}
+  .st.done{background:var(--ok-bg);color:var(--ok)} .st.part{background:var(--warn-bg);color:var(--warn)} .st.fail{background:var(--bad-bg);color:var(--bad)}
+  .st.skip{background:var(--chip);color:var(--muted)} .st.skipped{background:#fff;color:var(--muted);border:1px dashed var(--line)}
+  .barwrap{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0}
+  .bar{height:100%;width:0;background:var(--accent);transition:width .3s}
+  .log{font:12px/1.5 ui-monospace,Consolas,monospace;background:#0b1220;color:#cbd5e1;border-radius:8px;padding:10px;max-height:220px;overflow:auto;white-space:pre-wrap}
+  .log .e{color:#fca5a5} .log .w{color:#fcd34d} .log .o{color:#86efac}
+  .note{background:var(--warn-bg);border:1px solid #fde68a;color:#92400e;border-radius:8px;padding:10px 12px;font-size:12.5px;margin-bottom:14px}
+  .groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+  .grp{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;gap:8px;align-items:flex-start;background:#fff;cursor:pointer}
+  .grp.sel{border-color:var(--accent);background:#eff6ff}
+  .grp small{color:var(--muted);display:block}
+  .review{background:#f8fafc;border-top:1px solid var(--line)}
+  .review td{font-size:12.5px}
+  .qt{max-width:560px}
+  select.lv{min-width:110px;font-size:12px;padding:4px 6px}
+  .lv-easy{color:var(--ok);font-weight:700} .lv-moderate{color:var(--warn);font-weight:700} .lv-hard{color:var(--bad);font-weight:700}
+  .hidden{display:none!important}
+  .opts label{font-size:13px;display:block;margin:3px 0}
+  .trk{background:#FFFBEB;border:1px solid #FCD34D;border-radius:8px;padding:6px 9px;margin-top:4px;font-size:12.5px;white-space:pre-wrap}
+  .trk.hi{background:#FFF7ED}
+  .bad{color:var(--bad);font-weight:600}
+  .st.skipped{background:#fff;color:var(--muted);border:1px dashed var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Short Trick Maker · Quant</h1>
+  <span class="who" id="who">not signed in</span>
+  <div class="spacer"></div>
+  <span class="who" id="usage"></span>
+  <button class="ghost" id="signIn">Sign in</button>
+</header>
+<main>
+  <div class="note">
+    Adds a <b>Short trick</b> to the quant questions of the chosen mocks or PYQ papers, in English and Hindi — the same yellow
+    box with arrow lines that the reworked mocks use, on the website and in the app. Claude writes a trick <b>only where a real
+    short cut exists</b>; where the normal solution is already the fastest way, the question is left as it is.
+    A trick is kept only if it reaches the answer key, and (when <i>Double-check</i> is on) a second call confirms every step.
+    The question, options and answer are never touched. The old solution is kept in <code>explanationPrev</code>, so
+    <i>Undo</i> or <i>Remove</i> puts it back exactly. Questions that already have a Short trick are never changed.
+  </div>
+
+  <div class="panel">
+    <h2><span class="step">1</span>Claude API key &amp; model</h2>
+    <div class="row">
+      <div style="flex:1;min-width:260px"><label class="f">API key (platform.claude.com → Keys &amp; access). Kept only in this browser.</label>
+        <input type="password" id="apiKey" placeholder="sk-ant-..." style="width:100%"></div>
+      <div><label class="f">Model</label>
+        <select id="model">
+          <option value="claude-opus-5-5">Opus 5.5 (most accurate — recommended)</option>
+          <option value="claude-sonnet-5-5">Sonnet 5.5 (half the cost)</option>
+          <option value="claude-haiku-5-5">Haiku 5.5 (cheapest, not advised for tricks)</option>
+        </select></div>
+      <div><label class="f">Tests at a time</label>
+        <select id="parallel"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+      <div><label class="f">Stop this run at ($)</label>
+        <input type="number" id="cap" min="1" step="1" value="25"></div>
+      <button class="ghost" id="testKey">Test key</button><span class="hint" id="keyMsg"></span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2><span class="step">2</span>Pick the tests</h2>
+    <div class="row">
+      <div><label class="f">Type</label>
+        <select id="kind"><option value="mock">Mocks</option><option value="pyq">PYQ papers</option></select></div>
+      <div><label class="f">Exam</label>
+        <select id="exam">
+          <option value="ssc-cgl">SSC CGL</option><option value="ssc-chsl">SSC CHSL</option><option value="ssc-gd">SSC GD</option>
+          <option value="ssc-mts">SSC MTS</option><option value="rrb-ntpc">RRB NTPC Graduate</option>
+          <option value="rrb-ntpc-ug">RRB NTPC UG</option><option value="rrb-sm">RRB Station Master</option>
+        </select></div>
+      <button class="ghost" id="loadSets" disabled>Load</button>
+      <span class="hint" id="setsMsg">Sign in first.</span>
+    </div>
+    <div class="groups" id="groups" style="margin-top:12px"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="ghost sm" id="selAll">Select all</button><button class="ghost sm" id="selNone">Select none</button>
+      <label style="font-size:13px;margin-left:8px">Only mock numbers <input type="text" id="only" placeholder="e.g. 23-25, 30" style="min-width:120px;width:130px;padding:4px 8px"></label>
+      <span class="hint" id="estMsg"></span>
+    </div>
+    <div class="opts" style="margin-top:10px">
+      <label><input type="checkbox" id="verify" checked> Double-check every trick with a second call (recommended — about 25% more cost)</label>
+      <label><input type="checkbox" id="noFig"> Leave out questions that have a figure (the model cannot see the picture)</label>
+      <label><input type="checkbox" id="redo"> Write again the tricks this tool has already added (tricks that came with the upload file are never touched)</label>
+      <label><input type="checkbox" id="dry"> Dry run (write the tricks and show them in Review, but don't save to Firebase)</label>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2><span class="step">3</span>Add tricks</h2>
+    <div class="row">
+      <button id="start" disabled>Add tricks to selected tests</button>
+      <button class="danger" id="stop" disabled>Stop</button>
+      <button class="ghost" id="undo" disabled>Undo on selected tests</button>
+      <span class="hint" id="runMsg"></span>
+    </div>
+    <div class="barwrap"><div class="bar" id="bar"></div></div>
+    <div id="chips"></div>
+    <div style="overflow:auto;margin-top:10px">
+      <table><thead><tr><th>Test</th><th>Quant Qs</th><th>Status</th><th>Trick added</th><th>No trick</th><th>Rejected</th><th>Result</th><th></th><th title="Ticked tests are left out of Add and Undo">Skip</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="9" style="color:var(--muted);text-align:center;padding:24px">Load tests to begin.</td></tr></tbody></table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Log</h2>
+    <div class="log" id="log"></div>
+  </div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+"use strict";
+/* TSSC-TRICKS-V1 — Short trick maker for quant questions (mocks and PYQs).
+   The block written into the solution is the same one the PYQ kits write (pyq-kits/mts2025/common/base.py h_short):
+     <div class="sol-section"><strong>Short trick</strong></div><div class="sol-line">…</div>
+   tssc-shorttrick.js (website) and SolutionBody (app) turn it into the yellow box, one arrow line per sentence. */
+const firebaseConfig = {
+  apiKey: "AIzaSyC4kjEYEZ6Zit9su9V5xpUhMd7vLhE90zA",
+  authDomain: "trickyssc-17bb3.firebaseapp.com",
+  projectId: "trickyssc-17bb3",
+  storageBucket: "trickyssc-17bb3.firebasestorage.app",
+  messagingSenderId: "450627057220",
+  appId: "1:450627057220:web:366267bf437d94f20c6e11"
+};
+const ADMIN_EMAILS = ['nirala01@gmail.com', 'ashish@trickyssc.com'];
+const PRICE = { 'claude-haiku-5-5': [0.10, 0.50], 'claude-sonnet-5-5': [2, 10], 'claude-opus-5-5': [4, 20] };
+const EXAM_LABEL = {
+  'ssc-cgl': 'SSC CGL', 'ssc-chsl': 'SSC CHSL', 'ssc-gd': 'SSC GD Constable', 'ssc-mts': 'SSC MTS',
+  'rrb-ntpc': 'RRB NTPC Graduate', 'rrb-ntpc-ug': 'RRB NTPC Undergraduate', 'rrb-sm': 'RRB Station Master' };
+const CHUNK = 6, VCHUNK = 10;
+const HEAD = { en: 'Short trick', hi: 'शॉर्ट ट्रिक' };
+const ST_RE = /short\s*trick|शॉर्ट\s*ट्रिक|शार्ट\s*ट्रिक/i;
+const STOP = '<div class="sol-section" style="display:none"></div>';   // ends the box on the website (tssc-shorttrick.js stops at a sol-section)
+
+/* ───────────── pure helpers ───────────── */
+const stripLang = id => String(id || '').replace(/([_\-])(hi|en|hindi|english)$/i, '');
+const isT2 = tier => /2|ii/i.test(String(tier || ''));
+function normSubject(name) {
+  const k = String(name || '').trim().toLowerCase();
+  if (!k) return null;
+  if (/हिंदी|हिन्दी|hindi/.test(k)) return 'hindi';
+  if (/statistic|सांख्यिक/.test(k)) return 'statistics';
+  if (/finance|econom|वित्त|अर्थ/.test(k)) return 'finance_economics';
+  if (/computer|कंप्यूटर|कम्प्यूटर/.test(k)) return 'computer';
+  if (/english|अंग्रेज/.test(k)) return 'english';
+  if (/quant|math|गणित|numer|arith/.test(k)) return 'quant';
+  if (/reason|intelligen|तर्क|बुद्धि/.test(k)) return 'reasoning';
+  if (/aware|knowledge|studies|science|सामान्य|ज्ञान|विज्ञान|जागरूकता|^ga$|^gk$|^gs$/.test(k)) return 'ga';
+  return null;
+}
+function bandSubject(exam, tier, q) {
+  if (exam === 'ssc-gd') return q <= 20 ? 'reasoning' : q <= 40 ? 'ga' : q <= 60 ? 'quant' : 'english';
+  if (exam === 'ssc-cgl' || exam === 'ssc-chsl') {
+    if (!isT2(tier)) return q <= 25 ? 'reasoning' : q <= 50 ? 'ga' : q <= 75 ? 'quant' : 'english';
+    if (exam === 'ssc-chsl') return q <= 30 ? 'quant' : q <= 60 ? 'reasoning' : q <= 100 ? 'english' : q <= 125 ? 'ga' : 'computer';
+    return q <= 30 ? 'quant' : q <= 60 ? 'reasoning' : q <= 105 ? 'english' : q <= 130 ? 'ga' : 'computer';
+  }
+  return 'general';
+}
+const plain = (s, n) => String(s == null ? '' : s).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim().slice(0, n);
+function optOf(q, k) { const o = q.options || {}; return o[k] || q['option_' + k] || q['option' + k] || ''; }
+function keyOf(q) { const c = String(q.correct || '').trim().toUpperCase(); return /^[1-4]$/.test(c) ? 'ABCD'.charAt(Number(c) - 1) : c.charAt(0); }
+const hasST = q => ST_RE.test(plain(q.explanation, 100000));
+function needsTrick(q, redo) { return q.shortTrickSrc ? !!redo : !hasST(q); }
+const escHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/* the existing solution, turned into the HTML form the site's renderContent would have produced, so it looks the same
+   after the Short trick block is put in front of it */
+function baseHtml(t) {
+  t = String(t == null ? '' : t);
+  if (!t.trim()) return '';
+  if (/<[a-z]/i.test(t) && t.indexOf('>') !== -1) return t;
+  const bold = s => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*([^*\n]+?)\*/g, '<em>$1</em>');
+  if (t.indexOf('\n') !== -1) return bold(escHtml(t)).split('\n').filter(l => l.trim()).join('<br>');
+  return bold(t.split('[BR]').join('<br>'));
+}
+function trickBlock(text, lang) {
+  return `<div class="sol-section"><strong>${HEAD[lang]}</strong></div><div class="sol-line">${escHtml(String(text).trim())}</div>` + STOP;
+}
+function withTrick(original, text, lang) { const b = baseHtml(original); return trickBlock(text, lang) + (b ? '<br>' + b : ''); }
+/* checks on a trick before it is accepted; returns '' when fine, else the reason */
+function trickProblem(t, lang) {
+  t = String(t || '').trim();
+  if (!t) return 'empty';
+  if (t.length > 700) return 'too long';
+  if (/\b(i\.e|e\.g)\./i.test(t)) return 'uses i.e./e.g.';
+  if (/\b(option|विकल्प)\s*\(?\s*[A-D1-4]\s*\)?/i.test(t)) return 'names an option';
+  if (/<[a-z]/i.test(t)) return 'contains HTML';
+  const ends = (t.match(lang === 'hi' ? /[।.!?](\s|$)/g : /[.!?](\s|$)/g) || []).length;
+  if (ends < 2) return 'fewer than 2 sentences';
+  if (ends > 6) return 'more than 6 sentences';
+  if (!/[.!?।]$/.test(t)) return 'does not end with a full stop';
+  const o = (t.match(/\\\(/g) || []).length, c = (t.match(/\\\)/g) || []).length; if (o !== c) return 'broken formula';
+  return '';
+}
+function parseArr(text) {
+  const t = String(text || '').replace(/```[a-z]*/gi, '').trim();
+  try { const a = JSON.parse(t); if (Array.isArray(a)) return a; } catch (e) {}
+  const m = t.match(/\[[\s\S]*\]/); if (m) { try { const a = JSON.parse(m[0]); if (Array.isArray(a)) return a; } catch (e) {} }
+  const out = []; const re = /\{[^{}]*"i"\s*:\s*\d+[^{}]*\}/g; let x;
+  while ((x = re.exec(t))) { try { out.push(JSON.parse(x[0])); } catch (e) {} }
+  return out;
+}
+function cost(model, input, output) { const p = PRICE[model] || PRICE['claude-opus-5-5']; return (input * p[0] + output * p[1]) / 1e6; }
+function estCost(model, nQ, verify) { return cost(model, nQ * 650, nQ * 300) + (verify ? cost(model, nQ * 420, nQ * 20) : 0); }
+
+const SYSTEM = `You write "Short trick" boxes for quantitative-aptitude questions of Indian government exams (SSC CGL, CHSL, GD, MTS; RRB NTPC, Station Master) for TrickySSC.
+A short trick is the fast exam-hall route to the answer that a topper would use instead of the full textbook working: a known short cut, ratio / unitary method, a standard result, the successive-percentage formula, number-property or digit-sum check, a Pythagorean triplet, putting easy values, option elimination by a property (units digit, divisibility, parity), assuming a convenient total, etc.
+
+STRICT RULES
+1. Write a trick ONLY when a real short cut exists that is clearly faster than the given solution. If the normal working is already the fastest way, or it is a data-interpretation / table reading question with no short cut, return {"i":N,"none":true}. Never repeat the given solution in fewer words and call it a trick. Leaving a question without a trick is always better than a weak one.
+2. The trick must be mathematically correct and must reach the given answer key. Work it out carefully before writing.
+3. 2 to 4 short sentences. Every sentence ends with a full stop (Hindi: a full stop or "।"). The LAST sentence states the final answer value (for example "Answer = 140." / "उत्तर = 140।").
+4. Never mention option letters or numbers ("option A", "(B)", "विकल्प 2"). Never write "i.e." or "e.g.". No HTML, no markdown, no bullet marks.
+5. Maths goes in KaTeX inline delimiters: \\( ... \\), e.g. \\( \\dfrac{3}{4} \\), \\( 12^2 \\), \\( \\sqrt{3} \\). Keep plain numbers outside KaTeX when that reads naturally. Never put a sentence-ending full stop inside \\( \\).
+6. Also give the same trick in Hindi ("hi"): natural exam Hindi as used in Hindi-medium SSC books, same steps and the same formulas, Devanagari text; technical words may stay in common use (ratio = अनुपात, speed = चाल, profit = लाभ).
+7. "a" is the letter (A/B/C/D) of the option your trick arrives at.
+Items marked [figure] have a picture you cannot see — use the question text and the given solution; if the figure is essential and the trick would be a guess, return none.
+
+OUTPUT: ONLY a JSON array, no prose, no code fences. One object per item, in order:
+[{"i":1,"a":"B","en":"...","hi":"..."},{"i":2,"none":true}]`;
+
+const VSYSTEM = `You check "Short trick" boxes written for exam quantitative-aptitude questions. For each item you get the question, its options, the answer key and a proposed trick.
+Reply ok=true ONLY if ALL hold: (1) every step and number in the trick is mathematically correct; (2) it arrives at the answer key's value; (3) it is a genuine short cut, faster than full working, not just the normal method restated; (4) it is clear enough for a student to follow.
+Otherwise ok=false with a reason of a few words. Be strict: a wrong number anywhere means false.
+OUTPUT: ONLY a JSON array, no prose: [{"i":1,"ok":true},{"i":2,"ok":false,"why":"step 2 wrong"}]`;
+
+if (typeof document === 'undefined') { if (typeof module !== 'undefined') module.exports = { stripLang, normSubject, bandSubject, plain, keyOf, hasST, needsTrick, baseHtml, trickBlock, withTrick, trickProblem, parseArr, estCost, SYSTEM }; }
+else {
+/* ───────────── state ───────────── */
+const $ = id => document.getElementById(id);
+let db, auth, user = null, units = [], groups = [], jobs = [], running = false, stopFlag = false, abort = null;
+const USAGE = { calls: 0, input: 0, output: 0, usd: 0 };
+const store = { get: k => { try { return localStorage.getItem('tssc_tricks_' + k) || ''; } catch (e) { return ''; } },
+                set: (k, v) => { try { localStorage.setItem('tssc_tricks_' + k, v); } catch (e) {} } };
+let savedKey = store.get('key'); if (!savedKey) { try { savedKey = localStorage.getItem('tssc_enrich_key') || localStorage.getItem('tssc_pyqtag_key') || ''; } catch (e) {} }
+$('apiKey').value = savedKey; if (store.get('model') && PRICE[store.get('model')]) $('model').value = store.get('model');
+$('apiKey').oninput = () => store.set('key', $('apiKey').value.trim());
+$('model').onchange = () => { store.set('model', $('model').value); showEstimate(); };
+$('verify').onchange = () => showEstimate();
+const SKIP = new Set((() => { try { return JSON.parse(store.get('skip') || '[]'); } catch (e) { return []; } })());
+const saveSkip = () => store.set('skip', JSON.stringify([...SKIP]));
+const isSkip = j => SKIP.has(j.p.statsKey);
+
+function log(msg, cls) { const d = document.createElement('div'); d.className = cls || ''; d.textContent = new Date().toLocaleTimeString() + '  ' + msg; $('log').prepend(d); }
+function showUsage() { $('usage').textContent = USAGE.calls ? `${USAGE.calls} calls · ${(USAGE.input / 1000).toFixed(0)}k in / ${(USAGE.output / 1000).toFixed(1)}k out · about $${USAGE.usd.toFixed(2)}` : ''; }
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const capUsd = () => Math.max(0, Number($('cap').value) || 0);
+
+/* ───────────── Firebase ───────────── */
+firebase.initializeApp(firebaseConfig); db = firebase.firestore(); auth = firebase.auth();
+const FV = firebase.firestore.FieldValue;
+auth.onAuthStateChanged(u => {
+  user = (u && (ADMIN_EMAILS.includes(u.email) || /@trickyssc\.com$/.test(u.email || ''))) ? u : null;
+  if (u && !user) { log('This account is not an admin: ' + u.email, 'e'); auth.signOut(); }
+  $('who').textContent = user ? 'signed in — ' + user.email : 'not signed in';
+  $('signIn').textContent = user ? 'Sign out' : 'Sign in';
+  $('loadSets').disabled = !user; $('setsMsg').textContent = user ? '' : 'Sign in first.';
+});
+$('signIn').onclick = async () => {
+  if (user) return auth.signOut();
+  try { await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); } catch (e) { log('Sign-in failed: ' + e.message, 'e'); }
+};
+
+/* ───────────── Claude ───────────── */
+async function claude(system, userText, maxTokens, signal) {
+  const key = $('apiKey').value.trim(); if (!key) throw new Error('No API key');
+  const model = $('model').value;
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST', signal,
+      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model, max_tokens: maxTokens, system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }], messages: [{ role: 'user', content: userText }] })
+    });
+    if (res.status === 429 || res.status === 529 || res.status >= 500) {
+      const wait = Math.min(60000, 3000 * 2 ** attempt); log(`API ${res.status} — waiting ${wait / 1000}s`, 'w'); await sleep(wait); continue;
+    }
+    if (!res.ok) { let m = await res.text(); try { m = JSON.parse(m).error.message; } catch (e) {} throw new Error(res.status + ': ' + m); }
+    const j = await res.json(); const u = j.usage || {};
+    const inp = (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), out = u.output_tokens || 0;
+    USAGE.calls++; USAGE.input += inp; USAGE.output += out; USAGE.usd += cost(model, inp, out); showUsage();
+    return { text: (j.content || []).map(c => c.text || '').join(''), stop: j.stop_reason };
+  }
+  throw new Error('API kept failing (rate limit / overload)');
+}
+$('testKey').onclick = async () => {
+  $('keyMsg').textContent = 'Checking…';
+  try { const r = await claude('Reply with the single word OK.', 'ping', 10); $('keyMsg').textContent = 'Key works ✓ (' + r.text.trim() + ')'; }
+  catch (e) { $('keyMsg').textContent = e.message; }
+};
+
+/* ───────────── tests to pick from ───────────── */
+const langOf = p => /^h/i.test(String(p.language || p.lang || 'en')) ? 'hi' : 'en';
+$('loadSets').onclick = async () => {
+  const exam = $('exam').value, kind = $('kind').value;
+  $('setsMsg').textContent = 'Loading…'; $('groups').innerHTML = ''; jobs = []; units = []; groups = []; renderRows();
+  try {
+    const by = {};
+    if (kind === 'pyq') {
+      const snap = await db.collection('papers').where('exam', '==', exam).get();
+      snap.forEach(d => { const p = { id: d.id, ...d.data() };
+        if (String(p.type || '').toLowerCase() === 'mock' || p.mockId) return;
+        const key = [p.year, p.tier, p.shift, p.heldOn].join('|');
+        const g = by[key] = by[key] || { kind, exam, year: String(p.year || ''), tier: String(p.tier || ''), shift: p.shift || '', heldOn: p.heldOn || '', en: '', hi: '', n: 0 };
+        g[langOf(p)] = p.paperId || p.id; g.n = Math.max(g.n, Number(p.questionCount) || 0); });
+      units = Object.values(by).filter(p => p.en || p.hi).sort((a, b) => (b.year + b.heldOn).localeCompare(a.year + a.heldOn) || String(a.shift).localeCompare(String(b.shift)));
+    } else {
+      const snap = await db.collection('mock_tests').where('exam', '==', exam).get();
+      snap.forEach(d => { const p = { id: d.id, ...d.data() }; const mid = p.mockId || p.id; const key = stripLang(mid);
+        const g = by[key] = by[key] || { kind, exam, tier: String(p.tier || ''), num: Number(p.mockNum || p.seriesNum) || 0, title: '', en: '', hi: '', n: 0, quantN: 0 };
+        const L = /[_\-](hi|hindi)$/i.test(mid) ? 'hi' : /[_\-](en|english)$/i.test(mid) ? 'en' : langOf(p);
+        g[L] = mid; g.n = Math.max(g.n, Number(p.totalQuestions) || 0); if (!g.title || L === 'en') g.title = p.title || g.title;
+        const sc = p.subjectCounts || {}; let qn = 0; for (const s in sc) if (normSubject(s) === 'quant') qn += Number(sc[s]) || 0; g.quantN = Math.max(g.quantN, qn); });
+      units = Object.values(by).filter(p => p.en || p.hi).sort((a, b) => a.tier.localeCompare(b.tier) || a.num - b.num);
+    }
+    units.forEach(u => { u.statsKey = stripLang(u.en || u.hi); if (!u.quantN) u.quantN = Math.round((u.n || 100) * (isT2(u.tier) ? 0.2 : 0.25)); });
+    const gk = {};
+    units.forEach(u => { const k = kind === 'pyq' ? u.year + '|' + u.tier : u.tier; (gk[k] = gk[k] || { name: kind === 'pyq' ? `${u.year} · ${isT2(u.tier) ? 'Tier II' : 'Tier I'}` : `Mocks · ${u.tier || 'tier ?'}`, units: [], sel: false }).units.push(u); });
+    groups = Object.values(gk); if (kind === 'pyq') groups.sort((a, b) => b.name.localeCompare(a.name));
+    $('setsMsg').textContent = `${units.length} ${kind === 'pyq' ? 'papers' : 'mocks'} in ${groups.length} groups`;
+    renderGroups();
+  } catch (e) { $('setsMsg').textContent = 'Failed: ' + e.message; log(e.message, 'e'); }
+};
+function renderGroups() {
+  $('groups').innerHTML = groups.map((g, i) => `<label class="grp ${g.sel ? 'sel' : ''}"><input type="checkbox" data-g="${i}" ${g.sel ? 'checked' : ''}>
+    <span><b>${esc(g.name)}</b><small>${g.units.length} tests · about ${g.units.reduce((a, p) => a + (p.quantN || 0), 0)} quant questions</small></span></label>`).join('');
+  $('groups').querySelectorAll('input').forEach(cb => cb.onchange = () => { groups[+cb.dataset.g].sel = cb.checked; renderGroups(); buildJobs(); });
+  setButtons();
+}
+function setButtons() { const any = groups.some(g => g.sel); $('start').disabled = running || !any; $('undo').disabled = running || !any; $('loadSets').disabled = running || !user; }
+$('selAll').onclick = () => { groups.forEach(g => g.sel = true); renderGroups(); buildJobs(); };
+$('selNone').onclick = () => { groups.forEach(g => g.sel = false); renderGroups(); buildJobs(); };
+const newCnt = () => ({ added: 0, none: 0, rej: 0 });
+/* "23-25, 30" → Set {23,24,25,30}; empty → null (all) */
+function onlySet() { const t = $('only').value.trim(); if (!t) return null; const s = new Set();
+  t.split(/[,\s]+/).forEach(x => { const m = x.match(/^(\d+)(?:-(\d+))?$/); if (!m) return; const a = +m[1], b = m[2] ? +m[2] : a; for (let n = Math.min(a, b); n <= Math.max(a, b) && n - a < 500; n++) s.add(n); });
+  return s.size ? s : null; }
+$('only').oninput = () => buildJobs();
+function buildJobs() {
+  const only = onlySet();
+  jobs = []; groups.filter(g => g.sel).forEach(g => g.units.forEach(p => (only && p.kind === 'mock' && !only.has(p.num)) ? null : jobs.push({ p, status: SKIP.has(p.statsKey) ? 'skipped' : 'todo', cnt: newCnt(), total: 0, note: '', rows: [] })));
+  renderRows(); showEstimate(); updateBar();
+}
+function showEstimate() {
+  const live = jobs.filter(j => !isSkip(j)), nQ = live.reduce((a, j) => a + (j.p.quantN || 0), 0);
+  if (!nQ) { $('estMsg').textContent = jobs.length ? 'All selected tests are ticked Skip.' : ''; return; }
+  $('estMsg').textContent = `${live.length} tests${jobs.length > live.length ? ' (' + (jobs.length - live.length) + ' skipped)' : ''} · about ${nQ} quant questions · at most about $${estCost($('model').value, nQ, $('verify').checked).toFixed(2)} with this model (less where a Short trick is already there)`;
+}
+function label(p) {
+  if (p.kind === 'mock') return p.title || `${p.exam} ${p.tier} mock ${p.num}`;
+  return `${p.year} · ${isT2(p.tier) ? 'T2' : 'T1'} · ${p.heldOn || ''} · ${p.shift || ''}`.replace(/( · )+$/, '');
+}
+const ST_TEXT = { skipped: 'Skipped', todo: 'Waiting', run: 'Working…', done: 'Done', part: 'Check', fail: 'Failed', skip: 'Nothing to do' };
+function renderRows() {
+  if (!jobs.length) { $('rows').innerHTML = '<tr><td colspan="9" style="color:var(--muted);text-align:center;padding:24px">Select one or more groups.</td></tr>'; return; }
+  $('rows').innerHTML = jobs.map((j, i) => `<tr id="jr${i}"><td>${esc(label(j.p))}<br><small style="color:var(--muted)">${esc(j.p.en || j.p.hi || '')}${j.p.en && j.p.hi ? ' + HI' : ''}</small></td>
+    <td>${j.total || ''}</td><td><span class="st ${j.status}">${ST_TEXT[j.status] || j.status}</span></td>
+    <td>${j.cnt.added || ''}</td><td>${j.cnt.none || ''}</td><td>${j.cnt.rej || ''}</td><td style="font-size:12px;color:var(--muted)">${esc(j.note)}</td>
+    <td>${j.status !== 'run' ? `<button class="ghost sm" data-rev="${i}">${j.rows.length ? 'Review' : 'Review saved'}</button>` : ''}</td>
+    <td style="text-align:center"><input type="checkbox" data-skip="${i}" ${isSkip(j) ? 'checked' : ''} title="Leave this test out of Add and Undo"></td></tr>`).join('');
+  $('rows').querySelectorAll('[data-rev]').forEach(b => b.onclick = () => { const i = +b.dataset.rev; jobs[i].rows.length ? toggleReview(i) : loadSaved(i); });
+  $('rows').querySelectorAll('[data-skip]').forEach(cb => cb.onchange = () => { const j = jobs[+cb.dataset.skip];
+    if (cb.checked) SKIP.add(j.p.statsKey); else SKIP.delete(j.p.statsKey); saveSkip();
+    if (j.status !== 'run') j.status = cb.checked ? 'skipped' : (j.status === 'skipped' ? 'todo' : j.status);
+    renderRows(); updateBar(); showEstimate(); });
+}
+
+/* ───────────── reading questions ───────────── */
+async function readQ(q) { const snap = await q.get(); const out = []; snap.forEach(d => out.push({ id: d.id, ...d.data() })); return out; }
+async function fetchQs(id, p, lang) {
+  if (!id) return [];
+  let out = [];
+  if (p.kind === 'mock') out = await readQ(db.collection('questions').where('mockId', '==', id));
+  else {
+    const ids = [id, id.replace(/_hi$/, '_hindi'), id.replace(/_hindi$/, '_hi'), id.replace(/_en$/, '_english'), id.replace(/_english$/, '_en')];
+    for (const x of [...new Set(ids)]) { out = await readQ(db.collection('questions').where('paperId', '==', x)); if (out.length) break; }
+    if (!out.length) {
+      let q = db.collection('questions').where('exam', '==', p.exam).where('type', '==', 'pyq');
+      if (p.year) q = q.where('year', '==', isNaN(Number(p.year)) ? p.year : Number(p.year));
+      if (p.heldOn) q = q.where('heldOn', '==', p.heldOn);
+      if (p.shift) q = q.where('shift', '==', p.shift);
+      try { out = (await readQ(q)).filter(x => langOf(x) === lang); } catch (e) { out = []; }
+    }
+  }
+  return out.sort((a, b) => (Number(a.qNum) || 0) - (Number(b.qNum) || 0));
+}
+const subjectOf = (q, p) => normSubject(q.subject || q.section) || bandSubject(p.exam, p.tier, Number(q.qNum) || 0);
+/* quant questions of the base language (EN when there is one) with their Hindi twin by qNum */
+async function loadItems(p) {
+  const en = await fetchQs(p.en, p, 'en'), hi = await fetchQs(p.hi, p, 'hi');
+  const base = en.length ? en : hi, baseLang = en.length ? 'en' : 'hi';
+  const hiByQ = {}; if (baseLang === 'en') hi.forEach(q => hiByQ[q.qNum] = q);
+  const items = base.filter(q => subjectOf(q, p) === 'quant').map(q => { const t = hiByQ[q.qNum];
+    return { q, lang: baseLang, twin: (t && t.id !== q.id && subjectOf(t, p) === 'quant') ? t : null }; });
+  return { items, baseLang };
+}
+const isFig = q => !!(q.imageUrl || /\[FIGURE/i.test(q.text || '') || (q.optionImages && Object.keys(q.optionImages).length));
+function genLine(it, idx) {
+  const q = it.q, k = keyOf(q);
+  return `#${idx}${isFig(q) ? ' [figure]' : ''}\nQuestion: ${plain(q.text, 900)}\nOptions: ${['A', 'B', 'C', 'D'].map(x => `(${x}) ${plain(optOf(q, x), 140)}`).join(' ')}\nAnswer key: ${k} — ${plain(optOf(q, k), 140)}\nGiven solution: ${plain(q.explanationPrev != null && q.shortTrickSrc ? q.explanationPrev : q.explanation, 1400) || '(none)'}`;
+}
+function verLine(it, idx) {
+  const q = it.q, k = keyOf(q);
+  return `#${idx}\nQuestion: ${plain(q.text, 900)}\nOptions: ${['A', 'B', 'C', 'D'].map(x => `(${x}) ${plain(optOf(q, x), 140)}`).join(' ')}\nAnswer key: ${k} — ${plain(optOf(q, k), 140)}\nProposed trick: ${it.en}`;
+}
+function payload(q, text, lang) {
+  const orig = q.shortTrickSrc && q.explanationPrev != null ? q.explanationPrev : (q.explanation == null ? '' : String(q.explanation));
+  const d = { explanation: withTrick(orig, text, lang), shortTrick: String(text).trim(), shortTrickSrc: 'ai', shortTrickAt: FV.serverTimestamp() };
+  if (!q.shortTrickSrc) d.explanationPrev = orig;   // kept once: Undo / Remove put exactly this back
+  return d;
+}
+const restore = q => ({ explanation: q.explanationPrev == null ? '' : q.explanationPrev, explanationPrev: FV.delete(), shortTrick: FV.delete(), shortTrickSrc: FV.delete(), shortTrickAt: FV.delete() });
+async function commit(writes) {
+  for (let i = 0; i < writes.length; i += 300) { const b = db.batch(); writes.slice(i, i + 300).forEach(([id, data]) => b.update(db.collection('questions').doc(id), data)); await b.commit(); }
+}
+function overCap() { if (capUsd() && USAGE.usd >= capUsd()) { if (!stopFlag) log(`Stopped: this run has reached the $${capUsd()} limit`, 'w'); stopFlag = true; return true; } return false; }
+
+/* ───────────── one test ───────────── */
+async function doUnit(j, signal) {
+  const p = j.p; j.status = 'run'; j.note = ''; j.rows = []; j.cnt = newCnt(); renderRows();
+  const redo = $('redo').checked, dry = $('dry').checked, verify = $('verify').checked, noFig = $('noFig').checked;
+  const { items } = await loadItems(p);
+  j.total = items.length;
+  if (!items.length) { j.status = 'skip'; j.note = 'no quant questions found'; return; }
+  const ask = [];
+  for (const it of items) {
+    if (!needsTrick(it.q, redo)) { j.rows.push({ it, kind: 'kept', en: it.q.shortTrick || '', note: it.q.shortTrickSrc ? 'added earlier by this tool' : 'already has a Short trick' }); continue; }
+    if (noFig && isFig(it.q)) { j.rows.push({ it, kind: 'left', note: 'has a figure — left out' }); continue; }
+    if (!keyOf(it.q)) { j.rows.push({ it, kind: 'left', note: 'no answer key' }); continue; }
+    ask.push(it);
+  }
+  const head = `Exam: ${EXAM_LABEL[p.exam] || p.exam}${isT2(p.tier) ? ' Tier II' : ''} — ${p.kind === 'mock' ? 'mock test' : 'previous year paper'}\n\n`;
+  /* 1) write */
+  for (let k = 0; k < ask.length && !stopFlag; k += CHUNK) {
+    let part = ask.slice(k, k + CHUNK);
+    for (let tryNo = 1; tryNo <= 2 && part.length && !stopFlag && !overCap(); tryNo++) {
+      const r = await claude(SYSTEM, head + part.map((it, i) => genLine(it, i + 1)).join('\n\n') + '\n\nReturn the JSON array now, one object per # item.', 8000, signal);
+      const by = {}; parseArr(r.text).forEach(x => { if (x && x.i != null) by[Number(x.i)] = x; });
+      const miss = [];
+      part.forEach((it, i) => {
+        const x = by[i + 1]; if (!x) { miss.push(it); return; }
+        if (x.none) { it.res = { kind: 'none', note: 'no real short cut' }; return; }
+        const a = String(x.a || '').trim().toUpperCase().charAt(0), en = String(x.en || '').trim(), hi = String(x.hi || '').trim();
+        const why = a !== keyOf(it.q) ? `reaches ${a || '?'}, key is ${keyOf(it.q)}` : trickProblem(en, 'en') ? 'English: ' + trickProblem(en, 'en') : (it.twin && trickProblem(hi, 'hi')) ? 'Hindi: ' + trickProblem(hi, 'hi') : '';
+        it.en = en; it.hi = hi;
+        it.res = why ? { kind: 'rej', note: why } : { kind: 'cand' };
+      });
+      if (miss.length && tryNo < 2) log(`${label(p)}: ${miss.length} item(s) came back empty${r.stop === 'max_tokens' ? ' (output cut off)' : ''} — asking again`, 'w');
+      part = miss;
+    }
+  }
+  /* 2) double-check */
+  const cands = ask.filter(it => it.res && it.res.kind === 'cand');
+  if (verify) {
+    for (let k = 0; k < cands.length && !stopFlag && !overCap(); k += VCHUNK) {
+      const part = cands.slice(k, k + VCHUNK);
+      const r = await claude(VSYSTEM, part.map((it, i) => verLine(it, i + 1)).join('\n\n') + '\n\nReturn the JSON array now.', 2000, signal);
+      const by = {}; parseArr(r.text).forEach(x => { if (x && x.i != null) by[Number(x.i)] = x; });
+      part.forEach((it, i) => { const x = by[i + 1];
+        if (x && x.ok === true) it.res = { kind: 'ok', note: 'checked' };
+        else it.res = { kind: 'rej', note: x ? 'check failed: ' + String(x.why || 'not confirmed').slice(0, 80) : 'check did not answer' }; });
+    }
+  } else cands.forEach(it => it.res = { kind: 'ok', note: 'not double-checked' });
+  /* 3) save */
+  const writes = []; let unfinished = 0;
+  for (const it of ask) {
+    if (!it.res || it.res.kind === 'cand') { unfinished++; j.rows.push({ it, kind: 'left', note: 'not finished (stopped)' }); continue; }
+    if (it.res.kind === 'ok') {
+      writes.push([it.q.id, payload(it.q, it.en, it.lang)]);
+      if (it.twin && it.hi && needsTrick(it.twin, true)) writes.push([it.twin.id, payload(it.twin, it.hi, 'hi')]);
+      j.cnt.added++; j.rows.push({ it, kind: 'added', en: it.en, hi: it.hi, note: it.res.note });
+    } else if (it.res.kind === 'none') { j.cnt.none++; j.rows.push({ it, kind: 'none', note: it.res.note }); }
+    else { j.cnt.rej++; j.rows.push({ it, kind: 'rej', en: it.en, hi: it.hi, note: it.res.note }); }
+  }
+  j.rows.sort((a, b) => (Number(a.it.q.qNum) || 0) - (Number(b.it.q.qNum) || 0));
+  if (!dry && writes.length) await commit(writes);
+  if (!ask.length) { j.status = 'skip'; j.note = 'every quant question already has a Short trick'; return; }
+  j.status = unfinished ? 'part' : 'done';
+  j.note = (dry ? 'DRY RUN — nothing written. ' : '') + `${j.cnt.added} tricks added, ${j.cnt.none} with no real short cut, ${j.cnt.rej} rejected` +
+    (unfinished ? `, ${unfinished} not finished` : '') + ` · ${writes.length} docs`;
+}
+
+async function worker(queue, signal) {
+  while (queue.length && !stopFlag) {
+    const j = queue.shift();
+    if (isSkip(j)) { j.status = 'skipped'; renderRows(); updateBar(); continue; }
+    try { await doUnit(j, signal); log(`${label(j.p)}: ${j.note || j.status}`, j.status === 'fail' ? 'e' : j.status === 'part' ? 'w' : 'o'); }
+    catch (e) { if (e.name === 'AbortError') { j.status = 'todo'; renderRows(); return; } j.status = 'fail'; j.note = e.message; log(`${label(j.p)}: ${e.message}`, 'e'); }
+    renderRows(); updateBar();
+  }
+}
+function updateBar() {
+  const done = jobs.filter(j => !['todo', 'run'].includes(j.status)).length;
+  $('bar').style.width = (jobs.length ? 100 * done / jobs.length : 0) + '%';
+  const c = s => jobs.filter(j => j.status === s).length, t = newCnt(); jobs.forEach(j => { t.added += j.cnt.added; t.none += j.cnt.none; t.rej += j.cnt.rej; });
+  $('chips').innerHTML = jobs.length ? `<span class="chip">${done} / ${jobs.length} tests</span><span class="chip ok">${c('done')} done</span><span class="chip warn">${c('part')} to check</span><span class="chip">${c('skip')} nothing to do</span>${c('skipped') ? `<span class="chip">${c('skipped')} skipped</span>` : ''}<span class="chip bad">${c('fail')} failed</span>` +
+    (t.added + t.none + t.rej ? `<span class="chip ok">Tricks added ${t.added}</span><span class="chip">No real short cut ${t.none}</span><span class="chip bad">Rejected ${t.rej}</span>` : '') : '';
+}
+function setRunning(on, msg) { running = on; $('stop').disabled = !on; setButtons(); $('runMsg').textContent = msg || ''; }
+$('start').onclick = async () => {
+  if (!jobs.length) return;
+  if (!$('apiKey').value.trim()) { $('runMsg').textContent = 'Add the API key first.'; return; }
+  stopFlag = false; abort = new AbortController();
+  const queue = jobs.filter(j => !isSkip(j) && ['todo', 'fail', 'part'].includes(j.status)); queue.forEach(j => j.status = 'todo');
+  if (!queue.length) { $('runMsg').textContent = 'Nothing to do — every selected test is done or ticked Skip.'; return; }
+  setRunning(true, `Working on ${queue.length} tests… keep this tab open.`);
+  log(`Start: ${queue.length} tests, model ${$('model').value}${$('verify').checked ? ', double-check on' : ''}${$('dry').checked ? ', DRY RUN' : ''}`);
+  await Promise.all(Array.from({ length: Number($('parallel').value) }, () => worker(queue, abort.signal)));
+  setRunning(false, stopFlag ? 'Stopped. Press Add again to continue.' : 'Finished.'); updateBar(); renderRows();
+};
+$('stop').onclick = () => { stopFlag = true; if (abort) abort.abort(); };
+
+/* ───────────── undo ───────────── */
+$('undo').onclick = async () => {
+  if (!jobs.length || running) return;
+  const n = jobs.filter(j => !isSkip(j)).length;
+  if ($('undo').dataset.arm !== '1') { $('undo').dataset.arm = '1'; $('undo').textContent = `Press again to remove this tool's tricks from ${n} tests`; setTimeout(() => { $('undo').dataset.arm = ''; $('undo').textContent = 'Undo on selected tests'; }, 6000); return; }
+  $('undo').dataset.arm = ''; $('undo').textContent = 'Undo on selected tests';
+  setRunning(true, 'Putting the old solutions back…'); let total = 0;
+  for (const j of jobs) {
+    if (isSkip(j)) continue;
+    try {
+      const docs = (await fetchQs(j.p.en, j.p, 'en')).concat(await fetchQs(j.p.hi, j.p, 'hi')).filter(q => q.shortTrickSrc && q.explanationPrev != null);
+      await commit(docs.map(q => [q.id, restore(q)])); total += docs.length;
+      j.status = 'todo'; j.rows = []; j.cnt = newCnt(); j.note = `old solution restored on ${docs.length} docs`;
+    } catch (e) { j.status = 'fail'; j.note = 'undo failed: ' + e.message; log(`${label(j.p)}: undo failed — ${e.message}`, 'e'); }
+    renderRows();
+  }
+  log(`Undo: old solution restored on ${total} question docs`, 'o'); setRunning(false, 'Undo finished.'); updateBar();
+};
+
+/* ───────────── review ───────────── */
+async function loadSaved(i) {
+  const j = jobs[i];
+  try {
+    const { items } = await loadItems(j.p);
+    if (!items.length) { log(label(j.p) + ': no quant questions found', 'e'); return; }
+    j.total = items.length; j.cnt = newCnt();
+    j.rows = items.map(it => it.q.shortTrickSrc ? { it, kind: 'added', en: it.q.shortTrick || '', hi: it.twin ? it.twin.shortTrick || '' : '', note: 'saved' }
+      : hasST(it.q) ? { it, kind: 'kept', note: 'Short trick from the upload file' } : { it, kind: 'none', note: 'no Short trick' });
+    j.rows.forEach(r => { if (r.kind === 'added') j.cnt.added++; });
+    renderRows(); updateBar(); toggleReview(i);
+  } catch (e) { log(label(j.p) + ': ' + e.message, 'e'); }
+}
+const KIND_TEXT = { added: 'Trick added', none: 'No trick', rej: 'Rejected', kept: 'Already had one', left: 'Left out' };
+function toggleReview(i) {
+  const old = document.getElementById('rv' + i); if (old) { old.remove(); return; }
+  const j = jobs[i]; const tr = document.createElement('tr'); tr.id = 'rv' + i; tr.className = 'review';
+  tr.innerHTML = `<td colspan="9"><div style="margin-bottom:6px">
+    <select id="fk${i}" class="lv"><option value="">All</option>${Object.keys(KIND_TEXT).map(k => `<option value="${k}">${KIND_TEXT[k]}</option>`).join('')}</select>
+    <button class="ghost sm" id="rm${i}" style="margin-left:10px">Remove ticked tricks</button> <span class="hint" id="rmm${i}"></span></div>
+    <table><thead><tr><th>Q</th><th>Question</th><th>Short trick</th><th>Result</th><th>Remove</th></tr></thead><tbody>` +
+    j.rows.map((r, k) => `<tr class="rr" data-k="${r.kind}"><td>${esc(r.it.q.qNum)}</td>
+      <td class="qt">${esc(plain(r.it.q.text, 260))}<br><small style="color:var(--muted)">Key: ${esc(keyOf(r.it.q))} — ${esc(plain(optOf(r.it.q, keyOf(r.it.q)), 80))}</small></td>
+      <td style="max-width:460px">${r.en ? `<div class="trk">${esc(r.en)}</div>` : ''}${r.hi ? `<div class="trk hi">${esc(r.hi)}</div>` : ''}</td>
+      <td><small class="${r.kind === 'rej' ? 'bad' : ''}">${esc(KIND_TEXT[r.kind] || r.kind)}${r.note ? ' · ' + esc(r.note) : ''}</small></td>
+      <td>${r.kind === 'added' ? `<input type="checkbox" data-rm="${k}">` : ''}</td></tr>`).join('') + '</tbody></table></td>';
+  document.getElementById('jr' + i).after(tr);
+  $('fk' + i).onchange = () => { const v = $('fk' + i).value; tr.querySelectorAll('tr.rr').forEach(x => x.classList.toggle('hidden', !!(v && x.dataset.k !== v))); };
+  $('rm' + i).onclick = async () => {
+    const pick = [...tr.querySelectorAll('[data-rm]:checked')].map(c => j.rows[+c.dataset.rm]); if (!pick.length) { $('rmm' + i).textContent = 'Tick the tricks to remove first.'; return; }
+    try {
+      const en = await fetchQs(j.p.en, j.p, 'en'), hi = await fetchQs(j.p.hi, j.p, 'hi'); const all = en.concat(hi);
+      const nums = new Set(pick.map(r => String(r.it.q.qNum)));
+      const docs = all.filter(q => nums.has(String(q.qNum)) && q.shortTrickSrc && q.explanationPrev != null);
+      if (!docs.length) { $('rmm' + i).textContent = 'Nothing saved to remove (dry run?).'; return; }
+      await commit(docs.map(q => [q.id, restore(q)]));
+      pick.forEach(r => { r.kind = 'none'; r.note = 'removed by hand'; r.en = ''; r.hi = ''; j.cnt.added--; });
+      $('rmm' + i).textContent = `${pick.length} trick(s) removed — old solution back.`; log(`${label(j.p)}: ${pick.length} trick(s) removed by hand`, 'o');
+      tr.remove(); toggleReview(i); renderRows(); updateBar();
+    } catch (e) { $('rmm' + i).textContent = 'Remove failed: ' + e.message; }
+  };
+}
+}
+</script>
+</body>
+</html>
