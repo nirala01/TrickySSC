@@ -37,7 +37,7 @@
   .st{font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;white-space:nowrap}
   .st.todo{background:var(--chip);color:var(--muted)} .st.run{background:#dbeafe;color:#1d4ed8}
   .st.done{background:var(--ok-bg);color:var(--ok)} .st.part{background:var(--warn-bg);color:var(--warn)} .st.fail{background:var(--bad-bg);color:var(--bad)}
-  .st.skip{background:var(--chip);color:var(--muted)}
+  .st.skip{background:var(--chip);color:var(--muted)} .st.skipped{background:#fff;color:var(--muted);border:1px dashed var(--line)}
   .barwrap{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0}
   .bar{height:100%;width:0;background:var(--accent);transition:width .3s}
   .log{font:12px/1.5 ui-monospace,Consolas,monospace;background:#0b1220;color:#cbd5e1;border-radius:8px;padding:10px;max-height:220px;overflow:auto;white-space:pre-wrap}
@@ -132,8 +132,8 @@
     <div class="barwrap"><div class="bar" id="bar"></div></div>
     <div id="chips"></div>
     <div style="overflow:auto;margin-top:10px">
-      <table><thead><tr><th>Test</th><th>Qs</th><th>Status</th><th>Easy</th><th>Moderate</th><th>Hard</th><th>Result</th><th></th></tr></thead>
-      <tbody id="rows"><tr><td colspan="8" style="color:var(--muted);text-align:center;padding:24px">Load tests to begin.</td></tr></tbody></table>
+      <table><thead><tr><th>Test</th><th>Qs</th><th>Status</th><th>Easy</th><th>Moderate</th><th>Hard</th><th>Result</th><th></th><th title="Ticked tests are left out of Mark and Undo">Skip</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="9" style="color:var(--muted);text-align:center;padding:24px">Load tests to begin.</td></tr></tbody></table>
     </div>
   </div>
 
@@ -263,6 +263,10 @@ function showUsage() { $('usage').textContent = USAGE.calls ? `${USAGE.calls} ca
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const capUsd = () => Math.max(0, Number($('cap').value) || 0);
+/* TSSC-ENRICH-SKIP: tests ticked "Skip" are left out of Mark and Undo; remembered in this browser */
+const SKIP = new Set((() => { try { return JSON.parse(store.get('skip') || '[]'); } catch (e) { return []; } })());
+const saveSkip = () => store.set('skip', JSON.stringify([...SKIP]));
+const isSkip = j => SKIP.has(j.p.statsKey);
 
 /* ───────────── Firebase ───────────── */
 firebase.initializeApp(firebaseConfig); db = firebase.firestore(); auth = firebase.auth();
@@ -347,25 +351,30 @@ function setButtons() { const any = groups.some(g => g.sel); $('start').disabled
 $('selAll').onclick = () => { groups.forEach(g => g.sel = true); renderGroups(); buildJobs(); };
 $('selNone').onclick = () => { groups.forEach(g => g.sel = false); renderGroups(); buildJobs(); };
 function buildJobs() {
-  jobs = []; groups.filter(g => g.sel).forEach(g => g.units.forEach(p => jobs.push({ p, status: 'todo', cnt: { easy: 0, moderate: 0, hard: 0 }, total: 0, note: '', rows: [] })));
+  jobs = []; groups.filter(g => g.sel).forEach(g => g.units.forEach(p => jobs.push({ p, status: SKIP.has(p.statsKey) ? 'skipped' : 'todo', cnt: { easy: 0, moderate: 0, hard: 0 }, total: 0, note: '', rows: [] })));
   renderRows(); showEstimate(); updateBar();
 }
 function showEstimate() {
-  const nQ = jobs.reduce((a, j) => a + (j.p.n || 100), 0); if (!nQ) { $('estMsg').textContent = ''; return; }
+  const live = jobs.filter(j => !isSkip(j)), nQ = live.reduce((a, j) => a + (j.p.n || 100), 0); if (!nQ) { $('estMsg').textContent = jobs.length ? 'All selected tests are ticked Skip.' : ''; return; }
   const t = estTokens(nQ);
-  $('estMsg').textContent = `${jobs.length} tests · ${nQ} questions · at most about $${cost($('model').value, t.input, t.output).toFixed(2)} with this model (less where students' results are used)`;
+  $('estMsg').textContent = `${live.length} tests${jobs.length > live.length ? ' (' + (jobs.length - live.length) + ' skipped)' : ''} · ${nQ} questions · at most about $${cost($('model').value, t.input, t.output).toFixed(2)} with this model (less where students' results are used)`;
 }
 function label(p) {
   if (p.kind === 'mock') return p.title || `${p.exam} ${p.tier} mock ${p.num}`;
   return `${p.year} · ${isT2(p.tier) ? 'T2' : 'T1'} · ${p.heldOn || ''} · ${p.shift || ''}`.replace(/( · )+$/, '');
 }
-const ST_TEXT = { todo: 'Waiting', run: 'Working…', done: 'Done', part: 'Check', fail: 'Failed', skip: 'Nothing to mark' };
+const ST_TEXT = { skipped: 'Skipped', todo: 'Waiting', run: 'Working…', done: 'Done', part: 'Check', fail: 'Failed', skip: 'Nothing to mark' };
 function renderRows() {
-  if (!jobs.length) { $('rows').innerHTML = '<tr><td colspan="8" style="color:var(--muted);text-align:center;padding:24px">Select one or more groups.</td></tr>'; return; }
+  if (!jobs.length) { $('rows').innerHTML = '<tr><td colspan="9" style="color:var(--muted);text-align:center;padding:24px">Select one or more groups.</td></tr>'; return; }
   $('rows').innerHTML = jobs.map((j, i) => `<tr id="jr${i}"><td>${esc(label(j.p))}<br><small style="color:var(--muted)">${esc(j.p.en || j.p.hi || '')}${j.p.en && j.p.hi ? ' + HI' : ''}</small></td>
     <td>${j.total || j.p.n || ''}</td><td><span class="st ${j.status}">${ST_TEXT[j.status] || j.status}</span></td>
     <td>${j.cnt.easy || ''}</td><td>${j.cnt.moderate || ''}</td><td>${j.cnt.hard || ''}</td><td style="font-size:12px;color:var(--muted)">${esc(j.note)}</td>
-    <td>${j.status !== 'run' ? `<button class="ghost sm" data-rev="${i}">${j.rows.length ? 'Review' : 'Review saved'}</button>` : ''}</td></tr>`).join('');
+    <td>${j.status !== 'run' ? `<button class="ghost sm" data-rev="${i}">${j.rows.length ? 'Review' : 'Review saved'}</button>` : ''}</td>
+    <td style="text-align:center"><input type="checkbox" data-skip="${i}" ${isSkip(j) ? 'checked' : ''} title="Leave this test out of Mark and Undo"></td></tr>`).join('');
+  $('rows').querySelectorAll('[data-skip]').forEach(cb => cb.onchange = () => { const j = jobs[+cb.dataset.skip];
+    if (cb.checked) SKIP.add(j.p.statsKey); else SKIP.delete(j.p.statsKey); saveSkip();
+    if (j.status !== 'run') j.status = cb.checked ? 'skipped' : (j.status === 'skipped' ? 'todo' : j.status);
+    renderRows(); updateBar(); showEstimate(); });
   $('rows').querySelectorAll('[data-rev]').forEach(b => b.onclick = () => { const i = +b.dataset.rev; jobs[i].rows.length ? toggleReview(i) : loadSaved(i); });
 }
 
@@ -472,17 +481,18 @@ async function markUnit(j, signal) {
 async function worker(queue, signal) {
   while (queue.length && !stopFlag) {
     const j = queue.shift();
+    if (isSkip(j)) { j.status = 'skipped'; renderRows(); updateBar(); continue; }
     try { await markUnit(j, signal); log(`${label(j.p)}: ${j.note || j.status}`, j.status === 'fail' ? 'e' : j.status === 'part' ? 'w' : 'o'); }
     catch (e) { if (e.name === 'AbortError') { j.status = 'todo'; renderRows(); return; } j.status = 'fail'; j.note = e.message; log(`${label(j.p)}: ${e.message}`, 'e'); }
     renderRows(); updateBar();
   }
 }
 function updateBar() {
-  const done = jobs.filter(j => !['todo', 'run'].includes(j.status)).length;
+  const done = jobs.filter(j => !['todo', 'run'].includes(j.status)).length;   /* 'skipped' counts as done for the bar */
   $('bar').style.width = (jobs.length ? 100 * done / jobs.length : 0) + '%';
   const c = s => jobs.filter(j => j.status === s).length; const t = { easy: 0, moderate: 0, hard: 0 }; jobs.forEach(j => LEVELS.forEach(l => t[l] += j.cnt[l]));
   const all = t.easy + t.moderate + t.hard, pc = n => all ? ' (' + Math.round(100 * n / all) + '%)' : '';
-  $('chips').innerHTML = jobs.length ? `<span class="chip">${done} / ${jobs.length} tests</span><span class="chip ok">${c('done')} done</span><span class="chip warn">${c('part')} to check</span><span class="chip">${c('skip')} nothing to mark</span><span class="chip bad">${c('fail')} failed</span>` +
+  $('chips').innerHTML = jobs.length ? `<span class="chip">${done} / ${jobs.length} tests</span><span class="chip ok">${c('done')} done</span><span class="chip warn">${c('part')} to check</span><span class="chip">${c('skip')} nothing to mark</span>${c('skipped') ? `<span class="chip">${c('skipped')} skipped</span>` : ''}<span class="chip bad">${c('fail')} failed</span>` +
     (all ? `<span class="chip ok">Easy ${t.easy}${pc(t.easy)}</span><span class="chip warn">Moderate ${t.moderate}${pc(t.moderate)}</span><span class="chip bad">Hard ${t.hard}${pc(t.hard)}</span>` : '') : '';
 }
 function setRunning(on, msg) { running = on; $('stop').disabled = !on; setButtons(); $('runMsg').textContent = msg || ''; }
@@ -490,7 +500,8 @@ $('start').onclick = async () => {
   if (!jobs.length) return;
   if (!$('apiKey').value.trim()) { $('runMsg').textContent = 'Add the API key first.'; return; }
   stopFlag = false; abort = new AbortController();
-  const queue = jobs.filter(j => ['todo', 'fail', 'part'].includes(j.status)); queue.forEach(j => j.status = 'todo');
+  const queue = jobs.filter(j => !isSkip(j) && ['todo', 'fail', 'part'].includes(j.status)); queue.forEach(j => j.status = 'todo');
+  if (!queue.length) { $('runMsg').textContent = 'Nothing to mark — every selected test is done or ticked Skip.'; return; }
   setRunning(true, `Marking ${queue.length} tests… keep this tab open.`);
   log(`Start: ${queue.length} tests, model ${$('model').value}${$('dry').checked ? ', DRY RUN' : ''}`);
   await Promise.all(Array.from({ length: Number($('parallel').value) }, () => worker(queue, abort.signal)));
@@ -501,10 +512,11 @@ $('stop').onclick = () => { stopFlag = true; if (abort) abort.abort(); };
 /* ───────────── undo ───────────── */
 $('undo').onclick = async () => {
   if (!jobs.length || running) return;
-  if ($('undo').dataset.arm !== '1') { $('undo').dataset.arm = '1'; $('undo').textContent = `Press again to undo ${jobs.length} tests`; setTimeout(() => { $('undo').dataset.arm = ''; $('undo').textContent = 'Undo on selected tests'; }, 6000); return; }
+  if ($('undo').dataset.arm !== '1') { $('undo').dataset.arm = '1'; $('undo').textContent = `Press again to undo ${jobs.filter(j => !isSkip(j)).length} tests (skipped ones untouched)`; setTimeout(() => { $('undo').dataset.arm = ''; $('undo').textContent = 'Undo on selected tests'; }, 6000); return; }
   $('undo').dataset.arm = ''; $('undo').textContent = 'Undo on selected tests';
   setRunning(true, 'Putting the old values back…'); let total = 0;
   for (const j of jobs) {
+    if (isSkip(j)) continue;
     try {
       const docs = (await fetchQs(j.p.en, j.p, 'en')).concat(await fetchQs(j.p.hi, j.p, 'hi')).filter(q => q.difficultySrc);
       const writes = docs.map(q => [q.id, { difficulty: (q.difficultyPrev == null || q.difficultyPrev === '') ? FV.delete() : q.difficultyPrev,
@@ -534,7 +546,7 @@ function toggleReview(i) {
   const old = document.getElementById('rv' + i); if (old) { old.remove(); return; }
   const j = jobs[i]; const tr = document.createElement('tr'); tr.id = 'rv' + i; tr.className = 'review';
   const subs = [...new Set(j.rows.map(r => r.it.subj))];
-  tr.innerHTML = `<td colspan="8"><div style="margin-bottom:6px">
+  tr.innerHTML = `<td colspan="9"><div style="margin-bottom:6px">
     <select id="fs${i}" class="lv"><option value="">All subjects</option>${subs.map(s => `<option>${esc(s)}</option>`).join('')}</select>
     <select id="fl${i}" class="lv"><option value="">All levels</option><option>easy</option><option>moderate</option><option>hard</option><option value="-">no level</option></select>
     <button class="ghost sm" id="save${i}" style="margin-left:10px">Save changes to Firebase</button> <span class="hint" id="sm${i}"></span></div>
