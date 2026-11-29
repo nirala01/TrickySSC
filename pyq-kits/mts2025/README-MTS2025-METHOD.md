@@ -42,6 +42,12 @@ pyq-kits/mts2025/ to main. End the reply with the ready-to-copy prompt for the n
   are the watermark. Each option appears twice (EN/HI columns) — take the four distinct xrefs in A-D order.
 - The Testbook PDF can reuse a WRONG image (04 Feb S3: Q7 batsman chart = Q6's vehicle chart). Then rebuild the chart
   with the values the solution/question fix and our own values for the rest, keep the key, and report it.
+- When the PDF is read through Claude in Chrome (the shell cannot fetch cdn.testbook.com): in the PDF tab use pdf.js
+  (`getOperatorList()` → `paintImageXObject` names → `page.objs.get(name).bitmap`), draw each picture on a canvas, threshold at
+  185, pack to 1 bit per pixel, deflate (`CompressionStream`), base64, put the string in a `<pre>` and read it with
+  get_page_text (~5 KB for 12 pictures). Save the PNGs in pNN/raw/ and use FIGSRC ('png', 'raw/qNN_stem.png', [4 option pngs]
+  or None); keep raw/ in the example folder. Look at the charts in a screenshot of the canvases to read their values.
+- Double bar graph: FIGSRC ('bar2', [(label, v1, v2)...], ylabel, (name1, name2)) — white + grey bars with a legend.
 - docx: title `SSC MTS 2025 – DD Mon 2026 – Shift n – Figures`, then `Q.N`, `[figure]`, picture, `Figure 1..4` + picture.
 
 ## Per paper (folder pNN with data.py, sol_en.py, hi.py, src.pdf if figures)
@@ -81,3 +87,9 @@ pyq-kits/mts2025/ to main. End the reply with the ready-to-copy prompt for the n
   classed as a transfer payment in many texts — Ashish to confirm or revert); Q86–90 passage from the PDF; bare-expression
   stems Q1–3, Q15–18 given “Find the value of the following expression.” All 90 keys agreed (own solving, GitHub key, PDF key).
 - controls.py: the three anchors tied to the 04 Feb paper (Q77 “English”/“passive”, Q10 option A digit 1) now pick a fitting row.
+- 05 Feb 2026 Shift 2 — built 2026-11-28 (figures: Q1 pie and Q2 double bar redrawn; Q19, Q20 geometry and Q32, Q33 figure
+  analogies as PDF rasters pulled through Claude in Chrome). Fixes: Q1 and Q2 charts from the PDF pictures (A 20/B 15/C 5/D 25/E 35;
+  P 100/200, Q 80/120, R 120/150, S 30/100, T 50/100) — the GitHub solution tables differ, same answers; Q18 mixed fractions
+  restored; Q12, Q13 ₹ added; Q34 “Addictim” → “Addiction”; Q68 the PDF prints options B and D both as “Acquaintance” — B kept as
+  “Aquaintance” (GitHub data); Q85 “$1” → “S1”; opening quotes in Q48, Q50, Q51, Q57; Q86–90 passage from the PDF.
+  All 90 keys agreed (own solving, GitHub key, PDF key).

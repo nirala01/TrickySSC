@@ -4,6 +4,9 @@ data.FIGSRC per figure question:
   ('pie_pct', [(label, %)...], title)   our own clean pie, labels "S1 22%"
   ('pie_deg', [(label, deg)...], title) our own clean pie, labels "A 72°"
   ('bar', [(label, value)...], title)   our own clean bar graph, value on each bar
+  ('bar2', [(label, v1, v2)...], ylabel, (name1, name2))  our own clean double-bar graph (white + grey bars, legend)
+  ('png', 'raw/qNN_stem.png', [4 option png paths] or None)  black/white raster already pulled from the Testbook PDF
+                                                (read through Claude in Chrome when the shell cannot fetch the PDF)
   ('pdf', stem_xref, [4 option xrefs] or None)  raster from <paperdir>/src.pdf (Testbook PDF), thresholded to pure
                                                 black/white so the faint watermark digits vanish; native size, never upscaled
 docx grammar (PROMPT-2): title "SSC MTS <year> – DD Mon YYYY – Shift n – Figures", then per question
@@ -51,6 +54,26 @@ def bar(items, ylab, fn):
     fig.savefig(fn, bbox_inches='tight', pad_inches=0.08, facecolor='white'); plt.close(fig)
 
 
+def bar2(items, ylab, names, fn):
+    import numpy as np
+    fig, ax = plt.subplots(figsize=(max(5.0, 1.05 * len(items) + 1.5), 3.6), dpi=110)
+    x = np.arange(len(items)); w = 0.34
+    for off, idx, col, nm in ((-w / 2, 1, 'white', names[0]), (w / 2, 2, '0.6', names[1])):
+        vs = [it[idx] for it in items]
+        b = ax.bar(x + off, vs, w, color=col, edgecolor='black', linewidth=1.2, label=nm)
+        for r, v in zip(b, vs):
+            ax.text(r.get_x() + r.get_width() / 2, v, f'{v}', ha='center', va='bottom', fontsize=9)
+    ax.set_xticks(x); ax.set_xticklabels([it[0] for it in items])
+    ax.set_ylabel(ylab, fontsize=10); ax.set_ylim(0, max(max(it[1], it[2]) for it in items) * 1.2)
+    ax.spines['top'].set_visible(False); ax.spines['right'].set_visible(False)
+    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.12), ncol=2, frameon=False, fontsize=10)
+    fig.savefig(fn, bbox_inches='tight', pad_inches=0.08, facecolor='white'); plt.close(fig)
+
+
+def copy_png(src, fn):
+    Image.open(src).convert('1').save(fn)
+
+
 def raster(doc, xref, fn):
     info = doc.extract_image(xref)
     im = Image.open(io.BytesIO(info['image'])).convert('L')
@@ -68,6 +91,11 @@ def main():
         if kind == 'pie_pct': pie(src[1], '%', stem)
         elif kind == 'pie_deg': pie(src[1], '°', stem)
         elif kind == 'bar': bar(src[1], src[2], stem)
+        elif kind == 'bar2': bar2(src[1], src[2], src[3], stem)
+        elif kind == 'png':
+            copy_png(os.path.join(pdir, src[1]), stem)
+            for i, x in enumerate(src[2] or []):
+                fn = os.path.join(fdir, f'q{n:02d}_opt{i + 1}.png'); copy_png(os.path.join(pdir, x), fn); opts.append(fn)
         elif kind == 'pdf':
             if pdf is None:
                 import pymupdf
