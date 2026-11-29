@@ -25,6 +25,27 @@
 .cw-mode{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.92rem;padding:0.55rem 1.1rem;border-radius:100px;border:1.5px solid #CBD5E1;background:#fff;color:#64748B;cursor:pointer;transition:all .15s;}
 .cw-mode.on{border-color:#FF6B00;background:#FFF3E9;color:#C2410C;box-shadow:0 3px 10px rgba(255,107,0,0.18);}
 
+/* TSSC-PRACTICE-V1 (2026-11-29): untimed practice looks and behaves differently from a mock.
+   A "View Solution" button under the options shows right / wrong (correct option green) with the full
+   solution and then locks that question. Timed tests are untouched. */
+#pracChip{display:none;align-items:center;gap:10px;padding:6px 14px;border-radius:999px;background:#ECFDF5;border:1.5px solid #6EE7B7;color:#065F46;font-weight:700;font-size:13px;white-space:nowrap;}
+#pracChip .pc-r{color:#15803D;} #pracChip .pc-w{color:#DC2626;}
+#pracBar{display:none;margin-top:12px;}
+#pracViewBtn{width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid #10B981;background:#ECFDF5;color:#047857;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;}
+#pracViewBtn:hover{background:#D1FAE5;}
+#pracHint{font-size:12px;color:#64748B;text-align:center;margin-top:6px;font-weight:500;}
+#pracSol{margin-top:4px;}
+body.tssc-practice .option.pr-lock{cursor:default;}
+body.tssc-practice .option.pr-c{border-color:#22C55E;background:#F0FDF4;box-shadow:none;}
+body.tssc-practice .option.pr-c .opt-label{background:#22C55E;color:#fff;border-color:#22C55E;}
+body.tssc-practice .option.pr-w{border-color:#EF4444;background:#FEF2F2;box-shadow:none;}
+body.tssc-practice .option.pr-w .opt-label{background:#EF4444;color:#fff;border-color:#EF4444;}
+body.tssc-practice .topbar{border-bottom:3px solid #10B981;}
+body.tssc-practice .dot.pr-right{background:#22C55E;border-color:#22C55E;color:#fff;}
+body.tssc-practice .dot.pr-wrong{background:#EF4444;border-color:#EF4444;color:#fff;}
+body.tssc-practice .dot.pr-skip{background:#E2E8F0;border-color:#94A3B8;color:#334155;}
+body.tssc-practice .dot.pr-right.current,body.tssc-practice .dot.pr-wrong.current,body.tssc-practice .dot.pr-skip.current{box-shadow:0 0 0 2px rgba(255,107,0,0.55);}
+@media(max-width:640px){#pracChip{font-size:11.5px;padding:5px 10px;gap:7px;} #pracChip .pc-t{display:none;} #pracBar,#pracSol{padding:0 12px;}}
 </style>
 <style id="cw-frac-style">
 /* TrickySSC — stacked (vertical) fractions for algebraic/parenthesised a/b */
@@ -1274,6 +1295,7 @@
           </div>
         </div>
         <button class="pause-btn" id="pauseBtn" onclick="togglePause()">&#9208; Pause</button>
+        <div id="pracChip"><span>&#129496; <span class="pc-t">Practice mode</span></span><span class="pc-r">&#10003; <b id="pracRight">0</b></span><span class="pc-w">&#10005; <b id="pracWrong">0</b></span></div>
       </div>
       <div class="topbar-right">
         <button id="gridToggleBtn" onclick="openDrawer()">&#9776; Questions</button>
@@ -1303,6 +1325,8 @@
             </div>
           </div>
           <div id="options" class="options-wrap"></div>
+          <div id="pracBar"><button type="button" id="pracViewBtn" onclick="pracViewSolution()">&#128161; View Solution</button><div id="pracHint">Check your answer and read the solution. After this the answer cannot be changed.</div></div>
+          <div id="pracSol"></div>
           <div style="text-align:right;margin-top:4px;">
             <button class="report-link" id="reportBtn" onclick="openReport()">&#9888; Report a problem with this question</button>
           </div>
@@ -1891,11 +1915,11 @@ window.__tsscResumeAdapter={
   id:()=>location.pathname+'|'+(_reportTestId||''),
   count:()=>questions.length,
   busy:()=>!!isSubmitting,
-  snap:()=>({a:answers,m:markedForReview,q:currentQ,qt:_qtime,tm:!!CW.timed,tl:timeLeft}),
+  snap:()=>({a:answers,m:markedForReview,q:currentQ,qt:_qtime,tm:!!CW.timed,tl:timeLeft,ps:pracSeen}),
   restore:(s)=>{
     if(!currentUser) return false;
     const put=()=>{
-      answers=Object.assign({},s.a||{}); markedForReview=Object.assign({},s.m||{});
+      answers=Object.assign({},s.a||{}); markedForReview=Object.assign({},s.m||{}); pracSeen=Object.assign({},s.ps||{});
       currentQ=Math.min(Math.max(0,parseInt(s.q,10)||0),questions.length-1);
     };
     window.cwSetTimed(!!s.tm);
@@ -1912,6 +1936,51 @@ let authReady=false;          // true once onAuthStateChanged has fired at least
 let exam='ssc-cgl',year='',mockMeta=null,_reportTestId='';
 const CW={lv:null,tn:null,lang:'en',timed:false,mins:15};
 const cwEl=()=>document.getElementById('cwPlayer');
+/* ── TSSC-PRACTICE-V1: untimed practice mode ── */
+let pracSeen={};   // question index -> true once View Solution was tapped (answer locked)
+function pracOn(){ return !CW.timed && !REVIEW_ID; }
+window.pracViewSolution=function(){ if(!pracOn()||isSubmitting||!questions.length) return; pracSeen[currentQ]=true; renderQ();
+  try{ const b=document.getElementById('pracSol'); if(b&&b.firstElementChild) b.firstElementChild.scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(_){} };
+function pracStatus(i){ const q=questions[i]||{}, a=answers[i]; return !a?'skip':(a===q.correct?'right':'wrong'); }
+function pracPaintQ(){
+  const on=pracOn(), bar=document.getElementById('pracBar'), box=document.getElementById('pracSol');
+  if(!bar||!box) return;
+  if(!on){ bar.style.display='none'; box.innerHTML=''; return; }
+  const seen=!!pracSeen[currentQ], q=questions[currentQ];
+  bar.style.display=seen?'none':'block';
+  if(!seen){ box.innerHTML=''; return; }
+  const a=answers[currentQ];
+  document.querySelectorAll('#options .option').forEach(function(el,k){
+    const o=['A','B','C','D'][k]; el.classList.remove('selected'); el.classList.add('pr-lock');
+    if(o===q.correct) el.classList.add('pr-c'); else if(o===a) el.classList.add('pr-w');
+  });
+  const t=document.createElement('div'); t.innerHTML=buildReviewItem(q,currentQ).html;
+  box.innerHTML='';
+  t.querySelectorAll('.verdict,.sol-panel').forEach(function(n){ box.appendChild(n); });
+  if(!box.querySelector('.sol-panel')){ const d=document.createElement('div'); d.style.cssText='font-size:13px;color:#64748B;margin-top:10px;'; d.textContent='The correct answer is option '+(q.correct||'')+'. A written solution is not available for this question.'; box.appendChild(d); }
+  try{ mathDress(box); }catch(_){}
+  const cb=document.getElementById('clearBtn'); if(cb) cb.disabled=true;
+}
+function pracPaint(){
+  const on=pracOn();
+  document.body.classList.toggle('tssc-practice', on && document.getElementById('testScreen').style.display!=='none' && cwEl().style.display!=='none');
+  const chip=document.getElementById('pracChip'); if(chip) chip.style.display=on?'inline-flex':'none';
+  const nb=document.getElementById('nextBtn'); if(nb) nb.innerHTML=on?'Next &rarr;':'Save &amp; Next &rarr;';
+  if(!on) return;
+  let r=0,w=0,k=0;
+  const paint=function(d,i){ if(!d||!pracSeen[i]) return; const s=pracStatus(i); d.classList.remove('answered','marked','ans','skipped'); d.classList.add('pr-'+s); };
+  questions.forEach(function(_,i){ if(pracSeen[i]){ const s=pracStatus(i); if(s==='right')r++; else if(s==='wrong')w++; else k++; } paint(document.getElementById('dot'+i),i); });
+  document.querySelectorAll('#drawerGrid .dot').forEach(function(d){ const i=parseInt(d.textContent,10)-1; if(i>=0) paint(d,i); });
+  const er=document.getElementById('pracRight'), ew=document.getElementById('pracWrong'); if(er) er.textContent=r; if(ew) ew.textContent=w;
+  const sel=Object.keys(answers).filter(function(i){ return !pracSeen[i]; }).length;
+  const row=function(dot,label,n){ return '<div class="legend-item"><div class="legend-dot" style="'+dot+'"></div>'+label+(n===null?'':'<b style="margin-left:auto;color:#0F172A;">'+n+'</b>')+'</div>'; };
+  const lg=row('background:#22C55E;','Correct',r)+row('background:#EF4444;','Wrong',w)
+    +row('background:#E2E8F0;border:1.5px solid #94A3B8;','Solution seen, not answered',k)
+    +row('background:#fff;border:1.5px solid #22C55E;','Chosen, not checked yet',sel)
+    +row('background:#EEF2FF;border:1.5px solid #6366F1;','Marked for Review',null)
+    +row('background:#FFF3E8;border:2px solid #FF6B00;','Current',null);
+  document.querySelectorAll('.legend').forEach(function(el){ el.innerHTML=lg; });
+}
 window.cwSetTimed=(t)=>{
   CW.timed=!!t; CW.mins=15;
   const bT=document.getElementById('cwModeTimed'), bF=document.getElementById('cwModeFree');
@@ -1952,7 +2021,7 @@ window.launch=async(timed)=>{
   }
 
   questions=src.map(q=>({...q}));
-  answers={}; markedForReview={}; currentQ=0; curTS=0; isSubmitting=false; paused=false;
+  answers={}; markedForReview={}; pracSeen={}; currentQ=0; curTS=0; isSubmitting=false; paused=false;
   sections=[{name:'',label:(cMeta?cMeta.name:'Chapter Test'),from:0,to:Math.max(0,questions.length-1)}];
   _reportTestId=(CHID||'chapter')+'_L'+lv+'_T'+tn+(useLang==='hi'?'_hi':'_en');
   if(window.cwResetRating) window.cwResetRating();
@@ -1983,7 +2052,9 @@ function cwFillInstr(){
       +'<li>You can submit early anytime with the <strong>Submit Test</strong> button.</li>'
       +'<li>Use <strong>&#9208; Pause</strong> to pause the clock and hide the questions.</li>'
     : '<li>This is an <strong>untimed</strong> practice test &mdash; take as long as you need.</li>'
-      +'<li>Submit whenever you are ready with the <strong>Submit Test</strong> button.</li>';
+      +'<li>Tap an option to choose it (tap again to clear). Tap <strong>View Solution</strong> to see at once whether you are right, with the correct option in green and the full solution.</li>'
+      +'<li>After <strong>View Solution</strong> the answer to that question is locked.</li>'
+      +'<li>Finish whenever you are ready with the <strong>Finish practice</strong> button &mdash; your score is saved as usual.</li>';
 }
 
 /* Chapter tests require an account: attempts, scores and progress are saved
@@ -2073,7 +2144,7 @@ window.beginTest=function(){
 window.cwClose=()=>{
   if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
   paused=false; const po=document.getElementById('pauseOverlay'); if(po)po.style.display='none';
-  cwEl().style.display='none';
+  cwEl().style.display='none'; document.body.classList.remove('tssc-practice');
   document.body.style.overflow=''; document.body.style.position=''; document.body.style.width='';
   // This page has nothing to show behind the player — return to the chapter page.
   cwGoToChapterPage();
@@ -2168,7 +2239,7 @@ async function cwEnterReview(){
 }
 window.cwRetry=()=>{
   if(REVIEW_ID){ const u=new URL(location.href); u.searchParams.delete('review'); location.replace(u.toString()); return; }   /* TSSC-REVIEW-V1: a fresh attempt must save (replace, so the review URL is not left behind Back — TSSC-REVIEWBACK-V1) */
-  answers={}; markedForReview={}; currentQ=0; isSubmitting=false; paused=false; showEnglishQ={};
+  answers={}; markedForReview={}; pracSeen={}; currentQ=0; isSubmitting=false; paused=false; showEnglishQ={};
   if(window.cwResetRating) window.cwResetRating();
   if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
   document.getElementById('resultScreen').style.display='none';
@@ -2181,11 +2252,11 @@ window.cwRetry=()=>{
 
 window.cwConfirmSubmit=()=>{
   if(isSubmitting) return;
-  if(confirm('Submit this test? You cannot change answers after submitting.')) submitTest(false);
+  if(confirm(pracOn()?'Finish this practice test? Your score will be saved.':'Submit this test? You cannot change answers after submitting.')) submitTest(false);
 };
 
 function updateSubmitBtn(){
-  const label='Submit Test \u2713';
+  const label=pracOn()?'Finish practice \u2713':'Submit Test \u2713';   /* TSSC-PRACTICE-V1 */
   const b1=document.getElementById('submitSectionBtn'); if(b1)b1.textContent=label;
   const b2=document.getElementById('sidebarSubmitBtn'); if(b2)b2.textContent=label;
   const note=document.getElementById('sbSubmittedNote'); if(note)note.textContent='';
@@ -2448,6 +2519,7 @@ window.submitTest=async(auto)=>{
     +'</div>';
   try{ const _pb=document.getElementById('cwMockOffer'); if(_pb) _pb.innerHTML=''; if(window.tsscResultPass) window.tsscResultPass({isMock:false,exam:exam,readEnt:cwReadEntitlement}); }catch(e){}   /* TSSC-RESULTPASS-V1: plans moved from under the result to a once-a-day popup */
   document.getElementById('testScreen').style.display='none';
+  document.body.classList.remove('tssc-practice');
   document.getElementById('resultScreen').style.display='block';
   try{ if(!enMapLoaded) await ensureEnglishMap(); }catch(e){}
   try{ const _qk=cwLbKey(CW.lv,CW.tn); window.__tsscQs={key:_qk,fresh:!REVIEW_ID,lbTop:()=>getDocs(query(collection(db,'leaderboards',_qk,'scores'),orderBy('marks','desc'),limit(1))).then(sn=>sn.empty?null:sn.docs[0].data()),get:()=>getDoc(doc(db,'qstats',_qk)).then(sn=>sn.exists()?sn.data():null)}; }catch(e){}   /* TSSC-RVPAGER-V2 */
@@ -2616,10 +2688,12 @@ function renderQ(){_qtTick();
 
   updateGrid();
   updateProgress();
+  try{ pracPaintQ(); pracPaint(); }catch(_){}   /* TSSC-PRACTICE-V1 */
 }
 
-window.selectOpt=o=>{ if(answers[currentQ]===o) delete answers[currentQ]; else answers[currentQ]=o; renderQ(); };   /* TSSC-EXAMUI-V1: tap again to unselect */
-window.clearResponse=()=>{ if(answers[currentQ]!==undefined){ delete answers[currentQ]; } renderQ(); };
+window.selectOpt=o=>{ if(pracOn()&&pracSeen[currentQ]) return;   /* TSSC-PRACTICE-V1: locked after View Solution */
+  if(answers[currentQ]===o) delete answers[currentQ]; else answers[currentQ]=o; renderQ(); };   /* TSSC-EXAMUI-V1: tap again to unselect */
+window.clearResponse=()=>{ if(pracOn()&&pracSeen[currentQ]) return; if(answers[currentQ]!==undefined){ delete answers[currentQ]; } renderQ(); };
 window.nextQ=()=>{const ts=sections[curTS];const lim=ts?ts.to:questions.length-1;if(currentQ<lim){currentQ++;renderQ();}};
 window.prevQ=()=>{const ts=sections[curTS];const lo=ts?ts.from:0;if(currentQ>lo){currentQ--;renderQ();}};
 window.goQ=i=>{if(!inActiveTS(i))return;currentQ=i;renderQ();};
