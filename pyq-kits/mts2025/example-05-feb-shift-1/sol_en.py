@@ -573,36 +573,36 @@ E = {
       'a once-in-a-lifetime': 'is the right form. Correct.',
       'No improvement required': 'is wrong — ‘once-in-the-lifetime’ is not the idiom.'},
      r"A once (w-sound), a one-time, a university."),
-86: (r"""-> The passage presents Wollstonecraft as a writer on women’s rights.
--> She directly challenged the idea that women are naturally weak and inferior.""",
+86: (r"""-> The passage calls her a prolific feminist critic and philosopher whose work critiques the position of women under patriarchy.
+-> It says she rejects the conventional approach that categorised women as naturally weak and inferior to men.""",
      {'She wrote extensively about women’s rights and directly challenged the notion that women were naturally weak and inferior': 'matches the passage. Correct.',
       'She focused only on her own experiences, without addressing the larger social issues affecting women and their treatment as mere property': 'is wrong — she addressed social issues.',
       'She argued that women should stay within domestic roles and avoid intellectual pursuits': 'is the opposite of her view.',
       'She believed women did not need education and supported traditional gender expectations': 'is the opposite of her view.'},
      r"Foundational = she challenged ‘women are inferior’."),
-87: (r"""-> In A Vindication of the Rights of Woman, Wollstonecraft argues that women must be educated.
--> Education lets women take an active and equal part in society and challenge male domination.""",
+87: (r"""-> The passage says she ‘stressed the importance of education for women’.
+-> She sees education as the only means to enable women to participate in society; lack of it keeps them in a secondary position.""",
      {'Women ought to recognise their inferior position as a natural obligation and therefore should not dispute the current social order.': 'is the opposite of her argument.',
       'Women’s education is a necessity for their active and equal participation in society, thus overthrowing the male-dominated social structure.': 'matches the passage. Correct.',
       'Women are by nature fit for the house and should not engage in the intellect, as the quest for knowledge would disturb the social order.': 'is the view she attacked.',
       'The advancement of society is dependent on the confinement of women to domestic roles and the maintenance of the male-dominated structure.': 'is the opposite of her argument.'},
      r"Central argument = education for women."),
-88: (r"""-> The passage says her reputation suffered after her death.
--> This happened when details of her private life, including her love affairs, became public.""",
-     {'Her writings were viewed as too radical and were seen as a challenge to established religious beliefs.': 'is not the reason given.',
+88: (r"""-> After she died in childbirth, Godwin wrote a memoir that discussed her love affairs with Henry Fuseli and Gilbert Imlay.
+-> The passage says this ‘made Wollstonecraft’s private life public and brought disgrace to her’.""",
+     {'Her writings were viewed as too radical and were seen as a challenge to established religious beliefs.': 'is not the reason given in the passage.',
       'She openly rejected motherhood and family life in her published works.': 'is not in the passage.',
       'Details of her personal life, including her love affairs, became public.': 'matches the passage. Correct.',
       'She advocated Marxist-feminist ideas, which were not widely accepted during her era.': 'is wrong — Marxist feminism came later.'},
      r"Criticism after death = private life made public."),
-89: (r"""-> The passage contrasts Wollstonecraft with Marxist feminists.
--> She stressed the role of motherhood in the development of society, which Marxist feminists did not consider.""",
+89: (r"""-> The last sentence says women play a crucial role in shaping a society by bringing up children — this was her idea.
+-> The passage adds that this idea was ‘downrightly rejected by the Marxist-feminist thinkers’.""",
      {'She limited her examination to economic equality, neglecting the cultural and social side of gender discrimination': 'is wrong — economics was the Marxist focus.',
       'She maintained that class struggle was a more important factor than gender equity in the pursuit of social justice': 'is the Marxist view, not hers.',
       'She regarded patriarchy as an illusion and considered women to be instinctively suited for the home': 'is the opposite of her view.',
       'She highlighted the importance of motherhood in society’s development, which wasn’t considered by Marxist feminists': 'matches the passage. Correct.'},
      r"Her difference = motherhood’s role in society."),
-90: (r"""-> According to the passage, patriarchy made women see their subordination as a moral duty.
--> Wollstonecraft believed education would help women understand and challenge this position.""",
+90: (r"""-> The passage says her writings discuss how women ‘accept their subjugation and accept slavery as a duty’.
+-> Her answer is education, the only means for women to leave their secondary position and take part in society.""",
      {'Women’s subordination is seen as a moral duty, but through education, they can be made to understand and contest their position.': 'matches the passage. Correct.',
       'Women are naturally inferior and should be limited to domestic responsibilities, which include taking care of their family': 'is the view she rejected.',
       'Gender inequality is so entrenched that it cannot be addressed through social reform; that’s why people should accept the patriarchal setup without any protest': 'is the opposite of her view.',

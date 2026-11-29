@@ -73,3 +73,11 @@ pyq-kits/mts2025/ to main. End the reply with the ready-to-copy prompt for the n
   Q61 "total decentralisation" → "total denationalisation"; Q69 option D "volatility" → "volatelity" (the misspelt
   underlined word); Q70 option D "Ignoreamus" → "Ignoramus" (two misspelt options); Q86–90 passage from the PDF;
   bare-expression stems Q1–3, Q18 given "Find the value of the following expression." All 90 keys agreed when solved.
+- 05 Feb 2026 Shift 1 — built 2026-11-29 (no figures). The PDF was read through Claude in Chrome (open the SHIFTS.md link in a
+  tab, `fetch(location.href)` → pdf.js `getTextContent()`), which also gives all 90 keys to compare. Fixes: Q3 fourth option
+  “130” from the PDF (GitHub data had 3 options); Q33 cut stem completed (WSR280 : ? :: ACZ120 : ZAW480 :: YXV310 : XVS670);
+  Q4 stem reordered; Q34 “Daintly” → “Dainty”; Q40 “acodemic” → “academic”; Q50 opening quote; Q81 “antisocial factors” →
+  “antisocial elements”; Q56 option B “Interest of National debt” → “Salaries of government employees” (the original is also
+  classed as a transfer payment in many texts — Ashish to confirm or revert); Q86–90 passage from the PDF; bare-expression
+  stems Q1–3, Q15–18 given “Find the value of the following expression.” All 90 keys agreed (own solving, GitHub key, PDF key).
+- controls.py: the three anchors tied to the 04 Feb paper (Q77 “English”/“passive”, Q10 option A digit 1) now pick a fitting row.

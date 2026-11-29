@@ -24,9 +24,18 @@ SI = ('A part of the following sentence is underlined. Choose the option which c
 STMT = 'Which of the following statements is correct regarding '
 
 PASSAGE = (86, 90)
-PASSAGE_TEXT = 'PENDING-PDF'   # Mary Wollstonecraft passage — to be typed from the Testbook PDF
+PASSAGE_TEXT = ("Mary Wollstonecraft was a prolific feminist critic and philosopher who achieved prominence with the publication of "
+                "A Vindication of the Rights of Women in 1792. When Wollstonecraft died in childbirth, Godwin wrote a memoir that discusses "
+                "her love affairs with Henry Fuseli and Gilbert Imlay, which made Wollstonecraft’s private life public and brought disgrace "
+                "to her.[BR]Wollstonecraft’s work critiques the position of women in a patriarchal set-up, which is highly misogynistic in "
+                "nature. Her writings serve as an example of a proto-feminist approach, which tends to discuss how women accept their "
+                "subjugation and accept slavery as a duty. Wollstonecraft stressed the importance of education for women. In A Vindication "
+                "of the Rights of Women, Wollstonecraft rejects the conventional approach, which categorised women as naturally weak and "
+                "inferior to men. She sees education as the only means to enable women to participate in society and believes that the lack "
+                "of education keeps women in a secondary position. Her idea, that women play a crucial role in shaping a society through "
+                "their participation in bringing up children, was downrightly rejected by the Marxist-feminist thinkers.")
 
-Q3_D = 'PENDING-PDF'           # source has only 3 options; 4th from the Testbook PDF
+Q3_D = '130'                   # missing in the GitHub data; from the Testbook PDF
 
 T = {
  1: (EXPR + '\\( 76 \\times 2 - (33 + 15) + 58 - 49 + 27 = ? \\)', ['140', '142', '144', '146']),
@@ -236,10 +245,10 @@ CHAPTER = {
 
 # corrections made to the source (reported in the delivery note)
 FIXES = [
-    'Q3: the GitHub data has only three options — fourth option taken from the Testbook PDF',
-    'Q33: source stem was cut off — completed from the source’s worked solution (WSR280 : ? :: ACZ120 : ZAW480 :: YXV310 : XVS670; letters −1, −2, −3 and number +360 → VQO640, key D kept)',
+    'Q3: the GitHub data has only three options — fourth option “130” taken from the Testbook PDF',
+    'Q33: source stem was cut off — completed from the source’s worked solution and confirmed against the Testbook PDF (WSR280 : ? :: ACZ120 : ZAW480 :: YXV310 : XVS670; letters −1, −2, −3 and number +360 → VQO640, key D kept)',
     'Q4: stem reordered so the givens come before “Find the value of m” (same data, key B kept)',
-    'Q34: word 3 “Daintly” → “Dainty” (not a word; dictionary order unchanged, key C kept)',
+    'Q34: word 3 “Daintly” (as printed in the paper) → “Dainty” (not a word; dictionary order unchanged, key C kept)',
     'Q40: “acodemic” → “academic” (typo; key A kept)',
     'Q56: option B “Interest of National debt” → “Salaries of government employees” — many standard texts also class interest on national debt as a transfer payment, so the original had two defensible answers; salaries are a clear factor payment (key B kept)',
     'Q50: missing opening quote fixed (‘Rathawa’)',
