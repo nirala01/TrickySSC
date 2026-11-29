@@ -142,3 +142,13 @@ pyq-kits/mts2025/ to main. End the reply with the ready-to-copy prompt for the n
   (05 Feb S1, S2, S3 and 06 Feb S2; their example folders now carry DIFF, ST, HST and solfig.py). Nothing else in those shifts
   changed: questions, options, keys, old solution text and the `trick` column are byte-identical. Solution figures: 05 Feb S1
   Q6, 7, 8, 9, 11 (it now has a figures docx); 05 Feb S2 Q16, 17, 19, 20; 05 Feb S3 Q19, 20; 06 Feb S2 Q4, 13, 15, 16, 19, 20.
+- 06 Feb 2026 Shift 3 — built 2026-11-29 (figures: Q1, Q2 pies, Q3 bar and Q4 double bar redrawn; Q19, Q20 geometry, Q29, Q30 figure
+  analogies and Q38, Q39 figure series as PDF rasters pulled through Claude in Chrome; solution figures Q19, Q20). Fixes: charts from
+  the PDF pictures (P 15/Q 25/R 12/S 25/T 23; B1 20/B2 12/B3 15/B4 18/B5 35; C1 80/C2 100/C3 90/C4 70/C5 110; D1 100/120, D2 200/180,
+  D3 140/160, D4 80/120, D5 120/140); Q42 option B “13%” as in the PDF (GitHub data “11.8%”, the older NCERT figure — same key);
+  Q10 mixed fractions, Q12, Q14 surds, Q16 squares restored; Q7, Q8 ₹; Q18 “prime natural numbers” → “prime numbers”; Q28 “facing
+  opposite to the centre” → “facing away from the centre”; Q41 “gas-in-solid (solid foam)”; Q87 D “comunication” → “communication”;
+  Q86–90 passage from the PDF; bare-expression stems Q12, Q14, Q16 given “Find the value of the following expression.”
+  All 90 keys agreed (own solving, GitHub key, PDF key).
+- Chrome tips (06 Feb S3): Q1–Q4 chart values are easiest to read from Chrome's own PDF viewer — type the page number in its toolbar
+  and zoom the screenshot; the figure rasters still go through pdf.js → 1-bit → deflate → base64 with a hash per 100-char line.
