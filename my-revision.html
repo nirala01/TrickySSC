@@ -998,7 +998,8 @@ function renderHome(){
         + '<button type="button" class="bm'+(on?' on':'')+'" data-save="'+esc(i.key)+'" aria-label="'+(on?'Remove from Saved':'Save this question')+'" aria-pressed="'+on+'">'+BM+'</button>'
         + '</div>'+(OPEN===i.key && q ? '<div class="item-b" id="openBody">'+solutionHtml(i,q,i.q,i.answer)+'</div>' : '')+'</div>';
     }).join('');
-    const ob=$('openBody'); if(ob){ try{ F.mathDress(ob); }catch(e){} }
+    /* the question previews show maths as maths, not as \( … \) code */
+    try{ F.mathDress($('items')); }catch(e){}
   }
   $('moreBtn').hidden = list.length<=rows.length;
   $('moreBtn').textContent = 'Show more ('+(list.length-rows.length)+' left)';
