@@ -93,3 +93,11 @@ pyq-kits/mts2025/ to main. End the reply with the ready-to-copy prompt for the n
   restored; Q12, Q13 ₹ added; Q34 “Addictim” → “Addiction”; Q68 the PDF prints options B and D both as “Acquaintance” — B kept as
   “Aquaintance” (GitHub data); Q85 “$1” → “S1”; opening quotes in Q48, Q50, Q51, Q57; Q86–90 passage from the PDF.
   All 90 keys agreed (own solving, GitHub key, PDF key).
+- 05 Feb 2026 Shift 3 — built 2026-11-29 (figures: Q5 pie and Q6 bar redrawn; Q19, Q20 geometry and Q30 figure analogy as PDF
+  rasters pulled through Claude in Chrome). Fixes: Q5 and Q6 charts from the PDF pictures (A 72°/B 144°/C 108°/D 12°/E 24°;
+  A 120/B 150/C 100/D 180/E 130); Q16 mixed fractions, Q17 fraction with powers and Q18 square roots restored; Q9, Q10, Q60 ₹;
+  Q26 has no starting weekday in the paper (solved from the calendar, 21 Sep 2018 = Friday); Q70 “bold word” → underlined;
+  opening quotes in Q49, Q54, Q55; small grammar tidy-ups in Q41, Q43, Q44, Q47, Q64, Q66; Q86–90 passage from the PDF; bare-expression
+  stems Q1–4, Q16–18 given “Find the value of the following expression.” All 90 keys agreed (own solving, GitHub key, PDF key).
+- Chrome tips (05 Feb S3): returning PDF text straight from javascript_tool can be blocked — put it in a `<pre>` and use get_page_text
+  (as for the pictures). Screenshots show Chrome’s own PDF viewer, not the canvases, so look at the decoded PNGs in the shell instead.
