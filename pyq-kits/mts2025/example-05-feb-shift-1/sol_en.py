@@ -609,3 +609,28 @@ E = {
       'Intellectual pursuits for women only result in family discord, which is why they should not break free from their pre-defined roles': 'is the opposite of her view.'},
      r"Critique = subordination as ‘duty’, answered by education."),
 }
+
+# Short trick for every Maths question (Q1-20): 2-4 short sentences that reach the answer the fast way; the LAST sentence
+# states the answer. The site and the app show it in a yellow "Short trick" box, one arrow line per sentence.
+ST = {
+1: r"Bracket: \( 33 + 15 = 48 \), and \( 76 \times 2 = 152 \). Plus terms \( 152 + 58 + 27 = 237 \), minus terms \( 48 + 49 = 97 \). Answer \( = 237 - 97 = 140 \).",
+2: r"\( 42 \div 6 = 7 \) and \( 18 \text{ of } 3 = 54 \). Plus terms \( 91 + 7 + 54 + 22 = 174 \), minus terms \( 33 + 29 = 62 \). Answer \( = 174 - 62 = 112 \).",
+3: r"\( 46 \div 2 = 23 \) and \( 12 \text{ of } 3 = 36 \). Plus terms \( 83 + 23 + 21 + 32 = 159 \), minus terms \( 36 + 18 = 54 \). Answer \( = 159 - 54 = 105 \).",
+4: r"Capitals: P has \( \dfrac{9600 - 1600}{2} = 4000 \) and Q has 5600. Profit ratio of P to Q \( = 2400 : 7200 = 1 : 3 \). So \( 4000 \times t : 5600 \times 12 = 1 : 3 \), which gives \( t = 5.6 \) months. Answer \( m = 12 - 5.6 = 6.4 \) months.",
+5: r"Water does not change: 40% of 40 L \( = 16 \) L. In the new mixture water is 25%, so the new total \( = 16 \times 4 = 64 \) L. Milk to add \( = 64 - 40 = 24 \) L.",
+6: r"Volume stays the same: \( \dfrac{2}{3}\pi r^3 = \dfrac{1}{3}\pi r^2 h \). So \( h = 2r \). Height \( = 2 \times 7 = 14 \) cm.",
+7: r"\( \dfrac{4}{3}\pi \) cancels on both sides. Number of balls \( = \dfrac{18^3 - 14^3}{2^3} = \dfrac{5832 - 2744}{8} = 386 \). Total surface area \( = 386 \times 4\pi \times 2^2 = 6176\pi \) cm².",
+8: r"Equal perimeters, so the side of the square \( = \dfrac{54 + 20}{2} = 37 \) cm. Area \( = 37^2 = 1369 \) cm².",
+9: r"Whole sheet \( = 40 \times 25 = 1000 \) cm². Triangle cut off \( = \dfrac{1}{2} \times 12 \times 8 = 48 \) cm². Remaining area \( = 1000 - 48 = 952 \) cm².",
+10: r"Area depends on base × height. Net change \( = 20 - 10 - \dfrac{20 \times 10}{100} = 8\% \). The area increases by 8%.",
+11: r"\( \dfrac{\sqrt{3}}{4}a^2 = 81\sqrt{3} \), so \( a^2 = 324 \) and the side is 18 cm. Altitude \( = \dfrac{\sqrt{3}}{2} \times 18 = 9\sqrt{3} \) cm.",
+12: r"The train covers its own 180 m in 12 seconds. In 36 seconds it covers \( 180 \times 3 = 540 \) m. Platform \( = 540 - 180 = 360 \) m.",
+13: r"Same distance, so the times are in the inverse ratio of the speeds: \( 6 : 4 = 3 : 2 \). Of the 1 hour, going takes \( \dfrac{3}{5} \) hour. Distance \( = 4 \times \dfrac{3}{5} = 2.4 \) km.",
+14: r"A rides for 3 hours and covers \( 20 \times 3 = 60 \) km. B covers the remaining \( 150 - 60 = 90 \) km in 2 hours. Speed of B \( = \dfrac{90}{2} = 45 \) km/h.",
+15: r"Whole parts: \( 10 + 3 - 5 - 2 = 6 \). Fractions: \( \dfrac{4}{6} + \dfrac{1}{6} - \dfrac{5}{6} - \dfrac{2}{6} = -\dfrac{1}{3} \). Answer \( = 6 - \dfrac{1}{3} = 5\dfrac{2}{3} \).",
+16: r"The terms are \( \dfrac{1}{3 \times 5}, \dfrac{1}{5 \times 7}, \ldots, \dfrac{1}{13 \times 15} \). Sum \( = \dfrac{1}{2}\left(\dfrac{1}{3} - \dfrac{1}{15}\right) = \dfrac{1}{2} \times \dfrac{4}{15} \). Answer \( = \dfrac{2}{15} \).",
+17: r"\( 4 \times 0.5 = 2 \), \( 3.5 \times 0.2 = 0.7 \) and \( 5 \times 0.3 = 1.5 \). Answer \( = 2 + 0.7 + 1.5 = 4.2 \).",
+18: r"\( a^4 - b^4 = (a^2 + b^2)(a^2 - b^2) \), so the fraction is just \( a^2 - b^2 \). Answer \( = 0.25 - 0.16 = 0.09 \).",
+19: r"\( \sqrt{143} \) is just below 12, so the numbers are 11 and 13. Check: \( 11 \times 13 = 143 \). The larger number is 13.",
+20: r"\( 255 = 256 - 1 = 16^2 - 1 = 15 \times 17 \). The larger number is 17.",
+}

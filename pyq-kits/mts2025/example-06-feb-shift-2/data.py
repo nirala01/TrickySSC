@@ -285,3 +285,9 @@ FIXES = [
     'Q42 “United states of America” → “the United States of America”; Q54 “Ravindra Nath Tagore” → “Rabindranath Tagore”; Q52 “Chandrayaan-III” → “Chandrayaan-3”; Q61 “Jump and Serve” → “Jump serve”; small grammar tidy-ups in Q2, Q3, Q24, Q26, Q28, Q36, Q37, Q40, Q43, Q46, Q51, Q55, Q57, Q58, Q60',
     'Q86–Q90: passage taken from the Testbook PDF (missing in the GitHub data)',
 ]
+
+# difficulty tag of every question: 'easy' / 'hard' lists, everything else is 'moderate' (questions CSV column `difficulty`).
+# Judge each question on its own for an MTS candidate: easy = one direct step or a very common fact; moderate = two or
+# three steps, or a fact from the standard books; hard = long working, a trap, or a fact few candidates know.
+DIFF = dict(easy=[1, 2, 8, 9, 10, 13, 14, 15, 19, 21, 22, 27, 31, 32, 33, 40, 41, 43, 44, 45, 53, 54, 57, 58, 63, 66, 67, 69, 71, 72, 73, 74, 75, 80, 81, 82, 86, 88],
+            hard=[5, 26, 38, 39, 47, 48, 52, 55, 60, 64, 84])

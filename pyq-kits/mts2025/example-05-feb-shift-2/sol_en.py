@@ -612,3 +612,28 @@ E = {
       'Systems designed to reduce academic diversity and specialization': 'is the opposite — CBCS offers a diverse array of courses.'},
      r"Inspired by international models + autonomy."),
 }
+
+# Short trick for every Maths question (Q1-20): 2-4 short sentences that reach the answer the fast way; the LAST sentence
+# states the answer. The site and the app show it in a yellow "Short trick" box, one arrow line per sentence.
+ST = {
+1: r"A and B together: \( 20 + 15 = 35\% \). D and E together: \( 25 + 35 = 60\% \). Ratio \( = 35 : 60 = 7 : 12 \).",
+2: r"Read only hospital Q: nurses 120, doctors 80. Difference \( = 120 - 80 = 40 \).",
+3: r"Total work 60 units: A does 4 and B does 3 a day. One 3-day cycle \( = 7 + 7 + 4 = 18 \) units, so 9 days give 54 units. The last 6 units at 7 a day take \( \dfrac{6}{7} \) day. Answer \( = 9\dfrac{6}{7} \) days.",
+4: r"Total time \( = \dfrac{270}{60} = 4.5 \) hours. The first two parts take \( 2 + 2 = 4 \) hours, so 0.5 hour is left. \( z = \dfrac{120}{0.5} = 240 \) km/h.",
+5: r"Total time \( = \dfrac{300}{60} = 5 \) hours. The first two parts take \( 2 + 2 = 4 \) hours, so 1 hour is left for 150 km. \( z = 150 \) km/h.",
+6: r"60% of the cost price \( = 1200 \), so 10% \( = 200 \). For a 10% gain he needs 110%. Selling price \( = 200 \times 11 = 2200 \).",
+7: r"Take the cost of 1 kg as ₹100. He gives 750 g, which cost ₹75, and takes ₹90. Gain \( = \dfrac{90 - 75}{75} \times 100 = 20\% \) profit.",
+8: r"\( 12 + 13 = 25 \) parts \( = 1250 \), so 1 part \( = 50 \). A gets \( 12 \times 50 = ₹600 \) and B gets \( 13 \times 50 = ₹650 \).",
+9: r"Each number is its ratio term multiplied by the HCF. The numbers are \( 5 \times 6 = 30 \) and \( 8 \times 6 = 48 \).",
+10: r"One has 80% and the other 20% of the total. The difference \( 60\% = 75 \), so the total is 125. The marks are 100 and 25.",
+11: r"Loser 40%, winner 60%, so the margin is 20%, which is one-fifth of the votes. Total \( = 465104 \times 5 = 2325520 \).",
+12: r"Interest for 2 years \( = 9600 - 8400 = 1200 \), so ₹600 a year. Principal \( = 8400 - 3 \times 600 = ₹6{,}600 \). Rate \( = \dfrac{600}{6600} \times 100 = 9.091\% \).",
+13: r"Average rate \( = \dfrac{2 \times 5 + 3 \times 6 + 5 \times 8}{10} = 6.8\% \). In 4 years the interest is \( 27.2\% \) of the sum, which is 6800. Sum \( = \dfrac{6800}{0.272} = ₹25{,}000 \).",
+14: r"The two selling prices differ by \( 65 - 62 = 3\% \) of the marked price. \( 3\% = 6000 \), so \( 1\% = 2000 \). Marked price \( = ₹2{,}00{,}000 \).",
+15: r"After a 45% rebate, 55% of the price \( = 220000 \). So \( 5\% = 20000 \). Original price \( = 20000 \times 20 = ₹4{,}00{,}000 \).",
+16: r"\( 3k + 4k + 5k = 54 \), so \( k = 4.5 \). A 3-4-5 triangle is right-angled, so area \( = \dfrac{1}{2} \times 3k \times 4k = 6k^2 \). Area \( = 6 \times 20.25 = 121.5 \) cm².",
+17: r"The right angle is at A, so AB and AC are the base and the height. Area \( = \dfrac{1}{2} \times 15 \times 13 = 97.5 \) cm².",
+18: r"Whole parts: \( 10 + 15 - 4 = 21 \). Fractions: \( \dfrac{2}{3} + \dfrac{1}{3} - \dfrac{1}{6} = \dfrac{5}{6} \). Answer \( = 21\dfrac{5}{6} \).",
+19: r"In the big triangle ABD, the angles at A and B are \( (x + y) \) and \( z \). The exterior angle at D equals their sum. So \( x + y + z = 140^\circ \).",
+20: r"Corresponding angles give \( \angle QPR = \angle BQS = 82^\circ \). Sides PQ and QR are equal, so the angles opposite them are equal. \( \angle PRQ = 82^\circ \).",
+}

@@ -57,6 +57,21 @@ def run(pdir, cdir=None):
         # 3 keys
         if qe['correct'] != t['ANSWER']: errs.append(f'Q{n} EN key != txt')
         if qh['correct'] != qe['correct']: errs.append(f'Q{n} HI key != EN')
+        # 3b difficulty tag (easy / moderate / hard), same in EN and HI
+        if qe['difficulty'] not in DIFFS: errs.append(f'Q{n} difficulty {qe["difficulty"]!r}')
+        if qh['difficulty'] != qe['difficulty']: errs.append(f'Q{n} HI difficulty != EN')
+        # 3c Short trick block: first thing in every Maths solution, 2+ sentences, never elsewhere
+        for lab, s_, lg in (('EN', se, 'en'), ('HI', sh, 'hi')):
+            head = f'<div class="sol-section"><strong>{SHORT_HEAD[lg]}</strong></div><div class="sol-line">'
+            has = s_['explanation'].startswith(head)
+            if (n in SHORT_BAND) != has or s_['explanation'].count('<strong>') != (1 if n in SHORT_BAND else 0):
+                errs.append(f'Q{n} {lab} short trick block'); continue
+            if has:
+                body = s_['explanation'][len(head):].split('</div>')[0]
+                plain = re.sub(r'\\\(.*?\\\)', 'M', body)
+                if len(re.findall(r'[.!?।](?:\s|$)', plain)) < 2: errs.append(f'Q{n} {lab} short trick needs 2+ sentences')
+                if lg == 'hi' and not DEVA.search(plain): errs.append(f'Q{n} HI short trick not in Hindi')
+                if lg == 'en' and DEVA.search(body): errs.append(f'Q{n} EN short trick has Devanagari')
         # 4 verbatim
         for c, L in (('text', 'TEXT'), ('option_A', 'A'), ('option_B', 'B'), ('option_C', 'C'), ('option_D', 'D')):
             if qe[c] != t[L]: errs.append(f'Q{n} EN {c} drift')
@@ -166,6 +181,7 @@ def run(pdir, cdir=None):
     if others >= 3: errs.append(f'{others} .other chapter ids')
     info['others'] = others
     info['dist'] = dict(sorted(collections.Counter(QE[n]['correct'] for n in QE).items()))
+    info['difficulty'] = dict(collections.Counter(QE[n]['difficulty'] for n in QE))
     info['figset'] = sorted(n for n in QE if QE[n]['text'].startswith('[FIGURE-BASED]'))
     if set(info['figset']) != set(D.FIG): errs.append('figure set != docx set')
     return errs, info

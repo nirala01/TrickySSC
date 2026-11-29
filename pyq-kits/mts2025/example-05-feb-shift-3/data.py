@@ -270,3 +270,9 @@ FIXES = [
     'Q70: “bold word” → “underlined word” (the word “considerable” is underlined, as bold cannot be shown)',
     'Q86–Q90: passage taken from the Testbook PDF (missing in the GitHub data)',
 ]
+
+# difficulty tag of every question: 'easy' / 'hard' lists, everything else is 'moderate' (questions CSV column `difficulty`).
+# Judge each question on its own for an MTS candidate: easy = one direct step or a very common fact; moderate = two or
+# three steps, or a fact from the standard books; hard = long working, a trap, or a fact few candidates know.
+DIFF = dict(easy=[1, 2, 3, 4, 6, 8, 10, 11, 13, 16, 19, 21, 24, 27, 33, 34, 35, 38, 46, 51, 63, 64, 70, 71, 76, 84, 86, 87, 90],
+            hard=[7, 14, 15, 22, 26, 40, 41, 48, 50, 53, 54, 61, 66, 67, 81])

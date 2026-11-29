@@ -15,7 +15,7 @@ Source data (all 16 shifts, English only, with keys) — split into src/<dd>-<mo
     python3 common/fetch_src.py /home/claude/rm /home/claude/w/src
 
 At the end of every chat: mark the shift `done` in SHIFTS.md, add its line under "## Done", copy the paper's
-data.py / sol_en.py / hi.py to example-<dd>-<mon>-shift-<n>/, and (Ashish's standing yes) commit + push ONLY
+data.py / sol_en.py / hi.py / solfig.py to example-<dd>-<mon>-shift-<n>/, and (Ashish's standing yes) commit + push ONLY
 pyq-kits/mts2025/ to main. End the reply with the ready-to-copy prompt for the next `todo` shift.
 
 ## Source facts
@@ -51,14 +51,37 @@ pyq-kits/mts2025/ to main. End the reply with the ready-to-copy prompt for the n
 - Double bar graph: FIGSRC ('bar2', [(label, v1, v2)...], ylabel, (name1, name2)) — white + grey bars with a legend.
 - docx: title `SSC MTS 2025 – DD Mon 2026 – Shift n – Figures`, then `Q.N`, `[figure]`, picture, `Figure 1..4` + picture.
 
-## Per paper (folder pNN with data.py, sol_en.py, hi.py, src.pdf if figures)
+## Difficulty tags, Short trick and solution figures (Ashish, 2026-11-29 — as in the SSC CGL Tier 2 mocks; EVERY shift)
+- DIFFICULTY: data.py ends with `DIFF = dict(easy=[...], hard=[...])`; every other question is `moderate`. assemble.py writes it
+  to the `difficulty` column of both question CSVs (the uploader and the app read `easy` / `moderate` / `hard`). Grade each
+  question on its own for an MTS candidate: easy = one direct step or a very common fact; moderate = two or three steps or a
+  standard-book fact; hard = long working, a trap, or a fact few know. Rough shape of a paper: about a third easy, half
+  moderate, the rest hard — a sanity check only, never a quota. Grade all shifts with the same eye.
+- SHORT TRICK (Maths, Q1-20): sol_en.py ends with `ST = {1: r"...", … 20: r"..."}` and hi.py with `HST = {...}`. Each is 2-4
+  short sentences that reach the answer the fast way, and the LAST sentence states the answer. assemble.py puts it first in the
+  explanation as `<div class="sol-section"><strong>Short trick</strong></div><div class="sol-line">…</div>` (HI heading
+  “शॉर्ट ट्रिक”); tssc-shorttrick.js on the site and SolutionBody in the app turn it into the yellow box, one arrow line per
+  sentence, last line bold. So: end every sentence with a full stop / danda, no “i.e.”/“e.g.”, no padded colon outside
+  KaTeX, no option letters. The `trick` column (the one-line “Quick Trick” panel) stays as before. Not for Q21-90.
+- SOLUTION FIGURES: for every Maths question where a picture helps (geometry, mensuration, and figure questions whose
+  solution adds angles or a construction line) write a function `qNN(F)` in pNN/solfig.py using common/solfig.py (seg, dash,
+  poly, rect, circle, angle, right, tick, mid, text, pt). Given values black, values found in the solution blue (F.B),
+  construction lines dashed. NO WORDS in a figure — EN and HI share the picture — only point names, numbers, units, symbols.
+  figs.py draws fig/qNN_sol.png and adds it to the figures docx under a `Solution:` line after the question’s own figures
+  (a question with only a solution figure gets `Q.N`, `Solution:`, picture). The uploader stores it as `solutionImage` and
+  only warns that the docx has a figure for a question the CSV does not mark as a figure question — that warning is expected.
+  A shift with no figure questions still gets a figures docx when it has solution figures. LOOK at every solution figure.
+
+## Per paper (folder pNN with data.py, sol_en.py, hi.py, solfig.py, src.pdf if figures)
 1. Write pNN/data.py (copy the example: META with prefix/src, FIG, FIGSRC, T for all 90, PASSAGE + PASSAGE_TEXT,
-   CONCEPT, CHAPTER, FIXES). Solve EVERY question yourself first; carry the key; fix misprints per the rules below.
+   CONCEPT, CHAPTER, FIXES, DIFF). Solve EVERY question yourself first; carry the key; fix misprints per the rules below.
 2. `python3 -W error::SyntaxWarning common/build_txt.py pNN && python3 common/check_txt.py pNN/out/<prefix>-questions-EN.txt pNN/data.py`
 3. `python3 common/figs.py pNN && python3 common/check_docx.py pNN/out/<prefix>-figures.docx pNN/out/<prefix>-questions-EN.txt pNN/data.py`
-   (skip both when FIG = {}; then there is no docx). LOOK at every figure PNG.
+   (skip both only when FIG = {} AND there is no solfig.py; then there is no docx). Write pNN/solfig.py before this step.
+   LOOK at every figure PNG, the solution figures too.
 4. Write pNN/sol_en.py (M: Q1-40 (raw, trick); G: Q41-65 (raw, facts, trick); E: Q66-90 (context, {option: note}, trick))
-   and pNN/hi.py (HQ: Q1-65 (stem_hi, {EN option: HI option}); HM: Q1-40; HG: Q41-65).
+   and pNN/hi.py (HQ: Q1-65 (stem_hi, {EN option: HI option}); HM: Q1-40; HG: Q41-65). Add ST (sol_en.py) and HST (hi.py)
+   for Q1-20.
 5. `python3 -W error::SyntaxWarning common/assemble.py pNN && python3 common/checks.py pNN && python3 common/controls.py pNN`
    → checks PASS, controls 55/55. Then READ the assembled text.
 6. `bash common/package.sh pNN` → /mnt/user-data/outputs/<prefix>.zip (one folder: 4 CSVs, then .txt, then docx).
@@ -115,3 +138,7 @@ pyq-kits/mts2025/ to main. End the reply with the ready-to-copy prompt for the n
   CTM), not from the resource names; a repeatermock image URL opened in its own tab can be seen with a screenshot/zoom, which
   settles which picture the source calls option 1. Send the line-art pictures and the charts as two separate deflate+base64 blobs
   (about 6–8 KB each) and compare a string hash on both sides before decoding.
+- 2026-11-29 — difficulty tags, Short trick (Q1-20) and solution figures added to the kit and to the four shifts built so far
+  (05 Feb S1, S2, S3 and 06 Feb S2; their example folders now carry DIFF, ST, HST and solfig.py). Nothing else in those shifts
+  changed: questions, options, keys, old solution text and the `trick` column are byte-identical. Solution figures: 05 Feb S1
+  Q6, 7, 8, 9, 11 (it now has a figures docx); 05 Feb S2 Q16, 17, 19, 20; 05 Feb S3 Q19, 20; 06 Feb S2 Q4, 13, 15, 16, 19, 20.

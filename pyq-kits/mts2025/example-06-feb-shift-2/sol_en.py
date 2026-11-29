@@ -622,3 +622,28 @@ E = {
       'It can be effectively tackled by working on one aspect of an individual’s life.': 'is the opposite — many aspects are involved.'},
      r"‘Various sufferings, whether … or … or …’ → a variety of sources."),
 }
+
+# Short trick for every Maths question (Q1-20): 2-4 short sentences that reach the answer the fast way; the LAST sentence
+# states the answer. The site and the app show it in a yellow "Short trick" box, one arrow line per sentence.
+ST = {
+1: r"Sum \( = 180 + 150 + 135 + 190 + 65 + 115 = 835 \). Average \( = \dfrac{835}{6} = 139.17 \).",
+2: r"For S1, \( 22\% = 4400 \), so \( 1\% = 200 \) hotels. \( 2400 \div 200 = 12\% \). The state with 12% is S2.",
+3: r"Compare the angles: H1 is 54° and H4 is 72°, a ratio of \( 3 : 4 \). 3 is less than 4 by one-fourth. Answer \( = 25\% \).",
+4: r"The bisector divides BC in the ratio of the sides: \( BD : DC = 28 : 42 = 2 : 3 \). BD \( = \dfrac{2}{5} \times 50 = 20 \) cm.",
+5: r"Kamal: \( 4800 \times 4 + 6000 \times 8 = 67200 \). Harshit: \( 6000 \times 4 + 4800 \times 8 = 62400 \). Ratio \( = 14 : 13 \), and 13 parts \( = 2600 \). Kamal’s share \( = 14 \times 200 = ₹2{,}800 \).",
+6: r"\( 1.35 \times 0.8 = 1.08 \), which is already 8% profit. So no second discount is possible. \( y = 0\% \).",
+7: r"Water is unchanged, so make it equal: \( 5 : 2 = 15 : 6 \) and \( 8 : 3 = 16 : 6 \). Juice rises by 1 part, which is 15 L. Initial total \( = 21 \) parts \( = 315 \) L.",
+8: r"\( 2 + 3 + 5 = 10 \) parts \( = 1500 \), so 1 part \( = 150 \). A gets ₹300, B gets ₹450 and C gets ₹750.",
+9: r"\( 120 + 80 = 200 \), \( 100 + 100 = 200 \) and \( 120 + 140 = 260 \). Total \( = 200 + 200 + 260 = 660 \).",
+10: r"\( x = 12 \div 6 \times 7 = 14 \). \( x^2 = 196 \).",
+11: r"\( (a + b)^2 + (a - b)^2 = 2(a^2 + b^2) = 2(1 + 5) = 12 \). Answer \( = 12 - 6 = 6 \).",
+12: r"\( (a + b)^2 + (a - b)^2 = 2(a^2 + b^2) = 2(16 + 2) = 36 \). Answer \( = 36 - 20 = 16 \).",
+13: r"Breadth \( = \dfrac{54}{9} = 6 \) cm. Perimeter \( = 2(9 + 6) = 30 \) cm.",
+14: r"\( 3 + 9 + 6 = 18 \) is already a multiple of 3, so P must be 0, 3, 6 or 9. P cannot be 7.",
+15: r"5, 12, 13 is a Pythagorean triplet, so the breadth is 12 cm. Area \( = 5 \times 12 = 60 \) square cm.",
+16: r"\( 2(3b + b) = 64 \), so \( b = 8 \) and the length is 24. Diagonal \( = \sqrt{24^2 + 8^2} = \sqrt{640} = 8\sqrt{10} \) cm.",
+17: r"The average 57 lies between the 4th and 5th numbers, 56 and 58. The 3rd number is one step before 56. Answer \( = 54 \).",
+18: r"For consecutive numbers, the average is half of the smallest plus the largest. So their sum is twice the average. Answer \( = 2A \).",
+19: r"Corresponding angle at S: \( \angle RSD = 74^\circ \). \( \angle DSQ \) is its linear pair. \( \angle DSQ = 180 - 74 = 106^\circ \).",
+20: r"Draw a line through C parallel to AB. Each side gives \( 180 - 120 = 60^\circ \). \( \angle BCD = 180 - 60 - 60 = 60^\circ \).",
+}

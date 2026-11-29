@@ -1,5 +1,6 @@
 """Assemble the 4 CSVs. usage: assemble.py <paperdir> [outdir]
-paperdir holds data.py, sol_en.py (M, G, E dicts), hi.py (HQ, HM, HG dicts) and out/<prefix>-questions-EN.txt
+paperdir holds data.py (with DIFF), sol_en.py (M, G, E dicts + ST short tricks for Q1-20), hi.py (HQ, HM, HG dicts + HST)
+and out/<prefix>-questions-EN.txt
 """
 import sys, os, re, importlib.util
 sys.path.insert(0, os.path.dirname(__file__))
@@ -23,9 +24,11 @@ def build(pdir):
     EN_Q, EN_S, HI_Q, HI_S = [], [], [], []
     for n in range(1, N_Q + 1):
         q = Q_EN[n]; key = q['ANSWER']; ktext = q[key]
-        qrow = (n, SUBJECT[n], D.CHAPTER[n], EXAM, YEAR, q['TEXT'], q['A'], q['B'], q['C'], q['D'], key)
+        dif = diff_of(D, n)
+        qrow = (n, SUBJECT[n], D.CHAPTER[n], EXAM, YEAR, q['TEXT'], q['A'], q['B'], q['C'], q['D'], key, dif)
         if n in S.M:
             raw, trick = S.M[n]; exp = explanation(raw, None, key, ktext, 'en')
+            if n in SHORT_BAND: exp = h_short(S.ST[n], 'en') + exp
         elif n in S.G:
             raw, facts, trick = S.G[n]; exp = explanation(raw, facts, key, ktext, 'en')
         else:
@@ -36,9 +39,10 @@ def build(pdir):
         EN_Q.append(qrow); EN_S.append(srow)
         if n in TRANSLATED:
             stem_hi, mp = H.HQ[n]
-            HI_Q.append((n, SUBJECT[n], D.CHAPTER[n], EXAM, YEAR, stem_hi, *hi_opts(n, mp), key))
+            HI_Q.append((n, SUBJECT[n], D.CHAPTER[n], EXAM, YEAR, stem_hi, *hi_opts(n, mp), key, dif))
             if n in H.HM:
                 raw, tr = H.HM[n]; e2 = explanation(raw, None, key, hi_opts(n, mp)['ABCD'.index(key)], 'hi')
+                if n in SHORT_BAND: e2 = h_short(H.HST[n], 'hi') + e2
             else:
                 raw, facts, tr = H.HG[n]; e2 = explanation(raw, facts, key, hi_opts(n, mp)['ABCD'.index(key)], 'hi')
             HI_S.append((n, e2, tr, q['CONCEPT']))

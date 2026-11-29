@@ -256,3 +256,9 @@ FIXES = [
     'Q48, Q50, Q51, Q57: missing opening quote fixed; Q42 “Rs. 20” → “₹20”; Q61 “does record” → “records”; Q66 stem tidied',
     'Q86–Q90: passage taken from the Testbook PDF (missing in the GitHub data)',
 ]
+
+# difficulty tag of every question: 'easy' / 'hard' lists, everything else is 'moderate' (questions CSV column `difficulty`).
+# Judge each question on its own for an MTS candidate: easy = one direct step or a very common fact; moderate = two or
+# three steps, or a fact from the standard books; hard = long working, a trap, or a fact few candidates know.
+DIFF = dict(easy=[1, 2, 8, 9, 11, 15, 17, 18, 21, 24, 34, 35, 36, 37, 38, 45, 46, 47, 53, 60, 67, 70, 71, 72, 73, 74, 75, 76, 86],
+            hard=[3, 7, 13, 29, 33, 39, 42, 49, 50, 52, 56, 57, 58, 64, 69])

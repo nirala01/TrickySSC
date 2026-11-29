@@ -613,3 +613,28 @@ E = {
       'Innovation and sustainability cannot coexist': 'is not said in the passage.'},
      r"Technology + moral commitment + fair policies + new priorities."),
 }
+
+# Short trick for every Maths question (Q1-20): 2-4 short sentences that reach the answer the fast way; the LAST sentence
+# states the answer. The site and the app show it in a yellow "Short trick" box, one arrow line per sentence.
+ST = {
+1: r"\( 93 + 14 = 107 \) and \( 56 \times 2 = 112 \). Plus terms \( 107 + 33 + 15 = 155 \). Answer \( = 155 - 112 = 43 \).",
+2: r"\( (28 + 19) \times 2 = 94 \). Plus terms \( 55 + 61 + 94 = 210 \), minus terms \( 43 + 57 = 100 \). Answer \( = 210 - 100 = 110 \).",
+3: r"\( 39 \text{ of } 2 = 78 \), \( 27 \div 3 = 9 \) and \( 18 \times 1 = 18 \). Plus terms \( 74 + 78 + 9 + 16 = 177 \), minus terms \( 48 + 18 = 66 \). Answer \( = 177 - 66 = 111 \).",
+4: r"\( 38 \div 2 = 19 \) and \( 27 \text{ of } 1 = 27 \). Plus terms \( 76 + 41 + 19 + 27 = 163 \), minus terms \( 24 + 36 = 60 \). Answer \( = 163 - 60 = 103 \).",
+5: r"Both are parts of the same total, so compare the angles: E is 24° and D is 12°. E is double of D. Answer \( = 200\% \).",
+6: r"Compare the bar heights: 120, 150, 100, 180, 130. The tallest bar is 180. The answer is shop D.",
+7: r"Total work 60 units: A 5, B 4 and C 3 a day. In 4 days \( 12 \times 4 = 48 \) units are done, so 12 are left. B and C at three-fourths speed do \( 7 \times \dfrac{3}{4} = \dfrac{21}{4} \) units a day. Time \( = 12 \times \dfrac{4}{21} = 2\dfrac{2}{7} \) days.",
+8: r"Loser 30%, winner 70%, so the margin is 40% of the votes. \( 40\% = 365104 \), so \( 10\% = 91276 \). Total \( = 912760 \).",
+9: r"Interest for one year \( = 800 + 600 = ₹1{,}400 \). Time \( = \dfrac{5400}{1400} = 3.86 \) years.",
+10: r"10% for 3 years is 30% of 18000, which is 5400. Amount \( = 18000 + 5400 = 23400 \). Cash \( = 23400 - 12000 = ₹11{,}400 \).",
+11: r"Discount \( = 125000 - 70000 = 55000 \). Discount per cent \( = \dfrac{55}{125} \times 100 = 44\% \).",
+12: r"Take the cost price as 100. Selling price \( = 135 \times 0.8 \times 0.9 = 97.2 \). Loss \( = 100 - 97.2 = 2.8\% \).",
+13: r"Same direction, so the gap grows at \( 90 - 60 = 30 \) km/h. Time \( = \dfrac{45}{30} = 1.5 \) hours. The answer is 1 hour 30 minutes.",
+14: r"They meet after \( \dfrac{210}{28 + 32} = 3.5 \) hours. By then A has ridden \( 28 \times 3.5 = 98 \) km, which B still has to cover. Time \( = \dfrac{98}{32} = 3.06 \) hours.",
+15: r"In the first 45 minutes A covers \( 40 \times 0.75 = 30 \) km, so 150 km are left. They close it at \( 40 + 50 = 90 \) km/h in \( \dfrac{150}{90} = 1.67 \) hours. Time after A’s start \( = 0.75 + 1.67 = 2.42 \) hours.",
+16: r"\( 99\dfrac{1}{5} + 99\dfrac{4}{5} = 199 \). Now add \( 90\dfrac{1}{5} \). Answer \( = 289\dfrac{1}{5} \).",
+17: r"Numerator \( = 42.875 - 0.125 - 8.75 = 34 \). Denominator \( = 12.25 - 0.25 - 3.5 = 8.5 \). Answer \( = \dfrac{34}{8.5} = 4 \).",
+18: r"\( \sqrt{10.89} = 3.3 \), and each next root is one-tenth of the one before. Sum \( = 3.3 + 0.33 + 0.033 + 0.0033 + 0.00033 \). Answer \( = 3.66663 \).",
+19: r"An exterior angle of a triangle equals the sum of the two opposite interior angles. So \( 155 = 85 + \angle BAC \). \( \angle BAC = 70^\circ \).",
+20: r"\( \angle PSR = 180 - 125 = 55^\circ \). The exterior angle at R gives \( 110 = \angle SPR + 55 \). \( \angle SPR = 55^\circ \).",
+}

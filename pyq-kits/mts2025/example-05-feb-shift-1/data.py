@@ -255,3 +255,9 @@ FIXES = [
     'Q81: “antisocial factors” → “antisocial elements” (the intended word; key C kept)',
     'Q86–Q90: passage taken from the Testbook PDF (missing in the GitHub data)',
 ]
+
+# difficulty tag of every question: 'easy' / 'hard' lists, everything else is 'moderate' (questions CSV column `difficulty`).
+# Judge each question on its own for an MTS candidate: easy = one direct step or a very common fact; moderate = two or
+# three steps, or a fact from the standard books; hard = long working, a trap, or a fact few candidates know.
+DIFF = dict(easy=[1, 2, 3, 8, 9, 15, 17, 19, 20, 26, 34, 35, 36, 40, 46, 51, 52, 54, 55, 61, 62, 66, 70, 72, 73, 75, 86],
+            hard=[4, 7, 16, 27, 28, 33, 49, 50, 56, 57, 58, 63, 65, 89])

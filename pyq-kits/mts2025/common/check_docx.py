@@ -38,9 +38,14 @@ def check(path, txt, datapy):
     for txt_, imgs in paras[1:]:
         if txt_ and imgs: errs.append(f'label+image in one paragraph ({txt_})'); continue
         if len(imgs) > 1: errs.append('two images in one paragraph'); continue
+        if txt_ == 'Solution:':
+            if cur is None: errs.append('Solution: before any question')
+            elif slot is not None: errs.append(f'Q{cur} label without a picture before Solution:')
+            slot = 'sol'; continue
         if re.match(r'^(Solution|Explanation|Answer)\b', txt_, re.I): errs.append('stray Solution/Answer paragraph'); continue
         mq = re.match(r'^Q\.(\d+)$', txt_)
         if mq:
+            if slot is not None: errs.append(f'Q{cur} label {slot} without a picture')
             cur = int(mq.group(1)); res[cur] = {}; slot = None; continue
         if txt_ == '[figure]': slot = 'q'; continue
         mf = re.match(r'^Figure ([1-4])$', txt_)
@@ -50,11 +55,17 @@ def check(path, txt, datapy):
             if cur is None or slot is None: errs.append('image without a label'); continue
             if slot in res[cur]: errs.append(f'Q{cur} slot {slot} twice')
             res[cur][slot] = imgs[0]; used.append(imgs[0]); slot = None
+    if slot is not None: errs.append(f'Q{cur} label {slot} without a picture')
     hdr, Q = parse_txt(txt)
     figset = {n for n, d in Q.items() if d['TEXT'].startswith('[FIGURE-BASED]')}
-    if set(res) != figset: errs.append(f'question set {sorted(res)} != txt {sorted(figset)}')
+    sf = os.path.join(os.path.dirname(os.path.abspath(datapy)), 'solfig.py')
+    solset = {int(x) for x in re.findall(r'^def q(\d\d)\(', open(sf, encoding='utf-8').read(), re.M)} if os.path.exists(sf) else set()
+    if {n for n, s in res.items() if 'sol' in s} != solset: errs.append(f"solution figures {sorted(n for n, s in res.items() if 'sol' in s)} != solfig.py {sorted(solset)}")
+    if {n for n, s in res.items() if set(s) - {'sol'}} != figset: errs.append(f'question set {sorted(n for n, s in res.items() if set(s) - {"sol"})} != txt {sorted(figset)}')
+    if set(res) != figset | solset: errs.append(f'question blocks {sorted(res)}')
     for n in res:
         if not any(n in b for b in (range(1, 41),)): errs.append(f'Q{n} outside Maths/Reasoning band (mis-offset?)')
+        if 'sol' in res[n] and n > 20: errs.append(f'Q{n} solution figure outside the Maths band')
     for n in res:
         if n not in Q: continue
         figopts = [Q[n][L] for L in 'ABCD'] == [f'(figure {i})' for i in range(1, 5)]
@@ -75,10 +86,10 @@ def check(path, txt, datapy):
             except Exception:
                 errs.append(f'Q{n} {s} does not decode'); continue
             short = min(im.size)
-            if (s == 'q' and short < 60) or (s != 'q' and short < 24): errs.append(f'Q{n} {s} too small {im.size}')
+            if (s in ('q', 'sol') and short < 60) or (s not in ('q', 'sol') and short < 24): errs.append(f'Q{n} {s} too small {im.size}')
             lo, hi = im.convert('L').getextrema()
             if hi - lo < 64: errs.append(f'Q{n} {s} near-uniform (black box?)')
-            if s != 'q': hs.append(h)
+            if s not in ('q', 'sol'): hs.append(h)
         if len(hs) == 4 and len(set(hs)) != 4: errs.append(f'Q{n} option images not distinct')
     return errs
 
@@ -112,7 +123,7 @@ def controls(path, txt, datapy):
         s = s.replace(f'r:embed="{a}"', 'r:embed="TMPX"').replace(f'r:embed="{c}"', f'r:embed="{a}"').replace('r:embed="TMPX"', f'r:embed="{c}"')
         return s.encode()
     # swapping identical-looking images is caught via hash order? check only catches structure -> compare with recorded hashes
-    run('drop Figure 3', lambda fnm, b: b if fnm != 'word/document.xml' else b.decode().replace('>Figure 3<', '><', 1).encode())
+    if '>Figure 3<' in doc: run('drop Figure 3', lambda fnm, b: b if fnm != 'word/document.xml' else b.decode().replace('>Figure 3<', '><', 1).encode())
     def merge_label(fnm, b):
         if fnm != 'word/document.xml': return b
         s = b.decode(); i = s.find('>[figure]<'); j = s.find('</w:p>', i)
@@ -120,7 +131,7 @@ def controls(path, txt, datapy):
         draw = s[k:k2]; s = s[:k] + s[k2:]
         s = s[:j] + '<w:r>' + draw + '</w:r>' + s[j:]
         return s.encode()
-    run('label+image same paragraph', merge_label)
+    if '>[figure]<' in doc: run('label+image same paragraph', merge_label)
     run('stray Solution paragraph', lambda fnm, b: b if fnm != 'word/document.xml' else b.decode().replace('<w:body>', '<w:body><w:p><w:r><w:t>X</w:t></w:r></w:p>', 1).replace('>X<', '>Solution<', 1).encode() if False else
         (b.decode().replace('</w:body>', '<w:p><w:r><w:t>Solution</w:t></w:r></w:p></w:body>').encode() if fnm == 'word/document.xml' else b))
     def black(fnm, b):
@@ -136,7 +147,14 @@ def controls(path, txt, datapy):
         if fnm != 'word/document.xml': return b
         s = b.decode(); ids = re.findall(r'r:embed="(rId\d+)"', s)
         return s.replace(f'r:embed="{ids[-1]}"', f'r:embed="{ids[-2]}"', 1).encode()
-    run('two options same blob', dupopt)
+    if '>Figure 3<' in doc: run('two options same blob', dupopt)
+    if '>Solution:<' in doc:      # a Solution: label that lost its picture / a solution picture solfig.py does not know
+        def drop_sol_pic(fnm, b):
+            if fnm != 'word/document.xml': return b
+            s = b.decode(); i = s.find('>Solution:<'); k = s.find('<w:drawing', i); k2 = s.find('</w:drawing>', k) + len('</w:drawing>')
+            return (s[:k] + s[k2:]).encode()
+        run('Solution: without its picture', drop_sol_pic)
+        run('Solution: label renamed', lambda fnm, b: b if fnm != 'word/document.xml' else b.decode().replace('>Solution:<', '>Solution<', 1).encode())
     run('title wrong shift', lambda fnm, b: b if fnm != 'word/document.xml' else re.sub(r'Shift (\d)', lambda m: f'Shift {int(m.group(1)) % 4 + 1}', b.decode(), 1).encode())
     return results
 

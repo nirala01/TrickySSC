@@ -127,5 +127,22 @@ def write_csv(path, header, rows):
         for r in rows: w.writerow(r)
 
 
-QHDR = ['qNum', 'subject', 'chapterId', 'exam', 'year', 'text', 'option_A', 'option_B', 'option_C', 'option_D', 'correct']
+QHDR = ['qNum', 'subject', 'chapterId', 'exam', 'year', 'text', 'option_A', 'option_B', 'option_C', 'option_D', 'correct', 'difficulty']
+DIFFS = ('easy', 'moderate', 'hard')          # the site's three difficulty tags (batch-uploader reads the `difficulty` column)
+SHORT_BAND = MATHS_BAND                       # questions that carry a "Short trick" box at the top of the solution
+SHORT_HEAD = {'en': 'Short trick', 'hi': 'शॉर्ट ट्रिक'}
+
+
+def diff_of(D, n):
+    """data.DIFF = dict(easy=[...], hard=[...]); every other question is 'moderate'."""
+    e, h = set(D.DIFF['easy']), set(D.DIFF['hard'])
+    assert not (e & h), f'DIFF: {sorted(e & h)} in both lists'
+    assert (e | h) <= set(range(1, N_Q + 1)), 'DIFF: question number out of range'
+    return 'easy' if n in e else 'hard' if n in h else 'moderate'
+
+
+def h_short(text, lang):
+    """The Short trick block: a heading the site (tssc-shorttrick.js) and the app (SolutionBody) turn into a yellow
+    box, one arrow line per sentence, the last line (the answer) bold. Write 2-4 short sentences ending in the answer."""
+    return f'<div class="sol-section"><strong>{SHORT_HEAD[lang]}</strong></div>' + h_line(text.strip())
 SHDR = ['qNum', 'explanation', 'trick', 'concept']

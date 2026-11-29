@@ -6,6 +6,9 @@ data.FIGSRC per figure question:
   ('bar', [(label, value)...], title)   our own clean bar graph, value on each bar
   ('bar2', [(label, v1, v2)...], ylabel, (name1, name2))  our own clean double-bar graph (white + grey bars, legend)
   ('line', [(label, value)...], ylabel)  our own clean line chart, value written at each point
+SOLUTION figures: <paperdir>/solfig.py holds one function qNN(F) per question (see common/solfig.py); each is drawn to
+fig/qNN_sol.png and put in the docx under a "Solution:" line (the uploader stores it as the question's solutionImage).
+A question may have a solution figure without being a figure question — then its block is just Q.N, Solution:, picture.
   ('png', 'raw/qNN_stem.png', [4 option png paths] or None)  black/white raster already pulled from the Testbook PDF
                                                 (read through Claude in Chrome when the shell cannot fetch the PDF)
   ('pdf', stem_xref, [4 option xrefs] or None)  raster from <paperdir>/src.pdf (Testbook PDF), thresholded to pure
@@ -21,6 +24,8 @@ import matplotlib.pyplot as plt
 from docx import Document
 from docx.shared import Inches
 
+import re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 pdir = sys.argv[1]
 spec = importlib.util.spec_from_file_location('data', os.path.join(pdir, 'data.py'))
 D = importlib.util.module_from_spec(spec); spec.loader.exec_module(D)
@@ -95,6 +100,18 @@ def raster(doc, xref, fn):
     return im.size
 
 
+def solution_figs():
+    """{n: png} for every qNN function in <paperdir>/solfig.py (none if the file is absent)"""
+    path = os.path.join(pdir, 'solfig.py')
+    if not os.path.exists(path): return {}
+    from solfig import Fig
+    sp = importlib.util.spec_from_file_location('paper_solfig', path); M = importlib.util.module_from_spec(sp); sp.loader.exec_module(M)
+    out = {}
+    for nm in sorted(x for x in dir(M) if re.fullmatch(r'q\d\d', x)):
+        F = Fig(); getattr(M, nm)(F); fn = os.path.join(fdir, f'{nm}_sol.png'); F.save(fn); out[int(nm[1:])] = fn
+    return out
+
+
 def main():
     files = {}
     pdf = None
@@ -124,16 +141,23 @@ def main():
     m = D.META
     docx = Document()
     docx.add_paragraph(f'SSC MTS {m["year"]} – {m["dd"]} {m["mon"]} {m["date"][-4:]} – Shift {m["shift"]} – Figures')
-    for n, (stem, opts) in files.items():
+    sols = solution_figs()
+    for n in sorted(set(files) | set(sols)):
         docx.add_paragraph(f'Q.{n}')
-        docx.add_paragraph('[figure]')
-        w = Image.open(stem).size[0]
-        docx.add_paragraph().add_run().add_picture(stem, width=Inches(min(5.5, w / 110)))
-        for i, fn in enumerate(opts):
-            docx.add_paragraph(f'Figure {i + 1}')
-            docx.add_paragraph().add_run().add_picture(fn, width=Inches(min(2.2, Image.open(fn).size[0] / 110)))
+        if n in files:
+            stem, opts = files[n]
+            docx.add_paragraph('[figure]')
+            w = Image.open(stem).size[0]
+            docx.add_paragraph().add_run().add_picture(stem, width=Inches(min(5.5, w / 110)))
+            for i, fn in enumerate(opts):
+                docx.add_paragraph(f'Figure {i + 1}')
+                docx.add_paragraph().add_run().add_picture(fn, width=Inches(min(2.2, Image.open(fn).size[0] / 110)))
+        if n in sols:
+            docx.add_paragraph('Solution:')
+            docx.add_paragraph().add_run().add_picture(sols[n], width=Inches(min(4.6, Image.open(sols[n]).size[0] / 110)))
     out = os.path.join(pdir, 'out', f'{m["prefix"]}-figures.docx')
-    docx.save(out); print('wrote', out, {n: (os.path.basename(s), len(o)) for n, (s, o) in files.items()})
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    docx.save(out); print('wrote', out, {n: (os.path.basename(s), len(o)) for n, (s, o) in files.items()}, 'solution figures', sorted(sols))
 
 
 main()
