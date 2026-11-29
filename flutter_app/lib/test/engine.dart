@@ -162,7 +162,7 @@ class Rules {
   String timingLine(int units) {
     if (mockId.contains('__') && isPyqId(mockId)) return 'One subject section of the paper on its own clock. Submit when you are done or when time runs out.';
     if (mockId.contains('__')) return 'One subject section of the mock on its own clock. Submit when you are done or when time runs out.';
-    if (mockId.startsWith('cw_') || mockId.startsWith('cwp_')) return 'One chapter test of 25 questions. Choose a 15-minute clock or untimed practice below.';
+    if (mockId.startsWith('cw_') || mockId.startsWith('cwp_')) return 'One chapter test of 25 questions. Choose a 15-minute clock or untimed practice below. In untimed practice, View Solution shows the answer and solution at once.';
     if (paper) return 'One paper on a single 2-hour clock. Move freely between the parts.';
     if (aic && !aicParts) return 'New SSC CHSL 2026 timing. Four separately timed parts of 15 minutes each, in order: English, Reasoning, Maths, General Awareness. You cannot go back to a finished part.';
     if (aicParts) return 'New SSC CGL 2026 timing. Five separately timed parts, in order: Maths 30 min, Reasoning 30, English 40, General Awareness 20, Computer 15. You cannot go back to a finished part.';
@@ -620,6 +620,7 @@ class Progress {
   int current = 0;
   List<int> remaining = [];
   bool untimed = false; // chapter tests can be taken without a clock
+  Set<int> seen = {}; // TSSC-PRACTICE-V1: untimed practice, questions whose solution was opened (answer locked)
   int startedAt = 0; // All India Challenge, live: server time of the first start (the 2 h 25 min hard stop runs from it)
 
   Map<String, dynamic> toJson() => {
@@ -631,6 +632,7 @@ class Progress {
         'c': current,
         'r': remaining,
         'ut': untimed,
+        if (seen.isNotEmpty) 'ps': seen.toList(),
         if (startedAt > 0) 'st': startedAt,
         'at': DateTime.now().millisecondsSinceEpoch,
       };
@@ -645,6 +647,7 @@ class Progress {
     p.current = (j['c'] as num? ?? 0).toInt();
     p.remaining = [for (final x in (j['r'] as List? ?? [])) (x as num).toInt()];
     p.untimed = j['ut'] == true;
+    p.seen = {for (final x in (j['ps'] as List? ?? [])) (x as num).toInt()};
     p.startedAt = (j['st'] as num? ?? 0).toInt();
     return p;
   }

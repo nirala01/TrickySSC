@@ -428,7 +428,96 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
     _persist();
   }
 
+  // TSSC-PRACTICE-V1 (2026-11-29): untimed practice of a chapter test / chapter PYQ test. "View Solution" shows
+  // right or wrong (correct option green) with the solution, and locks that question. Timed tests are untouched.
+  bool get _practice => pr.untimed && p.chapter != null;
+  bool get _locked => _practice && pr.seen.contains(pr.current);
+  static const _okC = Color(0xFF16A34A), _badC = Color(0xFFDC2626);
+
+  /// right / wrong / skip for a question whose solution was opened
+  String _seenState(int i) {
+    final a = pr.answers[i];
+    return a == null ? 'skip' : (a == p.questions[i].correct ? 'right' : 'wrong');
+  }
+
+  int _seenCount(String s) => pr.seen.where((i) => i < p.questions.length && _seenState(i) == s).length;
+
+  void _viewSolution() {
+    setState(() => pr.seen.add(pr.current));
+    _persist();
+  }
+
+  /// null = normal look; otherwise the green (correct) or red (chosen, wrong) of a locked question
+  Color? _lockColor(String k) {
+    if (!_locked) return null;
+    if (k == q.correct) return _okC;
+    if (k == pr.answers[pr.current]) return _badC;
+    return null;
+  }
+
+  Widget _solPanel(String title, IconData icon, Color c, String html, [String img = '']) => Container(
+        margin: const EdgeInsets.only(top: 8),
+        padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+        decoration: BoxDecoration(color: Color.lerp(Colors.white, c, 0.06), borderRadius: BorderRadius.circular(10), border: Border(left: BorderSide(color: c, width: 3))),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [Icon(icon, size: 16, color: c), const SizedBox(width: 5), Text(title, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: c))]),
+          const SizedBox(height: 4),
+          if (html.isNotEmpty) SolutionBody(html, size: 14.5),
+          if (img.isNotEmpty) Figure(img),
+        ]),
+      );
+
+  /// Under the options in practice: the View Solution button, or (once tapped) the verdict and the solution.
+  List<Widget> _practiceBlock() {
+    if (!_locked) {
+      return [
+        const SizedBox(height: 2),
+        OutlinedButton.icon(
+          onPressed: _viewSolution,
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size.fromHeight(48),
+            foregroundColor: const Color(0xFF047857),
+            backgroundColor: const Color(0xFFECFDF5),
+            side: const BorderSide(color: Color(0xFF10B981), width: 1.5),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          ),
+          icon: const Icon(Icons.lightbulb_outline, size: 20),
+          label: const Text('View Solution', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 15.5)),
+        ),
+        const Padding(
+          padding: EdgeInsets.only(top: 5, bottom: 2),
+          child: Text('Check your answer and read the solution. After this the answer cannot be changed.',
+              textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: softMuted, fontWeight: FontWeight.w600)),
+        ),
+      ];
+    }
+    final a = pr.answers[pr.current];
+    final st = _seenState(pr.current);
+    final c = st == 'right' ? _okC : (st == 'wrong' ? _badC : const Color(0xFFB45309));
+    final msg = st == 'right'
+        ? 'Correct! Well done.'
+        : (st == 'wrong' ? 'Incorrect. You chose $a, the correct answer is ${q.correct}.' : 'Not answered. The correct answer is ${q.correct}.');
+    return [
+      Container(
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+        decoration: BoxDecoration(color: Color.lerp(Colors.white, c, 0.08), borderRadius: BorderRadius.circular(12), border: Border.all(color: Color.lerp(Colors.white, c, 0.45)!)),
+        child: Row(children: [
+          Icon(st == 'right' ? Icons.check_circle : (st == 'wrong' ? Icons.cancel : Icons.info_outline), color: c, size: 20),
+          const SizedBox(width: 8),
+          Expanded(child: Text(msg, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: c))),
+        ]),
+      ),
+      if (q.explanation.isNotEmpty || q.solutionImage.isNotEmpty) _solPanel('Solution', Icons.lightbulb_outline, const Color(0xFF2563EB), q.explanation, q.solutionImage),
+      if (q.trick.isNotEmpty) _solPanel('Quick trick', Icons.bolt, const Color(0xFFD97706), q.trick),
+      if (q.concept.isNotEmpty) _solPanel('Concept', Icons.psychology_outlined, const Color(0xFF7C3AED), q.concept),
+      if (q.explanation.isEmpty && q.solutionImage.isEmpty && q.trick.isEmpty && q.concept.isEmpty)
+        const Padding(padding: EdgeInsets.only(top: 8), child: Text('A written solution is not available for this question.', style: TextStyle(fontSize: 13, color: softMuted, fontWeight: FontWeight.w600))),
+      const SizedBox(height: 4),
+    ];
+  }
+
   void _pick(String k) {
+    if (_locked) return; // TSSC-PRACTICE-V1: locked after View Solution
     // TSSC-EXAMUI-V1: tapping the selected option again clears the answer
     setState(() {
       if (pr.answers[pr.current] == k) {
@@ -441,6 +530,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
   }
 
   void _clear() {
+    if (_locked) return;
     setState(() => pr.answers.remove(pr.current));
     _persist();
   }
@@ -519,13 +609,15 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text(_lastUnit ? 'Submit the test?' : 'Submit ${unit.label}?'),
-        content: Text(_lastUnit
+        title: Text(_practice ? 'Finish practice?' : (_lastUnit ? 'Submit the test?' : 'Submit ${unit.label}?')),
+        content: Text(_practice
+            ? 'You answered $answered of $total questions. Your score will be saved.'
+            : _lastUnit
             ? 'You answered $answered of $total questions here. This ends the test and you cannot change any answers.'
             : 'You answered $answered of $total questions. You cannot return to this $_unitWord, and its remaining time will be lost.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep going')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(_lastUnit ? 'Submit test' : 'Submit $_unitWord')),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(_practice ? 'Finish' : (_lastUnit ? 'Submit test' : 'Submit $_unitWord'))),
         ],
       ),
     );
@@ -658,6 +750,10 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
   static const _markedC = Color(0xFF7C3AED);
 
   Color _stateColor(int i) {
+    if (_practice && pr.seen.contains(i)) {
+      final s = _seenState(i);
+      return s == 'right' ? _okC : (s == 'wrong' ? _badC : const Color(0xFF94A3B8));
+    }
     final a = pr.answers[i] != null, m = pr.marked.contains(i);
     if (m) return _markedC;
     if (a) return _answered;
@@ -703,6 +799,15 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                 const SizedBox(height: 10),
                 Text(unit.label, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 8),
+                if (_practice)
+                  Wrap(spacing: 12, runSpacing: 6, children: [
+                    legend(_okC, 'Correct', _seenCount('right')),
+                    legend(_badC, 'Wrong', _seenCount('wrong')),
+                    legend(const Color(0xFF94A3B8), 'Solution seen, not answered', _seenCount('skip')),
+                    legend(_answered, 'Chosen, not checked yet', count((i) => pr.answers[i] != null && !pr.seen.contains(i) && !pr.marked.contains(i))),
+                    legend(_markedC, 'Marked for Review', count((i) => pr.marked.contains(i) && !pr.seen.contains(i))),
+                  ])
+                else
                 Wrap(spacing: 12, runSpacing: 6, children: [
                   legend(_answered, 'Answered', count((i) => pr.answers[i] != null && !pr.marked.contains(i))),
                   legend(_notAnswered, 'Not Answered', count((i) => pr.answers[i] == null && pr.visited.contains(i) && !pr.marked.contains(i)), edge: _notAnsweredEdge),
@@ -766,7 +871,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                     _confirmSubmitUnit();
                   },
                   style: FilledButton.styleFrom(backgroundColor: widget.exam.c1, minimumSize: const Size.fromHeight(50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
-                  child: Text(_lastUnit ? 'Submit test' : 'Submit ${unit.label}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+                  child: Text(_practice ? 'Finish practice' : (_lastUnit ? 'Submit test' : 'Submit ${unit.label}'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
                 ),
               ]),
             ),
@@ -814,6 +919,22 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
               ),
             ]),
             actions: [
+              if (_practice)
+                Container(
+                  height: 40,
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  decoration: BoxDecoration(color: const Color(0xFFECFDF5), borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFF6EE7B7), width: 1.5)),
+                  child: Row(children: [
+                    const Text('Practice', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13, color: Color(0xFF065F46))),
+                    const SizedBox(width: 7),
+                    const Icon(Icons.check, size: 15, color: _okC),
+                    Text('${_seenCount('right')}', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14, color: _okC)),
+                    const SizedBox(width: 6),
+                    const Icon(Icons.close, size: 15, color: _badC),
+                    Text('${_seenCount('wrong')}', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14, color: _badC)),
+                  ]),
+                )
+              else
               Container(
                 height: 40,
                 padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -905,8 +1026,9 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                             else
                               for (final k in q.keys) _option(k, shown),
                             if (_showEn && !_hiTest && _en?[q.qNumOr(pr.current + 1)] != null) _hindiPanel(),
+                            if (_practice) ..._practiceBlock(),
                             Row(children: [
-                              if (pr.answers[pr.current] != null)
+                              if (pr.answers[pr.current] != null && !_locked)
                                 TextButton.icon(
                                   onPressed: _clear,
                                   style: TextButton.styleFrom(foregroundColor: softMuted, visualDensity: VisualDensity.compact),
@@ -965,7 +1087,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                                   borderRadius: BorderRadius.circular(15),
                                   onTap: _next,
                                   child: Center(
-                                    child: FittedBox(fit: BoxFit.scaleDown, child: Text(pr.current < unit.to ? 'Save & Next' : (_lastUnit ? 'Submit' : 'Review'),
+                                    child: FittedBox(fit: BoxFit.scaleDown, child: Text(pr.current < unit.to ? (_practice ? 'Next' : 'Save & Next') : (_practice ? 'Finish' : (_lastUnit ? 'Submit' : 'Review')),
                                         maxLines: 1, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 15))),
                                   ),
                                 ),
@@ -1076,19 +1198,20 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
     final exam = widget.exam;
     final keys = q.keys;
     Widget tile(String k) {
-      final sel = pr.answers[pr.current] == k;
+      final lc = _lockColor(k);
+      final sel = !_locked && pr.answers[pr.current] == k;
       return Expanded(
         child: Material(
-          color: sel ? Color.lerp(Colors.white, exam.c1, 0.10) : const Color(0xFFF8FAFF),
+          color: lc != null ? Color.lerp(Colors.white, lc, 0.12) : (sel ? Color.lerp(Colors.white, exam.c1, 0.10) : const Color(0xFFF8FAFF)),
           borderRadius: BorderRadius.circular(18),
           child: InkWell(
             borderRadius: BorderRadius.circular(18),
             onTap: () => _pick(k),
             child: Container(
               padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
-              decoration: BoxDecoration(borderRadius: BorderRadius.circular(18), border: Border.all(color: sel ? exam.c1 : Colors.transparent, width: 2)),
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(18), border: Border.all(color: lc ?? (sel ? exam.c1 : Colors.transparent), width: 2)),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                _letter(k, sel),
+                _letter(k, sel, lc),
                 SizedBox(height: 124, child: Center(child: Figure(_img(k, shown), maxHeight: 112, tapZoom: false))),
               ]),
             ),
@@ -1112,7 +1235,8 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
   }
 
   Widget _option(String k, Question shown) {
-    final sel = pr.answers[pr.current] == k;
+    final lc = _lockColor(k);
+    final sel = !_locked && pr.answers[pr.current] == k;
     final c1 = widget.exam.c1;
     final txt = stripFigRef(shown.option(k));
     final img = _img(k, shown);
@@ -1123,9 +1247,9 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
         child: Ink(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
-            color: sel ? null : const Color(0xFFF8FAFF),
+            color: lc != null ? Color.lerp(Colors.white, lc, 0.10) : (sel ? null : const Color(0xFFF8FAFF)),
             gradient: sel ? LinearGradient(colors: [Color.lerp(Colors.white, c1, .06)!, Color.lerp(Colors.white, c1, .14)!], begin: Alignment.topCenter, end: Alignment.bottomCenter) : null,
-            border: Border.all(color: sel ? c1 : Colors.transparent, width: 2),
+            border: Border.all(color: lc ?? (sel ? c1 : Colors.transparent), width: 2),
           ),
           child: InkWell(
             borderRadius: BorderRadius.circular(18),
@@ -1133,7 +1257,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
             child: Padding(
               padding: const EdgeInsets.all(11),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                _letter(k, sel),
+                _letter(k, sel, lc),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Padding(
@@ -1152,7 +1276,16 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
     );
   }
 
-  Widget _letter(String k, bool sel) {
+  Widget _letter(String k, bool sel, [Color? lock]) {
+    if (lock != null) {
+      return Container(
+        width: 34,
+        height: 34,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: lock),
+        child: Text(k, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15, color: Colors.white)),
+      );
+    }
     final c1 = widget.exam.c1;
     return Container(
       width: 34,
