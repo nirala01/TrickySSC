@@ -735,17 +735,16 @@ let appTodayIds = new Set();
 let drillSrc = '';   // '' | 'app' | 'web' — narrows the 'new' drill to one sign-up source
 
 // ── TSSC-VIA-V1: was this attempt given in the app or on the website? ───────
-// App builds from 2026-11-29 write via:'android-app' on every attempt. Older app
-// attempts carry the same fields as the website's, so they are told apart by
-// clientSubmittedAt: the app (Dart) writes microseconds (6 digits), the website
-// (JS) milliseconds (3 digits). The app also always writes a partD key, which
-// the website only does on SSC GD papers.
+// Attempts from the app and the website carry the same fields, so: the app
+// (Dart) writes clientSubmittedAt with microseconds (6 digits), the website (JS)
+// with milliseconds (3 digits). V2: and the candidate must have actually used
+// the app in this report window (appTodayIds) — anyone else is website.
+// (partD is NOT a marker: mock-test, test-ntpc and test-sm also write it.)
 function attemptVia(a){
   if(a.via) return a.via === 'android-app' ? 'app' : 'web';
+  if(!a.uid || !appTodayIds.has(a.uid)) return 'web';
   const m = String(a.clientSubmittedAt || '').match(/\.(\d+)Z?$/);
-  if(m && m[1].length > 3) return 'app';
-  if(Object.prototype.hasOwnProperty.call(a, 'partD') && !/^ssc-gd/i.test(String(a.exam || ''))) return 'app';
-  return 'web';
+  return (m && m[1].length > 3) ? 'app' : 'web';
 }
 // Dropdown choice on each "by course" card: '' (all) | 'web' | 'app'.
 const courseVia = { mock:'', pyq:'' };
