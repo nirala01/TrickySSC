@@ -435,7 +435,7 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [Icon(icon, size: 16, color: c), const SizedBox(width: 5), Text(title, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: c))]),
           const SizedBox(height: 4),
-          if (html.isNotEmpty) Rich(contentHtml(html), size: 14.5),
+          if (html.isNotEmpty) SolutionBody(html, size: 14.5),
           if (img.isNotEmpty) Figure(img),
         ]),
       );

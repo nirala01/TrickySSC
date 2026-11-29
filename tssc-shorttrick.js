@@ -46,7 +46,7 @@
     var parts = s.split(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$)/), out = [''], i;
     for (i = 0; i < parts.length; i++) {
       if (i % 2) { out[out.length - 1] += parts[i]; continue; }
-      var re = /([.!?।])(\s+)(?=\S)/g, last = 0, m, seg = parts[i];
+      var re = /([.!?।])(\s+)/g, last = 0, m, seg = parts[i];
       while ((m = re.exec(seg))) {
         var upto = seg.slice(last, m.index + 1), next = seg.charAt(m.index + m[0].length);
         var whole = out[out.length - 1] + upto;

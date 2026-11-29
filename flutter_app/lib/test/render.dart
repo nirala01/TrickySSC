@@ -110,6 +110,118 @@ String contentHtml(String raw) {
   return _texify(s);
 }
 
+// TSSC-SHORTTRICK-V1: the "Short trick" part of a solution is shown in its own box,
+// one line per step, each line starting with an arrow (same as tssc-shorttrick.js on the website).
+final RegExp _stRe = RegExp(
+  r'<div[^>]*>\s*<(?:strong|b)[^>]*>\s*(short\s*trick|शॉर्ट\s*ट्रिक|शार्ट\s*ट्रिक)\s*[:：]?\s*</(?:strong|b)>\s*</div>\s*<div[^>]*>(.*?)</div>',
+  caseSensitive: false,
+  dotAll: true,
+);
+final RegExp _stAbbr = RegExp(r'(?:\b(?:Rs|No|Nos|approx|vs|etc|i\.e|e\.g|viz|cm|km|kg|hr|hrs|min|sec|sq|cu|p\.a|a\.m|p\.m|St|Dr|Mr)|\b[A-Za-z])\.$');
+
+/// Splits text at sentence ends. Formulas (\( … \), \[ … \]) and HTML tags are never split.
+List<String> _stSentences(String s) {
+  final out = <String>[];
+  var buf = '';
+  final keep = RegExp(r'\\\(.*?\\\)|\\\[.*?\\\]|<[^>]+>', dotAll: true);
+  final end = RegExp(r'([.!?।])\s+');
+  final lower = RegExp(r'[a-z]');
+  void plain(String t) {
+    var last = 0;
+    for (final m in end.allMatches(t)) {
+      final next = m.end < t.length ? t[m.end] : '';
+      final whole = buf + t.substring(last, m.start + 1);
+      if (lower.hasMatch(next) || (m[1] == '.' && _stAbbr.hasMatch(whole))) continue;
+      out.add(whole);
+      buf = '';
+      last = m.end;
+    }
+    buf += t.substring(last);
+  }
+
+  var pos = 0;
+  for (final m in keep.allMatches(s)) {
+    if (m.start > pos) plain(s.substring(pos, m.start));
+    buf += m[0]!;
+    pos = m.end;
+  }
+  if (pos < s.length) plain(s.substring(pos));
+  out.add(buf);
+  return out.map((e) => e.trim()).where((e) => e.replaceAll(RegExp(r'<[^>]+>'), '').trim().isNotEmpty).toList();
+}
+
+/// Solution text. A "Short trick" block inside it becomes a box with arrow lines; the rest is unchanged.
+class SolutionBody extends StatelessWidget {
+  final String raw;
+  final double size;
+  const SolutionBody(this.raw, {super.key, this.size = 14.5});
+
+  @override
+  Widget build(BuildContext context) {
+    final m = _stRe.firstMatch(raw);
+    if (m == null) return Rich(contentHtml(raw), size: size);
+    final body = (m[2] ?? '')
+        .replaceFirst(RegExp(r'^\s*<span[^>]*>\s*(?:&mdash;|—|–|-)\s*</span>\s*'), '')
+        .replaceFirst(RegExp(r'^\s*(?:&mdash;|—|–)\s*'), '');
+    final rows = _stSentences(body);
+    if (rows.isEmpty) return Rich(contentHtml(raw), size: size);
+    final before = raw.substring(0, m.start), after = raw.substring(m.end);
+    const amber = Color(0xFF92400E);
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      if (before.trim().isNotEmpty) Rich(contentHtml(before), size: size),
+      Container(
+        width: double.infinity,
+        margin: const EdgeInsets.only(top: 2, bottom: 8),
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: const Color(0xFFFFFBEB),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: const Color(0xFFFCD34D)),
+        ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: const BoxDecoration(gradient: LinearGradient(colors: [Color(0xFFFDE68A), Color(0xFFFEF3C7)])),
+            child: Row(children: [
+              const Icon(Icons.bolt, size: 16, color: amber),
+              const SizedBox(width: 5),
+              Text((m[1] ?? 'Short trick').trim().toUpperCase(),
+                  style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: amber, letterSpacing: 0.7)),
+            ]),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 6, 12, 7),
+            child: Column(children: [
+              for (var i = 0; i < rows.length; i++)
+                Container(
+                  padding: const EdgeInsets.symmetric(vertical: 5),
+                  decoration: i == 0 ? null : const BoxDecoration(border: Border(top: BorderSide(color: Color(0xFFFDE68A)))),
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Container(
+                      width: 20,
+                      height: 20,
+                      margin: const EdgeInsets.only(top: 1),
+                      decoration: const BoxDecoration(color: Color(0xFFF59E0B), shape: BoxShape.circle),
+                      child: const Icon(Icons.arrow_forward, size: 13, color: Colors.white),
+                    ),
+                    const SizedBox(width: 9),
+                    Expanded(
+                      child: i == rows.length - 1
+                          ? Rich(contentHtml(rows[i]), size: size, color: amber, weight: FontWeight.w700)
+                          : Rich(contentHtml(rows[i]), size: size),
+                    ),
+                  ]),
+                ),
+            ]),
+          ),
+        ]),
+      ),
+      if (after.trim().isNotEmpty) Rich(contentHtml(after), size: size),
+    ]);
+  }
+}
+
 class Rich extends StatelessWidget {
   final String html;
   final double size;
