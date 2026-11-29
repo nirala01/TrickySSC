@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Question Enricher — TrickySSC admin</title>
+<style>
+  :root{--bg:#0f172a;--panel:#fff;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;
+        --ok:#16a34a;--ok-bg:#f0fdf4;--warn:#d97706;--warn-bg:#fffbeb;--bad:#dc2626;--bad-bg:#fef2f2;--chip:#f1f5f9}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",Arial,sans-serif;color:var(--ink);background:#f8fafc}
+  header{background:var(--bg);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+  header h1{font-size:16px;margin:0;font-weight:600}
+  header .spacer{flex:1}
+  header .who{font-size:12px;color:#cbd5e1}
+  main{max-width:1200px;margin:0 auto;padding:18px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+  .panel h2{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:0 0 12px}
+  .step{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:700;margin-right:8px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+  label.f{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+  input[type=text],input[type=password],input[type=number],select{padding:8px 10px;border:1px solid var(--line);border-radius:7px;font:inherit;background:#fff;min-width:150px}
+  input[type=number]{min-width:90px;width:100px}
+  button{padding:8px 14px;border:1px solid transparent;border-radius:7px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+  button.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  button.ghost:hover{background:#f8fafc}
+  button.sm{padding:4px 9px;font-size:12px;font-weight:500}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button.danger{background:var(--bad)}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+  .chip{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;margin:2px 4px 2px 0}
+  .chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.warn{background:var(--warn-bg);color:var(--warn)} .chip.bad{background:var(--bad-bg);color:var(--bad)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);background:#f8fafc}
+  .st{font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;white-space:nowrap}
+  .st.todo{background:var(--chip);color:var(--muted)} .st.run{background:#dbeafe;color:#1d4ed8}
+  .st.done{background:var(--ok-bg);color:var(--ok)} .st.part{background:var(--warn-bg);color:var(--warn)} .st.fail{background:var(--bad-bg);color:var(--bad)}
+  .st.skip{background:var(--chip);color:var(--muted)}
+  .barwrap{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0}
+  .bar{height:100%;width:0;background:var(--accent);transition:width .3s}
+  .log{font:12px/1.5 ui-monospace,Consolas,monospace;background:#0b1220;color:#cbd5e1;border-radius:8px;padding:10px;max-height:220px;overflow:auto;white-space:pre-wrap}
+  .log .e{color:#fca5a5} .log .w{color:#fcd34d} .log .o{color:#86efac}
+  .note{background:var(--warn-bg);border:1px solid #fde68a;color:#92400e;border-radius:8px;padding:10px 12px;font-size:12.5px;margin-bottom:14px}
+  .groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+  .grp{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;gap:8px;align-items:flex-start;background:#fff;cursor:pointer}
+  .grp.sel{border-color:var(--accent);background:#eff6ff}
+  .grp small{color:var(--muted);display:block}
+  .review{background:#f8fafc;border-top:1px solid var(--line)}
+  .review td{font-size:12.5px}
+  .qt{max-width:560px}
+  select.lv{min-width:110px;font-size:12px;padding:4px 6px}
+  .lv-easy{color:var(--ok);font-weight:700} .lv-moderate{color:var(--warn);font-weight:700} .lv-hard{color:var(--bad);font-weight:700}
+  .hidden{display:none!important}
+  .opts label{font-size:13px;display:block;margin:3px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Question Enricher · Difficulty</h1>
+  <span class="who" id="who">not signed in</span>
+  <div class="spacer"></div>
+  <span class="who" id="usage"></span>
+  <button class="ghost" id="signIn">Sign in</button>
+</header>
+<main>
+  <div class="note">
+    Marks every question of the chosen PYQ papers or mocks as <b>easy</b>, <b>moderate</b> or <b>hard</b>.
+    Where enough students have answered a question, the level comes from their real results (same rule as the
+    dashboard: 70% or more correct = easy, 40–69% = moderate, below 40% = hard). The rest are judged by Claude.
+    It writes <b>only</b> <code>difficulty</code>, <code>difficultySrc</code>, <code>difficultyPct</code>,
+    <code>difficultyPrev</code> and <code>difficultyAt</code> with <code>update()</code> — the question, options,
+    answer and solution are never touched. <i>Undo</i> puts the old value back.
+  </div>
+
+  <div class="panel">
+    <h2><span class="step">1</span>Claude API key &amp; model</h2>
+    <div class="row">
+      <div style="flex:1;min-width:260px"><label class="f">API key (platform.claude.com → Keys &amp; access). Kept only in this browser.</label>
+        <input type="password" id="apiKey" placeholder="sk-ant-..." style="width:100%"></div>
+      <div><label class="f">Model</label>
+        <select id="model">
+          <option value="claude-haiku-5-5">Haiku 5.5 (cheapest)</option>
+          <option value="claude-sonnet-5-5">Sonnet 5.5 (about 20× the cost)</option>
+          <option value="claude-opus-5-5">Opus 5.5 (about 40× the cost)</option>
+        </select></div>
+      <div><label class="f">Tests at a time</label>
+        <select id="parallel"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></div>
+      <div><label class="f">Stop this run at ($)</label>
+        <input type="number" id="cap" min="1" step="1" value="25"></div>
+      <button class="ghost" id="testKey">Test key</button><span class="hint" id="keyMsg"></span>
+    </div>
+    <div class="hint">Do a dry run on one paper with Haiku and one with Sonnet, open <i>Review</i> on both, and keep the cheaper one if the levels look the same to you.</div>
+  </div>
+
+  <div class="panel">
+    <h2><span class="step">2</span>Pick the tests</h2>
+    <div class="row">
+      <div><label class="f">Type</label>
+        <select id="kind"><option value="pyq">PYQ papers</option><option value="mock">Mocks</option></select></div>
+      <div><label class="f">Exam</label>
+        <select id="exam">
+          <option value="ssc-cgl">SSC CGL</option><option value="ssc-chsl">SSC CHSL</option><option value="ssc-gd">SSC GD</option>
+          <option value="ssc-mts">SSC MTS</option><option value="rrb-ntpc">RRB NTPC Graduate</option>
+          <option value="rrb-ntpc-ug">RRB NTPC UG</option><option value="rrb-sm">RRB Station Master</option>
+        </select></div>
+      <button class="ghost" id="loadSets" disabled>Load</button>
+      <span class="hint" id="setsMsg">Sign in first.</span>
+    </div>
+    <div class="groups" id="groups" style="margin-top:12px"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="ghost sm" id="selAll">Select all</button><button class="ghost sm" id="selNone">Select none</button>
+      <span class="hint" id="estMsg"></span>
+    </div>
+    <div class="opts" style="margin-top:10px">
+      <label>Use students' results when at least <input type="number" id="minN" min="0" step="5" value="20" style="width:70px;min-width:70px;padding:3px 6px"> students have answered the question (0 = never, always ask Claude)</label>
+      <label><input type="checkbox" id="retag"> Mark again the questions this tool has already marked</label>
+      <label><input type="checkbox" id="overHand"> Also replace easy / moderate / hard tags that came with the upload file (off = keep them, mark only blank or "medium")</label>
+      <label><input type="checkbox" id="dry"> Dry run (work out the levels, but don't write to Firebase)</label>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2><span class="step">3</span>Mark</h2>
+    <div class="row">
+      <button id="start" disabled>Mark selected tests</button>
+      <button class="danger" id="stop" disabled>Stop</button>
+      <button class="ghost" id="undo" disabled>Undo on selected tests</button>
+      <span class="hint" id="runMsg"></span>
+    </div>
+    <div class="barwrap"><div class="bar" id="bar"></div></div>
+    <div id="chips"></div>
+    <div style="overflow:auto;margin-top:10px">
+      <table><thead><tr><th>Test</th><th>Qs</th><th>Status</th><th>Easy</th><th>Moderate</th><th>Hard</th><th>Result</th><th></th></tr></thead>
+      <tbody id="rows"><tr><td colspan="8" style="color:var(--muted);text-align:center;padding:24px">Load tests to begin.</td></tr></tbody></table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Log</h2>
+    <div class="log" id="log"></div>
+  </div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+"use strict";
+/* TSSC-ENRICH-V1 — difficulty marking for PYQ papers and mocks.
+   Tricks and solution figures will be added to this page as further tasks. */
+/* ───────────── config ───────────── */
+const firebaseConfig = {
+  apiKey: "AIzaSyC4kjEYEZ6Zit9su9V5xpUhMd7vLhE90zA",
+  authDomain: "trickyssc-17bb3.firebaseapp.com",
+  projectId: "trickyssc-17bb3",
+  storageBucket: "trickyssc-17bb3.firebasestorage.app",
+  messagingSenderId: "450627057220",
+  appId: "1:450627057220:web:366267bf437d94f20c6e11"
+};
+const ADMIN_EMAILS = ['nirala01@gmail.com', 'ashish@trickyssc.com'];
+/* USD per million tokens (input, output) — used only for the running cost shown on this page */
+const PRICE = { 'claude-haiku-5-5': [0.10, 0.50], 'claude-sonnet-5-5': [2, 10], 'claude-opus-5-5': [4, 20] };
+const EXAM_LABEL = {
+  'ssc-cgl': 'SSC CGL (graduate level)', 'ssc-chsl': 'SSC CHSL (Class 12 level)', 'ssc-gd': 'SSC GD Constable (Class 10 level)',
+  'ssc-mts': 'SSC MTS (Class 10 level)', 'rrb-ntpc': 'RRB NTPC Graduate level CBT', 'rrb-ntpc-ug': 'RRB NTPC Undergraduate (Class 12) level CBT',
+  'rrb-sm': 'RRB Station Master CBT (graduate level)' };
+const LEVELS = ['easy', 'moderate', 'hard'];
+const CHUNK = 60;            // questions per Claude call
+const EASY_PCT = 70, MOD_PCT = 40;   // same cut-offs as dashboard.html diffTag()
+const LOW_ATTEMPT = 0.4;     // fewer than 40% of candidates tried it → one level harder
+
+/* ───────────── pure helpers (no DOM, no Firebase) ───────────── */
+const stripLang = id => String(id || '').replace(/([_\-])(hi|en|hindi|english)$/i, '');
+const isT2 = tier => /2|ii/i.test(String(tier || ''));
+function normSubject(name) {
+  const k = String(name || '').trim().toLowerCase();
+  if (!k) return null;
+  if (/हिंदी|हिन्दी|hindi/.test(k)) return 'hindi';
+  if (/statistic|सांख्यिक/.test(k)) return 'statistics';
+  if (/finance|econom|वित्त|अर्थ/.test(k)) return 'finance_economics';
+  if (/computer|कंप्यूटर|कम्प्यूटर/.test(k)) return 'computer';
+  if (/english|अंग्रेज/.test(k)) return 'english';
+  if (/quant|math|गणित|numer|arith/.test(k)) return 'quant';
+  if (/reason|intelligen|तर्क|बुद्धि/.test(k)) return 'reasoning';
+  if (/aware|knowledge|studies|science|सामान्य|ज्ञान|विज्ञान|जागरूकता|^ga$|^gk$|^gs$/.test(k)) return 'ga';
+  return null;
+}
+/* question-number bands, used only when a PYQ doc's subject field is blank or unrecognised */
+function bandSubject(exam, tier, q) {
+  if (exam === 'ssc-gd') return q <= 20 ? 'reasoning' : q <= 40 ? 'ga' : q <= 60 ? 'quant' : 'english';
+  if (exam === 'ssc-cgl' || exam === 'ssc-chsl') {
+    if (!isT2(tier)) return q <= 25 ? 'reasoning' : q <= 50 ? 'ga' : q <= 75 ? 'quant' : 'english';
+    if (exam === 'ssc-chsl') return q <= 30 ? 'quant' : q <= 60 ? 'reasoning' : q <= 100 ? 'english' : q <= 125 ? 'ga' : 'computer';
+    return q <= 30 ? 'quant' : q <= 60 ? 'reasoning' : q <= 105 ? 'english' : q <= 130 ? 'ga' : 'computer';
+  }
+  return 'general';
+}
+/* what the stored difficulty value means */
+function dkey(d) { d = String(d || '').toLowerCase(); return /easy/.test(d) ? 'easy' : /(hard|difficult|tough)/.test(d) ? 'hard' : /mod/.test(d) ? 'moderate' : ''; }
+/* state of a question doc: 'tool' = marked by this page, 'hand' = easy/moderate/hard that came with the upload, 'none' = blank or the "medium" default */
+function tagState(q) { return q.difficultySrc ? 'tool' : (dkey(q.difficulty) ? 'hand' : 'none'); }
+function needsMark(q, retag, overHand) { const s = tagState(q); return s === 'none' || (s === 'tool' && retag) || (s === 'hand' && overHand); }
+/* level from real results. st = {a: answered, c: correct}; n = candidates who took the test. null = not enough data */
+function levelFromStats(st, n, minN) {
+  if (!st || !(minN > 0)) return null;
+  const a = Number(st.a) || 0, c = Number(st.c) || 0;
+  if (a < minN || a <= 0) return null;
+  const pct = Math.round(Math.min(c, a) * 100 / a);
+  let i = pct >= EASY_PCT ? 0 : pct >= MOD_PCT ? 1 : 2;
+  if (n > 0 && a / n < LOW_ATTEMPT && i < 2) i++;
+  return { level: LEVELS[i], pct };
+}
+function parseLevels(text) {
+  let arr; const t = String(text || '').replace(/```[a-z]*/gi, '').trim();
+  try { arr = JSON.parse(t); } catch (e) { const m = t.match(/\[[\s\S]*\]/); if (!m) return null; try { arr = JSON.parse(m[0]); } catch (e2) { return null; } }
+  if (!Array.isArray(arr)) return null;
+  const out = {};
+  arr.forEach(x => { const d = String((x && x.d) || '').trim().toLowerCase().charAt(0); const lv = d === 'e' ? 'easy' : d === 'm' ? 'moderate' : d === 'h' ? 'hard' : ''; if (lv && x.i != null) out[Number(x.i)] = lv; });
+  return out;
+}
+const plain = (s, n) => String(s == null ? '' : s).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+function optText(q) { const o = q.options || {}; return ['A', 'B', 'C', 'D'].map(k => { const v = o[k] || q['option_' + k] || ''; return v ? `(${k}) ${plain(v, 100)}` : ''; }).filter(Boolean).join(' '); }
+function estTokens(nQ) { return { input: nQ * 260 + Math.ceil(nQ / CHUNK) * 700, output: nQ * 14 }; }
+function cost(model, input, output) { const p = PRICE[model] || PRICE['claude-sonnet-5-5']; return (input * p[0] + output * p[1]) / 1e6; }
+
+const SYSTEM = `You grade the difficulty of questions from Indian government recruitment exam papers and mock tests (SSC CGL, CHSL, GD, MTS; RRB NTPC, Station Master) for TrickySSC.
+Give each question exactly one level: easy, moderate or hard. Judge it for a serious, well-prepared candidate of the exam named on the first line, solving it inside the real paper under time pressure. The same question can be moderate in a Class 10 level exam and easy in a graduate level one.
+
+easy     — most prepared candidates get it right quickly: a direct formula or one-step calculation, a familiar pattern, a common word or rule, a very well known fact.
+moderate — needs two or three steps, some care, or a fact or rule that only part of the prepared candidates know; solvable in normal time.
+hard     — many prepared candidates get it wrong or leave it: long or multi-concept calculation, a trap, an unfamiliar pattern, a rare word or fine grammar point, an obscure or very recent fact, a time-consuming puzzle or passage.
+
+By subject:
+- quant / maths: count the real steps and the calculation load; a known short-cut that gives the answer in one line makes it easier.
+- reasoning: a standard single-rule pattern is easy; several conditions, long arrangements or an unusual rule are harder.
+- english / hindi language: common vocabulary and basic grammar are easy; rare words, close options and subtle errors are harder. Passage and cloze items follow the difficulty of that item.
+- general awareness, science, computer, statistics, finance and economics: judge how widely the fact is known among prepared candidates, not how simple the wording is.
+
+In a real paper roughly a third of the questions are easy, about half moderate and the rest hard. Use that only as a sanity check — grade each question on its own merit and never force a quota.
+Items marked [figure] have a picture you cannot see: grade from the text, options and solution given.
+Hindi-medium text is graded by the same standard.
+Output ONLY a JSON array, no prose, no code fences: [{"i":1,"d":"e"},{"i":2,"d":"m"},{"i":3,"d":"h"}] — "i" is the # number of the item, "d" is e, m or h; one object per item, in the given order.`;
+
+if (typeof document === 'undefined') { if (typeof module !== 'undefined') module.exports = { stripLang, normSubject, bandSubject, dkey, tagState, needsMark, levelFromStats, parseLevels, plain, optText, estTokens, cost, SYSTEM }; }
+else {
+/* ───────────── state ───────────── */
+const $ = id => document.getElementById(id);
+let db, auth, user = null, units = [], groups = [], jobs = [], running = false, stopFlag = false, abort = null;
+const USAGE = { calls: 0, input: 0, output: 0, usd: 0 };
+const store = { get: k => { try { return localStorage.getItem('tssc_enrich_' + k) || ''; } catch (e) { return ''; } },
+                set: (k, v) => { try { localStorage.setItem('tssc_enrich_' + k, v); } catch (e) {} } };
+let savedKey = store.get('key'); if (!savedKey) { try { savedKey = localStorage.getItem('tssc_pyqtag_key') || ''; } catch (e) {} }   // the key saved on the PYQ Chapter Tagger page
+$('apiKey').value = savedKey; if (store.get('model') && PRICE[store.get('model')]) $('model').value = store.get('model');
+$('apiKey').oninput = () => store.set('key', $('apiKey').value.trim());
+$('model').onchange = () => { store.set('model', $('model').value); showEstimate(); };
+
+function log(msg, cls) { const d = document.createElement('div'); d.className = cls || ''; d.textContent = new Date().toLocaleTimeString() + '  ' + msg; $('log').prepend(d); }
+function showUsage() { $('usage').textContent = USAGE.calls ? `${USAGE.calls} calls · ${(USAGE.input / 1000).toFixed(0)}k in / ${(USAGE.output / 1000).toFixed(1)}k out · about $${USAGE.usd.toFixed(2)}` : ''; }
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const capUsd = () => Math.max(0, Number($('cap').value) || 0);
+
+/* ───────────── Firebase ───────────── */
+firebase.initializeApp(firebaseConfig); db = firebase.firestore(); auth = firebase.auth();
+const FV = firebase.firestore.FieldValue;
+auth.onAuthStateChanged(u => {
+  user = (u && (ADMIN_EMAILS.includes(u.email) || /@trickyssc\.com$/.test(u.email || ''))) ? u : null;
+  if (u && !user) { log('This account is not an admin: ' + u.email, 'e'); auth.signOut(); }
+  $('who').textContent = user ? 'signed in — ' + user.email : 'not signed in';
+  $('signIn').textContent = user ? 'Sign out' : 'Sign in';
+  $('loadSets').disabled = !user; $('setsMsg').textContent = user ? '' : 'Sign in first.';
+});
+$('signIn').onclick = async () => {
+  if (user) return auth.signOut();
+  try { await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); } catch (e) { log('Sign-in failed: ' + e.message, 'e'); }
+};
+
+/* ───────────── Claude ───────────── */
+async function claude(system, userText, maxTokens, signal) {
+  const key = $('apiKey').value.trim(); if (!key) throw new Error('No API key');
+  const model = $('model').value;
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST', signal,
+      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model, max_tokens: maxTokens, system, messages: [{ role: 'user', content: userText }] })
+    });
+    if (res.status === 429 || res.status === 529 || res.status >= 500) {
+      const wait = Math.min(60000, 3000 * 2 ** attempt); log(`API ${res.status} — waiting ${wait / 1000}s`, 'w'); await sleep(wait); continue;
+    }
+    if (!res.ok) { let m = await res.text(); try { m = JSON.parse(m).error.message; } catch (e) {} throw new Error(res.status + ': ' + m); }
+    const j = await res.json(); const u = j.usage || {};
+    const inp = (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), out = u.output_tokens || 0;
+    USAGE.calls++; USAGE.input += inp; USAGE.output += out; USAGE.usd += cost(model, inp, out); showUsage();
+    return { text: (j.content || []).map(c => c.text || '').join(''), stop: j.stop_reason };
+  }
+  throw new Error('API kept failing (rate limit / overload)');
+}
+$('testKey').onclick = async () => {
+  $('keyMsg').textContent = 'Checking…';
+  try { const r = await claude('Reply with the single word OK.', 'ping', 10); $('keyMsg').textContent = 'Key works ✓ (' + r.text.trim() + ')'; }
+  catch (e) { $('keyMsg').textContent = e.message; }
+};
+
+/* ───────────── tests to pick from ───────────── */
+const langOf = p => /^h/i.test(String(p.language || p.lang || 'en')) ? 'hi' : 'en';
+$('loadSets').onclick = async () => {
+  const exam = $('exam').value, kind = $('kind').value;
+  $('setsMsg').textContent = 'Loading…'; $('groups').innerHTML = ''; jobs = []; units = []; groups = []; renderRows();
+  try {
+    const by = {};
+    if (kind === 'pyq') {
+      const snap = await db.collection('papers').where('exam', '==', exam).get();
+      snap.forEach(d => { const p = { id: d.id, ...d.data() };
+        if (String(p.type || '').toLowerCase() === 'mock' || p.mockId) return;
+        const key = [p.year, p.tier, p.shift, p.heldOn].join('|');
+        const g = by[key] = by[key] || { kind, exam, year: String(p.year || ''), tier: String(p.tier || ''), shift: p.shift || '', heldOn: p.heldOn || '', en: '', hi: '', n: 0 };
+        g[langOf(p)] = p.paperId || p.id; g.n = Math.max(g.n, Number(p.questionCount) || 0); });
+      units = Object.values(by).filter(p => p.en || p.hi).sort((a, b) => (b.year + b.heldOn).localeCompare(a.year + a.heldOn) || String(a.shift).localeCompare(String(b.shift)));
+    } else {
+      const snap = await db.collection('mock_tests').where('exam', '==', exam).get();
+      snap.forEach(d => { const p = { id: d.id, ...d.data() }; const mid = p.mockId || p.id; const key = stripLang(mid);
+        const g = by[key] = by[key] || { kind, exam, tier: String(p.tier || ''), num: Number(p.mockNum || p.seriesNum) || 0, title: '', en: '', hi: '', n: 0 };
+        const L = /[_\-](hi|hindi)$/i.test(mid) ? 'hi' : /[_\-](en|english)$/i.test(mid) ? 'en' : langOf(p);
+        g[L] = mid; g.n = Math.max(g.n, Number(p.totalQuestions) || 0); if (!g.title || L === 'en') g.title = p.title || g.title; });
+      units = Object.values(by).filter(p => p.en || p.hi).sort((a, b) => a.tier.localeCompare(b.tier) || a.num - b.num);
+    }
+    units.forEach(u => { u.statsKey = stripLang(u.en || u.hi); });
+    const gk = {};
+    units.forEach(u => { const k = kind === 'pyq' ? u.year + '|' + u.tier : u.tier; (gk[k] = gk[k] || { name: kind === 'pyq' ? `${u.year} · ${isT2(u.tier) ? 'Tier II' : 'Tier I'}` : `Mocks · ${u.tier || 'tier ?'}`, units: [], sel: false }).units.push(u); });
+    groups = Object.values(gk); if (kind === 'pyq') groups.sort((a, b) => b.name.localeCompare(a.name));
+    $('setsMsg').textContent = `${units.length} ${kind === 'pyq' ? 'papers' : 'mocks'} · ${units.reduce((a, u) => a + (u.n || 0), 0)} questions (one language) in ${groups.length} groups`;
+    renderGroups();
+  } catch (e) { $('setsMsg').textContent = 'Failed: ' + e.message; log(e.message, 'e'); }
+};
+function renderGroups() {
+  $('groups').innerHTML = groups.map((g, i) => `<label class="grp ${g.sel ? 'sel' : ''}"><input type="checkbox" data-g="${i}" ${g.sel ? 'checked' : ''}>
+    <span><b>${esc(g.name)}</b><small>${g.units.length} tests · ${g.units.reduce((a, p) => a + (p.n || 0), 0)} questions</small></span></label>`).join('');
+  $('groups').querySelectorAll('input').forEach(cb => cb.onchange = () => { groups[+cb.dataset.g].sel = cb.checked; renderGroups(); buildJobs(); });
+  setButtons();
+}
+function setButtons() { const any = groups.some(g => g.sel); $('start').disabled = running || !any; $('undo').disabled = running || !any; $('loadSets').disabled = running || !user; }
+$('selAll').onclick = () => { groups.forEach(g => g.sel = true); renderGroups(); buildJobs(); };
+$('selNone').onclick = () => { groups.forEach(g => g.sel = false); renderGroups(); buildJobs(); };
+function buildJobs() {
+  jobs = []; groups.filter(g => g.sel).forEach(g => g.units.forEach(p => jobs.push({ p, status: 'todo', cnt: { easy: 0, moderate: 0, hard: 0 }, total: 0, note: '', rows: [] })));
+  renderRows(); showEstimate(); updateBar();
+}
+function showEstimate() {
+  const nQ = jobs.reduce((a, j) => a + (j.p.n || 100), 0); if (!nQ) { $('estMsg').textContent = ''; return; }
+  const t = estTokens(nQ);
+  $('estMsg').textContent = `${jobs.length} tests · ${nQ} questions · at most about $${cost($('model').value, t.input, t.output).toFixed(2)} with this model (less where students' results are used)`;
+}
+function label(p) {
+  if (p.kind === 'mock') return p.title || `${p.exam} ${p.tier} mock ${p.num}`;
+  return `${p.year} · ${isT2(p.tier) ? 'T2' : 'T1'} · ${p.heldOn || ''} · ${p.shift || ''}`.replace(/( · )+$/, '');
+}
+const ST_TEXT = { todo: 'Waiting', run: 'Working…', done: 'Done', part: 'Check', fail: 'Failed', skip: 'Nothing to mark' };
+function renderRows() {
+  if (!jobs.length) { $('rows').innerHTML = '<tr><td colspan="8" style="color:var(--muted);text-align:center;padding:24px">Select one or more groups.</td></tr>'; return; }
+  $('rows').innerHTML = jobs.map((j, i) => `<tr id="jr${i}"><td>${esc(label(j.p))}<br><small style="color:var(--muted)">${esc(j.p.en || j.p.hi || '')}${j.p.en && j.p.hi ? ' + HI' : ''}</small></td>
+    <td>${j.total || j.p.n || ''}</td><td><span class="st ${j.status}">${ST_TEXT[j.status] || j.status}</span></td>
+    <td>${j.cnt.easy || ''}</td><td>${j.cnt.moderate || ''}</td><td>${j.cnt.hard || ''}</td><td style="font-size:12px;color:var(--muted)">${esc(j.note)}</td>
+    <td>${j.status !== 'run' ? `<button class="ghost sm" data-rev="${i}">${j.rows.length ? 'Review' : 'Review saved'}</button>` : ''}</td></tr>`).join('');
+  $('rows').querySelectorAll('[data-rev]').forEach(b => b.onclick = () => { const i = +b.dataset.rev; jobs[i].rows.length ? toggleReview(i) : loadSaved(i); });
+}
+
+/* ───────────── reading questions ───────────── */
+async function readQ(q) { const snap = await q.get(); const out = []; snap.forEach(d => out.push({ id: d.id, ...d.data() })); return out; }
+async function fetchQs(id, p, lang) {
+  if (!id) return [];
+  let out = [];
+  if (p.kind === 'mock') out = await readQ(db.collection('questions').where('mockId', '==', id));
+  else {
+    const ids = [id, id.replace(/_hi$/, '_hindi'), id.replace(/_hindi$/, '_hi'), id.replace(/_en$/, '_english'), id.replace(/_english$/, '_en')];
+    for (const x of [...new Set(ids)]) { out = await readQ(db.collection('questions').where('paperId', '==', x)); if (out.length) break; }
+    if (!out.length) {   // paper card and question docs disagree on paperId — find the questions by the paper's details instead
+      let q = db.collection('questions').where('exam', '==', p.exam).where('type', '==', 'pyq');
+      if (p.year) q = q.where('year', '==', isNaN(Number(p.year)) ? p.year : Number(p.year));
+      if (p.heldOn) q = q.where('heldOn', '==', p.heldOn);
+      if (p.shift) q = q.where('shift', '==', p.shift);
+      try { out = (await readQ(q)).filter(x => langOf(x) === lang); } catch (e) { out = []; }
+      if (out.length) log(`${label(p)}: ${lang.toUpperCase()} questions found by date/shift (their paperId differs from the paper card)`, 'w');
+    }
+  }
+  return out.sort((a, b) => (Number(a.qNum) || 0) - (Number(b.qNum) || 0));
+}
+function subjectOf(q, p) { return normSubject(q.subject || q.section) || bandSubject(p.exam, p.tier, Number(q.qNum) || 0); }
+const isHindiLang = q => normSubject(q.subject || q.section) === 'hindi';
+/* base-language items + (for GD-style papers) the Hindi paper's own Hindi-language questions, which have no English twin */
+async function loadItems(p) {
+  const en = await fetchQs(p.en, p, 'en'), hi = await fetchQs(p.hi, p, 'hi');
+  const base = en.length ? en : hi, baseLang = en.length ? 'en' : 'hi';
+  const hiByQ = {}; if (baseLang === 'en') hi.forEach(q => hiByQ[q.qNum] = q);
+  const items = base.map(q => { const t = hiByQ[q.qNum]; const split = !!(t && isHindiLang(t) && !isHindiLang(q));   // same number, different question in the two papers
+    return { q, subj: subjectOf(q, p), twin: (t && !split && t.id !== q.id) ? t : null, split }; });
+  if (baseLang === 'en') hi.forEach(q => { if (isHindiLang(q) && !(en.find(e => e.qNum === q.qNum && isHindiLang(e)))) items.push({ q, subj: 'hindi', twin: null, split: true }); });
+  return { items, en, hi, baseLang };
+}
+function promptLine(it, idx) {
+  const q = it.q, fig = (q.imageUrl || /\[FIGURE/i.test(q.text || '')) ? ' [figure]' : '';
+  const sol = (it.subj === 'quant' || it.subj === 'reasoning' || it.subj === 'statistics') ? plain(q.explanation, 320) : '';
+  return `#${idx} [${it.subj}]${fig} ${plain(q.text, 600)} ${optText(q)}${q.correct ? ' | Answer: ' + plain(q.correct, 3) : ''}${sol ? ' | Solution: ' + sol : ''}`;
+}
+function payloadFor(q, level, src, pct) {
+  const d = { difficulty: level, difficultySrc: src, difficultyAt: FV.serverTimestamp(), difficultyPct: pct == null ? FV.delete() : pct };
+  if (!q.difficultySrc) d.difficultyPrev = q.difficulty == null ? '' : String(q.difficulty);   // kept once, so Undo can put the old value back
+  return d;
+}
+async function commit(writes) {
+  for (let i = 0; i < writes.length; i += 400) { const b = db.batch(); writes.slice(i, i + 400).forEach(([id, data]) => b.update(db.collection('questions').doc(id), data)); await b.commit(); }
+}
+
+/* ───────────── marking one test ───────────── */
+async function markUnit(j, signal) {
+  const p = j.p; j.status = 'run'; j.note = ''; j.rows = []; j.cnt = { easy: 0, moderate: 0, hard: 0 }; renderRows();
+  const retag = $('retag').checked, overHand = $('overHand').checked, dry = $('dry').checked, minN = Math.max(0, Number($('minN').value) || 0);
+  const { items, en, hi } = await loadItems(p);
+  if (p.hi && !hi.length && en.length) log(`${label(p)}: Hindi card exists but no Hindi question docs were found`, 'w');
+  if (!items.length) { j.status = 'fail'; j.note = 'no question docs found'; return; }
+  j.total = items.length;
+  let qs = null;
+  if (minN > 0) { try { const sn = await db.collection('qstats').doc(p.statsKey).get(); qs = sn.exists ? (sn.data() || {}) : null; } catch (e) { qs = null; } }
+  const nCand = qs ? Number(qs.n) || 0 : 0;
+  const writes = []; let nStats = 0, nAi = 0, nCopy = 0, nBad = 0; const ask = [];
+  for (const it of items) {
+    if (!needsMark(it.q, retag, overHand)) {
+      const lv = dkey(it.q.difficulty);
+      j.rows.push({ it, level: lv, src: it.q.difficultySrc || 'upload file', pct: it.q.difficultyPct, kept: true });
+      // a Hindi twin that missed the mark earlier: copy it, no API call
+      if (it.twin && lv && it.q.difficultySrc && needsMark(it.twin, false, overHand)) { writes.push([it.twin.id, payloadFor(it.twin, lv, it.q.difficultySrc, it.q.difficultyPct == null ? null : it.q.difficultyPct)]); nCopy++; }
+      continue;
+    }
+    const s = it.split ? null : levelFromStats(qs && qs.q ? qs.q['q' + it.q.qNum] : null, nCand, minN);
+    if (s) { it.res = { level: s.level, src: 'stats', pct: s.pct }; nStats++; } else ask.push(it);
+  }
+  for (let k = 0; k < ask.length && !stopFlag; k += CHUNK) {
+    if (capUsd() && USAGE.usd >= capUsd()) { stopFlag = true; log(`Stopped: this run has reached the $${capUsd()} limit`, 'w'); break; }
+    const part = ask.slice(k, k + CHUNK);
+    const head = `Exam: ${EXAM_LABEL[p.exam] || p.exam}${p.kind === 'mock' ? ' — mock test' : ' — previous year paper'}${isT2(p.tier) ? ', Tier II (tougher than Tier I)' : ''}\n\n`;
+    const r = await claude(SYSTEM, head + part.map((it, i) => promptLine(it, i + 1)).join('\n') + '\n\nReturn the JSON array now, one object per # item.', 3000, signal);
+    const got = parseLevels(r.text);
+    if (!got) throw new Error('Claude did not return valid JSON' + (r.stop === 'max_tokens' ? ' (output cut off)' : ''));
+    part.forEach((it, i) => { const lv = got[i + 1]; if (lv) { it.res = { level: lv, src: 'ai', pct: null }; nAi++; } else nBad++; });
+  }
+  for (const it of items) {
+    if (!it.res) { if (ask.includes(it)) j.rows.push({ it, level: '', src: '', flag: 'no level returned — left as it was' }); continue; }
+    j.rows.push({ it, level: it.res.level, src: it.res.src, pct: it.res.pct });
+    writes.push([it.q.id, payloadFor(it.q, it.res.level, it.res.src, it.res.pct)]);
+    if (it.twin && needsMark(it.twin, true, true)) writes.push([it.twin.id, payloadFor(it.twin, it.res.level, it.res.src, it.res.pct)]);
+  }
+  j.rows.sort((a, b) => (Number(a.it.q.qNum) || 0) - (Number(b.it.q.qNum) || 0));
+  j.rows.forEach(r => { if (r.level) j.cnt[r.level]++; });
+  if (!dry && writes.length) await commit(writes);
+  const marked = nStats + nAi;
+  if (!marked && !nCopy && !nBad) { j.status = 'skip'; j.note = 'all questions already have a level'; return; }
+  j.status = nBad || (stopFlag && marked < ask.length + nStats) ? 'part' : 'done';
+  j.note = (dry ? 'DRY RUN — nothing written. ' : '') + `${marked} marked (${nStats} from students' results${nCand ? ', ' + nCand + ' took it' : ''}; ${nAi} by Claude)` +
+    (nCopy ? `, ${nCopy} Hindi twins copied` : '') + (nBad ? `, ${nBad} not returned` : '') + ` · ${writes.length} docs`;
+}
+
+async function worker(queue, signal) {
+  while (queue.length && !stopFlag) {
+    const j = queue.shift();
+    try { await markUnit(j, signal); log(`${label(j.p)}: ${j.note || j.status}`, j.status === 'fail' ? 'e' : j.status === 'part' ? 'w' : 'o'); }
+    catch (e) { if (e.name === 'AbortError') { j.status = 'todo'; renderRows(); return; } j.status = 'fail'; j.note = e.message; log(`${label(j.p)}: ${e.message}`, 'e'); }
+    renderRows(); updateBar();
+  }
+}
+function updateBar() {
+  const done = jobs.filter(j => !['todo', 'run'].includes(j.status)).length;
+  $('bar').style.width = (jobs.length ? 100 * done / jobs.length : 0) + '%';
+  const c = s => jobs.filter(j => j.status === s).length; const t = { easy: 0, moderate: 0, hard: 0 }; jobs.forEach(j => LEVELS.forEach(l => t[l] += j.cnt[l]));
+  const all = t.easy + t.moderate + t.hard, pc = n => all ? ' (' + Math.round(100 * n / all) + '%)' : '';
+  $('chips').innerHTML = jobs.length ? `<span class="chip">${done} / ${jobs.length} tests</span><span class="chip ok">${c('done')} done</span><span class="chip warn">${c('part')} to check</span><span class="chip">${c('skip')} nothing to mark</span><span class="chip bad">${c('fail')} failed</span>` +
+    (all ? `<span class="chip ok">Easy ${t.easy}${pc(t.easy)}</span><span class="chip warn">Moderate ${t.moderate}${pc(t.moderate)}</span><span class="chip bad">Hard ${t.hard}${pc(t.hard)}</span>` : '') : '';
+}
+function setRunning(on, msg) { running = on; $('stop').disabled = !on; setButtons(); $('runMsg').textContent = msg || ''; }
+$('start').onclick = async () => {
+  if (!jobs.length) return;
+  if (!$('apiKey').value.trim()) { $('runMsg').textContent = 'Add the API key first.'; return; }
+  stopFlag = false; abort = new AbortController();
+  const queue = jobs.filter(j => ['todo', 'fail', 'part'].includes(j.status)); queue.forEach(j => j.status = 'todo');
+  setRunning(true, `Marking ${queue.length} tests… keep this tab open.`);
+  log(`Start: ${queue.length} tests, model ${$('model').value}${$('dry').checked ? ', DRY RUN' : ''}`);
+  await Promise.all(Array.from({ length: Number($('parallel').value) }, () => worker(queue, abort.signal)));
+  setRunning(false, stopFlag ? 'Stopped. Press Mark again to continue.' : 'Finished.'); updateBar(); renderRows();
+};
+$('stop').onclick = () => { stopFlag = true; if (abort) abort.abort(); };
+
+/* ───────────── undo ───────────── */
+$('undo').onclick = async () => {
+  if (!jobs.length || running) return;
+  if ($('undo').dataset.arm !== '1') { $('undo').dataset.arm = '1'; $('undo').textContent = `Press again to undo ${jobs.length} tests`; setTimeout(() => { $('undo').dataset.arm = ''; $('undo').textContent = 'Undo on selected tests'; }, 6000); return; }
+  $('undo').dataset.arm = ''; $('undo').textContent = 'Undo on selected tests';
+  setRunning(true, 'Putting the old values back…'); let total = 0;
+  for (const j of jobs) {
+    try {
+      const docs = (await fetchQs(j.p.en, j.p, 'en')).concat(await fetchQs(j.p.hi, j.p, 'hi')).filter(q => q.difficultySrc);
+      const writes = docs.map(q => [q.id, { difficulty: (q.difficultyPrev == null || q.difficultyPrev === '') ? FV.delete() : q.difficultyPrev,
+        difficultySrc: FV.delete(), difficultyPct: FV.delete(), difficultyPrev: FV.delete(), difficultyAt: FV.delete() }]);
+      await commit(writes); total += writes.length;
+      j.status = 'todo'; j.rows = []; j.cnt = { easy: 0, moderate: 0, hard: 0 }; j.note = `undone on ${writes.length} docs`;
+    } catch (e) { j.status = 'fail'; j.note = 'undo failed: ' + e.message; log(`${label(j.p)}: undo failed — ${e.message}`, 'e'); }
+    renderRows();
+  }
+  log(`Undo: old value restored on ${total} question docs`, 'o'); setRunning(false, 'Undo finished.'); updateBar();
+};
+
+/* ───────────── review & fix ───────────── */
+async function loadSaved(i) {
+  const j = jobs[i];
+  try {
+    const { items } = await loadItems(j.p);
+    if (!items.length) { log(label(j.p) + ': no question docs found', 'e'); return; }
+    j.rows = items.map(it => ({ it, level: dkey(it.q.difficulty), src: it.q.difficultySrc || (dkey(it.q.difficulty) ? 'upload file' : ''), pct: it.q.difficultyPct, kept: true }))
+      .sort((a, b) => (Number(a.it.q.qNum) || 0) - (Number(b.it.q.qNum) || 0));
+    j.total = items.length; j.cnt = { easy: 0, moderate: 0, hard: 0 }; j.rows.forEach(r => { if (r.level) j.cnt[r.level]++; });
+    renderRows(); updateBar(); toggleReview(i);
+  } catch (e) { log(label(j.p) + ': ' + e.message, 'e'); }
+}
+const SRC_TEXT = { stats: "students' results", ai: 'Claude', manual: 'set by hand' };
+function toggleReview(i) {
+  const old = document.getElementById('rv' + i); if (old) { old.remove(); return; }
+  const j = jobs[i]; const tr = document.createElement('tr'); tr.id = 'rv' + i; tr.className = 'review';
+  const subs = [...new Set(j.rows.map(r => r.it.subj))];
+  tr.innerHTML = `<td colspan="8"><div style="margin-bottom:6px">
+    <select id="fs${i}" class="lv"><option value="">All subjects</option>${subs.map(s => `<option>${esc(s)}</option>`).join('')}</select>
+    <select id="fl${i}" class="lv"><option value="">All levels</option><option>easy</option><option>moderate</option><option>hard</option><option value="-">no level</option></select>
+    <button class="ghost sm" id="save${i}" style="margin-left:10px">Save changes to Firebase</button> <span class="hint" id="sm${i}"></span></div>
+    <table><thead><tr><th>Q</th><th>Subject</th><th>Question</th><th>Level</th><th>From</th></tr></thead><tbody>` +
+    j.rows.map((r, k) => `<tr class="rr" data-s="${esc(r.it.subj)}" data-l="${r.level || '-'}"><td>${esc(r.it.q.qNum)}${langOf(r.it.q) === 'hi' ? ' <small>HI</small>' : ''}</td><td><small>${esc(r.it.subj)}</small></td>
+      <td class="qt">${esc(plain(r.it.q.text, 300))}<br><small style="color:var(--muted)">${esc(optText(r.it.q))}</small>${r.flag ? `<br><small class="lv-hard">${esc(r.flag)}</small>` : ''}</td>
+      <td><select class="lv lv-${r.level}" data-k="${k}"><option value="">—</option>${LEVELS.map(l => `<option ${l === r.level ? 'selected' : ''}>${l}</option>`).join('')}</select></td>
+      <td><small>${esc(SRC_TEXT[r.src] || r.src || '')}${r.pct != null && r.pct !== '' ? ' · ' + esc(r.pct) + '% correct' : ''}</small></td></tr>`).join('') + '</tbody></table></td>';
+  document.getElementById('jr' + i).after(tr);
+  const filt = () => { const s = $('fs' + i).value, l = $('fl' + i).value; tr.querySelectorAll('tr.rr').forEach(x => x.classList.toggle('hidden', !!((s && x.dataset.s !== s) || (l && x.dataset.l !== l)))); };
+  $('fs' + i).onchange = filt; $('fl' + i).onchange = filt;
+  tr.querySelectorAll('select[data-k]').forEach(s => s.onchange = () => { j.rows[+s.dataset.k].newLevel = s.value; s.className = 'lv lv-' + s.value; });
+  $('save' + i).onclick = async () => {
+    const changed = j.rows.filter(r => r.newLevel && r.newLevel !== r.level); if (!changed.length) { $('sm' + i).textContent = 'Nothing changed.'; return; }
+    try {
+      const writes = [];
+      changed.forEach(r => { writes.push([r.it.q.id, payloadFor(r.it.q, r.newLevel, 'manual', null)]); if (r.it.twin) writes.push([r.it.twin.id, payloadFor(r.it.twin, r.newLevel, 'manual', null)]); });
+      await commit(writes);
+      changed.forEach(r => { if (r.level) j.cnt[r.level]--; j.cnt[r.newLevel]++; r.level = r.newLevel; r.src = 'manual'; r.pct = null; r.it.q.difficultySrc = 'manual'; if (r.it.twin) r.it.twin.difficultySrc = 'manual'; });
+      $('sm' + i).textContent = changed.length + ' question(s) updated.'; log(`${label(j.p)}: ${changed.length} level(s) set by hand`, 'o'); updateBar();
+    } catch (e) { $('sm' + i).textContent = 'Save failed: ' + e.message; }
+  };
+}
+}
+</script>
+</body>
+</html>
