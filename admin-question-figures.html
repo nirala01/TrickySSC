@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Solution Figure Maker — TrickySSC admin</title>
+<style>
+  :root{--bg:#0f172a;--panel:#fff;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;
+        --ok:#16a34a;--ok-bg:#f0fdf4;--warn:#d97706;--warn-bg:#fffbeb;--bad:#dc2626;--bad-bg:#fef2f2;--chip:#f1f5f9}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",Arial,sans-serif;color:var(--ink);background:#f8fafc}
+  header{background:var(--bg);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+  header h1{font-size:16px;margin:0;font-weight:600}
+  header .spacer{flex:1}
+  header .who{font-size:12px;color:#cbd5e1}
+  main{max-width:1200px;margin:0 auto;padding:18px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+  .panel h2{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:0 0 12px}
+  .step{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:700;margin-right:8px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+  label.f{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+  input[type=text],input[type=password],input[type=number],select{padding:8px 10px;border:1px solid var(--line);border-radius:7px;font:inherit;background:#fff;min-width:150px}
+  input[type=number]{min-width:90px;width:100px}
+  button{padding:8px 14px;border:1px solid transparent;border-radius:7px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+  button.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  button.ghost:hover{background:#f8fafc}
+  button.sm{padding:4px 9px;font-size:12px;font-weight:500}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button.danger{background:var(--bad)}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+  .chip{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;margin:2px 4px 2px 0}
+  .chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.warn{background:var(--warn-bg);color:var(--warn)} .chip.bad{background:var(--bad-bg);color:var(--bad)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);background:#f8fafc}
+  .st{font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;white-space:nowrap}
+  .st.todo{background:var(--chip);color:var(--muted)} .st.run{background:#dbeafe;color:#1d4ed8}
+  .st.done{background:var(--ok-bg);color:var(--ok)} .st.part{background:var(--warn-bg);color:var(--warn)} .st.fail{background:var(--bad-bg);color:var(--bad)}
+  .st.skip{background:var(--chip);color:var(--muted)} .st.skipped{background:#fff;color:var(--muted);border:1px dashed var(--line)}
+  .barwrap{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0}
+  .bar{height:100%;width:0;background:var(--accent);transition:width .3s}
+  .log{font:12px/1.5 ui-monospace,Consolas,monospace;background:#0b1220;color:#cbd5e1;border-radius:8px;padding:10px;max-height:220px;overflow:auto;white-space:pre-wrap}
+  .log .e{color:#fca5a5} .log .w{color:#fcd34d} .log .o{color:#86efac}
+  .note{background:var(--warn-bg);border:1px solid #fde68a;color:#92400e;border-radius:8px;padding:10px 12px;font-size:12.5px;margin-bottom:14px}
+  .groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+  .grp{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;gap:8px;align-items:flex-start;background:#fff;cursor:pointer}
+  .grp.sel{border-color:var(--accent);background:#eff6ff}
+  .grp small{color:var(--muted);display:block}
+  .review{background:#f8fafc;border-top:1px solid var(--line)}
+  .review td{font-size:12.5px}
+  .qt{max-width:560px}
+  select.lv{min-width:110px;font-size:12px;padding:4px 6px}
+  .lv-easy{color:var(--ok);font-weight:700} .lv-moderate{color:var(--warn);font-weight:700} .lv-hard{color:var(--bad);font-weight:700}
+  .hidden{display:none!important}
+  .opts label{font-size:13px;display:block;margin:3px 0}
+  .trk{background:#FFFBEB;border:1px solid #FCD34D;border-radius:8px;padding:6px 9px;margin-top:4px;font-size:12.5px;white-space:pre-wrap}
+  .trk.hi{background:#FFF7ED}
+  .bad{color:var(--bad);font-weight:600}
+  .st.skipped{background:#fff;color:var(--muted);border:1px dashed var(--line)}
+  .fig{max-width:320px;max-height:260px;border:1px solid var(--line);border-radius:8px;background:#fff;display:block;cursor:zoom-in}
+  #zoom{position:fixed;inset:0;background:rgba(15,23,42,.85);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out}
+  #zoom img{max-width:94vw;max-height:94vh;background:#fff;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Solution Figure Maker · Quant</h1>
+  <span class="who" id="who">not signed in</span>
+  <div class="spacer"></div>
+  <span class="who" id="usage"></span>
+  <button class="ghost" id="signIn">Sign in</button>
+</header>
+<main>
+  <div class="note">
+    Draws a <b>solution figure</b> for the geometry, mensuration, heights-and-distances and trigonometry questions of the chosen
+    mocks or PYQ papers, uploads it to Storage as a PNG and puts it under the solution — one picture shared by English and Hindi,
+    on the website and in the app. Claude draws a figure <b>only where a picture helps</b>. With <i>Check</i> on, a second call
+    <b>looks at the drawn picture</b> against the question and rejects it if a label, length or angle is wrong or anything
+    overlaps. Only <code>solutionImage</code> (plus <code>solutionImageSrc</code>, <code>solutionImageAt</code>) is written —
+    question, options, answer and solution text are never touched. Questions that already have a solution figure are left alone.
+  </div>
+
+  <div class="panel">
+    <h2><span class="step">1</span>Claude API key &amp; model</h2>
+    <div class="row">
+      <div style="flex:1;min-width:260px"><label class="f">API key (platform.claude.com → Keys &amp; access). Kept only in this browser.</label>
+        <input type="password" id="apiKey" placeholder="sk-ant-..." style="width:100%"></div>
+      <div><label class="f">Model</label>
+        <select id="model">
+          <option value="claude-opus-5-5">Opus 5.5 (most accurate — recommended)</option>
+          <option value="claude-sonnet-5-5">Sonnet 5.5 (half the cost)</option>
+        </select></div>
+      <div><label class="f">Tests at a time</label>
+        <select id="parallel"><option>1</option><option selected>2</option><option>3</option></select></div>
+      <div><label class="f">Stop this run at ($)</label>
+        <input type="number" id="cap" min="1" step="1" value="25"></div>
+      <button class="ghost" id="testKey">Test key</button><span class="hint" id="keyMsg"></span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2><span class="step">2</span>Pick the tests</h2>
+    <div class="row">
+      <div><label class="f">Type</label>
+        <select id="kind"><option value="mock">Mocks</option><option value="pyq">PYQ papers</option></select></div>
+      <div><label class="f">Exam</label>
+        <select id="exam">
+          <option value="ssc-cgl">SSC CGL</option><option value="ssc-chsl">SSC CHSL</option><option value="ssc-gd">SSC GD</option>
+          <option value="ssc-mts">SSC MTS</option><option value="rrb-ntpc">RRB NTPC Graduate</option>
+          <option value="rrb-ntpc-ug">RRB NTPC UG</option><option value="rrb-sm">RRB Station Master</option>
+        </select></div>
+      <button class="ghost" id="loadSets" disabled>Load</button>
+      <span class="hint" id="setsMsg">Sign in first.</span>
+    </div>
+    <div class="groups" id="groups" style="margin-top:12px"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="ghost sm" id="selAll">Select all</button><button class="ghost sm" id="selNone">Select none</button>
+      <label style="font-size:13px;margin-left:8px">Only mock numbers <input type="text" id="only" placeholder="e.g. 23-25, 30" style="min-width:120px;width:130px;padding:4px 8px"></label>
+      <span class="hint" id="estMsg"></span>
+    </div>
+    <div class="opts" style="margin-top:10px">
+      <label><input type="checkbox" id="verify" checked> Check every figure with a second call that looks at the picture (recommended)</label>
+      <label><input type="checkbox" id="noFig" checked> Leave out questions that already show a figure in the question itself</label>
+      <label><input type="checkbox" id="redo"> Draw again the figures this tool has already added (figures that came with the upload file are never touched)</label>
+      <label><input type="checkbox" id="dry"> Dry run (draw the figures and show them in Review, but don't upload or save)</label>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2><span class="step">3</span>Add figures</h2>
+    <div class="row">
+      <button id="start" disabled>Add figures to selected tests</button>
+      <button class="danger" id="stop" disabled>Stop</button>
+      <button class="ghost" id="undo" disabled>Undo on selected tests</button>
+      <span class="hint" id="runMsg"></span>
+    </div>
+    <div class="barwrap"><div class="bar" id="bar"></div></div>
+    <div id="chips"></div>
+    <div style="overflow:auto;margin-top:10px">
+      <table><thead><tr><th>Test</th><th>Figure Qs</th><th>Status</th><th>Figure added</th><th>No figure</th><th>Rejected</th><th>Result</th><th></th><th title="Ticked tests are left out of Add and Undo">Skip</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="9" style="color:var(--muted);text-align:center;padding:24px">Load tests to begin.</td></tr></tbody></table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Log</h2>
+    <div class="log" id="log"></div>
+  </div>
+</main>
+<div id="zoom"><img alt=""></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script>
+"use strict";
+/* TSSC-FIGURES-V1 — solution figure maker for quant questions (mocks and PYQs).
+   Claude writes an SVG; this page cleans it, draws it to a PNG, has a second call look at the PNG, uploads it to
+   Storage (question-images/<uid>/<test>_qNNN_solai_<stamp>.png) and writes the URL to `solutionImage`, the field the
+   test pages and the app already show under the solution. Figure rules follow pyq-kits/mts2025 (SOLUTION FIGURES). */
+const firebaseConfig = {
+  apiKey: "AIzaSyC4kjEYEZ6Zit9su9V5xpUhMd7vLhE90zA",
+  authDomain: "trickyssc-17bb3.firebaseapp.com",
+  projectId: "trickyssc-17bb3",
+  storageBucket: "trickyssc-17bb3.firebasestorage.app",
+  messagingSenderId: "450627057220",
+  appId: "1:450627057220:web:366267bf437d94f20c6e11"
+};
+const ADMIN_EMAILS = ['nirala01@gmail.com', 'ashish@trickyssc.com'];
+const PRICE = { 'claude-haiku-5-5': [0.10, 0.50], 'claude-sonnet-5-5': [2, 10], 'claude-opus-5-5': [4, 20] };
+const EXAM_LABEL = {
+  'ssc-cgl': 'SSC CGL', 'ssc-chsl': 'SSC CHSL', 'ssc-gd': 'SSC GD Constable', 'ssc-mts': 'SSC MTS',
+  'rrb-ntpc': 'RRB NTPC Graduate', 'rrb-ntpc-ug': 'RRB NTPC Undergraduate', 'rrb-sm': 'RRB Station Master' };
+const CHUNK = 3, VCHUNK = 4;
+const TOPIC_RE = /triang|circle|chord|tangent|radius|radii|diameter|semicirc|sector|\barc\b|angle|∠|△|rectang|rhomb|parallelogram|trapez|quadrilateral|polygon|hexagon|pentagon|octagon|diagonal|median|altitude|bisector|centroid|incent|incircle|circumc|orthocent|\bcone\b|conical|cylind|sphere|spherical|hemisph|cuboid|\bcube\b|prism|pyramid|frustum|tower|shadow|ladder|elevation|depression|perimeter|side of (a|the) square|कोण|त्रिभुज|वृत्त|जीवा|स्पर्श|त्रिज्या|व्यास|आयत|समचतुर्भुज|समांतर चतुर्भुज|समलंब|चतुर्भुज|षट्भुज|शंकु|बेलन|गोला|गोले|घनाभ|मीनार|छाया|सीढ़ी|उन्नयन|अवनमन|परिमाप|विकर्ण/i;
+const CHAP_RE = /geometry|mensuration|height|trigon|coordinate/i;
+
+/* ───────────── pure helpers ───────────── */
+const stripLang = id => String(id || '').replace(/([_\-])(hi|en|hindi|english)$/i, '');
+const isT2 = tier => /2|ii/i.test(String(tier || ''));
+function normSubject(name) {
+  const k = String(name || '').trim().toLowerCase();
+  if (!k) return null;
+  if (/हिंदी|हिन्दी|hindi/.test(k)) return 'hindi';
+  if (/statistic|सांख्यिक/.test(k)) return 'statistics';
+  if (/finance|econom|वित्त|अर्थ/.test(k)) return 'finance_economics';
+  if (/computer|कंप्यूटर|कम्प्यूटर/.test(k)) return 'computer';
+  if (/english|अंग्रेज/.test(k)) return 'english';
+  if (/quant|math|गणित|numer|arith/.test(k)) return 'quant';
+  if (/reason|intelligen|तर्क|बुद्धि/.test(k)) return 'reasoning';
+  if (/aware|knowledge|studies|science|सामान्य|ज्ञान|विज्ञान|जागरूकता|^ga$|^gk$|^gs$/.test(k)) return 'ga';
+  return null;
+}
+function bandSubject(exam, tier, q) {
+  if (exam === 'ssc-gd') return q <= 20 ? 'reasoning' : q <= 40 ? 'ga' : q <= 60 ? 'quant' : 'english';
+  if (exam === 'ssc-cgl' || exam === 'ssc-chsl') {
+    if (!isT2(tier)) return q <= 25 ? 'reasoning' : q <= 50 ? 'ga' : q <= 75 ? 'quant' : 'english';
+    if (exam === 'ssc-chsl') return q <= 30 ? 'quant' : q <= 60 ? 'reasoning' : q <= 100 ? 'english' : q <= 125 ? 'ga' : 'computer';
+    return q <= 30 ? 'quant' : q <= 60 ? 'reasoning' : q <= 105 ? 'english' : q <= 130 ? 'ga' : 'computer';
+  }
+  return 'general';
+}
+const plain = (s, n) => String(s == null ? '' : s).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim().slice(0, n);
+function optOf(q, k) { const o = q.options || {}; return o[k] || q['option_' + k] || q['option' + k] || ''; }
+function keyOf(q) { const c = String(q.correct || '').trim().toUpperCase(); return /^[1-4]$/.test(c) ? 'ABCD'.charAt(Number(c) - 1) : c.charAt(0); }
+const isTopic = q => CHAP_RE.test(String(q.chapterId || q.chapter || '')) || TOPIC_RE.test(plain(q.text, 2000));
+function needsFig(q, redo) { return q.solutionImageSrc ? !!redo : !q.solutionImage; }
+/* "=== 1\n<svg…</svg>\n=== 2\nNONE" → {1:{svg}, 2:{none:true}} */
+function parseFigs(text) {
+  const out = {}; const parts = String(text || '').split(/^\s*={3,}\s*(\d+)\s*$/m);
+  for (let i = 1; i < parts.length; i += 2) { const n = Number(parts[i]), b = parts[i + 1] || ''; const m = b.match(/<svg[\s\S]*<\/svg>/i);
+    out[n] = m ? { svg: m[0] } : /\bNONE\b/i.test(b) ? { none: true } : { bad: true }; }
+  return out;
+}
+function parseArr(text) {
+  const t = String(text || '').replace(/```[a-z]*/gi, '').trim();
+  try { const a = JSON.parse(t); if (Array.isArray(a)) return a; } catch (e) {}
+  const m = t.match(/\[[\s\S]*\]/); if (m) { try { const a = JSON.parse(m[0]); if (Array.isArray(a)) return a; } catch (e) {} }
+  const out = []; const re = /\{[^{}]*"i"\s*:\s*\d+[^{}]*\}/g; let x;
+  while ((x = re.exec(t))) { try { out.push(JSON.parse(x[0])); } catch (e) {} }
+  return out;
+}
+/* words are not allowed in a figure (EN and HI share it) — point names, numbers, units and symbols only */
+function wordProblem(texts) {
+  const all = texts.join(' ');
+  if (/[ऀ-ॿ]/.test(all)) return 'Hindi text in the figure';
+  const w = (all.match(/[A-Za-z]{4,}/g) || []).filter(x => !/^(sin|cos|tan|cot|sec|cosec)$/i.test(x));
+  return w.length ? 'words in the figure (' + w.slice(0, 3).join(', ') + ')' : '';
+}
+function cost(model, input, output) { const p = PRICE[model] || PRICE['claude-opus-5-5']; return (input * p[0] + output * p[1]) / 1e6; }
+function estCost(model, nFig, verify) { return cost(model, nFig * 900, nFig * 1000) + (verify ? cost(model, nFig * 1500, nFig * 25) : 0); }
+
+const SYSTEM = `You draw solution figures for quantitative-aptitude questions (geometry, mensuration, heights and distances, trigonometry, coordinate geometry) of Indian government exams, for TrickySSC. The figure is shown under the written solution to help the student see the situation.
+
+For each item decide: would a clear diagram really help (a triangle with its given sides and angles, a circle with chords or tangents, a tower-and-shadow sketch, a solid with its dimensions, a composite shape)? If the question is pure formula work where a picture adds nothing (e.g. "find the area of a square of side 5 cm", ratio of volumes with no shape to see), or you cannot draw it faithfully, answer NONE. A missing figure is always better than a wrong or confusing one.
+
+DRAWING RULES — follow every one
+1. Output a single self-contained <svg> with xmlns="http://www.w3.org/2000/svg" and a viewBox of "0 0 480 360" (or up to 560 wide / 440 high if needed). No width/height attributes. White background is added for you.
+2. Allowed elements only: svg, g, line, polyline, polygon, path, circle, ellipse, rect, text, tspan, defs, marker. No style element, no script, no image, no foreignObject, no links, no external references.
+3. The figure must be geometrically faithful to the question: right angles look right, equal sides look equal, lengths roughly to scale, points in the correct order, tangents touching the circle, parallel lines parallel. Work out coordinates carefully before drawing.
+4. NO WORDS at all — English and Hindi students share the picture. Only point names (A, B, C, O, P…), numbers, units (cm, m, km, °) and symbols (r, h, θ, ?, =, π). Never write "tower", "height", "radius", "Answer" etc.
+5. Colours: outline and given values black (#111827), stroke-width 2, fill none (a very light fill #f1f5f9 is fine for a region or solid face). Values found in the solution and the asked quantity in blue (#1d4ed8). Construction or helper lines dashed (stroke-dasharray="6 5"), stroke #64748b.
+6. Mark right angles with a small square, equal sides with tick marks, angles with a small arc and its value. Mark the unknown asked for with "?" or its letter in blue.
+7. Text: font-family="Arial, Helvetica, sans-serif", font-size 16 (15 for long values), fill as per rule 5. Place every label clear of all lines and of other labels, fully inside the viewBox with at least 12 px margin. Use text-anchor sensibly.
+8. For solids (cone, cylinder, sphere, cuboid, frustum) draw the standard textbook sketch: ellipses for circular faces, hidden edges dashed, with r, h, l or the given numbers labelled.
+9. Keep it simple and uncluttered: only what the solution uses.
+
+OUTPUT FORMAT — nothing else, no prose, no code fences. For each item, a line "=== N" (N = the item's # number) followed by either the SVG or the single word NONE:
+=== 1
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">…</svg>
+=== 2
+NONE`;
+
+const VSYSTEM = `You check solution figures drawn for exam geometry / mensuration / heights-and-distances questions. For each item you get the question, the answer key, the solution text and then the drawn picture.
+Reply ok=true ONLY if ALL hold: (1) the picture matches the question — correct shape, points in the right order, every given length / angle / radius written on the correct side, angle or segment; (2) right angles, equal sides, tangency and parallel lines are shown correctly and nothing contradicts the question or the solution; (3) any value shown as found (blue) agrees with the solution and the answer key; (4) all labels are readable — nothing overlapping a line or another label, nothing cut off at the edge; (5) there are no words, only point names, numbers, units and symbols.
+Otherwise ok=false with a reason of a few words. Be strict: a figure that could mislead a student must fail.
+OUTPUT: ONLY a JSON array, no prose: [{"i":1,"ok":true},{"i":2,"ok":false,"why":"12 cm on wrong side"}]`;
+
+if (typeof document === 'undefined') { if (typeof module !== 'undefined') module.exports = { stripLang, normSubject, plain, keyOf, isTopic, needsFig, parseFigs, parseArr, wordProblem, estCost, SYSTEM }; }
+else {
+/* ───────────── state ───────────── */
+const $ = id => document.getElementById(id);
+let db, auth, storage, user = null, units = [], groups = [], jobs = [], running = false, stopFlag = false, abort = null;
+const USAGE = { calls: 0, input: 0, output: 0, usd: 0 };
+const store = { get: k => { try { return localStorage.getItem('tssc_figs_' + k) || ''; } catch (e) { return ''; } },
+                set: (k, v) => { try { localStorage.setItem('tssc_figs_' + k, v); } catch (e) {} } };
+let savedKey = store.get('key'); if (!savedKey) { try { savedKey = localStorage.getItem('tssc_tricks_key') || localStorage.getItem('tssc_enrich_key') || localStorage.getItem('tssc_pyqtag_key') || ''; } catch (e) {} }
+$('apiKey').value = savedKey; if (store.get('model') && $('model').querySelector(`option[value="${store.get('model')}"]`)) $('model').value = store.get('model');
+$('apiKey').oninput = () => store.set('key', $('apiKey').value.trim());
+$('model').onchange = () => { store.set('model', $('model').value); showEstimate(); };
+$('verify').onchange = () => showEstimate();
+const SKIP = new Set((() => { try { return JSON.parse(store.get('skip') || '[]'); } catch (e) { return []; } })());
+const saveSkip = () => store.set('skip', JSON.stringify([...SKIP]));
+const isSkip = j => SKIP.has(j.p.statsKey);
+$('zoom').onclick = () => { $('zoom').style.display = 'none'; };
+
+function log(msg, cls) { const d = document.createElement('div'); d.className = cls || ''; d.textContent = new Date().toLocaleTimeString() + '  ' + msg; $('log').prepend(d); }
+function showUsage() { $('usage').textContent = USAGE.calls ? `${USAGE.calls} calls · ${(USAGE.input / 1000).toFixed(0)}k in / ${(USAGE.output / 1000).toFixed(1)}k out · about $${USAGE.usd.toFixed(2)}` : ''; }
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const capUsd = () => Math.max(0, Number($('cap').value) || 0);
+
+/* ───────────── Firebase ───────────── */
+firebase.initializeApp(firebaseConfig); db = firebase.firestore(); auth = firebase.auth(); storage = firebase.storage();
+const FV = firebase.firestore.FieldValue;
+auth.onAuthStateChanged(u => {
+  user = (u && (ADMIN_EMAILS.includes(u.email) || /@trickyssc\.com$/.test(u.email || ''))) ? u : null;
+  if (u && !user) { log('This account is not an admin: ' + u.email, 'e'); auth.signOut(); }
+  $('who').textContent = user ? 'signed in — ' + user.email : 'not signed in';
+  $('signIn').textContent = user ? 'Sign out' : 'Sign in';
+  $('loadSets').disabled = !user; $('setsMsg').textContent = user ? '' : 'Sign in first.';
+});
+$('signIn').onclick = async () => {
+  if (user) return auth.signOut();
+  try { await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); } catch (e) { log('Sign-in failed: ' + e.message, 'e'); }
+};
+
+/* ───────────── Claude ───────────── */
+async function claude(system, content, maxTokens, signal) {
+  const key = $('apiKey').value.trim(); if (!key) throw new Error('No API key');
+  const model = $('model').value;
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST', signal,
+      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model, max_tokens: maxTokens, system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }], messages: [{ role: 'user', content }] })
+    });
+    if (res.status === 429 || res.status === 529 || res.status >= 500) {
+      const wait = Math.min(60000, 3000 * 2 ** attempt); log(`API ${res.status} — waiting ${wait / 1000}s`, 'w'); await sleep(wait); continue;
+    }
+    if (!res.ok) { let m = await res.text(); try { m = JSON.parse(m).error.message; } catch (e) {} throw new Error(res.status + ': ' + m); }
+    const j = await res.json(); const u = j.usage || {};
+    const inp = (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), out = u.output_tokens || 0;
+    USAGE.calls++; USAGE.input += inp; USAGE.output += out; USAGE.usd += cost(model, inp, out); showUsage();
+    return { text: (j.content || []).map(c => c.text || '').join(''), stop: j.stop_reason };
+  }
+  throw new Error('API kept failing (rate limit / overload)');
+}
+$('testKey').onclick = async () => {
+  $('keyMsg').textContent = 'Checking…';
+  try { const r = await claude('Reply with the single word OK.', 'ping', 10); $('keyMsg').textContent = 'Key works ✓ (' + r.text.trim() + ')'; }
+  catch (e) { $('keyMsg').textContent = e.message; }
+};
+
+/* ───────────── SVG → clean → PNG ───────────── */
+const SVG_OK = new Set(['svg', 'g', 'line', 'polyline', 'polygon', 'path', 'circle', 'ellipse', 'rect', 'text', 'tspan', 'defs', 'marker']);
+function cleanSvg(src) {
+  const doc = new DOMParser().parseFromString(src, 'image/svg+xml');
+  const root = doc.documentElement;
+  if (!root || root.nodeName.toLowerCase() !== 'svg' || doc.getElementsByTagName('parsererror').length) return { err: 'broken drawing code' };
+  for (const el of [...root.querySelectorAll('*')]) {
+    if (!SVG_OK.has(el.nodeName.toLowerCase())) { el.remove(); continue; }
+    for (const a of [...el.attributes]) if (/^on/i.test(a.name) || /href/i.test(a.name) || /javascript:/i.test(a.value) || /url\(\s*['"]?\s*[^#'"\s]/i.test(a.value)) el.removeAttribute(a.name);
+  }
+  for (const a of [...root.attributes]) if (/^on/i.test(a.name)) root.removeAttribute(a.name);
+  const vb = (root.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number);
+  if (vb.length !== 4 || vb.some(isNaN) || vb[2] < 100 || vb[3] < 100 || vb[2] > 1200 || vb[3] > 1200) return { err: 'bad drawing size' };
+  if (root.querySelectorAll('line,polyline,polygon,path,circle,ellipse,rect').length < 2) return { err: 'empty drawing' };
+  const wp = wordProblem([...root.querySelectorAll('text')].map(t => t.textContent || '')); if (wp) return { err: wp };
+  root.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); root.setAttribute('width', vb[2]); root.setAttribute('height', vb[3]);
+  return { svg: new XMLSerializer().serializeToString(root), w: vb[2], h: vb[3] };
+}
+async function toPng(svg, w, h) {
+  const img = new Image();
+  await new Promise((res, rej) => { img.onload = res; img.onerror = () => rej(new Error('could not draw the figure')); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+  const s = 2, c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+  const dataUrl = c.toDataURL('image/png');
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  if (!blob) throw new Error('could not make the PNG');
+  return { dataUrl, blob };
+}
+
+/* ───────────── tests to pick from ───────────── */
+const langOf = p => /^h/i.test(String(p.language || p.lang || 'en')) ? 'hi' : 'en';
+$('loadSets').onclick = async () => {
+  const exam = $('exam').value, kind = $('kind').value;
+  $('setsMsg').textContent = 'Loading…'; $('groups').innerHTML = ''; jobs = []; units = []; groups = []; renderRows();
+  try {
+    const by = {};
+    if (kind === 'pyq') {
+      const snap = await db.collection('papers').where('exam', '==', exam).get();
+      snap.forEach(d => { const p = { id: d.id, ...d.data() };
+        if (String(p.type || '').toLowerCase() === 'mock' || p.mockId) return;
+        const key = [p.year, p.tier, p.shift, p.heldOn].join('|');
+        const g = by[key] = by[key] || { kind, exam, year: String(p.year || ''), tier: String(p.tier || ''), shift: p.shift || '', heldOn: p.heldOn || '', en: '', hi: '', n: 0 };
+        g[langOf(p)] = p.paperId || p.id; g.n = Math.max(g.n, Number(p.questionCount) || 0); });
+      units = Object.values(by).filter(p => p.en || p.hi).sort((a, b) => (b.year + b.heldOn).localeCompare(a.year + a.heldOn) || String(a.shift).localeCompare(String(b.shift)));
+    } else {
+      const snap = await db.collection('mock_tests').where('exam', '==', exam).get();
+      snap.forEach(d => { const p = { id: d.id, ...d.data() }; const mid = p.mockId || p.id; const key = stripLang(mid);
+        const g = by[key] = by[key] || { kind, exam, tier: String(p.tier || ''), num: Number(p.mockNum || p.seriesNum) || 0, title: '', en: '', hi: '', n: 0, quantN: 0 };
+        const L = /[_\-](hi|hindi)$/i.test(mid) ? 'hi' : /[_\-](en|english)$/i.test(mid) ? 'en' : langOf(p);
+        g[L] = mid; g.n = Math.max(g.n, Number(p.totalQuestions) || 0); if (!g.title || L === 'en') g.title = p.title || g.title;
+        const sc = p.subjectCounts || {}; let qn = 0; for (const s in sc) if (normSubject(s) === 'quant') qn += Number(sc[s]) || 0; g.quantN = Math.max(g.quantN, qn); });
+      units = Object.values(by).filter(p => p.en || p.hi).sort((a, b) => a.tier.localeCompare(b.tier) || a.num - b.num);
+    }
+    units.forEach(u => { u.statsKey = stripLang(u.en || u.hi); if (!u.quantN) u.quantN = Math.round((u.n || 100) * (isT2(u.tier) ? 0.2 : 0.25)); u.figN = Math.max(1, Math.round(u.quantN * 0.22)); });
+    const gk = {};
+    units.forEach(u => { const k = kind === 'pyq' ? u.year + '|' + u.tier : u.tier; (gk[k] = gk[k] || { name: kind === 'pyq' ? `${u.year} · ${isT2(u.tier) ? 'Tier II' : 'Tier I'}` : `Mocks · ${u.tier || 'tier ?'}`, units: [], sel: false }).units.push(u); });
+    groups = Object.values(gk); if (kind === 'pyq') groups.sort((a, b) => b.name.localeCompare(a.name));
+    $('setsMsg').textContent = `${units.length} ${kind === 'pyq' ? 'papers' : 'mocks'} in ${groups.length} groups`;
+    renderGroups();
+  } catch (e) { $('setsMsg').textContent = 'Failed: ' + e.message; log(e.message, 'e'); }
+};
+function renderGroups() {
+  $('groups').innerHTML = groups.map((g, i) => `<label class="grp ${g.sel ? 'sel' : ''}"><input type="checkbox" data-g="${i}" ${g.sel ? 'checked' : ''}>
+    <span><b>${esc(g.name)}</b><small>${g.units.length} tests · about ${g.units.reduce((a, p) => a + (p.figN || 0), 0)} figure questions</small></span></label>`).join('');
+  $('groups').querySelectorAll('input').forEach(cb => cb.onchange = () => { groups[+cb.dataset.g].sel = cb.checked; renderGroups(); buildJobs(); });
+  setButtons();
+}
+function setButtons() { const any = groups.some(g => g.sel); $('start').disabled = running || !any; $('undo').disabled = running || !any; $('loadSets').disabled = running || !user; }
+$('selAll').onclick = () => { groups.forEach(g => g.sel = true); renderGroups(); buildJobs(); };
+$('selNone').onclick = () => { groups.forEach(g => g.sel = false); renderGroups(); buildJobs(); };
+const newCnt = () => ({ added: 0, none: 0, rej: 0 });
+function onlySet() { const t = $('only').value.trim(); if (!t) return null; const s = new Set();
+  t.split(/[,\s]+/).forEach(x => { const m = x.match(/^(\d+)(?:-(\d+))?$/); if (!m) return; const a = +m[1], b = m[2] ? +m[2] : a; for (let n = Math.min(a, b); n <= Math.max(a, b) && n - a < 500; n++) s.add(n); });
+  return s.size ? s : null; }
+$('only').oninput = () => buildJobs();
+function buildJobs() {
+  const only = onlySet();
+  jobs = []; groups.filter(g => g.sel).forEach(g => g.units.forEach(p => (only && p.kind === 'mock' && !only.has(p.num)) ? null : jobs.push({ p, status: SKIP.has(p.statsKey) ? 'skipped' : 'todo', cnt: newCnt(), total: 0, note: '', rows: [] })));
+  renderRows(); showEstimate(); updateBar();
+}
+function showEstimate() {
+  const live = jobs.filter(j => !isSkip(j)), nF = live.reduce((a, j) => a + (j.p.figN || 0), 0);
+  if (!nF) { $('estMsg').textContent = jobs.length ? 'All selected tests are ticked Skip.' : ''; return; }
+  $('estMsg').textContent = `${live.length} tests${jobs.length > live.length ? ' (' + (jobs.length - live.length) + ' skipped)' : ''} · about ${nF} figure questions · roughly $${estCost($('model').value, nF, $('verify').checked).toFixed(2)} with this model`;
+}
+function label(p) {
+  if (p.kind === 'mock') return p.title || `${p.exam} ${p.tier} mock ${p.num}`;
+  return `${p.year} · ${isT2(p.tier) ? 'T2' : 'T1'} · ${p.heldOn || ''} · ${p.shift || ''}`.replace(/( · )+$/, '');
+}
+const ST_TEXT = { skipped: 'Skipped', todo: 'Waiting', run: 'Working…', done: 'Done', part: 'Check', fail: 'Failed', skip: 'Nothing to do' };
+function renderRows() {
+  if (!jobs.length) { $('rows').innerHTML = '<tr><td colspan="9" style="color:var(--muted);text-align:center;padding:24px">Select one or more groups.</td></tr>'; return; }
+  $('rows').innerHTML = jobs.map((j, i) => `<tr id="jr${i}"><td>${esc(label(j.p))}<br><small style="color:var(--muted)">${esc(j.p.en || j.p.hi || '')}${j.p.en && j.p.hi ? ' + HI' : ''}</small></td>
+    <td>${j.total || ''}</td><td><span class="st ${j.status}">${ST_TEXT[j.status] || j.status}</span></td>
+    <td>${j.cnt.added || ''}</td><td>${j.cnt.none || ''}</td><td>${j.cnt.rej || ''}</td><td style="font-size:12px;color:var(--muted)">${esc(j.note)}</td>
+    <td>${j.status !== 'run' ? `<button class="ghost sm" data-rev="${i}">${j.rows.length ? 'Review' : 'Review saved'}</button>` : ''}</td>
+    <td style="text-align:center"><input type="checkbox" data-skip="${i}" ${isSkip(j) ? 'checked' : ''} title="Leave this test out of Add and Undo"></td></tr>`).join('');
+  $('rows').querySelectorAll('[data-rev]').forEach(b => b.onclick = () => { const i = +b.dataset.rev; jobs[i].rows.length ? toggleReview(i) : loadSaved(i); });
+  $('rows').querySelectorAll('[data-skip]').forEach(cb => cb.onchange = () => { const j = jobs[+cb.dataset.skip];
+    if (cb.checked) SKIP.add(j.p.statsKey); else SKIP.delete(j.p.statsKey); saveSkip();
+    if (j.status !== 'run') j.status = cb.checked ? 'skipped' : (j.status === 'skipped' ? 'todo' : j.status);
+    renderRows(); updateBar(); showEstimate(); });
+}
+
+/* ───────────── reading questions ───────────── */
+async function readQ(q) { const snap = await q.get(); const out = []; snap.forEach(d => out.push({ id: d.id, ...d.data() })); return out; }
+async function fetchQs(id, p, lang) {
+  if (!id) return [];
+  let out = [];
+  if (p.kind === 'mock') out = await readQ(db.collection('questions').where('mockId', '==', id));
+  else {
+    const ids = [id, id.replace(/_hi$/, '_hindi'), id.replace(/_hindi$/, '_hi'), id.replace(/_en$/, '_english'), id.replace(/_english$/, '_en')];
+    for (const x of [...new Set(ids)]) { out = await readQ(db.collection('questions').where('paperId', '==', x)); if (out.length) break; }
+    if (!out.length) {
+      let q = db.collection('questions').where('exam', '==', p.exam).where('type', '==', 'pyq');
+      if (p.year) q = q.where('year', '==', isNaN(Number(p.year)) ? p.year : Number(p.year));
+      if (p.heldOn) q = q.where('heldOn', '==', p.heldOn);
+      if (p.shift) q = q.where('shift', '==', p.shift);
+      try { out = (await readQ(q)).filter(x => langOf(x) === lang); } catch (e) { out = []; }
+    }
+  }
+  return out.sort((a, b) => (Number(a.qNum) || 0) - (Number(b.qNum) || 0));
+}
+const subjectOf = (q, p) => normSubject(q.subject || q.section) || bandSubject(p.exam, p.tier, Number(q.qNum) || 0);
+/* quant questions on a figure topic, base language (EN when there is one), with the Hindi twin by qNum */
+async function loadItems(p) {
+  const en = await fetchQs(p.en, p, 'en'), hi = await fetchQs(p.hi, p, 'hi');
+  const base = en.length ? en : hi, baseLang = en.length ? 'en' : 'hi';
+  const hiByQ = {}; if (baseLang === 'en') hi.forEach(q => hiByQ[q.qNum] = q);
+  const items = base.filter(q => subjectOf(q, p) === 'quant' && (isTopic(q) || q.solutionImageSrc)).map(q => { const t = hiByQ[q.qNum];
+    return { q, twin: (t && t.id !== q.id && subjectOf(t, p) === 'quant') ? t : null }; });
+  return { items };
+}
+const ownFig = q => !!(q.imageUrl || /\[FIGURE/i.test(q.text || ''));
+function qBlock(it, idx) {
+  const q = it.q, k = keyOf(q);
+  return `#${idx}\nQuestion: ${plain(q.text, 1000)}\nOptions: ${['A', 'B', 'C', 'D'].map(x => `(${x}) ${plain(optOf(q, x), 140)}`).join(' ')}\nAnswer key: ${k} — ${plain(optOf(q, k), 140)}\nSolution: ${plain(q.explanationPrev != null && q.shortTrickSrc ? q.explanationPrev : q.explanation, 1500) || '(none)'}`;
+}
+async function upload(p, it, blob) {
+  const path = `question-images/${auth.currentUser.uid}/${p.statsKey}_q${String(it.q.qNum).padStart(3, '0')}_solai_${Date.now().toString(36)}.png`;
+  const snap = await storage.ref(path).put(blob, { contentType: 'image/png', cacheControl: 'public, max-age=31536000' });
+  return await snap.ref.getDownloadURL();
+}
+const figPayload = url => ({ solutionImage: url, solutionImageSrc: 'ai', solutionImageAt: FV.serverTimestamp() });
+const figClear = () => ({ solutionImage: '', solutionImageSrc: FV.delete(), solutionImageAt: FV.delete() });
+async function commit(writes) {
+  for (let i = 0; i < writes.length; i += 300) { const b = db.batch(); writes.slice(i, i + 300).forEach(([id, data]) => b.update(db.collection('questions').doc(id), data)); await b.commit(); }
+}
+function overCap() { if (capUsd() && USAGE.usd >= capUsd()) { if (!stopFlag) log(`Stopped: this run has reached the $${capUsd()} limit`, 'w'); stopFlag = true; return true; } return false; }
+
+/* ───────────── one test ───────────── */
+async function doUnit(j, signal) {
+  const p = j.p; j.status = 'run'; j.note = ''; j.rows = []; j.cnt = newCnt(); renderRows();
+  const redo = $('redo').checked, dry = $('dry').checked, verify = $('verify').checked, noFig = $('noFig').checked;
+  const { items } = await loadItems(p);
+  j.total = items.length;
+  if (!items.length) { j.status = 'skip'; j.note = 'no geometry / mensuration questions found'; return; }
+  const ask = [];
+  for (const it of items) {
+    if (!needsFig(it.q, redo)) { j.rows.push({ it, kind: 'kept', img: it.q.solutionImage, note: it.q.solutionImageSrc ? 'added earlier by this tool' : 'already has a solution figure' }); continue; }
+    if (noFig && ownFig(it.q)) { j.rows.push({ it, kind: 'left', note: 'question has its own figure — left out' }); continue; }
+    ask.push(it);
+  }
+  const head = `Exam: ${EXAM_LABEL[p.exam] || p.exam}${isT2(p.tier) ? ' Tier II' : ''}\n\n`;
+  /* 1) draw */
+  for (let k = 0; k < ask.length && !stopFlag; k += CHUNK) {
+    let part = ask.slice(k, k + CHUNK);
+    for (let tryNo = 1; tryNo <= 2 && part.length && !stopFlag && !overCap(); tryNo++) {
+      const r = await claude(SYSTEM, head + part.map((it, i) => qBlock(it, i + 1)).join('\n\n') + '\n\nDraw now. One "=== N" block per # item.', 12000, signal);
+      const by = parseFigs(r.text); const miss = [];
+      for (let i = 0; i < part.length; i++) {
+        const it = part[i], x = by[i + 1];
+        if (!x || x.bad) { miss.push(it); continue; }
+        if (x.none) { it.res = { kind: 'none', note: 'a figure would not help' }; continue; }
+        const c = cleanSvg(x.svg);
+        if (c.err) { it.res = { kind: 'rej', note: c.err }; continue; }
+        try { const png = await toPng(c.svg, c.w, c.h); it.png = png; it.res = { kind: 'cand' }; }
+        catch (e) { it.res = { kind: 'rej', note: e.message }; }
+      }
+      if (miss.length && tryNo < 2) log(`${label(p)}: ${miss.length} item(s) came back empty${r.stop === 'max_tokens' ? ' (output cut off)' : ''} — asking again`, 'w');
+      part = miss;
+    }
+  }
+  /* 2) look at the picture */
+  const cands = ask.filter(it => it.res && it.res.kind === 'cand');
+  if (verify) {
+    for (let k = 0; k < cands.length && !stopFlag && !overCap(); k += VCHUNK) {
+      const part = cands.slice(k, k + VCHUNK); const content = [];
+      part.forEach((it, i) => { content.push({ type: 'text', text: qBlock(it, i + 1) + `\nPicture for #${i + 1}:` });
+        content.push({ type: 'image', source: { type: 'base64', media_type: 'image/png', data: it.png.dataUrl.split(',')[1] } }); });
+      content.push({ type: 'text', text: 'Return the JSON array now.' });
+      const r = await claude(VSYSTEM, content, 1500, signal);
+      const by = {}; parseArr(r.text).forEach(x => { if (x && x.i != null) by[Number(x.i)] = x; });
+      part.forEach((it, i) => { const x = by[i + 1];
+        if (x && x.ok === true) it.res = { kind: 'ok', note: 'checked' };
+        else it.res = { kind: 'rej', note: x ? 'check failed: ' + String(x.why || 'not confirmed').slice(0, 90) : 'check did not answer' }; });
+    }
+  } else cands.forEach(it => it.res = { kind: 'ok', note: 'not checked' });
+  /* 3) upload + save */
+  const writes = []; let unfinished = 0;
+  for (const it of ask) {
+    if (!it.res || it.res.kind === 'cand') { unfinished++; j.rows.push({ it, kind: 'left', note: 'not finished (stopped)' }); continue; }
+    if (it.res.kind === 'ok') {
+      let url = it.png.dataUrl;
+      if (!dry) {
+        try { url = await upload(p, it, it.png.blob); }
+        catch (e) { j.cnt.rej++; j.rows.push({ it, kind: 'rej', img: it.png.dataUrl, note: 'upload failed: ' + (e.code || e.message) }); continue; }
+        writes.push([it.q.id, figPayload(url)]);
+        if (it.twin && needsFig(it.twin, true)) writes.push([it.twin.id, figPayload(url)]);
+      }
+      j.cnt.added++; j.rows.push({ it, kind: 'added', img: url, note: it.res.note });
+    } else if (it.res.kind === 'none') { j.cnt.none++; j.rows.push({ it, kind: 'none', note: it.res.note }); }
+    else { j.cnt.rej++; j.rows.push({ it, kind: 'rej', img: it.png ? it.png.dataUrl : '', note: it.res.note }); }
+    it.png = it.png ? { dataUrl: it.png.dataUrl } : null;
+  }
+  j.rows.sort((a, b) => (Number(a.it.q.qNum) || 0) - (Number(b.it.q.qNum) || 0));
+  if (!dry && writes.length) await commit(writes);
+  if (!ask.length) { j.status = 'skip'; j.note = 'every figure question already has a solution figure (or was left out)'; return; }
+  j.status = unfinished ? 'part' : 'done';
+  j.note = (dry ? 'DRY RUN — nothing uploaded or saved. ' : '') + `${j.cnt.added} figures added, ${j.cnt.none} where a figure would not help, ${j.cnt.rej} rejected` +
+    (unfinished ? `, ${unfinished} not finished` : '') + ` · ${writes.length} docs`;
+}
+
+async function worker(queue, signal) {
+  while (queue.length && !stopFlag) {
+    const j = queue.shift();
+    if (isSkip(j)) { j.status = 'skipped'; renderRows(); updateBar(); continue; }
+    try { await doUnit(j, signal); log(`${label(j.p)}: ${j.note || j.status}`, j.status === 'fail' ? 'e' : j.status === 'part' ? 'w' : 'o'); }
+    catch (e) { if (e.name === 'AbortError') { j.status = 'todo'; renderRows(); return; } j.status = 'fail'; j.note = e.message; log(`${label(j.p)}: ${e.message}`, 'e'); }
+    renderRows(); updateBar();
+  }
+}
+function updateBar() {
+  const done = jobs.filter(j => !['todo', 'run'].includes(j.status)).length;
+  $('bar').style.width = (jobs.length ? 100 * done / jobs.length : 0) + '%';
+  const c = s => jobs.filter(j => j.status === s).length, t = newCnt(); jobs.forEach(j => { t.added += j.cnt.added; t.none += j.cnt.none; t.rej += j.cnt.rej; });
+  $('chips').innerHTML = jobs.length ? `<span class="chip">${done} / ${jobs.length} tests</span><span class="chip ok">${c('done')} done</span><span class="chip warn">${c('part')} to check</span><span class="chip">${c('skip')} nothing to do</span>${c('skipped') ? `<span class="chip">${c('skipped')} skipped</span>` : ''}<span class="chip bad">${c('fail')} failed</span>` +
+    (t.added + t.none + t.rej ? `<span class="chip ok">Figures added ${t.added}</span><span class="chip">No figure needed ${t.none}</span><span class="chip bad">Rejected ${t.rej}</span>` : '') : '';
+}
+function setRunning(on, msg) { running = on; $('stop').disabled = !on; setButtons(); $('runMsg').textContent = msg || ''; }
+$('start').onclick = async () => {
+  if (!jobs.length) return;
+  if (!$('apiKey').value.trim()) { $('runMsg').textContent = 'Add the API key first.'; return; }
+  stopFlag = false; abort = new AbortController();
+  const queue = jobs.filter(j => !isSkip(j) && ['todo', 'fail', 'part'].includes(j.status)); queue.forEach(j => j.status = 'todo');
+  if (!queue.length) { $('runMsg').textContent = 'Nothing to do — every selected test is done or ticked Skip.'; return; }
+  setRunning(true, `Working on ${queue.length} tests… keep this tab open.`);
+  log(`Start: ${queue.length} tests, model ${$('model').value}${$('verify').checked ? ', picture check on' : ''}${$('dry').checked ? ', DRY RUN' : ''}`);
+  await Promise.all(Array.from({ length: Number($('parallel').value) }, () => worker(queue, abort.signal)));
+  setRunning(false, stopFlag ? 'Stopped. Press Add again to continue.' : 'Finished.'); updateBar(); renderRows();
+};
+$('stop').onclick = () => { stopFlag = true; if (abort) abort.abort(); };
+
+/* ───────────── undo ───────────── */
+$('undo').onclick = async () => {
+  if (!jobs.length || running) return;
+  const n = jobs.filter(j => !isSkip(j)).length;
+  if ($('undo').dataset.arm !== '1') { $('undo').dataset.arm = '1'; $('undo').textContent = `Press again to remove this tool's figures from ${n} tests`; setTimeout(() => { $('undo').dataset.arm = ''; $('undo').textContent = 'Undo on selected tests'; }, 6000); return; }
+  $('undo').dataset.arm = ''; $('undo').textContent = 'Undo on selected tests';
+  setRunning(true, 'Removing the figures…'); let total = 0;
+  for (const j of jobs) {
+    if (isSkip(j)) continue;
+    try {
+      const docs = (await fetchQs(j.p.en, j.p, 'en')).concat(await fetchQs(j.p.hi, j.p, 'hi')).filter(q => q.solutionImageSrc);
+      await commit(docs.map(q => [q.id, figClear()])); total += docs.length;
+      j.status = 'todo'; j.rows = []; j.cnt = newCnt(); j.note = `figure removed from ${docs.length} docs`;
+    } catch (e) { j.status = 'fail'; j.note = 'undo failed: ' + e.message; log(`${label(j.p)}: undo failed — ${e.message}`, 'e'); }
+    renderRows();
+  }
+  log(`Undo: figure removed from ${total} question docs`, 'o'); setRunning(false, 'Undo finished.'); updateBar();
+};
+
+/* ───────────── review ───────────── */
+async function loadSaved(i) {
+  const j = jobs[i];
+  try {
+    const { items } = await loadItems(j.p);
+    if (!items.length) { log(label(j.p) + ': no geometry / mensuration questions found', 'e'); return; }
+    j.total = items.length; j.cnt = newCnt();
+    j.rows = items.map(it => it.q.solutionImageSrc ? { it, kind: 'added', img: it.q.solutionImage, note: 'saved' }
+      : it.q.solutionImage ? { it, kind: 'kept', img: it.q.solutionImage, note: 'figure from the upload file' } : { it, kind: 'none', note: 'no solution figure' });
+    j.rows.forEach(r => { if (r.kind === 'added') j.cnt.added++; });
+    renderRows(); updateBar(); toggleReview(i);
+  } catch (e) { log(label(j.p) + ': ' + e.message, 'e'); }
+}
+const KIND_TEXT = { added: 'Figure added', none: 'No figure', rej: 'Rejected', kept: 'Already had one', left: 'Left out' };
+function toggleReview(i) {
+  const old = document.getElementById('rv' + i); if (old) { old.remove(); return; }
+  const j = jobs[i]; const tr = document.createElement('tr'); tr.id = 'rv' + i; tr.className = 'review';
+  tr.innerHTML = `<td colspan="9"><div style="margin-bottom:6px">
+    <select id="fk${i}" class="lv"><option value="">All</option>${Object.keys(KIND_TEXT).map(k => `<option value="${k}">${KIND_TEXT[k]}</option>`).join('')}</select>
+    <button class="ghost sm" id="rm${i}" style="margin-left:10px">Remove ticked figures</button> <span class="hint" id="rmm${i}">Click a figure to enlarge it.</span></div>
+    <table><thead><tr><th>Q</th><th>Question &amp; solution</th><th>Figure</th><th>Result</th><th>Remove</th></tr></thead><tbody>` +
+    j.rows.map((r, k) => `<tr class="rr" data-k="${r.kind}"><td>${esc(r.it.q.qNum)}</td>
+      <td class="qt">${esc(plain(r.it.q.text, 420))}<br><small style="color:var(--muted)">Key: ${esc(keyOf(r.it.q))} — ${esc(plain(optOf(r.it.q, keyOf(r.it.q)), 80))}</small><br><small style="color:var(--muted)">${esc(plain(r.it.q.explanation, 260))}</small></td>
+      <td>${r.img ? `<img class="fig" src="${esc(r.img)}" loading="lazy" alt="">` : ''}</td>
+      <td><small class="${r.kind === 'rej' ? 'bad' : ''}">${esc(KIND_TEXT[r.kind] || r.kind)}${r.note ? ' · ' + esc(r.note) : ''}</small></td>
+      <td>${r.kind === 'added' ? `<input type="checkbox" data-rm="${k}">` : ''}</td></tr>`).join('') + '</tbody></table></td>';
+  document.getElementById('jr' + i).after(tr);
+  tr.querySelectorAll('img.fig').forEach(im => im.onclick = () => { $('zoom').querySelector('img').src = im.src; $('zoom').style.display = 'flex'; });
+  $('fk' + i).onchange = () => { const v = $('fk' + i).value; tr.querySelectorAll('tr.rr').forEach(x => x.classList.toggle('hidden', !!(v && x.dataset.k !== v))); };
+  $('rm' + i).onclick = async () => {
+    const pick = [...tr.querySelectorAll('[data-rm]:checked')].map(c => j.rows[+c.dataset.rm]); if (!pick.length) { $('rmm' + i).textContent = 'Tick the figures to remove first.'; return; }
+    try {
+      const all = (await fetchQs(j.p.en, j.p, 'en')).concat(await fetchQs(j.p.hi, j.p, 'hi'));
+      const nums = new Set(pick.map(r => String(r.it.q.qNum)));
+      const docs = all.filter(q => nums.has(String(q.qNum)) && q.solutionImageSrc);
+      if (docs.length) await commit(docs.map(q => [q.id, figClear()]));
+      pick.forEach(r => { r.kind = 'none'; r.note = 'removed by hand'; r.img = ''; j.cnt.added--; });
+      log(`${label(j.p)}: ${pick.length} figure(s) removed by hand${docs.length ? '' : ' (dry run — nothing was saved)'}`, 'o');
+      tr.remove(); toggleReview(i); renderRows(); updateBar();
+    } catch (e) { $('rmm' + i).textContent = 'Remove failed: ' + e.message; }
+  };
+}
+}
+</script>
+</body>
+</html>
