@@ -167,7 +167,7 @@ const EXAM_LABEL = {
   'ssc-mts': 'SSC MTS (Class 10 level)', 'rrb-ntpc': 'RRB NTPC Graduate level CBT', 'rrb-ntpc-ug': 'RRB NTPC Undergraduate (Class 12) level CBT',
   'rrb-sm': 'RRB Station Master CBT (graduate level)' };
 const LEVELS = ['easy', 'moderate', 'hard'];
-const CHUNK = 60;            // questions per Claude call
+const CHUNK = 40;            // questions per Claude call
 const EASY_PCT = 70, MOD_PCT = 40;   // same cut-offs as dashboard.html diffTag()
 const LOW_ATTEMPT = 0.4;     // fewer than 40% of candidates tried it → one level harder
 
@@ -213,12 +213,14 @@ function levelFromStats(st, n, minN) {
   return { level: LEVELS[i], pct };
 }
 function parseLevels(text) {
-  let arr; const t = String(text || '').replace(/```[a-z]*/gi, '').trim();
-  try { arr = JSON.parse(t); } catch (e) { const m = t.match(/\[[\s\S]*\]/); if (!m) return null; try { arr = JSON.parse(m[0]); } catch (e2) { return null; } }
-  if (!Array.isArray(arr)) return null;
-  const out = {};
-  arr.forEach(x => { const d = String((x && x.d) || '').trim().toLowerCase().charAt(0); const lv = d === 'e' ? 'easy' : d === 'm' ? 'moderate' : d === 'h' ? 'hard' : ''; if (lv && x.i != null) out[Number(x.i)] = lv; });
-  return out;
+  /* tolerant: reads a full JSON array, or — when the output was cut off or wrapped in prose — every complete {"i":N,"d":"x"} object it can find */
+  const t = String(text || '').replace(/```[a-z]*/gi, '').trim(); const out = {};
+  const put = (i, d) => { d = String(d || '').trim().toLowerCase().charAt(0); const lv = d === 'e' ? 'easy' : d === 'm' ? 'moderate' : d === 'h' ? 'hard' : ''; if (lv && i != null && !isNaN(Number(i))) out[Number(i)] = lv; };
+  let arr = null;
+  try { arr = JSON.parse(t); } catch (e) { const m = t.match(/\[[\s\S]*\]/); if (m) { try { arr = JSON.parse(m[0]); } catch (e2) { arr = null; } } }
+  if (Array.isArray(arr)) arr.forEach(x => { if (x) put(x.i, x.d); });
+  else { const re = /\{\s*"i"\s*:\s*"?(\d+)"?\s*,\s*"d"\s*:\s*"([a-zA-Z]+)"/g; let m; while ((m = re.exec(t))) put(m[1], m[2]); }
+  return Object.keys(out).length ? out : null;
 }
 const plain = (s, n) => String(s == null ? '' : s).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 function optText(q) { const o = q.options || {}; return ['A', 'B', 'C', 'D'].map(k => { const v = o[k] || q['option_' + k] || ''; return v ? `(${k}) ${plain(v, 100)}` : ''; }).filter(Boolean).join(' '); }
@@ -241,7 +243,7 @@ By subject:
 In a real paper roughly a third of the questions are easy, about half moderate and the rest hard. Use that only as a sanity check — grade each question on its own merit and never force a quota.
 Items marked [figure] have a picture you cannot see: grade from the text, options and solution given.
 Hindi-medium text is graded by the same standard.
-Output ONLY a JSON array, no prose, no code fences: [{"i":1,"d":"e"},{"i":2,"d":"m"},{"i":3,"d":"h"}] — "i" is the # number of the item, "d" is e, m or h; one object per item, in the given order.`;
+Output ONLY a compact JSON array on a single line — no prose, no reasoning, no code fences, no spaces or line breaks: [{"i":1,"d":"e"},{"i":2,"d":"m"},{"i":3,"d":"h"}] — "i" is the # number of the item, "d" is e, m or h; one object per item, in the given order.`;
 
 if (typeof document === 'undefined') { if (typeof module !== 'undefined') module.exports = { stripLang, normSubject, bandSubject, dkey, tagState, needsMark, levelFromStats, parseLevels, plain, optText, estTokens, cost, SYSTEM }; }
 else {
@@ -436,14 +438,20 @@ async function markUnit(j, signal) {
     const s = it.split ? null : levelFromStats(qs && qs.q ? qs.q['q' + it.q.qNum] : null, nCand, minN);
     if (s) { it.res = { level: s.level, src: 'stats', pct: s.pct }; nStats++; } else ask.push(it);
   }
+  const head = `Exam: ${EXAM_LABEL[p.exam] || p.exam}${p.kind === 'mock' ? ' — mock test' : ' — previous year paper'}${isT2(p.tier) ? ', Tier II (tougher than Tier I)' : ''}\n\n`;
   for (let k = 0; k < ask.length && !stopFlag; k += CHUNK) {
-    if (capUsd() && USAGE.usd >= capUsd()) { stopFlag = true; log(`Stopped: this run has reached the $${capUsd()} limit`, 'w'); break; }
-    const part = ask.slice(k, k + CHUNK);
-    const head = `Exam: ${EXAM_LABEL[p.exam] || p.exam}${p.kind === 'mock' ? ' — mock test' : ' — previous year paper'}${isT2(p.tier) ? ', Tier II (tougher than Tier I)' : ''}\n\n`;
-    const r = await claude(SYSTEM, head + part.map((it, i) => promptLine(it, i + 1)).join('\n') + '\n\nReturn the JSON array now, one object per # item.', 3000, signal);
-    const got = parseLevels(r.text);
-    if (!got) throw new Error('Claude did not return valid JSON' + (r.stop === 'max_tokens' ? ' (output cut off)' : ''));
-    part.forEach((it, i) => { const lv = got[i + 1]; if (lv) { it.res = { level: lv, src: 'ai', pct: null }; nAi++; } else nBad++; });
+    let part = ask.slice(k, k + CHUNK);
+    /* up to 3 tries; each retry sends only the items that came back without a level (cut-off output, bad JSON) */
+    for (let tryNo = 1; tryNo <= 3 && part.length && !stopFlag; tryNo++) {
+      if (capUsd() && USAGE.usd >= capUsd()) { stopFlag = true; log(`Stopped: this run has reached the $${capUsd()} limit`, 'w'); break; }
+      const r = await claude(SYSTEM, head + part.map((it, i) => promptLine(it, i + 1)).join('\n') + '\n\nReturn the JSON array now, one object per # item, on one line.', 4000, signal);
+      const got = parseLevels(r.text) || {};
+      const miss = [];
+      part.forEach((it, i) => { const lv = got[i + 1]; if (lv) { it.res = { level: lv, src: 'ai', pct: null }; nAi++; } else miss.push(it); });
+      if (miss.length && tryNo < 3) log(`${label(p)}: ${miss.length} item(s) came back without a level${r.stop === 'max_tokens' ? ' (output cut off)' : ''} — asking again`, 'w');
+      part = miss;
+    }
+    nBad += part.filter(it => !it.res).length;
   }
   for (const it of items) {
     if (!it.res) { if (ask.includes(it)) j.rows.push({ it, level: '', src: '', flag: 'no level returned — left as it was' }); continue; }
