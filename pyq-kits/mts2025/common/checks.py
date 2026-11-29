@@ -9,7 +9,7 @@ BRACE_CMDS = ['frac', 'dfrac', 'tfrac', 'sqrt', 'text', 'operatorname']
 SYM_CMDS = ['times', 'div', 'pi', 'theta', 'cdot', 'circ']
 KNOWN = set('''frac dfrac tfrac sqrt text operatorname times div pi theta cdot circ left right le ge leq geq neq ne approx
  therefore because angle triangle degree circ pm mp infty sum alpha beta gamma Rightarrow rightarrow Leftrightarrow to quad qquad
- overline underline hat bar cos sin tan cot sec cosec csc log ln mathrm mathbf boxed cancel implies equiv propto sim
+ overline underline hat bar cos sin tan cot sec cosec csc log ln mathrm mathbf boxed cancel implies equiv propto sim gt lt
  cup cap in notin subset subseteq emptyset dots ldots cdots percent Delta delta lambda mu sigma omega phi rho prime
  begin end array lfloor rfloor lceil rceil vert lvert rvert mid ast star bullet square triangle space ,'''.split())
 

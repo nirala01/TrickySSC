@@ -47,6 +47,7 @@ pyq-kits/mts2025/ to main. End the reply with the ready-to-copy prompt for the n
   185, pack to 1 bit per pixel, deflate (`CompressionStream`), base64, put the string in a `<pre>` and read it with
   get_page_text (~5 KB for 12 pictures). Save the PNGs in pNN/raw/ and use FIGSRC ('png', 'raw/qNN_stem.png', [4 option pngs]
   or None); keep raw/ in the example folder. Look at the charts in a screenshot of the canvases to read their values.
+- Line chart: FIGSRC ('line', [(label, value)...], ylabel) — our own clean redraw, value written at each point.
 - Double bar graph: FIGSRC ('bar2', [(label, v1, v2)...], ylabel, (name1, name2)) — white + grey bars with a legend.
 - docx: title `SSC MTS 2025 – DD Mon 2026 – Shift n – Figures`, then `Q.N`, `[figure]`, picture, `Figure 1..4` + picture.
 
@@ -101,3 +102,16 @@ pyq-kits/mts2025/ to main. End the reply with the ready-to-copy prompt for the n
   stems Q1–4, Q16–18 given “Find the value of the following expression.” All 90 keys agreed (own solving, GitHub key, PDF key).
 - Chrome tips (05 Feb S3): returning PDF text straight from javascript_tool can be blocked — put it in a `<pre>` and use get_page_text
   (as for the pictures). Screenshots show Chrome’s own PDF viewer, not the canvases, so look at the decoded PNGs in the shell instead.
+- 06 Feb 2026 Shift 2 — built 2026-11-28 (figures: Q1 line chart, Q2 and Q3 pies redrawn; Q19, Q20 geometry and Q38, Q39 figure
+  series as PDF rasters pulled through Claude in Chrome). KEY CLASHES — the Testbook key (same in the PDF and the GitHub data) is
+  wrong for three questions, so the option contents were swapped to keep the key letter: Q5 (14 : 13 gives ₹2,800; A and C texts
+  swapped, key C), Q6 (135 × 0.8 = 108, so y = 0%; A and D texts swapped, key A), Q39 (rotation rule gives the picture printed at B;
+  pictures A and B swapped, key A) — Ashish to confirm. Other fixes: charts from the PDF pictures (180/150/135/190/65/115;
+  S1 22/S2 12/S3 18/S4 28/S5 20; H1 54°/H2 144°/H3 36°/H4 72°/H5 54°); Q10–Q12, Q16 roots and powers restored; Q67 option D kept as
+  “Facination” (the PDF prints “Fascination” twice); Q83 “Grohol sky” → “Groholsky”; Q88 option C cut — completed “the emotional
+  ones”; Q89 “mentally healthy individuals” → “individuals in mental health care”; Q28 uses \gt (added to the checks.py whitelist);
+  Q86–90 passage from the PDF. The other 87 keys agreed (own solving, GitHub key, PDF key).
+- Chrome tips (06 Feb S2): work out the picture order from the page positions (track save/restore/transform to get each image’s
+  CTM), not from the resource names; a repeatermock image URL opened in its own tab can be seen with a screenshot/zoom, which
+  settles which picture the source calls option 1. Send the line-art pictures and the charts as two separate deflate+base64 blobs
+  (about 6–8 KB each) and compare a string hash on both sides before decoding.

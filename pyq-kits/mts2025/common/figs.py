@@ -5,6 +5,7 @@ data.FIGSRC per figure question:
   ('pie_deg', [(label, deg)...], title) our own clean pie, labels "A 72°"
   ('bar', [(label, value)...], title)   our own clean bar graph, value on each bar
   ('bar2', [(label, v1, v2)...], ylabel, (name1, name2))  our own clean double-bar graph (white + grey bars, legend)
+  ('line', [(label, value)...], ylabel)  our own clean line chart, value written at each point
   ('png', 'raw/qNN_stem.png', [4 option png paths] or None)  black/white raster already pulled from the Testbook PDF
                                                 (read through Claude in Chrome when the shell cannot fetch the PDF)
   ('pdf', stem_xref, [4 option xrefs] or None)  raster from <paperdir>/src.pdf (Testbook PDF), thresholded to pure
@@ -54,6 +55,18 @@ def bar(items, ylab, fn):
     fig.savefig(fn, bbox_inches='tight', pad_inches=0.08, facecolor='white'); plt.close(fig)
 
 
+def line(items, ylab, fn):
+    fig, ax = plt.subplots(figsize=(max(4.6, 0.8 * len(items) + 1.5), 3.4), dpi=110)
+    ks = [k for k, _ in items]; vs = [v for _, v in items]
+    ax.plot(ks, vs, color='black', linewidth=1.3, marker='o', markersize=5, markerfacecolor='black')
+    for i, v in enumerate(vs):
+        low = 0 < i < len(vs) - 1 and v < vs[i - 1] and v < vs[i + 1]   # label a dip below the point, clear of the line
+        ax.annotate(f'{v}', (i, v), textcoords='offset points', xytext=(0, -15 if low else 7), ha='center', fontsize=10)
+    ax.set_ylabel(ylab, fontsize=10); ax.set_ylim(0, max(vs) * 1.2); ax.margins(x=0.08)
+    ax.spines['top'].set_visible(False); ax.spines['right'].set_visible(False)
+    fig.savefig(fn, bbox_inches='tight', pad_inches=0.08, facecolor='white'); plt.close(fig)
+
+
 def bar2(items, ylab, names, fn):
     import numpy as np
     fig, ax = plt.subplots(figsize=(max(5.0, 1.05 * len(items) + 1.5), 3.6), dpi=110)
@@ -92,6 +105,7 @@ def main():
         elif kind == 'pie_deg': pie(src[1], '°', stem)
         elif kind == 'bar': bar(src[1], src[2], stem)
         elif kind == 'bar2': bar2(src[1], src[2], src[3], stem)
+        elif kind == 'line': line(src[1], src[2], stem)
         elif kind == 'png':
             copy_png(os.path.join(pdir, src[1]), stem)
             for i, x in enumerate(src[2] or []):
