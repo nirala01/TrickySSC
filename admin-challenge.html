@@ -284,12 +284,13 @@ async function readBoards(k, n) {
   } catch (e) { if (!STARTED[k + ':' + n]) STARTED[k + ':' + n] = new Map(); }
 }
 const PAPER_MIN = { chsl: 70, cgl: 145 };   /* the hard stop of a live attempt, counted from its start */
-const isLive = (s, n) => Date.now() >= startOf(s, n) && Date.now() < startOf(s, n) + 15.5*H;
+/* TSSC-AICOPEN-V1 (2026-11-29): a paper no longer closes at midnight. "Live" here = its first week, when the counts are refreshed every minute. */
+const isLive = (s, n) => Date.now() >= startOf(s, n) && Date.now() < startOf(s, n) + 7*24*H;
 /* → { started, giving, submitted, left } for one paper */
 function counts(k, n) {
   const sub = TAKEN[k + ':' + n] || new Map(), st = STARTED[k + ':' + n] || new Map(), s = SER[k];
   let giving = 0, left = 0, extra = 0;
-  st.forEach((at, uid) => { if (sub.has(uid)) return; extra++; if (Date.now() - at < PAPER_MIN[k]*60000 && Date.now() < startOf(s, n) + 15.5*H) giving++; else left++; });
+  st.forEach((at, uid) => { if (sub.has(uid)) return; extra++; if (Date.now() - at < PAPER_MIN[k]*60000) giving++; else left++; });
   return { started: sub.size + extra, giving, submitted: sub.size, left };
 }
 function countsHtml(k, n) {

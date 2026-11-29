@@ -1,25 +1,25 @@
 /* ============================================================================
-   tssc-aic.js — ALL INDIA CHALLENGE MOCKS                          TSSC-AIC-V2
+   tssc-aic.js — ALL INDIA CHALLENGE MOCKS                          TSSC-AIC-V3
    ----------------------------------------------------------------------------
    Two free weekly challenge series run from this one file:
      cgl   SSC CGL Tier 2    every Sunday    from 29 Nov 2026 to 17 Jan 2027
      chsl  SSC CHSL Tier 1   every Saturday  from 28 Nov 2026 to 26 Dec 2026
    Everything on the site that belongs to a challenge reads its dates and rules
-   from THIS file, and every state (register / registered / mock is live /
-   submitted / results out / next round) is worked out from the clock. Nothing
+   from THIS file, and every state (register / registered / paper is live /
+   submitted / results out / next paper) is worked out from the clock. Nothing
    has to be switched on or published by hand.
 
-   THE WEEKLY TIMELINE of a series (all times IST), round N = week N from DEFS.first
-     the day before, 11:59 pm   registration for that round closes
-     challenge day  9:00 am     mock opens (registered students only, one attempt)
-     challenge day  last entry  midnight minus the length of the paper
-     challenge day  12 midnight window closes
-     two days later 9:00 am     result + All India rank + solutions open on their
-                                own, and the paper becomes a free mock for everyone
+   TSSC-AICOPEN-V1 (2026-11-29) — NOTHING CLOSES. A paper goes live at its time and then stays open:
+   anyone can register at any time and take any paper that is live, and that attempt is ranked.
 
-   REGISTRATION is one time PER SERIES. A student who registers once is in every
-   later round of that series; a registration made after the closing midnight
-   counts from the next round.
+   THE WEEKLY TIMELINE of a series (all times IST), round N = week N from DEFS.first
+     live day       9:00 am     the paper goes live and stays open (the only timer is the one to this moment)
+     two days later 9:00 am     first result: marks, All India rank and solutions of every attempt so far
+                                open on their own; an attempt submitted after this gets its result at once
+
+   REGISTRATION is one time PER SERIES and never closes. A registered student may take every paper
+   that is live. The FIRST attempt of a paper is the ranked one (leaderboards/<exam>_aic_mockN);
+   after his own result is out a student may attempt the paper again as practice (not ranked).
 
    THE PAPER of round N is the mock uploaded as  <exam>_aic_mockN_en / _hi
    (batch-uploader-mock.html, tier "aic"):  ssc-cgl_aic_mock1_en,  ssc-chsl_aic_mock1_en ...
@@ -36,7 +36,7 @@
 
    TO CHANGE SOMETHING
      - dates, last round, length of the paper:  DEFS below
-     - result time, window:                     the numbers in round() below
+     - result time:                             the numbers in round() below
    ========================================================================== */
 
 import { getApps, getApp, initializeApp }
@@ -75,7 +75,7 @@ const DEFS = {
     paperMin: 135, paperLen: '2 hours 15 minutes', hardStopMin: 145,
     pitch: 'New 30-30-40-20-15 sectional timing, All India rank, full analysis.',
     paperLine: '150 questions, 2 hours 15 minutes, one attempt.',
-    graceMs: 30 * 60000                        // a test started in the window may still be submitted this long after midnight
+    graceMs: 30 * 60000                        // not used since TSSC-AICOPEN-V1 (papers do not close)
   },
   chsl: {
     key: 'chsl', exam: 'ssc-chsl', name: 'SSC CHSL Tier 1', short: 'CHSL Tier 1',
@@ -203,25 +203,24 @@ function makeSeries(D) {
   function round(n) {
     n = Math.max(1, parseInt(n, 10) || 1);
     const start = D.first + (n - 1) * D.week;
-    const end = start + 15 * H;
     return {
       n,
-      start,                                   // challenge day 9:00 am
-      lastEntry: end - D.paperMin * 60000,     // midnight minus the length of the paper
-      end,                                     // challenge day midnight
-      regClose: start - 9 * H,                 // the midnight before
-      resultAt: start + 48 * H,                // two days later, 9:00 am
+      start,                                   // the paper goes live: 9:00 am
+      end: Infinity,                           // TSSC-AICOPEN-V1: it never closes
+      resultAt: start + 48 * H,                // first result: two days later, 9:00 am
       board: D.exam + '_aic_mock' + n,
       mockId: lang => D.exam + '_aic_mock' + n + '_' + (lang === 'hi' ? 'hi' : 'en')
     };
   }
   const hasRound = n => n >= 1 && (!D.lastRound || n <= D.lastRound);
-  /* the round a visitor should be looking at: the first one whose challenge day is not over yet */
-  function nextRound(t) {
-    let n = Math.max(1, Math.floor((t - (D.first + 15 * H)) / D.week) + 2);
-    while (n > 1 && t < round(n - 1).end) n--;
-    return n;
+  /* the latest paper that has gone live (0 before Challenge Mock 1) */
+  function liveRound(t) {
+    if (t < D.first) return 0;
+    const n = Math.floor((t - D.first) / D.week) + 1;
+    return D.lastRound ? Math.min(n, D.lastRound) : n;
   }
+  /* the paper still to come (hasRound() says whether there is one) */
+  function nextRound(t) { return t < D.first ? 1 : Math.floor((t - D.first) / D.week) + 2; }
   function testUrl(n, lang) {
     const l = lang === 'hi' ? 'hi' : 'en';
     return '/mock-test-tier2.html?exam=' + D.exam + '&tier=' + D.urlTier + '&series=' + n + '&lang=' + l + '&mockId=' + round(n).mockId(l);
@@ -327,77 +326,65 @@ function makeSeries(D) {
     try { const s = await getDoc(doc(db, 'mock_tests', round(n).mockId(lang))); ssSet(k, s.exists() ? 1 : 0); return s.exists(); }
     catch (e) { return true; }
   }
-  /* words for the texts: "Sunday", "Saturday midnight", "9:45 pm" */
-  const words = r => ({ day: dayName(r.start), regDay: dayName(r.regClose - 60000), last: fmtTime(r.lastEntry) });
+  const words = r => ({ day: dayName(r.start) });
   const nextIn = n => hasRound(n + 1) ? round(n + 1) : null;
+  const openLine = r => 'Result, All India rank and solutions: <b>' + (now() < r.resultAt ? fmtDay(r.resultAt) + ', 9 am' : 'right after you submit') + '</b>.';
 
   /* ── the gate (used by mock-test-tier2.html) ──
-     → { ok:true, mode:'live'|'practice', round, r, api }  or  { ok:false, screen:{ icon, title, body, cta, href } } */
+     → { ok:true, mode:'live'|'practice', round, r, api }  or  { ok:false, screen:{ icon, title, body, cta, href } }
+     TSSC-AICOPEN-V1: from its live time a paper is open to every registered student, with no closing time.
+     live = the student's first attempt (ranked). practice = an attempt after his own result is out (not ranked). */
   async function gate(uid, mockId) {
     await syncClock(true);
     try { await flushPending(uid); } catch (e) {}   /* TSSC-AICFIX-V1 */
     const n = roundOfMock(mockId), t = now();
     const back = { cta: 'Open the All India Challenge page', href: D.page };
     if (!hasRound(n)) return { ok: false, screen: Object.assign({ icon: '📭', title: 'This challenge mock is not available', body: 'Please open the All India Challenge page for the current schedule.' }, back) };
-    const r = round(n), nx = nextIn(n), w = words(r);
-    const resLine = 'Result, All India rank and solutions: <b>' + fmtDay(r.resultAt) + ', 9 am</b>.';
-    const freeLine = 'This paper opens for everyone as a free mock on ' + fmtDay(r.resultAt) + ' at 9 am.';
-    const nxName = nx ? 'Challenge Mock ' + (n + 1) + ' (' + fmtDay(nx.start) + ')' : '';
+    const r = round(n), w = words(r);
     if (t < r.start) {
       const reg = await regAt(uid);
-      const inTime = reg && reg < r.regClose;
-      return { ok: false, screen: Object.assign({ icon: '⏳', title: 'Challenge Mock ' + n + ' opens on ' + fmtDay(r.start) + ' at 9 am',
-        body: inTime ? 'You are registered. Come back on ' + w.day + ' between 9 am and ' + w.last + ' to take the paper.'
-          : (t < r.regClose ? 'Register (free, one click) before ' + w.regDay + ' midnight to take this paper in the live window.'
-            : 'Registration for this ' + w.day + ' is closed. ' + (nx ? (reg ? 'You are in from ' + nxName + '.' : 'Register now for ' + nxName + '.') : freeLine)) }, back) };
+      return { ok: false, screen: Object.assign({ icon: '⏳', title: 'Challenge Mock ' + n + ' goes live on ' + fmtDay(r.start) + ' at 9 am',
+        body: reg ? 'You are registered. Come back any time from 9 am on ' + w.day + '. The paper stays open after that, so you can take it when you are ready.'
+          : 'Register free (one click) on the challenge page. The paper stays open after it goes live, so you can take it any time.' }, back) };
     }
-    const started = startedAt(n, uid);
-    if (t < r.end || (started && t < r.end + D.graceMs)) {
-      const done = await participated(n, uid, true);
-      if (done) return { ok: false, screen: Object.assign({ icon: '✅', title: 'Your Challenge Mock ' + n + ' is submitted', body: 'One attempt is allowed in the live challenge. ' + resLine }, back) };
-      const reg = await regAt(uid, true);
-      if (!reg || reg >= r.regClose) return { ok: false, screen: Object.assign({ icon: '🔒', title: 'Registration for Challenge Mock ' + n + ' closed on ' + w.regDay + ' midnight',
-        body: (nx ? (reg ? 'You are registered from ' + nxName + '. ' : 'Register now and you are in for ' + nxName + '. ') : '') + freeLine }, back) };
-      if (!started && t > r.lastEntry) return { ok: false, screen: Object.assign({ icon: '⏰', title: 'Entry closed at ' + w.last,
-        body: 'The paper is ' + D.paperLen + ' long, so the last entry was ' + w.last + '. It opens as a free mock on ' + fmtDay(r.resultAt) + ' at 9 am'
-          + (nx ? ', and you are already in for ' + nxName + '.' : '.') }, back) };
-      return { ok: true, mode: 'live', round: n, r, api };
+    const done = await participated(n, uid, true);
+    if (done) {
+      if (t < r.resultAt) return { ok: false, screen: Object.assign({ icon: '✅', title: 'Your Challenge Mock ' + n + ' is submitted',
+        body: 'Your first attempt is the one that is ranked. Result, All India rank and solutions: <b>' + fmtDay(r.resultAt) + ', 9 am</b>.' }, back) };
+      return { ok: true, mode: 'practice', round: n, r, api };
     }
-    if (t < r.resultAt) return { ok: false, screen: Object.assign({ icon: '🕘', title: 'Challenge Mock ' + n + ' is over',
-      body: resLine + ' From then this paper is open to everyone as a free mock.' }, back) };
-    return { ok: true, mode: 'practice', round: n, r, api };
+    const reg = await regAt(uid, true);
+    if (!reg) return { ok: false, screen: { icon: '📝', title: 'Register to take Challenge Mock ' + n,
+      body: 'The paper is live and has no closing time. Registration is free, takes one click and never closes.',
+      cta: 'Register and start', href: D.page + '?register=' + D.key + '#papers' } };
+    return { ok: true, mode: 'live', round: n, r, api };
   }
 
-  /* ── what a visitor should see right now ── */
+  /* ── what a visitor should see right now ──
+     The latest live paper while this student has not taken it; after that the next paper with its countdown. */
   async function buildState() {
-    const t = now(); const n = nextRound(t);
-    const uid = currentUid();
-    if (!hasRound(n)) {                       // the series is over: only the last result is left to show
-      const p = D.lastRound; const pr = round(p);
-      if (t > pr.resultAt + 6 * 24 * H) return null;
-      const done = uid ? await participated(p, uid) : null;
-      return { S, kind: t >= pr.resultAt ? 'result-final' : 'wait-final', n: p, r: pr, done, uid, t };
+    const t = now(), L = liveRound(t), uid = currentUid();
+    const reg = uid ? await regAt(uid) : 0;
+    const doneL = (L && uid) ? await participated(L, uid) : null;
+    const lastOver = L && !hasRound(L + 1) && t > round(L).resultAt + 6 * 24 * H;   // the series is finished: no card, no pop-up
+    if (lastOver) return null;
+    const mk = (n, kind, prevN, prevDone) => {
+      const st = { S, kind, n, r: round(n), uid, reg, t, nx: nextIn(n), done: n === L ? doneL : null,
+        prev: prevN ? round(prevN) : null, prevDone: prevDone || null };
+      st.prevPhase = !st.prev ? '' : (t < st.prev.resultAt ? 'wait' : 'out');
+      return st;
+    };
+    if (L && !doneL) {                        // a paper is live and this student has not taken it
+      const pd = (L > 1 && uid) ? await participated(L - 1, uid) : null;
+      return mk(L, reg ? 'live' : 'live-open', L > 1 ? L - 1 : 0, pd);
     }
-    const r = round(n), reg = uid ? await regAt(uid) : 0;
-    const prev = n > 1 ? round(n - 1) : null;
-    const prevDone = (prev && uid) ? await participated(n - 1, uid) : null;
-    const st = { S, n, r, uid, reg, prev, prevDone, t, nx: nextIn(n) };
-    st.prevPhase = !prev ? '' : (t < prev.resultAt ? 'wait' : 'out');
-    if (t >= r.start) {                       // challenge day, the window is open
-      st.done = uid ? await participated(n, uid) : null;
-      if (st.done) st.kind = 'submitted';
-      else if (reg && reg < r.regClose) st.kind = (t <= r.lastEntry || startedAt(n, uid)) ? 'live' : 'missed';
-      else st.kind = reg ? 'live-next' : 'live-closed';
-    } else if (reg && reg < r.regClose) st.kind = 'registered';
-    else if (reg) st.kind = 'registered-next';
-    else st.kind = t < r.regClose ? 'open' : 'closed';
-    /* the last round: there is no "next challenge" to offer */
-    if (!st.nx && (st.kind === 'closed' || st.kind === 'registered-next' || st.kind === 'live-next' || st.kind === 'live-closed')) st.kind = 'last-closed';
-    return st;
+    if (L && t < round(L).resultAt) return mk(L, 'submitted', 0, null);   // taken, waiting for the first result
+    if (hasRound(L + 1)) return mk(L + 1, reg ? 'registered' : 'open', L, doneL);
+    return mk(L, 'result-final', 0, null);    // the last paper, taken, result out
   }
   const waShare = n => 'https://wa.me/?text=' + encodeURIComponent(D.name + ' All India Challenge Mock ' + n + ' on TrickySSC — free, real exam pattern, All India rank. Register here: https://trickyssc.com' + D.page);
 
-  const api = { def: D, key: D.key, round, hasRound, nextRound, testUrl, regAt, register, markStarted, startedAt, markDone,
+  const api = { def: D, key: D.key, round, hasRound, nextRound, liveRound, openLine, testUrl, regAt, register, markStarted, startedAt, markDone,
     participated, resultUrl, hasLang, gate, buildState, waShare, words, fmtDay, now };
   const S = api;
   return api;
@@ -491,6 +478,7 @@ body.aic-pop-open #tsscMP{display:none!important}
 .aicT-time{display:block;margin-top:.3rem;color:#B45309;font-weight:700;font-size:.74rem;line-height:1.3}
 @media(max-width:720px){.aicPap-row{flex-direction:column;gap:12px}.aicPap-side{flex:0 0 auto}}
 .aicT-btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;margin-top:6px;width:210px;max-width:100%;height:36px;padding:0 10px;border-radius:9px;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:.9rem;text-decoration:none;white-space:nowrap;border:0;background:linear-gradient(135deg,#FF6B00,#FF8C38);color:#fff!important;box-shadow:0 4px 12px rgba(255,107,0,.25)}
+button.aicT-btn{cursor:pointer;font-family:'Rajdhani',sans-serif}
 .aicT-btn.alt{background:linear-gradient(135deg,#6D28D9,#8B5CF6);box-shadow:0 4px 12px rgba(109,40,217,.25)}
 .aicT-btn.off{filter:blur(1.4px) grayscale(.6);opacity:.55;pointer-events:none;box-shadow:none;user-select:none}
 .aicT-btn.done{background:#DCFCE7;color:#15803D!important;box-shadow:none;pointer-events:none}
@@ -606,17 +594,16 @@ function stateHtml(st, size) {
   if (!st) return '';
   const S = st.S, D = S.def, n = st.n, r = st.r, nx = st.nx, w = S.words(r);
   const title = D.name + ' <em>All India Challenge Mock ' + n + '</em>';
-  const nextTitle = D.name + ' <em>All India Challenge Mock ' + (n + 1) + '</em>';
-  const when = '<b>' + fmtDay(r.start) + '</b>, 9 am to 12 midnight';
   const more = size === 'big' ? '' : '<a class="aicB-btn ghost" href="' + D.page + '">How it works</a>';
   const regBtn = label => regBtnHtml(D.key, label) + '<div class="aicB-err" data-aic-err hidden></div>';
-  const nxLine = nx ? 'Challenge Mock ' + (n + 1) + ' on ' + fmtDay(nx.start) : '';
-  const freeOn = 'opens as a free mock on <b>' + fmtDay(r.resultAt) + ', 9 am</b>';
-  /* line about the round that just finished */
+  const nxLine = nx ? 'Challenge Mock ' + (n + 1) + ' goes live on ' + fmtDay(nx.start) + ', 9 am' : '';
+  /* line about the paper before this one */
   let prevLine = '';
   if (st.prev) {
-    if (st.prevPhase === 'wait') prevLine = st.prevDone ? 'Your Challenge Mock ' + (n - 1) + ' is submitted. Result on <b>' + fmtDay(st.prev.resultAt) + ', 9 am</b>.' : '';
-    else prevLine = 'Challenge Mock ' + (n - 1) + ' results are out. <a href="' + (st.prevDone ? S.resultUrl(n - 1, st.prevDone) : D.page + '#results') + '">' + (st.prevDone ? 'Check your result and rank' : 'See the leaderboard') + '</a>';
+    const p = st.prev.n;
+    if (st.prevDone) prevLine = st.prevPhase === 'wait' ? 'Your Challenge Mock ' + p + ' is submitted. Result on <b>' + fmtDay(st.prev.resultAt) + ', 9 am</b>.'
+      : 'Challenge Mock ' + p + ' results are out. <a href="' + S.resultUrl(p, st.prevDone) + '">Check your result and rank</a>';
+    else prevLine = 'Challenge Mock ' + p + ' is still open. <a href="' + S.testUrl(p, 'en') + '">Take it now</a> for your All India rank.';
   }
   let tag = 'Free · Every ' + w.day, head = title, body = '', act = '', extra = '';
   let cdAt = 0, cdLabel = '';   /* TSSC-AICCD-V1: the countdown of this state (big boxes, or one line in a slim strip) */
@@ -624,119 +611,84 @@ function stateHtml(st, size) {
   switch (st.kind) {
     case 'open':
       tag = 'Free · Registration open';
-      body = when + '. ' + D.pitch + ' Registration closes <b>' + w.regDay + ' midnight</b>.';
-      act = regBtn('Register now for Mock ' + n + ' →') + more; cd(r.regClose, 'Time left to register for Challenge Mock ' + n); break;
-    case 'closed':
-      tag = 'Registration closed for this ' + w.day;
-      body = 'Challenge Mock ' + n + ' is on ' + when + ' for registered students. Register now and you are in from <b>' + nxLine + '</b>.';
-      act = regBtn('Register now for Mock ' + (n + 1) + ' →') + more; if (nx) cd(nx.regClose, 'Registration for Challenge Mock ' + (n + 1) + ' closes in'); break;
+      body = 'Goes live on <b>' + fmtDay(r.start) + ', 9 am</b> and stays open after that, so you can take it any time. ' + D.pitch + ' Registration is free and never closes.';
+      act = regBtn('Register now for Mock ' + n + ' →') + more; cd(r.start, 'Challenge Mock ' + n + ' goes live in'); break;
     case 'registered':
       tag = 'You are registered';
-      body = 'Your paper opens on ' + when + ' (last entry ' + w.last + '). One attempt. Result on <b>' + fmtDay(r.resultAt) + ', 9 am</b>.';
+      body = 'Your paper goes live on <b>' + fmtDay(r.start) + ', 9 am</b> and stays open after that, so you can take it any time. One ranked attempt. First result on <b>' + fmtDay(r.resultAt) + ', 9 am</b>.';
       act = '<span class="aicB-ok">✓ Registered for all ' + D.short + ' challenge mocks</span><a class="aicB-btn ghost" target="_blank" rel="noopener" href="' + S.waShare(n) + '">Invite friends on WhatsApp</a>';
       cd(r.start, 'Your Challenge Mock ' + n + ' starts in'); break;
-    case 'registered-next':
-      tag = 'You are registered'; head = nextTitle;
-      body = 'Registration for this ' + w.day + ' had closed, so your first paper is <b>' + nxLine + '</b>, 9 am to 12 midnight.';
-      act = '<span class="aicB-ok">✓ Registered from Mock ' + (n + 1) + '</span>' + more; cd(nx.start, 'Your Challenge Mock ' + (n + 1) + ' starts in'); break;
     case 'live':
       tag = '<i></i>Live now';
-      body = 'The paper is open until <b>12 midnight</b> (last entry ' + w.last + '). ' + D.paperLine;
-      act = '<a class="aicB-btn" href="' + S.testUrl(n, 'en') + '">Start the test →</a>';
-      cd(r.lastEntry, 'Challenge Mock ' + n + ' · last entry closes in'); break;
-    case 'missed':
-      tag = 'Entry closed at ' + w.last;
-      body = 'This paper ' + freeOn + '.' + (nx ? ' You are already in for <b>' + nxLine + '</b>.' : '');
-      act = (nx ? '<span class="aicB-ok">✓ Registered for Mock ' + (n + 1) + '</span>' : '') + more; if (nx) cd(nx.start, 'Your Challenge Mock ' + (n + 1) + ' starts in'); break;
-    case 'live-next':
-      tag = 'You are registered'; head = nextTitle;
-      body = 'Today\'s paper is for students who registered before ' + w.regDay + ' midnight. Your first paper is on <b>' + fmtDay(nx.start) + '</b>; today\'s ' + freeOn.replace(/<\/?b>/g, '') + '.';
-      act = '<span class="aicB-ok">✓ Registered from Mock ' + (n + 1) + '</span>' + more; cd(nx.start, 'Your Challenge Mock ' + (n + 1) + ' starts in'); break;
-    case 'live-closed':
+      body = 'The paper is open and has <b>no closing time</b>. Take it whenever you are ready. ' + D.paperLine + ' ' + S.openLine(r);
+      act = '<a class="aicB-btn" href="' + S.testUrl(n, 'en') + '">Start the test →</a>' + more; break;
+    case 'live-open':
       tag = '<i></i>Challenge Mock ' + n + ' is live';
-      body = 'Today\'s paper is open only to students who registered before ' + w.regDay + ' midnight. Register now and you are in from <b>' + nxLine + '</b>.';
-      act = regBtn('Register now for Mock ' + (n + 1) + ' →') + more; if (nx) cd(nx.regClose, 'Registration for Challenge Mock ' + (n + 1) + ' closes in'); break;
-    case 'last-closed':
-      tag = 'Final challenge of this series';
-      body = 'Challenge Mock ' + n + ' on ' + when + ' is for students who registered before ' + w.regDay + ' midnight. It ' + freeOn + ' for everyone.';
-      act = more; break;
+      body = 'The paper is open now and has <b>no closing time</b>. Register free in one click and start. ' + D.paperLine + ' ' + S.openLine(r);
+      act = regBtn('Register and start Mock ' + n + ' →') + more; break;
     case 'submitted':
       tag = 'Submitted';
-      body = 'Your test has been submitted successfully. Result, All India rank and solutions on <b>' + fmtDay(r.resultAt) + ', 9 am</b>.' + (nx ? ' You are already in for ' + nxLine + '.' : '');
+      body = 'Your test has been submitted successfully. Result, All India rank and solutions on <b>' + fmtDay(r.resultAt) + ', 9 am</b>.' + (nx ? ' ' + nxLine + '.' : '');
       act = '<span class="aicB-ok">✓ Test submitted</span><a class="aicB-btn ghost" href="' + D.mocks + '">' + D.mocksLabel + '</a>';
       cd(r.resultAt, 'Challenge Mock ' + n + ' result in'); break;
-    case 'wait-final':
-      body = st.done ? 'Your test has been submitted successfully. Result on <b>' + fmtDay(r.resultAt) + ', 9 am</b>.' : 'The last challenge is over. Results on <b>' + fmtDay(r.resultAt) + ', 9 am</b>.';
-      act = more; break;
     case 'result-final':
       tag = 'Results out';
       body = 'Challenge Mock ' + n + ' results are out.';
       act = '<a class="aicB-btn" href="' + (st.done ? S.resultUrl(n, st.done) : D.page + '#results') + '">' + (st.done ? 'Check your result →' : 'See the leaderboard →') + '</a>'; break;
   }
   if (cdAt) extra = size === 'slim' ? cdLine(cdAt, cdLabel) : cdHtml(cdAt, cdLabel);
-  const note = (prevLine && st.kind !== 'wait-final' && st.kind !== 'result-final') ? '<p class="aicB-note">' + prevLine + '</p>' : '';
+  const note = (prevLine && st.kind !== 'result-final') ? '<p class="aicB-note">' + prevLine + '</p>' : '';
   return '<div class="aicB' + (size === 'slim' ? ' slim' : size === 'big' ? ' big' : '') + '"><div class="aicB-row"><div class="aicB-main">'
     + '<span class="aicB-tag">' + tag + '</span><div class="aicB-h">' + head + '</div><p class="aicB-p">' + body + '</p>' + extra + '</div>'
     + '<div class="aicB-act">' + act + '</div></div>' + note + '</div>';
 }
 
 /* The small card of one series inside the two-challenge pop-up. */
-const CAN_REGISTER = { open: 1, closed: 1, 'live-closed': 1 };
+const CAN_REGISTER = { open: 1, 'live-open': 1 };
+const IS_LIVE = { live: 1, 'live-open': 1 };
 function cardHtml(st) {
-  const S = st.S, D = S.def, n = st.n, r = st.r, nx = st.nx, w = S.words(r);
+  const S = st.S, D = S.def, n = st.n, r = st.r, nx = st.nx;
   const shortDay = ms => fmtShort(ms);
-  let chip = 'Mock ' + n, chipCls = '', when = shortDay(r.start) + ' · 9 am to 12 midnight', line = '', act = '', cd = '';
+  let chip = 'Mock ' + n, chipCls = '', when = 'Goes live ' + shortDay(r.start) + ', 9 am', line = '', act = '', cd = '';
   const more = '<a class="aicC-more" href="' + D.page + '">Details</a>';
   const reg = label => regBtnHtml(D.key, label);
+  const resLine = st.t < r.resultAt ? 'Result ' + shortDay(r.resultAt) + ', 9 am.' : 'Result and rank right after you submit.';
   switch (st.kind) {
     case 'open':
-      line = 'Free. Register by <b>' + w.regDay + ' midnight</b>.'; act = reg('Register now for Mock ' + n + ' →') + more; break;
-    case 'closed':
-      line = 'Registration for this ' + w.day + ' is closed. Register now for <b>Mock ' + (n + 1) + ' on ' + shortDay(nx.start) + '</b>.';
-      act = reg('Register now for Mock ' + (n + 1) + ' →') + more; break;
+      line = 'Free. Stays open once it is live, so take it any time.'; cd = cdLine(r.start, 'Challenge Mock ' + n + ' goes live in'); act = reg('Register now for Mock ' + n + ' →') + more; break;
     case 'registered':
-      line = 'You are in. Last entry ' + w.last + ', result ' + shortDay(r.resultAt) + ', 9 am.'; cd = cdLine(r.start, 'Your Challenge Mock ' + n + ' starts in'); act = '<span class="aicB-ok">✓ Registered</span>' + more; break;
-    case 'registered-next':
-      chip = 'Mock ' + (n + 1); when = shortDay(nx.start) + ' · 9 am to 12 midnight';
-      line = 'This ' + w.day + '\'s registration had closed, so this is your first paper.'; cd = cdLine(nx.start, 'Your Challenge Mock ' + (n + 1) + ' starts in'); act = '<span class="aicB-ok">✓ Registered</span>' + more; break;
+      line = 'You are in. The paper stays open once it is live.'; cd = cdLine(r.start, 'Your Challenge Mock ' + n + ' starts in'); act = '<span class="aicB-ok">✓ Registered</span>' + more; break;
     case 'live':
-      chip = 'Live now'; chipCls = ' live'; when = 'Open till 12 midnight · last entry ' + w.last; line = D.paperLine;
-      cd = cdLine(r.lastEntry, 'Challenge Mock ' + n + ' · last entry closes in'); act = '<a class="aicB-btn" href="' + S.testUrl(n, 'en') + '">Start the test →</a>'; break;
-    case 'missed':
-      line = 'Entry closed at ' + w.last + '. Free mock from ' + shortDay(r.resultAt) + ', 9 am.' + (nx ? ' You are in for Mock ' + (n + 1) + '.' : '');
-      if (nx) cd = cdLine(nx.start, 'Your Challenge Mock ' + (n + 1) + ' starts in'); act = more; break;
-    case 'live-next':
-      chip = 'Mock ' + (n + 1); when = shortDay(nx.start) + ' · 9 am to 12 midnight';
-      line = 'Today\'s paper is for students who registered earlier. This is your first paper.'; cd = cdLine(nx.start, 'Your Challenge Mock ' + (n + 1) + ' starts in'); act = '<span class="aicB-ok">✓ Registered</span>' + more; break;
-    case 'live-closed':
-      chip = 'Live now'; chipCls = ' live';
-      line = 'Today\'s paper is for registered students. Register now for <b>Mock ' + (n + 1) + ' on ' + shortDay(nx.start) + '</b>.'; act = reg('Register now for Mock ' + (n + 1) + ' →') + more; break;
-    case 'last-closed':
-      line = 'Final round, for registered students. Free mock for everyone from ' + shortDay(r.resultAt) + ', 9 am.'; act = more; break;
+      chip = 'Live now'; chipCls = ' live'; when = 'Open now · no closing time'; line = D.paperLine + ' ' + resLine;
+      act = '<a class="aicB-btn" href="' + S.testUrl(n, 'en') + '">Start the test →</a>' + more; break;
+    case 'live-open':
+      chip = 'Live now'; chipCls = ' live'; when = 'Open now · no closing time'; line = 'Register free in one click and start. ' + resLine;
+      act = reg('Register and start Mock ' + n + ' →') + more; break;
     case 'submitted':
-      chip = 'Submitted'; line = 'Your test is submitted. Result and All India rank on <b>' + shortDay(r.resultAt) + ', 9 am</b>.'; cd = cdLine(r.resultAt, 'Challenge Mock ' + n + ' result in'); act = '<span class="aicB-ok">✓ Test submitted</span>' + more; break;
-    case 'wait-final':
-      line = st.done ? 'Your test is submitted. Result on <b>' + shortDay(r.resultAt) + ', 9 am</b>.' : 'The last challenge is over. Results on <b>' + shortDay(r.resultAt) + ', 9 am</b>.'; act = more; break;
+      chip = 'Submitted'; when = 'Challenge Mock ' + n; line = 'Your test is submitted. Result and All India rank on <b>' + shortDay(r.resultAt) + ', 9 am</b>.'; cd = cdLine(r.resultAt, 'Challenge Mock ' + n + ' result in'); act = '<span class="aicB-ok">✓ Test submitted</span>' + more; break;
     case 'result-final':
       chip = 'Results out'; when = 'Challenge Mock ' + n; line = 'Results and the leaderboard are out.';
       act = '<a class="aicB-btn" href="' + (st.done ? S.resultUrl(n, st.done) : D.page + '#results') + '">' + (st.done ? 'Check your result →' : 'See the leaderboard →') + '</a>'; break;
   }
-  if (st.prev && st.prevPhase === 'out' && st.kind !== 'result-final')
-    line += ' <span style="display:block;margin-top:3px">Mock ' + (n - 1) + ' results are out: <a href="' + (st.prevDone ? S.resultUrl(n - 1, st.prevDone) : D.page + '#results') + '">' + (st.prevDone ? 'check your result and rank' : 'see the leaderboard') + '</a></span>';
+  if (st.prev && st.kind !== 'result-final') {
+    const p = st.prev.n;
+    if (st.prevDone && st.prevPhase === 'out') line += ' <span style="display:block;margin-top:3px">Mock ' + p + ' results are out: <a href="' + S.resultUrl(p, st.prevDone) + '">check your result and rank</a></span>';
+    else if (!st.prevDone) line += ' <span style="display:block;margin-top:3px">Mock ' + p + ' is still open: <a href="' + S.testUrl(p, 'en') + '">take it now</a></span>';
+  }
   return '<div class="aicC" data-aic-card="' + D.key + '"><div class="aicC-top"><b>' + D.name + '</b><span class="aicC-chip' + chipCls + '">' + chip + '</span></div>'
     + '<div class="aicC-when">' + when + '</div><div class="aicC-line">' + line + '</div>' + cd + '<div class="aicC-act">' + act + '</div></div>';
 }
-/* Both challenges in one pop-up: a card each, and "Register for both" while both can still be joined. */
+/* Both challenges in one pop-up: a card each, and "Register for both" while the student is in neither. */
 function duoHtml(list) {
   const open = list.filter(st => CAN_REGISTER[st.kind]);
-  const live = list.some(st => st.kind === 'live');
-  return '<div class="aicB aicDuo"><span class="aicB-tag">' + (live ? '<i></i>Live today' : 'Free · every week') + '</span>'
+  const live = list.some(st => IS_LIVE[st.kind]);
+  return '<div class="aicB aicDuo"><span class="aicB-tag">' + (live ? '<i></i>Live now' : 'Free · every week') + '</span>'
     + '<div class="aicDuo-h">All India <em>Challenge Mocks</em></div>'
-    + '<p class="aicDuo-sub">Real exam pattern, one live attempt, All India rank. Register for one or both.</p>'
+    + '<p class="aicDuo-sub">Real exam pattern, All India rank. Take a paper any time after it goes live.</p>'
     + '<div class="aicDuo-list">' + list.map(cardHtml).join('') + '</div>'
     + (open.length > 1 ? regBtnHtml(open.map(st => st.S.key).join(','), 'Register for both →', 'aicDuo-both') : '')
     + '<div class="aicB-err" data-aic-err hidden style="position:relative;z-index:1;margin-top:6px"></div>'
-    + '<p class="aicDuo-foot">Registration is free and one time for each exam.</p></div>';
+    + '<p class="aicDuo-foot">Registration is free, one time for each exam, and never closes.</p></div>';
 }
 
 let _busy = false;
@@ -762,10 +714,10 @@ const holderSeries = el => seriesByKey(el.getAttribute('data-aic-series') || 'cg
 
 async function paintPast(el) {
   const S = holderSeries(el), D = S.def;
-  const t = now(); const last = S.nextRound(t) - 1; const rows = [];
-  for (let n = Math.min(last, D.lastRound || last); n >= 1 && rows.length < 4; n--) if (t >= S.round(n).resultAt) rows.push(n);
+  const t = now(); const last = S.liveRound(t); const rows = [];
+  for (let n = last; n >= 1 && rows.length < 4; n--) if (t >= S.round(n).resultAt) rows.push(n);
   if (!rows.length) {
-    el.innerHTML = '<div class="aicPast-empty">The first result comes out on <b>' + fmtDay(S.round(1).resultAt) + ' at 9 am</b>. The leaderboard, and the paper as a free mock, will appear here on their own.</div>';
+    el.innerHTML = '<div class="aicPast-empty">The first result comes out on <b>' + fmtDay(S.round(1).resultAt) + ' at 9 am</b>. The leaderboard will appear here on its own.</div>';
     return;
   }
   const uid = currentUid();
@@ -778,79 +730,65 @@ async function paintPast(el) {
       if (i === 0) { try { const s = await getDocs(query(collection(db, 'leaderboards', r.board, 'scores'), orderBy('marks', 'desc'), limit(10))); s.forEach(d => { const x = d.data() || {}; top.push({ name: x.name, marks: x.marks, maxMarks: x.maxMarks }); }); } catch (e) {} }
       ssSet(ck, { total, top });
     }
-    const hi = await S.hasLang(n, 'hi');
     const done = uid ? await S.participated(n, uid) : null;
     const lb = top.length ? '<table class="aicPast-lb">' + top.map((x, k) => '<tr><td>#' + (k + 1) + '</td><td>' + esc(String(x.name || 'Student').slice(0, 28)) + '</td><td>' + esc(x.marks) + (x.maxMarks ? ' / ' + esc(x.maxMarks) : '') + '</td></tr>').join('') + '</table>' : '';
     return '<div class="aicPast-card"><div class="aicPast-top"><h3>All India Challenge Mock ' + n + '</h3><span>' + fmtDate(r.start) + (total ? ' · ' + total.toLocaleString('en-IN') + ' students' : '') + '</span></div>' + lb
       + '<div class="aicPast-btns">' + (done ? '<a class="go" href="' + S.resultUrl(n, done) + '">My result and rank</a>' : '')
       + '<a href="/rank.html?paper=' + encodeURIComponent(r.board) + '&name=' + encodeURIComponent(D.name + ' All India Challenge Mock ' + n) + '">Full leaderboard</a>'
-      + '<a' + (done ? '' : ' class="go"') + ' href="' + S.testUrl(n, 'en') + '">' + (done ? 'Attempt again' : 'Attempt as free mock') + '</a>' + '</div></div>';
+      + '<a' + (done ? '' : ' class="go"') + ' href="' + S.testUrl(n, 'en') + '">' + (done ? 'Attempt again' : 'Attempt now and get your rank') + '</a>' + '</div></div>';
   }));
   el.innerHTML = '<div class="aicPast">' + cards.join('') + '</div>';
 }
 
 /* <div data-aic="papers"> — TSSC-AICPAPERS-V1 (2026-11-22): one card per challenge paper.
-   The coming paper always has a card; a later paper gets its card as soon as it is uploaded. A card shows the
-   date and time it goes live and unlocks by itself at that time (Start for registered students), then shows
-   the result time. After the result the paper moves to the results block below. */
+   The latest live paper and the coming one always have a card; a later paper gets its card as soon as it is
+   uploaded. A card shows the date and time it goes live and unlocks by itself at that time.
+   TSSC-AICOPEN-V1: a live paper stays open (Start for everyone registered, Register and start for the rest). */
 async function isUploaded(S, n) {
   const k = 'tssc_aic_' + S.def.tag + 'up_' + n; const c = ssGet(k, MIN5); if (c) return !!c.v;
   try { const x = await getDoc(doc(db, 'mock_tests', S.round(n).mockId('en'))); ssSet(k, x.exists() ? 1 : 0); return x.exists(); } catch (e) { return false; }
 }
 let _papTimer = 0;
 async function paintPapers(el) {
-  const S = holderSeries(el), D = S.def, t = now(), cur = S.nextRound(t), uid = currentUid();
+  const S = holderSeries(el), D = S.def, t = now(), L = S.liveRound(t), cur = S.nextRound(t), uid = currentUid();
   const list = [];
-  if (cur > 1 && S.hasRound(cur - 1) && t < S.round(cur - 1).resultAt) list.push(cur - 1);
+  if (L) list.push(L);
   for (let i = 0; i < 6 && S.hasRound(cur + i); i++) if (i === 0 || await isUploaded(S, cur + i)) list.push(cur + i);
   if (!list.length) { el.innerHTML = ''; el.hidden = true; return; }
   const reg = uid ? await S.regAt(uid) : 0;
   let nextFlip = 0;
   let firstUpcoming = true;
-  const nx = n => S.hasRound(n + 1) ? S.round(n + 1) : null;
-  /* the right-hand column: is this student in for this paper, and if not, the Register button */
-  function side(n, r) {
-    const w = S.words(r), inTime = reg && reg < r.regClose, n2 = nx(n);
+  const flip = at => { if (at > t) nextFlip = nextFlip ? Math.min(nextFlip, at) : at; };
+  /* the right-hand column of a paper that is not live yet */
+  function side(n) {
     const invite = '<a class="aicB-btn ghost" target="_blank" rel="noopener" href="' + S.waShare(n) + '">Invite friends on WhatsApp</a>';
-    if (inTime) return '<span class="aicB-ok">✓ You are registered</span><p class="aicPap-note">For all ' + D.short + ' challenge mocks</p>' + invite;
-    if (reg) return '<span class="aicB-ok">✓ You are registered</span><p class="aicPap-note">' + (n2 ? 'Your first paper is Mock ' + (n + 1) + ' on ' + fmtShort(n2.start) : 'Registration for this paper had closed') + '</p>' + invite;
-    if (t < r.regClose) return regBtnHtml(D.key, 'Register now for Mock ' + n + ' →') + '<p class="aicPap-note">One time. Closes ' + w.regDay + ' midnight.</p><div class="aicB-err" data-aic-err hidden></div>';
-    if (n2) return regBtnHtml(D.key, 'Register now for Mock ' + (n + 1) + ' →') + '<p class="aicPap-note">Registration for this paper is closed. You will be in from Mock ' + (n + 1) + '.</p><div class="aicB-err" data-aic-err hidden></div>';
-    return '<p class="aicPap-note">Registration for this paper is closed.</p>';
+    if (reg) return '<span class="aicB-ok">✓ You are registered</span><p class="aicPap-note">For all ' + D.short + ' challenge mocks</p>' + invite;
+    return regBtnHtml(D.key, 'Register now for Mock ' + n + ' →') + '<p class="aicPap-note">Free, one time. Registration never closes.</p><div class="aicB-err" data-aic-err hidden></div>';
   }
   const cards = await Promise.all(list.map(async n => {
     const r = S.round(n), w = S.words(r);
     let chip, cls = '', head, when, line, lock = '', cd = '', sideHtml;
     if (t < r.start) {
-      nextFlip = nextFlip ? Math.min(nextFlip, r.start) : r.start;
+      flip(r.start);
       const big = firstUpcoming; firstUpcoming = false; if (!big) cls = ' later';
-      chip = 'Upcoming'; head = 'Live on <em>' + fmtDay(r.start) + '</em>'; when = '9 am to 12 midnight · last entry ' + w.last;
-      line = (reg && reg < r.regClose) ? 'The Start button appears here at 9 am on ' + w.day + '.' : D.paperLine;
+      chip = 'Upcoming'; head = 'Live on <em>' + fmtDay(r.start) + '</em>'; when = '9 am · stays open after that';
+      line = reg ? 'The Start button appears here at 9 am on ' + w.day + '. Take the paper any time after that.' : D.paperLine;
       lock = '<span class="lock">🔒 Opens ' + fmtShort(r.start) + ', 9 am</span>';
-      if (big) cd = cdHtml(r.start) + '<p class="aicPap-cdl">' + ((reg && reg < r.regClose) ? 'Your Challenge Mock ' + n + ' starts in' : 'Challenge Mock ' + n + ' goes live in') + '</p>';
-      sideHtml = side(n, r);
-    } else if (t < r.end) {
-      nextFlip = nextFlip ? Math.min(nextFlip, r.end) : r.end;
-      chip = '<i></i>Live now'; cls = ' live'; head = 'The paper is <em>live now</em>'; when = 'Open till 12 midnight · last entry ' + w.last;
-      const done = uid ? await S.participated(n, uid) : null;
-      if (done) { line = 'Your test has been submitted successfully. Result and All India rank on <b>' + fmtDay(r.resultAt) + ', 9 am</b>.'; sideHtml = '<span class="aicB-ok">✓ Test submitted</span>'; }
-      else if (reg && reg < r.regClose) {
-        line = D.paperLine + ' The test cannot be paused.';
-        const hi = await S.hasLang(n, 'hi');
-        sideHtml = '<a class="aicB-btn" href="' + S.testUrl(n, 'en') + '">Start the test →</a>';
-        if (t < r.lastEntry) cd = cdHtml(r.lastEntry) + '<p class="aicPap-cdl">Last entry closes in</p>';
-      } else {
-        line = 'Today\'s paper is for students who registered before ' + w.regDay + ' midnight. It opens for everyone as a free mock on <b>' + fmtDay(r.resultAt) + ', 9 am</b>.';
-        lock = '<span class="lock">🔒 Registered students only</span>'; sideHtml = side(n, r);
-      }
+      if (big) cd = cdHtml(r.start) + '<p class="aicPap-cdl">' + (reg ? 'Your Challenge Mock ' + n + ' starts in' : 'Challenge Mock ' + n + ' goes live in') + '</p>';
+      sideHtml = side(n);
     } else {
-      nextFlip = nextFlip ? Math.min(nextFlip, r.resultAt) : r.resultAt;
-      chip = 'Paper over'; cls = ' wait'; head = 'Result on <em>' + fmtDay(r.resultAt) + '</em>'; when = '9 am · marks, All India rank and solutions';
+      flip(r.resultAt);
+      chip = '<i></i>Live now'; cls = ' live'; head = 'The paper is <em>live now</em>'; when = 'Open any time · no closing time';
       const done = uid ? await S.participated(n, uid) : null;
-      line = (done ? 'Your test is submitted. ' : '') + 'The result opens by itself at 9 am. From then this paper is a free mock for everyone.';
-      lock = '<span class="lock">🕘 Result ' + fmtShort(r.resultAt) + ', 9 am</span>';
-      cd = cdHtml(r.resultAt) + '<p class="aicPap-cdl">Result in</p>';
-      sideHtml = done ? '<span class="aicB-ok">✓ Test submitted</span>' : side(n, r);
+      if (done && t < r.resultAt) { line = 'Your test has been submitted successfully. Result and All India rank on <b>' + fmtDay(r.resultAt) + ', 9 am</b>.'; sideHtml = '<span class="aicB-ok">✓ Test submitted</span>'; }
+      else if (done) { line = 'Your result, All India rank and solutions are ready.'; sideHtml = '<a class="aicB-btn" href="' + S.resultUrl(n, done) + '">My result and rank →</a>'; }
+      else if (reg) {
+        line = D.paperLine + ' The test cannot be paused. ' + S.openLine(r);
+        sideHtml = '<a class="aicB-btn" href="' + S.testUrl(n, 'en') + '">Start the test →</a><p class="aicPap-note">Take it whenever you are ready.</p>';
+      } else {
+        line = 'Open to everyone. Register free in one click and start. ' + D.paperLine + ' ' + S.openLine(r);
+        sideHtml = regBtnHtml(D.key, 'Register and start Mock ' + n + ' →') + '<p class="aicPap-note">Free, one time. Registration never closes.</p><div class="aicB-err" data-aic-err hidden></div>';
+      }
     }
     /* TSSC-T2TIME-V1: say the timing right at the Start / Register button of the CGL Tier 2 paper */
     const timeHtml = D.key === 'chsl' ? '<p class="aicPap-time">⏱ <b>New SSC CHSL 2026 timing:</b> English 15 · Reasoning 15 · Maths 15 · GA 15 min. Each part has its own clock and locks when its time ends. You cannot go back.</p>' : D.key === 'cgl' ? '<p class="aicPap-time">⏱ <b>New SSC CGL 2026 timing:</b> Maths 30 · Reasoning 30 · English 40 · GA 20 · Computer 15 min. Each part has its own clock and locks when its time ends. You cannot go back.</p>' : '';
@@ -866,39 +804,36 @@ async function paintPapers(el) {
   if (nextFlip && nextFlip - t < 20 * 24 * H) { clearTimeout(_papTimer); _papTimer = setTimeout(render, Math.max(1500, nextFlip - now() + 1500)); }
 }
 
-/* <tbody data-aic="schedule"> — the coming rounds (the rows typed in the page are only the no-JavaScript fallback) */
+/* <tbody data-aic="schedule"> — every round of the series (the rows typed in the page are only the no-JavaScript fallback) */
 /* TSSC-AICTABLE-V1 (2026-11-22): every row carries its own buttons.
-   Mock window: "Attempt test" — live for students registered in time; blurred for everyone else; after the paper
-   it turns into "Attempt free test" from the result time. Result: "View complete analysis", blurred until 9 am. */
+   TSSC-AICOPEN-V1: Paper: "Attempt test" from the live time, with no closing time ("Register and attempt" for a
+   student who is not in yet, "Attempt again" after his result). Result: "View complete analysis", blurred until 9 am. */
 async function paintSchedule() {
   for (const el of document.querySelectorAll('[data-aic="schedule"]')) {
-    const S = holderSeries(el), t = now(), cur = S.nextRound(t), uid = currentUid();
+    const S = holderSeries(el), t = now(), L = S.liveRound(t), uid = currentUid();
     const reg = uid ? await S.regAt(uid) : 0;
-    const from = Math.max(1, cur - 3), rows = [];
-    for (let n = from; rows.length < 8 && S.hasRound(n) && n < cur + 5; n++) {
-      const r = S.round(n), live = t >= r.start && t < r.end;
-      const done = (uid && t >= r.start) ? await S.participated(n, uid) : null;
+    const rows = [];
+    for (let n = 1; rows.length < 12 && S.hasRound(n) && n <= L + 5; n++) {
+      const r = S.round(n), live = t >= r.start;
+      const done = (uid && live) ? await S.participated(n, uid) : null;
       let win, res;
-      if (t < r.start) win = (isAicAdmin() && !adminPreview())   /* the shortcut shows only at the real date; with the test clock moved the owner sees exactly what students see */
+      if (!live) win = (isAicAdmin() && !adminPreview())   /* the shortcut shows only at the real date; with the test clock moved the owner sees exactly what students see */
         ? '<a class="aicT-btn" href="#" data-adm-go="' + S.def.key + ':' + n + '">Attempt test (admin preview) →</a><small>Only you see this · students: opens ' + fmtShort(r.start) + ', 9 am</small>'   /* TSSC-AICADMIN-V1 */
         : '<span class="aicT-btn off" title="Opens ' + fmtShort(r.start) + ', 9 am">Attempt test</span><small>Opens ' + fmtShort(r.start) + ', 9 am</small>';
-      else if (live) {
-        if (done) win = '<span class="aicT-btn done">✓ Submitted</span>';
-        else if (reg && reg < r.regClose && t > r.lastEntry && !S.startedAt(n, uid)) win = '<span class="aicT-btn off">Attempt test</span><small>Entry closed at ' + S.words(r).last + ' · free test from ' + fmtShort(r.resultAt) + '</small>';   /* too late to start today */
-        else if (reg && reg < r.regClose) win = '<a class="aicT-btn" href="' + S.testUrl(n, 'en') + '">Attempt test →</a><small>Live now · last entry ' + S.words(r).last + '</small>';
-        else win = '<span class="aicT-btn off">Attempt test</span><small>Registered students only · free mock from ' + fmtShort(r.resultAt) + '</small>';
-      } else if (t < r.resultAt) win = done ? '<span class="aicT-btn done">✓ Submitted</span>' : '<span class="aicT-btn off">Attempt free test</span><small>Free test from ' + fmtShort(r.resultAt) + ', 9 am</small>';
-      else win = '<a class="aicT-btn alt" href="' + S.testUrl(n, 'en') + '">' + (done ? 'Attempt again →' : 'Attempt free test →') + '</a>';   /* a candidate who took it live is re-attempting */
+      else if (done) win = t < r.resultAt ? '<span class="aicT-btn done">✓ Submitted</span>'
+        : '<a class="aicT-btn alt" href="' + S.testUrl(n, 'en') + '">Attempt again →</a>';
+      else if (reg) win = '<a class="aicT-btn" href="' + S.testUrl(n, 'en') + '">Attempt test →</a><small>Open now · no closing time</small>';
+      else win = '<button type="button" class="aicT-btn" data-aic-register="' + S.def.key + '">Register and attempt →</button><small>Open now · free, one click</small>';
       if (t < r.resultAt) res = '<span class="aicT-btn off">View complete analysis</span>';
       /* a logged-in candidate always goes to the analysis of this round (it sends anyone who did not take the round on to the
          leaderboard) — the attempt may have been made on another device, where this browser has no record of it */
       else res = '<a class="aicT-btn" href="' + (uid ? S.resultUrl(n, done) : '/rank.html?paper=' + encodeURIComponent(r.board) + '&name=' + encodeURIComponent(S.def.name + ' All India Challenge Mock ' + n)) + '">View complete analysis →</a>';
-      rows.push('<tr><td data-label="Round"><b>Challenge Mock ' + n + '</b>' + (live ? ' <span style="color:#DC2626;font-weight:700;">· live now</span>' : '') + '</td>'
-        + '<td data-label="Registration closes">' + fmtShort(r.regClose - 60000) + ', 11:59 pm</td>'
-        + '<td class="aicT-cell" data-label="Mock window">' + fmtShort(r.start) + ', 9 am – 12 midnight<br>' + win + (S.def.key === 'cgl' ? '<span class="aicT-time">⏱ 30 · 30 · 40 · 20 · 15 min, part by part</span>' : (S.def.key === 'chsl' ? '<span class="aicT-time">⏱ 15 · 15 · 15 · 15 min, part by part</span>' : '')) + '</td>'
-        + '<td class="aicT-cell" data-label="Result">' + fmtShort(r.resultAt) + ', 9 am<br>' + res + '</td></tr>');
+      rows.push('<tr><td data-label="Round"><b>Challenge Mock ' + n + '</b>' + (live ? ' <span style="color:#DC2626;font-weight:700;">· ' + (n === L ? 'live now' : 'open') + '</span>' : '') + '</td>'
+        + '<td data-label="Registration">' + (reg ? '✓ Registered' : 'Open · never closes') + '</td>'
+        + '<td class="aicT-cell" data-label="Paper">' + (live ? 'Live since ' : 'Goes live ') + fmtShort(r.start) + ', 9 am<br>' + win + (S.def.key === 'cgl' ? '<span class="aicT-time">⏱ 30 · 30 · 40 · 20 · 15 min, part by part</span>' : (S.def.key === 'chsl' ? '<span class="aicT-time">⏱ 15 · 15 · 15 · 15 min, part by part</span>' : '')) + '</td>'
+        + '<td class="aicT-cell" data-label="Result">' + (t < r.resultAt ? fmtShort(r.resultAt) + ', 9 am' : 'Out · new attempts get it at once') + '<br>' + res + '</td></tr>');
     }
-    if (rows.length) el.innerHTML = rows.join('');
+    if (rows.length) { el.innerHTML = rows.join(''); bindRegister(el); }
   }
 }
 
@@ -980,10 +915,10 @@ function popShell(inner) {
 function resultsHtml(st) {
   const S = st.S, D = S.def, p = st.n - 1;
   const nextLine = st.reg ? 'You are already registered for <b>Challenge Mock ' + st.n + ' on ' + fmtDay(st.r.start) + '</b>.'
-    : 'Next: <b>Challenge Mock ' + st.n + ' on ' + fmtDay(st.r.start) + '</b>. Register free before ' + S.words(st.r).regDay + ' midnight.';
+    : 'Next: <b>Challenge Mock ' + st.n + ' goes live on ' + fmtDay(st.r.start) + ', 9 am</b>. Registration is free and never closes.';
   return '<div class="aicB"><div class="aicB-row"><div class="aicB-main">'
     + '<span class="aicB-tag">Results out</span><div class="aicB-h">' + D.name + ' Challenge Mock ' + p + ' <em>results are out</em></div>'
-    + '<p class="aicB-p">' + (st.prevDone ? 'Your All India rank, percentile, topper comparison and full solutions are ready.' : 'See who topped, and attempt the paper as a free mock with full solutions.') + '</p>'
+    + '<p class="aicB-p">' + (st.prevDone ? 'Your All India rank, percentile, topper comparison and full solutions are ready.' : 'See who topped. The paper is still open: take it and get your All India rank.') + '</p>'
     + '<p class="aicB-p" style="margin-top:8px">' + nextLine + '</p>' + (st.reg ? cdLine(st.r.start, 'Your Challenge Mock ' + st.n + ' starts in') : '') + '</div><div class="aicB-act">'
     + '<a class="aicB-btn" href="' + (st.prevDone ? S.resultUrl(p, st.prevDone) : D.page + '#results') + '">' + (st.prevDone ? 'Check your result →' : 'See the leaderboard →') + '</a>'
     + (st.reg ? '' : regBtnHtml(D.key, 'Register now for Mock ' + st.n + ' →', 'ghost') + '<div class="aicB-err" data-aic-err hidden></div>')
@@ -1004,7 +939,7 @@ function maybePopup(list) {
   const day = istDay();
   /* a student who has joined at least one series is not shown the pop-up on every visit just because the other one is open */
   const anyReg = list.some(st => st.reg);
-  const everyVisit = list.some(st => st.kind === 'live') || (!anyReg && list.some(st => CAN_REGISTER[st.kind]));
+  const everyVisit = list.some(st => IS_LIVE[st.kind]) || (!anyReg && list.some(st => CAN_REGISTER[st.kind]));
   const sig = day + ':' + list.map(st => st.S.key + '.' + st.kind + (resultsOut(st) ? '.out' : '')).join('|');
   const seenVisit = !!ssGet('tssc_aic_pop_s', 864e5), seenSig = lsGet('tssc_aic_pop_d') === sig;
   if (everyVisit ? seenVisit : seenSig) { popSignal('none'); return; }
@@ -1113,8 +1048,8 @@ function adminBar() {
       + '<div style="margin-bottom:6px;font-weight:600;color:' + (on ? '#FDBA74' : '#94A3B8') + ';">' + (on ? 'Clock moved to ' + fmt(now()) : 'Showing the real date') + '</div>'
       + '<div style="display:flex;gap:6px;align-items:center;"><select data-adm-s style="flex:1;padding:5px;border-radius:6px;border:0;font:600 12px system-ui;"><option value="cgl"' + (sk === 'cgl' ? ' selected' : '') + '>CGL Tier 2</option><option value="chsl"' + (sk === 'chsl' ? ' selected' : '') + '>CHSL Tier 1</option></select>'
       + '<span>Mock</span><input data-adm-n type="number" min="1" value="' + rn + '" style="width:52px;padding:5px;border-radius:6px;border:0;font:600 12px system-ui;"></div>'
-      + btn('reg', '1. Registration open (3 days before)')
-      + btn('live', '2. Challenge day, 9:05 am')
+      + btn('reg', '1. Before it goes live (3 days before)')
+      + btn('live', '2. Live day, 9:05 am')
       + btn('wait', '3. Day after (waiting for result)')
       + btn('result', '4. Result day, 9:05 am')
       + btn('paper', 'Open the paper')
@@ -1132,7 +1067,7 @@ function adminBar() {
       const c = sel(), uid = currentUid(), K = 'tssc_aic_' + c.S.def.tag;
       if (k === 'reg') setClock(c.r.start - 3 * 24 * H);
       else if (k === 'live') setClock(c.r.start + 5 * 60000);
-      else if (k === 'wait') setClock(c.r.end + 9 * H);
+      else if (k === 'wait') setClock(c.r.start + 24 * H);
       else if (k === 'result') setClock(c.r.resultAt + 5 * 60000);
       else if (k === 'real') { try { localStorage.removeItem('tssc_aic_adm'); } catch (e2) {} }
       else if (k === 'reset') { try { localStorage.removeItem(K + 'done_' + c.n + '_' + uid); localStorage.removeItem(K + 'start_' + c.n + '_' + uid); lsSet(K + 'forget_' + c.n + '_' + uid, String(Date.now())); } catch (e2) {} }

@@ -1645,8 +1645,8 @@ const TG_CHSL_FREE_ALL = false;   /* TSSC-CHSLPAY-V1 2026-10-05: CHSL pass ON, M
 /* TSSC-T2PAPER-V1 — Paper II (Statistics) / Paper III (Finance) mocks: ssc-cgl_paper2_… / ssc-cgl_paper3_…, Mock 1 free, rest in the CGL pass */
 const TG_IS_PAPER    = /^ssc-cgl_paper[23]_/i.test(new URLSearchParams(location.search).get('mockId')||'');
 /* TSSC-AIC-V1 — SSC CGL Tier-2 All India Challenge papers (ssc-cgl_aic_mockN_en / _hi). They are never part of a
-   pass: /tssc-aic.js decides who may open one and when (registered students in the Sunday window, everyone as a
-   free mock from the result time). Every AIC line in this file is behind TG_IS_AIC, so no other mock is touched. */
+   pass: /tssc-aic.js decides who may open one and when (TSSC-AICOPEN-V1: every registered student, any time after the paper
+   goes live; the first attempt is ranked, a later one is practice). Every AIC line in this file is behind TG_IS_AIC, so no other mock is touched. */
 const TG_IS_AIC      = /^ssc-(cgl|chsl)_aic_mock\d+/i.test(new URLSearchParams(location.search).get('mockId')||'');
 /* TSSC-AIC-V2 (2026-11-21) — the SSC CHSL Tier 1 All India Challenge paper (ssc-chsl_aic_mockN) also runs here, +2 / -0.5.
    TSSC-AIC-V3 (2026-11-22) — SSC CHSL 2026 timing: FOUR separately timed parts of 15 minutes each, in paper order
@@ -1886,18 +1886,23 @@ function t2FiveApplyUi(){
   const qn=document.querySelector('#tsscQS .tqs-note');
   if(qn&&!TG_IS_AIC) qn.innerHTML='<strong style="color:#B45309;">&#9201; New SSC CGL 2026 timing:</strong> Maths 30 &middot; Reasoning 30 &middot; English 40 &middot; GA 20 &middot; Computer 15 min. You cannot go back to a part.';
 }
+/* TSSC-AICOPEN-V1 (2026-11-29) — a challenge paper stays open after it goes live. A ranked attempt submitted before the
+   paper's first result time is held back until then; one submitted after it gets score, rank and solutions at once. */
+function aicHeld(){ try{ return !!(AIC_CTX&&AIC_CTX.mode==='live'&&AIC_CTX.mod.now()<AIC_CTX.r.resultAt); }catch(_){ return true; } }
+function aicResShort(){ return aicHeld()?'Result on '+AIC_CTX.mod.fmtDay(AIC_CTX.r.resultAt)+', 9 am.':'Result and All India rank right after you submit.'; }
+function aicResLong(){ return aicHeld()?'Your score is not shown after you submit: the result, All India rank and solutions open on <strong>'+AIC_CTX.mod.fmtDay(AIC_CTX.r.resultAt)+' at 9 am</strong>.':'Your result, All India rank and solutions open <strong>right after you submit</strong>.'; }
 function aicApplyUi(){
   if(!TG_IS_AIC) return;
   const live=!!(AIC_CTX&&AIC_CTX.mode==='live');
   if(TG_IS_AICT1){   /* TSSC-AIC-V2: CHSL Tier 1 challenge paper */
     const qn1=document.querySelector('#tsscQS .tqs-note');
-    if(qn1) qn1.innerHTML=(live?'<strong style="color:#4C1D95;">All India Challenge &mdash; one attempt, no pause.</strong> Result on '+AIC_CTX.mod.fmtDay(AIC_CTX.r.resultAt)+', 9 am.<br>':'')+'<strong style="color:#B45309;">&#9201; New SSC CHSL 2026 timing:</strong> English 15 &middot; Reasoning 15 &middot; Maths 15 &middot; GA 15 min. You cannot go back to a part.';
+    if(qn1) qn1.innerHTML=(live?'<strong style="color:#4C1D95;">All India Challenge &mdash; one ranked attempt, no pause.</strong> '+aicResShort()+'<br>':'')+'<strong style="color:#B45309;">&#9201; New SSC CHSL 2026 timing:</strong> English 15 &middot; Reasoning 15 &middot; Maths 15 &middot; GA 15 min. You cannot go back to a part.';
     if(live){
       const pb1=document.getElementById('pauseBtn'); if(pb1) pb1.style.display='none';
       const ol1=document.querySelector('.instr-list');
       if(ol1&&!document.getElementById('aicInstrLive')){
         const x1=document.createElement('li'); x1.id='aicInstrLive';
-        x1.innerHTML='<strong>'+AIC_NAME+' All India Challenge Mock '+AIC_CTX.round+' &mdash; live attempt.</strong> You get <strong>one attempt</strong> and the test cannot be paused. Your score is not shown after you submit: the result, All India rank and solutions open on <strong>'+AIC_CTX.mod.fmtDay(AIC_CTX.r.resultAt)+' at 9 am</strong>.';
+        x1.innerHTML='<strong>'+AIC_NAME+' All India Challenge Mock '+AIC_CTX.round+' &mdash; ranked attempt.</strong> You get <strong>one ranked attempt</strong> and the test cannot be paused. '+aicResLong();
         ol1.insertBefore(x1,ol1.firstChild);
       }
     }
@@ -1909,14 +1914,14 @@ function aicApplyUi(){
   if(li2) li2.innerHTML='Only <strong>one part is open at a time</strong>. Parts you have not reached, and parts already submitted, are <strong>locked</strong> (shown with 🔒).';
   /* the "Ready to start?" dialog (TSSC-QUICKSTART-V1) lets a student skip the instructions — say the essentials there too */
   const qn=document.querySelector('#tsscQS .tqs-note');
-  if(qn) qn.innerHTML=(live?'<strong style="color:#4C1D95;">All India Challenge &mdash; one attempt, no pause.</strong> Result on '+AIC_CTX.mod.fmtDay(AIC_CTX.r.resultAt)+', 9 am.<br>':'')
+  if(qn) qn.innerHTML=(live?'<strong style="color:#4C1D95;">All India Challenge &mdash; one ranked attempt, no pause.</strong> '+aicResShort()+'<br>':'')
     +'New SSC CGL 2026 timing. You cannot go back to a part.';
   if(live){
     const pb=document.getElementById('pauseBtn'); if(pb) pb.style.display='none';   /* no pausing in the live challenge */
     const ol=li&&li.parentNode;
     if(ol&&!document.getElementById('aicInstrLive')){
       const x=document.createElement('li'); x.id='aicInstrLive';
-      x.innerHTML='<strong>All India Challenge Mock '+AIC_CTX.round+' &mdash; live attempt.</strong> You get <strong>one attempt</strong> and the test cannot be paused. Your score is not shown after you submit: the result, All India rank and solutions open on <strong>'+AIC_CTX.mod.fmtDay(AIC_CTX.r.resultAt)+' at 9 am</strong>.';
+      x.innerHTML='<strong>All India Challenge Mock '+AIC_CTX.round+' &mdash; ranked attempt.</strong> You get <strong>one ranked attempt</strong> and the test cannot be paused. '+aicResLong();
       ol.insertBefore(x,ol.firstChild);
     }
   }
@@ -1933,7 +1938,7 @@ function aicHoldScreen(){
     +'<div style="font-size:14px;color:#475569;margin-top:8px;line-height:1.65;">'+AIC_NAME+' &middot; All India Challenge Mock '+AIC_CTX.round+'</div>'
     +'<div style="margin:16px auto 6px;max-width:420px;background:#F5F3FF;border:1px solid #DDD6FE;border-radius:12px;padding:14px 16px;font-size:14.5px;color:#4C1D95;line-height:1.6;">'
     +'Result, All India rank, full analysis and solutions will be available on<br><strong style="font-size:17px;">'+day(r.resultAt)+', 9 am</strong></div>'
-    +'<div style="font-size:13.5px;color:#475569;line-height:1.65;max-width:440px;margin:10px auto 0;">'+(_hasNx?'You are already registered for <strong>Challenge Mock '+(AIC_CTX.round+1)+' on '+day(nx.start)+'</strong>. ':'')+(TG_IS_AICT1?'Until the result, keep practising with the SSC CHSL mock tests.':'Until the result, keep practising on the new timing with the SSC CGL Tier 2 mock tests.')+'</div>'
+    +'<div style="font-size:13.5px;color:#475569;line-height:1.65;max-width:440px;margin:10px auto 0;">'+(_hasNx&&AIC_CTX.mod.now()<nx.start?'<strong>Challenge Mock '+(AIC_CTX.round+1)+'</strong> goes live on <strong>'+day(nx.start)+', 9 am</strong>. ':'')+(TG_IS_AICT1?'Until the result, keep practising with the SSC CHSL mock tests.':'Until the result, keep practising on the new timing with the SSC CGL Tier 2 mock tests.')+'</div>'
     +'<div id="aicSaveLine" style="margin-top:14px;font-size:13px;color:#94A3B8;">&#9203; Saving your submission...</div>'
     +'<button class="btn btn-submit" id="aicRetryBtn" style="margin-top:10px;display:none;" onclick="retrySaveResult()">Retry Save</button>'
     +'<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px;">'
@@ -2475,8 +2480,8 @@ window.beginTest=function(){
   /* TSSC-DAILYLIMIT-V1 — check the day's test limit before starting (never in review replay) */
   const _aicLive=!!(AIC_CTX&&AIC_CTX.mode==='live'&&!REVIEW_ID);   /* TSSC-AIC-V1: the live challenge never counts against the daily test limit */
   if(_aicLive){ try{ const _u=currentUser&&currentUser.uid; AIC_CTX.mod.markStarted(AIC_CTX.round,_u);
-      /* hard stop: 2 h 15 min + 10 min from the FIRST start (a restart does not buy a new paper), and never beyond 12:30 am */
-      AIC_CTX.deadline=Math.min((AIC_CTX.mod.startedAt(AIC_CTX.round,_u)||AIC_CTX.mod.now())+(TG_IS_AICT1?70:145)*60000, AIC_CTX.r.end+30*60000); }catch(_){} }
+      /* hard stop: the paper's length + 10 min from the FIRST start (a restart does not buy a new paper). TSSC-AICOPEN-V1: no closing time of the day any more */
+      AIC_CTX.deadline=(AIC_CTX.mod.startedAt(AIC_CTX.round,_u)||AIC_CTX.mod.now())+(TG_IS_AICT1?70:145)*60000; }catch(_){} }
   if(!window.__tdlPass && !_aicLive && !REVIEW_ID && currentUser && currentUser.uid){
     const _b=document.getElementById('instrStartBtn'); const _bt=_b?_b.innerHTML:'';
     if(_b){_b.disabled=true;_b.textContent='Starting...';}
@@ -3314,7 +3319,7 @@ window.submitTest=async()=>{
   const pct = parseFloat(((parseFloat(marks)/maxMarks)*100).toFixed(1));
   const _aicLive=!!(AIC_CTX&&AIC_CTX.mode==='live'&&!REVIEW_ID), _aicPractice=!!(AIC_CTX&&AIC_CTX.mode==='practice'&&!REVIEW_ID);   /* TSSC-AIC-V1 */
   const _aicPreview=!!(AIC_CTX&&AIC_CTX.preview);   /* TSSC-AICADMIN-V1: nothing of a preview run reaches the board, the statistics or the ratings */
-  if(_aicLive){ try{ aicHoldScreen(); }catch(e){ console.warn('[aic] hold',e); } }
+  if(_aicLive&&aicHeld()){ try{ aicHoldScreen(); }catch(e){ console.warn('[aic] hold',e); } }   /* TSSC-AICOPEN-V1: after the first result time the normal result screen shows at once */
   document.getElementById('testScreen').style.display='none';
   document.getElementById('resultScreen').style.display='block';
   document.getElementById('resultExamName').textContent=mockMeta?.title||((exam||'').toUpperCase().replace('-',' ')+(year?' '+year:''));
