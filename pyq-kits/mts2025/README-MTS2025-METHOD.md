@@ -152,3 +152,10 @@ pyq-kits/mts2025/ to main. End the reply with the ready-to-copy prompt for the n
   All 90 keys agreed (own solving, GitHub key, PDF key).
 - Chrome tips (06 Feb S3): Q1–Q4 chart values are easiest to read from Chrome's own PDF viewer — type the page number in its toolbar
   and zoom the screenshot; the figure rasters still go through pdf.js → 1-bit → deflate → base64 with a hash per 100-char line.
+- 09 Feb 2026 Shift 1 — built 2026-11-29 (no figure questions; solution figure Q9). PDF text read through Claude in Chrome (pdf.js loaded
+  with `import()` from cdnjs inside the PDF tab, text put in a `<pre>` and read with get_page_text); all 90 PDF keys = GitHub keys = own
+  solving. Fixes: Q5 option A “66.73%” → “66.74%” (66.737%); Q12 fractions from the GitHub data (PDF text shows “84108”); Q45 option D
+  “Himachal Pradesh” → “Kerala” (Jhanjhar is also listed for HP in some lists; key Jharkhand kept); Q48 option C “Liquefied petroleum gas”
+  → “Argon gas” (LPG is also a vehicle fuel; key CNG kept); Q50 stem reworded to the women’s share of candidates (797 of 8,337 ≈ 10%);
+  Q54 closing quote; Q65 “musicians” → “musician”; Q82 “headache” → “head ache”; Q84 cut stem completed from the PDF (stray “?” before
+  “Ummalido” dropped); Q27 premise (27 May 2024 as Sunday) kept as a supposition; small grammar tidy-ups; Q86–90 passage from the PDF.

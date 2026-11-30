@@ -12,7 +12,7 @@ Figures? = how many figure questions the shift has. EVERY shift needs Ashish's u
 | 4 | 05 Feb 2026 Shift 3 | ssc-mts-2025-05-feb-shift-3 | 5 | done | https://cdn.testbook.com/1782458884308-SSC%20MTS%2005%20Feb%2C%202026%20Shift%203_English_1781246640.pdf/1782458901.pdf |
 | 5 | 06 Feb 2026 Shift 2 | ssc-mts-2025-06-feb-shift-2 | 7 | done | https://cdn.testbook.com/1782458893450-SSC%20MTS%2006%20Feb%2C%202026%20Shift%202_English_1781248463.pdf/1782458901.pdf |
 | 6 | 06 Feb 2026 Shift 3 | ssc-mts-2025-06-feb-shift-3 | 10 | done | https://cdn.testbook.com/1782458893450-SSC%20MTS%2006%20Feb%2C%202026%20Shift%203_English_1781248164.pdf/1782458901.pdf |
-| 7 | 09 Feb 2026 Shift 1 | ssc-mts-2025-09-feb-shift-1 | 0 | todo | https://cdn.testbook.com/1782458884308-SSC%20MTS%2009%20Feb%2C%202026%20Shift%201_English_1781246730.pdf/1782458901.pdf |
+| 7 | 09 Feb 2026 Shift 1 | ssc-mts-2025-09-feb-shift-1 | 0 | done | https://cdn.testbook.com/1782458884308-SSC%20MTS%2009%20Feb%2C%202026%20Shift%201_English_1781246730.pdf/1782458901.pdf |
 | 8 | 09 Feb 2026 Shift 2 | ssc-mts-2025-09-feb-shift-2 | 9 | todo | https://cdn.testbook.com/1782458884308-SSC%20MTS%2009%20Feb%2C%202026%20Shift%202_English_1781246750.pdf/1782458901.pdf |
 | 9 | 09 Feb 2026 Shift 3 | ssc-mts-2025-09-feb-shift-3 | 11 | todo | https://cdn.testbook.com/1782458884308-SSC%20MTS%2009%20Feb%2C%202026%20Shift%203_English_1781246766.pdf/1782458901.pdf |
 | 10 | 10 Feb 2026 Shift 1 | ssc-mts-2025-10-feb-shift-1 | 0 | todo | https://cdn.testbook.com/1782459294657-SSC%20MTS%2010%20Feb%2C%202026%20Shift%201_English_1781246787%20%281%29.pdf/1782459311.pdf |
