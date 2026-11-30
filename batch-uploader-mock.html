@@ -253,7 +253,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js';
-import { getFirestore, collection, doc, setDoc, getDocs, query, where, writeBatch }
+import { getFirestore, collection, doc, setDoc, getDocs, query, where, writeBatch, deleteField }
   from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged }
   from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js';
@@ -1057,6 +1057,13 @@ function buildDocs(p, lang, imgUrls, isNew, patch) {
       data.imageUrl      = '';
       data.optionImages  = { A: '', B: '', C: '', D: '' };
       data.solutionImage = '';
+    }
+    /* TSSC-PATCHMARK-V1 (2026-11-30): a replaced question starts clean for the difficulty, Short trick and
+       solution-figure pages — drop the old question's markers so those pages treat it as new (and Undo cannot
+       bring back the old question's solution). The difficulty in the CSV counts as an upload tag. */
+    if (patch && typeof deleteField === 'function') {
+      ['difficultySrc', 'difficultyPct', 'difficultyAt', 'difficultyPrev', 'shortTrick', 'shortTrickSrc', 'shortTrickAt',
+       'explanationPrev', 'solutionImageSrc', 'solutionImageAt'].forEach(k => { data[k] = deleteField(); });
     }
     return { id: `${mid}_q${String(qNum).padStart(3, '0')}`, data };
   });
