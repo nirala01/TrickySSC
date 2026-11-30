@@ -188,3 +188,14 @@ pyq-kits/mts2025/ to main. End the reply with the ready-to-copy prompt for the n
   “927” (918 is also quoted for 2011; key 919 kept); Q54 “Indian Councils Act 1891” → “1892”; Q51 “two-thirds surface” → “most of its surface
   (about 71%)”; Q44 stem fitted to the singular options; Q3 ₹; Q11, Q12, Q15, Q18 maths restored; Q67, Q68, Q81 underlining; Q86–90 passage
   from the PDF. The other 89 keys agreed with own solving.
+- 10 Feb 2026 Shift 2 — built 2026-11-29 (figures: Q3, Q4 line charts, Q5 pie, Q6, Q7 bars redrawn; Q19, Q20 geometry and Q31, Q32 figure
+  analogies as PDF rasters; Q58 "bowled" photo (2-bit greyscale); solution figures Q19, Q20). Chart values from the PDF pictures (I 45/42/56/50/38;
+  CR 74/96/79/60/76/75; A 12/B 10/C 15/D 14/E 31/F 18%; A 120/B 150/C 110/D 180/E 140; A 660/B 960/C 770/D 1125/E 990/F 600). KEY Q17: the GitHub
+  copy keys C (P = 2), the PDF key B (P = 3, 38 not divisible by 4) is right — KEY_FIX {17: 'B'}. Fixes: Q41 option A "1957" → "1956" (Ministry of
+  Coal: NCDC set up 1956); Q64 "in Asia" dropped and China/Russia → Japan/Sri Lanka (Russia and China hold larger reserves than India by USGS
+  figures; key India kept) — Ashish to confirm; Q65 "is" → "was" (Zakir Hussain died Dec 2024); Q66 "apron strings"; Q90 option D (copy of Q86 D)
+  replaced; Q20 picture had question text baked into its top strip (cropped); Q4, Q7 ₹; Q9 fractions with √35.97, Q12 fractions restored; Q13, Q14
+  tables row by row; Q34 solved by reverse-then −3, −2, −1 (the −5, −2, +1 rule gives UTU120, not an option); Q86–90 passage from the PDF.
+  The other 89 keys agreed (own solving, GitHub key, PDF key).
+- Chrome tips (10 Feb S2): one 1-bit blob (12 line-art pictures, ~5.8 KB base64) + one 2-bit photo blob (~1.2 KB) with a 100-char line hash went
+  through get_page_text cleanly in a single read.
