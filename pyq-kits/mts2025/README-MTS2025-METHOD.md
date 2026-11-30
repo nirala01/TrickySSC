@@ -159,3 +159,14 @@ pyq-kits/mts2025/ to main. End the reply with the ready-to-copy prompt for the n
   → “Argon gas” (LPG is also a vehicle fuel; key CNG kept); Q50 stem reworded to the women’s share of candidates (797 of 8,337 ≈ 10%);
   Q54 closing quote; Q65 “musicians” → “musician”; Q82 “headache” → “head ache”; Q84 cut stem completed from the PDF (stray “?” before
   “Ummalido” dropped); Q27 premise (27 May 2024 as Sunday) kept as a supposition; small grammar tidy-ups; Q86–90 passage from the PDF.
+- 09 Feb 2026 Shift 2 — built 2026-11-29 (figures: Q3, Q4 line charts, Q5 pie, Q6 bar and Q7 double bar redrawn; Q20 geometry and Q31, Q32
+  figure analogies as PDF rasters; Q49 instrument photo (Sindhi Sarangi) as a greyscale picture — the first GA figure question, so
+  check_docx.py now allows a stem-only picture in Q41–65; solution figures Q18, Q20). Chart values from the PDF pictures (AG 254/268/302/
+  356/384; CR 74/96/79/60/76/75; A 90°/B 72°/C 54°/D 36°/E 54°/F 54°; P 70/Q 65/R 80/S 60/T 75; S1 100/80, S2 120/160, S3 180/100,
+  S4 60/120, S5 140/200). Fixes: Q32 stem shows only five symbols in figures 1 and 3 (same in the repeatermock copy) — key kept, only it
+  keeps the clockwise-shifted ring; Q41 reworded to “new undertakings … only by the State” (IPR 1948, ship building and telephones);
+  Q55 “autobiography” → “a book written by”; Q57 “Kamayni” → “Kamayani”; Q42 “in the Krishna valley” added; Q70 option A “musician” →
+  “musician’s”; Q86, Q88 options tidied; passage: duplicate “John Wain” removed, “class Origins” → “middle-class origins” (Q89 key);
+  Q4 ₹; Q9, Q10, Q12 maths restored; Q86–90 passage from the PDF. All 90 keys agreed (own solving, GitHub key, PDF key).
+- Chrome tips (09 Feb S2): a greyscale photo goes through as 2-bit Floyd–Steinberg (4 levels, 4 px per byte, deflate + base64, ~4 KB for
+  120×213); crop off any caption strip baked into the picture. Chart values read from Chrome's own PDF viewer (page box + scroll + zoom).

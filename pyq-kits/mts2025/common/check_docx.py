@@ -64,7 +64,9 @@ def check(path, txt, datapy):
     if {n for n, s in res.items() if set(s) - {'sol'}} != figset: errs.append(f'question set {sorted(n for n, s in res.items() if set(s) - {"sol"})} != txt {sorted(figset)}')
     if set(res) != figset | solset: errs.append(f'question blocks {sorted(res)}')
     for n in res:
-        if not any(n in b for b in (range(1, 41),)): errs.append(f'Q{n} outside Maths/Reasoning band (mis-offset?)')
+        # GA picture questions (e.g. "Which musical instrument is shown…", 09 Feb S2 Q49) are allowed with a stem picture only
+        if not (n in range(1, 41) or (n in range(41, 66) and set(res[n]) <= {'q'})):
+            errs.append(f'Q{n} outside Maths/Reasoning band (mis-offset?)')
         if 'sol' in res[n] and n > 20: errs.append(f'Q{n} solution figure outside the Maths band')
     for n in res:
         if n not in Q: continue
