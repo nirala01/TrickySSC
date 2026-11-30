@@ -199,6 +199,8 @@ def list_html(papers):
                  f'<span class="yr-count">{n} paper{"s" if n != 1 else ""}</span>'
                  f'<span class="yr-chev" aria-hidden="true">&#9662;</span></summary>'
                  f'<div class="yr-body" style="border-left:3px solid {ac};">')
+        if y == "2025":  # TSSC-MTS-LIVE-NOTE: 2025 shifts still being added
+            h.append('<div class="yr-live-note">&#128260; New SSC MTS 2025 shifts are being added regularly &mdash; check back for more papers.</div>')
         for p in by_year[y]:
             qs = max(p["en"], p["hi"])
             shift = p["shift"] or "Full Paper"
