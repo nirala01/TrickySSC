@@ -181,3 +181,10 @@ pyq-kits/mts2025/ to main. End the reply with the ready-to-copy prompt for the n
   The other 88 keys agreed (own solving, GitHub key, PDF key).
 - Chrome tips (09 Feb S3): page.objs.get(name, callback) can hang inside a loop — wrap it in a Promise with a 1.5 s timeout (g_ names come
   from commonObjs). get_page_text trims a trailing space at the end of a 100-char line: on a line-hash mismatch, retry with a leading space.
+- 10 Feb 2026 Shift 1 — built 2026-11-29 (no figure questions; solution figure Q9, the 15–20–25 right triangle). PDF text read through Claude in
+  Chrome (pdf.js via `import()` from cdnjs, text in a `<pre>`, get_page_text); all 90 PDF keys = GitHub keys. KEY CLASH: Q33 — the two example
+  pairs used different letter orders (TFK → HCQ, UZX → WUR) and key C “LSR84” broke the ×2 number rule (148 ÷ 2 = 74); first pair made
+  “TFK89 : CHQ178” (letters −3, order 2nd-3rd-1st) and option C → “LSR74”, key C kept — Ashish to confirm. Other fixes: Q55 option A “918” →
+  “927” (918 is also quoted for 2011; key 919 kept); Q54 “Indian Councils Act 1891” → “1892”; Q51 “two-thirds surface” → “most of its surface
+  (about 71%)”; Q44 stem fitted to the singular options; Q3 ₹; Q11, Q12, Q15, Q18 maths restored; Q67, Q68, Q81 underlining; Q86–90 passage
+  from the PDF. The other 89 keys agreed with own solving.
