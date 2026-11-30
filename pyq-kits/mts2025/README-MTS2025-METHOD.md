@@ -170,3 +170,14 @@ pyq-kits/mts2025/ to main. End the reply with the ready-to-copy prompt for the n
   Q4 ₹; Q9, Q10, Q12 maths restored; Q86–90 passage from the PDF. All 90 keys agreed (own solving, GitHub key, PDF key).
 - Chrome tips (09 Feb S2): a greyscale photo goes through as 2-bit Floyd–Steinberg (4 levels, 4 px per byte, deflate + base64, ~4 KB for
   120×213); crop off any caption strip baked into the picture. Chart values read from Chrome's own PDF viewer (page box + scroll + zoom).
+- 09 Feb 2026 Shift 3 — built 2026-11-29 (figures: Q3 line chart, Q4 and Q5 pies, Q6 bar redrawn; Q18–Q20 geometry and Q30–Q32 figure
+  analogies as PDF rasters; Q62 cricket umpire photo (decision change) as a picture; solution figures Q8, Q18, Q19, Q20). Chart values from
+  the PDF pictures (ST 65/126/135/148/165/95; S1 54°/S2 126°/S3 72°/S4 36°/S5 48°/S6 24°; P1 20/P2 10/P3 15/P4 12/P5 43%; M 800/950/600/700/850).
+  KEY CLASHES (PDF key = GitHub key, both wrong): Q31 — the rule keeps the inner diamond, but key picture 3 has a square (same as picture 2);
+  pictures 3 and 4 swapped, key C kept. Q61 — women’s artistic gymnastics has 4 apparatus (Testbook’s own solution says 4, its key says 8);
+  option texts B and D swapped (2, 8, 6, 4), key D kept — Ashish to confirm both. Other fixes: Q34 cut stem (PDF drops ADW80) restored from the
+  GitHub data; Q56 statements made exact (“around the Earth/Sun”, “(nearly) uniform”); Q41 “Aybak” → “Aibak”; Q83 “San Felipet” → “San Felipe”;
+  Q72 “Savory” → “Savoury”; Q64 options as 6th/14th/18th/8th; Q2, Q8–Q10, Q12, Q13 maths restored; Q86–90 passage from the PDF.
+  The other 88 keys agreed (own solving, GitHub key, PDF key).
+- Chrome tips (09 Feb S3): page.objs.get(name, callback) can hang inside a loop — wrap it in a Promise with a 1.5 s timeout (g_ names come
+  from commonObjs). get_page_text trims a trailing space at the end of a 100-char line: on a line-hash mismatch, retry with a leading space.
