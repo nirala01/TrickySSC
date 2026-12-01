@@ -503,17 +503,25 @@ function _isThisSubject(v){
 const __attempted = new Set();   /* normalised "<paperId>__<subject>" keys only */
 let __uid = null;
 
+/* TSSC-SUBJ-SOLUTIONS-V1 (2026-12-01) — latest attempt (with its answers log) per test,
+   so an attempted row can reopen its solutions without a fresh attempt. */
+const __review = {};   /* normalised "<paperId>__<subject>" -> { id, t } */
+function _noteReview(key, a, docId){
+  if(!docId || !Array.isArray(a.answers) || !a.answers.length) return;
+  const ts = a.timestamp, t = (ts && ts.toMillis) ? ts.toMillis() : (ts && ts.seconds ? ts.seconds*1000 : (Date.parse(a.clientSubmittedAt||'')||0));
+  if(!__review[key] || t >= __review[key].t) __review[key] = { id:String(docId), t:t };
+}
 function _noteAttempt(a, docId){
   a = a || {};
   const pid = String(a.paperId || a.paper || a.testId || '');
   if(!pid) return;
-  if(pid.indexOf('__') >= 0){ __attempted.add(_norm(pid)); return; }
+  if(pid.indexOf('__') >= 0){ __attempted.add(_norm(pid)); _noteReview(_norm(pid), a, docId); return; }
   const tagged = _isThisSubject(a.subject)    || _isThisSubject(a.section)
               || _isThisSubject(a.part)       || _isThisSubject(a.subjectKey)
               || _isThisSubject(a.testSubject)|| _isThisSubject(a.subjectName)
               || _norm(docId).indexOf(_norm(SUBJ_SFX)) >= 0
               || _norm(a.attemptId).indexOf(_norm(SUBJ_SFX)) >= 0;
-  if(tagged) __attempted.add(_norm(pid + SUBJ_SFX));
+  if(tagged){ __attempted.add(_norm(pid + SUBJ_SFX)); _noteReview(_norm(pid + SUBJ_SFX), a, docId); }
 }
 
 function _loadLocalAttempts() {
@@ -547,7 +555,9 @@ function _applyPills() {
       btn.setAttribute('title','You have already finished this test \u2014 attempt it again');
       btn.style.background = 'linear-gradient(135deg,#00A86B,#10B981)';
       btn.style.boxShadow  = '0 3px 10px rgba(0,168,107,0.28)';
+      _solBtn(btn, pe, ph);
     } else {
+      _solBtn(btn, null, null);
       if(pill) { pill.className = 'attempt-pill todo'; pill.textContent = '\u25cb Not Attempted'; }
       btn.innerHTML = '\u25b6 Attempt Test';
       btn.removeAttribute('data-state');
@@ -557,7 +567,25 @@ function _applyPills() {
     }
   });
 }
-function _resetPills() { __attempted.clear(); _applyPills(); }
+/* TSSC-SUBJ-SOLUTIONS-V1 — "📖 Solutions" beside Re-attempt: opens the latest attempt read-only with solutions */
+function _solBtn(btn, pe, ph){
+  const box = btn.parentNode; if(!box) return;
+  let a = box.querySelector('.pyq-sol-btn');
+  const re = (pe && __review[_norm(pe)]), rh = (ph && __review[_norm(ph)]);
+  const r = (re && rh) ? (rh.t > re.t ? rh : re) : (re || rh);
+  const url = r ? btn.getAttribute(r === rh ? 'data-hi' : 'data-en') : '';
+  if(!r || !url){ if(a) a.remove(); return; }
+  if(!a){
+    a = document.createElement('a');
+    a.className = 'pyq-sol-btn';
+    a.title = 'See your answers and the solutions of this test';
+    a.style.cssText = "display:inline-flex;align-items:center;gap:0.3rem;background:#fff;color:#0D9488;border:1.5px solid #5EEAD4;padding:0.48rem 0.9rem;border-radius:9px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.85rem;text-decoration:none;white-space:nowrap;";
+    a.textContent = '\ud83d\udcd6 Solutions';
+    box.insertBefore(a, btn);
+  }
+  a.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + 'review=' + encodeURIComponent(r.id);
+}
+function _resetPills() { __attempted.clear(); Object.keys(__review).forEach(k => delete __review[k]); _applyPills(); }
 document.addEventListener('pyq:rendered', () => { if(__uid) _applyPills(); });
 
 /* Coming straight back from the test (link or Back button) must not read a
@@ -580,14 +608,14 @@ async function _syncAttempts(uid, force) {
       const _c = sessionStorage.getItem(_ck);
       if(_c) {
         const _o = JSON.parse(_c);
-        if(Date.now() - (_o.ts||0) < _ttl && Array.isArray(_o.p)) { _o.p.forEach(id => __attempted.add(id)); _applyPills(); return; }
+        if(Date.now() - (_o.ts||0) < _ttl && Array.isArray(_o.p) && _o.r) { _o.p.forEach(id => __attempted.add(id)); Object.assign(__review, _o.r); _applyPills(); return; }
       }
     } catch(e) {}
   }
   try {
     const snap = await getDocs(query(collection(_db,'attempts'), where('uid','==',uid)));
     snap.forEach(d => _noteAttempt(d.data()||{}, d.id));
-    try { sessionStorage.setItem(_ck, JSON.stringify({ ts:Date.now(), p:[...__attempted] })); } catch(e) {}
+    try { sessionStorage.setItem(_ck, JSON.stringify({ ts:Date.now(), p:[...__attempted], r:__review })); } catch(e) {}
     _applyPills();
   } catch(e) { console.warn('[TrickySSC] attempts sync failed:', e.message); }
 }
