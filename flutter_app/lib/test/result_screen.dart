@@ -774,6 +774,7 @@ Future<void> openAttemptSolutions(BuildContext context, Exam exam, Map<String, d
   showDialog(context: context, barrierDismissible: false, builder: (_) => const Center(child: CircularProgressIndicator()));
   try {
     final p = await loadPaper(mockId, lang, partD: pd.isEmpty || subject.isNotEmpty ? null : pd, title: subject.isEmpty ? '${a['examName'] ?? ''}' : '', subject: subject.isEmpty ? null : subject);
+    useOldVersions(p.questions, a); // TSSC-QVERSIONS-V1: questions as they were in this attempt
     final pr = Progress();
     final byQ = <String, Map>{};
     for (final x in (a['answers'] as List? ?? const [])) {
@@ -796,3 +797,38 @@ Future<void> openAttemptSolutions(BuildContext context, Exam exam, Map<String, d
 }
 
 String s0(Object? v) => v == null ? '' : '$v';
+
+/// TSSC-QVERSIONS-V1 (2026-12-01): when a live mock is reworked, the uploader keeps each replaced question in its
+/// `versions` list (text, options, key, solution, replacedMs). Reopening an older attempt puts back the version that
+/// was live when it was submitted, so the student's saved answer sits on the question he actually saw.
+const _qvFields = ['text', 'options', 'option_A', 'option_B', 'option_C', 'option_D', 'correct', 'explanation', 'trick', 'concept', 'imageUrl', 'optionImages', 'solutionImage', 'shortTrick', 'difficulty', 'chapter'];
+const _qvClear = {'imageUrl': '', 'solutionImage': '', 'shortTrick': ''};
+
+int useOldVersions(List<Question> qs, Map<String, dynamic> a) {
+  final ms = attemptMs(a);
+  if (ms <= 0) return 0;
+  var n = 0;
+  for (final q in qs) {
+    final vs = q.raw['versions'];
+    if (vs is! List) continue;
+    Map? best;
+    for (final v in vs) {
+      if (v is! Map) continue;
+      final r = (v['replacedMs'] as num? ?? 0).toInt();
+      if (r > ms && (best == null || r < (best['replacedMs'] as num? ?? 0).toInt())) best = v;
+    }
+    if (best == null) continue;
+    for (final k in _qvFields) {
+      final x = best[k];
+      if (x != null) {
+        q.raw[k] = x is Map ? Map<String, dynamic>.from(x) : x;
+      } else if (_qvClear.containsKey(k)) {
+        q.raw[k] = _qvClear[k];
+      } else if (k == 'optionImages') {
+        q.raw[k] = <String, dynamic>{};
+      }
+    }
+    n++;
+  }
+  return n;
+}
