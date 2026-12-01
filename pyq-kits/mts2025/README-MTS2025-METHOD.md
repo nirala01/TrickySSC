@@ -199,3 +199,14 @@ pyq-kits/mts2025/ to main. End the reply with the ready-to-copy prompt for the n
   The other 89 keys agreed (own solving, GitHub key, PDF key).
 - Chrome tips (10 Feb S2): one 1-bit blob (12 line-art pictures, ~5.8 KB base64) + one 2-bit photo blob (~1.2 KB) with a 100-char line hash went
   through get_page_text cleanly in a single read.
+- 10 Feb 2026 Shift 3 — built 2026-11-30 (figures: Q3 line chart, Q4 and Q5 pies, Q6 bar redrawn; Q19, Q20 geometry and Q30–Q32 figure
+  analogies as PDF rasters; Q61 wicket-keeper and Q62 basketball-hoop photos (2-bit greyscale, text strip cropped off Q62); solution
+  figures Q8, Q17, Q19, Q20). Chart values from the PDF pictures (ST 65/126/135/148/165/95 — same chart as 09 Feb S3 Q3; P 10/Q 20/R 18/
+  S 12/T 30/U 10%; A 54°/B 36°/C 108°/D 72°/E 60°/F 30°; A 60/B 90/C 75/D 65/E 80). KEY Q50: the PDF key C (4) is wrong — meristematic
+  tissues are of 3 types by position; GitHub key B kept (no KEY_FIX needed). Fixes: Q31 options C and D were the same picture in both
+  sources — D replaced by a mirror of A (two circles), key C kept; Q69 underlined word was already correct — sentence now has
+  “nonchallant”, key B kept; Q15 fourth option “9” from the PDF and stem “can be the value”; Q8 “correct to one decimal place”;
+  Q28 “immediate right”; Q43 Aibak; Q41 Khaljis; Q55 census terms; Q9 options as KaTeX with \lt; Q24 “two sets”; Q66, Q67 C tidied;
+  Q84 cut stem from the PDF; Q86–90 passage from the PDF. All 90 keys agreed with own solving except Q50 (PDF key).
+- Chrome tips (10 Feb S3): solution-figure functions must be named with two digits (q08, not q8) or figs.py skips them; the photo with
+  question text baked in (Q61) had a clean HI copy on the same page — use the cleaner of the two copies.
