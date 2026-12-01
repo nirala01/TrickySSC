@@ -175,6 +175,22 @@ function prettyPaper(id, fallback){
   return parts.join(' · ');
 }
 
+/* TSSC-MERIT390-V1 — a leaderboard row of an SSC CGL Tier II Paper I test saved before the change still includes the
+   qualifying Computer marks: read it on the 390-mark merit basis (its saved subject marks say how much Computer was). */
+const meritRow=function(r,key){
+  try{
+    if(!r||r.meritV) return r;
+    key=String(key||r.paperId||'');
+    if(!/^ssc-cgl[_-]/i.test(key)||!/tier[-_]?2|aic_mock/i.test(key)||key.indexOf('__')>=0) return r;
+    var sm=r.subjectMarks||{}, ks=Object.keys(sm), ck=null;
+    for(var i=0;i<ks.length;i++){ if(/comput|\u0915\u0902\u092a\u094d\u092f\u0942\u091f\u0930/i.test(ks[i])){ ck=ks[i]; break; } }
+    if(!ck||ks.length<2) return r;
+    var cm=Number(sm[ck])||0; r.marks=Math.round(((Number(r.marks)||0)-cm)*10)/10;
+    if(Number(r.maxMarks)>60){ r.maxMarks=Number(r.maxMarks)-60; r.accuracy=Math.round(r.marks/r.maxMarks*1000)/10; }
+    r.computerMarks=cm; r.computerMax=60; r.meritV=1;
+  }catch(e){}
+  return r;
+};
 // Estimated CGL rank from marks (CGL only). Returns a card HTML string, or ''.
 function estimatedRankCard(paperId, marks, maxMarks){
   const low=String(paperId||'').toLowerCase();
@@ -334,7 +350,7 @@ async function loadLeaderboard(rawPaper){
   for (const v of variants){
     try {
       const qs = await getDocs(query(scoresColOf(v), orderBy('marks','desc'), limit(100)));
-      qs.forEach(d => rows.push(d.data()));
+      qs.forEach(d => rows.push(meritRow(d.data(), paperId)));
       anyOk = true;
     } catch (e) {
       const msg = String(e.message||e).toLowerCase();
@@ -383,7 +399,7 @@ async function loadLeaderboard(rawPaper){
       for (const v of variants){
         try {
           const me = await getDoc(doc(db,'leaderboards',v,'scores',CURRENT_UID));
-          if (me.exists()) { const d=me.data(); if(!myRow || (Number(d.marks)||0)>(Number(myRow.marks)||0)) myRow=d; }
+          if (me.exists()) { const d=meritRow(me.data(), paperId); if(!myRow || (Number(d.marks)||0)>(Number(myRow.marks)||0)) myRow=d; }
         } catch(_){}
       }
       if (myRow) {
@@ -397,6 +413,7 @@ async function loadLeaderboard(rawPaper){
   }
 
   const maxMarks = rows[0].maxMarks || (myRow && myRow.maxMarks) || 0;
+  window.__meritBoard = rows.some(r => r.meritV);   /* TSSC-MERIT390-V1 */
   renderHero(myRow, myRank, total, maxMarks);
   renderTable(rows, myRow, myRank, total);
   $('footNote').textContent = 'Showing top ' + Math.min(100, rows.length) + ' of ' + total + ' candidate' + (total===1?'':'s') + ' · Hindi + English combined. Best attempt per candidate is ranked.';
@@ -424,7 +441,8 @@ function renderHero(myRow, myRank, total, maxMarks){
     </div>`;
   }
   const estCard = (CURRENT_UID && myRow) ? estimatedRankCard(CURRENT_PAPER, Number(myRow.marks)||0, maxMarks) : '';
-  $('content').innerHTML = html + estCard + `<div id="boardSlot"></div>`;
+  const meritNote = window.__meritBoard ? `<div style="margin:10px 0;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.5;color:#0C4A6E;"><b>Ranked on 390 marks</b> — Maths + Reasoning + English + General Awareness, as SSC does. The Computer module is qualifying only, so its marks are not counted here.</div>` : '';
+  $('content').innerHTML = html + estCard + meritNote + `<div id="boardSlot"></div>`;
 }
 
 function renderTable(rows, myRow, myRank, total){

@@ -76,7 +76,10 @@ class _ResultScreenState extends State<ResultScreen> {
       await clearProgress(widget.user.uid, widget.paper.rules.mockId, widget.paper.partD);
       Map<String, dynamic>? att;
       try {
-        if ((r.attemptId ?? '').isNotEmpty) att = (await FirebaseFirestore.instance.collection('attempts').doc(r.attemptId).get()).data();
+        if ((r.attemptId ?? '').isNotEmpty) {
+          final raw = (await FirebaseFirestore.instance.collection('attempts').doc(r.attemptId).get()).data();
+          att = raw == null ? null : meritNorm(raw); // SSC CGL Tier II: 390-mark basis, Computer qualifying
+        }
       } catch (_) {}
       if (mounted) {
         setState(() {
@@ -205,6 +208,14 @@ class _ResultScreenState extends State<ResultScreen> {
                 const Text('Your score', style: TextStyle(color: Color(0xEEFFFFFF), fontSize: 14, fontWeight: FontWeight.w700)),
                 Text('${_n(r.marks)} / ${_n(r.maxMarks)}', style: baloo(34, color: Colors.white)),
                 Text('${r.pct}% · ${_time(r.timeUsed)} used', style: const TextStyle(color: Color(0xEEFFFFFF), fontSize: 13.5, fontWeight: FontWeight.w600)),
+                if (r.merit)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      'Computer (qualifying): ${_n(r.computerMarks!)} / ${_n(r.computerMax!)} · ${r.computerMarks! >= r.computerMax! * 0.3 ? 'Qualified' : 'Not qualified'} · not counted in the score or rank',
+                      style: const TextStyle(color: Color(0xEEFFFFFF), fontSize: 12, fontWeight: FontWeight.w600),
+                    ),
+                  ),
               ]),
             ),
             if (r.rank != null)

@@ -1,0 +1,36 @@
+name: Convert CGL Tier 2 scores to 390
+
+# TSSC-MERIT390-V1 — one-time job. SSC CGL Tier II Paper I is ranked on 390 marks (Computer is qualifying).
+# Converts the attempts, leaderboard rows and topper records saved before 2026-12-01.
+# Run it from the Actions tab: first as it is (dry run, only a report), then with "apply" ticked.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Write the changes (leave unticked for a report only)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: merit390-migrate
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install
+        run: pip install --quiet google-cloud-firestore google-auth
+
+      - name: Convert
+        run: python scripts/merit390_migrate.py ${{ github.event.inputs.apply == 'true' && '--apply' || '' }}

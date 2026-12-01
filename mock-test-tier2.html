@@ -2361,7 +2361,9 @@ async function loadTest(){
     if(_instrTitle) _instrTitle.textContent=document.getElementById('examTitle').textContent;
     if(_instrUser) _instrUser.textContent=currentUser?.displayName||'Student';
     const _instrMax=document.getElementById('instrMaxMarks');
-    if(_instrMax) _instrMax.textContent=questions.length*MARK_CORRECT;
+    if(_instrMax){ _instrMax.textContent=questions.length*MARK_CORRECT;
+      try{ const _cq=(TG_IS_CHSL||String(exam||'').toLowerCase()!=='ssc-cgl'||MARK_CORRECT!==3)?0:questions.filter(q=>/comput|\u0915\u0902\u092a\u094d\u092f\u0942\u091f\u0930/i.test(String(q.subject||q.section||''))).length;   /* TSSC-MERIT390-V1 */
+        if(_cq&&_cq<questions.length){ _instrMax.textContent=(questions.length-_cq)*MARK_CORRECT; if(!document.getElementById('instrMeritNote')){ const _n=document.createElement('span'); _n.id='instrMeritNote'; _n.innerHTML=' &nbsp;&bull;&nbsp; Computer ('+_cq+' Qs) is <strong>qualifying only</strong> &mdash; its marks are not added to your score or rank'; _instrMax.parentNode.appendChild(_n); } } }catch(e){} }
     if(REVIEW_ID){ await tsscEnterReview(); return; }   /* TSSC-REVIEW-V1 */
     document.getElementById('loader').style.display='none';
     document.getElementById('instrScreen').style.display='flex';
@@ -3299,6 +3301,18 @@ async function rgApply(){
     card.appendChild(o);
   }
 }
+/* TSSC-MERIT390-V1 (2026-12-01) — SSC CGL Tier II Paper I: SSC makes the merit on Maths + Reasoning + English +
+   General Awareness (390 marks). The Computer Knowledge module is qualifying only, so it is scored separately and
+   kept out of the marks, percentage, rank and leaderboard. Returns null for every other paper. */
+function tsscMeritSplit(subjectStats, subjMarks){
+  try{
+    if(TG_IS_CHSL||String(exam||'').toLowerCase()!=='ssc-cgl' || MARK_CORRECT!==3) return null;
+    const ks=Object.keys(subjectStats||{}); if(ks.length<2) return null;
+    const k=ks.find(x=>/comput|\u0915\u0902\u092a\u094d\u092f\u0942\u091f\u0930/i.test(x)); if(!k) return null;
+    const st=subjectStats[k], max=((st.correct||0)+(st.wrong||0)+(st.skip||0))*MARK_CORRECT, m=Number(subjMarks[k])||0;
+    return { key:k, marks:m, max:max, ok:m>=max*0.3 };
+  }catch(e){ return null; }
+}
 window.submitTest=async()=>{
   if(isSubmitting)return;
   isSubmitting=true;clearInterval(timerInterval);setSaveUi('saving','⏳ Saving your result...');
@@ -3314,10 +3328,12 @@ window.submitTest=async()=>{
     else{wrong++;subjectStats[subj].wrong++;}
     _ansLog.push({q:(parseInt(q.qNum,10)||(i+1)),s:subj,ch:String(q.chapter||q.concept||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;|&amp;/g,m=>m==='&amp;'?'&':' ').replace(/\s+/g,' ').trim().slice(0,40),   /* chapter, else the solution's concept tag (HTML stripped) */d:String(q.difficulty||'').trim().toLowerCase(),a:a||'',c:String(q.correct||''),r:(!a?'k':(a===q.correct?'c':'w')),t:Math.round((_qtime[i]||0)/1000)});
   });
-  const marks=(correct*MARK_CORRECT-wrong*MARK_WRONG).toFixed(1);
+  let marks=(correct*MARK_CORRECT-wrong*MARK_WRONG).toFixed(1);
   const _subjMarks={};Object.keys(subjectStats).forEach(k=>{const _s=subjectStats[k];_subjMarks[k]=+(_s.correct*MARK_CORRECT-_s.wrong*MARK_WRONG).toFixed(1);});
   const _timeUsed=Math.round(Object.values(_qtime).reduce((x,y)=>x+y,0)/1000);  // TSSC-ANSWERS-V1
-  const maxMarks = questions.length * MARK_CORRECT;
+  let maxMarks = questions.length * MARK_CORRECT;
+  const _merit=tsscMeritSplit(subjectStats,_subjMarks);   /* TSSC-MERIT390-V1 */
+  if(_merit){ marks=(parseFloat(marks)-_merit.marks).toFixed(1); maxMarks-=_merit.max; }
   const pct = parseFloat(((parseFloat(marks)/maxMarks)*100).toFixed(1));
   const _aicLive=!!(AIC_CTX&&AIC_CTX.mode==='live'&&!REVIEW_ID), _aicPractice=!!(AIC_CTX&&AIC_CTX.mode==='practice'&&!REVIEW_ID);   /* TSSC-AIC-V1 */
   const _aicPreview=!!(AIC_CTX&&AIC_CTX.preview);   /* TSSC-AICADMIN-V1: nothing of a preview run reaches the board, the statistics or the ratings */
@@ -3328,6 +3344,10 @@ window.submitTest=async()=>{
   // maxMarks already declared above
   document.getElementById('scorePct').textContent = marks;
   document.getElementById('scoreSubLabel').textContent = 'out of ' + maxMarks + ' marks';
+  try{ let _mn=document.getElementById('meritNote');   /* TSSC-MERIT390-V1 */
+    if(_merit){ if(!_mn){ _mn=document.createElement('div'); _mn.id='meritNote'; _mn.style.cssText='margin:8px auto 0;max-width:460px;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:9px;padding:7px 10px;font-size:12.5px;line-height:1.45;color:#0C4A6E;'; const _sl=document.getElementById('scorePctLabel'); _sl.parentNode.insertBefore(_mn,_sl.nextSibling); }
+      _mn.innerHTML='<b>Computer (qualifying): '+_merit.marks+' / '+_merit.max+'</b> &middot; <b style="color:'+(_merit.ok?'#15803D':'#B91C1C')+'">'+(_merit.ok?'Qualified':'Not qualified')+'</b><br>As in the real exam, Computer marks are not added to your '+maxMarks+'-mark merit score or rank. Minimum to qualify: 30% (UR), 25% (OBC/EWS), 20% (others).'; }
+    else if(_mn) _mn.remove(); }catch(e){}
   document.getElementById('scorePctLabel').textContent = pct + '% · ' + correct + ' correct · ' + wrong + ' wrong';
   (function(){
     var vEl=document.getElementById('resultVerdict');
@@ -3450,7 +3470,8 @@ window.imgFail = function (el) {
   const _examLabel = mockMeta?.title || ((_examNames[exam]||(exam||'').toUpperCase().replace(/-/g,' '))+(year?' '+year:''));
   const _pid=new URLSearchParams(window.location.search).get('paperId')||'';
   const _mid=new URLSearchParams(window.location.search).get('mockId')||'';
-  const payload={uid:currentUser.uid,exam,year:year||'',examName:_examLabel,tier:(TG_IS_AICT1?'tier1':'tier2'),paperId:_pid,mockId:_mid,total:questions.length,correct,wrong,skip,marks:parseFloat(marks),percentage:pct,subjectStats,subjectMarks:_subjMarks,answers:_ansLog,timeUsed:_timeUsed,analyticsV:1,timestamp:serverTimestamp(),clientSubmittedAt:new Date().toISOString()};
+  const payload={uid:currentUser.uid,exam,year:year||'',examName:_examLabel,tier:(TG_IS_AICT1?'tier1':'tier2'),paperId:_pid,mockId:_mid,total:questions.length,correct,wrong,skip,marks:parseFloat(marks),maxMarks:maxMarks,percentage:pct,subjectStats,subjectMarks:_subjMarks,answers:_ansLog,timeUsed:_timeUsed,analyticsV:1,timestamp:serverTimestamp(),clientSubmittedAt:new Date().toISOString()};
+  if(_merit){ payload.meritV=1; payload.computerMarks=_merit.marks; payload.computerMax=_merit.max; }   /* TSSC-MERIT390-V1 */
   /* TSSC-AIC-V1 — live: the attempt is held back on the dashboard and analysis page until resultAt.
      practice (after the result): a normal free-mock attempt that is NOT added to the All India rank. */
   if(_aicLive) payload.aic={round:AIC_CTX.round,live:true,resultAt:AIC_CTX.r.resultAt};
@@ -3462,8 +3483,8 @@ window.imgFail = function (el) {
   // same paper/mock share ONE ranking (drop a trailing hi/en/hindi/english).
   const _lbBase=String(_lbId||'').replace(/([_\-])(hi|en|hindi|english)$/i,'');
   if(_lbId){
-    if(_aicLive&&!_aicPreview){ window.__aicBoard={uid:currentUser.uid,displayName:currentUser?.displayName,paperId:_lbBase,paperName:_examLabel,marks:parseFloat(marks),maxMarks:maxMarks,accuracy:pct,subjectMarks:_subjMarks,timeUsed:_timeUsed}; window.__aicBoardP=aicBoardSave(window.__aicBoard); }   /* TSSC-AICFIX-V1: checked and retried */
-    else if(!_aicPractice&&!_aicPreview) recordScore({uid:currentUser.uid,displayName:currentUser?.displayName,paperId:_lbBase,paperName:_examLabel,marks:parseFloat(marks),maxMarks:maxMarks,accuracy:pct,subjectMarks:_subjMarks,timeUsed:_timeUsed}).catch(()=>{});   /* TSSC-AIC-V1: the challenge board holds live attempts only */
+    if(_aicLive&&!_aicPreview){ window.__aicBoard={uid:currentUser.uid,displayName:currentUser?.displayName,paperId:_lbBase,paperName:_examLabel,marks:parseFloat(marks),maxMarks:maxMarks,accuracy:pct,subjectMarks:_subjMarks,timeUsed:_timeUsed,meritV:(_merit?1:0),computerMarks:(_merit?_merit.marks:null),computerMax:(_merit?_merit.max:null)}; window.__aicBoardP=aicBoardSave(window.__aicBoard); }   /* TSSC-AICFIX-V1: checked and retried */
+    else if(!_aicPractice&&!_aicPreview) recordScore({uid:currentUser.uid,displayName:currentUser?.displayName,paperId:_lbBase,paperName:_examLabel,marks:parseFloat(marks),maxMarks:maxMarks,accuracy:pct,subjectMarks:_subjMarks,timeUsed:_timeUsed,meritV:(_merit?1:0),computerMarks:(_merit?_merit.marks:null),computerMax:(_merit?_merit.max:null)}).catch(()=>{});   /* TSSC-AIC-V1: the challenge board holds live attempts only */
     const _rb=document.getElementById('viewRankBtn');
     if(_rb){_rb.dataset.rgHref='rank.html?paper='+encodeURIComponent(_lbBase)+'&from=test';}   /* TSSC-RANKGATE-V1: shown by rgApply() */
   }
@@ -4209,7 +4230,7 @@ window.doLogout=()=>{
     var sm=LBT.subjectMarks||{},keys=Object.keys(sm),byKind={},plan=[],sum=0,ok=keys.length>1;
     its.forEach(function(it){var k=secKind(it)||'_';(byKind[k]=byKind[k]||[]).push(it);});
     keys.forEach(function(k){var kk=kindOf(k),v=Number(sm[k])||0;sum+=v;if(!kk||!byKind[kk])ok=false;else plan.push([byKind[kk],v]);});
-    if(ok&&Math.abs(sum-lbM)<0.6&&plan.reduce(function(a,p){return a+p[0].length;},0)===its.length)plan.forEach(function(p){planGroup(p[0],p[1],mk,m);});
+    if(ok&&Math.abs(sum-(lbM+(LBT.meritV?(Number(LBT.computerMarks)||0):0)))<0.6&&plan.reduce(function(a,p){return a+p[0].length;},0)===its.length)plan.forEach(function(p){planGroup(p[0],p[1],mk,m);});
     else planGroup(its,lbM,mk,m);
     return m;
   }
@@ -4375,7 +4396,8 @@ window.doLogout=()=>{
     var h=ring(cnt.correct,all.length,'#22C55E','Correct')+ring(cnt.wrong,all.length,'#EF4444','Incorrect')+ring(cnt.skip,all.length,'#94A3B8','Unattempted');
     var tl='';
     if(QS){ if(!TOPMAP)TOPMAP=buildTopMap(); var tc={c:0,w:0,k:0}, mk=/tier2/i.test(location.pathname)?[3,1]:[2,0.5];
-      all.forEach(function(it){var t=String(TOPMAP[it.getAttribute('data-qn')]||'k0').charAt(0);if(tc[t]!=null)tc[t]++;});
+      var _mq=!!(LBT&&LBT.meritV);   /* TSSC-MERIT390-V1: the topper's marks leave out the qualifying Computer part, like the leaderboard */
+      all.forEach(function(it){if(_mq&&secKind(it)==='computer')return;var t=String(TOPMAP[it.getAttribute('data-qn')]||'k0').charAt(0);if(tc[t]!=null)tc[t]++;});
       tl='<div class="rvp-topline">👑 Topper: <b>'+(Math.round((tc.c*mk[0]-tc.w*mk[1])*10)/10)+' marks</b> · ✓ '+tc.c+' · ✕ '+tc.w+' · – '+tc.k+'</div>'; }
     h='<div class="rvp-rings">'+h+'</div>'+tl+'<div class="rvp-flt">'
       +[['all','All '+all.length],['wrong','✕ Wrong '+cnt.wrong],['skip','⏭ Skipped '+cnt.skip],['correct','✓ Correct '+cnt.correct]].map(function(x){

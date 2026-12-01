@@ -533,10 +533,68 @@ Widget examTheme(BuildContext context, Exam exam, Widget child) {
 Future<List<Map<String, dynamic>>> loadAttempts(String uid) async {
   if (aicAnyOn) await AicClock.sync(); // the hold-back below runs on the server's time, not the phone's
   final snap = await FirebaseFirestore.instance.collection('attempts').where('uid', isEqualTo: uid).get();
-  final out = [for (final d in snap.docs) {...d.data(), 'id': d.id}];
+  final out = [for (final d in snap.docs) meritNorm({...d.data(), 'id': d.id})];
   out.sort((a, b) => attemptMs(b).compareTo(attemptMs(a)));
   // a live All India Challenge attempt stays hidden until its result time (website attempts too)
   return aicFilterAttempts(out);
+}
+
+final RegExp _meritComputerRe = RegExp('comput|\u0915\u0902\u092a\u094d\u092f\u0942\u091f\u0930', caseSensitive: false);
+
+/// SSC CGL Tier II Paper I is ranked on Maths + Reasoning + English + General Awareness (390 marks); the Computer
+/// module is qualifying only. Puts a full-paper attempt on that basis (same as the website): marks, maxMarks,
+/// percentage and the correct / wrong / skipped counts leave Computer out, whose score is kept in computerMarks.
+/// Attempts saved before the change are converted from their saved subject data.
+Map<String, dynamic> meritNorm(Map<String, dynamic> a) {
+  try {
+    if (a['exam'] != 'ssc-cgl' || a['_meritDone'] == true) return a;
+    final ids = '${a['paperId'] ?? ''}${a['mockId'] ?? ''}';
+    if (!(a['tier'] == 'tier2' || RegExp(r'tier2|tier-2|tier_2', caseSensitive: false).hasMatch(ids))) return a;
+    if (a['testKind'] == 'mock-subject' || a['testKind'] == 'pyq-subject' || a['type'] == 'chapterwise' || a['type'] == 'pyq-chapter') return a;
+    final st = a['subjectStats'] is Map ? a['subjectStats'] as Map : const {};
+    final sm = a['subjectMarks'] is Map ? a['subjectMarks'] as Map : const {};
+    final ks = [for (final k in (st.isNotEmpty ? st.keys : sm.keys)) '$k'];
+    if (ks.length < 2) return a;
+    String? ck;
+    for (final k in ks) {
+      if (_meritComputerRe.hasMatch(k)) {
+        ck = k;
+        break;
+      }
+    }
+    if (ck == null) return a;
+    final m0 = a['marks'];
+    if (m0 == null || '$m0'.isEmpty) return a;
+    double d(dynamic v) => v is num ? v.toDouble() : double.tryParse('$v') ?? 0;
+    int n(dynamic v) => v is num ? v.toInt() : int.tryParse('$v') ?? 0;
+    double r1(double v) => double.parse(v.toStringAsFixed(1));
+    final s = st[ck] is Map ? st[ck] as Map : const {};
+    final cc = n(s['correct']), cw = n(s['wrong']), cs = n(s['skip']);
+    final cq = cc + cw + cs;
+    final cm = sm[ck] != null ? d(sm[ck]) : (cc * 3 - cw).toDouble();
+    final cmax = cq > 0 ? cq * 3.0 : (d(a['computerMax']) > 0 ? d(a['computerMax']) : 60.0);
+    if (a['meritV'] == null) {
+      final max0 = d(a['maxMarks']) > 0 ? d(a['maxMarks']) : n(a['total']) * 3.0;
+      if (max0 - cmax <= 0) return a;
+      final marks = r1(d(m0) - cm);
+      a['marks'] = marks;
+      a['maxMarks'] = max0 - cmax;
+      a['percentage'] = r1(marks / (max0 - cmax) * 100);
+      a['computerMarks'] = cm;
+      a['computerMax'] = cmax;
+      a['meritV'] = 1;
+    }
+    final total = n(a['total']);
+    if (cq > 0 && total > cq) {
+      a['totalAll'] = total;
+      a['total'] = total - cq;
+      a['correct'] = (n(a['correct']) - cc).clamp(0, total);
+      a['wrong'] = (n(a['wrong']) - cw).clamp(0, total);
+      a['skip'] = (n(a['skip']) - cs).clamp(0, total);
+    }
+    a['_meritDone'] = true;
+  } catch (_) {}
+  return a;
 }
 
 int attemptMs(Map<String, dynamic> a) {

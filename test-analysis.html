@@ -1115,6 +1115,55 @@ window.aicHeldNotice=function(held){
 })();
 </script>
 
+<script>
+/* TSSC-MERIT390-V1 (2026-12-01) — SSC CGL Tier II Paper I is ranked by SSC on Maths + Reasoning + English + General
+   Awareness (390 marks); the Computer module is qualifying only. Every full-paper attempt is put on that basis here:
+   marks / maxMarks / percentage and the correct-wrong-skipped counts leave Computer out (attempts saved before the
+   change are converted from their saved subject data), and the Computer score is kept apart in computerMarks. */
+window.tsscMeritNorm=function(a){
+  try{
+    if(!a||a._meritDone||a.exam!=='ssc-cgl') return a;
+    if(!(a.tier==='tier2'||/tier2|tier-2|tier_2/i.test(String(a.paperId||'')+String(a.mockId||'')))) return a;
+    if(a.testKind==='mock-subject'||a.testKind==='pyq-subject'||a.type==='chapterwise'||a.type==='pyq-chapter') return a;
+    var st=(a.subjectStats&&typeof a.subjectStats==='object')?a.subjectStats:{}, sm=(a.subjectMarks&&typeof a.subjectMarks==='object')?a.subjectMarks:{};
+    var re=/comput|\u0915\u0902\u092a\u094d\u092f\u0942\u091f\u0930/i, ks=Object.keys(st).length?Object.keys(st):Object.keys(sm);
+    var k=null; for(var i=0;i<ks.length;i++){ if(re.test(ks[i])){ k=ks[i]; break; } }
+    if(!k||ks.length<2) return a;
+    if(a.marks===undefined||a.marks===null||a.marks==='') return a;
+    var s=st[k]||{}, cc=parseInt(s.correct)||0, cw=parseInt(s.wrong)||0, ck=parseInt(s.skip)||0, cq=cc+cw+ck;
+    var cm=(sm[k]!==undefined)?(Number(sm[k])||0):(cc*3-cw), cmax=cq?cq*3:(Number(a.computerMax)||60);
+    var r1=function(x){ return Math.round(x*10)/10; };
+    if(!a.meritV){
+      var total=parseInt(a.total)||0, max0=a.maxMarks?Number(a.maxMarks):total*3;
+      if(!(max0-cmax>0)) return a;
+      a.marks=r1(parseFloat(a.marks)-cm); a.maxMarks=max0-cmax; a.percentage=r1(a.marks/a.maxMarks*100);
+      a.computerMarks=cm; a.computerMax=cmax; a.meritV=1;
+    }
+    if(cq&&(parseInt(a.total)||0)>cq){   /* counts of the merit part only; the whole paper's question count stays in totalAll */
+      a.totalAll=parseInt(a.total)||0; a.total=a.totalAll-cq;
+      a.correct=Math.max(0,(parseInt(a.correct)||0)-cc); a.wrong=Math.max(0,(parseInt(a.wrong)||0)-cw); a.skip=Math.max(0,(parseInt(a.skip)||0)-ck);
+    }
+    a._meritDone=1;
+  }catch(e){}
+  return a;
+};
+/* TSSC-MERIT390-V1 — a leaderboard row of an SSC CGL Tier II Paper I test saved before the change still includes the
+   qualifying Computer marks: read it on the 390-mark merit basis (its saved subject marks say how much Computer was). */
+window.tsscMeritRow=function(r,key){
+  try{
+    if(!r||r.meritV) return r;
+    key=String(key||r.paperId||'');
+    if(!/^ssc-cgl[_-]/i.test(key)||!/tier[-_]?2|aic_mock/i.test(key)||key.indexOf('__')>=0) return r;
+    var sm=r.subjectMarks||{}, ks=Object.keys(sm), ck=null;
+    for(var i=0;i<ks.length;i++){ if(/comput|\u0915\u0902\u092a\u094d\u092f\u0942\u091f\u0930/i.test(ks[i])){ ck=ks[i]; break; } }
+    if(!ck||ks.length<2) return r;
+    var cm=Number(sm[ck])||0; r.marks=Math.round(((Number(r.marks)||0)-cm)*10)/10;
+    if(Number(r.maxMarks)>60){ r.maxMarks=Number(r.maxMarks)-60; r.accuracy=Math.round(r.marks/r.maxMarks*1000)/10; }
+    r.computerMarks=cm; r.computerMax=60; r.meritV=1;
+  }catch(e){}
+  return r;
+};
+</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getFirestore, collection, query, where, orderBy, limit, getDocs, doc, getDoc, setDoc, serverTimestamp, getCountFromServer, increment }
@@ -1431,6 +1480,7 @@ async function loadDashboard(user) {
     }
 
     // Store globally and split PYQ / Mock / Chapter for the tabs.
+    attempts.forEach(window.tsscMeritNorm);   /* TSSC-MERIT390-V1 */
     _allAttempts     = attempts;
     _mockAttempts    = attempts.filter(isMock);
     _chapterAttempts = attempts.filter(isChapter);
@@ -1506,6 +1556,7 @@ async function loadDashboardMobile(mUser) {
       document.getElementById('wSub').textContent = `${attempts.length} test${attempts.length>1?'s':''} attempted · ${totalCorrect} correct${marksArr2.length?` · Avg ${avgM2}/200 marks`:''} 💪`;
     }
     // Split into the same tab buckets the desktop path uses, so all tabs work.
+    attempts.forEach(window.tsscMeritNorm);   /* TSSC-MERIT390-V1 */
     _allAttempts     = attempts;
     _mockAttempts    = attempts.filter(isMock);
     _chapterAttempts = attempts.filter(isChapter);
@@ -1561,7 +1612,7 @@ function renderPerformance(attempts) {
   // Score trend
   const recent = attempts.slice(0, 5).reverse();
   const trend = recent.map((a,i) => {
-    const maxM = (parseInt(a.total)||100)*2;
+    const maxM = a.meritV&&a.maxMarks ? Number(a.maxMarks) : (parseInt(a.total)||100)*2;   /* TSSC-MERIT390-V1 */
     const hasMarks = a.marks!==undefined && a.marks!==null && a.marks!=='';
     const score = hasMarks ? parseFloat(a.marks) : Math.round(((parseFloat(a.percentage)||0)/100)*maxM);
     const examName = (a.examName||a.exam||'Test').split('—')[0].trim();
@@ -1719,7 +1770,7 @@ function renderAttempts(attempts) {
   const ATT_SHOW = 3;
   const _shownList = window._attShowAll ? attempts : attempts.slice(0, ATT_SHOW);
   const rows = _shownList.map(a => {
-    const maxM = (parseInt(a.total)||100)*2;
+    const maxM = a.meritV&&a.maxMarks ? Number(a.maxMarks) : (parseInt(a.total)||100)*2;   /* TSSC-MERIT390-V1 */
     const pct = parseFloat(a.percentage)||0;
     const hasMarks = a.marks!==undefined && a.marks!==null && a.marks!=='';
     const scoreVal = hasMarks ? (parseFloat(a.marks)||0) : Math.round((pct/100)*maxM);
@@ -1771,6 +1822,8 @@ function renderAttempts(attempts) {
       retryUrl = _eng+'?exam='+a.exam+(a.year?'&year='+a.year:'')+(_pidR?'&paperId='+encodeURIComponent(_pidR):'')+(_isSubj?'&subject='+encodeURIComponent(a.subjectKey):'')+_hiR+(a.partD&&!_isSubj?'&partd='+encodeURIComponent(a.partD):'');   /* TSSC-GD-PARTD-V1 */
       typeTag = '<span style="background:#FFF7ED;color:#FF6B00;border-radius:5px;padding:0.05rem 0.4rem;font-size:0.66rem;font-weight:700;margin-left:0.4rem;">PYQ</span>';
     }
+    if(!_isChapter && a.meritV && a.computerMarks!==undefined && a.computerMarks!==null)   /* TSSC-MERIT390-V1 */
+      detail += '<span style="display:block;color:#0369A1;font-weight:600;font-size:0.74rem;margin-top:0.15rem;">Computer (qualifying): '+a.computerMarks+(a.computerMax?' / '+a.computerMax:'')+' · not counted in the score</span>';
     /* TSSC-DASHPRO-V1 — subject marks (from subjectMarks, else subjectStats) + leaderboard key */
     const _sm = (!_isChapter && window.tsscSubjMarks) ? window.tsscSubjMarks(a) : {};
     const _lb = _isChapter ? (a.lbKey||(function(){ const c=String(a.chapterId||a.chapter||'').replace(/[^a-zA-Z0-9]/g,''); return c?'cw_'+c+'_L'+(parseInt(a.level)||1)+'_T'+(parseInt(a.testNum)||1):''; })())   /* TSSC-CWRANK-V1 */
@@ -1781,7 +1834,7 @@ function renderAttempts(attempts) {
     const _canReview = !!(a.id && Array.isArray(a.answers) && a.answers.length);
     return `<tr>
       <td data-label="Exam"><b>${examName}</b>${typeTag}${detail}</td>
-      <td data-label="Questions">${a.total||'—'} Qs</td>
+      <td data-label="Questions">${a.totalAll||a.total||'—'} Qs</td>
       <td data-label="Score"><span class="score-pill ${cls}">${displayScore}</span></td>
       <td data-label="Correct" style="color:var(--green);font-weight:600;">✅ ${a.correct||0}</td>
       <td data-label="Wrong" style="color:#DC2626;font-weight:600;">❌ ${a.wrong||0}</td>
@@ -2029,6 +2082,7 @@ let ATT=[], UID='', OWNED=false, CAT=(localStorage.getItem('tssc_cat')||'GEN'), 
 
 /* ───────── entry point (called by the main script once attempts are loaded) ───────── */
 window.tsscProInit = async function(attempts, uid){
+  (attempts||[]).forEach(window.tsscMeritNorm);   /* TSSC-MERIT390-V1 */
   ATT = (attempts||[]).slice().sort((a,b)=>tsOf(b)-tsOf(a));
   UID = uid||'';
   /* TSSC-DASHSCOPE-V1: analyse the exam the student took LAST (chapter, subject-wise or full) */
@@ -2132,10 +2186,11 @@ async function fetchRanks(full){
       /* TSSC-AIC-V1: a challenge paper taken later as a free mock has no row on the board (the board is the live
          challenge only) — place that attempt among the live candidates instead of showing "no entry". */
       const _aicA=(!meSnap.exists()&&/_aic_mock\d+$/i.test(k)) ? (full.find(a=>lbKey(a)===k&&a.aic)||null) : null;   /* TSSC-AICFIX-V1: also a LIVE attempt whose rank row never reached the board */
-      if(_aicA&&_aicA.aic.live&&!_aicA.aic.preview){ try{ import('./leaderboard.js').then(m=>m.recordScore({uid:UID,paperId:k,paperName:_aicA.examName||'',marks:marksOf(_aicA),maxMarks:maxOf(_aicA),accuracy:Number(_aicA.percentage),subjectMarks:_aicA.subjectMarks||{},timeUsed:_aicA.timeUsed})).catch(()=>{}); }catch(e){} }
+      if(_aicA&&_aicA.aic.live&&!_aicA.aic.preview){ try{ import('./leaderboard.js').then(m=>m.recordScore({uid:UID,paperId:k,paperName:_aicA.examName||'',marks:marksOf(_aicA),maxMarks:maxOf(_aicA),accuracy:Number(_aicA.percentage),subjectMarks:_aicA.subjectMarks||{},timeUsed:_aicA.timeUsed,meritV:_aicA.meritV?1:0,computerMarks:_aicA.computerMarks,computerMax:_aicA.computerMax})).catch(()=>{}); }catch(e){} }
       if(!meSnap.exists() && !_aicA) { LB[k]={none:true}; return; }
-      const md=_aicA ? {marks:marksOf(_aicA),maxMarks:maxOf(_aicA),subjectMarks:_aicA.subjectMarks||{}} : meSnap.data(); const my=Number(md.marks)||0;
-      const rows=[]; boardSnap.forEach(d=>rows.push(d.data()||{}));
+      const md=_aicA ? {marks:marksOf(_aicA),maxMarks:maxOf(_aicA),subjectMarks:_aicA.subjectMarks||{}} : window.tsscMeritRow(meSnap.data(),k); const my=Number(md.marks)||0;
+      const rows=[]; boardSnap.forEach(d=>rows.push(window.tsscMeritRow(d.data()||{},k)));
+      rows.sort((x,y)=>(Number(y.marks)||0)-(Number(x.marks)||0));   /* TSSC-MERIT390-V1: converted rows are put back in order */
       let ahead=rows.filter(r=>(Number(r.marks)||0)>my).length, total=Math.max(rows.length, ahead+1);
       if(rows.length>=300){ try{ total=(await getCountFromServer(col)).data().count||total; ahead=(await getCountFromServer(query(col,where('marks','>',my)))).data().count||ahead; }catch(e){} }
       let avg=rows.length?rows.reduce((x,r)=>x+(Number(r.marks)||0),0)/rows.length:0;
@@ -2216,7 +2271,7 @@ function subjRows(a){
   if(!Object.keys(m).length) ans.forEach(x=>{ const s=skey(x.s); if(!s) return; if(!m[s]) m[s]={c:0,w:0,k:0,t:0}; m[s][x.r==='c'?'c':x.r==='w'?'w':'k']++; });
   ans.forEach(x=>{ const s=skey(x.s); if(s&&m[s]) m[s].t+=Number(x.t)||0; });
   const sm=subjMarks(a); const {pos,neg}=posneg(a);
-  return 'QREGCS'.split('').filter(s=>m[s]&&(m[s].c+m[s].w+m[s].k)>0).map(s=>{ const x=m[s]; const n=x.c+x.w+x.k; return {s,name:SUBJ_NAME[s],col:SUBJ_COL[s],n,c:x.c,w:x.w,k:x.k,t:x.t,marks:sm[s]!==undefined?sm[s]:(x.c*pos-x.w*neg),max:n*pos}; });
+  return 'QREGCS'.split('').filter(s=>m[s]&&(m[s].c+m[s].w+m[s].k)>0).map(s=>{ const x=m[s]; const n=x.c+x.w+x.k; return {s,name:SUBJ_NAME[s]+(s==='C'&&a.meritV?' (qualifying)':''),col:SUBJ_COL[s],n,c:x.c,w:x.w,k:x.k,t:x.t,marks:sm[s]!==undefined?sm[s]:(x.c*pos-x.w*neg),max:n*pos}; });
 }
 function paintHeroSubj(a){
   const el=$('bsSubj'); if(!el) return; const rows=subjRows(a);

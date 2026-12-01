@@ -125,6 +125,7 @@ class _AicSubmitScreenState extends State<AicSubmitScreen> {
       'accuracy': r.pct,
       'subjectMarks': r.subjects.map((k, v) => MapEntry(k, double.parse(v.marks.toStringAsFixed(1)))),
       'timeUsed': r.timeUsed,
+      ...r.meritFields,
       'submittedAt': FieldValue.serverTimestamp(),
     });
     r.lbSaved = true;

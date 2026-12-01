@@ -769,6 +769,12 @@ class Result {
   int? rank;
   int? candidates;
   bool lbSaved = true; // false: the leaderboard row could not be written (matters for a live challenge attempt)
+  // SSC CGL Tier II Paper I: the Computer module is qualifying only. When set, marks / maxMarks / pct leave it out
+  // (390-mark merit, as SSC ranks) and its own score is kept here.
+  double? computerMarks, computerMax;
+  bool get merit => computerMarks != null;
+  Map<String, dynamic> get meritFields =>
+      merit ? {'meritV': 1, 'computerMarks': computerMarks, 'computerMax': computerMax} : const <String, dynamic>{};
   Result(this.correct, this.wrong, this.skip, this.total, this.marks, this.maxMarks, this.pct, this.subjects, this.timeUsed);
 }
 
@@ -800,11 +806,35 @@ Result scorePaper(Paper p, Progress pr) {
     mk += v;
     s.marks += v;
   }
-  final marks = _r1(mk);
-  final maxMarks = p.questions.length * rules.pos;
+  var marks = _r1(mk);
+  var maxMarks = p.questions.length * rules.pos;
+  // SSC CGL Tier II Paper I (regular mocks, previous-year papers, All India Challenge): merit is on 390 marks,
+  // the Computer module is qualifying only. Not for CHSL, Paper II / III or a single-subject section.
+  double? compMarks, compMax;
+  final ck = _computerKey(subj.keys);
+  if (ck != null && rules.pos == 3 && rules.mockId.toLowerCase().startsWith('ssc-cgl') && !rules.mockId.contains('__')) {
+    final c = subj[ck]!;
+    compMarks = _r1(c.marks);
+    compMax = (c.correct + c.wrong + c.skip) * rules.pos;
+    marks = _r1(mk - c.marks);
+    maxMarks = maxMarks - compMax;
+  }
   final pct = maxMarks > 0 ? _r1(marks / maxMarks * 100) : 0.0;
   final used = (pr.qMs.values.fold<int>(0, (a, b) => a + b) / 1000).round();
-  return Result(correct, wrong, skip, p.questions.length, marks, maxMarks, pct, subj, used);
+  return Result(correct, wrong, skip, p.questions.length, marks, maxMarks, pct, subj, used)
+    ..computerMarks = compMarks
+    ..computerMax = compMax;
+}
+
+final RegExp _computerRe = RegExp('comput|\u0915\u0902\u092a\u094d\u092f\u0942\u091f\u0930', caseSensitive: false);
+
+/// The Computer subject among [keys] when there is at least one other subject beside it, else null.
+String? _computerKey(Iterable<String> keys) {
+  if (keys.length < 2) return null;
+  for (final k in keys) {
+    if (_computerRe.hasMatch(k)) return k;
+  }
+  return null;
 }
 
 String _examName(String id) => examById(id)?.name ?? id.toUpperCase().replaceAll('-', ' ');
@@ -885,6 +915,8 @@ Future<void> saveResult(User u, Exam exam, Paper p, Progress pr, Result r) async
     'skip': r.skip,
     'marks': r.marks,
     'percentage': r.pct,
+    if (r.merit) 'maxMarks': r.maxMarks,
+    ...r.meritFields,
     'subjectStats': subjectStats,
     'subjectMarks': subjectMarks,
     'answers': log,
@@ -952,7 +984,24 @@ Future<void> saveResult(User u, Exam exam, Paper p, Progress pr, Result r) async
       try {
         await db.runTransaction((tx) async {
           final cur = await tx.get(ref);
-          final prev = cur.exists ? ((cur.data() ?? const {})['marks'] as num? ?? 0).toDouble() : double.negativeInfinity;
+          var prev = cur.exists ? ((cur.data() ?? const {})['marks'] as num? ?? 0).toDouble() : double.negativeInfinity;
+          // a best score saved before the 390-mark change still includes Computer: compare it on the merit basis
+          Map<String, dynamic>? legacy;
+          if (r.merit && cur.exists && (cur.data() ?? const {})['meritV'] == null) {
+            final pd = cur.data() ?? const <String, dynamic>{};
+            final sm = pd['subjectMarks'];
+            final pk = sm is Map ? _computerKey(sm.keys.map((e) => '$e')) : null;
+            if (pk != null) {
+              final cm = ((sm as Map)[pk] as num? ?? 0).toDouble();
+              prev = _r1(prev - cm);
+              final mx = (pd['maxMarks'] as num? ?? 0).toDouble() - (r.computerMax ?? 0);
+              legacy = {'marks': prev, 'meritV': 1, 'computerMarks': cm, 'computerMax': r.computerMax};
+              if (mx > 0) {
+                legacy['maxMarks'] = mx;
+                legacy['accuracy'] = _r1(prev / mx * 100);
+              }
+            }
+          }
           if (!cur.exists || r.marks > prev) {
             tx.set(ref, {
               'uid': u.uid,
@@ -964,8 +1013,11 @@ Future<void> saveResult(User u, Exam exam, Paper p, Progress pr, Result r) async
               'accuracy': r.pct,
               'subjectMarks': ch != null ? <String, dynamic>{} : subjectMarks,
               'timeUsed': r.timeUsed,
+              ...r.meritFields,
               'submittedAt': FieldValue.serverTimestamp(),
             });
+          } else if (legacy != null) {
+            tx.set(ref, legacy, SetOptions(merge: true));
           } else if ((cur.data() ?? const {})['name'] != name && name != 'Student') {
             tx.set(ref, {'name': name}, SetOptions(merge: true));
           }

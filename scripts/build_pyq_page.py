@@ -787,7 +787,7 @@ def render(ordered):
 
         is_t2 = (tier_id == 't2')
         time_label = '135 min' if is_t2 else '60 min'
-        marks_label = '450 marks' if is_t2 else '200 marks'
+        marks_label = '390 marks' if is_t2 else '200 marks'
 
         year_keys = list(tier_map.keys())  # already sorted newest-first
         blocks = []

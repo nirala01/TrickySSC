@@ -70,9 +70,25 @@ export async function recordScore(o) {
     const name = await resolveName(uid, o.displayName);
     const ref  = doc(db, 'leaderboards', paperId, 'scores', uid);
 
+    // TSSC-MERIT390-V1: SSC CGL Tier II rows are on the 390-mark merit scale (Computer is qualifying and left out).
+    const meritV = o.meritV ? 1 : 0;
+    const merit = meritV ? { meritV: 1, computerMarks: Number(o.computerMarks) || 0, computerMax: Number(o.computerMax) || 0 } : {};
+
     await runTransaction(db, async (tx) => {
       const cur = await tx.get(ref);
-      const prevMarks = cur.exists() ? (Number(cur.data().marks) || 0) : -Infinity;
+      let prevMarks = cur.exists() ? (Number(cur.data().marks) || 0) : -Infinity;
+      // A best score saved before the change still includes Computer: compare (and re-save) it on the merit scale.
+      let legacy = null;
+      if (meritV && cur.exists() && !cur.data().meritV) {
+        const pd = cur.data(), sm = pd.subjectMarks || {};
+        const ck = Object.keys(sm).find(k => /comput|\u0915\u0902\u092a\u094d\u092f\u0942\u091f\u0930/i.test(k));
+        if (ck) {
+          const cm = Number(sm[ck]) || 0, cmax = Number(o.computerMax) || 0, mx = (Number(pd.maxMarks) || 0) - cmax;
+          prevMarks = Math.round((prevMarks - cm) * 10) / 10;
+          legacy = { marks: prevMarks, meritV: 1, computerMarks: cm, computerMax: cmax };
+          if (mx > 0) { legacy.maxMarks = mx; legacy.accuracy = Math.round(prevMarks / mx * 1000) / 10; }
+        }
+      }
       if (!cur.exists() || marks > prevMarks) {
         // New personal best (or first attempt) → store the full row.
         tx.set(ref, {
@@ -80,8 +96,11 @@ export async function recordScore(o) {
           paperName: (o.paperName || (cur.exists() ? cur.data().paperName : '') || '').trim(),
           marks, maxMarks, accuracy,
           subjectMarks, timeUsed,                       // TSSC-ANSWERS-V1
+          ...merit,
           submittedAt: serverTimestamp()
         });
+      } else if (legacy) {
+        tx.set(ref, (cur.data().name !== name && name !== 'Student') ? { ...legacy, name } : legacy, { merge: true });
       } else if (cur.exists() && cur.data().name !== name && name !== 'Student') {
         // Score not beaten, but keep the displayed name fresh.
         tx.set(ref, { name }, { merge: true });
