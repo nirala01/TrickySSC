@@ -221,6 +221,11 @@
       <label class="chk"><input type="checkbox" id="optPublish" checked> publish immediately</label>
       <label class="chk"><input type="checkbox" id="optDryRun"> dry run (write nothing)</label>
     </div>
+    <!-- TSSC-PATCH-V1 (2026-12-01): rework of a live mock — the CSVs hold only the replaced questions -->
+    <div class="toolbar">
+      <label class="chk" style="font-weight:700"><input type="checkbox" id="optPatch"> patch mode: replace ONLY the questions in these CSVs</label>
+      <span class="hint" style="margin:0">For reworking a mock that is already live. Only the qNums in the CSVs are rewritten (EN + HI, with solutions); every other question, the mock card, its question count and marks stay as they are. A replaced question that is no longer figure-based has its old figure removed, and its old difficulty, Short trick and solution-figure markers are cleared so the tricks and figures pages treat it as new. A figures .docx may also carry figures for questions that are not in the CSVs: those get the figure only, their text is not touched. Nothing is ever deleted in this mode.</span>
+    </div>
     <div class="toolbar">
       <span class="muted" style="font-size:12px">Station Master paper (three sections, one 120-min clock):</span>
       <label class="fld">duration (min) <input class="narrow" type="number" id="optDuration1" value="120" min="1"></label>
@@ -251,7 +256,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js';
-import { getFirestore, collection, doc, setDoc, getDocs, query, where, writeBatch }
+import { getFirestore, collection, doc, setDoc, getDocs, query, where, writeBatch, deleteField }
   from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged }
   from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js';
@@ -782,7 +787,16 @@ function validateMock(p) {
     if (clash.length) errs.push(`answer key differs between EN and HI at Q${clash.map(r => r.qNum).join(', Q')}`);
   }
   const want = CHSL_QCOUNT[m.tier] || 100;
-  if (qEn.length && qEn.length !== want) errs.push(`${qEn.length} questions — a Station Master mock has ${want}`);
+  if (isPatch()) {
+    /* TSSC-PATCH-V1 */
+    warns.push(`PATCH MODE — only Q${qEn.map(r => parseInt(r.qNum)).join(', Q')} will be rewritten; the mock card is not touched`);
+    if (p.dupMode === 'replace') errs.push('patch mode cannot be combined with "Delete + reimport" — set this mock back to overwrite');
+    if (p.existing) {
+      if (!p.existing.en.count && !p.existing.hi.count) errs.push('patch mode: this mock is not in Firestore yet — upload the full mock first');
+      const rndP = (p.existing.en.random || 0) + (p.existing.hi.random || 0);
+      if (rndP) errs.push(`patch mode: ${rndP} existing question(s) have random IDs, so single rows cannot be replaced safely — re-upload the full mock instead`);
+    }
+  } else if (qEn.length && qEn.length !== want) errs.push(`${qEn.length} questions — a Station Master mock has ${want}`);
   /* TSSC-SM-MOCK-V1 — every question's subject must belong to its section, on both papers. */
   for (const [rows, label] of [[qEn,'EN'],[qHi,'HI']]) {
     const off = rows.filter(r => { const n = parseInt(r.qNum), sec = SM_SECTIONS.find(x => n >= x.from && n <= x.to);
@@ -864,7 +878,7 @@ function validateMock(p) {
   // "overwrite" pass would land alongside them and double the mock.
   if (p.existing) {
     const rnd = (p.existing.en.random || 0) + (p.existing.hi.random || 0);
-    if (rnd && p.dupMode === 'overwrite') {
+    if (rnd && p.dupMode === 'overwrite' && !isPatch()) {
       errs.push(`${rnd} existing question(s) under this mockId have random IDs (imported by admin-mock) — choose "Delete + reimport", or you will get duplicates`);
     }
   }
@@ -899,7 +913,7 @@ window.validateAll = async () => {
 
     // Random-ID leftovers can only be cleaned by a delete pass — pick it for them.
     const rnd = p.existing.en.random + p.existing.hi.random;
-    if (rnd && p.dupMode === 'overwrite') {
+    if (rnd && p.dupMode === 'overwrite' && !isPatch()) {
       p.dupMode = 'replace';
       const sel = document.getElementById('dup-' + i);
       if (sel) sel.value = 'replace';
@@ -1014,7 +1028,14 @@ async function deleteExisting(mid) {
   return await deleteRefs(refs);
 }
 
-function buildDocs(p, lang, imgUrls, isNew) {
+/* TSSC-PATCH-V1 — patch mode: the CSVs carry only the questions being replaced in a live mock */
+function isPatch() { const e = document.getElementById('optPatch'); return !!(e && e.checked); }
+function isFigureRow(r) {
+  return /\[FIGURE-BASED\]/i.test(r.text || '') || /Refer to the figure of Q\.\d+/i.test(r.text || '') ||
+    /\(\s*figure\s*\d\s*\)/i.test([r.option_A, r.option_B, r.option_C, r.option_D].join(' '));
+}
+
+function buildDocs(p, lang, imgUrls, isNew, patch) {
   const qRows = p.rows[lang === 'en' ? 'qEn' : 'qHi'] || [];
   const sRows = document.getElementById('optSolutions').checked
     ? (p.rows[lang === 'en' ? 'sEn' : 'sHi'] || []) : [];
@@ -1063,9 +1084,41 @@ function buildDocs(p, lang, imgUrls, isNew) {
       data.imageUrl      = im.q || '';
       data.optionImages  = { A: im.optA || '', B: im.optB || '', C: im.optC || '', D: im.optD || '' };
       data.solutionImage = im.sol || '';
+    } else if (patch && !isFigureRow(r)) {
+      /* TSSC-PATCH-V1: the replaced question has no figure — clear the old question's figure so it cannot show under the new text */
+      data.imageUrl      = '';
+      data.optionImages  = { A: '', B: '', C: '', D: '' };
+      data.solutionImage = '';
+    }
+    /* TSSC-PATCHMARK-V1: a replaced question starts clean for the difficulty, Short trick and solution-figure
+       pages — drop the old question's markers so those pages treat it as new (and Undo cannot bring back the
+       old question's solution). The difficulty in the CSV counts as an upload tag. */
+    if (patch && typeof deleteField === 'function') {
+      ['difficultySrc', 'difficultyPct', 'difficultyAt', 'difficultyPrev', 'shortTrick', 'shortTrickSrc', 'shortTrickAt',
+       'explanationPrev', 'solutionImageSrc', 'solutionImageAt'].forEach(k => { data[k] = deleteField(); });
     }
     return { id: `${mid}_q${String(qNum).padStart(3, '0')}`, data };
   });
+}
+
+/* TSSC-PATCHFIG-V1 — patch mode: a figure in the .docx for a question that is NOT in the CSVs is attached on
+   its own: only the image fields of that question are written. A qNum beyond the questions the mock already
+   has is skipped, so a typo can never create a stray document. */
+function figureOnlyDocs(p, lang, figMap, docs) {
+  const out = [], skipped = [];
+  const have = new Set(docs.map(d => d.data.qNum));
+  const count = (p.existing && p.existing[lang] && p.existing[lang].count) || 0;
+  const mid = buildMockId(p.meta, lang);
+  Object.keys(figMap || {}).map(n => parseInt(n)).filter(n => !have.has(n)).sort((a, b) => a - b).forEach(n => {
+    if (!(n >= 1 && n <= count)) { skipped.push(n); return; }
+    const im = figMap[n] || {};
+    const data = { updatedAt: new Date() };
+    if (im.sol) data.solutionImage = im.sol;
+    if (im.q)   data.imageUrl = im.q;
+    if (im.optA || im.optB || im.optC || im.optD) data.optionImages = { A: im.optA || '', B: im.optB || '', C: im.optC || '', D: im.optD || '' };
+    if (Object.keys(data).length > 1) out.push({ id: `${mid}_q${String(n).padStart(3, '0')}`, data });
+  });
+  return { docs: out, skipped };
 }
 
 async function commitDocs(docs) {
@@ -1079,7 +1132,8 @@ async function commitDocs(docs) {
 window.runAll = async () => {
   const dry = document.getElementById('optDryRun').checked;
   const doImg = document.getElementById('optImages').checked;
-  const doCard = document.getElementById('optMockDoc').checked;
+  const patch = isPatch();                                                    /* TSSC-PATCH-V1 */
+  const doCard = document.getElementById('optMockDoc').checked && !patch;     // a patch never rewrites the mock card
   const publish = document.getElementById('optPublish').checked;
   const list = mocks.filter(p => p.selected);
   if (!list.length) { log('Nothing selected.', 'warn'); return; }
@@ -1124,9 +1178,14 @@ window.runAll = async () => {
     const rec = { prefix: p.prefix, mockId: buildMockId(p.meta, 'en'), images: 0, en: 0, hi: 0, deleted: 0, skipped: false, error: null };
 
     try {
-      const mode = p.dupMode || 'overwrite';
+      const mode = patch ? 'overwrite' : (p.dupMode || 'overwrite');
       if (!p.existing) await checkExisting(p);
       const already = p.existing.en.count || p.existing.hi.count;
+      if (patch) {
+        /* TSSC-PATCH-V1: only ever merge onto documents that are already there, by their own IDs */
+        if (!already) throw new Error('patch mode: this mock is not in Firestore — nothing to patch');
+        if ((p.existing.en.random || 0) + (p.existing.hi.random || 0)) throw new Error('patch mode: existing questions have random IDs — re-upload the full mock instead');
+      }
       if (mode === 'skip' && already) {
         log(`${p.prefix}: already in Firestore — skipped`, 'warn');
         rec.skipped = true; report.push(rec);
@@ -1168,12 +1227,24 @@ window.runAll = async () => {
 
       // 2 + 3. Questions merged with solutions and image URLs, both languages.
       for (const lang of ['en','hi']) {
-        const isNew = mode === 'replace' || !(p.existing[lang] && p.existing[lang].count);
-        const docs = buildDocs(p, lang, imgUrls, isNew);
+        const isNew = !patch && (mode === 'replace' || !(p.existing[lang] && p.existing[lang].count));
+        const docs = buildDocs(p, lang, imgUrls, isNew, patch);
+        if (patch && p.docx) {
+          /* TSSC-PATCHFIG-V1: figures for questions outside the CSVs — image fields only. In a dry run there are
+             no uploaded URLs yet, so the slots found in the .docx stand in for them (nothing is written). */
+          const figMap = imgUrls || Object.fromEntries(p.docx.questions.map(q => [q.qNum, q.imgs]));
+          const fo = figureOnlyDocs(p, lang, figMap, docs);
+          if (fo.docs.length) {
+            log(`${p.prefix}: PATCH — ${dry ? 'would attach' : 'attaching'} figures only (no text change) to ${lang.toUpperCase()} Q${fo.docs.map(d => parseInt(d.id.slice(-3))).join(', Q')}`, 'ok');
+            if (!dry) docs.push(...fo.docs);
+          }
+          if (fo.skipped.length) log(`${p.prefix}: figures for Q${fo.skipped.join(', Q')} skipped — the mock has no such question`, 'warn');
+        }
         if (!docs.length) continue;
         if (!dry) await commitDocs(docs);
         rec[lang] = docs.length;
-        log(`${p.prefix}: ${dry ? 'would write' : 'wrote'} ${docs.length} ${lang.toUpperCase()} questions (with solutions + images + mockId)`, 'ok');
+        log(patch ? `${p.prefix}: PATCH — ${dry ? 'would replace' : 'replaced'} ${docs.filter(d => d.data.qNum).length} ${lang.toUpperCase()} question(s): Q${docs.filter(d => d.data.qNum).map(d => d.data.qNum).join(', Q')}`
+                  : `${p.prefix}: ${dry ? 'would write' : 'wrote'} ${docs.length} ${lang.toUpperCase()} questions (with solutions + images + mockId)`, 'ok');
         setProg(base + (lang === 'en' ? 40 : 75) / list.length, `${p.prefix}: ${lang.toUpperCase()} committed`);
       }
 
