@@ -1735,6 +1735,18 @@ window.switchAttTab = (tab) => {
   if(window.tsscPaintRanks) window.tsscPaintRanks();   /* TSSC-DASHPRO-V1 */
 };
 
+/* TSSC-ATTSHIFT-V1 (2026-12-01) — PYQ rows show the paper's exam date and shift (from the paper id),
+   so a student can tell e.g. 14 Oct 2026 Shift 2 apart from the other shifts. */
+function _attPaperWhen(a){
+  const id=String(a.basePaperId||a.paperId||''); if(!id) return '';
+  const low=id.toLowerCase(), bits=[];
+  const dm=id.match(/(20\d{2})[-_](\d{2})[-_](\d{2})/);
+  if(dm){ const mo=parseInt(dm[2],10), d=parseInt(dm[3],10); const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    if(mo>=1&&mo<=12&&d>=1&&d<=31) bits.push(d+' '+M[mo-1]+' '+dm[1]); }
+  const sh=low.match(/shift[-_]?(\d)/); if(sh) bits.push('Shift '+sh[1]);
+  if(bits.length && /([_-])(hi|hindi)(__[a-z]+)?$/.test(low)) bits.push('Hindi');
+  return bits.join(' · ');
+}
 function renderAttempts(attempts) {
   const el = document.getElementById('attemptsBody');
   if (attempts.length === 0) {
@@ -1801,6 +1813,8 @@ function renderAttempts(attempts) {
       const _hiR  = /(_|-)(hi|hindi)$/i.test(String(a.paperId||'')) ? '&lang=hi' : '';
       retryUrl = _eng+'?exam='+a.exam+(a.year?'&year='+a.year:'')+(_pidR?'&paperId='+encodeURIComponent(_pidR):'')+(_isSubj?'&subject='+encodeURIComponent(a.subjectKey):'')+_hiR+(a.partD&&!_isSubj?'&partd='+encodeURIComponent(a.partD):'');   /* TSSC-GD-PARTD-V1 */
       typeTag = '<span style="background:#FFF7ED;color:#FF6B00;border-radius:5px;padding:0.05rem 0.4rem;font-size:0.66rem;font-weight:700;margin-left:0.4rem;">PYQ</span>';
+      const _when = _attPaperWhen(a);
+      if(_when) detail = '<span class="att-when" style="display:block;color:#475569;font-weight:600;font-size:0.76rem;margin-top:0.15rem;">📅 '+_when+'</span>';
     }
     /* TSSC-DASHPRO-V1 — subject marks (from subjectMarks, else subjectStats) + leaderboard key */
     const _sm = (!_isChapter && window.tsscSubjMarks) ? window.tsscSubjMarks(a) : {};
