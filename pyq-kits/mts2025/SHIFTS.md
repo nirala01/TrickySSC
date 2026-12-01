@@ -21,4 +21,6 @@ Figures? = how many figure questions the shift has. EVERY shift needs Ashish's u
 | 13 | 11 Feb 2026 Shift 1 | ssc-mts-2025-11-feb-shift-1 | 0 | done | https://cdn.testbook.com/1782458884308-SSC%20MTS%2011%20Feb%2C%202026%20Shift%201_English_1781246865.pdf/1782458901.pdf |
 | 14 | 11 Feb 2026 Shift 2 | ssc-mts-2025-11-feb-shift-2 | 9 | done | https://cdn.testbook.com/1782458884308-SSC%20MTS%2011%20Feb%2C%202026%20Shift%202_English_1781246898.pdf/1782458901.pdf |
 | 15 | 11 Feb 2026 Shift 3 | ssc-mts-2025-11-feb-shift-3 | 10 | done | https://cdn.testbook.com/1782458884308-SSC%20MTS%2011%20Feb%2C%202026%20Shift%203_English_1781246954.pdf/1782458901.pdf |
-| 16 | 18 Feb 2026 Shift 3 | ssc-mts-2025-18-feb-shift-3 | 8 | todo | none on Testbook — figures need Ashish's screenshots or Claude in Chrome |
+| 16 | 18 Feb 2026 Shift 3 | ssc-mts-2025-18-feb-shift-3 | 8 | done | none on Testbook — built from Adda247’s Hindi “Similar Paper” PDF (same questions, English section in English): https://www.adda247.com/jobs/wp-content/uploads/2026/10/21121855/SSC-MTS-Similar-Paper-Held-on-18-Feb-2026-S3-Hindi.pdf |
+
+All 16 shifts are done (30 Nov 2026) — the SSC MTS 2025 PYQ set is complete.

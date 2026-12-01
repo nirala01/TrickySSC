@@ -243,3 +243,16 @@ pyq-kits/mts2025/ to main. End the reply with the ready-to-copy prompt for the n
 - Chrome tips (11 Feb S3): the 18 line-art pictures went as one 1-bit blob (~8.9 KB base64, hash per 100-char line, clean first read);
   instead of a 15 KB 2-bit chart blob, the four chart values were read straight from Chrome's own PDF viewer (page box + scroll) — quicker.
   A passage question's stem must not contain `||` (the passage prefix adds one) — use [BR].
+- 18 Feb 2026 Shift 3 — built 2026-11-30 (no Testbook PDF; LAST shift — the set of 16 is complete). Source for stems, passage and pictures:
+  Adda247's "SSC MTS Similar Paper Held on 18 Feb 2026 S3 Hindi" PDF (the same 90 questions in another order, English section in
+  English; all 90 keys = GitHub keys = own solving). Oliveboard's "18-Feb-2026-Shift-3.pdf" is RRB ALP, not MTS. Figures: Q2 line chart
+  redrawn (B1 90/B2 130/B3 100/B4 75/B5 60); Q5 table typed into the stem (A 1000/500, B 2000/1000, C 5000/500, D 3000/1500, E 8000/5000)
+  so FIG has 7 questions; Q13, Q14 geometry and Q27, Q28 figure analogies, Q37, Q38 figure series as rasters (Adda Q17/18/37/40/34/31;
+  Q28 options 2 and 3 scaled down to match); solution figures Q13, Q14. Fixes: Q36 "will show" → "did it show" on that day + uniform
+  gain (correct at 1:30 AM); Q35 "for the first time" and PM in the options; Q82 stem (missing) and Q84 cut stem, Q86–90 passage and
+  question lines from the Adda PDF; Q89 reworded to one reason and option B "graduates" → "young people"; Q60 A "Ministry of Foreign
+  Affairs" → "External Affairs"; Q46 Sama Veda; Q43 Sankardeva; Q6, Q7, Q9, Q11, Q17 maths restored; Q15 ₹; underlining Q70, Q73,
+  Q81, Q85; bare-expression stems Q1, Q9 given "Find the value of the following expression."
+- Chrome tips (18 Feb S3): Adda247 PDFs have no watermark on the pictures (the logo/watermark are separate g_ images — skip names
+  starting with g_); 20 line-art pictures went as one 1-bit blob (~19 KB base64) and 2 geometry + table/chart as 5 KB 1-bit + 12 KB
+  2-bit blobs, each read cleanly with get_page_text and a hash per 100-char line.
