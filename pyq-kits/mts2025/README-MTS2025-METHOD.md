@@ -232,3 +232,14 @@ pyq-kits/mts2025/ to main. End the reply with the ready-to-copy prompt for the n
 - Chrome tips (11 Feb S2): page objects list via getOperatorList + CTM tracking gave every picture's page position in one pass; 12 line-art
   pictures as one 1-bit blob (~5.5 KB) and the five charts as one 2-bit greyscale blob (~17.7 KB) both went through get_page_text cleanly with
   a hash per 100-char line, and the charts were read from the decoded PNGs (no screenshot of Chrome's viewer needed).
+- 11 Feb 2026 Shift 3 — built 2026-12-01 (figures: Q3 line chart, Q4 and Q5 pies (degrees), Q6 bar redrawn; Q18–Q20 geometry and Q30–Q32 figure
+  analogies as PDF rasters; solution figures Q7, Q18, Q19, Q20). Chart values from the PDF pictures (C1 86/C2 89/C3 74/C4 89/C5 73/C6 95;
+  S1 54°/S2 126°/S3 72°/S4 36°/S5 48°/S6 24°; M1 54°/M2 120°/M3 72°/M4 36°/M5 78°; Y1 78/Y2 85/Y3 69/Y4 74/Y5 90). All 90 keys agreed (own
+  solving, GitHub key, PDF key). Fixes: Q60 option A “Javelin Throw” → “Polo” (a javelin is a spear, so it also uses no stick — two answers),
+  key Shot put kept; Q73 options in the past tense (Released …); Q53 “near the south pole”; Q48 “Anekantavada”; Q41 “Amoghavarsha”; Q80 D
+  grammar; Q6 “approximately” (7.246%); Q44 ₹ and “machinery and equipment”; Q7, Q9, Q10, Q11, Q13 maths restored (Q9 options B/C from the
+  GitHub data — the PDF text drops the recurring bars); Q25, Q26 kept as suppositions (1 Mar 2025 was a Saturday, 30 Jun 2017 a Friday);
+  Q32 thin logic (two inner shapes → one symbol) — key kept; Q33, Q34, Q83, Q84 cut stems and Q86–90 passage from the PDF.
+- Chrome tips (11 Feb S3): the 18 line-art pictures went as one 1-bit blob (~8.9 KB base64, hash per 100-char line, clean first read);
+  instead of a 15 KB 2-bit chart blob, the four chart values were read straight from Chrome's own PDF viewer (page box + scroll) — quicker.
+  A passage question's stem must not contain `||` (the passage prefix adds one) — use [BR].
