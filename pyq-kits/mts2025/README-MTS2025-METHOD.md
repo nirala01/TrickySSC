@@ -216,3 +216,19 @@ pyq-kits/mts2025/ to main. End the reply with the ready-to-copy prompt for the n
   restored; Q29 kept as a supposition (2 Jan 2400 is really a Sunday — 1232 days = 0 odd days, key Thursday stands); Q65 “Arjun” → “Arjuna”;
   Q47, Q50, Q56, Q61, Q53, Q66 grammar; Q69, Q80 underlining; Q5, Q8 ₹; bare-expression stems Q1–3, Q13 given “Find the value of the following
   expression.”; Q49 key 95 (NASA's IAU count for 2025; later counts are higher, none in the options); Q86–90 passage from the PDF.
+- 11 Feb 2026 Shift 2 — built 2026-11-30 (figures: Q3, Q4 line charts, Q5 pie, Q6 bar and Q7 double bar redrawn; Q18, Q20 geometry and Q31, Q32
+  figure analogies as PDF rasters; solution figures Q18, Q20). Chart values from the PDF pictures (I 45/42/56/50/38 — same chart as 10 Feb S2 Q3;
+  MT 132/176/214/246/298/321; A 12/B 10/C 15/D 14/E 31/F 18%; Y 78/85/69/74/90; S1 100/120, S2 200/140, S3 80/60, S4 120/140).
+  KEY Q5: the PDF key A (168.4) is wrong — B + C + D + F = 57% = 205.2°; GitHub key C kept (no KEY_FIX needed). KEY CLASH Q63 (both sources
+  key A “India”): India was in Group A of the 2025 Champions Trophy, Afghanistan in Group B — option texts A and D swapped (Afghanistan now A),
+  key A kept — Ashish to confirm. Q18: the PDF picture prints 120° at C but the official answer 100° needs ∠DCE = 140° (Testbook's own
+  solution) — the “2” of the lower label redrawn as “4” in raw/q18_stem.png and both angles written into the stem. Other fixes: Q60 option A
+  “Agra Fort” (not a tomb) → “Humayun’s Tomb”; Q64 options 1st/2nd/3rd/4th (HI 1ले/2रे/3रे/4थे); Q80 options given “on his flute”; Q87 options
+  reworded to answer “why”; Q13 table, Q33, Q34, Q84, Q85 cut stems completed from the PDF; Q9, Q10, Q15, Q16 maths restored; Q19 ₹; Q86–90
+  passage from the PDF. Q32's logic is thin (outward arrows only at the top and the right) — key A kept. All other keys agreed (own solving,
+  GitHub key, PDF key).
+- controls.py: the “chapterId EN vs HI” control set Q45 to ga.polity, which changes nothing when Q45 already is polity (11 Feb S2) — it now
+  picks ga.economics in that case.
+- Chrome tips (11 Feb S2): page objects list via getOperatorList + CTM tracking gave every picture's page position in one pass; 12 line-art
+  pictures as one 1-bit blob (~5.5 KB) and the five charts as one 2-bit greyscale blob (~17.7 KB) both went through get_page_text cleanly with
+  a hash per 100-char line, and the charts were read from the decoded PNGs (no screenshot of Chrome's viewer needed).
