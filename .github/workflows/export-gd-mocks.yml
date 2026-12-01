@@ -1,0 +1,73 @@
+# Saves a short outline of each SSC GD mock (qNum, chapter, start of the question text — no answers,
+# no solutions) to mock-cache/gd/, so the GD mock rework can see what each live mock already has.
+# Runs once when this file is pushed, and by hand from the Actions tab.
+name: Export GD mock outlines
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/export-gd-mocks.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: export-gd-mocks
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the GD mocks from Firestore
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          KEY = 'AIzaSyC4kjEYEZ6Zit9su9V5xpUhMd7vLhE90zA'; PROJ = 'trickyssc-17bb3'
+          URL = f'https://firestore.googleapis.com/v1/projects/{PROJ}/databases/(default)/documents:runQuery?key={KEY}'
+          def val(v):
+              if v is None: return None
+              for k in ('stringValue', 'booleanValue', 'doubleValue'):
+                  if k in v: return v[k]
+              if 'integerValue' in v: return int(v['integerValue'])
+              if 'mapValue' in v: return {k: val(x) for k, x in v['mapValue'].get('fields', {}).items()}
+              if 'arrayValue' in v: return [val(x) for x in v['arrayValue'].get('values', [])]
+              return None
+          def clean(s, n):
+              s = re.sub(r'<[^>]+>', ' ', str(s or '')); s = re.sub(r'\s+', ' ', s).strip()
+              return s[:n]
+          os.makedirs('mock-cache/gd', exist_ok=True)
+          for num in range(1, 61):
+              for lang in ('en', 'hi'):
+                  mid = f'ssc-gd_tier1_mock{num}_{lang}'
+                  body = json.dumps({'structuredQuery': {'from': [{'collectionId': 'questions'}],
+                         'where': {'fieldFilter': {'field': {'fieldPath': 'mockId'}, 'op': 'EQUAL', 'value': {'stringValue': mid}}}}}).encode()
+                  req = urllib.request.Request(URL, data=body, headers={'Content-Type': 'application/json'})
+                  rows = json.load(urllib.request.urlopen(req, timeout=60))
+                  out = []
+                  for r in rows:
+                      if 'document' not in r: continue
+                      f = {k: val(v) for k, v in r['document']['fields'].items()}
+                      out.append({'q': f.get('qNum'), 'ch': f.get('concept') or f.get('chapter') or '',
+                                  't': clean(f.get('text'), 160),
+                                  'o': [clean(f.get('option_' + x), 40) for x in 'ABCD'],
+                                  'fig': bool(f.get('imageUrl')), 'trick': bool(f.get('shortTrick')), 'sol': bool(f.get('solutionImage'))})
+                  out.sort(key=lambda x: x['q'] or 0)
+                  with open(f'mock-cache/gd/mock{num:02d}_{lang}.json', 'w', encoding='utf-8') as fh:
+                      json.dump(out, fh, ensure_ascii=False, separators=(',', ':'))
+                  print(mid, len(out))
+          PY
+      - name: Commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mock-cache/gd
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "chore: export GD mock outlines [skip ci]"
+          for i in 1 2 3; do
+            if git push; then echo "pushed on attempt $i"; exit 0; fi
+            git pull --rebase --autostash origin main
+          done
+          echo "::error::could not push after 3 attempts"; exit 1
