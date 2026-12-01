@@ -210,3 +210,9 @@ pyq-kits/mts2025/ to main. End the reply with the ready-to-copy prompt for the n
   Q84 cut stem from the PDF; Q86–90 passage from the PDF. All 90 keys agreed with own solving except Q50 (PDF key).
 - Chrome tips (10 Feb S3): solution-figure functions must be named with two digits (q08, not q8) or figs.py skips them; the photo with
   question text baked in (Q61) had a clean HI copy on the same page — use the cleaner of the two copies.
+- 11 Feb 2026 Shift 1 — built 2026-11-30 (no figure questions; solution figure Q10, the 6 × 6 square = 3 × 12 rectangle). PDF text read through
+  Claude in Chrome (pdf.js via `import()` from cdnjs, text in a `<pre>`, get_page_text); all 90 keys agreed (own solving, GitHub key, PDF key).
+  Fixes: Q81 “in this life” → “in this lift”; Q83 cut stem (S1, A–D, S2 missing in the GitHub data) completed from the PDF; Q12 mixed fractions
+  restored; Q29 kept as a supposition (2 Jan 2400 is really a Sunday — 1232 days = 0 odd days, key Thursday stands); Q65 “Arjun” → “Arjuna”;
+  Q47, Q50, Q56, Q61, Q53, Q66 grammar; Q69, Q80 underlining; Q5, Q8 ₹; bare-expression stems Q1–3, Q13 given “Find the value of the following
+  expression.”; Q49 key 95 (NASA's IAU count for 2025; later counts are higher, none in the options); Q86–90 passage from the PDF.
