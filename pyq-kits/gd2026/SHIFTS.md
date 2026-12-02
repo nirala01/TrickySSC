@@ -43,7 +43,7 @@ The NEXT shift = the first row marked `todo`. Update this file in every chat and
 | 36 | 20 May 2026 Shift 2 | ssc-gd-2026-20-may-shift-2 | done | built 2026-11-27 (figure-series Q18, Q19, Q20; Q66 official key "on" not idiomatic → options A/B swapped so key B "by"; Q63 misspelling "Serendepity" restored (EN source had all four spelt right); Q27 stem anchored to NCERT, Q35 "in May 2025" dropped; HI Part D Q62/Q72 options and Q65/Q66 stems fixed; corrections in README) |
 | 37 | 20 May 2026 Shift 3 | ssc-gd-2026-20-may-shift-3 | done | built 2026-11-27 (FIVE figures Q6, Q7, Q17, Q18, Q19; all keys agree; Q65 misspelling "Pronounciation" restored, Q73 sentence split, Q43–Q45/Q48/Q49/Q57 typed as KaTeX; HI Part D Q64 "चिन्ह" → "चिह्न", Q68 stem clarified; corrections in README) |
 | 38 | 21 May 2026 Shift 1 | ssc-gd-2026-21-may-shift-1 | done | built 2026-12-01 (figure-series Q18, Q19, Q20; all keys agree; Q63 misspelling "electrisity" restored (all copies spelt all four right, key A), Q62 option "Cance" → "Cancel", Q46/Q58 typed as KaTeX; HI Part D Q64 "चिन्ह" → "चिह्न", Q65 stray space, Q70 option A completed; corrections in README) |
-| 39 | 21 May 2026 Shift 2 | ssc-gd-2026-21-may-shift-2 | todo |  |
+| 39 | 21 May 2026 Shift 2 | ssc-gd-2026-21-may-shift-2 | done | built 2026-12-01 (figure Qs Q6, Q7 (analogy), Q17, Q18, Q19 (series); all keys agree; HI Part D passage Q74–Q78 missing in source → our own; Q61 duplicate option replaced, Q79 "ज़प्ती" → "ज़ब्ती"; Q74 option D image typed "in"; Q73 option A matched to stem; corrections in README) |
 | 40 | 21 May 2026 Shift 3 | ssc-gd-2026-21-may-shift-3 | todo |  |
 | 41 | 22 May 2026 Shift 1 | ssc-gd-2026-22-may-shift-1 | todo |  |
 | 42 | 22 May 2026 Shift 2 | ssc-gd-2026-22-may-shift-2 | todo |  |
