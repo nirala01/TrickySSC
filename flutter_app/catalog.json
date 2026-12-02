@@ -1,9 +1,9 @@
 {
-  "v": 11,
+  "v": 12,
   "note": "The courses of the TrickySSC app. The app reads this file when it opens (trickyssc.com/flutter_app/catalog.json), so a course added here appears without an app update. Raise v with every change. The trickyssc-play Worker reads the same file.",
   "aic": {"on": true, "first": "2026-11-29T09:00:00+05:30", "lastRound": 8, "note": "SSC CGL Tier-2 All India Challenge Mock: on = show it; first = round 1 (Sunday 9 am IST), then every 7 days; lastRound 8 = Sun 17 Jan 2027 (0 = no end)."},
   "aicChsl": {"on": true, "first": "2026-11-28T09:00:00+05:30", "lastRound": 5, "note": "SSC CHSL Tier 1 All India Challenge Mock: every Saturday 9 am IST from first; lastRound 5 = 26 Dec 2026."},
-  "mockYearsNote": "TSSC-MOCKYEARS-V1 - year tabs on the mock lists (app and website). Each exam: mockYears = [{y, from}] oldest first; from = first mock number of that year's series (tier1 / tier2 / paper2 / paper3 give a different first number for that list). New series next year: add one line, e.g. {\"y\": \"2028\", \"from\": 61}; the earlier mocks stay under their own year.",
+  "mockYearsNote": "TSSC-MOCKYEARS-V2 - year tabs on the mock lists (app and website). Each exam: mockYears = [{y, from}] oldest first; from = first STORED mock number of that year's series (tier1 / tier2 / paper2 / paper3 give a different first number for that list). Every year is shown from Mock 1: with {\"y\": \"2028\", \"from\": 61} stored mock 61 (ssc-gd_tier1_mock61) is Mock 1 of 2028, and its first mocks are the free ones. The earlier mocks stay under their own year.",
   "exams": [
     {
       "mockYears": [{"y": "2026", "from": 1}],

@@ -118,7 +118,7 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
       });
   bool _isPaused(MockItem m) => _paused.containsKey('${mockBase(widget.exam, m)}__$_subject');
 
-  bool _open(MockItem m) => widget.hasPass || m.n <= widget.exam.free;
+  bool _open(MockItem m) => widget.hasPass || mockNo(widget.exam, m) <= widget.exam.free;
 
   bool _done(MockItem m) {
     final base = mockBase(widget.exam, m);
@@ -144,7 +144,7 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text('${tierWord(m.tier)}Mock ${m.n} · ${_label()}', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: exam.ink)),
+              Text('${tierWord(m.tier)}Mock ${mockNo(exam, m)} · ${_label()}', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: exam.ink)),
               const SizedBox(height: 12),
               Row(children: [
                 for (final l in const [('en', 'English'), ('hi', 'हिंदी')]) ...[
@@ -173,8 +173,8 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
         mockId: '${full}__$_subject',
         lang: lang,
         paid: widget.paid,
-        title: '${exam.name} ${tierWord(m.tier)}Mock ${m.n} · ${_label()}',
-        loader: () => loadPaper(full, lang, subject: _subject, title: '${exam.name} ${tierWord(m.tier)}Mock ${m.n}'),
+        title: '${exam.name} ${mockYearTag(exam, m)}${tierWord(m.tier)}Mock ${mockNo(exam, m)} · ${_label()}',
+        loader: () => loadPaper(full, lang, subject: _subject, title: '${exam.name} ${mockYearTag(exam, m)}${tierWord(m.tier)}Mock ${mockNo(exam, m)}'),
       ),
     ));
     widget.onReturn();
@@ -261,16 +261,16 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
 
   Widget _row(MockItem m, int i) {
     final exam = widget.exam;
-    final open = _open(m), done = _done(m), free = m.n <= exam.free;
+    final open = _open(m), done = _done(m), free = mockNo(exam, m) <= exam.free;
     final a = _last['${mockBase(exam, m)}__$_subject'];
     final state = !open ? RowState.locked : (_isPaused(m) ? RowState.progress : (done ? RowState.done : RowState.todo));
     final mins = subjectMockMinutes(_minKey, _subject);
     final langs = [if (m.en) 'EN', if (m.hi) 'हिंदी'].join(', ');
-    final title = '${tierWord(m.tier)}Mock ${m.n.toString().padLeft(2, '0')} · ${_label()}';
+    final title = '${tierWord(m.tier)}Mock ${mockNo(exam, m).toString().padLeft(2, '0')} · ${_label()}';
     return TestRow(
       tags: [if (free) const SoftTag.free() else const SoftTag.premium()],
       title: title,
-      sub: 'From full Mock ${m.n}${langs.isNotEmpty ? ' · $langs' : ''}',
+      sub: 'From full Mock ${mockNo(exam, m)}${langs.isNotEmpty ? ' · $langs' : ''}',
       meta: [
         if (state == RowState.done && a != null) (Icons.calendar_today_outlined, shortDate(attemptMs(a))) else (Icons.help_outline_rounded, 'Sectional'),
         (Icons.schedule_rounded, '$mins min'),

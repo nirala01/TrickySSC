@@ -259,13 +259,13 @@ class _AppShellState extends State<AppShell> {
   void _mockTap(MockItem m) {
     final exam = widget.exam;
     if (_open(m) && !_resuming(m) && isAttempted(_attempted, exam, m)) {
-      showDoneSheet(context, user: widget.user, exam: exam, a: _last[mockBase(exam, m)], title: '${exam.name} ${tierWord(m.tier)}Mock ${m.n}', onRetake: () => _startMock(m));
+      showDoneSheet(context, user: widget.user, exam: exam, a: _last[mockBase(exam, m)], title: '${exam.name} ${mockYearTag(exam, m)}${tierWord(m.tier)}Mock ${mockNo(exam, m)}', onRetake: () => _startMock(m));
     } else {
       _startMock(m);
     }
   }
 
-  bool _open(MockItem m) => _hasPass || m.n <= freeMocks(widget.exam, m);
+  bool _open(MockItem m) => _hasPass || isFreeMock(widget.exam, m);
 
   void _loadResume() => loadInProgress(widget.user.uid).then((r) {
         if (mounted) setState(() => _resume = r);
@@ -314,7 +314,7 @@ class _AppShellState extends State<AppShell> {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
                 child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Text('${exam.name} Mock ${m.n}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+                  Text('${exam.name} Mock ${mockNo(exam, m)}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
                   const SizedBox(height: 12),
                   if (both) ...[
                     const Text('Paper language', style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF475569))),
@@ -360,7 +360,7 @@ class _AppShellState extends State<AppShell> {
         lang: lang,
         partD: exam.partD ? partD : null,
         paid: _owned.isNotEmpty,
-        title: '${exam.name} Mock ${m.n}',
+        title: '${exam.name} ${mockYearTag(exam, m)}Mock ${mockNo(exam, m)}',
       ),
     ));
     _afterTest();
@@ -875,7 +875,7 @@ class _HomeTab extends StatelessWidget {
                         Text(
                           next == null
                               ? 'See all mocks'
-                              : resumeNext ? 'Resume Mock ${next.n}' : 'Start ${tierWord(next.tier)}Mock ${next.n}${next.n <= freeMocks(exam, next) ? ' · free' : ''}',
+                              : resumeNext ? 'Resume Mock ${mockNo(exam, next)}' : 'Start ${tierWord(next.tier)}Mock ${mockNo(exam, next)}${isFreeMock(exam, next) ? ' · free' : ''}',
                           style: baloo(19),
                         ),
                         Text(next != null && next.tier == 1 ? exam.meta : 'Full-length papers with solutions', style: const TextStyle(fontSize: 14, color: softMuted, fontWeight: FontWeight.w600)),
@@ -1139,7 +1139,7 @@ class _MocksTab extends StatelessWidget {
           ),
         ));
       }
-      rows.add(_MockRow(exam: exam, m: m, open: isOpen(m), free: m.n <= freeMocks(exam, m), premium: hasPass && m.n > freeMocks(exam, m), done: isAttempted(attempted, exam, m), resume: resuming(m), last: last[mockBase(exam, m)], onStart: onStart, onRetake: onRetake, bar: rowBar(ri++)));
+      rows.add(_MockRow(exam: exam, m: m, open: isOpen(m), free: isFreeMock(exam, m), premium: hasPass && !isFreeMock(exam, m), done: isAttempted(attempted, exam, m), resume: resuming(m), last: last[mockBase(exam, m)], onStart: onStart, onRetake: onRetake, bar: rowBar(ri++)));
     }
     final doneN = list.where((m) => isAttempted(attempted, exam, m)).length;
     final head = <Widget>[
@@ -1250,7 +1250,7 @@ class _MockRow extends StatelessWidget {
         if (free) const SoftTag.free(),
         if (!free) const SoftTag.premium(),
       ],
-      title: '${exam.name.replaceFirst('SSC ', '')} ${tierWord(m.tier)}Mock ${m.n.toString().padLeft(2, '0')}',
+      title: '${exam.name.replaceFirst('SSC ', '')} ${tierWord(m.tier)}Mock ${mockNo(exam, m).toString().padLeft(2, '0')}',
       sub: '${m.tier == 3 ? 'Paper II · Statistics' : m.tier == 4 ? 'Paper III · Finance & Economics' : 'Mixed (All Subjects)'}${langs.isNotEmpty ? ' · $langs' : ''}',
       meta: meta,
       state: state,

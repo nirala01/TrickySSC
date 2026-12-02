@@ -87,7 +87,11 @@ String testName(Att a) {
       final e = examById(m.group(1)!);
       final ex = e?.name ?? _idWords(m.group(1)!);
       final tier = (e?.tier2 ?? false) || m.group(3) != 'tier1' ? (tiers[m.group(3)] ?? '') : '';
-      return '$ex ${m.group(2) == null ? '' : '${m.group(2)} '}${tier}Mock ${int.parse(m.group(4)!)}$sub';
+      // TSSC-MOCKYEARS-V2: the number within its year's series, and the year once there is more than one series
+      final tn = const {'tier2': 2, 'paper2': 3, 'paper3': 4}[m.group(3)] ?? 1;
+      final sn = int.parse(m.group(4)!);
+      final yt = e == null || m.group(2) != null ? '' : mockYearTagAt(e, tn, sn);
+      return '$ex ${m.group(2) == null ? '' : '${m.group(2)} '}$yt${tier}Mock ${e == null ? sn : mockNoAt(e, tn, sn)}$sub';
     }
   }
   for (final id in ids) {

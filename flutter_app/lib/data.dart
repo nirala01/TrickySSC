@@ -158,9 +158,11 @@ class Exam {
 }
 
 /// TSSC-MOCKYEARS-V1: one year's mock series. catalog.json: {"y": "2027", "from": 1} = the series of 2027 starts at
-/// Mock 1 in every list; "tier1" / "tier2" / "paper2" / "paper3" give a different first mock number for that list.
-/// A mock belongs to the year whose first number is the highest one not above its own number, so next year's
-/// series is one more line in catalog.json (no app update) and the earlier series stays under its own year.
+/// stored mock number 1 in every list; "tier1" / "tier2" / "paper2" / "paper3" give a different first number for
+/// that list. A mock belongs to the year whose first number is the highest one not above its own number, so next
+/// year's series is one more line in catalog.json (no app update) and the earlier series stays under its own year.
+/// TSSC-MOCKYEARS-V2: every year's series is shown from Mock 1 ([mockNo]). The stored number (seriesNum, the id
+/// ssc-gd_tier1_mock61) only keeps the papers apart: with {"y": "2028", "from": 61} stored mock 61 is "Mock 1" of 2028.
 class MockYear {
   final String y;
   final Map<String, int> from;
@@ -187,6 +189,30 @@ String mockYearOf(Exam e, MockItem m) {
   if (best.isEmpty && e.mockYears.isNotEmpty) return e.mockYears.first.y;
   return best;
 }
+
+/// First stored number of the series a mock is in (1 when the exam has no years set).
+int mockYearStart(Exam e, int tier, int n) {
+  var best = 1, found = false;
+  for (final y in e.mockYears) {
+    final f = y.start(tier);
+    if (f != null && f <= n && (!found || f > best)) {
+      best = f;
+      found = true;
+    }
+  }
+  return best;
+}
+
+/// The number a mock is shown with: every year's series counts from Mock 1.
+int mockNoAt(Exam e, int tier, int n) => n - mockYearStart(e, tier, n) + 1;
+int mockNo(Exam e, MockItem m) => mockNoAt(e, m.tier, m.n);
+
+/// "2028 " in a full test name once the exam has more than one year's series (Mock 1 exists in each); else ''.
+String mockYearTagAt(Exam e, int tier, int n) => e.mockYears.length > 1 ? '${mockYearOf(e, MockItem(n, tier))} ' : '';
+String mockYearTag(Exam e, MockItem m) => mockYearTagAt(e, m.tier, m.n);
+
+/// The first mocks of every year's series are free.
+bool isFreeMock(Exam e, MockItem m) => mockNo(e, m) <= freeMocks(e, m);
 
 /// The year tabs of a list of mocks, newest series first.
 List<String> mockYearsIn(Exam e, Iterable<MockItem> list) {
