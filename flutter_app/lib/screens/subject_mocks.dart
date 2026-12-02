@@ -39,6 +39,27 @@ const tier2Choices = [
 /// Section choices for one tier: Tier 2 has its own five; Paper II / III (Statistics, AAO) have none.
 List<(String, String, IconData, Color)> subjectChoicesFor(Exam e, int tier) => tier == 2 && e.tier2 ? tier2Choices : (tier == 1 ? subjectChoices(e) : const []);
 
+/// TSSC-MOCKYEARS-V1: the year tabs of a mock list, each with its number of mocks (as on the PYQ list, without "All years").
+class MockYearChips extends StatelessWidget {
+  final Exam exam;
+  final List<MockItem> mocks;
+  final List<String> years;
+  final String picked;
+  final void Function(String) onPick;
+  const MockYearChips({super.key, required this.exam, required this.mocks, required this.years, required this.picked, required this.onPick});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: SizedBox(
+          height: 46,
+          child: ListView(scrollDirection: Axis.horizontal, children: [
+            for (final y in years) SoftChip('$y (${mocks.where((m) => mockYearOf(exam, m) == y).length})', picked == y, exam.c1, () => onPick(y), icon: Icons.calendar_today_outlined),
+          ]),
+        ),
+      );
+}
+
 /// Subject-wise mocks: one subject section of each Tier 1 mock (website: mock-test-subject.html).
 class SubjectMocksScreen extends StatefulWidget {
   final User user;
@@ -55,7 +76,9 @@ class SubjectMocksScreen extends StatefulWidget {
   final VoidCallback? onFull;
   final int tier; // 1 or 2 (SSC CGL / CHSL Tier 2)
   final void Function(int)? onTier; // tier changed with the tabs on this screen
-  const SubjectMocksScreen({super.key, this.embedded = false, this.initialSubject = '', this.onFull, this.tier = 1, this.onTier, required this.user, required this.exam, required this.mocks, required this.hasPass, required this.paid, required this.attempted, required this.onReturn, required this.onBuy});
+  final String year; // TSSC-MOCKYEARS-V1: the year tab picked ('' = newest)
+  final void Function(String)? onYear;
+  const SubjectMocksScreen({super.key, this.embedded = false, this.initialSubject = '', this.onFull, this.tier = 1, this.onTier, this.year = '', this.onYear, required this.user, required this.exam, required this.mocks, required this.hasPass, required this.paid, required this.attempted, required this.onReturn, required this.onBuy});
 
   @override
   State<SubjectMocksScreen> createState() => _SubjectMocksScreenState();
@@ -63,6 +86,7 @@ class SubjectMocksScreen extends StatefulWidget {
 
 class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
   late int _tier = widget.exam.tier2 && widget.tier == 2 ? 2 : 1;
+  late String _year = widget.year;
   late String _subject = _subjects.any((s) => s.$1 == widget.initialSubject) ? widget.initialSubject : (_subjects.isEmpty ? '' : _subjects.first.$1); // TSSC-SM-APP-V1: no subjects, no crash
   late Set<String> _attempted = widget.attempted;
   Map<String, Map<String, dynamic>> _last = {};
@@ -165,7 +189,11 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
   @override
   Widget build(BuildContext context) {
     final exam = widget.exam;
-    final mocks = widget.mocks.where((m) => m.tier == _tier).toList();
+    final tierMocks = widget.mocks.where((m) => m.tier == _tier).toList();
+    // TSSC-MOCKYEARS-V1: one year's series at a time, the newest first
+    final years = mockYearsIn(exam, tierMocks);
+    final yr = mockYearPick(years, _year);
+    final mocks = yr.isEmpty ? tierMocks : tierMocks.where((m) => mockYearOf(exam, m) == yr).toList();
     final subj = _subjects.firstWhere((s) => s.$1 == _subject);
     final mins = mocks.isEmpty ? 15 : subjectMockMinutes(_minKey, _subject);
     final done = mocks.where(_done).length;
@@ -203,6 +231,17 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
             accent: exam.c1,
             onTap: (k) => k.isEmpty ? widget.onFull?.call() : setState(() => _subject = k),
           ),
+          if (years.isNotEmpty)
+            MockYearChips(
+              exam: exam,
+              mocks: tierMocks,
+              years: years,
+              picked: yr,
+              onPick: (y) {
+                setState(() => _year = y);
+                widget.onYear?.call(y);
+              },
+            ),
           if (mocks.isEmpty) const Padding(padding: EdgeInsets.all(30), child: Center(child: Text('Mocks are loading or not released yet.'))),
           for (var i = 0; i < mocks.length; i++) _row(mocks[i], i),
         ]);

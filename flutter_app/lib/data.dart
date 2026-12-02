@@ -49,6 +49,8 @@ class Exam {
   final String play; // Play product id of the pass ('' = made from the pass key)
   /// TSSC-UGHOLD-V1: until this time (ISO, catalog key "holdUntil") the paid mocks open only with Full Access.
   final String holdUntil;
+  /// TSSC-MOCKYEARS-V1: the mock series by year (catalog key "mockYears"), oldest first. Empty = no year tabs.
+  final List<MockYear> mockYears;
   bool get held {
     final t = DateTime.tryParse(holdUntil);
     return t != null && DateTime.now().isBefore(t);
@@ -88,7 +90,8 @@ class Exam {
       this.chExtra = const [],
       this.passName = '',
       this.play = '',
-      this.holdUntil = ''});
+      this.holdUntil = '',
+      this.mockYears = const []});
 
   /// One exam of catalog.json. Anything the file leaves out comes from [base] (the same exam built into this app) or the usual default.
   static Exam? fromJson(Map j, Exam? base) {
@@ -149,9 +152,55 @@ class Exam {
       passName: str('passName', b?.passName ?? ''),
       play: str('play', b?.play ?? ''),
       holdUntil: str('holdUntil', b?.holdUntil ?? ''),
+      mockYears: j['mockYears'] is List ? [for (final x in j['mockYears'] as List) if (x is Map && MockYear.fromJson(x) != null) MockYear.fromJson(x)!] : (b?.mockYears ?? const []),
     );
   }
 }
+
+/// TSSC-MOCKYEARS-V1: one year's mock series. catalog.json: {"y": "2027", "from": 1} = the series of 2027 starts at
+/// Mock 1 in every list; "tier1" / "tier2" / "paper2" / "paper3" give a different first mock number for that list.
+/// A mock belongs to the year whose first number is the highest one not above its own number, so next year's
+/// series is one more line in catalog.json (no app update) and the earlier series stays under its own year.
+class MockYear {
+  final String y;
+  final Map<String, int> from;
+  const MockYear(this.y, this.from);
+  /// First mock number of this year in a tier's list; null when the year has no series there.
+  int? start(int tier) => from[tierName(tier)] ?? from['from'];
+  static MockYear? fromJson(Map j) {
+    final y = '${j['y'] ?? ''}';
+    if (y.isEmpty) return null;
+    return MockYear(y, {for (final e in j.entries) if (e.value is num) '${e.key}': (e.value as num).toInt()});
+  }
+}
+
+/// The year tab a mock sits under ('' when the exam has no years set).
+String mockYearOf(Exam e, MockItem m) {
+  var best = '', bestFrom = -1;
+  for (final y in e.mockYears) {
+    final f = y.start(m.tier);
+    if (f != null && f <= m.n && f > bestFrom) {
+      best = y.y;
+      bestFrom = f;
+    }
+  }
+  if (best.isEmpty && e.mockYears.isNotEmpty) return e.mockYears.first.y;
+  return best;
+}
+
+/// The year tabs of a list of mocks, newest series first.
+List<String> mockYearsIn(Exam e, Iterable<MockItem> list) {
+  final first = <String, int>{};
+  for (final m in list) {
+    final y = mockYearOf(e, m);
+    if (y.isEmpty) continue;
+    if (!first.containsKey(y) || m.n < first[y]!) first[y] = m.n;
+  }
+  return first.keys.toList()..sort((a, b) => first[b]!.compareTo(first[a]!));
+}
+
+/// The year shown: the one picked if this list has it, else the newest. '' = no year tabs.
+String mockYearPick(List<String> years, String picked) => years.isEmpty ? '' : (years.contains(picked) ? picked : years.first);
 
 /// TSSC-SM-SECTEST-V1: one section test of a mock, picked by the questions' own subject names
 /// (website mock-test-subject.html SM_SUBJ_SETS). catalog.json: {"key", "name", "min", "match": [subjects]}.

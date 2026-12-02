@@ -1,10 +1,12 @@
 {
-  "v": 10,
+  "v": 11,
   "note": "The courses of the TrickySSC app. The app reads this file when it opens (trickyssc.com/flutter_app/catalog.json), so a course added here appears without an app update. Raise v with every change. The trickyssc-play Worker reads the same file.",
   "aic": {"on": true, "first": "2026-11-29T09:00:00+05:30", "lastRound": 8, "note": "SSC CGL Tier-2 All India Challenge Mock: on = show it; first = round 1 (Sunday 9 am IST), then every 7 days; lastRound 8 = Sun 17 Jan 2027 (0 = no end)."},
   "aicChsl": {"on": true, "first": "2026-11-28T09:00:00+05:30", "lastRound": 5, "note": "SSC CHSL Tier 1 All India Challenge Mock: every Saturday 9 am IST from first; lastRound 5 = 26 Dec 2026."},
+  "mockYearsNote": "TSSC-MOCKYEARS-V1 - year tabs on the mock lists (app and website). Each exam: mockYears = [{y, from}] oldest first; from = first mock number of that year's series (tier1 / tier2 / paper2 / paper3 give a different first number for that list). New series next year: add one line, e.g. {\"y\": \"2028\", \"from\": 61}; the earlier mocks stay under their own year.",
   "exams": [
     {
+      "mockYears": [{"y": "2026", "from": 1}],
       "k": "cgl", "id": "ssc-cgl", "name": "SSC CGL", "sub": "Graduate level", "icon": "🎯", "icon3d": "target",
       "pass": "ssc-cgl-mocks", "passName": "SSC CGL Mock Test Series", "play": "pass_ssc_cgl",
       "mocks": "110 mocks", "free": 4, "c1": "#EA580C", "c2": "#FDA047", "meta": "100 Qs · 60 min", "tier2": true,
@@ -15,6 +17,7 @@
       "chExtra": ["computer", "finance", "statistics"]
     },
     {
+      "mockYears": [{"y": "2026", "from": 1}],
       "k": "chsl", "id": "ssc-chsl", "name": "SSC CHSL", "sub": "10+2 level", "icon": "📋", "icon3d": "clip",
       "pass": "ssc-chsl-mocks", "passName": "SSC CHSL Mock Test Series", "play": "pass_ssc_chsl",
       "mocks": "90 mocks", "free": 2, "c1": "#0369A1", "c2": "#38BDF8", "meta": "100 Qs · 60 min", "tier2": true,
@@ -25,6 +28,7 @@
       "chExtra": ["computer"]
     },
     {
+      "mockYears": [{"y": "2027", "from": 1}],
       "k": "mts", "id": "ssc-mts", "name": "SSC MTS", "sub": "10th level", "icon": "📝", "icon3d": "pencil",
       "pass": "ssc-mts-mocks", "passName": "SSC MTS Mock Test Series", "play": "pass_ssc_mts",
       "mocks": "60 mocks", "free": 2, "c1": "#047857", "c2": "#34D399", "meta": "90 Qs · 90 min", "tier2": false,
@@ -37,6 +41,7 @@
       "pyqPages": ["ssc-mts.html"], "pyqFs": false
     },
     {
+      "mockYears": [{"y": "2027", "from": 1}],
       "k": "gd", "id": "ssc-gd", "name": "SSC GD", "sub": "Constable", "icon": "🛡️", "icon3d": "shield",
       "pass": "ssc-gd-mocks", "passName": "SSC GD Constable Mock Test Series", "play": "pass_ssc_gd",
       "mocks": "60 mocks", "free": 2, "c1": "#0F766E", "c2": "#2DD4BF", "meta": "80 Qs · 60 min", "tier2": false,
@@ -46,6 +51,7 @@
       "pyqPages": ["app-ssc-gd-pyq.html"]
     },
     {
+      "mockYears": [{"y": "2026-27", "from": 1}],
       "k": "ntpc", "id": "rrb-ntpc", "name": "RRB NTPC", "sub": "Railway · Graduate", "icon": "🚆", "icon3d": "train",
       "pass": "rrb-ntpc-mocks", "passName": "RRB NTPC Mock Test Series", "play": "pass_rrb_ntpc",
       "mocks": "60 mocks", "free": 3, "c1": "#1E3FAE", "c2": "#60A5FA", "meta": "100 Qs · 90 min", "tier2": false,
@@ -56,6 +62,7 @@
       "pyqPages": ["app-rrb-ntpc-pyq.html"]
     },
     {
+      "mockYears": [{"y": "2026-27", "from": 1}],
       "k": "ntpcug", "id": "rrb-ntpc-ug", "name": "RRB NTPC UG", "sub": "Railway · 12th level", "icon": "🚆", "icon3d": "train",
       "pass": "rrb-ntpc-ug-mocks", "passName": "RRB NTPC UG Mock Test Series", "play": "pass_rrb_ntpc_ug",
       "mocks": "60 mocks", "free": 3, "c1": "#6D28D9", "c2": "#A78BFA", "meta": "100 Qs · 90 min", "tier2": false,
@@ -66,6 +73,7 @@
       "pyqFs": true, "pyqPages": []
     },
     {
+      "mockYears": [{"y": "2026-27", "from": 1}],
       "k": "sm", "id": "rrb-sm", "name": "RRB Station Master", "sub": "Railway · Graduate", "icon": "🚉", "icon3d": "train",
       "pass": "rrb-sm-mocks", "passName": "RRB Station Master Mock Test Series", "play": "pass_rrb_sm",
       "mocks": "100 mocks", "free": 3, "c1": "#0E7490", "c2": "#22D3EE", "meta": "100 Qs · 120 min", "tier2": false,

@@ -55,6 +55,7 @@ class _AppShellState extends State<AppShell> {
   }
   int _tier = 1;
   String _mockSub = ''; // Mocks tab: the subject picked ('' = full mocks)
+  String _mockYear = ''; // Mocks tab: the year picked ('' = the newest series) TSSC-MOCKYEARS-V1
   String _name = 'Student';
   Set<String> _owned = <String>{};
   Set<String> _attempted = <String>{};
@@ -511,6 +512,8 @@ class _AppShellState extends State<AppShell> {
               initialSubject: _mockSub,
               tier: _tier,
               onTier: (t) => setState(() => _tier = t),
+              year: _mockYear,
+              onYear: (y) => setState(() => _mockYear = y),
               onFull: () => setState(() => _mockSub = ''),
               user: widget.user,
               exam: exam,
@@ -531,6 +534,8 @@ class _AppShellState extends State<AppShell> {
             hasPass: _hasPass,
             price: _owned.isNotEmpty ? null : _price, // paid students see only the Full Access upgrade
             tier: _tier,
+            year: _mockYear,
+            onYear: (y) => setState(() => _mockYear = y),
             attempted: _attempted,
             isOpen: _open,
             resuming: _resuming,
@@ -1066,6 +1071,8 @@ class _MocksTab extends StatelessWidget {
   final bool hasPass;
   final int? price;
   final int tier;
+  final String year; // TSSC-MOCKYEARS-V1: the year tab picked ('' = newest)
+  final void Function(String) onYear;
   final Set<String> attempted;
   final bool Function(MockItem) isOpen;
   final bool Function(MockItem) resuming;
@@ -1090,6 +1097,8 @@ class _MocksTab extends StatelessWidget {
     required this.hasPass,
     required this.price,
     required this.tier,
+    required this.year,
+    required this.onYear,
     required this.attempted,
     required this.isOpen,
     required this.resuming,
@@ -1106,7 +1115,11 @@ class _MocksTab extends StatelessWidget {
     }
     final all = mocks;
     if (all == null) return const Center(child: CircularProgressIndicator());
-    final list = all.where((m) => m.tier == tier).toList();
+    final tierList = all.where((m) => m.tier == tier).toList();
+    // TSSC-MOCKYEARS-V1: one year's series at a time (no "All years"); the newest opens first
+    final years = mockYearsIn(exam, tierList);
+    final yr = mockYearPick(years, year);
+    final list = yr.isEmpty ? tierList : tierList.where((m) => mockYearOf(exam, m) == yr).toList();
     final open = list.where(isOpen).length;
     final rows = <Widget>[];
     var offered = hasPass;
@@ -1168,6 +1181,7 @@ class _MocksTab extends StatelessWidget {
             if (k.isNotEmpty) onSubject(k);
           },
         ),
+      if (years.isNotEmpty) MockYearChips(exam: exam, mocks: tierList, years: years, picked: yr, onPick: onYear),
     ];
     if (list.isEmpty) {
       return ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 14), children: [
