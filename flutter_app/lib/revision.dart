@@ -23,12 +23,38 @@ String revKey(String paperId, int q) {
 class RevState {
   final Map<String, int> saved = {};
   final Map<String, int> cleared = {};
+
+  /// TSSC-PRACSAVE-V1: what a question saved inside a chapter test is (users/{uid}.rev.x[key] = {id, s, ch, n, q, g}).
+  final Map<String, Map<String, dynamic>> extra = {};
+}
+
+/// TSSC-PRACSAVE-V1: key of a question saved from View Solution in a chapter test ("d~<question id>").
+String chapterSaveKey(String docId) => 'd~${docId.replaceAll(RegExp(r'[^A-Za-z0-9_\-]'), '-')}';
+
+/// What My Revision needs to show such a question: its document id, subject, chapter, test name, number and exam group.
+Map<String, dynamic> chapterSaveMeta(Question q, ChapterInfo ch, int number) {
+  final id = '${q.raw['id'] ?? ''}';
+  final p = ch.chapterId.split('.').first;
+  const subj = {'quant': 'Maths', 'reason': 'Reasoning', 'eng': 'English', 'ga': 'GK', 'computer': 'Computer', 'statistics': 'Statistics', 'hindi': 'Hindi'};
+  var exam = 'ssc-cgl';
+  var tier = p == 'statistics' ? 'paper2' : (p == 'fineco' ? 'paper3' : (p == 'computer' ? 'tier2' : 'tier1'));
+  if (ch.pyq) {
+    final m = RegExp(r'^((?:ssc|rrb)-[a-z\-]+)_').firstMatch(id);
+    if (m != null) exam = m[1]!;
+    if (p != 'statistics' && p != 'fineco') tier = RegExp(r'tier[-_]?2', caseSensitive: false).hasMatch(id) ? 'tier2' : 'tier1';
+  }
+  final src = '${q.raw['_src'] ?? ''}';
+  final name = src.isNotEmpty ? src : '${ch.chapterName} · Level ${ch.level} · Test ${ch.testNum}';
+  final srcQ = int.tryParse('${q.raw['_srcQ'] ?? ''}') ?? 0;
+  String cut(String v, int n) => v.length > n ? v.substring(0, n) : v;
+  return {'id': id, 's': subj[p] ?? 'Other', 'ch': cut(ch.chapterName, 80), 'n': cut(name, 90), 'q': srcQ > 0 ? srcQ : number, 'g': '$exam|$tier'};
 }
 
 /// The student's saved / cleared questions, read once and kept while the app is open.
 class RevStore {
   static String _uid = '';
   static RevState? _st;
+  static final Map<String, Map<String, dynamic>> _keep = {}; // chapter-test questions un-saved while the app is open
 
   /// Goes up whenever a question is saved, un-saved or cleared, so open screens can rebuild.
   static final ValueNotifier<int> tick = ValueNotifier<int>(0);
@@ -47,6 +73,12 @@ class RevStore {
 
       fill(rev['s'], st.saved);
       fill(rev['c'], st.cleared);
+      final x = rev['x'];
+      if (x is Map) {
+        x.forEach((k, v) {
+          if (v is Map) st.extra['$k'] = {for (final e in v.entries) '${e.key}': e.value};
+        });
+      }
     }
     _uid = uid;
     _st = st;
@@ -57,19 +89,30 @@ class RevStore {
   static bool isSaved(String key) => _st?.saved.containsKey(key) ?? false;
 
   /// Saves or un-saves one question. Returns false (and changes nothing) when it could not be written.
-  static Future<bool> setSaved(String uid, String key, bool on) async {
+  /// [meta] is given when the question is saved from a chapter test (see [chapterSaveMeta]).
+  static Future<bool> setSaved(String uid, String key, bool on, {Map<String, dynamic>? meta}) async {
     try {
       final st = await load(uid);
       final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+      final m = meta ?? st.extra[key] ?? _keep[key];
       await _doc(uid).set({
         'rev': {
-          's': {key: on ? now : FieldValue.delete()}
+          's': {key: on ? now : FieldValue.delete()},
+          if (m != null) 'x': {key: on ? m : FieldValue.delete()}
         }
       }, SetOptions(merge: true)).timeout(const Duration(seconds: 12));
       if (on) {
         st.saved[key] = now;
       } else {
         st.saved.remove(key);
+      }
+      if (m != null) {
+        _keep[key] = m;
+        if (on) {
+          st.extra[key] = m;
+        } else {
+          st.extra.remove(key);
+        }
       }
       tick.value++;
       return true;
@@ -112,7 +155,8 @@ class RevItem {
   final String chapter; // chapter name, '' when the question has no chapter tag
   final String test; // name of the test it came from
   final String answer; // what the student marked then ('' = skipped)
-  RevItem(this.key, this.paperId, this.q, this.r, this.ts, this.subject, this.chapter, this.test, this.answer);
+  final String docId; // TSSC-PRACSAVE-V1: set for a question saved in a chapter test — it is read by its own id
+  RevItem(this.key, this.paperId, this.q, this.r, this.ts, this.subject, this.chapter, this.test, this.answer, [this.docId = '']);
 }
 
 class RevData {
@@ -141,7 +185,9 @@ String attPaperId(Att a) {
 
 /// The three lists from the student's attempts (newest first) of one exam. The latest attempt of a question
 /// decides where it is; a question answered correctly in a practice mock after that is cleared.
-RevData buildRev(List<Att> attempts, RevState st) {
+/// [group] is "<exam id>|<tier>": questions saved inside chapter tests are listed under their own group, and
+/// those of Tier 1 chapters under every Tier 1 exam (as chapter tests are on the dashboard).
+RevData buildRev(List<Att> attempts, RevState st, [String group = '']) {
   final seen = <String, RevItem>{};
   final official = chapterNames.isNotEmpty;
   for (final a in attempts) {
@@ -168,7 +214,20 @@ RevData buildRev(List<Att> attempts, RevState st) {
   final wrong = [for (final i in seen.values) if (i.r == 'w' && open(i)) i];
   final skipped = [for (final i in seen.values) if (i.r == 'k' && open(i)) i];
   final savedKeys = st.saved.keys.toList()..sort((x, y) => (st.saved[y] ?? 0).compareTo(st.saved[x] ?? 0));
-  final saved = [for (final k in savedKeys) if (seen[k] != null) seen[k]!];
+  RevItem? extra(String k) {
+    final m = st.extra[k];
+    if (m == null || group.isEmpty) return null;
+    final id = '${m['id'] ?? ''}', g = '${m['g'] ?? ''}';
+    if (id.isEmpty || !(g == group || (g.endsWith('|tier1') && group.endsWith('|tier1')))) return null;
+    final sub = '${m['s'] ?? ''}';
+    return RevItem(k, '', int.tryParse('${m['q'] ?? ''}') ?? 0, '', st.saved[k] ?? 0, revSubjects.contains(sub) ? sub : 'Other', '${m['ch'] ?? ''}', '${m['n'] ?? 'Chapter test'}', '', id);
+  }
+
+  final saved = <RevItem>[];
+  for (final k in savedKeys) {
+    final i = seen[k] ?? extra(k);
+    if (i != null) saved.add(i);
+  }
   return RevData(wrong, skipped, saved);
 }
 
@@ -177,10 +236,23 @@ final _qMem = <String, Question>{};
 /// The questions of [items], read a few at a time (not whole papers) and kept while the app is open.
 Future<Map<String, Question>> loadRevQuestions(List<RevItem> items) async {
   final need = <String, List<RevItem>>{};
+  final byId = <RevItem>[];
   for (final i in items) {
-    if (!_qMem.containsKey(i.key)) (need[i.paperId] ??= []).add(i);
+    if (_qMem.containsKey(i.key)) continue;
+    if (i.docId.isNotEmpty) {
+      byId.add(i);
+    } else {
+      (need[i.paperId] ??= []).add(i);
+    }
   }
   await Future.wait([
+    for (final i in byId)
+      () async {
+        try {
+          final d = await FirebaseFirestore.instance.collection('questions').doc(i.docId).get();
+          if (d.exists) _qMem[i.key] = Question({'id': d.id, ...d.data()!});
+        } catch (_) {}
+      }(),
     for (final e in need.entries)
       () async {
         final got = await fetchQuestionsByNum(e.key, [for (final i in e.value) i.q]);

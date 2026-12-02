@@ -83,7 +83,7 @@ class _RevisionPageState extends State<RevisionPage> {
     }
   }
 
-  RevData get _data => buildRev(widget.attempts, _st!);
+  RevData get _data => buildRev(widget.attempts, _st!, '${widget.exam.id}|${widget.tier}');
 
   List<RevItem> _filtered(List<RevItem> l) => [
         for (final i in l)

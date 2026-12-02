@@ -7,6 +7,7 @@ import '../ui/nav.dart';
 import '../aic.dart';
 import '../aic_io.dart';
 import '../data.dart';
+import '../revision.dart';
 import '../screens/aic_screens.dart';
 import 'engine.dart';
 import 'render.dart';
@@ -359,6 +360,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
     pr.visited.add(pr.current);
     WidgetsBinding.instance.addObserver(this);
     _start();
+    if (_practice) _loadSaved(); // TSSC-PRACSAVE-V1
   }
 
   @override
@@ -447,6 +449,61 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
     _persist();
   }
 
+  // TSSC-PRACSAVE-V1 (2026-12-02): "Save for revision" under the solution in practice, when the answer is wrong or
+  // not marked. The question goes to My Revision › Saved (same place as the website: users/{uid}.rev.s and rev.x).
+  bool _saveBusy = false;
+
+  void _loadSaved() {
+    RevStore.load(widget.user.uid).then<void>((_) {
+      if (mounted) setState(() {});
+    }).catchError((_) {});
+  }
+
+  Future<void> _toggleSave() async {
+    final ch = p.chapter;
+    final id = '${q.raw['id'] ?? ''}';
+    if (ch == null || id.isEmpty || _saveBusy) return;
+    final key = chapterSaveKey(id);
+    final on = !RevStore.isSaved(key);
+    setState(() => _saveBusy = true);
+    final ok = await RevStore.setSaved(widget.user.uid, key, on, meta: chapterSaveMeta(q, ch, pr.current + 1));
+    if (!mounted) return;
+    setState(() => _saveBusy = false);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        duration: const Duration(seconds: 2),
+        content: Text(!ok ? 'Could not save just now. Check your internet and try again.' : (on ? 'Saved to My Revision (Dashboard › My Revision)' : 'Removed from Saved')),
+      ));
+  }
+
+  Widget _saveRow() {
+    final on = RevStore.isSaved(chapterSaveKey('${q.raw['id'] ?? ''}'));
+    const c = Color(0xFFC2410C);
+    return Align(
+      alignment: Alignment.centerRight,
+      child: Padding(
+        padding: const EdgeInsets.only(top: 10),
+        child: Material(
+          color: on ? c : Colors.white,
+          shape: const StadiumBorder(side: BorderSide(color: c, width: 1.5)),
+          child: InkWell(
+            customBorder: const StadiumBorder(),
+            onTap: _saveBusy ? null : _toggleSave,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(on ? Icons.bookmark : Icons.bookmark_border, size: 18, color: on ? Colors.white : c),
+                const SizedBox(width: 5),
+                Text(on ? 'Saved' : 'Save for revision', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: on ? Colors.white : c)),
+              ]),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   /// null = normal look; otherwise the green (correct) or red (chosen, wrong) of a locked question
   Color? _lockColor(String k) {
     if (!_locked) return null;
@@ -512,6 +569,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
       if (q.concept.isNotEmpty) _solPanel('Concept', Icons.psychology_outlined, const Color(0xFF7C3AED), q.concept),
       if (q.explanation.isEmpty && q.solutionImage.isEmpty && q.trick.isEmpty && q.concept.isEmpty)
         const Padding(padding: EdgeInsets.only(top: 8), child: Text('A written solution is not available for this question.', style: TextStyle(fontSize: 13, color: softMuted, fontWeight: FontWeight.w600))),
+      if (st != 'right' && '${q.raw['id'] ?? ''}'.isNotEmpty) _saveRow(), // TSSC-PRACSAVE-V1
       const SizedBox(height: 4),
     ];
   }
