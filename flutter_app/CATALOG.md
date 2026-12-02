@@ -1,7 +1,7 @@
 # Adding a course to the app without an app update (TSSC-OPENCAT-V1)
 
 The app reads `flutter_app/catalog.json` every time it opens. A course added there appears on its own.
-Raise `"v"` by 1 with every change. Give a course that uses `papers`, `group` or `hide` `"minApp": "2.0.161"`,
+Raise `"v"` by 1 with every change. Give a course that uses `papers`, `group` or `hide` `"minApp": "2.0.162"`,
 so older app versions do not show it half-working.
 
 ## 1. The course entry (inside `"exams"`)
