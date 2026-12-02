@@ -25,7 +25,6 @@ import '../app_update.dart';
 import '../profile.dart' show appVersion;
 import '../ui/icons3d.dart';
 import '../ui/soft.dart';
-import '../ui/sect_note.dart';
 import '../ui/soft_list.dart';
 import '../ui/nav.dart';
 import '../test/test_screen.dart';
@@ -820,7 +819,7 @@ class _HomeTab extends StatelessWidget {
     ];
     // TSSC-TABLET-V1: the six tiles, laid out 2 per row on phones and 3 per row on wide screens
     final tiles = <Widget>[
-          _Tile('target', 'Mock tests', mocksSub, const Color(0xFF1552C4), onMocks, details: dMocks, glyph: Icons.track_changes_rounded, g1: const Color(0xFF2F7BEA), g2: const Color(0xFF1552C4), tag: hasPass ? const SoftTag('PREMIUM', Color(0xFF6B4A00), Color(0xFFFDE68A)) : SoftTag('${exam.free} FREE', const Color(0xFF0B5E3F), const Color(0xFFC9F5DC))),
+          _Tile('target', 'Full Mock tests', mocksSub, const Color(0xFF1552C4), onMocks, details: dMocks, glyph: Icons.track_changes_rounded, g1: const Color(0xFF2F7BEA), g2: const Color(0xFF1552C4), tag: hasPass ? const SoftTag('PREMIUM', Color(0xFF6B4A00), Color(0xFFFDE68A)) : SoftTag('${exam.free} FREE', const Color(0xFF0B5E3F), const Color(0xFFC9F5DC))),
           _Tile('paper', 'PYQs', 'Real exam papers', const Color(0xFF5B2BD1), onPyq, details: dPyq, glyph: Icons.description_outlined, g1: const Color(0xFF8B5CF6), g2: const Color(0xFF5B2BD1), tag: const SoftTag('FREE', Color(0xFF0B5E3F), Color(0xFFC9F5DC))),
           _Tile('book', 'Chapter tests', '2 levels', const Color(0xFFD2560A), onChapters, details: dChap, glyph: Icons.layers_outlined, g1: const Color(0xFFF58A1F), g2: const Color(0xFFD2560A), tag: const SoftTag('FREE', Color(0xFF0B5E3F), Color(0xFFC9F5DC))),
           _Tile('folder', 'Chapter PYQs', 'Real questions', const Color(0xFF0B7A55), onChapterPyq, details: dChapPyq, glyph: Icons.menu_book_rounded, g1: const Color(0xFF19A974), g2: const Color(0xFF0B7A55), tag: const SoftTag('FREE', Color(0xFF0B5E3F), Color(0xFFC9F5DC))),
@@ -1172,19 +1171,8 @@ class _MocksTab extends StatelessWidget {
         }),
       if (tier == 2 && top2 != null) top2!,
       if (tier != 2 && top1 != null) top1!,
-      // subject-wise mocks: Tier 1 and Tier 2 (CGL Paper II / III stay full papers only)
-      if (list.isNotEmpty && subjectChoicesFor(exam, tier).isNotEmpty)
-        SubjectTiles(
-          items: [('', 'Full Mock'), for (final s in subjectChoicesFor(exam, tier)) (s.$1, s.$2)],
-          selected: '',
-          accent: exam.c1,
-          onTap: (k) {
-            if (k.isNotEmpty) onSubject(k);
-          },
-        ),
+      // 2026-12-02: the Mocks tab lists full mocks only; subject (section) mocks open from the Home tile
       if (years.isNotEmpty) MockYearChips(exam: exam, mocks: tierList, years: years, picked: yr, onPick: onYear),
-      // TSSC-SECTNOTE-V3: the same short reminder on the full mock list (where the subject tiles are)
-      if (list.isNotEmpty && subjectChoicesFor(exam, tier).isNotEmpty) const SectMini(full: true),
     ];
     if (list.isEmpty) {
       return ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 14), children: [
