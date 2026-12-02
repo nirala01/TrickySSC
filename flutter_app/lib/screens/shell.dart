@@ -25,6 +25,7 @@ import '../app_update.dart';
 import '../profile.dart' show appVersion;
 import '../ui/icons3d.dart';
 import '../ui/soft.dart';
+import '../ui/sect_note.dart';
 import '../ui/soft_list.dart';
 import '../ui/nav.dart';
 import '../test/test_screen.dart';
@@ -1182,6 +1183,8 @@ class _MocksTab extends StatelessWidget {
           },
         ),
       if (years.isNotEmpty) MockYearChips(exam: exam, mocks: tierList, years: years, picked: yr, onPick: onYear),
+      // TSSC-SECTNOTE-V3: the same short reminder on the full mock list (where the subject tiles are)
+      if (list.isNotEmpty && subjectChoicesFor(exam, tier).isNotEmpty) const SectMini(full: true),
     ];
     if (list.isEmpty) {
       return ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 14), children: [

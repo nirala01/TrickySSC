@@ -68,8 +68,10 @@ class _SectNoteState extends State<SectNote> with SingleTickerProviderStateMixin
 /// TSSC-SECTNOTE-V3 (2026-12-02): the short one-line reminder right above the section test cards,
 /// so it is still in view after the big note has scrolled away.
 class SectMini extends StatelessWidget {
-  const SectMini({super.key, this.margin = const EdgeInsets.only(bottom: 10)});
+  const SectMini({super.key, this.margin = const EdgeInsets.only(bottom: 10), this.full = false});
   final EdgeInsetsGeometry margin;
+  /// On the full mock list: says the subject tiles above are these same mocks.
+  final bool full;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -83,13 +85,13 @@ class SectMini extends StatelessWidget {
         child: FittedBox(
           fit: BoxFit.scaleDown,
           alignment: Alignment.centerLeft,
-          child: Row(mainAxisSize: MainAxisSize.min, children: const [
-            Icon(Icons.content_cut_rounded, size: 16, color: Color(0xFFB45309)),
-            SizedBox(width: 6),
-            Text.rich(TextSpan(style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF7C2D12)), children: [
-              TextSpan(text: 'Same full mock, '),
-              TextSpan(text: 'sliced by section', style: TextStyle(fontWeight: FontWeight.w900, color: Color(0xFFC2410C))),
-              TextSpan(text: ' · not new questions'),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            const Icon(Icons.content_cut_rounded, size: 16, color: Color(0xFFB45309)),
+            const SizedBox(width: 6),
+            Text.rich(TextSpan(style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF7C2D12)), children: [
+              TextSpan(text: full ? 'Subject mocks = ' : 'Same full mock, '),
+              TextSpan(text: full ? 'these same mocks, sliced' : 'sliced by section', style: const TextStyle(fontWeight: FontWeight.w900, color: Color(0xFFC2410C))),
+              const TextSpan(text: ' · not new questions'),
             ])),
           ]),
         ),
