@@ -89,9 +89,9 @@ class SectMini extends StatelessWidget {
             const Icon(Icons.content_cut_rounded, size: 16, color: Color(0xFFB45309)),
             const SizedBox(width: 6),
             Text.rich(TextSpan(style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF7C2D12)), children: [
-              TextSpan(text: full ? 'Subject mocks = ' : 'Same full mock, '),
-              TextSpan(text: full ? 'these same mocks, sliced' : 'sliced by section', style: const TextStyle(fontWeight: FontWeight.w900, color: Color(0xFFC2410C))),
-              const TextSpan(text: ' · not new questions'),
+              TextSpan(text: full ? 'Sectional mocks = ' : 'Same full mock, '),
+              TextSpan(text: full ? 'these same full mocks' : 'sliced by section', style: const TextStyle(fontWeight: FontWeight.w900, color: Color(0xFFC2410C))),
+              TextSpan(text: full ? ', split subject-wise' : ' · not new questions'),
             ])),
           ]),
         ),
