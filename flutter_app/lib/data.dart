@@ -51,6 +51,29 @@ class Exam {
   final String holdUntil;
   /// TSSC-MOCKYEARS-V1: the mock series by year (catalog key "mockYears"), oldest first. Empty = no year tabs.
   final List<MockYear> mockYears;
+  /// TSSC-OPENCAT-V1: the exam's own papers (catalog key "papers"), for a pattern this app has no built-in rule
+  /// for: each paper has its own mock list, marking and clock. Empty = Tier 1 / Tier 2 as before.
+  final List<PaperDef> papers;
+  /// TSSC-OPENCAT-V1: courses with the same group (catalog key "group") sit behind one card on the course list.
+  final String group;
+  /// TSSC-OPENCAT-V1: Home cards this course does not have (catalog key "hide"): pyq, chapters, chapterPyq, subjects, ca.
+  final List<String> hide;
+  bool shows(String tile) => !hide.contains(tile);
+  /// The paper a mock tier number stands for (tiers above 10 are the exam's own papers); null for Tier 1 / 2 / Paper II / III.
+  PaperDef? paper(int tier) => tier > 10 && tier - 11 < papers.length ? papers[tier - 11] : null;
+  /// The paper a mock / previous-year paper id belongs to: its tag is one part of the id (nda_maths_mock3_en).
+  PaperDef? paperOfId(String id) {
+    for (final p in papers) {
+      if (id.contains('_${p.tag}_')) return p;
+    }
+    return null;
+  }
+  int tierOfTag(String tag) {
+    for (var i = 0; i < papers.length; i++) {
+      if (papers[i].tag == tag) return 11 + i;
+    }
+    return 0;
+  }
   bool get held {
     final t = DateTime.tryParse(holdUntil);
     return t != null && DateTime.now().isBefore(t);
@@ -91,7 +114,10 @@ class Exam {
       this.passName = '',
       this.play = '',
       this.holdUntil = '',
-      this.mockYears = const []});
+      this.mockYears = const [],
+      this.papers = const [],
+      this.group = '',
+      this.hide = const []});
 
   /// One exam of catalog.json. Anything the file leaves out comes from [base] (the same exam built into this app) or the usual default.
   static Exam? fromJson(Map j, Exam? base) {
@@ -153,7 +179,65 @@ class Exam {
       play: str('play', b?.play ?? ''),
       holdUntil: str('holdUntil', b?.holdUntil ?? ''),
       mockYears: j['mockYears'] is List ? [for (final x in j['mockYears'] as List) if (x is Map && MockYear.fromJson(x) != null) MockYear.fromJson(x)!] : (b?.mockYears ?? const []),
+      papers: j['papers'] is List ? [for (final x in j['papers'] as List) if (x is Map && PaperDef.fromJson(x) != null) PaperDef.fromJson(x)!] : (b?.papers ?? const []),
+      group: str('group', b?.group ?? (id.startsWith('rrb-') ? 'rrb' : '')),
+      hide: strs('hide', b?.hide ?? const []),
     );
+  }
+}
+
+/// TSSC-OPENCAT-V1: one timed / separately marked part of a paper. catalog.json:
+/// {"name": "English", "match": ["English"], "min": 40, "pos": 1, "neg": 0.33}. A question belongs to the part
+/// whose "match" has its subject name, or whose "from".."to" question numbers hold it. "pos" / "neg" / "min"
+/// left out = the paper's own.
+class PartDef {
+  final String name;
+  final List<String> match; // subject names, lower case, '&' written as 'and'
+  final int from, to; // question numbers (0 = not used)
+  final int min; // minutes when the paper is timed part by part (0 = the paper's "min")
+  final double? pos, neg;
+  const PartDef(this.name, this.match, this.from, this.to, this.min, this.pos, this.neg);
+  bool has(String subjectRaw, int qNum) => (from > 0 && qNum >= from && qNum <= to) || (match.isNotEmpty && match.contains(SecTest.norm(subjectRaw)));
+  static PartDef? fromJson(Map j) {
+    final name = '${j['name'] ?? ''}';
+    if (name.isEmpty) return null;
+    int whole(String k) => j[k] is num ? (j[k] as num).toInt() : 0;
+    double? dec(String k) => j[k] is num ? (j[k] as num).toDouble() : null;
+    final match = j['match'] is List ? [for (final x in j['match'] as List) SecTest.norm('$x')] : [SecTest.norm(name)];
+    return PartDef(name, match, whole('from'), whole('to'), whole('min'), dec('pos'), dec('neg'));
+  }
+}
+
+/// TSSC-OPENCAT-V1: one paper of an exam whose pattern is written in catalog.json instead of in the app.
+/// {"tag": "maths", "name": "Maths", "sub": "Paper I · Mathematics", "qs": 120, "min": 150, "pos": 2.5,
+///  "neg": 0.83, "free": 2, "timing": "single", "parts": [...]}
+/// tag    = the part of the mock id that names the paper: <exam id>_<tag>_mock<N>_<en|hi>, and the mock's "tier" field.
+/// timing = single (one clock of "min" minutes for the whole paper) | parts (each part on its own clock, in order,
+///          no going back) | sections (every subject on its own clock of "min" minutes).
+class PaperDef {
+  final String tag, name, sub, timing;
+  final int qs, min, free;
+  final double pos, neg;
+  final List<PartDef> parts;
+  const PaperDef(this.tag, this.name, this.sub, this.timing, this.qs, this.min, this.free, this.pos, this.neg, this.parts);
+  /// "Maths " in a test name.
+  String get word => '$name ';
+  String get meta => [if (qs > 0) '$qs Qs', if (totalMin > 0) '$totalMin min'].join(' · ');
+  int get totalMin => timing == 'parts' && parts.isNotEmpty ? parts.fold(0, (a, p) => a + (p.min > 0 ? p.min : min)) : (timing == 'sections' ? 0 : min);
+  PartDef? partOf(String subjectRaw, int qNum) {
+    for (final p in parts) {
+      if (p.has(subjectRaw, qNum)) return p;
+    }
+    return null;
+  }
+  static PaperDef? fromJson(Map j) {
+    final tag = '${j['tag'] ?? ''}'.trim();
+    if (tag.isEmpty || !RegExp(r'^[a-z0-9]+$').hasMatch(tag)) return null;
+    int whole(String k, int d) => j[k] is num ? (j[k] as num).toInt() : d;
+    double dec(String k, double d) => j[k] is num ? (j[k] as num).toDouble() : d;
+    final t = '${j['timing'] ?? 'single'}';
+    return PaperDef(tag, '${j['name'] ?? tag}', '${j['sub'] ?? ''}', const ['single', 'parts', 'sections'].contains(t) ? t : 'single', whole('qs', 0), whole('min', 60),
+        whole('free', -1), dec('pos', 1), dec('neg', 0), j['parts'] is List ? [for (final x in j['parts'] as List) if (x is Map && PartDef.fromJson(x) != null) PartDef.fromJson(x)!] : const []);
   }
 }
 
@@ -168,7 +252,7 @@ class MockYear {
   final Map<String, int> from;
   const MockYear(this.y, this.from);
   /// First mock number of this year in a tier's list; null when the year has no series there.
-  int? start(int tier) => from[tierName(tier)] ?? from['from'];
+  int? start(int tier, [Exam? e]) => from[e?.paper(tier)?.tag ?? tierName(tier)] ?? from['from'];
   static MockYear? fromJson(Map j) {
     final y = '${j['y'] ?? ''}';
     if (y.isEmpty) return null;
@@ -180,7 +264,7 @@ class MockYear {
 String mockYearOf(Exam e, MockItem m) {
   var best = '', bestFrom = -1;
   for (final y in e.mockYears) {
-    final f = y.start(m.tier);
+    final f = y.start(m.tier, e);
     if (f != null && f <= m.n && f > bestFrom) {
       best = y.y;
       bestFrom = f;
@@ -194,7 +278,7 @@ String mockYearOf(Exam e, MockItem m) {
 int mockYearStart(Exam e, int tier, int n) {
   var best = 1, found = false;
   for (final y in e.mockYears) {
-    final f = y.start(tier);
+    final f = y.start(tier, e);
     if (f != null && f <= n && (!found || f > best)) {
       best = f;
       found = true;
@@ -294,6 +378,9 @@ const List<Exam> _builtIn = [
 /// on the website shows up without an app update.
 List<Exam> exams = List.of(_builtIn);
 
+/// TSSC-OPENCAT-V1: group key -> its card's words (name, sub, title), from catalog.json "groups".
+Map<String, Map<String, String>> examGroups = const {};
+
 /// Goes up each time [exams] is replaced, so open screens can rebuild.
 final ValueNotifier<int> catalogVersion = ValueNotifier(0);
 
@@ -337,6 +424,14 @@ class Catalog {
         if (e != null && !list.any((o) => o.k == e.k || o.pass == e.pass)) list.add(e);
       }
       if (list.isEmpty) return false;
+      // TSSC-OPENCAT-V1: the cards that hold a group of courses ("groups": {"defence": {"name", "sub", "title"}})
+      final g = <String, Map<String, String>>{};
+      if (j['groups'] is Map) {
+        for (final e in (j['groups'] as Map).entries) {
+          if (e.value is Map) g['${e.key}'] = {for (final x in (e.value as Map).entries) '${x.key}': '${x.value}'};
+        }
+      }
+      examGroups = g;
       aicApplyCatalog(j); // All India Challenge series ("aic", "aicChsl"): on / off, first day, last round
       _v = v;
       exams = list;
@@ -479,7 +574,11 @@ Future<List<MockItem>> loadMocks(Exam exam) async {
     if ('${m['tier'] ?? ''}' == 'aic' || doc.id.contains('_aic_')) continue; // All India Challenge papers are never in a mock list
     // CGL Tier II Paper II (Statistics, JSO) and Paper III (Finance & Economics, AAO): ssc-cgl_paper2_mock1_en …
     final t = '${m['tier'] ?? ''}';
-    final tier = (t == 'paper2' || doc.id.contains('_paper2_'))
+    // TSSC-OPENCAT-V1: a paper written in catalog.json ("papers"): its tag is the mock's tier, or a part of its id
+    final own = exam.tierOfTag(t) > 0 ? exam.tierOfTag(t) : exam.tierOfTag(exam.paperOfId(doc.id)?.tag ?? '');
+    final tier = own > 0
+        ? own
+        : (t == 'paper2' || doc.id.contains('_paper2_'))
         ? 3
         : (t == 'paper3' || doc.id.contains('_paper3_'))
             ? 4
@@ -539,14 +638,18 @@ Future<(Set<String>, Map<String, Map<String, dynamic>>)> loadAttemptInfo(String 
 }
 
 /// The mock id the website uses: ssc-cgl_tier1_mock5_en, rrb-ntpc_cbt1_mock5_hi …
-String mockBase(Exam exam, MockItem m) => '${exam.id}_${exam.tierTag.isNotEmpty ? exam.tierTag : tierName(m.tier)}_mock${m.n}';
+String mockBase(Exam exam, MockItem m) => '${exam.id}_${exam.paper(m.tier)?.tag ?? (exam.tierTag.isNotEmpty ? exam.tierTag : tierName(m.tier))}_mock${m.n}';
 
 /// Mock tiers: 1 = Tier 1, 2 = Tier 2, 3 = Tier II Paper II (Statistics), 4 = Tier II Paper III (Finance & Economics).
 String tierName(int t) => const {2: 'tier2', 3: 'paper2', 4: 'paper3'}[t] ?? 'tier1';
-String tierWord(int t) => const {2: 'Tier 2 ', 3: 'Statistics ', 4: 'AAO '}[t] ?? '';
+String tierWord(int t, [Exam? e]) => e?.paper(t)?.word ?? const {2: 'Tier 2 ', 3: 'Statistics ', 4: 'AAO '}[t] ?? '';
 
 /// Mocks 1..n of a list are free: the exam's number, and Mock 1 only for Paper II / Paper III (as on the website).
-int freeMocks(Exam e, MockItem m) => m.tier >= 3 ? 1 : e.free;
+int freeMocks(Exam e, MockItem m) {
+  final p = e.paper(m.tier);
+  if (p != null) return p.free >= 0 ? p.free : e.free;
+  return m.tier >= 3 ? 1 : e.free;
+}
 
 bool isAttempted(Set<String> ids, Exam exam, MockItem m) {
   final base = mockBase(exam, m);

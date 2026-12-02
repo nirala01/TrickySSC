@@ -144,7 +144,7 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text('${tierWord(m.tier)}Mock ${mockNo(exam, m)} · ${_label()}', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: exam.ink)),
+              Text('${tierWord(m.tier, exam)}Mock ${mockNo(exam, m)} · ${_label()}', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: exam.ink)),
               const SizedBox(height: 12),
               Row(children: [
                 for (final l in const [('en', 'English'), ('hi', 'हिंदी')]) ...[
@@ -173,8 +173,8 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
         mockId: '${full}__$_subject',
         lang: lang,
         paid: widget.paid,
-        title: '${exam.name} ${mockYearTag(exam, m)}${tierWord(m.tier)}Mock ${mockNo(exam, m)} · ${_label()}',
-        loader: () => loadPaper(full, lang, subject: _subject, title: '${exam.name} ${mockYearTag(exam, m)}${tierWord(m.tier)}Mock ${mockNo(exam, m)}'),
+        title: '${exam.name} ${mockYearTag(exam, m)}${tierWord(m.tier, exam)}Mock ${mockNo(exam, m)} · ${_label()}',
+        loader: () => loadPaper(full, lang, subject: _subject, title: '${exam.name} ${mockYearTag(exam, m)}${tierWord(m.tier, exam)}Mock ${mockNo(exam, m)}'),
       ),
     ));
     widget.onReturn();
@@ -267,7 +267,7 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
     final state = !open ? RowState.locked : (_isPaused(m) ? RowState.progress : (done ? RowState.done : RowState.todo));
     final mins = subjectMockMinutes(_minKey, _subject);
     final langs = [if (m.en) 'EN', if (m.hi) 'हिंदी'].join(', ');
-    final title = '${tierWord(m.tier)}Mock ${mockNo(exam, m).toString().padLeft(2, '0')} · ${_label()}';
+    final title = '${tierWord(m.tier, exam)}Mock ${mockNo(exam, m).toString().padLeft(2, '0')} · ${_label()}';
     return TestRow(
       tags: [if (free) const SoftTag.free() else const SoftTag.premium()],
       title: title,

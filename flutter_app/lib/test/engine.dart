@@ -133,6 +133,8 @@ class Rules {
   final bool paper; // CGL Tier II Paper II (Statistics) / Paper III (Finance & Economics): 100 Qs, +2 / −0.5, one 2-hour clock
   final bool aic; // an All India Challenge Mock (SSC CGL Tier 2 or SSC CHSL Tier 1)
   final bool aicParts; // the CGL Tier 2 one: Tier 2 marking, five separately timed parts (CHSL: four 15-minute parts)
+  /// TSSC-OPENCAT-V1: the paper's pattern when it is written in catalog.json ("papers"): marking and clock come from it.
+  final PaperDef? def;
   Rules(String mockId) : this._(mockId, examOfPaper(mockId));
   /// TSSC-REVISION-V1: a practice mock made from My Revision. [tier] is tier1 / tier2 / paper2 / paper3, so the
   /// marking is the one of that exam; nothing of it is saved as an attempt.
@@ -144,16 +146,30 @@ class Rules {
         tier2 = mockId.contains('_tier2_') || mockId.startsWith('ssc-cgl_aic_'),
         aic = mockId.contains('_aic_'),
         aicParts = mockId.startsWith('ssc-cgl_aic_') || (RegExp(r'^ssc-cgl_tier2_mock\d').hasMatch(mockId) && !mockId.contains('__')),   // from 22 Nov 2026 the regular CGL Tier 2 mocks too
-        paper = mockId.contains('_paper2_') || mockId.contains('_paper3_');
+        paper = mockId.contains('_paper2_') || mockId.contains('_paper3_'),
+        def = ex?.paperOfId(mockId);
 
   static String _n(double v) => v == v.roundToDouble() ? '${v.round()}' : ((v * 3 - 1).abs() < 1e-9 ? '1/3' : v.toStringAsFixed(2));
 
-  double get pos => tier2 ? 3 : (ex?.pos ?? 2);
-  double get negBase => tier2 ? 1 : (ex?.neg ?? 0.5);
-  double neg(Question q, int i) => !(ex?.negS2 ?? false) ? negBase : (q.qNumOr(i + 1) > ex!.split ? negBase : 0);
+  double get pos => def?.pos ?? (tier2 ? 3 : (ex?.pos ?? 2));
+  double get negBase => def?.neg ?? (tier2 ? 1 : (ex?.neg ?? 0.5));
+  /// Marks for a correct answer to this question (a catalog paper can mark its parts differently).
+  double posOf(Question q, int i) => def == null ? pos : (def!.partOf(q.subjectRaw, q.qNumOr(i + 1))?.pos ?? def!.pos);
+  double neg(Question q, int i) {
+    if (def != null) return def!.partOf(q.subjectRaw, q.qNumOr(i + 1))?.neg ?? def!.neg;
+    return !(ex?.negS2 ?? false) ? negBase : (q.qNumOr(i + 1) > ex!.split ? negBase : 0);
+  }
   int get unitSeconds => (ex?.unitMin ?? 15) * 60;
 
+  /// True when the parts of a catalog paper do not all carry the paper's own marks.
+  bool get mixedMarks => def != null && def!.parts.any((p) => (p.pos != null && p.pos != def!.pos) || (p.neg != null && p.neg != def!.neg));
+
   String markingLine() {
+    if (def != null) {
+      String one(double a, double b) => b > 0 ? '+${_n(a)} / −${_n(b)}' : '+${_n(a)}, no negative';
+      if (mixedMarks) return 'Marks per question: ${[for (final p in def!.parts) '${p.name} ${one(p.pos ?? def!.pos, p.neg ?? def!.neg)}'].join(' · ')}';
+      return negBase > 0 ? '+${_n(pos)} for a correct answer · −${_n(negBase)} for a wrong answer' : '+${_n(pos)} for a correct answer · no negative marking';
+    }
     if (tier2) return '+3 for a correct answer · −1 for a wrong answer';
     if (ex?.negS2 ?? false) return '+${_n(pos)} for a correct answer · −${_n(negBase)} in Session II only (no negative in Session I)';
     return '+${_n(pos)} for a correct answer · −${_n(negBase)} for a wrong answer';
@@ -163,6 +179,14 @@ class Rules {
     if (mockId.contains('__') && isPyqId(mockId)) return 'One subject section of the paper on its own clock. Submit when you are done or when time runs out.';
     if (mockId.contains('__')) return 'One subject section of the mock on its own clock. Submit when you are done or when time runs out.';
     if (mockId.startsWith('cw_') || mockId.startsWith('cwp_')) return 'One chapter test of 25 questions. Choose a 15-minute clock or untimed practice below. In untimed practice, View Solution shows the answer and solution at once.';
+    if (def != null) {
+      final d = def!;
+      if (d.timing == 'parts' && d.parts.isNotEmpty) {
+        return '${d.parts.length} separately timed parts, in order: ${[for (final p in d.parts) '${p.name} ${p.min > 0 ? p.min : d.min} min'].join(', ')}. You cannot go back to a finished part.';
+      }
+      if (d.timing == 'sections') return '$units sections of ${d.min} minutes each. When a section ends it is submitted and the next one opens.';
+      return 'One paper on a single ${d.min}-minute clock. Move freely between the parts.';
+    }
     if (paper) return 'One paper on a single 2-hour clock. Move freely between the parts.';
     if (aic && !aicParts) return 'New SSC CHSL 2026 timing. Four separately timed parts of 15 minutes each, in order: English, Reasoning, Maths, General Awareness. You cannot go back to a finished part.';
     if (aicParts) return 'New SSC CGL 2026 timing. Five separately timed parts, in order: Maths 30 min, Reasoning 30, English 40, General Awareness 20, Computer 15. You cannot go back to a finished part.';
@@ -514,7 +538,40 @@ Future<Paper> loadPaper(String mockId, String lang, {String? partD, String title
   if (sections.isEmpty) sections.add(Section('All Questions', 0, qs.length - 1));
 
   final units = <Unit>[];
-  if (rules.aicParts) {
+  final def = rules.def;
+  if (def != null) {
+    // TSSC-OPENCAT-V1: a paper whose pattern is written in catalog.json
+    if (def.parts.isNotEmpty) {
+      // sections are the paper's own parts (consecutive questions of one part), named as the catalog names them
+      sections.clear();
+      PartDef? prevPart;
+      var started = false;
+      for (var i = 0; i < qs.length; i++) {
+        final part = def.partOf(qs[i].subjectRaw, qs[i].qNumOr(i + 1));
+        if (!started || part != prevPart) {
+          if (sections.isNotEmpty) sections.last.to = i - 1;
+          sections.add(Section(part?.name ?? 'Part ${sections.length + 1}', i, qs.length - 1));
+          prevPart = part;
+          started = true;
+        }
+      }
+    }
+    if (def.timing == 'parts' && def.parts.isNotEmpty) {
+      for (var i = 0; i < sections.length; i++) {
+        var min = def.min;
+        for (final p in def.parts) {
+          if (p.name == sections[i].label && p.min > 0) min = p.min;
+        }
+        units.add(Unit('Part ${i + 1} · ${sections[i].label}', sections[i].from, sections[i].to, min * 60));
+      }
+    } else if (def.timing == 'sections') {
+      for (final s in sections) {
+        units.add(Unit(s.label, s.from, s.to, def.min * 60));
+      }
+    } else {
+      units.add(Unit('${def.name} paper', 0, qs.length - 1, def.min * 60));
+    }
+  } else if (rules.aicParts) {
     // CGL Tier 2 All India Challenge: every part on its own clock, in paper order, no going back
     const mins = {'Quant': 30, 'Reasoning': 30, 'English': 40, 'Gen. Awareness': 20, 'Computer': 15};
     for (var i = 0; i < sections.length; i++) {
@@ -795,7 +852,7 @@ Result scorePaper(Paper p, Progress pr) {
       s.skip++;
       continue;
     }
-    final v = a == q.correct ? rules.pos : -rules.neg(q, i);
+    final v = a == q.correct ? rules.posOf(q, i) : -rules.neg(q, i);
     if (a == q.correct) {
       correct++;
       s.correct++;
@@ -808,6 +865,12 @@ Result scorePaper(Paper p, Progress pr) {
   }
   var marks = _r1(mk);
   var maxMarks = p.questions.length * rules.pos;
+  if (rules.def != null) {
+    maxMarks = 0;
+    for (var i = 0; i < p.questions.length; i++) {
+      maxMarks += rules.posOf(p.questions[i], i);
+    }
+  }
   // SSC CGL Tier II Paper I (regular mocks, previous-year papers, All India Challenge): merit is on 390 marks,
   // the Computer module is qualifying only. Not for CHSL, Paper II / III or a single-subject section.
   double? compMarks, compMax;
@@ -915,7 +978,7 @@ Future<void> saveResult(User u, Exam exam, Paper p, Progress pr, Result r) async
     'skip': r.skip,
     'marks': r.marks,
     'percentage': r.pct,
-    if (r.merit) 'maxMarks': r.maxMarks,
+    if (r.merit || rules.def != null) 'maxMarks': r.maxMarks,
     ...r.meritFields,
     'subjectStats': subjectStats,
     'subjectMarks': subjectMarks,
@@ -923,7 +986,8 @@ Future<void> saveResult(User u, Exam exam, Paper p, Progress pr, Result r) async
     'timeUsed': r.timeUsed,
     'analyticsV': 1,
     'partD': p.partD,
-    if (rules.tier2 || rules.paper) 'tier': 'tier2', // the website files Paper II / III attempts under tier2 too
+    if (rules.def != null) 'tier': rules.def!.tag, // TSSC-OPENCAT-V1: a catalog paper is filed under its own tag
+    if (rules.def == null && (rules.tier2 || rules.paper)) 'tier': 'tier2', // the website files Paper II / III attempts under tier2 too
     if (rules.aic && !rules.tier2) 'tier': 'tier1', // CHSL Tier 1 All India Challenge
     if (p.aic != null) 'aic': p.aic!.toAttempt(), // All India Challenge: {round, live, resultAt}
     // one subject section on its own: a mock's, or a previous-year paper's (same fields as the website)

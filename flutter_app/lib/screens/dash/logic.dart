@@ -26,9 +26,25 @@ bool isMockAtt(Att a) => !isChapter(a) && (s(a['mockId']).isNotEmpty || a['type'
 bool isPaper23(Att a) => RegExp(r'_paper[23]_').hasMatch(s(a['paperId']) + s(a['mockId'])); // CGL Paper II / III: +2 / −0.5, not Tier 2 marking
 bool isTier2(Att a) => !isPaper23(a) && (a['tier'] == 'tier2' || RegExp(r'tier2|tier-2|tier_2', caseSensitive: false).hasMatch(s(a['paperId']) + s(a['mockId'])));
 
+/// TSSC-OPENCAT-V1: the catalog paper ("papers" in catalog.json) an attempt belongs to, if its exam has any.
+PaperDef? ownPaperOf(Att a) {
+  final x = examById(s(a['exam']));
+  if (x == null || x.papers.isEmpty) return null;
+  final t = s(a['tier']);
+  for (final p in x.papers) {
+    if (p.tag == t) return p;
+  }
+  return x.paperOfId(s(a['mockId'])) ?? x.paperOfId(s(a['paperId']));
+}
+
+/// The dashboard group a course opens on: its first catalog paper, else Tier 1.
+String firstGroup(Exam e) => e.papers.isEmpty ? '${e.id}|tier1' : '${e.id}|${e.papers.first.tag}';
+
 ({double pos, double neg}) posneg(Att a) {
   final e = s(a['exam']);
   final x = examById(e);
+  final own = ownPaperOf(a);
+  if (own != null) return (pos: own.pos, neg: own.neg);
   if (isTier2(a) && (x?.tier2 ?? true)) return (pos: 3.0, neg: 1.0);
   return x == null ? (pos: 2.0, neg: 0.5) : (pos: x.pos, neg: x.neg);
 }
@@ -66,7 +82,7 @@ String lbKeyOf(Att a) {
   return id.isEmpty ? '' : _strip(id);
 }
 
-String examTier(Att a) => '${s(a['exam']).isEmpty ? 'ssc-cgl' : a['exam']}|${isTier2(a) ? 'tier2' : 'tier1'}';
+String examTier(Att a) => '${s(a['exam']).isEmpty ? 'ssc-cgl' : a['exam']}|${ownPaperOf(a)?.tag ?? (isTier2(a) ? 'tier2' : 'tier1')}';
 
 String testName(Att a) {
   if (isChapter(a)) {
@@ -86,9 +102,10 @@ String testName(Att a) {
     if (m != null) {
       final e = examById(m.group(1)!);
       final ex = e?.name ?? _idWords(m.group(1)!);
-      final tier = (e?.tier2 ?? false) || m.group(3) != 'tier1' ? (tiers[m.group(3)] ?? '') : '';
+      final own = e?.paperOfId(id); // TSSC-OPENCAT-V1: a paper written in catalog.json names itself
+      final tier = own != null ? own.word : ((e?.tier2 ?? false) || m.group(3) != 'tier1' ? (tiers[m.group(3)] ?? '') : '');
       // TSSC-MOCKYEARS-V2: the number within its year's series, and the year once there is more than one series
-      final tn = const {'tier2': 2, 'paper2': 3, 'paper3': 4}[m.group(3)] ?? 1;
+      final tn = own != null ? e!.tierOfTag(own.tag) : (const {'tier2': 2, 'paper2': 3, 'paper3': 4}[m.group(3)] ?? 1);
       final sn = int.parse(m.group(4)!);
       final yt = e == null || m.group(2) != null ? '' : mockYearTagAt(e, tn, sn);
       return '$ex ${m.group(2) == null ? '' : '${m.group(2)} '}$yt${tier}Mock ${e == null ? sn : mockNoAt(e, tn, sn)}$sub';

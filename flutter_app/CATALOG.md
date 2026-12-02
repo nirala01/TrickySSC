@@ -1,0 +1,63 @@
+# Adding a course to the app without an app update (TSSC-OPENCAT-V1)
+
+The app reads `flutter_app/catalog.json` every time it opens. A course added there appears on its own.
+Raise `"v"` by 1 with every change. Give a course that uses `papers`, `group` or `hide` `"minApp": "2.0.161"`,
+so older app versions do not show it half-working.
+
+## 1. The course entry (inside `"exams"`)
+
+| key | meaning |
+|---|---|
+| `k` | short key, unique (`nda`) |
+| `id` | exam id: lower-case letters and hyphens only (`nda`). Every mock is saved with `exam` = this id |
+| `name`, `sub`, `icon`, `icon3d`, `c1`, `c2` | what the course card shows |
+| `pass`, `passName`, `play` | entitlement key, name in My orders, Play product id |
+| `mocks`, `free`, `meta` | "60 mocks", number of free mocks, "120 Qs · 150 min" |
+| `mockYears` | year tabs, e.g. `[{"y": "2027", "from": 1}]` |
+| `pyqPages` | PYQ list pages on trickyssc.com (`[]` = none) |
+| `subjects` | subject mocks offered (`[]` = none) |
+| `group` | courses with the same group sit behind one card (`"defence"`) |
+| `hide` | Home cards the course does not have: `pyq`, `chapters`, `chapterPyq`, `subjects`, `ca` |
+| `papers` | the course's own papers, see below |
+
+A course whose pattern is one of the built-in ones needs no `papers`:
+`timing` = `sections` (one clock per subject) / `sessions` (two halves) / `single` (one clock), with `pos`, `neg`, `unitMin`.
+
+## 2. Own papers (`"papers"`) - any pattern
+
+Each paper has its own mock list (a tab on the Mocks screen), marking and clock.
+
+```json
+"papers": [
+  {"tag": "maths", "name": "Maths", "sub": "Paper I · Mathematics", "qs": 120, "min": 150,
+   "pos": 2.5, "neg": 0.83, "free": 2, "timing": "single"},
+  {"tag": "gat", "name": "GAT", "sub": "Paper II · General Ability Test", "qs": 150, "min": 150,
+   "pos": 4, "neg": 1.33, "free": 2, "timing": "single",
+   "parts": [{"name": "English", "match": ["English"]},
+             {"name": "General Knowledge", "match": ["General Knowledge", "GK", "Physics", "Chemistry"]}]}
+]
+```
+
+| key | meaning |
+|---|---|
+| `tag` | lower-case letters / digits. The mock id is `<exam id>_<tag>_mock<N>_<en or hi>` and the mock's `tier` field is the tag |
+| `name`, `sub` | tab name, line under each mock |
+| `qs`, `min` | questions and minutes shown on the card; `min` is also the clock |
+| `pos`, `neg` | marks for a correct answer, marks cut for a wrong one |
+| `free` | free mocks of this paper (left out = the course's `free`) |
+| `timing` | `single` = one clock for the paper · `parts` = every part on its own clock, in order, no going back · `sections` = every subject on its own clock of `min` minutes |
+| `parts` | optional. Each: `name`, `match` (the questions' subject names) or `from` / `to` (question numbers), and its own `min`, `pos`, `neg` when they differ from the paper's |
+
+Year tabs for such a course: `"mockYears": [{"y": "2027", "from": 1}]`, or per paper `{"y": "2028", "maths": 41, "gat": 41}`.
+
+## 3. Group cards (top level `"groups"`)
+
+```json
+"groups": {"defence": {"name": "Defence", "sub": "NDA, CDS, AFCAT", "title": "Defence exams"}}
+```
+A group card appears once two or more live courses share the group.
+
+## 4. What still needs an app update
+
+A kind of screen the app does not have: typing / skill tests, written (descriptive) answers, audio questions.
+Chapter tests and Chapter PYQs are the SSC bank; a course of another kind should `hide` them.

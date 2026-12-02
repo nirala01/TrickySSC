@@ -6,7 +6,10 @@ import '../ui/soft.dart';
 
 /// TSSC-RRB-GROUP-V1: railway exams (id "rrb-…") sit behind one "RRB" card once there are two or more;
 /// tapping it opens a page listing them. A new rrb-* exam in catalog.json joins the group by itself.
-bool _isRrb(Exam e) => e.id.startsWith('rrb-');
+/// TSSC-OPENCAT-V1: any group works the same way: catalog.json gives a course a "group" key, and "groups" gives
+/// that card its words ({"name", "sub", "title"}). Railway exams keep the group "rrb" without being told.
+const _rrbCard = {'name': 'RRB', 'sub': 'Railway', 'title': 'RRB exams'};
+Map<String, String> _groupCard(String g) => examGroups[g] ?? (g == 'rrb' ? _rrbCard : {'name': g.toUpperCase(), 'title': '${g.toUpperCase()} exams'});
 
 class ChooseExamScreen extends StatelessWidget {
   final void Function(Exam) onPick;
@@ -14,23 +17,24 @@ class ChooseExamScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final rrb = exams.where(_isRrb).toList();
-    final group = rrb.length >= 2;
     final cards = <Widget>[];
-    var placed = false;
+    final placed = <String>{};
     for (final e in exams) {
-      if (group && _isRrb(e)) {
-        if (placed) continue;
-        placed = true;
+      final members = e.group.isEmpty ? const <Exam>[] : exams.where((x) => x.group == e.group).toList();
+      if (members.length >= 2) {
+        if (!placed.add(e.group)) continue;
+        final card = _groupCard(e.group);
+        final gName = card['name'] ?? e.group.toUpperCase();
+        final names = members.map((x) => x.name.replaceFirst('$gName ', '')).join(', ');
         cards.add(_ExamCard(
-          name: 'RRB',
-          sub: 'Railway · ${rrb.map((x) => x.name.replaceFirst('RRB ', '')).join(', ')}',
+          name: gName,
+          sub: (card['sub'] ?? '').isEmpty ? names : '${card['sub']} · $names',
           icon3d: e.icon3d,
           c1: e.c1,
           onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
               builder: (c) => _GroupScreen(
-                  title: 'RRB exams',
-                  list: rrb,
+                  title: card['title'] ?? '$gName exams',
+                  list: members,
                   onPick: (x) {
                     Navigator.of(c).pop();
                     onPick(x);

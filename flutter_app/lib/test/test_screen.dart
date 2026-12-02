@@ -224,7 +224,7 @@ class _TestFlowState extends State<TestFlow> {
             const SizedBox(width: 8),
             fact('$mins', 'Minutes'),
             const SizedBox(width: 8),
-            fact('${(p.questions.length * p.rules.pos).round()}', 'Marks'),
+            fact('${p.rules.def == null ? (p.questions.length * p.rules.pos).round() : [for (var i = 0; i < p.questions.length; i++) p.rules.posOf(p.questions[i], i)].fold<double>(0, (x, y) => x + y).round()}', 'Marks'),
           ]),
           const SizedBox(height: 12),
           Container(
@@ -1060,7 +1060,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                                           ),
                                   ),
                                 ),
-                              _pill('+${_n(p.rules.pos)}', const Color(0xFF047857), const Color(0xFFD1FAE5)),
+                              _pill('+${_n(p.rules.posOf(q, pr.current))}', const Color(0xFF047857), const Color(0xFFD1FAE5)),
                               const SizedBox(width: 5),
                               _pill(neg == 0 ? '0' : '−${neg == 1 / 3 ? '1/3' : _n(neg)}', const Color(0xFFB91C1C), const Color(0xFFFEE2E2)),
                             ]),

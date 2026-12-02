@@ -31,6 +31,9 @@ class _DashboardTabState extends State<DashboardTab> {
 
   String _gkey(Att a) {
     final id = s(a['paperId']) + s(a['mockId']);
+    // TSSC-OPENCAT-V1: an attempt of a paper written in catalog.json is grouped under that paper
+    final own = ownPaperOf(a);
+    if (own != null) return '${s(a['exam'])}|${own.tag}';
     final t = id.contains('_paper2_') ? 'paper2' : (id.contains('_paper3_') ? 'paper3' : (isTier2(a) ? 'tier2' : 'tier1'));
     return '${s(a['exam'])}|$t';
   }
@@ -44,7 +47,7 @@ class _DashboardTabState extends State<DashboardTab> {
 
   /// Dropdown choices: the exam open in the app, exams whose pass the student holds, and exams already attempted.
   List<String> get _groups {
-    final out = <String>['${widget.exam.id}|tier1'];
+    final out = <String>[firstGroup(widget.exam)];
     void add(String g) {
       if (!out.contains(g) && examById(g.split('|').first) != null) out.add(g);
     }
@@ -52,7 +55,10 @@ class _DashboardTabState extends State<DashboardTab> {
     if (widget.exam.tier2 && _holds(widget.exam)) add('${widget.exam.id}|tier2');
     for (final e in exams) {
       if (!_holds(e)) continue;
-      add('${e.id}|tier1');
+      if (e.papers.isEmpty) add('${e.id}|tier1');
+      for (final p in e.papers) {
+        add('${e.id}|${p.tag}');
+      }
       if (e.tier2) add('${e.id}|tier2');
     }
     for (final a in _raw ?? const <Att>[]) {
@@ -65,6 +71,9 @@ class _DashboardTabState extends State<DashboardTab> {
     final p = g.split('|');
     final e = examById(p[0]);
     final n = e?.name ?? p[0];
+    for (final d in e?.papers ?? const <PaperDef>[]) {
+      if (p.length > 1 && d.tag == p[1]) return '$n ${d.name}';
+    }
     return switch (p.length > 1 ? p[1] : 'tier1') {
       'tier2' => '$n Tier 2',
       'paper2' => '$n Statistics (Paper II)',
@@ -134,7 +143,7 @@ class _DashboardTabState extends State<DashboardTab> {
         _raw = a;
         if (_grp.isEmpty) {
           final mine = a.where((x) => !isChapter(x) && x['exam'] == widget.exam.id).toList();
-          _grp = mine.isEmpty ? '${widget.exam.id}|tier1' : _gkey(mine.first);
+          _grp = mine.isEmpty ? firstGroup(widget.exam) : _gkey(mine.first);
         }
       });
       final had = chapterNames.length;
