@@ -1382,9 +1382,8 @@ class _MeTab extends StatelessWidget {
         ),
         row(const Text('🏛️', style: TextStyle(fontSize: 22)), 'Disclaimer & official sources', 'Not a government app · ssc.gov.in, rrbapply.gov.in',
             () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => AboutPage(color: exam.c1)))),
-        row(const Text('✉️', style: TextStyle(fontSize: 22)), 'Help', 'Write to contact@trickyssc.com', () {
-          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Write to contact@trickyssc.com — we reply within 24 hours.')));
-        }),
+        // TSSC-HELPFAQ-V1 (2026-12-02): Help opens a short FAQ; the first answer is "update the app" for a missing course
+        row(const Text('✉️', style: TextStyle(fontSize: 22)), 'Help', 'FAQ · contact@trickyssc.com', () => _showHelp(context, exam)),
         row(const Icon(Icons.logout_rounded, color: Color(0xFFDC2626)), 'Sign out', '', onSignOut, color: const Color(0xFFDC2626)),
         const Padding(
           padding: EdgeInsets.fromLTRB(6, 10, 6, 0),
@@ -1394,6 +1393,51 @@ class _MeTab extends StatelessWidget {
       ],
     );
   }
+}
+
+/// TSSC-HELPFAQ-V1: the Help sheet on the Me tab.
+void _showHelp(BuildContext context, Exam exam) {
+  Widget qa(String q, String ans, {Widget? action}) => Container(
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+        decoration: BoxDecoration(color: const Color(0xFFF8FAFC), borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFE2E8F0))),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(q, style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800, color: exam.ink)),
+          const SizedBox(height: 4),
+          Text(ans, style: const TextStyle(fontSize: 14, height: 1.4, color: Color(0xFF334155), fontWeight: FontWeight.w600)),
+          if (action != null) ...[const SizedBox(height: 8), action],
+        ]),
+      );
+  showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.white,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
+    builder: (c) => SafeArea(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: MediaQuery.of(c).size.height * .85),
+        child: ListView(shrinkWrap: true, padding: const EdgeInsets.fromLTRB(16, 16, 16, 16), children: [
+          Text('Help', style: baloo(22, color: exam.ink)),
+          const SizedBox(height: 10),
+          qa(
+            'My course is not showing in the app',
+            'New courses open only in the latest version of the app. Update the app from Play Store, then open it again and choose your course from My exam.',
+            action: FilledButton.icon(
+              style: FilledButton.styleFrom(backgroundColor: const Color(0xFF16A34A)),
+              onPressed: () {
+                Navigator.of(c).pop();
+                AppUpdater.available.value != null ? AppUpdater.update(context) : AppUpdater.checkNow(context);
+              },
+              icon: const Icon(Icons.system_update_rounded, size: 18),
+              label: const Text('Update the app'),
+            ),
+          ),
+          qa('I bought a pass on the website. Will it work here?', 'Yes. Sign in with the same Google account or phone number you used on trickyssc.com and your pass opens here too.'),
+          qa('Still need help?', 'Write to contact@trickyssc.com. We reply within 24 hours. For a problem inside the app, use Report an issue on this screen.'),
+        ]),
+      ),
+    ),
+  );
 }
 
 class _Placeholder extends StatelessWidget {
