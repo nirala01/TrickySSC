@@ -242,6 +242,7 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
                 widget.onYear?.call(y);
               },
             ),
+          if (mocks.isNotEmpty) const SectMini(), // TSSC-SECTNOTE-V3: short reminder right above the cards
           if (mocks.isEmpty) const Padding(padding: EdgeInsets.all(30), child: Center(child: Text('Mocks are loading or not released yet.'))),
           for (var i = 0; i < mocks.length; i++) _row(mocks[i], i),
         ]);
