@@ -1557,7 +1557,7 @@ body.tssc-practice .dot.pr-right.current,body.tssc-practice .dot.pr-wrong.curren
 
 <script type="module">
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, getDocs, getDoc, query, where, doc, setDoc, serverTimestamp, increment, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, getDocs, getDoc, query, where, doc, setDoc, deleteField, serverTimestamp, increment, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 import { recordScore } from "./leaderboard.js";   /* TSSC-CWRANK-V1: chapter-test leaderboard, same recorder as the mock/PYQ engines */
 const _tdlMod=import("./tssc-daily-limit.js").catch(()=>null);   /* TSSC-DAILYLIMIT-V1: fail-open — a missing file never blocks a test */
 import { getAuth, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
@@ -1839,6 +1839,8 @@ async function init(){
     return;
   }
   S.cur = pack;
+  /* TSSC-ENGNOHI-V1 (2026-12-02): English Language tests are English only — no Hindi version, no हिंदी toggles */
+  if(/^eng\./.test(CHID)){ if(!pack.en.length && pack.hi.length){ pack.en=pack.hi; } pack.hi=[]; }
 
   document.getElementById('loadState').style.display='none';
 
@@ -1945,7 +1947,61 @@ function pracPaintQ(){
   t.querySelectorAll('.verdict,.sol-panel').forEach(function(n){ box.appendChild(n); });
   if(!box.querySelector('.sol-panel')){ const d=document.createElement('div'); d.style.cssText='font-size:13px;color:#64748B;margin-top:10px;'; d.textContent='The correct answer is option '+(q.correct||'')+'. A written solution is not available for this question.'; box.appendChild(d); }
   try{ mathDress(box); }catch(_){}
+  try{ if(pracStatus(currentQ)!=='right') pracSaveRow(box,q); }catch(_){}   /* TSSC-PRACSAVE-V1 */
   const cb=document.getElementById('clearBtn'); if(cb) cb.disabled=true;
+}
+
+/* ── TSSC-PRACSAVE-V1 (2026-12-02): "Save for revision" inside View Solution (untimed practice), shown when the
+   answer is wrong or not marked. Saved to the student's own user document, the same place My Revision reads:
+     users/{uid}.rev.s["d~<question id>"] = seconds   and   rev.x[<same key>] = {id, s, ch, n, q, g}
+   (x tells My Revision what the question is, since a chapter question has no paper attempt behind it). ── */
+let pracRev=null, pracRevUid='', pracRevBusy=false;
+const PRAC_SUBJ={quant:'Maths',reason:'Reasoning',eng:'English',ga:'GK',computer:'Computer',statistics:'Statistics',hindi:'Hindi'};
+const PRAC_BM='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
+function pracSaveKey(q){ return (q&&q.id) ? 'd~'+String(q.id).replace(/[^A-Za-z0-9_\-]/g,'-') : ''; }
+function pracSaveMeta(q){
+  const p=String(CHID).split('.')[0], id=String(q.id||'');
+  let ex=String(q._x||EXAM||'ssc-cgl'); if(ex==='ssc') ex='ssc-cgl';
+  const t=p==='statistics'?'paper2':(p==='fineco'?'paper3':(q._x?(/tier[-_]?2/i.test(id)?'tier2':'tier1'):(p==='computer'?'tier2':'tier1')));
+  const ch=String((cMeta&&cMeta.name)||'').slice(0,80);
+  const n=q._src ? String(q._src) : ((ch||'Chapter test')+' · Level '+(CW.lv||1)+' · Test '+(CW.tn||1));
+  return { id:id, s:PRAC_SUBJ[p]||'Other', ch:ch, n:n.slice(0,90), q:parseInt(q._srcQ||q.qNum,10)||0, g:ex+'|'+t };
+}
+async function pracRevLoad(){
+  const u=(currentUser&&currentUser.uid)||''; if(!u) return null;
+  if(pracRev&&pracRevUid===u) return pracRev;
+  let s={};
+  try{ const sn=await getDoc(doc(db,'users',u)); const r=sn.exists()?(sn.data().rev||{}):{}; s=Object.assign({},r.s||{}); }catch(_){ }
+  pracRev=s; pracRevUid=u; return pracRev;
+}
+function pracSavePaint(btn){
+  const on=!!(pracRev&&pracRev[btn.getAttribute('data-key')]);
+  btn.style.background=on?'#C2410C':'#fff'; btn.style.color=on?'#fff':'#C2410C';
+  btn.innerHTML=PRAC_BM+(on?'Saved':'Save for revision'); btn.setAttribute('aria-pressed',on?'true':'false');
+  const l=btn.parentNode&&btn.parentNode.querySelector('.prs-link'); if(l) l.style.display=on?'':'none';
+}
+function pracSaveRow(box,q){
+  const key=pracSaveKey(q); if(!key) return;
+  const row=document.createElement('div'); row.id='pracSaveRow'; row.style.cssText='display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;';
+  const msg=document.createElement('span'); msg.style.cssText='font-size:12.5px;font-weight:600;color:#B91C1C;';
+  const link=document.createElement('a'); link.className='prs-link'; link.href='/my-revision.html'; link.target='_blank'; link.rel='noopener'; link.textContent='Open My Revision'; link.style.cssText='font-size:12.5px;font-weight:700;color:#C2410C;text-decoration:none;display:none;';
+  const btn=document.createElement('button'); btn.type='button'; btn.setAttribute('data-key',key);
+  btn.style.cssText='display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #C2410C;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer;';
+  btn.addEventListener('click',async function(){
+    if(pracRevBusy) return; msg.textContent='';
+    const u=(currentUser&&currentUser.uid)||''; if(!u){ msg.textContent='Log in to save questions.'; return; }
+    pracRevBusy=true; btn.disabled=true;
+    try{
+      await pracRevLoad();
+      const on=!pracRev[key], now=Math.floor(Date.now()/1000);
+      await setDoc(doc(db,'users',u),{rev:{s:{[key]:on?now:deleteField()},x:{[key]:on?pracSaveMeta(q):deleteField()}}},{merge:true});
+      if(on) pracRev[key]=now; else delete pracRev[key];
+    }catch(e){ console.warn('[practice] save failed',e); msg.textContent='Could not save just now. Check your internet and try again.'; }
+    pracRevBusy=false; btn.disabled=false; pracSavePaint(btn);
+  });
+  row.appendChild(msg); row.appendChild(link); row.appendChild(btn); box.appendChild(row);
+  pracSavePaint(btn);
+  if(!(pracRev&&pracRevUid===((currentUser&&currentUser.uid)||''))) pracRevLoad().then(function(){ if(btn.isConnected) pracSavePaint(btn); });
 }
 function pracPaint(){
   const on=pracOn();

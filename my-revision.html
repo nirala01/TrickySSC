@@ -837,7 +837,10 @@ function buildRev(attempts, rev){
   const open=i=>(Number(cleared[i.key])||0)<i.ts;
   const all=[...seen.values()];
   const wrong=all.filter(i=>i.r==='w'&&open(i)), skipped=all.filter(i=>i.r==='k'&&open(i));
-  const savedItems=Object.keys(saved).sort((x,y)=>(Number(saved[y])||0)-(Number(saved[x])||0)).map(k=>seen.get(k)).filter(Boolean);
+  /* TSSC-PRACSAVE-V1: a question saved inside a chapter test (View Solution) has no paper attempt behind it — it is described by rev.x */
+  const extra=k=>{ const m=(rev.x||{})[k]; const g=String((m&&m.g)||''); if(!m||typeof m!=='object'||!m.id||!(g===GRP||(/\|tier1$/.test(g)&&/\|tier1$/.test(GRP)))) return null;   /* Tier 1 chapters show under every Tier 1 exam, as in the app */
+    return {key:k,paperId:'',docId:String(m.id),x:1,q:parseInt(m.q,10)||0,r:'',ts:Number(saved[k])||0,subject:SUBJECTS.includes(m.s)?m.s:'Other',chapter:chapterName(m.ch),test:String(m.n||'Chapter test'),answer:''}; };
+  const savedItems=Object.keys(saved).sort((x,y)=>(Number(saved[y])||0)-(Number(saved[x])||0)).map(k=>seen.get(k)||extra(k)).filter(Boolean);
   return {w:wrong,k:skipped,s:savedItems};
 }
 /* marking of one exam group: [marks for a correct answer, marks cut for a wrong one (by question number)] */
@@ -869,9 +872,10 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const F = window.TSSC_fmt;
 const BM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
-let UID = '', ATT = [], REV = { s:{}, c:{} };
+let UID = '', ATT = [], REV = { s:{}, c:{}, x:{} };   /* x: TSSC-PRACSAVE-V1, what a question saved in a chapter test is */
 let GRP = '', TAB = 'w', SUBJ = '', CHAP = '', SHOW = 10, OPEN = '';
 let FROM = null, COUNT = 25, TIMER = 'pace';
+const XKEEP = {};            /* chapter-test questions un-saved on this page, so Save can put them back */
 const QMEM = new Map();     /* question key -> question document */
 const ASKED = new Set();
 let RUN = null;             /* the practice mock that is open */
@@ -886,7 +890,12 @@ const inScope = l => l.filter(i=>(!SUBJ||i.subject===SUBJ)&&(!CHAP||i.chapter===
 /* ───────────────────────── reading questions (a few at a time, never whole papers unless needed) ───────────────────────── */
 async function fetchQuestions(items){
   const need = new Map();
-  items.forEach(i=>{ if(!QMEM.has(i.key)){ if(!need.has(i.paperId)) need.set(i.paperId,[]); need.get(i.paperId).push(i); } });
+  const byId = items.filter(i=>i.docId && !QMEM.has(i.key));   /* TSSC-PRACSAVE-V1: chapter-test questions are read by their own id */
+  items.forEach(i=>{ if(!i.docId && !QMEM.has(i.key)){ if(!need.has(i.paperId)) need.set(i.paperId,[]); need.get(i.paperId).push(i); } });
+  await Promise.all(byId.map(async i=>{
+    try{ const d=await getDoc(doc(db,'questions',i.docId)); if(d.exists()) QMEM.set(i.key, Object.assign({id:d.id}, d.data())); }
+    catch(e){ console.warn('[revision] question read failed', e); }
+  }));
   await Promise.all([...need.entries()].map(async ([pid, list])=>{
     const field = isPyqId(pid) ? 'paperId' : 'mockId';
     const got = {};
@@ -911,8 +920,12 @@ async function fetchQuestions(items){
 async function setSaved(key, on){
   try{
     const now = Math.floor(Date.now()/1000);
-    await setDoc(doc(db,'users',UID), { rev:{ s:{ [key]: on ? now : deleteField() } } }, { merge:true });
+    const meta = REV.x[key] || XKEEP[key];   /* TSSC-PRACSAVE-V1 */
+    const up = { s:{ [key]: on ? now : deleteField() } };
+    if(meta) up.x = { [key]: on ? meta : deleteField() };
+    await setDoc(doc(db,'users',UID), { rev:up }, { merge:true });
     if(on) REV.s[key]=now; else delete REV.s[key];
+    if(meta){ XKEEP[key]=meta; if(on) REV.x[key]=meta; else delete REV.x[key]; }
     return true;
   }catch(e){ console.warn('[revision] save failed', e); return false; }
 }
@@ -952,16 +965,20 @@ function solutionHtml(item, q, n, ans){
   const sol=(q.explanation||q.solutionImage)?'<div class="sol-panel sol-sol"><div class="sol-head"><span class="sol-ic">💡</span>Step-by-Step Solution</div><div class="sol-body">'+F.renderContent(String(q.explanation||''))+(q.solutionImage?imgTag(q.solutionImage,''):'')+'</div></div>':'';
   const trick=q.trick?'<div class="sol-panel sol-trick"><div class="sol-head"><span class="sol-ic">⚡</span>Quick Trick</div><div class="sol-body">'+F.renderContent(String(q.trick))+'</div></div>':'';
   const concept=q.concept?'<div class="sol-panel sol-concept"><div class="sol-head"><span class="sol-ic">🧠</span>Concept</div><div class="sol-body">'+F.renderContent(String(q.concept))+'</div></div>':'';
-  return '<div class="rq-top"><span class="pill '+st+'">'+(st==='c'?'Correct':st==='w'?'Wrong':'Not answered')+'</span><span class="rq-from">From '+esc(item.test)+' · Q'+item.q+'</span>'+saveBtnHtml(item.key)+'</div>'
+  return '<div class="rq-top">'+((item.x&&!RUN)?'':'<span class="pill '+st+'">'+(st==='c'?'Correct':st==='w'?'Wrong':'Not answered')+'</span>')+'<span class="rq-from">From '+esc(item.test)+' · Q'+item.q+'</span>'+saveBtnHtml(item.key)+'</div>'
     + F.formatQTextReview(rawText(q), n) + imgTag(q.imageUrl||'','qimg')
     + '<div class="opts">'+opts+'</div>' + sol + trick + concept;
 }
+
+/* exam groups that have a question saved from a chapter test (TSSC-PRACSAVE-V1) */
+function xGroups(){ const out=[]; Object.keys(REV.x||{}).forEach(k=>{ const m=REV.x[k]; if(REV.s[k] && m && m.id && m.g && !out.includes(String(m.g))) out.push(String(m.g)); }); return out; }
 
 /* ───────────────────────── home: tabs, filters, list, practice panel ───────────────────────── */
 function renderHome(){
   const d = data();
   const groups = [];
   ATT.forEach(a=>{ if(!isChapter(a)){ const g=groupOf(a); if(!groups.includes(g)) groups.push(g); } });
+  xGroups().forEach(g=>{ if(!groups.includes(g)) groups.push(g); });
   if(GRP && !groups.includes(GRP)) groups.unshift(GRP);
   $('grpSel').innerHTML = groups.map(g=>'<option value="'+esc(g)+'"'+(g===GRP?' selected':'')+'>'+esc(groupLabel(g))+'</option>').join('');
 
@@ -987,7 +1004,7 @@ function renderHome(){
   const list = inScope(inTab), rows = list.slice(0,SHOW);
   if(!list.length){
     $('items').innerHTML = TAB==='s'
-      ? '<div class="empty"><b>No saved questions yet</b>Open the solutions of any mock or previous-year paper and press “Save for revision” on a question. It will be kept here.</div>'
+      ? '<div class="empty"><b>No saved questions yet</b>Open the solutions of any mock or previous-year paper, or View Solution in a chapter test, and press “Save for revision” on a question. It will be kept here.</div>'
       : '<div class="empty"><b>Nothing to revise here</b>Questions you get wrong or skip in mocks and previous-year papers are listed here by themselves.</div>';
   } else {
     $('items').innerHTML = rows.map(i=>{
@@ -1155,12 +1172,14 @@ async function load(u){
     as.forEach(d=>{ const a=Object.assign({}, d.data(), {id:d.id}); if(!isHeld(a,now)) ATT.push(a); });
     ATT.sort((a,b)=>tsOf(b)-tsOf(a));
     const rev = us.exists() ? (us.data().rev||{}) : {};
-    REV = { s:Object.assign({}, rev.s||{}), c:Object.assign({}, rev.c||{}) };
+    REV = { s:Object.assign({}, rev.s||{}), c:Object.assign({}, rev.c||{}), x:Object.assign({}, rev.x||{}) };
   }catch(e){ console.error('[revision] load failed', e); fail('Could not load My Revision','Check your internet and open this page again.'); return; }
   const first = ATT.find(a=>!isChapter(a) && Array.isArray(a.answers) && a.answers.length);
+  const xg = xGroups();
+  if(!first && xg.length){ const w=new URLSearchParams(location.search).get('exam')||''; GRP = xg.includes(w) ? w : xg[0]; TAB='s'; view('vHome'); renderHome(); return; }
   if(!first){ fail('Nothing to revise yet','Attempt a mock or a previous-year paper. The questions you get wrong or skip will be listed here, and you can save any question from its solution.',['dashboard.html','← My Dashboard']); return; }
   const want = new URLSearchParams(location.search).get('exam')||'';
-  GRP = ATT.some(a=>!isChapter(a)&&groupOf(a)===want) ? want : groupOf(first);
+  GRP = (ATT.some(a=>!isChapter(a)&&groupOf(a)===want) || xg.includes(want)) ? want : groupOf(first);
   view('vHome'); renderHome();
 }
 let started=false;

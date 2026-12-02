@@ -232,6 +232,8 @@ def build_all(papers, qs):
             if not q.get("chapterId"): counts["untagged"] += 1; return
             if not eligible(q): counts["excluded_low"] += 1; return
             counts["eligible"] += 1; exams_seen[exam]["questions"] += 1
+            if str(q["chapterId"]).startswith("eng."):           # TSSC-ENGNOHI-V1: English Language tests are English only
+                en_id, hi_id = (en_id or hi_id), None
             chapters.setdefault(q["chapterId"], []).append({"en": en_id, "hi": hi_id, "p": label, "q": n, "x": exam})
         for n in sorted(g["en"]):
             q = g["en"][n]; hi = g["hi"].get(n)
@@ -636,9 +638,9 @@ def ld_breadcrumb(items):
     return ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": f"{SITE}/{u}"} for i, (n, u) in enumerate(items)]})
 
-def ld_collection(title, desc, canonical, about, list_name, items):
+def ld_collection(title, desc, canonical, about, list_name, items, langs=("en", "hi")):
     return ld({"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": f"{SITE}/{canonical}",
-               "inLanguage": ["en", "hi"], "isPartOf": {"@type": "WebSite", "name": "TrickySSC", "url": SITE + "/"},
+               "inLanguage": list(langs), "isPartOf": {"@type": "WebSite", "name": "TrickySSC", "url": SITE + "/"},
                "about": {"@type": "Thing", "name": about}, "isAccessibleForFree": True,
                "mainEntity": {"@type": "ItemList", "name": list_name, "numberOfItems": len(items),
                               "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "url": f"{SITE}/{u}"} for i, (n, u) in enumerate(items)]}})
@@ -654,11 +656,12 @@ def crumbs(items):
     return '<div class="breadcrumb">' + " / ".join(f'<a href="{h}">{t}</a>' if h else f"<span>{t}</span>" for t, h in items) + "</div>"
 
 FREE = """<div class="cw-free" role="note"><span class="cw-free-tag">100% FREE</span><span class="cw-free-txt">All chapter-wise PYQ tests are completely free &mdash; every chapter, every test, in English &amp; हिंदी.<small>No pass or payment needed. Just sign in and start practising. <span lang="hi">सभी चैप्टर-वाइज़ PYQ टेस्ट बिल्कुल फ्री हैं।</span></small></span></div>"""
+FREE_EN = """<div class="cw-free" role="note"><span class="cw-free-tag">100% FREE</span><span class="cw-free-txt">All chapter-wise PYQ tests are completely free &mdash; every chapter, every test.<small>No pass or payment needed. Just sign in and start practising.</small></span></div>"""
 
-def hero(h1, lede, chips, icon=None):
+def hero(h1, lede, chips, icon=None, eng=False):
     top = f'<div class="hero-top"><div class="hero-ic" aria-hidden="true">{icon}</div><h1>{h1}</h1></div>' if icon else f"<h1>{h1}</h1>"
     return f"""<header class="hero">{top}<p class="lede">{lede}</p>
-<div class="chips">{''.join(f'<span class="chip">{c}</span>' for c in chips if c)}</div>{FREE}</header>"""
+<div class="chips">{''.join(f'<span class="chip">{c}</span>' for c in chips if c)}</div>{FREE_EN if eng else FREE}</header>"""
 
 def test_href(cid, n): return f"/pyq-chapter-test.html?exam={PLAYER_EXAM}&tier={PLAYER_TIER}&chapter={cid}&test={n}"
 
@@ -701,15 +704,15 @@ def subj_totals(chs):
     return sum(c["count"] for c in chs), sum(c["tests"] for c in chs), sum(1 for c in chs if c["tests"]), by_exam
 
 def gen_subject_page(index, exams, subj):
-    short = subj_short(subj); chs = index[subj]
+    short = subj_short(subj); chs = index[subj]; eng = (subj == "english")
     total_q, total_t, n_ch, by_exam = subj_totals(chs)
     top = sorted(chs, key=lambda c: -c["count"])[:8]
     table = "".join(f'<tr><td><a href="/{chapter_file(c["id"])}">{E(c["name"])}</a></td><td class="num">{c["count"]}</td><td>{E(exams_line(c["exams"]))}</td><td class="num">{c["tests"]}</td></tr>' for c in top)
     body = crumbs([("Home", "/index.html"), ("Chapter-wise PYQ", "/" + HUB), (short, "")])
     body += hero(f"SSC {E(short)} Previous Year Questions Chapter Wise — {E(exams_line(by_exam, ' · '))}",
-                 f"Pick a {E(short)} chapter and practise the real questions SSC asked in {E(exams_sentence(by_exam))} papers — 25 at a time, with full solutions and the exam, date and shift under every question, in English or हिंदी.",
-                 [f"<b>{n_ch}</b> Chapters live", f"<b>{total_t}</b> Tests", f"<b>{total_q}</b> PYQs", f"<b>{SET_SIZE}</b> Questions per Test", "English &amp; <b>हिंदी</b>"] + [f"<b>{E(short_name(e))}</b> {n}" for e, n in by_exam.items()],
-                 SUBJ_ICON.get(subj))
+                 f"Pick a {E(short)} chapter and practise the real questions SSC asked in {E(exams_sentence(by_exam))} papers — 25 at a time, with full solutions and the exam, date and shift under every question" + ("." if eng else ", in English or हिंदी."),
+                 [f"<b>{n_ch}</b> Chapters live", f"<b>{total_t}</b> Tests", f"<b>{total_q}</b> PYQs", f"<b>{SET_SIZE}</b> Questions per Test", "" if eng else "English &amp; <b>हिंदी</b>"] + [f"<b>{E(short_name(e))}</b> {n}" for e, n in by_exam.items()],
+                 SUBJ_ICON.get(subj), eng=eng)
     body += f"""<main>
 <section id="chapters">
 <h2>All {len(chs)} SSC {E(short)} Chapters — Pick a Chapter to Practice</h2>
@@ -723,21 +726,22 @@ def gen_subject_page(index, exams, subj):
 <div class="tbl-wrap"><table><thead><tr><th>Chapter</th><th>PYQs</th><th>By exam</th><th>Tests</th></tr></thead><tbody>{table}</tbody></table></div></section>
 <section id="how"><h2>How these tests work</h2>
 <p>Every question here was asked in a real SSC paper — {E(exams_sentence(by_exam))}. A chapter's questions from all exams sit together in paper order: Test 1 holds the oldest papers, the last test the newest. When a new paper of any exam is uploaded and tagged, its questions join the end of the chapter and a new test appears once {SET_SIZE} have collected, so tests you have already attempted never change.</p>
-<p>Tests run with an optional 15-minute timer, carry +2 / −0.5 marking like the chapter tests, and show a step-by-step solution for every question in English and Hindi. Attempted tests are marked and keep a Review link.</p></section>
+<p>Tests run with an optional 15-minute timer, carry +2 / −0.5 marking like the chapter tests, and show a step-by-step solution for every question{"" if eng else " in English and Hindi"}. Attempted tests are marked and keep a Review link.</p></section>
 <section id="more"><h2>More free practice</h2><div class="link-row">
 <a href="/{HUB}">All chapter-wise PYQ subjects<span>{E(', '.join(subj_short(s) for s in all_subjects(index)))}</span></a>
 {''.join(f'<a href="/{EXAMS[e]["hub"]}">{n} previous year papers<span>Full shift-wise papers with solutions</span></a>' for e, n in NAV_EXAMS)}
 <a href="/ssc-cgl-chapterwise.html">SSC CGL chapter-wise tests<span>Model questions, two levels, 25 per test</span></a></div></section>
 </main>"""
     title = f"SSC {short} PYQ Chapter Wise – {total_q} Previous Year Questions ({exams_line(by_exam, ', ')}) | TrickySSC"
-    desc = f"Free SSC {short} previous year questions chapter wise from {exams_sentence(by_exam)} papers: {total_q} PYQs in {n_ch} chapters, {total_t} tests of {SET_SIZE} in English and Hindi, with the exam, paper and shift under every question."
+    desc = f"Free SSC {short} previous year questions chapter wise from {exams_sentence(by_exam)} papers: {total_q} PYQs in {n_ch} chapters, {total_t} tests of {SET_SIZE}{' in English' if eng else ' in English and Hindi'}, with the exam, paper and shift under every question."
     qa = [(f"Are these real SSC {short} previous year questions?", f"Yes. Every question comes from a {exams_sentence(by_exam)} paper hosted on TrickySSC — {total_q} {short} questions in all — and the exam, date and shift are shown under each question."),
           (f"How many {short} chapters have PYQ tests?", f"{n_ch} chapters have tests right now; {len(chs)} chapters are listed. A chapter's first test opens at {MIN_FIRST_SET} tagged questions and every test after that has {SET_SIZE}."),
+          ("Is there a Hindi version?", "No. English Language questions are asked in English in every SSC paper, so these tests are in English only — questions, options and solutions.") if eng else
           ("Can I practise in Hindi?", "Yes — the हिंदी button opens the same test in Hindi wherever the Hindi paper is available, with a View in English toggle on every question."),
           ("Are the chapter-wise PYQ tests free?", "Yes, every test is free. A free TrickySSC account is needed to start one so your attempts, review and rank are saved.")]
     body = body.replace("</main>", f'<section id="faq"><h2>SSC {E(short)} PYQ — Frequently Asked Questions</h2>{faq_html(qa)}</section>\n</main>')
     head = ld_breadcrumb([("Home", "index.html"), ("Chapter-wise PYQ", HUB), (short + " PYQ", subject_file(subj))]) \
-         + ld_collection(title, desc, subject_file(subj), f"SSC {short} previous year questions", f"{short} chapters", [(c["name"], chapter_file(c["id"])) for c in chs]) + ld_faq(qa)
+         + ld_collection(title, desc, subject_file(subj), f"SSC {short} previous year questions", f"{short} chapters", [(c["name"], chapter_file(c["id"])) for c in chs], langs=("en",) if eng else ("en", "hi")) + ld_faq(qa)
     return page(title, desc, subject_file(subj), body, index, subj=subj, extra_head=head, extra_js=ATTEMPT_JS)
 
 def gen_hub(index, counts, exams):
@@ -789,7 +793,7 @@ def gen_hub(index, counts, exams):
     return page(title, desc, HUB, body, index, extra_head=head)
 
 def gen_chapter_page(index, ch):
-    subj = ch["subject"]; short = subj_short(subj); name = ch["name"]; ex = ch["exams"]; names = exams_sentence(ex)
+    subj = ch["subject"]; short = subj_short(subj); name = ch["name"]; ex = ch["exams"]; names = exams_sentence(ex); eng = (subj == "english")
     years = ch["years"]; yr = f"{years[0]}–{years[-1]}" if len(years) > 1 else (years[0] if years else "")
     wait = f'<div class="waiting">+{ch["waiting"]} more questions collected — the next test opens at {SET_SIZE}.</div>' if (ch["waiting"] and ch["tests"]) else ""
     if not ch["tests"]:
@@ -799,9 +803,9 @@ def gen_chapter_page(index, ch):
     exam_rows = "".join(f'<tr><td>{E(exam_name(e))}</td><td class="num">{n}</td><td><a href="/{exam_meta(e)["hub"]}">{E(exam_name(e))} papers</a></td></tr>' for e, n in ex.items())
     body = crumbs([("Home", "/index.html"), ("Chapter-wise PYQ", "/" + HUB), (short, "/" + subject_file(subj)), (name, "")])
     body += hero(f"{E(name)} Previous Year Questions {yr} — SSC {E(exams_line(ex, ' · '))}",
-                 f"{ch['count']} real SSC questions on {E(name)} from the {E(names)} {yr} papers, served as {SET_SIZE}-question tests. Every question shows the exam, paper and shift it came from, and has a step-by-step solution in English and हिंदी.",
-                 [f"<b>{ch['count']}</b> PYQs", f"<b>{ch['tests']}</b> Tests", f"<b>{SET_SIZE}</b> Questions per Test", f"<b>{yr}</b> Papers" if yr else "", "English &amp; <b>हिंदी</b>"] + [f"<b>{E(short_name(e))}</b> {n}" for e, n in ex.items()],
-                 icon_of(ch["id"]))
+                 f"{ch['count']} real SSC questions on {E(name)} from the {E(names)} {yr} papers, served as {SET_SIZE}-question tests. Every question shows the exam, paper and shift it came from, and has a step-by-step solution" + ("." if eng else " in English and हिंदी."),
+                 [f"<b>{ch['count']}</b> PYQs", f"<b>{ch['tests']}</b> Tests", f"<b>{SET_SIZE}</b> Questions per Test", f"<b>{yr}</b> Papers" if yr else "", "" if eng else "English &amp; <b>हिंदी</b>"] + [f"<b>{E(short_name(e))}</b> {n}" for e, n in ex.items()],
+                 icon_of(ch["id"]), eng=eng)
     body += f"""<main>
 <section id="tests"><h2>{E(name)} Tests — Pick a Test and Start</h2>
 <p>Tests are in paper order: Test 1 has the oldest papers, the last test the newest. Attempted tests are marked and keep a Review link.</p>
@@ -809,7 +813,7 @@ def gen_chapter_page(index, ch):
 <section id="about"><h2>About these {E(name)} questions</h2>
 <p>These are the actual {E(name)} questions SSC asked in the {E(names)} {yr} papers on TrickySSC — not model questions. Questions from every exam sit together in paper order, and a new test opens at the end whenever {SET_SIZE} more questions are tagged from a newly uploaded paper of any SSC exam, so the tests you have attempted never change.</p>
 <div class="tbl-wrap"><table><thead><tr><th>Exam</th><th>{E(name)} PYQs</th><th>Full papers</th></tr></thead><tbody>{exam_rows}</tbody></table></div>
-<p style="margin-top:.9rem">Use the हिंदी button for the Hindi paper's wording, and the View in English toggle inside the test to compare. After submitting, the review shows every solution, your time per question and where you stand on the leaderboard for that test.</p></section>
+<p style="margin-top:.9rem">{"" if eng else "Use the हिंदी button for the Hindi paper's wording, and the View in English toggle inside the test to compare. "}After submitting, the review shows every solution, your time per question and where you stand on the leaderboard for that test.</p></section>
 <section id="related"><h2>Other {E(short)} chapters</h2><div class="link-row">{sib}<a href="/{subject_file(subj)}">All {E(short)} chapters<span>Full chapter list with PYQ counts</span></a></div></section>
 <section id="more"><h2>More free practice</h2><div class="link-row">
 <a href="/{HUB}">Chapter-wise PYQ — all subjects<span>Every chapter, every SSC exam</span></a>
@@ -817,14 +821,15 @@ def gen_chapter_page(index, ch):
 <a href="/ssc-cgl-mock-test.html">SSC CGL mock tests<span>Full-length, real sectional timing</span></a></div></section>
 </main>"""
     title = f"{name} PYQ – SSC Previous Year Questions Chapter Wise ({exams_line(ex, ', ')}) | TrickySSC"
-    desc = f"Practise {ch['count']} real SSC {name} previous year questions from {names} ({yr}) papers as {SET_SIZE}-question tests, in English and Hindi, with solutions and the exam, paper and shift under every question. Free."
+    desc = f"Practise {ch['count']} real SSC {name} previous year questions from {names} ({yr}) papers as {SET_SIZE}-question tests, {'in English' if eng else 'in English and Hindi'}, with solutions and the exam, paper and shift under every question. Free."
     qa = [(f"How many {name} questions has SSC asked?", f"{ch['count']} {name} questions from the {names} {yr} papers on TrickySSC" + (": " + exams_line(ex, ", ") if len(ex) > 1 else "") + ". The count grows automatically as new papers are uploaded."),
           (f"Are these the actual SSC {name} questions?", f"Yes — not model questions. Every question was asked in a real {names} paper, and the exam, date and shift are shown under it in the test and in the review."),
           (f"How are the {name} PYQ tests arranged?", f"In paper order, {SET_SIZE} questions per test: Test 1 holds the oldest papers, the last test the newest. A new test opens when {SET_SIZE} more questions are tagged, so attempted tests never change."),
+          ("Is it free? Is there a Hindi version?", "It is free — sign in with a free TrickySSC account. English Language is asked in English in every SSC paper, so these tests are in English only.") if eng else
           ("Is it free and available in Hindi?", "Yes on both counts. Sign in with a free TrickySSC account; the हिंदी button opens the same test in Hindi wherever the Hindi paper exists.")]
     body = body.replace("</main>", f'<section id="faq"><h2>{E(name)} PYQ — Frequently Asked Questions</h2>{faq_html(qa)}</section>\n</main>')
     head = ld_breadcrumb([("Home", "index.html"), ("Chapter-wise PYQ", HUB), (short, subject_file(subj)), (name, chapter_file(ch["id"]))]) \
-         + ld_collection(title, desc, chapter_file(ch["id"]), f"SSC {name} previous year questions", f"{name} PYQ tests", [(f"{name} PYQ Test {i}", test_href(ch["id"], i).lstrip("/")) for i in range(1, ch["tests"] + 1)]) + ld_faq(qa)
+         + ld_collection(title, desc, chapter_file(ch["id"]), f"SSC {name} previous year questions", f"{name} PYQ tests", [(f"{name} PYQ Test {i}", test_href(ch["id"], i).lstrip("/")) for i in range(1, ch["tests"] + 1)], langs=("en",) if eng else ("en", "hi")) + ld_faq(qa)
     return page(title, desc, chapter_file(ch["id"]), body, index, subj=subj, extra_head=head, extra_js=ATTEMPT_JS)
 
 LASTMOD_PATH = os.path.join(OUT, "lastmod.json")
