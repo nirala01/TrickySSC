@@ -3349,7 +3349,7 @@ function dressFractions(root){
           if(L&&R){
             var afterR=R.end<str.length?str[R.end]:'';
             var beforeL=L.start>0?str[L.start-1]:'';
-            var trig=(L.grouped||R.grouped||_fracStrong(L.text)||_fracStrong(R.text));
+            var trig=(L.grouped||R.grouped||_fracStrong(L.text)||_fracStrong(R.text));/* TSSC-FRACLABEL-V1: an option label like (A)/ or (ii)/ before a word is not a fraction */if(L.grouped&&!R.grouped&&/^\s*([A-E]|i{1,3}|iv)\s*$/.test(L.text))trig=false;
             if(trig&&afterR!=='/'&&beforeL!=='/'){
               if(L.start>=last) segs.push(_radEsc(str.slice(last,L.start)));
               segs.push(_vfracHTML(L.text.trim(),R.text.trim()));
