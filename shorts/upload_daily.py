@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(HERE, "state.json")
 OUT = os.path.join(HERE, "out")
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+SNAP_PLAYLISTS = {}
 SLOTS = {"Quant": (8, 5), "Reasoning": (12, 5), "English": (16, 5), "GK": (20, 5)}
 API = "https://www.googleapis.com/youtube/v3"
 
@@ -40,7 +41,22 @@ def token():
                          + e.read().decode(errors="replace")[:300])
 
 
-def api(tok, method, url, body=None, headers=None, raw=None):
+def api(tok, method, url, body=None, headers=None, raw=None, tries=4):
+    import time
+    for k in range(tries):
+        try:
+            return _api(tok, method, url, body, headers, raw)
+        except TransientError as e:
+            if k == tries - 1:
+                raise SystemExit(str(e))
+            time.sleep(15 * (k + 1))
+
+
+class TransientError(Exception):
+    pass
+
+
+def _api(tok, method, url, body=None, headers=None, raw=None):
     h = {"Authorization": f"Bearer {tok}"}
     h.update(headers or {})
     data = raw if raw is not None else (json.dumps(body).encode() if body is not None else None)
@@ -52,7 +68,10 @@ def api(tok, method, url, body=None, headers=None, raw=None):
             txt = r.read().decode() or "{}"
             return json.loads(txt), r.headers
     except urllib.error.HTTPError as e:
-        raise SystemExit(f"YouTube API error {e.code} on {url.split('?')[0]}: {e.read().decode(errors='replace')[:600]}")
+        msg = f"YouTube API error {e.code} on {url.split('?')[0]}: {e.read().decode(errors='replace')[:600]}"
+        if e.code in (409, 429, 500, 502, 503, 504):
+            raise TransientError(msg)
+        raise SystemExit(msg)
 
 
 def parse_meta(path):
@@ -114,8 +133,31 @@ def upload(tok, mp4, meta, publish_at, test):
     return res["id"], res.get("status", {})
 
 
+def channel_snapshot(tok):
+    """Titles of existing playlists and of recent uploads (with privacy), to avoid duplicates."""
+    pls, _ = api(tok, "GET", f"{API}/playlists?part=snippet&mine=true&maxResults=50")
+    playlists = {p["snippet"]["title"]: p["id"] for p in pls.get("items", [])}
+    ch, _ = api(tok, "GET", f"{API}/channels?part=contentDetails&mine=true")
+    up = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    items, _ = api(tok, "GET", f"{API}/playlistItems?part=snippet&playlistId={up}&maxResults=50")
+    ids = [i["snippet"]["resourceId"]["videoId"] for i in items.get("items", [])]
+    videos = {}
+    if ids:
+        vs, _ = api(tok, "GET", f"{API}/videos?part=snippet,status&id={','.join(ids)}")
+        for v in vs.get("items", []):
+            st = v["status"]
+            live = st.get("privacyStatus") == "public" or bool(st.get("publishAt"))
+            # keep a public/scheduled copy over a private test copy of the same title
+            if live or v["snippet"]["title"] not in videos:
+                videos[v["snippet"]["title"]] = {"id": v["id"], "live": live}
+    return playlists, videos
+
+
 def playlist_for(tok, state, ch, title):
     if ch["id"] in state["playlists"]:
+        return state["playlists"][ch["id"]]
+    if title[:150] in SNAP_PLAYLISTS:
+        state["playlists"][ch["id"]] = SNAP_PLAYLISTS[title[:150]]
         return state["playlists"][ch["id"]]
     res, _ = api(tok, "POST", f"{API}/playlists?part=snippet,status", body={
         "snippet": {"title": title[:150], "description":
@@ -141,6 +183,8 @@ def main():
         print("Nothing to post today (no written concepts waiting).")
         return
     tok = token()
+    global SNAP_PLAYLISTS
+    SNAP_PLAYLISTS, existing = channel_snapshot(tok) if not a.test else ({}, {})
     today = dt.datetime.now(IST).date()
     for subject, ch, n, vid in items:
         subprocess.run([sys.executable, os.path.join(HERE, "make_shorts.py"), "--chapter", ch["id"],
@@ -148,17 +192,42 @@ def main():
         meta = parse_meta(os.path.join(OUT, vid + ".txt"))
         hh, mm = SLOTS[subject]
         when = dt.datetime(today.year, today.month, today.day, hh, mm, tzinfo=IST).astimezone(dt.timezone.utc)
-        video_id, st = upload(tok, os.path.join(OUT, vid + ".mp4"), meta, when, a.test)
+        clean_title = meta["TITLE"].replace("<", "‹").replace(">", "›")[:100]
+        found = existing.get(clean_title)
+        if found and found["live"] and not a.test:
+            video_id, st = found["id"], {"privacyStatus": "already uploaded"}
+        else:
+            video_id, st = upload(tok, os.path.join(OUT, vid + ".mp4"), meta, when, a.test)
         if not a.test:
+            state["posted"][vid] = {"video": video_id, "publish": when.isoformat(), "title": meta["TITLE"],
+                                    "playlist": "pending"}
+            save(state)
             pl = playlist_for(tok, state, ch, meta.get("PLAYLIST", f"{ch['name']} | SSC Concepts"))
-            api(tok, "POST", f"{API}/playlistItems?part=snippet", body={
-                "snippet": {"playlistId": pl, "position": n - 1,
-                            "resourceId": {"kind": "youtube#video", "videoId": video_id}}})
-            state["posted"][vid] = {"video": video_id, "publish": when.isoformat(), "title": meta["TITLE"]}
+            save(state)
+            add_to_playlist(tok, state, vid, pl, video_id)
         print(f"{'TEST ' if a.test else ''}{vid} → https://youtu.be/{video_id}  "
               f"({st.get('privacyStatus')}{', publishes ' + when.astimezone(IST).strftime('%d %b %H:%M IST') if not a.test else ''})")
     if not a.test:
-        json.dump(state, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        for k, v in list(state["posted"].items()):          # retry earlier playlist adds that failed
+            if v.get("playlist") == "pending":
+                chid = k.rsplit("-", 1)[0]
+                if chid in state["playlists"]:
+                    add_to_playlist(tok, state, k, state["playlists"][chid], v["video"])
+        save(state)
+
+
+def save(state):
+    json.dump(state, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def add_to_playlist(tok, state, vid, pl, video_id):
+    try:
+        api(tok, "POST", f"{API}/playlistItems?part=snippet", body={
+            "snippet": {"playlistId": pl, "resourceId": {"kind": "youtube#video", "videoId": video_id}}})
+        state["posted"][vid]["playlist"] = pl
+    except SystemExit as e:
+        print(f"   playlist add failed for {vid}, will retry next run: {str(e)[:160]}")
+    save(state)
 
 
 if __name__ == "__main__":
