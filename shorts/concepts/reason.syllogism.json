@@ -21,7 +21,19 @@
     "Book circle inside pen circle"
    ],
    "ans": 0,
-   "why": "'No' means nothing is common, so the two circles do not touch at all."
+   "why": "'No' means nothing is common, so the two circles do not touch at all.",
+   "tricks": [
+    {
+     "name": "Try to break the conclusion",
+     "how": "Redraw the circles to make the conclusion false without breaking any statement. If you can, reject it.",
+     "eg": "All A are B, Some B are C: put C in B but outside A → Some A are C fails."
+    },
+    {
+     "name": "Draw All statements first",
+     "how": "Place the inside circles for All first, then attach the Some and No circles. Fewer redraws, fewer mistakes.",
+     "eg": "All A are B, No B is C: A inside B, C outside B → No A is C."
+    }
+   ]
   },
   {
    "title": "'All A are B': Valid Conclusions",
@@ -39,7 +51,24 @@
     "Some doctors are not graduates"
    ],
    "ans": 1,
-   "why": "All A are B converts to Some B are A, so some graduates are doctors."
+   "why": "All A are B converts to Some B are A, so some graduates are doctors.",
+   "tricks": [
+    {
+     "name": "All gives Some both ways",
+     "how": "All A are B → write both Some A are B and Some B are A as true. Either one can appear as a conclusion.",
+     "eg": "All roses are flowers → Some roses are flowers, Some flowers are roses: both true."
+    },
+    {
+     "name": "All never reverses",
+     "how": "All A are B → All B are A fails, since B can be bigger. Reject any conclusion that swaps an All.",
+     "eg": "All roses are flowers. Lilies are flowers too, so All flowers are roses fails."
+    },
+    {
+     "name": "Chain All statements",
+     "how": "All A are B + All B are C → All A are C. By conversion, Some C are A is also true.",
+     "eg": "All cats are pets, All pets are loved → All cats are loved, Some loved are cats."
+    }
+   ]
   },
   {
    "title": "'Some A are B' and Its Conversions",
@@ -57,7 +86,24 @@
     "Some blue things are pens"
    ],
    "ans": 3,
-   "why": "Some A are B converts to Some B are A. The other options are not certain."
+   "why": "Some A are B converts to Some B are A. The other options are not certain.",
+   "tricks": [
+    {
+     "name": "Some flips freely",
+     "how": "Some A are B = Some B are A. If the reversed form is given as a conclusion, accept it at once.",
+     "eg": "Some boys are players → Some players are boys follows."
+    },
+    {
+     "name": "Some ≠ All, Some ≠ Some not",
+     "how": "From Some A are B, both All A are B and Some A are not B are only possibilities, never definite.",
+     "eg": "Some pens are red: All pens are red? No. Some pens are not red? No."
+    },
+    {
+     "name": "Some + Some = no conclusion",
+     "how": "If A links to B by Some and B links to C by Some, A and C have no definite relation. Reject it.",
+     "eg": "Some A are B, Some B are C → Some A are C does not follow."
+    }
+   ]
   },
   {
    "title": "'No A is B' and 'Some A are not B'",
@@ -75,7 +121,24 @@
     "Some chairs are tables"
    ],
    "ans": 2,
-   "why": "No A is B → No B is A, which implies Some B are not A, so some tables are not chairs."
+   "why": "No A is B → No B is A, which implies Some B are not A, so some tables are not chairs.",
+   "tricks": [
+    {
+     "name": "No flips and gives Some not",
+     "how": "No A is B → No B is A, Some A are not B and Some B are not A. All four are true.",
+     "eg": "No cat is a dog → No dog is a cat, and Some dogs are not cats: true."
+    },
+    {
+     "name": "Some not never flips",
+     "how": "Some A are not B → never write Some B are not A. Test with real words to spot the trap.",
+     "eg": "Some fruits are not apples is true, but Some apples are not fruits is false."
+    },
+    {
+     "name": "Some not is not No",
+     "how": "Some A are not B still allows Some A are B, so No A is B cannot be concluded.",
+     "eg": "Some boys are not tall: No boy is tall? Not definite, other boys may be tall."
+    }
+   ]
   },
   {
    "title": "Three-Statement Syllogism",
@@ -93,7 +156,24 @@
     "Some books are boxes"
    ],
    "ans": 1,
-   "why": "All pens are bags and no bag is a box, so no pen is a box (All + No = No)."
+   "why": "All pens are bags and no bag is a box, so no pen is a box (All + No = No).",
+   "tricks": [
+    {
+     "name": "Align the middle term",
+     "how": "Convert statements so the middle term is the predicate of the first and the subject of the second, then combine.",
+     "eg": "Some B are A, All B are C → Some A are B, All B are C → Some A are C."
+    },
+    {
+     "name": "Use the combination table",
+     "how": "All+All=All, All+No=No, Some+All=Some, Some+No=Some not. All+Some gives no conclusion.",
+     "eg": "Some A are B, No B is C → Some A are not C."
+    },
+    {
+     "name": "No + All = reversed Some not",
+     "how": "No A is B + All B are C gives Some C are not A. It does not give Some A are not C.",
+     "eg": "No A is B, All B are C → Some C are not A follows; Some A are not C does not."
+    }
+   ]
   },
   {
    "title": "Either-Or Conclusion Cases",
@@ -111,7 +191,24 @@
     "Neither I nor II follows"
    ],
    "ans": 2,
-   "why": "Cats and dogs have no definite link, but 'Some' or 'No' must be true, so either-or follows."
+   "why": "Cats and dogs have no definite link, but 'Some' or 'No' must be true, so either-or follows.",
+   "tricks": [
+    {
+     "name": "Same pair test",
+     "how": "Both conclusions must use the same two terms, A and B. If the terms differ, either or is impossible.",
+     "eg": "I. Some A are B, II. No A is C: different pairs → not either or."
+    },
+    {
+     "name": "Spot the complementary pair",
+     "how": "Valid either or pairs are Some + No, or All + Some not, on the same two terms.",
+     "eg": "I. All A are B, II. Some A are not B, A and B unlinked → either I or II."
+    },
+    {
+     "name": "Check each one alone first",
+     "how": "Test each conclusion alone first. If one definitely follows, choose that one, not either or.",
+     "eg": "Given Some A are B: I. Some A are B follows alone → answer only I, not either or."
+    }
+   ]
   },
   {
    "title": "Possibility Conclusions",
@@ -129,7 +226,24 @@
     "Cannot be determined"
    ],
    "ans": 0,
-   "why": "'No pen is a pencil' is definite, so any overlap is impossible and the possibility fails."
+   "why": "'No pen is a pencil' is definite, so any overlap is impossible and the possibility fails.",
+   "tricks": [
+    {
+     "name": "No link = possibility true",
+     "how": "If two terms have no definite relation, any possibility between them (can be, may be all) follows.",
+     "eg": "Some A are B, Some B are C → All A can be C: follows."
+    },
+    {
+     "name": "Check for a definite clash",
+     "how": "A possibility fails only if it contradicts a given or derived definite, like a No or an All.",
+     "eg": "All A are B, No B is C → Some A can be C fails, as No A is C is definite."
+    },
+    {
+     "name": "Some allows All both ways",
+     "how": "Some A are B → All A can be B and All B can be A are both possible, so both follow.",
+     "eg": "Some pens are red → All pens can be red: follows."
+    }
+   ]
   },
   {
    "title": "Common Wrong Conclusions to Avoid",
@@ -147,7 +261,24 @@
     "Some pens are books"
    ],
    "ans": 3,
-   "why": "Some + Some links nothing, but Some books are pens converts to Some pens are books."
+   "why": "Some + Some links nothing, but Some books are pens converts to Some pens are books.",
+   "tricks": [
+    {
+     "name": "All reverse trap",
+     "how": "All A are B gives only Some B are A. Any conclusion saying All B are A is a trap.",
+     "eg": "All dogs are animals ≠ All animals are dogs; only Some animals are dogs."
+    },
+    {
+     "name": "All then Some breaks the chain",
+     "how": "All A are B + Some B are C: the middle term B sits under Some, so A and C have no definite link.",
+     "eg": "All A are B, Some B are C → Some A are C does not follow."
+    },
+    {
+     "name": "Some + Some not gives nothing",
+     "how": "Some A are B + Some B are not C gives no definite link between A and C. Reject Some A are not C.",
+     "eg": "Some A are B, Some B are not C → Some A are not C does not follow."
+    }
+   ]
   }
  ]
 }
