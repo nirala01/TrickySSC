@@ -21,7 +21,24 @@
     "62.5%"
    ],
    "ans": 2,
-   "why": "1/12 = 8.33%, so 7/12 = 7 × 8.33% = 58.33%"
+   "why": "1/12 = 8.33%, so 7/12 = 7 × 8.33% = 58.33%",
+   "tricks": [
+    {
+     "name": "Multiply the unit fraction",
+     "how": "For n/d, take the % of 1/d from the table and multiply it by n.",
+     "eg": "3/16 = 3 × 6.25% = 18.75%"
+    },
+    {
+     "name": "Halve to get the next one",
+     "how": "Doubling the denominator halves the %: 1/4 → 1/8 → 1/16, 1/6 → 1/12, 1/7 → 1/14.",
+     "eg": "1/12 = half of 16.67% = 8.33%; 1/16 = half of 12.5% = 6.25%"
+    },
+    {
+     "name": "Turn ugly % back into a fraction",
+     "how": "When you see 12.5%, 37.5%, 16.67% or 11.11%, swap it for its fraction and divide instead of multiplying.",
+     "eg": "37.5% of 240 = 3/8 × 240 = 90"
+    }
+   ]
   },
   {
    "title": "Finding x% of a Number Quickly",
@@ -38,7 +55,24 @@
     "252"
    ],
    "ans": 0,
-   "why": "10% = 84, so 30% = 252 and 5% = 42; 252 + 42 = 294"
+   "why": "10% = 84, so 30% = 252 and 5% = 42; 252 + 42 = 294",
+   "tricks": [
+    {
+     "name": "Build from 10% and 5%",
+     "how": "Find 10% by shifting the decimal, halve it for 5%, then add the parts you need.",
+     "eg": "35% of 480 = 48 + 48 + 48 + 24 = 168"
+    },
+    {
+     "name": "Round up, then subtract",
+     "how": "For awkward % like 19, 49 or 99, use the nearby round % and subtract the 1% part.",
+     "eg": "49% of 800 = 50% (400) − 1% (8) = 392"
+    },
+    {
+     "name": "Use 25%, 50%, 75% as fractions",
+     "how": "25% = ÷ 4, 50% = ÷ 2, 75% = half + quarter. This is faster than multiplying by the %.",
+     "eg": "75% of 360 = 180 + 90 = 270"
+    }
+   ]
   },
   {
    "title": "x% of y = y% of x",
@@ -55,7 +89,24 @@
     "16"
    ],
    "ans": 3,
-   "why": "Swap: 64% of 25 = 25% of 64 = 64 ÷ 4 = 16"
+   "why": "Swap: 64% of 25 = 25% of 64 = 64 ÷ 4 = 16",
+   "tricks": [
+    {
+     "name": "Swap to a friendly %",
+     "how": "If the second number is 25, 50 or 20, swap them so it becomes the % and the other becomes the number.",
+     "eg": "8% of 25 = 25% of 8 = 2"
+    },
+    {
+     "name": "Halve one, double the other",
+     "how": "The product stays the same, so shift factors between the two numbers to reach 10, 50 or 100.",
+     "eg": "18% of 50 = 9% of 100 = 9"
+    },
+    {
+     "name": "Multiply, then drop two places",
+     "how": "Multiply the two numbers as whole numbers, then move the decimal two places left.",
+     "eg": "23% of 40: 23 × 40 = 920 → 9.2"
+    }
+   ]
   },
   {
    "title": "Percentage Increase and Decrease",
@@ -72,7 +123,24 @@
     "20%"
    ],
    "ans": 1,
-   "why": "Decrease = 80; 80/500 × 100 = 16% (divide by the original 500)"
+   "why": "Decrease = 80; 80/500 × 100 = 16% (divide by the original 500)",
+   "tricks": [
+    {
+     "name": "Base is always the OLD value",
+     "how": "The same gap gives a different % by direction. A rise uses the smaller base and a fall uses the bigger one.",
+     "eg": "80 → 100 is a 25% rise, but 100 → 80 is only a 20% fall"
+    },
+    {
+     "name": "Use a fraction multiplier",
+     "how": "Write the % as a fraction: +20% = × 6/5, −25% = × 3/4, +12.5% = × 9/8. One step gives the new value.",
+     "eg": "450 after a 20% rise = 450 × 6/5 = 540"
+    },
+    {
+     "name": "Reverse to find the original",
+     "how": "To undo a change, flip the multiplier fraction. Never subtract the same % back.",
+     "eg": "After a 25% rise price is 500: original = 500 × 4/5 = 400"
+    }
+   ]
   },
   {
    "title": "A is x% More Than B: How Much Less Is B Than A",
@@ -89,7 +157,24 @@
     "22.5%"
    ],
    "ans": 2,
-   "why": "x/(100 − x) × 100 = 20/80 × 100 = 25%"
+   "why": "x/(100 − x) × 100 = 20/80 × 100 = 25%",
+   "tricks": [
+    {
+     "name": "1/n more → 1/(n+1) less",
+     "how": "Write x% as a fraction 1/n. If A is 1/n more than B, then B is 1/(n+1) less than A.",
+     "eg": "A is 50% (1/2) more than B → B is 1/3 = 33.33% less than A"
+    },
+    {
+     "name": "1/n less → 1/(n−1) more",
+     "how": "If A is 1/n less than B, then B is 1/(n−1) more than A. Just change the denominator by 1.",
+     "eg": "A is 20% (1/5) less than B → B is 1/4 = 25% more than A"
+    },
+    {
+     "name": "Answer is never the same x%",
+     "how": "Trap option: the same x% is always wrong. In the more case the answer is below x; in the less case it is above.",
+     "eg": "A is 20% more than B → B is 20/120 = 16.67% less, not 20%"
+    }
+   ]
   },
   {
    "title": "Successive Percentage Change: a + b + ab/100",
@@ -106,7 +191,24 @@
     "No change"
    ],
    "ans": 3,
-   "why": "25 + (−20) + (25 × −20)/100 = 5 − 5 = 0, so no change"
+   "why": "25 + (−20) + (25 × −20)/100 = 5 − 5 = 0, so no change",
+   "tricks": [
+    {
+     "name": "Put the signs in first",
+     "how": "Write each change with its sign, then apply a + b + ab/100. The ab term takes the sign of the product.",
+     "eg": "+20% then −10%: 20 − 10 − 2 = +8% net rise"
+    },
+    {
+     "name": "Three changes: do it twice",
+     "how": "Combine the first two changes into one net %, then apply the formula again with the third change.",
+     "eg": "+10%, +10%, +10%: 21%, then 21 + 10 + 2.1 = 33.1%"
+    },
+    {
+     "name": "Successive discounts: a + b − ab/100",
+     "how": "Two discounts of a% and b% equal one discount of a + b − ab/100. Never just add them.",
+     "eg": "Discounts of 20% and 10% = 20 + 10 − 2 = 28%, not 30%"
+    }
+   ]
   },
   {
    "title": "Increase Then Decrease by the Same x%",
@@ -123,7 +225,24 @@
     "3% decrease"
    ],
    "ans": 0,
-   "why": "Net = −x²/100 = −(30²)/100 = −9%, so a 9% decrease"
+   "why": "Net = −x²/100 = −(30²)/100 = −9%, so a 9% decrease",
+   "tricks": [
+    {
+     "name": "Just square and divide by 100",
+     "how": "Same % up and down? Skip the full formula. Net loss = x²/100 %, whichever change came first.",
+     "eg": "+20% then −20%: loss = 400/100 = 4%"
+    },
+    {
+     "name": "Find original from the loss",
+     "how": "If the final drop in value is given, that drop equals x²/100 % of the original. Divide to get the original.",
+     "eg": "+10% then −10% loses Rs 5: 1% = 5 → original = 500"
+    },
+    {
+     "name": "Option check: always a decrease",
+     "how": "Any option showing a rise or no change is wrong. The answer is always a fall, even if the order is reversed.",
+     "eg": "−30% then +30%: net = −900/100 = −9%, a 9% fall"
+    }
+   ]
   },
   {
    "title": "Price Rise and Consumption Cut for Same Expenditure",
@@ -140,7 +259,24 @@
     "25%"
    ],
    "ans": 1,
-   "why": "20/(100 + 20) × 100 = 20/120 × 100 = 16.67%"
+   "why": "20/(100 + 20) × 100 = 20/120 × 100 = 16.67%",
+   "tricks": [
+    {
+     "name": "Price up 1/n → cut use by 1/(n+1)",
+     "how": "Convert the price rise to a fraction 1/n. Consumption must drop by 1/(n+1) to keep spending the same.",
+     "eg": "Price up 33.33% (1/3) → cut use by 1/4 = 25%"
+    },
+    {
+     "name": "Price down 1/n → raise use by 1/(n−1)",
+     "how": "For a price fall of 1/n, consumption can rise by 1/(n−1) with the same expenditure.",
+     "eg": "Price down 20% (1/5) → raise use by 1/4 = 25%"
+    },
+    {
+     "name": "Spend change via a + b + ab/100",
+     "how": "If consumption changes by some other %, treat price and use as successive changes to get the spending change.",
+     "eg": "Price +20%, use −10%: 20 − 10 − 2 = 8% more spending"
+    }
+   ]
   },
   {
    "title": "Population Growth and Depreciation",
@@ -158,7 +294,24 @@
     "Rs. 40000"
    ],
    "ans": 1,
-   "why": "Each year the value becomes 80%: 50000 × 0.8 × 0.8 = 32000"
+   "why": "Each year the value becomes 80%: 50000 × 0.8 × 0.8 = 32000",
+   "tricks": [
+    {
+     "name": "2-year change: 2r + r²/100",
+     "how": "For 2 years at r%, net change = 2r + r²/100. For depreciation put −r: −2r + r²/100.",
+     "eg": "Machine 50000 falls 20% yearly: −40 + 4 = −36% → 50000 × 0.64 = 32000"
+    },
+    {
+     "name": "Fraction multiplier per year",
+     "how": "Turn r% into a fraction: 10% up → 11/10, 25% up → 5/4, 20% down → 4/5. Multiply once per year, cancel early.",
+     "eg": "8000 at 25% for 3 yrs: 8000 × 5/4 × 5/4 × 5/4 = 15625"
+    },
+    {
+     "name": "Years ago: flip the fraction",
+     "how": "To go back n years, multiply by the inverted fraction each year: 10% growth → × 10/11.",
+     "eg": "Now 13310 after 10% growth for 3 yrs: 13310 × 10/11 × 10/11 × 10/11 = 10000"
+    }
+   ]
   },
   {
    "title": "Income, Expenditure and Savings",
@@ -176,7 +329,24 @@
     "60%"
    ],
    "ans": 3,
-   "why": "Income 100 gives savings 20. New savings = 120 − 88 = 32. Rise = 12/20 × 100 = 60%"
+   "why": "Income 100 gives savings 20. New savings = 120 − 88 = 32. Rise = 12/20 × 100 = 60%",
+   "tricks": [
+    {
+     "name": "Income 100 table: I = E + S",
+     "how": "Take income 100, write E and S below it, apply each % change separately, then compare old and new savings.",
+     "eg": "Saves 20%. Income +20%, expense +10%: I 120, E 88, S 32 → savings up 60%"
+    },
+    {
+     "name": "Savings given → income in one line",
+     "how": "Income = Savings × 100 ÷ (100 − expense%). No need to find expense first.",
+     "eg": "Spends 85%, saves 3000: Income = 3000 × 100 ÷ 15 = 20000"
+    },
+    {
+     "name": "Weighted average for income change",
+     "how": "% change in income = (E% × change in E + S% × change in S) ÷ 100, using shares of the old income.",
+     "eg": "E 75, S 25. E +10%, S +30%: (750 + 750) ÷ 100 = +15% income"
+    }
+   ]
   },
   {
    "title": "Pass Marks and Maximum Marks",
@@ -194,7 +364,24 @@
     "600"
    ],
    "ans": 0,
-   "why": "40% − 30% = 10% = 15 + 35 = 50 marks, so 100% = 500"
+   "why": "40% − 30% = 10% = 15 + 35 = 50 marks, so 100% = 500",
+   "tricks": [
+    {
+     "name": "Pass marks → Max in one step",
+     "how": "Pass marks = got + failed by. Then Max = Pass marks × 100 ÷ pass%.",
+     "eg": "Pass 33%, gets 125, fails by 40: 165 = 33% → Max = 165 × 100 ÷ 33 = 500"
+    },
+    {
+     "name": "Two students: % gap = marks gap",
+     "how": "One fails, one passes: add fail-by and pass-by. Both fail or both pass: subtract them. That equals the % gap.",
+     "eg": "A 30%, fails by 20; B 40%, passes by 30: 10% = 50 → Max = 500"
+    },
+    {
+     "name": "Pass % from max quickly",
+     "how": "Pass% = Pass marks ÷ Max × 100. If Max is 500, just divide pass marks by 5.",
+     "eg": "Max 500, pass marks 170 → pass% = 170 ÷ 5 = 34%"
+    }
+   ]
   },
   {
    "title": "Election and Valid-Vote Problems",
@@ -212,7 +399,24 @@
     "12000"
    ],
    "ans": 2,
-   "why": "55% − 45% = 10% of valid = 800, so valid = 8000 = 80% of total. Total = 10000"
+   "why": "55% − 45% = 10% of valid = 800, so valid = 8000 = 80% of total. Total = 10000",
+   "tricks": [
+    {
+     "name": "Margin % = winner% − loser%",
+     "how": "Two candidates: loser% = 100 − winner%. The margin in votes equals the % gap of valid votes.",
+     "eg": "Winner 58%, loser 42%, gap 16% = 800 votes → valid = 800 × 100 ÷ 16 = 5000"
+    },
+    {
+     "name": "Chain the % to reach total",
+     "how": "Winner% of total = valid% × winner% ÷ 100. Then total = votes ÷ that %.",
+     "eg": "20% invalid, winner 55% of valid = 2200: 0.8 × 0.55 = 44% → total = 5000"
+    },
+    {
+     "name": "Trap: non-voters, then invalid",
+     "how": "Apply each cut one after another on the reduced number, never add the percentages directly.",
+     "eg": "10000 voters, 10% did not vote, 10% of cast invalid: 10000 × 0.9 × 0.9 = 8100"
+    }
+   ]
   },
   {
    "title": "Mixture Percentage: Salt, Water and Concentration",
@@ -230,7 +434,24 @@
     "30 kg"
    ],
    "ans": 0,
-   "why": "Salt = 6 kg stays the same. 6 is 15% of 40 kg, so 60 − 40 = 20 kg water evaporates"
+   "why": "Salt = 6 kg stays the same. 6 is 15% of 40 kg, so 60 − 40 = 20 kg water evaporates",
+   "tricks": [
+    {
+     "name": "Salt fixed: C1 × V1 = C2 × V2",
+     "how": "When only water is added, salt % × volume stays equal. Solve for the new volume, then subtract.",
+     "eg": "40 L at 10% salt to 8%: 40 × 10 = 8 × V → V = 50, so add 10 L water"
+    },
+    {
+     "name": "Evaporation: same formula",
+     "how": "Removing water also keeps salt fixed. Get the new volume, then removed water = old − new.",
+     "eg": "60 kg at 5% salt to 20%: 60 × 5 = 20 × V → V = 15, so remove 45 kg water"
+    },
+    {
+     "name": "Adding salt: keep water fixed",
+     "how": "When salt is added, water stays the same. Equate water %, find new total, then subtract.",
+     "eg": "50 L, 10% salt: water 45 = 90%. For 25% salt, 45 = 75% → total 60, add 10 L"
+    }
+   ]
   },
   {
    "title": "Percentage Change in Area When Sides Change",
@@ -248,7 +469,24 @@
     "69%"
    ],
    "ans": 3,
-   "why": "30 + 30 + (30 × 30)/100 = 69%"
+   "why": "30 + 30 + (30 × 30)/100 = 69%",
+   "tricks": [
+    {
+     "name": "Rectangle: a + b + ab/100",
+     "how": "Put + for increase and − for decrease, then read the sign of the result for gain or loss.",
+     "eg": "Length +25%, breadth −20%: 25 − 20 − 500/100 = 0%, area unchanged"
+    },
+    {
+     "name": "Square or circle: 2x + x²/100",
+     "how": "Side or radius changes x%, so area changes 2x + x²/100. Use −x for a decrease.",
+     "eg": "Radius +10%: 20 + 100/100 = 21% increase in area"
+    },
+    {
+     "name": "Area same: cut = x/(100 + x)",
+     "how": "If length rises x%, breadth must fall x ÷ (100 + x) × 100% to keep area the same.",
+     "eg": "Length +25%: breadth must fall 25 ÷ 125 × 100 = 20%"
+    }
+   ]
   },
   {
    "title": "Venn-Type Percentage: Pass in Both, Fail in Both",
@@ -266,7 +504,24 @@
     "60%"
    ],
    "ans": 1,
-   "why": "Failed in at least one = 35 + 25 − 15 = 45%, so passed in both = 100 − 45 = 55%"
+   "why": "Failed in at least one = 35 + 25 − 15 = 45%, so passed in both = 100 − 45 = 55%",
+   "tricks": [
+    {
+     "name": "Pass both = 100 − A − B + both",
+     "how": "Subtract both fail %s from 100, then add back fail-both once because it was cut twice.",
+     "eg": "Fail Maths 25%, Sci 35%, both 15%: 100 − 25 − 35 + 15 = 55% pass both"
+    },
+    {
+     "name": "Number given → total students",
+     "how": "If pass-both % equals N students, total = N × 100 ÷ pass-both %.",
+     "eg": "55% passed both = 220 students: total = 220 × 100 ÷ 55 = 400"
+    },
+    {
+     "name": "Missing fail-both: reverse it",
+     "how": "Fail both = Fail A + Fail B + Pass both − 100. Use it when pass-both is given.",
+     "eg": "Fail A 40%, fail B 30%, pass both 45%: 40 + 30 + 45 − 100 = 15% fail both"
+    }
+   ]
   }
  ]
 }
