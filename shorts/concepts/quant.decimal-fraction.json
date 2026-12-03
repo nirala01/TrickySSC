@@ -21,7 +21,24 @@
     "43/7"
    ],
    "ans": 2,
-   "why": "4 × 7 + 3 = 31, so 4 3/7 = 31/7."
+   "why": "4 × 7 + 3 = 31, so 4 3/7 = 31/7.",
+   "tricks": [
+    {
+     "name": "Improper → mixed: remainder goes on top",
+     "how": "Divide numerator by denominator: quotient is the whole part, remainder is the new numerator.",
+     "eg": "29/6: 29 ÷ 6 = 4 remainder 5 → 4 5/6"
+    },
+    {
+     "name": "Add mixed: wholes and parts separately",
+     "how": "Add the whole numbers first, then the fraction parts. If the fraction part exceeds 1, carry 1.",
+     "eg": "2 1/2 + 3 3/4 = 5 + 5/4 = 5 + 1 1/4 = 6 1/4"
+    },
+    {
+     "name": "Negative mixed: minus covers whole",
+     "how": "−a b/c means −(a + b/c). Convert the positive part, then put the minus sign outside.",
+     "eg": "−2 1/4 = −(9/4) = −2.25, not −2 + 1/4 = −7/4"
+    }
+   ]
   },
   {
    "title": "Comparing Fractions by Cross Multiplication",
@@ -38,7 +55,8 @@
     "Cannot be decided"
    ],
    "ans": 0,
-   "why": "7 × 14 = 98 and 9 × 11 = 99. 98 < 99, so 11/14 is greater."
+   "why": "7 × 14 = 98 and 9 × 11 = 99. 98 < 99, so 11/14 is greater.",
+   "tricks": []
   },
   {
    "title": "Arranging Fractions in Ascending or Descending Order",
@@ -56,7 +74,19 @@
     "5/8 > 3/5 > 4/7"
    ],
    "ans": 3,
-   "why": "5/8 = 0.625, 3/5 = 0.6, 4/7 ≈ 0.571, so 5/8 > 3/5 > 4/7."
+   "why": "5/8 = 0.625, 3/5 = 0.6, 4/7 ≈ 0.571, so 5/8 > 3/5 > 4/7.",
+   "tricks": [
+    {
+     "name": "Add same number to top and bottom",
+     "how": "For a fraction below 1, adding the same number to numerator and denominator makes it bigger.",
+     "eg": "3/7 < 4/8 < 5/9 < 6/10, each adds 1 to top and bottom"
+    },
+    {
+     "name": "Two decimal places are enough",
+     "how": "Divide to just 2 decimal places. Go deeper only if two values tie.",
+     "eg": "5/6 = 0.83, 7/9 = 0.78, 4/5 = 0.80 → descending: 5/6 > 4/5 > 7/9"
+    }
+   ]
   },
   {
    "title": "Decimal to Fraction and Fraction to Decimal",
@@ -74,7 +104,24 @@
     "7/8"
    ],
    "ans": 1,
-   "why": "0.625 = 625/1000. Divide both by 125 to get 5/8."
+   "why": "0.625 = 625/1000. Divide both by 125 to get 5/8.",
+   "tricks": [
+    {
+     "name": "Eighths ladder from 0.125",
+     "how": "Memorise 1/8 = 0.125 and multiply: 3/8 = 0.375, 5/8 = 0.625, 7/8 = 0.875.",
+     "eg": "0.625 = 5 × 0.125 = 5/8"
+    },
+    {
+     "name": "Scale denominator to 10, 100, 1000",
+     "how": "If the denominator divides 10, 100 or 1000, scale up to it instead of doing long division.",
+     "eg": "7/25 = 28/100 = 0.28; 3/40 = 75/1000 = 0.075"
+    },
+    {
+     "name": "Sevenths reuse the cycle 142857",
+     "how": "Every n/7 decimal uses the digits 142857 in order. Just start the cycle at the right digit.",
+     "eg": "1/7 = 0.142857..., 3/7 = 0.428571..., 2/7 = 0.285714..."
+    }
+   ]
   },
   {
    "title": "Pure and Mixed Recurring Decimals",
@@ -92,7 +139,24 @@
     "7/20"
    ],
    "ans": 2,
-   "why": "0.3636... = 36/99. Divide both by 9 to get 4/11."
+   "why": "0.3636... = 36/99. Divide both by 9 to get 4/11.",
+   "tricks": [
+    {
+     "name": "Repeating digits over 9s directly",
+     "how": "Pure recurring: put the repeating block over as many 9s as it has digits, then simplify.",
+     "eg": "0.777... = 7/9; 0.2727... = 27/99 = 3/11"
+    },
+    {
+     "name": "Whole part: keep it aside",
+     "how": "For numbers like 2.3636..., convert only the decimal part, then add the whole number back.",
+     "eg": "2.3636... = 2 + 36/99 = 2 + 4/11 = 2 4/11"
+    },
+    {
+     "name": "Trap: subtract the non-repeating part",
+     "how": "Mixed recurring numerator = all digits − non-repeating digits. Do not just put the digits over 90.",
+     "eg": "0.2333... = (23 − 2)/90 = 21/90 = 7/30, not 23/90"
+    }
+   ]
   },
   {
    "title": "Operations on Recurring Decimals",
@@ -110,7 +174,19 @@
     "3/5"
    ],
    "ans": 0,
-   "why": "4/9 + (17 − 1)/90 = 40/90 + 16/90 = 56/90 = 28/45."
+   "why": "4/9 + (17 − 1)/90 = 40/90 + 16/90 = 56/90 = 28/45.",
+   "tricks": [
+    {
+     "name": "Add digit-wise when no carry",
+     "how": "If the repeating patterns match and each digit sum stays ≤ 9, add digit by digit and keep it recurring.",
+     "eg": "0.222... + 0.333... = 0.555... = 5/9"
+    },
+    {
+     "name": "Repeating 9s means exactly 1",
+     "how": "If a sum gives 0.999..., it equals exactly 1. Convert to fractions to confirm.",
+     "eg": "0.4545... + 0.5454... = 45/99 + 54/99 = 99/99 = 1"
+    }
+   ]
   },
   {
    "title": "Fraction of a Fraction Word Problems",
@@ -128,7 +204,24 @@
     "210"
    ],
    "ans": 3,
-   "why": "3/5 × 2/7 = 6/35. Number = 36 × 35/6 = 210."
+   "why": "3/5 × 2/7 = 6/35. Number = 36 × 35/6 = 210.",
+   "tricks": [
+    {
+     "name": "Cancel across fractions first",
+     "how": "Cancel numerators against denominators across all the fractions, then multiply by N.",
+     "eg": "3/5 of 5/6 of 240 = 3/6 × 240 = ½ × 240 = 120"
+    },
+    {
+     "name": "Reverse: flip every fraction",
+     "how": "If a/b of c/d of N = R, then N = R × b/a × d/c.",
+     "eg": "3/4 of 2/5 of N = 60 → N = 60 × 4/3 × 5/2 = 200"
+    },
+    {
+     "name": "Apply the fraction that divides N first",
+     "how": "The order of 'of' does not matter. Start with the fraction whose denominator divides N cleanly.",
+     "eg": "5/7 of 3/8 of 56: 5/7 × 56 = 40, then 3/8 × 40 = 15"
+    }
+   ]
   },
   {
    "title": "Remaining-Part Problems (Spent 1/3, Then 1/4 of Rest)",
@@ -146,7 +239,19 @@
     "Rs 16000"
    ],
    "ans": 1,
-   "why": "Part left = 3/5 × 2/3 = 2/5. Salary = 4800 × 5/2 = Rs 12000."
+   "why": "Part left = 3/5 × 2/3 = 2/5. Salary = 4800 × 5/2 = Rs 12000.",
+   "tricks": [
+    {
+     "name": "Multiply the leftovers in one line",
+     "how": "Write each part left as (1 − f), multiply them once, cancel diagonally, then apply to the total.",
+     "eg": "Spend 1/3, then 1/4 of rest: 2/3 × 3/4 = ½ left → ½ of 600 = 300"
+    },
+    {
+     "name": "Trap: 'of total' vs 'of rest'",
+     "how": "If each fraction is of the total, subtract: 1 − f1 − f2. If it is of the rest, multiply the leftovers.",
+     "eg": "1/3 and 1/4 of total: 1 − 1/3 − 1/4 = 5/12 left, not ½"
+    }
+   ]
   }
  ]
 }
