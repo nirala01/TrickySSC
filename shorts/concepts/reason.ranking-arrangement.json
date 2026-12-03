@@ -21,7 +21,24 @@
     "42"
    ],
    "ans": 1,
-   "why": "Total = 15 + 26 − 1 = 40"
+   "why": "Total = 15 + 26 − 1 = 40",
+   "tricks": [
+    {
+     "name": "Add both ranks, subtract 1",
+     "how": "The person is counted in both ranks, so add the two ranks and take away 1. This works for top/bottom and left/right.",
+     "eg": "7th from left, 9th from right → 7 + 9 − 1 = 15 in the row"
+    },
+    {
+     "name": "Other end rank = Total − rank + 1",
+     "how": "If the total and one rank are known, get the rank from the other end directly without drawing.",
+     "eg": "40 students, 13th from top → from bottom = 40 − 13 + 1 = 28"
+    },
+    {
+     "name": "Trap: people ahead ≠ rank",
+     "how": "If 8 are ahead of A, A is 9th, not 8th. Or skip ranks: total = ahead + behind + 1.",
+     "eg": "8 ahead of A, 12 behind → total = 8 + 12 + 1 = 21"
+    }
+   ]
   },
   {
    "title": "Positions interchanged: finding the total",
@@ -39,7 +56,24 @@
     "30"
    ],
    "ans": 2,
-   "why": "P's new spot is Q's old spot: 17th from left, 12th from right → 17 + 12 − 1 = 28"
+   "why": "P's new spot is Q's old spot: 17th from left, 12th from right → 17 + 12 − 1 = 28",
+   "tricks": [
+    {
+     "name": "New rank of one = old rank of other",
+     "how": "After a swap, A's new left rank is B's old left rank. Pair it with B's given right rank.",
+     "eg": "B's old spot is 20th L and 15th R → total = 20 + 15 − 1 = 34"
+    },
+    {
+     "name": "Ignore the extra old rank",
+     "how": "Use only the spot known from both ends. The other person's old rank is usually extra data.",
+     "eg": "A 10th L, B 15th R, A now 20th L: 10 is unused, total = 20 + 15 − 1 = 34"
+    },
+    {
+     "name": "B's new rank = A's old rank",
+     "how": "B moves into A's old place. Use A's old rank, then convert to the other end with Total − rank + 1.",
+     "eg": "Total 34, A was 10th L → B is now 10th L = 34 − 10 + 1 = 25th R"
+    }
+   ]
   },
   {
    "title": "People between two persons (overlap and no-overlap)",
@@ -57,7 +91,19 @@
     "1"
    ],
    "ans": 0,
-   "why": "Raj is 15th from left (30 − 16 + 1); between 15th and 18th are 16th and 17th = 2"
+   "why": "Raj is 15th from left (30 − 16 + 1); between 15th and 18th are 16th and 17th = 2",
+   "tricks": [
+    {
+     "name": "No overlap: N − (p + q)",
+     "how": "If p + q < N, the two people never cross. Subtract the sum of the ranks from the total.",
+     "eg": "50 in row, A 12th L, B 20th R → 50 − 32 = 18 between"
+    },
+    {
+     "name": "p + q = N + 1 means same person",
+     "how": "Compare p + q with N first. N + 1 means the same spot. N means they stand together with 0 between.",
+     "eg": "25 in row, A 10th L, B 16th R → 26 = N + 1, so same position"
+    }
+   ]
   },
   {
    "title": "Ordering by height, weight or marks",
@@ -75,7 +121,19 @@
     "P"
    ],
    "ans": 3,
-   "why": "S > P > Q > R, so P is the second heaviest"
+   "why": "S > P > Q > R, so P is the second heaviest",
+   "tricks": [
+    {
+     "name": "Flip every < into >",
+     "how": "Rewrite all statements with > only, biggest on the left. Then they join into one chain easily.",
+     "eg": "C < B becomes B > C; with A > B, D > A → D > A > B > C"
+    },
+    {
+     "name": "Smallest never appears on the left",
+     "how": "The person who is never on the bigger side of > is the lowest. The one never on the smaller side is the highest.",
+     "eg": "P > Q, R > P, Q > S → S is never bigger, so S is smallest"
+    }
+   ]
   },
   {
    "title": "Minimum and maximum possible number of people",
@@ -93,7 +151,24 @@
     "20"
    ],
    "ans": 1,
-   "why": "Overlap case: 10 + 12 − 4 − 2 = 16 (maximum would be 10 + 12 + 4 = 26)"
+   "why": "Overlap case: 10 + 12 − 4 − 2 = 16 (maximum would be 10 + 12 + 4 = 26)",
+   "tricks": [
+    {
+     "name": "Maximum: add everything",
+     "how": "With no overlap, everyone is counted once. Total = p + q + k.",
+     "eg": "A 10th front, B 12th end, 5 between → max = 10 + 12 + 5 = 27"
+    },
+    {
+     "name": "Minimum: p + q − k − 2",
+     "how": "With overlap, the k people and both persons are double counted. Subtract k and 2.",
+     "eg": "A 10th front, B 12th end, 5 between → min = 10 + 12 − 5 − 2 = 15"
+    },
+    {
+     "name": "Overlap only if k ≤ smaller rank − 2",
+     "how": "If k is more than the smaller rank − 2, overlap is impossible, so only the maximum is valid.",
+     "eg": "A 5th front, B 20th end, 8 between → 8 > 3, only max = 33"
+    }
+   ]
   },
   {
    "title": "Word arrangement in dictionary order",
@@ -110,7 +185,24 @@
     "Grain"
    ],
    "ans": 2,
-   "why": "Order: Grain, Grand, Grant, Grape, Grass → Grant is third"
+   "why": "Order: Grain, Grand, Grant, Grape, Grass → Grant is third",
+   "tricks": [
+    {
+     "name": "Skip the common prefix",
+     "how": "Cover the letters all the words share and compare only the first letter that differs.",
+     "eg": "Plan, Plain, Place → after Pla: n, i, c → Place, Plain, Plan"
+    },
+    {
+     "name": "Shorter root word comes first",
+     "how": "If one word is the start of another, the shorter word comes before the longer one.",
+     "eg": "CART, CAR, CARTON → CAR, CART, CARTON"
+    },
+    {
+     "name": "Group by first letter, then sort",
+     "how": "Make groups by first letter. Sort the groups, then sort the words inside each group by the next letter.",
+     "eg": "Bat, Apple, Ball, Ant → Ant, Apple, Ball, Bat"
+    }
+   ]
   },
   {
    "title": "Meaningful and logical order of words",
@@ -127,7 +219,24 @@
     "3, 2, 5, 1, 4"
    ],
    "ans": 3,
-   "why": "Life stages: Infant → Child → Adolescent → Adult → Old = 3, 2, 5, 1, 4"
+   "why": "Life stages: Infant → Child → Adolescent → Adult → Old = 3, 2, 5, 1, 4",
+   "tricks": [
+    {
+     "name": "Fix the first and last word",
+     "how": "Find the clear start and the clear end first. The middle words then fall into place quickly.",
+     "eg": "Fruit, Seed, Flower, Plant → Seed first, Fruit last → Seed, Plant, Flower, Fruit"
+    },
+    {
+     "name": "Think small to big",
+     "how": "For part and whole words, arrange from the smallest unit to the largest unit.",
+     "eg": "Letter → Word → Sentence → Paragraph → Chapter → Book"
+    },
+    {
+     "name": "Eliminate options by first word",
+     "how": "Once the first word is fixed, cut every option that starts differently. Then check only the remaining options.",
+     "eg": "If word 3 must come first, keep 3,1,2,4 and drop 2,1,4,3"
+    }
+   ]
   }
  ]
 }
