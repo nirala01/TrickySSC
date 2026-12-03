@@ -19,6 +19,7 @@ OUT = os.path.join(HERE, "out")
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 SNAP_PLAYLISTS = {}
 SLOTS = {"Quant": (8, 5), "Reasoning": (12, 5), "English": (16, 5), "GK": (20, 5)}
+TRICK_SLOTS = {"Quant": (10, 5), "Reasoning": (14, 5), "English": (18, 5)}   # yesterday's concept tricks
 API = "https://www.googleapis.com/youtube/v3"
 
 
@@ -69,6 +70,8 @@ def _api(tok, method, url, body=None, headers=None, raw=None):
             return json.loads(txt), r.headers
     except urllib.error.HTTPError as e:
         msg = f"YouTube API error {e.code} on {url.split('?')[0]}: {e.read().decode(errors='replace')[:600]}"
+        if e.code == 403 and ("quotaExceeded" in msg or "uploadLimitExceeded" in msg or "dailyLimit" in msg):
+            raise QuotaStop(msg)
         if e.code in (409, 429, 500, 502, 503, 504):
             raise TransientError(msg)
         raise SystemExit(msg)
@@ -107,6 +110,38 @@ def next_items(state):
                 items.append(pick)
                 break
     return items
+
+
+def trick_items(state):
+    """For Quant, Reasoning, English: tricks of the earliest concept that went out on an EARLIER day."""
+    syl = load(os.path.join(HERE, "syllabus.json"), {})
+    today = dt.datetime.now(IST).date()
+    subj_of = {c["id"]: s["name"] for s in syl["subjects"] for c in s["chapters"]}
+    chap = {c["id"]: c for s in syl["subjects"] for c in s["chapters"]}
+    picks = {}
+    for vid, v in sorted(state["posted"].items(), key=lambda kv: kv[1]["publish"]):
+        if vid.endswith("-trick"):
+            continue
+        chid, n = vid.rsplit("-", 1)
+        subject = subj_of.get(chid)
+        if subject not in TRICK_SLOTS or subject in picks or (vid + "-trick") in state["posted"]:
+            continue
+        if dt.datetime.fromisoformat(v["publish"]).astimezone(IST).date() >= today:
+            continue                                    # never on the same day as its concept
+        cons = load(os.path.join(HERE, "concepts", chid + ".json"), {}).get("concepts", [])
+        k = int(n) - 1
+        if k >= len(cons) or "tricks" not in cons[k]:
+            continue                                    # tricks not written yet: try again tomorrow
+        if len(cons[k]["tricks"]) < 2:
+            state["posted"][vid + "-trick"] = {"skipped": "fewer than 2 verified tricks", "publish": v["publish"],
+                                               "telegram": "skipped", "title": ""}
+            continue
+        picks[subject] = (subject, chap[chid], int(n), vid + "-trick")
+    return [picks[s] for s in ("Quant", "Reasoning", "English") if s in picks]
+
+
+class QuotaStop(Exception):
+    pass
 
 
 def upload(tok, mp4, meta, publish_at, test):
@@ -180,17 +215,20 @@ def telegram():
     now = dt.datetime.now(dt.timezone.utc)
     sent = 0
     for vid, v in sorted(state["posted"].items(), key=lambda kv: kv[1]["publish"]):
-        if v.get("telegram") or dt.datetime.fromisoformat(v["publish"]) > now:
+        if v.get("telegram") or not v.get("video") or dt.datetime.fromisoformat(v["publish"]) > now:
             continue
-        subject, ch = chap.get(vid.rsplit("-", 1)[0], ("SSC", {"name": "", "practice": ""}))
+        is_trick = vid.endswith("-trick")
+        base = vid[:-6] if is_trick else vid
+        subject, ch = chap.get(base.rsplit("-", 1)[0], ("SSC", {"name": "", "practice": ""}))
         title = v["title"].replace(" #shorts", "").split(" | ")[0]
         concept = title.split(": ", 1)[1] if ": " in title else title
-        n = int(vid.rsplit("-", 1)[1])
-        cfile = os.path.join(HERE, "concepts", vid.rsplit("-", 1)[0] + ".json")
+        n = int(base.rsplit("-", 1)[1])
+        cfile = os.path.join(HERE, "concepts", base.rsplit("-", 1)[0] + ".json")
         of = len(load(cfile, {}).get("concepts", [])) or "?"
         e = html.escape
-        text = (f"🎬 <b>{e(subject)} Concept · {e(ch['name'])} {n}/{of}</b>\n"
-                f"{e(concept)}\n\n"
+        head = (f"💡 <b>{e(subject)} Short Tricks · {e(ch['name'])} {n}/{of}</b>\n" if is_trick
+                else f"🎬 <b>{e(subject)} Concept · {e(ch['name'])} {n}/{of}</b>\n")
+        text = (head + f"{e(concept)}\n\n"
                 f"▶️ Watch (40 sec): https://youtube.com/shorts/{v['video']}\n"
                 + (f"📝 Practise {e(ch['name'])} free: https://trickyssc.com/{ch['practice']}?utm_source=telegram\n"
                    if ch.get("practice") else "")
@@ -223,9 +261,11 @@ def main():
         if not os.environ.get(k):
             raise SystemExit(f"Secret {k} is missing: add it in repo Settings → Secrets and variables → Actions.")
     state = load(STATE, {"posted": {}, "playlists": {}})
-    items = next_items(state)
+    items = [(s_, c_, n_, v_, False) for (s_, c_, n_, v_) in next_items(state)]
     if a.test:
         items = items[:1]
+    else:
+        items += [(s_, c_, n_, v_, True) for (s_, c_, n_, v_) in trick_items(state)]
     if not items:
         print("Nothing to post today (no written concepts waiting).")
         return
@@ -233,18 +273,22 @@ def main():
     global SNAP_PLAYLISTS
     SNAP_PLAYLISTS, existing = channel_snapshot(tok) if not a.test else ({}, {})
     today = dt.datetime.now(IST).date()
-    for subject, ch, n, vid in items:
+    for subject, ch, n, vid, is_trick in items:
         subprocess.run([sys.executable, os.path.join(HERE, "make_shorts.py"), "--chapter", ch["id"],
-                        "--ids", f"{n:02d}", "--out", OUT], check=True)
+                        "--ids", f"{n:02d}", "--out", OUT] + (["--tricks"] if is_trick else []), check=True)
         meta = parse_meta(os.path.join(OUT, vid + ".txt"))
-        hh, mm = SLOTS[subject]
+        hh, mm = (TRICK_SLOTS if is_trick else SLOTS)[subject]
         when = dt.datetime(today.year, today.month, today.day, hh, mm, tzinfo=IST).astimezone(dt.timezone.utc)
         clean_title = meta["TITLE"].replace("<", "‹").replace(">", "›")[:100]
         found = existing.get(clean_title)
         if found and found["live"] and not a.test:
             video_id, st = found["id"], {"privacyStatus": "already uploaded"}
         else:
-            video_id, st = upload(tok, os.path.join(OUT, vid + ".mp4"), meta, when, a.test)
+            try:
+                video_id, st = upload(tok, os.path.join(OUT, vid + ".mp4"), meta, when, a.test)
+            except QuotaStop as e:
+                print(f"YouTube daily upload limit reached — {vid} and the rest wait for tomorrow. ({str(e)[:120]})")
+                break
         if not a.test:
             state["posted"][vid] = {"video": video_id, "publish": when.isoformat(), "title": meta["TITLE"],
                                     "playlist": "pending"}
@@ -252,7 +296,7 @@ def main():
             pl = playlist_for(tok, state, ch, meta.get("PLAYLIST", f"{ch['name']} | SSC Concepts"))
             save(state)
             add_to_playlist(tok, state, vid, pl, video_id)
-        print(f"{'TEST ' if a.test else ''}{vid} → https://youtu.be/{video_id}  "
+        print(f"{'TEST ' if a.test else ''}{'TRICKS ' if is_trick else ''}{vid} → https://youtu.be/{video_id}  "
               f"({st.get('privacyStatus')}{', publishes ' + when.astimezone(IST).strftime('%d %b %H:%M IST') if not a.test else ''})")
     if not a.test:
         for k, v in list(state["posted"].items()):          # retry earlier playlist adds that failed

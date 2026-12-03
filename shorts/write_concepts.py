@@ -271,5 +271,114 @@ def main():
     print(f"Run finished: {done} chapters written, {left} left. Total spend ${SPEND['usd']:.2f}")
 
 
+# ------------------------------------------------------------------ tricks (TSSC-SHORTS-TRICKS)
+TRICK_STYLE = """You write exam short tricks for SSC CGL students, for a 40-second YouTube Short that follows a concept video.
+For EACH concept given, write 2 or 3 tricks a student can apply in the exam to solve that kind of question faster or avoid a common trap. Real, correct shortcuts used by SSC toppers, specific to the concept, not generic advice ("practise daily" is not a trick). No questions.
+
+Each trick is a JSON object:
+  "name": the trick in a few words, at most 50 characters
+  "how":  how to apply it, at most 120 characters
+  "eg":   a worked example applying it, at most 90 characters, starting directly with the example
+Return ONLY a JSON array with one entry per concept, in order: {"n": <concept number>, "tricks": [ ...2 or 3 trick objects... ]}
+Use only plain text and these symbols: + − × ÷ = ≠ ≤ ≥ < > ² ³ √ π ° % → ½ ¼ ¾ ∴ ' " ( ) [ ] / : ; , . ! ? and digits. Powers above 3 as ^ (2^5). No LaTeX, no markdown, no emoji. Double-check every example."""
+
+TRICK_VERIFY = """You are a strict SSC exam expert checking short tricks before they go public.
+For each trick, check that the method is correct in general (not just for the example), and that the example's working and result are exactly right.
+Return ONLY a JSON array: {"n": <concept number>, "k": <trick number, 1-based>, "ok": true/false, "issue": "<short note if wrong, else empty>"}"""
+
+TLIM = {"name": 50, "how": 120, "eg": 90}
+
+
+def trick_problems(tr):
+    p = []
+    for k in ("name", "how", "eg"):
+        if not isinstance(tr.get(k), str) or not tr[k].strip():
+            return [f"missing {k}"]
+        if len(tr[k]) > TLIM[k] + 15:
+            p.append(f"{k} too long")
+    if CMAP:
+        bad = {ch for ch in tr["name"] + tr["how"] + tr["eg"] if ord(ch) > 127 and ord(ch) not in CMAP}
+        if bad:
+            p.append("characters the video font lacks: " + "".join(sorted(bad)))
+    return p
+
+
+def do_tricks(chfile, review):
+    d = json.load(open(chfile, encoding="utf-8"))
+    cons = d["concepts"]
+    todo = [i for i, c in enumerate(cons) if "tricks" not in c]
+    for s in range(0, len(todo), CHUNK):
+        idx = todo[s:s + CHUNK]
+        listing = [{"n": i + 1, "title": cons[i]["title"], "rule": cons[i]["lines"], "example": cons[i]["example"]}
+                   for i in idx]
+        user = f"Chapter: {d['chapter']}\nConcepts:\n" + json.dumps(listing, ensure_ascii=False, indent=1)
+        try:
+            out = parse_array(call(TRICK_STYLE, user))
+        except (ValueError, json.JSONDecodeError):
+            out = parse_array(call(TRICK_STYLE, user))
+        got = {o.get("n"): o.get("tricks", []) for o in out if isinstance(o, dict)}
+        cand = {}
+        for i in idx:
+            trs = [t for t in got.get(i + 1, []) if isinstance(t, dict) and not trick_problems(t)][:3]
+            cand[i] = trs
+        flat = [{"n": i + 1, "k": k + 1, "trick": t} for i in idx for k, t in enumerate(cand[i])]
+        verdict = {}
+        if flat:
+            for r in parse_array(call(TRICK_VERIFY, json.dumps(flat, ensure_ascii=False, indent=1))):
+                verdict[(r.get("n"), r.get("k"))] = (r.get("ok") is True, r.get("issue", ""))
+        for i in idx:
+            keep = []
+            for k, t in enumerate(cand[i]):
+                ok, issue = verdict.get((i + 1, k + 1), (False, "not verified"))
+                if ok:
+                    keep.append(t)
+                else:
+                    review.append({"chapter_id": d["chapter_id"], "concept": cons[i]["title"],
+                                   "problem": f"trick dropped: {t.get('name')} — {issue}"})
+            cons[i]["tricks"] = keep if len(keep) >= 2 else []
+        json.dump(d, open(chfile, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"   {d['chapter']}: tricks for {min(s + CHUNK, len(todo))}/{len(todo)} · spend ${SPEND['usd']:.2f}")
+    return d
+
+
+def tricks_main(a):
+    syl = json.load(open(os.path.join(HERE, "syllabus.json"), encoding="utf-8"))
+    rpath = os.path.join(CDIR, "_review.json")
+    review = json.load(open(rpath)) if os.path.exists(rpath) else []
+    done = 0
+    queues = [[c for c in s["chapters"]] for s in syl["subjects"] if s["name"] in ("Quant", "Reasoning", "English")]
+    order = []
+    while any(queues):
+        for q in queues:
+            if q: order.append(q.pop(0))
+    for ch in order:
+        f = os.path.join(CDIR, ch["id"] + ".json")
+        if not os.path.exists(f):
+            continue
+        d = json.load(open(f, encoding="utf-8"))
+        if all("tricks" in c for c in d["concepts"]):
+            continue
+        if done >= a.max_chapters:
+            break
+        print(f"== tricks · {d['chapter']}")
+        do_tricks(f, review)
+        json.dump(review, open(rpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        done += 1
+        if a.commit:
+            git_commit(f"shorts: tricks for {ch['id']} (spend ${SPEND['usd']:.2f})", [f, rpath, SPEND_FILE])
+    print(f"Tricks run finished: {done} chapters. Total spend ${SPEND['usd']:.2f}")
+
+
 if __name__ == "__main__":
-    main()
+    if "--tricks" in sys.argv:
+        sys.argv.remove("--tricks")
+        _ap = argparse.ArgumentParser()
+        _ap.add_argument("--max-chapters", type=int, default=999)
+        _ap.add_argument("--commit", action="store_true")
+        _ap.add_argument("--subject", default="")
+        _a = _ap.parse_args()
+        if not os.environ.get("ANTHROPIC_API_KEY"):
+            raise SystemExit("ANTHROPIC_API_KEY secret is missing.")
+        tricks_main(_a)
+    else:
+        main()

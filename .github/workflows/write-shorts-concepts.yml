@@ -55,3 +55,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python shorts/write_concepts.py --commit --max-chapters "$MAX_CHAPTERS"
+          python shorts/write_concepts.py --tricks --commit --max-chapters 40

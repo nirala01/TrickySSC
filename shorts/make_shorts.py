@@ -299,6 +299,43 @@ def progress_bar(it, accent):
     return im
 
 
+def build_tricks(it, accent):
+    """TSSC-SHORTS-TRICKS: 2-3 exam tricks for one concept, shown one at a time. No question."""
+    els, X, CW = [], 70, W - 140
+    tricks = it["tricks"]
+    els.append(El(pill(f"{it['chapter']} · Tricks for Concept {it['no']}/{it['of']}", accent, 34), X, 250, 0.2))
+    head = fit_block(f"{len(tricks)} exam tricks: {it['title']}", "ExtraBold", (80, 70, 62, 56), CW, 300)
+    els.append(El(head, X, 345, 0.5))
+    y0 = 345 + head.height + 50
+    t = 2.6
+    per = 10.0                                   # seconds each trick stays on screen
+    for k, tr in enumerate(tricks):
+        nb = text_block(f"Trick {k + 1}", F("ExtraBold", 40), accent, CW - 80)
+        name = fit_block(tr["name"], "ExtraBold", (60, 54, 48), CW - 80, 200)
+        how = fit_block(tr["how"], "Bold", (50, 46, 42), CW - 80, 420)
+        eg = fit_block("e.g.  " + tr["eg"], "SemiBold", (46, 42, 38), CW - 80, 300, accent)
+        h = nb.height + name.height + how.height + eg.height + 40 + 30 + 40 + 90
+        c = card(CW, h)
+        yy = 45
+        for blk, gap in ((nb, 10), (name, 30), (how, 40), (eg, 0)):
+            c.alpha_composite(blk, (40, yy))
+            yy += blk.height + gap
+        els.append(El(c, X, y0, t, t + per - 0.4))
+        t += per
+    # dots: which trick is showing
+    dots = []
+    for k in range(len(tricks)):
+        im = Image.new("RGBA", (CW, 60), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        for j in range(len(tricks)):
+            col = accent if j == k else (51, 65, 85)
+            d.rounded_rectangle((j * 90, 20, j * 90 + 70, 36), 8, fill=col)
+        d.text((len(tricks) * 90 + 20, 8), "Use these in the CGL exam", font=F("SemiBold", 34), fill=MUTED)
+        els.append(El(im, X, 1700, 2.6 + k * per, 2.6 + (k + 1) * per - 0.4, slide=0))
+    t_end = t + 0.2
+    return els, (0, 0, W // 2, 1600), 2.6, t_end
+
+
 def cta_elements(accent, t0, page):
     X, CW = 70, W - 140
     c = card(CW, 560, fill=(30, 38, 56), border=accent)
@@ -376,13 +413,15 @@ def render(it, outdir, meta_only=False):
         els, (c0, cs, ccx, ccy), t_a, t_end = build_concept(it, accent)
     elif it["type"] == "trick":
         els, (c0, cs, ccx, ccy), t_a, t_end = build_trick(it, accent)
+    elif it["type"] == "tricks":
+        els, (c0, cs, ccx, ccy), t_a, t_end = build_tricks(it, accent)
     else:
         els, (c0, cs, ccx, ccy), t_a, t_end = build_pyq(it, accent)
     for e in els:  # everything leaves before the CTA
         if e.t1 is None:
             e.t1 = t_end
     els += cta_elements(accent, t_end + 0.3, page)
-    dur = t_end + (5.3 if it["type"] == "concept" else 4.0)
+    dur = t_end + (5.3 if it["type"] in ("concept", "tricks") else 4.0)
     if meta_only:
         return write_meta(it, outdir, dur)
     logo = Image.open(os.path.join(HERE, "logo.png")).convert("RGBA").resize((90, 90), Image.LANCZOS)
@@ -415,6 +454,27 @@ def write_meta(it, outdir, dur):
     accent, page, short = THEME[it["sub"]]
 
     link = f"{SITE}/{page}" + UTM.format(id=it["id"])
+    if it["type"] == "tricks":
+        utm = UTM.format(id=it["id"])
+        base = f"{it['chapter']} Tricks: {it['title']}"
+        title = f"{base} | SSC CGL Short Tricks #shorts"
+        if len(title) > 100:
+            title = f"{base} #shorts"
+        if len(title) > 100:
+            title = base[:91].rstrip() + " #shorts"
+        body = (f"{len(it['tricks'])} exam tricks for {it['chapter']} — Concept {it['no']} of {it['of']}: {it['title']}\n\n" +
+                "\n\n".join(f"Trick {k + 1}: {tr['name']}\n{tr['how']}\ne.g. {tr['eg']}" for k, tr in enumerate(it["tricks"])))
+        desc = (f"{body}\n\nWatch the concept video and the whole chapter in the playlist.\n"
+                f"Practise {it['chapter']} free: {SITE}/{it['practice']}{utm}\n"
+                f"Free mocks and PYQs: {SITE}/{utm}\nTelegram: https://t.me/trickyssc\n\n"
+                f"#ssc #sscgl #shorttricks #{short.lower()} #trickyssc")
+        tags = ["SSC CGL", "SSC CHSL", "SSC short tricks", f"{short} tricks", it["chapter"],
+                f"{it['chapter']} tricks", it["title"][:60], "Tricky SSC"]
+        with open(os.path.join(outdir, it["id"] + ".txt"), "w", encoding="utf-8") as f:
+            f.write(f"TITLE:\n{title}\n\nPLAYLIST:\n{it['chapter']} | SSC {short} Concepts\n\n"
+                    f"DESCRIPTION:\n{desc}\n\nTAGS:\n{', '.join(tags)}\n")
+        print(f"{it['id']}  {dur:.1f}s  {os.path.join(outdir, it['id'])}.mp4")
+        return
     if it["type"] == "concept":
         utm = UTM.format(id=it["id"])
         base = f"{it['chapter']}: {it['title']}"
@@ -462,6 +522,7 @@ def main():
     ap.add_argument("--ids", default="")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--chapter", default="", help="render a concept chapter, e.g. quant.number-system")
+    ap.add_argument("--tricks", action="store_true", help="with --chapter: render the trick videos")
     ap.add_argument("--meta-only", action="store_true", help="only rewrite the .txt files")
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
     a = ap.parse_args()
@@ -470,11 +531,13 @@ def main():
         q = [dict(c, type="concept", id=f"{a.chapter}-{n:02d}", no=n, of=len(ch["concepts"]),
                   sub=ch["sub"], chapter=ch["chapter"], practice=ch["practice"], notes=ch.get("notes"))
              for n, c in enumerate(ch["concepts"], 1)]
+        if a.tricks:
+            q = [dict(i, type="tricks", id=i["id"] + "-trick") for i in q if len(i.get("tricks") or []) >= 2]
     else:
         q = json.load(open(os.path.join(HERE, "queue.json"), encoding="utf-8"))["items"]
     if a.ids:
         want = set(a.ids.split(","))
-        q = [i for i in q if i["id"] in want or i["id"].rsplit("-", 1)[-1] in want]
+        q = [i for i in q if i["id"] in want or i["id"].replace("-trick", "").rsplit("-", 1)[-1] in want]
     else:
         q = [i for i in q if not i.get("done")]
     if a.limit:
