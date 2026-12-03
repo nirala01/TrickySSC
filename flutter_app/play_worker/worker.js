@@ -5,6 +5,8 @@
 //   2. the purchase is checked with Google Play    -> it is real and paid
 //   3. entitlements/{uid}.modules[<pass>] is set   -> the pass opens in the app and on the website
 //   4. a row is added to payments (My orders) and the purchase is consumed (so it can be renewed later)
+// Google Play sends: POST /rtdn (see rtdn() below) — a payment confirmed while the app is closed opens the pass;
+//   a refunded order is flagged on admin-premium.html (the pass is NOT closed automatically).
 //
 // One secret, set in Cloudflare (Worker -> Settings -> Variables and Secrets), never in this file:
 //   GOOGLE_SA_JSON = the whole service-account JSON of the Firebase project.
@@ -240,19 +242,160 @@ async function grantUpgrade(pid, tok, uid, orderId) {
   return { st, added, year };
 }
 
+// ---- One purchase: check it with Google Play, open the pass, write the order row, consume.
+// Used by /verify (the app, [uid] from the student's login) and by /rtdn (Google's own notification, [uid] null:
+// the buyer is then the account id the app attached to the purchase). Returns [reply, http status]. (2026-12-03)
+async function openPurchase(pid, tok, uid, productId, purchaseToken, amount) {
+  const product = productOf(productId);
+  if (!product || purchaseToken.length < 20) return [{ ok: false, error: 'bad-request' }, 400];
+
+  // 1. is the purchase real and paid?
+  const api = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${PACKAGE}/purchases/products/${productId}/tokens/${encodeURIComponent(purchaseToken)}`;
+  const gr = await fetch(api, { headers: { authorization: 'Bearer ' + tok } });
+  if (gr.status !== 200) {
+    // shown in Cloudflare -> Worker -> Observability: why Google did not confirm the purchase (no secrets in it)
+    console.log('play-check', productId, gr.status, (await gr.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 300));
+    return [{ ok: false, error: 'not-found-at-google', status: gr.status }, 402];
+  }
+  const g = await gr.json();
+  if (g.purchaseState === 2) return [{ ok: false, error: 'pending' }, 202];   // e.g. cash / slow UPI: Play tells the app (and /rtdn) again when it is paid
+  if (g.purchaseState !== 0) { console.log('play-check', productId, 'state', g.purchaseState); return [{ ok: false, error: 'not-paid' }, 402]; }
+  if (uid && g.obfuscatedExternalAccountId && g.obfuscatedExternalAccountId !== uid) return [{ ok: false, error: 'other-account' }, 409];
+  if (!uid) uid = g.obfuscatedExternalAccountId || '';
+  if (!/^[A-Za-z0-9_-]{6,128}$/.test(uid)) return [{ ok: false, error: 'no-account' }, 409];
+
+  const hash = b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(purchaseToken)));
+  const recPath = `play_purchases/${hash}`;
+  let rec = await fsGet(pid, tok, recPath);
+  const recStatus = (((rec || {}).fields || {}).status || {}).stringValue || '';
+
+  let web = null, keys;
+  if (product.upgrade) {
+    if (!rec) {   // eligibility is checked once, when the purchase is first seen (a retry after the grant would read "already full")
+      const q = await quote(pid, tok, uid);
+      // not acknowledged -> Google refunds it automatically within 3 days
+      if (q.full) return [{ ok: false, error: 'already-full' }, 409];
+      if (!q.paid || q.price === null || product.price < q.price) return [{ ok: false, error: 'not-eligible', price: q.price }, 409];
+    }
+    keys = await upgradeKeys(pid, tok);
+  } else {
+    web = await websiteProduct(pid, tok, product);
+    keys = [...new Set([...product.keys, ...((web && web.grants) || [])])].filter((k) => !DROP.includes(k));
+  }
+
+  // 2. one purchase unlocks one account, once
+  const payPath = `payments/play_${hash}`;
+  const okAmount = isFinite(amount) && amount > 0 && amount < 100000;
+  let expMs;
+  if (rec) {
+    const f = rec.fields || {};
+    if ((f.uid || {}).stringValue !== uid) return [{ ok: false, error: 'used' }, 409];
+    expMs = Date.parse((f.expiresAt || {}).timestampValue);
+    if (recStatus === 'granted') {
+      // consume again — if the first consume failed, Play would keep saying "You already own this item"
+      // and the student could never renew or buy this pass again.
+      if (g.consumptionState !== 1) await fetch(api + ':consume', { method: 'POST', headers: { authorization: 'Bearer ' + tok } }).catch(() => {});
+      // the pass was opened from Google's notification, which carries no price: the app fills it in now
+      if (okAmount) {
+        const pay = await fsGet(pid, tok, payPath);
+        if (pay && !((pay.fields || {}).amount || {}).doubleValue) await fsPatch(pid, tok, payPath, { amount: { doubleValue: amount } }, ['amount']);
+      }
+      return [{ ok: true, key: product.key, expiresAt: expMs, repeat: true }, 200];
+    }
+  } else {
+    const ent = await fsGet(pid, tok, `entitlements/${uid}`);
+    expMs = 0;
+    if (product.upgrade) expMs = Date.now() + VALID_DAYS * 86400000;
+    else for (const k of keys) expMs = Math.max(expMs, expiryFor(ent, k));
+    const st = await fsPatch(pid, tok, recPath, {
+      uid: str(uid), productId: str(productId), key: str(product.key), orderId: str(g.orderId || ''), status: str('pending'),
+      expiresAt: ts(expMs), createdAt: ts(Date.now()),
+    }, ['uid', 'productId', 'key', 'orderId', 'status', 'expiresAt', 'createdAt'], '&currentDocument.exists=false');
+    if (st !== 200) return [{ ok: false, error: 'busy' }, 409];
+  }
+
+  // 3. open the pass (each course of a combo: renewing early adds a year on top of its own expiry)
+  const entNow = await fsGet(pid, tok, `entitlements/${uid}`);
+  const fields = {}, mask = ['updatedAt'];
+  for (const k of keys) {
+    // validity rule: a course already running keeps its own expiry. Only a course this same order opened
+    // (the grant is being retried) is written again. 2026-11-18: the old check compared `!a === b`, which is
+    // never true, so the upgrade moved every running course to a year from today.
+    const curOrder = ((((((((entNow || {}).fields || {}).modules || {}).mapValue || {}).fields || {})[k] || {}).mapValue || { fields: {} }).fields.orderId || {}).stringValue || '';
+    if (product.upgrade && activeExp(entNow, k) && !(g.orderId && curOrder === g.orderId)) continue;
+    const e = product.upgrade ? expMs : keys.length === 1 ? expMs : expiryFor(entNow, k, true);
+    fields[k] = { mapValue: { fields: { active: { booleanValue: true }, expiresAt: ts(e), source: str('google-play'), orderId: str(g.orderId || '') } } };
+    mask.push('modules.`' + k + '`');
+  }
+  const st = await fsPatch(pid, tok, `entitlements/${uid}`, { modules: { mapValue: { fields } }, updatedAt: ts(Date.now()) }, mask);
+  if (st !== 200) return [{ ok: false, error: 'grant-failed' }, 500];
+
+  // 4. order row for "My orders", mark done, consume (lets the student renew next year)
+  // buyer details for admin-premium.html (the website's checkout writes them from the form)
+  const uf = ((await fsGet(pid, tok, `users/${uid}`)) || {}).fields || {};
+  const us = k => (uf[k] || {}).stringValue || '';
+  await fsPatch(pid, tok, payPath, {
+    name: str(us('name')), email: str(us('email')), mobile: str(us('phone') || us('mobile')), place: str(us('place') || us('city')),
+    grantedKeys: { arrayValue: { values: keys.map(str) } }, expiresAt: ts(expMs),
+    mode: str(g.purchaseType === 0 ? 'test' : 'live'), platform: str('app'),
+    uid: str(uid), status: str('paid'), gateway: str('google-play'), productId: str(productId), courseId: str(web && web.id ? web.id : product.key), productLabel: str(web && web.label ? web.label : product.label),
+    amount: okAmount ? { doubleValue: amount } : str(''),
+    paymentId: str(g.orderId || ''), orderId: str(g.orderId || ''), paidAt: ts(Number(g.purchaseTimeMillis) || Date.now()), createdAt: ts(Date.now()),
+  }, ['uid', 'status', 'gateway', 'productId', 'courseId', 'productLabel', 'amount', 'paymentId', 'orderId', 'paidAt', 'createdAt',
+      'name', 'email', 'mobile', 'place', 'grantedKeys', 'expiresAt', 'mode', 'platform']);
+  await fsPatch(pid, tok, recPath, { status: str('granted') }, ['status']);
+  await fetch(api + ':consume', { method: 'POST', headers: { authorization: 'Bearer ' + tok } }).catch(() => {});
+  return [{ ok: true, key: product.key, expiresAt: expMs }, 200];
+}
+
+// ---- POST /rtdn : Google Play's own notifications (Play Console -> Monetisation setup -> Real-time developer
+// notifications -> a Pub/Sub topic whose push subscription points at this URL). (2026-12-03)
+//   * payment confirmed (e.g. a slow UPI payment, the app closed): the pass opens without the app.
+//   * order refunded / charged back: the order is FLAGGED for admin-premium.html. No pass is closed here.
+// A notification is only a hint: every purchase is checked again with Google, and a refund flag is written only on
+// an order this Worker itself recorded, so a made-up notification cannot open or flag anything.
+// Reply 2xx = done (Pub/Sub stops), 5xx = try again later.
+async function rtdn(sa, pid, body) {
+  let n;
+  try { n = JSON.parse(atob(String(((body || {}).message || {}).data || ''))); } catch (e) { return json({ ok: true, skipped: 'bad-message' }); }
+  if (!n || n.packageName !== PACKAGE) return json({ ok: true, skipped: 'other-app' });
+  const tok = await accessToken(sa);
+  const one = n.oneTimeProductNotification;
+  if (one && one.notificationType === 1) {
+    const [out, status] = await openPurchase(pid, tok, null, String(one.sku || ''), String(one.purchaseToken || ''), NaN);
+    console.log('rtdn-purchase', one.sku, status, out.error || 'ok');
+    // busy = the app is opening the same purchase right now; server errors: let Pub/Sub send it again
+    return json(out, out.error === 'busy' || status >= 500 ? 503 : 200);
+  }
+  const v = n.voidedPurchaseNotification;
+  if (v && v.purchaseToken) {
+    const hash = b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(v.purchaseToken))));
+    const payPath = `payments/play_${hash}`;
+    const pay = await fsGet(pid, tok, payPath);
+    if (!pay) { console.log('rtdn-voided', 'no order here', v.orderId || ''); return json({ ok: true, skipped: 'unknown-order' }); }
+    const st = await fsPatch(pid, tok, payPath, {
+      refunded: { booleanValue: true }, refundedAt: ts(Number(n.eventTimeMillis) || Date.now()),
+      refundNote: str(v.refundType === 2 ? 'partial refund on Google Play' : 'refunded on Google Play'),
+    }, ['refunded', 'refundedAt', 'refundNote']);
+    console.log('rtdn-voided', v.orderId || '', st);
+    return json({ ok: st === 200, flagged: st === 200 }, st === 200 ? 200 : 503);
+  }
+  return json({ ok: true, skipped: 'not-used' });   // test message, a cancelled pending payment, subscriptions
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     if (req.method === 'GET') return json({ ok: true, service: 'trickyssc-play' });
-    if (req.method !== 'POST' || !['/verify', '/quote', '/upgrade-free'].includes(url.pathname)) return json({ ok: false, error: 'not-found' }, 404);
+    if (req.method !== 'POST' || !['/verify', '/quote', '/upgrade-free', '/rtdn'].includes(url.pathname)) return json({ ok: false, error: 'not-found' }, 404);
     try {
       if (!env.GOOGLE_SA_JSON) return json({ ok: false, error: 'not-configured' }, 500);
       const sa = JSON.parse(env.GOOGLE_SA_JSON);
       const pid = sa.project_id;
       const b = await req.json();
       await loadCatalog();
-      if (url.pathname !== '/verify') {
+      if (url.pathname !== '/verify' && url.pathname !== '/rtdn') {
         const who = await verifyIdToken(b.idToken, pid);
         if (!who) return json({ ok: false, error: 'sign-in' }, 401);
         const t = await accessToken(sa);
@@ -273,92 +416,11 @@ export default {
         }, ['uid', 'status', 'gateway', 'productId', 'courseId', 'productLabel', 'amount', 'mode', 'platform', 'name', 'email', 'mobile', 'grantedKeys', 'expiresAt', 'paidAt', 'createdAt']);
         return json({ ok: true, added: g.added });
       }
-      const product = productOf(b.productId);
-      const purchaseToken = String(b.purchaseToken || '');
-      if (!product || purchaseToken.length < 20) return json({ ok: false, error: 'bad-request' }, 400);
+      if (url.pathname === '/rtdn') return rtdn(sa, pid, b);
       const uid = await verifyIdToken(b.idToken, pid);
       if (!uid) return json({ ok: false, error: 'sign-in' }, 401);
-
-      // 1. is the purchase real and paid?
-      const tok = await accessToken(sa);
-      let web = null, keys;
-      if (product.upgrade) {
-        const q = await quote(pid, tok, uid);
-        // not acknowledged -> Google refunds it automatically within 3 days
-        if (q.full) return json({ ok: false, error: 'already-full' }, 409);
-        if (!q.paid || q.price === null || product.price < q.price) return json({ ok: false, error: 'not-eligible', price: q.price }, 409);
-        keys = await upgradeKeys(pid, tok);
-      } else {
-        web = await websiteProduct(pid, tok, product);
-        keys = [...new Set([...product.keys, ...((web && web.grants) || [])])].filter((k) => !DROP.includes(k));
-      }
-      const api = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${PACKAGE}/purchases/products/${b.productId}/tokens/${encodeURIComponent(purchaseToken)}`;
-      const gr = await fetch(api, { headers: { authorization: 'Bearer ' + tok } });
-      if (gr.status !== 200) {
-        // shown in Cloudflare -> Worker -> Observability: why Google did not confirm the purchase (no secrets in it)
-        console.log('play-check', b.productId, gr.status, (await gr.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 300));
-        return json({ ok: false, error: 'not-found-at-google', status: gr.status }, 402);
-      }
-      const g = await gr.json();
-      if (g.purchaseState === 2) return json({ ok: false, error: 'pending' }, 202);   // e.g. cash / slow UPI: Play tells the app again when it is paid
-      if (g.purchaseState !== 0) { console.log('play-check', b.productId, 'state', g.purchaseState); return json({ ok: false, error: 'not-paid' }, 402); }
-      if (g.obfuscatedExternalAccountId && g.obfuscatedExternalAccountId !== uid) return json({ ok: false, error: 'other-account' }, 409);
-
-      // 2. one purchase unlocks one account, once
-      const hash = b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(purchaseToken)));
-      const recPath = `play_purchases/${hash}`;
-      let rec = await fsGet(pid, tok, recPath);
-      let expMs;
-      if (rec) {
-        const f = rec.fields || {};
-        if ((f.uid || {}).stringValue !== uid) return json({ ok: false, error: 'used' }, 409);
-        expMs = Date.parse((f.expiresAt || {}).timestampValue);
-        if ((f.status || {}).stringValue === 'granted') return json({ ok: true, key: product.key, expiresAt: expMs, repeat: true });
-      } else {
-        const ent = await fsGet(pid, tok, `entitlements/${uid}`);
-        expMs = 0;
-        if (product.upgrade) expMs = Date.now() + VALID_DAYS * 86400000;
-        else for (const k of keys) expMs = Math.max(expMs, expiryFor(ent, k));
-        const st = await fsPatch(pid, tok, recPath, {
-          uid: str(uid), productId: str(b.productId), key: str(product.key), orderId: str(g.orderId || ''), status: str('pending'),
-          expiresAt: ts(expMs), createdAt: ts(Date.now()),
-        }, ['uid', 'productId', 'key', 'orderId', 'status', 'expiresAt', 'createdAt'], '&currentDocument.exists=false');
-        if (st !== 200) return json({ ok: false, error: 'busy' }, 409);
-      }
-
-      // 3. open the pass (each course of a combo: renewing early adds a year on top of its own expiry)
-      const entNow = await fsGet(pid, tok, `entitlements/${uid}`);
-      const fields = {}, mask = ['updatedAt'];
-      for (const k of keys) {
-        // validity rule: a course already running keeps its own expiry. Only a course this same order opened
-        // (the grant is being retried) is written again. 2026-11-18: the old check compared `!a === b`, which is
-        // never true, so the upgrade moved every running course to a year from today.
-        const curOrder = ((((((((entNow || {}).fields || {}).modules || {}).mapValue || {}).fields || {})[k] || {}).mapValue || { fields: {} }).fields.orderId || {}).stringValue || '';
-        if (product.upgrade && activeExp(entNow, k) && !(g.orderId && curOrder === g.orderId)) continue;
-        const e = product.upgrade ? expMs : keys.length === 1 ? expMs : expiryFor(entNow, k, true);
-        fields[k] = { mapValue: { fields: { active: { booleanValue: true }, expiresAt: ts(e), source: str('google-play'), orderId: str(g.orderId || '') } } };
-        mask.push('modules.`' + k + '`');
-      }
-      const st = await fsPatch(pid, tok, `entitlements/${uid}`, { modules: { mapValue: { fields } }, updatedAt: ts(Date.now()) }, mask);
-      if (st !== 200) return json({ ok: false, error: 'grant-failed' }, 500);
-
-      // 4. order row for "My orders", mark done, consume (lets the student renew next year)
-      const amount = Number(b.amount);
-      // buyer details for admin-premium.html (the website's checkout writes them from the form)
-      const uf = ((await fsGet(pid, tok, `users/${uid}`)) || {}).fields || {};
-      const us = k => (uf[k] || {}).stringValue || '';
-      await fsPatch(pid, tok, `payments/play_${hash}`, {
-        name: str(us('name')), email: str(us('email')), mobile: str(us('phone') || us('mobile')), place: str(us('place') || us('city')),
-        grantedKeys: { arrayValue: { values: keys.map(str) } }, expiresAt: ts(expMs),
-        mode: str(g.purchaseType === 0 ? 'test' : 'live'), platform: str('app'),
-        uid: str(uid), status: str('paid'), gateway: str('google-play'), productId: str(b.productId), courseId: str(web && web.id ? web.id : product.key), productLabel: str(web && web.label ? web.label : product.label),
-        amount: isFinite(amount) && amount > 0 && amount < 100000 ? { doubleValue: amount } : str(''),
-        paymentId: str(g.orderId || ''), orderId: str(g.orderId || ''), paidAt: ts(Number(g.purchaseTimeMillis) || Date.now()), createdAt: ts(Date.now()),
-      }, ['uid', 'status', 'gateway', 'productId', 'courseId', 'productLabel', 'amount', 'paymentId', 'orderId', 'paidAt', 'createdAt',
-          'name', 'email', 'mobile', 'place', 'grantedKeys', 'expiresAt', 'mode', 'platform']);
-      await fsPatch(pid, tok, recPath, { status: str('granted') }, ['status']);
-      await fetch(api + ':consume', { method: 'POST', headers: { authorization: 'Bearer ' + tok } }).catch(() => {});
-      return json({ ok: true, key: product.key, expiresAt: expMs });
+      const [out, status] = await openPurchase(pid, await accessToken(sa), uid, b.productId, String(b.purchaseToken || ''), Number(b.amount));
+      return json(out, status);
     } catch (e) {
       console.log('play-error', url.pathname, String((e && e.message) || e).slice(0, 200));
       return json({ ok: false, error: 'server' }, 500);

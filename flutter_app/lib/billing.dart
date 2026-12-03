@@ -159,7 +159,14 @@ class Billing with WidgetsBindingObserver {
           ok = await _verify(p);
         } finally {
           if (fresh) busy.value = false;
-          _stopWaiting(p.productID);
+          if (_lastError != 'pending') _stopWaiting(p.productID);
+        }
+        // 2026-12-03: Google Play has the payment but the bank has not confirmed it yet (the app re-checked
+        // too early). Keep the "waiting" card; no error message. It is checked again on returning to the app.
+        if (!ok && _lastError == 'pending') {
+          _waitIds.add(p.productID);
+          waiting.value ??= p.productID;
+          continue;
         }
         if (ok) {
           if (fresh) recordIntent('paid', _keyOf(p.productID), {'failedAt': '', 'lastError': ''});
@@ -170,6 +177,8 @@ class Billing with WidgetsBindingObserver {
           recordIntent('failed', _keyOf(p.productID), {'failedAt': 'verify', 'lastError': _lastError.isEmpty ? 'paid on Google Play, pass not opened yet' : _lastError});
           onMessage?.call(_lastError == 'already-full' || _lastError == 'not-eligible'
               ? 'This upgrade does not match your account, so it was not used. Google Play refunds it automatically within 3 days.'
+              : _lastError == 'other-account' || _lastError == 'used'
+                  ? 'This payment was made from another TrickySSC login. Sign in with that login and the pass opens.'
               : 'Payment received, but the pass could not be opened yet. It will open automatically; if not, write to contact@trickyssc.com.');
         }
       }
@@ -184,6 +193,16 @@ class Billing with WidgetsBindingObserver {
   String _lastError = '';
 
   Future<bool> _verify(PurchaseDetails p) async {
+    // "busy": the Worker is opening this same purchase from Google's own notification right now — ask again.
+    for (var i = 0; i < 3; i++) {
+      if (await _verifyOnce(p)) return true;
+      if (_lastError != 'busy') return false;
+      await Future<void>.delayed(const Duration(seconds: 3));
+    }
+    return false;
+  }
+
+  Future<bool> _verifyOnce(PurchaseDetails p) async {
     _lastError = '';
     try {
       final u = FirebaseAuth.instance.currentUser;
