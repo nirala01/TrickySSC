@@ -21,7 +21,24 @@
     "10"
    ],
    "ans": 1,
-   "why": "4 of 3 = 12 first; 48 ÷ 12 = 4; 5 × 2 = 10; 4 + 10 − 6 = 8"
+   "why": "4 of 3 = 12 first; 48 ÷ 12 = 4; 5 × 2 = 10; 4 + 10 − 6 = 8",
+   "tricks": [
+    {
+     "name": "÷ and × have equal rank",
+     "how": "Do ÷ and × strictly left to right, whichever comes first. Never multiply first by default.",
+     "eg": "24 ÷ 4 × 2 = 6 × 2 = 12, not 24 ÷ 8 = 3"
+    },
+    {
+     "name": "'Of' before ÷",
+     "how": "Change 'of' to × and solve it before any ÷ beside it. 'Of' binds tighter than ÷ and ×.",
+     "eg": "48 ÷ ½ of 8 = 48 ÷ 4 = 12, not 96 × 8 = 768"
+    },
+    {
+     "name": "Group plus and minus terms",
+     "how": "Add all positive terms, add all negative terms, then subtract once. This means fewer steps and fewer slips.",
+     "eg": "15 − 8 + 23 − 12 = 38 − 20 = 18"
+    }
+   ]
   },
   {
    "title": "Vinculum (bar) and nested brackets",
@@ -39,7 +56,24 @@
     "17"
    ],
    "ans": 0,
-   "why": "Bar first: 4 − 1 = 3; 8 − 3 = 5; 12 − 5 = 7; 30 − 7 = 23"
+   "why": "Bar first: 4 − 1 = 3; 8 − 3 = 5; 12 − 5 = 7; 30 − 7 = 23",
+   "tricks": [
+    {
+     "name": "Bar first, as one number",
+     "how": "Solve every bar before anything else, even inside ( ). Replace it with a single number, then continue.",
+     "eg": "9 − bar(7 − 4) = 9 − 3 = 6, not 9 − 7 − 4"
+    },
+    {
+     "name": "Minus before bracket flips signs",
+     "how": "Open −(a − b) as −a + b. Every sign inside flips; two minuses make a plus.",
+     "eg": "10 − (6 − 2) = 10 − 6 + 2 = 6"
+    },
+    {
+     "name": "Count minus signs in front",
+     "how": "A term flips sign once for each minus bracket it sits inside. Odd count flips, even keeps. Then add straight.",
+     "eg": "20 − [10 − (6 − 3)] = 20 − 10 + 6 − 3 = 13"
+    }
+   ]
   },
   {
    "title": "Surds and indices: the laws of exponents",
@@ -57,7 +91,24 @@
     "27"
    ],
    "ans": 2,
-   "why": "27^(2/3) = 3² = 9 and 9^(−1/2) = 1/3, so 9 × 1/3 = 3"
+   "why": "27^(2/3) = 3² = 9 and 9^(−1/2) = 1/3, so 9 × 1/3 = 3",
+   "tricks": [
+    {
+     "name": "Convert to the same base first",
+     "how": "Write 4, 8, 16 as powers of 2 and 9, 27, 81 as powers of 3, then just add or subtract exponents.",
+     "eg": "8² × 4³ ÷ 16² = 2^6 × 2^6 ÷ 2^8 = 2^4 = 16"
+    },
+    {
+     "name": "Negative power flips the fraction",
+     "how": "(a/b)^(−n) = (b/a)^n. Flip the fraction first, then apply the power.",
+     "eg": "(2/3)^(−2) = (3/2)² = 9/4"
+    },
+    {
+     "name": "Root first, then power",
+     "how": "For a^(m/n), take the nth root first, then raise to m. The numbers stay small.",
+     "eg": "27^(2/3) = (cube root of 27)² = 3² = 9"
+    }
+   ]
   },
   {
    "title": "Rationalising a denominator",
@@ -74,7 +125,24 @@
     "√5 + 1"
    ],
    "ans": 3,
-   "why": "4(√5 + 1)/(5 − 1) = 4(√5 + 1)/4 = √5 + 1"
+   "why": "4(√5 + 1)/(5 − 1) = 4(√5 + 1)/4 = √5 + 1",
+   "tricks": [
+    {
+     "name": "Denominator is simply a − b",
+     "how": "For 1/(√a ± √b), skip expanding. The top becomes the conjugate and the bottom becomes a − b.",
+     "eg": "1/(√5 + √3) = (√5 − √3)/2"
+    },
+    {
+     "name": "Telescoping chain cancels",
+     "how": "When a − b = 1, 1/(√a + √b) = √a − √b. In a chain of such terms, the middle roots cancel: last root − first.",
+     "eg": "1/(1+√2) + 1/(√2+√3) + 1/(√3+2) = 2 − 1 = 1"
+    },
+    {
+     "name": "x = √a + √b gives 1/x instantly",
+     "how": "If a − b = 1, then 1/x is just the conjugate. Use it for x + 1/x or x − 1/x questions.",
+     "eg": "x = √3 + √2 → 1/x = √3 − √2, so x + 1/x = 2√3"
+    }
+   ]
   },
   {
    "title": "Comparing surds",
@@ -92,7 +160,24 @@
     "6^(1/6)"
    ],
    "ans": 1,
-   "why": "Raise all to power 12: 64, 81, 64, 36. The largest is 81, so 3^(1/3)"
+   "why": "Raise all to power 12: 64, 81, 64, 36. The largest is 81, so 3^(1/3)",
+   "tricks": [
+    {
+     "name": "LCM power method",
+     "how": "Raise every surd to the LCM of the root orders. Only whole numbers remain, so compare them directly.",
+     "eg": "2^(1/2), 3^(1/3), 6^(1/6): power 6 → 8, 9, 6, so 3^(1/3) is largest"
+    },
+    {
+     "name": "Equal gap: bigger pair, smaller difference",
+     "how": "√a − √b = (a − b)/(√a + √b). With the same a − b, larger numbers give the smaller difference.",
+     "eg": "√7 − √5 < √5 − √3, since both gaps are 2 and √7 + √5 is bigger"
+    },
+    {
+     "name": "Equal sums: bigger product wins",
+     "how": "If a + b = c + d, squaring √a + √b and √c + √d leaves only √(ab) vs √(cd). The bigger product wins.",
+     "eg": "√5 + √7 vs √3 + √9: both sums are 12, and 35 > 27, so √5 + √7 is bigger"
+    }
+   ]
   },
   {
    "title": "Square root of a surd expression: √(a + 2√b)",
@@ -109,7 +194,24 @@
     "2 + √3"
    ],
    "ans": 3,
-   "why": "4√3 = 2√12; 4 + 3 = 7 and 4 × 3 = 12, so √4 + √3 = 2 + √3"
+   "why": "4√3 = 2√12; 4 + 3 = 7 and 4 × 3 = 12, so √4 + √3 = 2 + √3",
+   "tricks": [
+    {
+     "name": "Make the middle term 2√b first",
+     "how": "If the root term has no 2, rewrite it, e.g. 4√3 = 2√12. Then find x + y = a and xy = b.",
+     "eg": "√(7 + 4√3) = √(7 + 2√12): 4 + 3 = 7, 4 × 3 = 12 → 2 + √3"
+    },
+    {
+     "name": "Factor b, match the sum",
+     "how": "List the factor pairs of b and pick the pair whose sum is a. Put the bigger factor first in the minus form.",
+     "eg": "√(8 − 2√15): 5 × 3 = 15, 5 + 3 = 8 → √5 − √3"
+    },
+    {
+     "name": "Square the option to verify",
+     "how": "(√x ± √y)² = x + y ± 2√(xy). Square each option quickly and match it with the given expression.",
+     "eg": "(√3 + √2)² = 5 + 2√6, so √(5 + 2√6) = √3 + √2"
+    }
+   ]
   },
   {
    "title": "Infinite nested roots: √(x + √(x + ...))",
@@ -126,7 +228,24 @@
     "10"
    ],
    "ans": 2,
-   "why": "y² = 20 − y → y² + y − 20 = 0 → (y + 5)(y − 4) = 0, so y = 4"
+   "why": "y² = 20 − y → y² + y − 20 = 0 → (y + 5)(y − 4) = 0, so y = 4",
+   "tricks": [
+    {
+     "name": "Split x into consecutive factors",
+     "how": "Write x = n(n + 1). The plus form gives the bigger factor n + 1; the minus form gives the smaller factor n.",
+     "eg": "20 = 4 × 5, so √(20 + √(20 + ...)) = 5 and √(20 − √(20 − ...)) = 4"
+    },
+    {
+     "name": "Verify the option in one line",
+     "how": "The plus form needs y² − y = x. The minus form needs y² + y = x. Test each option against this.",
+     "eg": "√(30 + √(30 + ...)) = 6? 36 − 6 = 30, so yes"
+    },
+    {
+     "name": "Plus and minus forms differ by 1",
+     "how": "For the same x, the plus form value − the minus form value = 1 always. Find one and you get the other.",
+     "eg": "x = 6: plus form = 3, minus form = 2, difference = 1"
+    }
+   ]
   },
   {
    "title": "Infinite nested product roots: √(x√(x√x...))",
@@ -143,7 +262,24 @@
     "6^(7/8)"
    ],
    "ans": 0,
-   "why": "Let y be the value. Then y² = 6y, so y = 6"
+   "why": "Let y be the value. Then y² = 6y, so y = 6",
+   "tricks": [
+    {
+     "name": "Endless form = x itself",
+     "how": "For the never ending √(x√(x√(x...))), the answer is simply x. No working needed.",
+     "eg": "√(7√(7√(7...))) = 7"
+    },
+    {
+     "name": "n roots → power (2^n − 1)/2^n",
+     "how": "Count the roots n. The power is (2^n − 1)/2^n: 1/2, 3/4, 7/8, 15/16 and so on.",
+     "eg": "√(2√(2√(2√2))) has 4 roots → 2^(15/16)"
+    },
+    {
+     "name": "Endless ÷ form = cube root",
+     "how": "For the endless √(x ÷ √(x ÷ ...)), y² = x/y gives y³ = x, so the answer is the cube root of x.",
+     "eg": "√(8 ÷ √(8 ÷ √(8 ...))) = 8^(1/3) = 2"
+    }
+   ]
   },
   {
    "title": "Telescoping Series: 1/(1×2) + 1/(2×3) + …",
@@ -161,7 +297,24 @@
     "19/42"
    ],
    "ans": 1,
-   "why": "Gap d = 2, so sum = ½(1 − 1/21) = ½ × 20/21 = 10/21"
+   "why": "Gap d = 2, so sum = ½(1 − 1/21) = ½ × 20/21 = 10/21",
+   "tricks": [
+    {
+     "name": "Spot hidden n(n+1): 2, 6, 12, 20, 30",
+     "how": "Denominators 2, 6, 12, 20, 30, 42 are n(n+1). Sum of such terms from 1/2 = n/(n+1), where n = number of terms.",
+     "eg": "1/2+1/6+1/12+1/20+1/30+1/42 = 6/7 (6 terms, 42 = 6×7)"
+    },
+    {
+     "name": "Sum = terms count ÷ (first × last)",
+     "how": "Sum = number of terms ÷ (very first factor × very last factor). Works for any gap d, with no splitting.",
+     "eg": "1/(2×5)+1/(5×8)+1/(8×11)+1/(11×14) = 4/(2×14) = 4/28 = 1/7"
+    },
+    {
+     "name": "Gap not 1? Divide by d",
+     "how": "If factors differ by d, divide (1/first − 1/last) by d. Forgetting 1/d gives the trap option.",
+     "eg": "1/(1×3)+1/(3×5)+ ... +1/(9×11) = ½(1 − 1/11) = 5/11, not 10/11"
+    }
+   ]
   },
   {
    "title": "Approximation with Percentage-Fraction Values",
@@ -179,7 +332,19 @@
     "100"
    ],
    "ans": 3,
-   "why": "14.28% = 1/7 and 11.11% = 1/9: 350/7 + 450/9 = 50 + 50 = 100"
+   "why": "14.28% = 1/7 and 11.11% = 1/9: 350/7 + 450/9 = 50 + 50 = 100",
+   "tricks": [
+    {
+     "name": "Scale base fractions for bigger %",
+     "how": "Use 33.33%=1/3, 66.66%=2/3, 83.33%=5/6, 37.5%=3/8, 62.5%=5/8, 28.57%=2/7, 22.22%=2/9.",
+     "eg": "28.57% of 489.9 ≈ 2/7 × 490 = 2 × 70 = 140"
+    },
+    {
+     "name": "Round to a multiple of the denominator",
+     "how": "Round each number to the nearest multiple of its fraction's denominator so every division comes out exact.",
+     "eg": "14.28% of 69.9 + 12.5% of 159.8 ≈ 70/7 + 160/8 = 10 + 20 = 30"
+    }
+   ]
   }
  ]
 }
