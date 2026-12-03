@@ -291,11 +291,10 @@
     '@media(prefers-reduced-motion:reduce){.ytf{transition:none !important;}}' +
     '@media print{.ytf{display:none !important;}}';
 
+  /* YouTube stays visible after a tap (the old 14-day hide is cleared); only the x shrinks it */
   function ytQuiet() {
-    try {
-      var t = parseInt(localStorage.getItem('tsscYtTapped') || '0', 10);
-      return t > 0 && (Date.now() - t) < QUIET_DAYS * 86400000;
-    } catch (e) { return false; }
+    try { localStorage.removeItem('tsscYtTapped'); } catch (e) {}
+    return false;
   }
   function ytShrunk() { try { return sessionStorage.getItem('tsscYtMin') === '1'; } catch (e) { return false; } }
 
@@ -353,9 +352,7 @@
     x.setAttribute('aria-label', 'Make the YouTube button smaller');
 
     a.addEventListener('click', function () {
-      try { localStorage.setItem('tsscYtTapped', String(Date.now())); } catch (e) {}
       try { if (typeof window.gtag === 'function') window.gtag('event', 'youtube_click', { place: 'float' }); } catch (e) {}
-      setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 400);
     });
     x.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
