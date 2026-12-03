@@ -21,7 +21,24 @@
     "0"
    ],
    "ans": 1,
-   "why": "R → Q is 1 generation down, Q → P is another, so R is 2 generations above P."
+   "why": "R → Q is 1 generation down, Q → P is another, so R is 2 generations above P.",
+   "tricks": [
+    {
+     "name": "Count rows for generation gap",
+     "how": "Same row = siblings, cousins, spouses; 1 row up = parent, uncle, aunt; 2 rows up = grandparent level.",
+     "eg": "P's mother's mother is 2 rows above P → P's grandmother."
+    },
+    {
+     "name": "Spouses share a row",
+     "how": "A husband or wife sits in the same row; marriage never moves anyone up or down a generation.",
+     "eg": "My wife's brother is in my row → my brother in law, not my uncle."
+    },
+    {
+     "name": "Mark unknown gender with ?",
+     "how": "If gender is not stated, write ? instead of + or − beside the person; never guess.",
+     "eg": "A is a child of B: write A? under B; A can't be called son or daughter yet."
+    }
+   ]
   },
   {
    "title": "Paternal and Maternal Relation Words",
@@ -39,7 +56,24 @@
     "Mother"
    ],
    "ans": 2,
-   "why": "Father's father's daughter = father's sister = paternal aunt (bua)."
+   "why": "Father's father's daughter = father's sister = paternal aunt (bua).",
+   "tricks": [
+    {
+     "name": "First link decides the side",
+     "how": "See the first relation from the person: father → paternal, mother → maternal. Later links keep that side.",
+     "eg": "Mother's father's son = mother's brother → maternal uncle (mama)."
+    },
+    {
+     "name": "Spouse of uncle or aunt, same side",
+     "how": "Chacha's wife = chachi, mama's wife = mami, bua's husband = phupha, mausi's husband = mausa.",
+     "eg": "Father's sister's husband = bua's husband = phupha, paternal side."
+    },
+    {
+     "name": "Uncle's or aunt's child = cousin",
+     "how": "The child of any chacha, bua, mama or mausi is a cousin. Never call them brother or sister.",
+     "eg": "Mama's son = maternal cousin, not brother."
+    }
+   ]
   },
   {
    "title": "Pointing-to-a-Photograph Problems",
@@ -57,7 +91,24 @@
     "Sister"
    ],
    "ans": 3,
-   "why": "Father's father's only son = Anita's father; his daughter = Anita's sister."
+   "why": "Father's father's only son = Anita's father; his daughter = Anita's sister.",
+   "tricks": [
+    {
+     "name": "Male: 'my father's only son' = me",
+     "how": "When the speaker is male, replace 'my father's only son' with 'I' at once, then finish the link.",
+     "eg": "His father is my father's only son → his father is me → he is my son."
+    },
+    {
+     "name": "Solve the part after 'is' first",
+     "how": "Simplify the phrase after 'is' fully. Attach the his or her relation only at the last step.",
+     "eg": "Her mother is my mother's only daughter (speaker female) → her mother = me → my daughter."
+    },
+    {
+     "name": "Swap in my own relatives",
+     "how": "My wife's only daughter = my daughter; my father's wife = my mother. Swap these in before solving.",
+     "eg": "Man: 'His mother is my wife's only daughter' → his mother = my daughter → grandson."
+    }
+   ]
   },
   {
    "title": "Coded Blood Relations (A + B: A is father of B)",
@@ -75,7 +126,24 @@
     "P is grandmother of R"
    ],
    "ans": 1,
-   "why": "P is wife of Q and Q is father of R, so P is mother of R."
+   "why": "P is wife of Q and Q is father of R, so P is mother of R.",
+   "tricks": [
+    {
+     "name": "Turn codes into tree marks",
+     "how": "Convert each code into a symbol at once. Father of → + one row above; wife of → − joined with =.",
+     "eg": "A + B, B × C (+ father, × wife): A(+) on top, B(−) = C below."
+    },
+    {
+     "name": "Reject options by gender",
+     "how": "If no code fixes the last person's gender, cut options saying son or daughter and pick the neutral one.",
+     "eg": "P + Q (+ = father of): Q may be son or daughter → choose 'child of P'."
+    },
+    {
+     "name": "Read the code direction",
+     "how": "A + B means A is father of B, never B father of A. Always read left person → right person.",
+     "eg": "M − N with − = mother of: M is N's mother, so M is female; N's gender unknown."
+    }
+   ]
   },
   {
    "title": "Chain Relations: Working from the Last Person",
@@ -93,7 +161,19 @@
     "Brother-in-law"
    ],
    "ans": 0,
-   "why": "Mother's father's only daughter = Priya's mother; her husband = Priya's father."
+   "why": "Mother's father's only daughter = Priya's mother; her husband = Priya's father.",
+   "tricks": [
+    {
+     "name": "Collapse two steps into one word",
+     "how": "From the right end, replace each pair with one known word. Repeat until one relation is left.",
+     "eg": "A is daughter of the brother of B's father → father's brother = chacha → daughter = cousin"
+    },
+    {
+     "name": "Memorise instant pairs",
+     "how": "Father's wife = mother, mother's husband = father, son's wife = daughter in law, brother's son = nephew.",
+     "eg": "My mother's husband's son → my father's son → my brother (or me)."
+    }
+   ]
   },
   {
    "title": "'Only Son', 'Only Daughter' and Gender Traps",
@@ -111,7 +191,24 @@
     "Cousin"
    ],
    "ans": 2,
-   "why": "Mother's husband = her father; his only son can't be her (she is female), so Ravi is her brother."
+   "why": "Mother's husband = her father; his only son can't be her (she is female), so Ravi is her brother.",
+   "tricks": [
+    {
+     "name": "Speaker's gender decides",
+     "how": "Male speaker: 'my father's only son' = me. Female speaker: it means her brother. Check he or she first.",
+     "eg": "Woman: 'my father's only son' → her only brother."
+    },
+    {
+     "name": "'Only daughter' works the mirror way",
+     "how": "Female speaker: 'my mother's only daughter' = me. Male speaker: it means his sister.",
+     "eg": "Man: 'my mother's only daughter's son' → my sister's son → my nephew."
+    },
+    {
+     "name": "Names never give gender",
+     "how": "Names like Kiran, Suman, Ashu can be either gender. With no he or she, gender can't be determined.",
+     "eg": "Kiran is the child of Raj → Kiran's gender unknown; not 'son' by default."
+    }
+   ]
   },
   {
    "title": "Number of Members in a Family Puzzle",
@@ -129,7 +226,24 @@
     "11"
    ],
    "ans": 3,
-   "why": "2 (couple) + 3 children + 2 wives + 4 grandchildren = 11."
+   "why": "2 (couple) + 3 children + 2 wives + 4 grandchildren = 11.",
+   "tricks": [
+    {
+     "name": "Couples × 2 + singles",
+     "how": "Count married couples and double it. Then add unmarried children and single persons.",
+     "eg": "3 couples + 2 unmarried kids → 3×2 + 2 = 8 members."
+    },
+    {
+     "name": "Merge one person's many relations",
+     "how": "One person can be 'son of A' and 'brother of B'. Merge these before counting; never add twice.",
+     "eg": "B and C are A's sons; B is C's brother → A has 2 sons, not 3."
+    },
+    {
+     "name": "Tally + and − separately",
+     "how": "Count males (+) and females (−) on the tree. Their sum must equal the people drawn.",
+     "eg": "Tree: 3 (+) and 4 (−) → total 7; check 7 names on the tree."
+    }
+   ]
   }
  ]
 }
