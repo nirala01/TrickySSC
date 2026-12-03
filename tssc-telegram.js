@@ -194,11 +194,10 @@
       '.tgf-a:after{display:none;}}' +
     '@media print{.tgf{display:none !important;}}';
 
+  /* Telegram stays visible after a tap too (the old 14-day hide is cleared); only the x shrinks it */
   function quiet() {
-    try {
-      var t = parseInt(localStorage.getItem('tsscTgTapped') || '0', 10);
-      return t > 0 && (Date.now() - t) < QUIET_DAYS * 86400000;
-    } catch (e) { return false; }
+    try { localStorage.removeItem('tsscTgTapped'); } catch (e) {}
+    return false;
   }
   function shrunk() { try { return sessionStorage.getItem('tsscTgMin') === '1'; } catch (e) { return false; } }
 
@@ -236,9 +235,7 @@
     x.setAttribute('aria-label', 'Make this smaller');
 
     a.addEventListener('click', function () {
-      try { localStorage.setItem('tsscTgTapped', String(Date.now())); } catch (e) {}
       try { if (typeof window.gtag === 'function') window.gtag('event', 'telegram_join_click', { place: 'float' }); } catch (e) {}
-      setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 400);
     });
     x.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
