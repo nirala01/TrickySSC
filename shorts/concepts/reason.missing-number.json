@@ -21,7 +21,24 @@
     "9"
    ],
    "ans": 1,
-   "why": "(5+3)×2 = 16, (6+4)×2 = 20 → (7+2)×2 = 18."
+   "why": "(5+3)×2 = 16, (6+4)×2 = 20 → (7+2)×2 = 18.",
+   "tricks": [
+    {
+     "name": "Size check picks the operation",
+     "how": "Compare the 3rd number with the first two. Far bigger → ×; a little bigger → +; smaller → − or ÷.",
+     "eg": "2,3,6 and 4,5,20: 20 is far above 4+5 = 9, so ×; then 3,7,? = 3×7 = 21"
+    },
+    {
+     "name": "Equal sums for columns",
+     "how": "If no row operation fits, add each full column. Equal totals give the missing number by subtraction.",
+     "eg": "Full columns sum to 15 each; column 5,?,6 → ? = 15 − 11 = 4"
+    },
+    {
+     "name": "Test two rows to avoid the trap",
+     "how": "One row can fit two rules. Confirm with a second complete row before applying the rule.",
+     "eg": "Row 2,2,4 fits + and ×; row 4,5,20 fits only × → use ×"
+    }
+   ]
   },
   {
    "title": "Circle and triangle figures: centre from corners",
@@ -39,7 +56,24 @@
     "42"
    ],
    "ans": 2,
-   "why": "First × second + third: 2×5+3 = 13, 4×6+1 = 25 → 3×7+2 = 23."
+   "why": "First × second + third: 2×5+3 = 13, 4×6+1 = 25 → 3×7+2 = 23.",
+   "tricks": [
+    {
+     "name": "Big centre → try product first",
+     "how": "If the centre is much larger than the corners, multiply all corners before trying anything else.",
+     "eg": "Corners 2, 3, 4, centre 24 → 2×3×4 = 24, rule is product"
+    },
+    {
+     "name": "Divisibility test for product ± third",
+     "how": "If the centre is not divisible by the corners, multiply two corners and add or subtract the third.",
+     "eg": "Corners 5, 3, 2, centre 17 → 5×3 + 2 = 17"
+    },
+    {
+     "name": "Small centre → plain sum",
+     "how": "If the centre is close to the total of the corners, add them. Check the same rule in the next figure.",
+     "eg": "Corners 4, 7, 9, centre 20 → 4 + 7 + 9 = 20"
+    }
+   ]
   },
   {
    "title": "Rules using squares and cubes of the outer numbers",
@@ -56,7 +90,24 @@
     "54"
    ],
    "ans": 3,
-   "why": "Sum of cubes: 2³+3³ = 35, 1³+4³ = 65 → 3³+3³ = 27+27 = 54."
+   "why": "Sum of cubes: 2³+3³ = 35, 1³+4³ = 65 → 3³+3³ = 27+27 = 54.",
+   "tricks": [
+    {
+     "name": "Spot square totals instantly",
+     "how": "If the centre is a known square sum like 25, 100 or 169, test a² + b² of the outer pair.",
+     "eg": "Outer 5 and 12, centre 169 → 25 + 144 = 169"
+    },
+    {
+     "name": "Units digit filter",
+     "how": "Add only the units digits of the squares or cubes to get the answer's last digit. Drop options that don't match.",
+     "eg": "7² + 8²: 9 + 4 = 13 → ends in 3; full value 49 + 64 = 113"
+    },
+    {
+     "name": "a² − b² = (a + b)(a − b)",
+     "how": "For a difference of squares, multiply the sum by the difference instead of squaring big numbers.",
+     "eg": "13² − 12² = (13 + 12)(13 − 12) = 25 × 1 = 25"
+    }
+   ]
   },
   {
    "title": "Products minus sums: cross patterns",
@@ -73,7 +124,24 @@
     "11"
    ],
    "ans": 0,
-   "why": "Top×bottom − (left+right): 20−5 = 15, 18−6 = 12 → 21−6 = 15."
+   "why": "Top×bottom − (left+right): 20−5 = 15, 18−6 = 12 → 21−6 = 15.",
+   "tricks": [
+    {
+     "name": "Multiply opposite arms first",
+     "how": "Find top×bottom and left×right at once. The centre is usually their difference or sum.",
+     "eg": "Top 6, bottom 2, left 3, right 1 → 12 − 3 = 9"
+    },
+    {
+     "name": "Product minus sum check",
+     "how": "If the difference of products fails, try the product of one pair minus the sum of the other pair.",
+     "eg": "Top 5, bottom 4, left 3, right 2 → 20 − (3 + 2) = 15"
+    },
+    {
+     "name": "Switch to adjacent pairs",
+     "how": "If opposite pairs fail, pair neighbours: top with right, bottom with left.",
+     "eg": "Top 4, right 5, bottom 3, left 2 → 4×5 − 3×2 = 20 − 6 = 14"
+    }
+   ]
   },
   {
    "title": "Same rule in three figures: testing quickly",
@@ -91,7 +159,24 @@
     "45"
    ],
    "ans": 1,
-   "why": "(First + second) × third: (8+2)×5 = 50, (9+3)×4 = 48 → (6+3)×7 = 63."
+   "why": "(First + second) × third: (8+2)×5 = 50, (9+3)×4 = 48 → (6+3)×7 = 63.",
+   "tricks": [
+    {
+     "name": "Fixed testing order",
+     "how": "Test sum, then product, then difference, then squares on figure 1. Confirm on figure 2.",
+     "eg": "2+3+4 = 9 and 5+1+6 = 12 both fit sum → Fig 3: 3+3+7 = 13"
+    },
+    {
+     "name": "Odd/even cut",
+     "how": "Work out from the rule whether the answer is odd or even. Strike out options that don't match.",
+     "eg": "Sum 3+3+7 is odd → options 12 and 14 are out, 13 stays"
+    },
+    {
+     "name": "Size estimate before calculating",
+     "how": "Estimate how big the answer must be under the rule. Drop options that are far off.",
+     "eg": "Sum rule on 3, 3, 7 gives about 13 → options 63 and 4 are out"
+    }
+   ]
   }
  ]
 }
