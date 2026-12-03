@@ -1,0 +1,135 @@
+{
+ "chapter_id": "reason.blood-relation",
+ "chapter": "Blood Relations",
+ "sub": "Reasoning",
+ "practice": "ssc-cgl-blood-relation-questions.html",
+ "notes": null,
+ "concepts": [
+  {
+   "title": "Family Tree Symbols and Generations",
+   "lines": [
+    "Mark males with + and females with −; join a married couple with =.",
+    "A vertical line goes from parents down to children; a horizontal line joins siblings.",
+    "Each row is one generation: grandparents on top, parents in middle, children at bottom."
+   ],
+   "example": "P's father's father sits 2 rows above P, so he is P's grandfather.",
+   "q": "In a family tree, P is the son of Q, and Q is the daughter of R. How many generations is R above P?",
+   "opts": [
+    "1",
+    "2",
+    "3",
+    "0"
+   ],
+   "ans": 1,
+   "why": "R → Q is 1 generation down, Q → P is another, so R is 2 generations above P."
+  },
+  {
+   "title": "Paternal and Maternal Relation Words",
+   "lines": [
+    "Paternal = father's side: his brother is paternal uncle (chacha), his sister is aunt (bua).",
+    "Maternal = mother's side: her brother is maternal uncle (mama), her sister is aunt (mausi).",
+    "Father's father = paternal grandfather; mother's father = maternal grandfather."
+   ],
+   "example": "Ravi's mother's brother is Ravi's maternal uncle (mama).",
+   "q": "Rohan says, 'Meena is the only daughter of my father's father.' How is Meena related to Rohan?",
+   "opts": [
+    "Maternal aunt",
+    "Sister",
+    "Paternal aunt",
+    "Mother"
+   ],
+   "ans": 2,
+   "why": "Father's father's daughter = father's sister = paternal aunt (bua)."
+  },
+  {
+   "title": "Pointing-to-a-Photograph Problems",
+   "lines": [
+    "Split at 'is': the part after it describes the photo person in terms of the speaker.",
+    "Solve from the end: 'my' = speaker; replace each phrase with a simpler relation.",
+    "Then link that simple relation back to the person in the photo."
+   ],
+   "example": "A man says of a photo, 'His father is my father's only son.' → It's his son.",
+   "q": "Pointing to a photo, Anita says, 'She is the daughter of my father's father's only son.' How is the girl related to Anita?",
+   "opts": [
+    "Cousin",
+    "Niece",
+    "Aunt",
+    "Sister"
+   ],
+   "ans": 3,
+   "why": "Father's father's only son = Anita's father; his daughter = Anita's sister."
+  },
+  {
+   "title": "Coded Blood Relations (A + B: A is father of B)",
+   "lines": [
+    "Write the code meanings first, e.g. A + B: A is father of B; A × B: A is wife of B.",
+    "Decode the expression from left to right, linking each pair in a family tree.",
+    "Note the gender each code gives; the last person's gender may stay unknown."
+   ],
+   "example": "With + = father of, × = brother of: P × Q + R → P is R's uncle.",
+   "q": "If A + B means A is the father of B and A × B means A is the wife of B, what does P × Q + R mean?",
+   "opts": [
+    "P is aunt of R",
+    "P is mother of R",
+    "P is sister of R",
+    "P is grandmother of R"
+   ],
+   "ans": 1,
+   "why": "P is wife of Q and Q is father of R, so P is mother of R."
+  },
+  {
+   "title": "Chain Relations: Working from the Last Person",
+   "lines": [
+    "In 'A is the X of the Y of the Z of B', start at B and move left one step at a time.",
+    "Replace each pair with one simple relation, e.g. father's sister = aunt.",
+    "Note the gender of every person at each step to avoid wrong answers."
+   ],
+   "example": "Son of my father's sister → father's sister = aunt → her son = my cousin.",
+   "q": "Introducing a man, Priya says, 'He is the husband of the only daughter of my mother's father.' Who is he to Priya?",
+   "opts": [
+    "Father",
+    "Uncle",
+    "Grandfather",
+    "Brother-in-law"
+   ],
+   "ans": 0,
+   "why": "Mother's father's only daughter = Priya's mother; her husband = Priya's father."
+  },
+  {
+   "title": "'Only Son', 'Only Daughter' and Gender Traps",
+   "lines": [
+    "'Only son of my father' = the speaker himself, if the speaker is male.",
+    "If the speaker is female, 'only son of my father' is her brother.",
+    "Never assume gender from a name; use only he/she, son/daughter, husband/wife."
+   ],
+   "example": "A man says, 'my father's only son' → he means himself.",
+   "q": "A woman says, 'Ravi is the only son of my mother's husband.' How is Ravi related to her?",
+   "opts": [
+    "Father",
+    "Husband",
+    "Brother",
+    "Cousin"
+   ],
+   "ans": 2,
+   "why": "Mother's husband = her father; his only son can't be her (she is female), so Ravi is her brother."
+  },
+  {
+   "title": "Number of Members in a Family Puzzle",
+   "lines": [
+    "Draw the tree as you read; add a person only when a new one appears.",
+    "Every married couple counts as 2; a 'brother of A' is also a child of A's parents.",
+    "Count males and females at the end; check no one is counted twice."
+   ],
+   "example": "Couple with 2 sons, each son has a wife and 1 child → 2+2+2+2 = 8 members.",
+   "q": "A couple has 2 sons and 1 daughter. Each son is married and has 2 children. The daughter is unmarried. How many family members?",
+   "opts": [
+    "9",
+    "10",
+    "12",
+    "11"
+   ],
+   "ans": 3,
+   "why": "2 (couple) + 3 children + 2 wives + 4 grandchildren = 11."
+  }
+ ]
+}
