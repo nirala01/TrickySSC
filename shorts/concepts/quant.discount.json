@@ -1,0 +1,149 @@
+{
+ "chapter_id": "quant.discount",
+ "chapter": "Discount",
+ "sub": "Maths",
+ "practice": "ssc-cgl-discount-questions.html",
+ "notes": "discount-notes.html",
+ "concepts": [
+  {
+   "title": "Marked Price, Discount and Selling Price",
+   "lines": [
+    "Discount is always calculated on Marked Price (MP), never on Cost Price.",
+    "Discount = MP − SP ; Discount % = (Discount ÷ MP) × 100",
+    "SP = MP × (100 − Discount%) ÷ 100"
+   ],
+   "example": "MP = 800, discount 15% → SP = 800 × 85/100 = 680",
+   "q": "A shirt marked at Rs 1200 is sold for Rs 960. What is the discount percent?",
+   "opts": [
+    "25%",
+    "24%",
+    "20%",
+    "16%"
+   ],
+   "ans": 2,
+   "why": "Discount = 1200 − 960 = 240; 240 ÷ 1200 × 100 = 20%"
+  },
+  {
+   "title": "Successive Discounts: Single Equivalent Discount",
+   "lines": [
+    "Two successive discounts a% and b% are NOT equal to (a + b)%.",
+    "Single equivalent discount = a + b − (a × b)/100",
+    "Order does not matter: 10% then 20% gives the same result as 20% then 10%."
+   ],
+   "example": "20% and 10% → 20 + 10 − 200/100 = 28% single discount",
+   "q": "Successive discounts of 25% and 20% are equal to a single discount of:",
+   "opts": [
+    "45%",
+    "40%",
+    "42.5%",
+    "35%"
+   ],
+   "ans": 1,
+   "why": "25 + 20 − (25 × 20)/100 = 45 − 5 = 40%"
+  },
+  {
+   "title": "Markup % and Discount %: Net Profit or Loss",
+   "lines": [
+    "Markup is on CP and discount is on MP. Treat them like two successive changes.",
+    "Net profit % = m − d − (m × d)/100. A negative answer means loss."
+   ],
+   "example": "Markup 40%, discount 25% → 40 − 25 − 10 = 5% profit",
+   "q": "A trader marks goods 50% above cost and gives a discount of 40%. What is his net result?",
+   "opts": [
+    "10% profit",
+    "20% loss",
+    "No profit no loss",
+    "10% loss"
+   ],
+   "ans": 3,
+   "why": "50 − 40 − (50 × 40)/100 = −10 → 10% loss (1.5 × 0.6 = 0.9)"
+  },
+  {
+   "title": "Relation MP : CP When Discount and Profit Given",
+   "lines": [
+    "CP × (100 + Profit%) = MP × (100 − Discount%)",
+    "So MP : CP = (100 + Profit%) : (100 − Discount%)"
+   ],
+   "example": "Profit 20%, discount 10% → MP : CP = 120 : 90 = 4 : 3",
+   "q": "After giving a 20% discount, a seller still gains 20%. Find the ratio MP : CP.",
+   "opts": [
+    "3 : 2",
+    "2 : 3",
+    "5 : 4",
+    "6 : 5"
+   ],
+   "ans": 0,
+   "why": "MP : CP = (100 + 20) : (100 − 20) = 120 : 80 = 3 : 2"
+  },
+  {
+   "title": "Buy x Get y Free as a Discount Percent",
+   "lines": [
+    "The customer pays for x items but gets (x + y) items.",
+    "Discount % = y ÷ (x + y) × 100"
+   ],
+   "example": "Buy 3 get 1 free → 1/4 × 100 = 25% discount",
+   "q": "A shop offers 'Buy 4 get 1 free'. What is the effective discount percent?",
+   "opts": [
+    "25%",
+    "15%",
+    "20%",
+    "30%"
+   ],
+   "ans": 2,
+   "why": "Pays for 4 and gets 5 → 1 free out of 5 = 1/5 × 100 = 20%"
+  },
+  {
+   "title": "Which Is Better: Two Discount Schemes Compared",
+   "lines": [
+    "Convert each scheme to one single equivalent discount, then compare.",
+    "The bigger single discount is the better deal for the buyer.",
+    "A flat 30% beats successive 20% + 10%, which is only 28%."
+   ],
+   "example": "40% vs 30% + 10%: 30 + 10 − 3 = 37% → flat 40% is better",
+   "q": "Which is best for a buyer: (A) flat 32%, (B) 20% then 15%, (C) 25% then 10%?",
+   "opts": [
+    "Scheme A",
+    "Scheme B",
+    "All are equal",
+    "Scheme C"
+   ],
+   "ans": 3,
+   "why": "B = 20 + 15 − 3 = 32%; C = 25 + 10 − 2.5 = 32.5% → C is highest"
+  },
+  {
+   "title": "Discount with GST or Sales Tax",
+   "lines": [
+    "First apply the discount on MP, then add GST on the discounted price.",
+    "Final price = MP × (100 − D)/100 × (100 + GST)/100"
+   ],
+   "example": "MP 1000, 10% off → 900; 12% GST → 900 × 1.12 = 1008",
+   "q": "An item marked Rs 2000 gets a 20% discount, then 18% GST is added. What is the final price?",
+   "opts": [
+    "Rs 1960",
+    "Rs 1888",
+    "Rs 1916",
+    "Rs 2000"
+   ],
+   "ans": 1,
+   "why": "2000 × 0.8 = 1600; 1600 × 1.18 = 1600 + 288 = 1888"
+  },
+  {
+   "title": "Marked Price for Required Profit After Discount",
+   "lines": [
+    "Required SP = CP × (100 + Profit%)/100",
+    "MP = SP × 100 ÷ (100 − Discount%)",
+    "Shortcut: MP = CP × (100 + P) ÷ (100 − D)"
+   ],
+   "example": "CP 600, profit 20%, discount 10% → MP = 600 × 120/90 = 800",
+   "q": "CP of a fan is Rs 1500. At what price must it be marked to earn 20% profit after a 25% discount?",
+   "opts": [
+    "Rs 2400",
+    "Rs 2250",
+    "Rs 2100",
+    "Rs 2500"
+   ],
+   "ans": 0,
+   "why": "SP = 1500 × 1.2 = 1800; MP = 1800 × 100/75 = 2400"
+  }
+ ]
+}
