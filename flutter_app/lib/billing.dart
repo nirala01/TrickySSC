@@ -8,6 +8,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'data.dart';
 import 'profile.dart';
@@ -68,6 +69,9 @@ class Billing with WidgetsBindingObserver {
   /// True while a payment just made is being confirmed and the pass opened (a few seconds after the
   /// Google Play sheet closes). The app shows "please wait" over the screen. (2026-11-18)
   final ValueNotifier<bool> busy = ValueNotifier<bool>(false);
+
+  /// True from the tap on a Buy button until the Google Play sheet is on screen ("Opening Google Play…"). (2026-12-03)
+  final ValueNotifier<bool> opening = ValueNotifier<bool>(false);
 
   /// A payment Google Play has taken but not confirmed yet (UPI, net banking: the bank confirms a few
   /// minutes later). The app shows a "waiting for Google Play" card until it is confirmed. (2026-11-19)
@@ -132,6 +136,62 @@ class Billing with WidgetsBindingObserver {
     _iap.isAvailable().then((ok) {
       if (ok) _iap.restorePurchases().catchError((_) {});
     }).catchError((_) {});
+    _tellNewOrders();
+  }
+
+  // TSSC-PAYSTEPS-V1: "Payment successful" also for a pass that opened while the app was closed (Google told the
+  // Worker directly, or the app was closed before the payment was confirmed). Each Google Play order is announced
+  // once per phone: the order numbers already announced are kept on the phone.
+  bool _telling = false, _tellAgain = false;
+  Future<void> _markTold(String orderId) async {
+    final u = FirebaseAuth.instance.currentUser;
+    if (u == null || orderId.isEmpty) return;
+    try {
+      final p = await SharedPreferences.getInstance();
+      final key = 'play_orders_told.${u.uid}';
+      final told = p.getStringList(key) ?? <String>[];
+      if (!told.contains(orderId)) await p.setStringList(key, [...told, orderId]);
+    } catch (_) {}
+  }
+
+  Future<void> _tellNewOrders() async {
+    if (_telling) {
+      _tellAgain = true;
+      return;
+    }
+    _telling = true;
+    try {
+      final u = FirebaseAuth.instance.currentUser;
+      if (u == null) return;
+      final p = await SharedPreferences.getInstance();
+      final key = 'play_orders_told.${u.uid}';
+      final first = !p.containsKey(key); // first run of this version: nothing old is announced
+      final told = (p.getStringList(key) ?? <String>[]).toSet();
+      final sn = await FirebaseFirestore.instance.collection('payments').where('uid', isEqualTo: u.uid).get();
+      final now = DateTime.now().millisecondsSinceEpoch;
+      String? name;
+      for (final d in sn.docs) {
+        final m = d.data();
+        if (m['gateway'] != 'google-play' || m['status'] != 'paid') continue;
+        final id = '${m['orderId'] ?? ''}'.isEmpty ? d.id : '${m['orderId']}';
+        if (told.contains(id)) continue;
+        told.add(id);
+        final paidAt = expiryMs(m['paidAt']);
+        if (!first && m['refunded'] != true && paidAt != null && now - paidAt < 7 * 86400000) name = passName('${m['productId'] ?? ''}');
+      }
+      await p.setStringList(key, told.toList());
+      if (name != null) {
+        onGranted?.call();
+        unlocked.value = name;
+      }
+    } catch (_) {
+    } finally {
+      _telling = false;
+      if (_tellAgain) {
+        _tellAgain = false;
+        _tellNewOrders();
+      }
+    }
   }
 
   Future<void> _onPurchases(List<PurchaseDetails> list) async {
@@ -142,12 +202,15 @@ class Billing with WidgetsBindingObserver {
         recordIntent('google-play', _keyOf(p.productID), {'failedAt': '', 'lastError': 'payment pending in Google Play'});
         continue;
       }
+      final wasWaiting = _waitIds.contains(p.productID);
       if (p.status == PurchaseStatus.error || p.status == PurchaseStatus.canceled) _stopWaiting(p.productID);
       if (p.status == PurchaseStatus.error) {
         onMessage?.call('Payment did not go through. You have not been charged.');
         recordIntent('failed', _keyOf(p.productID), {'failedAt': 'google-play', 'lastError': p.error?.message ?? 'error'});
       }
       if (p.status == PurchaseStatus.canceled) {
+        // 2026-12-03: closing the Google Play sheet used to show nothing
+        onMessage?.call(wasWaiting ? 'Your pending payment was cancelled. You have not been charged.' : 'Payment cancelled. You have not been charged.');
         recordIntent('failed', _keyOf(p.productID), {'failedAt': 'dismissed', 'lastError': 'closed Google Play'});
       }
       if (p.status == PurchaseStatus.purchased || p.status == PurchaseStatus.restored) {
@@ -171,8 +234,14 @@ class Billing with WidgetsBindingObserver {
         if (ok) {
           if (fresh) recordIntent('paid', _keyOf(p.productID), {'failedAt': '', 'lastError': ''});
           onGranted?.call();
-          // a pass bought earlier and re-checked at start opens silently
-          if (fresh) unlocked.value = passName(p.productID);
+          if (fresh) {
+            await _markTold(p.purchaseID ?? '');
+            unlocked.value = passName(p.productID);
+          } else {
+            // paid earlier, opened only now (the app was closed before the payment was confirmed): announced once
+            // from the order row; an old pass re-checked at start stays silent
+            _tellNewOrders();
+          }
         } else {
           recordIntent('failed', _keyOf(p.productID), {'failedAt': 'verify', 'lastError': _lastError.isEmpty ? 'paid on Google Play, pass not opened yet' : _lastError});
           onMessage?.call(_lastError == 'already-full' || _lastError == 'not-eligible'
@@ -321,22 +390,30 @@ class Billing with WidgetsBindingObserver {
   /// Opens Google Play for one pass (from the Plans tab).
   Future<void> buy(String productId, String courseId) async {
     recordIntent('opened', courseId, {'via': 'plans'});
-    final d = (await playProducts({productId}))[productId];
-    if (d == null) {
-      onMessage?.call('This pass is not on sale in the app yet. Please try again after the next update.');
-      return;
+    opening.value = true; // "Opening Google Play…" from the tap, while the price is fetched
+    try {
+      final d = (await playProducts({productId}))[productId];
+      if (d == null) {
+        onMessage?.call('This pass is not on sale in the app yet. Please try again after the next update.');
+        return;
+      }
+      await _launch(d);
+    } finally {
+      opening.value = false;
     }
-    await _launch(d);
   }
 
   Future<void> _launch(ProductDetails d) async {
     final u = FirebaseAuth.instance.currentUser;
     if (u == null) return;
     recordIntent('google-play', _keyOf(d.id));
+    opening.value = true;
     try {
       await _iap.buyConsumable(purchaseParam: PurchaseParam(productDetails: d, applicationUserName: u.uid), autoConsume: false);
     } catch (_) {
       onMessage?.call('Could not open Google Play. Please try again.');
+    } finally {
+      opening.value = false;
     }
   }
 

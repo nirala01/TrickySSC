@@ -589,43 +589,8 @@ class _AppShellState extends State<AppShell> {
       ),
     ))),
         if (!_ready) _wait('Please wait while we load your account…', opaque: true),
-        // Google Play has the payment but the bank has not confirmed it yet (UPI, net banking)
-        ValueListenableBuilder<String?>(
-          valueListenable: Billing.I.waiting,
-          builder: (_, w, __) => w == null
-              ? const SizedBox.shrink()
-              : Positioned(
-                  left: 12,
-                  right: 12,
-                  bottom: 86 + MediaQuery.of(context).padding.bottom,
-                  child: Material(
-                    elevation: 8,
-                    color: const Color(0xFFFFFBEB),
-                    borderRadius: BorderRadius.circular(18),
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 14, 12, 12),
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                        const Row(children: [
-                          SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.6, color: Color(0xFFD97706))),
-                          SizedBox(width: 12),
-                          Expanded(child: Text('Waiting for Google Play to confirm your payment', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15, color: softInk))),
-                        ]),
-                        const SizedBox(height: 8),
-                        const Text('UPI and net banking payments can take a few minutes. You can keep using the app: your pass opens by itself as soon as it is confirmed. Please do not pay again.',
-                            style: TextStyle(fontSize: 13.5, height: 1.4, color: softInk)),
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: TextButton(onPressed: Billing.I.recheck, child: const Text('Check now')),
-                        ),
-                      ]),
-                    ),
-                  ),
-                ),
-        ),
-        ValueListenableBuilder<bool>(
-          valueListenable: Billing.I.busy,
-          builder: (_, b, __) => b ? _wait('Confirming your payment…\nPlease wait, do not close the app.') : const SizedBox.shrink(),
-        ),
+        // TSSC-PAYSTEPS-V1: the payment layers (opening Google Play, confirming, waiting for the bank) are drawn
+        // over every screen by BillingOverlay (ui/billing_overlay.dart), not only over this one.
       ]),
     );
   }

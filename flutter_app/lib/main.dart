@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'ui/billing_overlay.dart';
 import 'ui/soft.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -43,7 +44,7 @@ class TrickyApp extends StatelessWidget {
         scaffoldBackgroundColor: const Color(0xFFEEF2FF),
         appBarTheme: const AppBarTheme(backgroundColor: Color(0xFFEEF2FF), surfaceTintColor: Color(0xFFEEF2FF), elevation: 0, scrolledUnderElevation: 0),
       ),
-      builder: (context, child) => LargeScreen(child: child ?? const SizedBox.shrink()),
+      builder: (context, child) => LargeScreen(child: BillingOverlay(child: child ?? const SizedBox.shrink())),
       home: FbConfig.ready ? const AuthGate() : const _SetupMissing(),
     );
   }
