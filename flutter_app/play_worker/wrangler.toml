@@ -1,0 +1,12 @@
+# trickyssc-play — Google Play purchase checks for the TrickySSC Android app.
+# Deployed by .github/workflows/deploy-play-worker.yml (never from a PC).
+name = "trickyssc-play"
+main = "worker.js"
+compatibility_date = "2026-08-01"
+workers_dev = true
+# Keep whatever is set in the Cloudflare dashboard. The secret GOOGLE_SA_JSON is
+# set there only and is never touched by a deploy.
+keep_vars = true
+
+[observability]
+enabled = true
