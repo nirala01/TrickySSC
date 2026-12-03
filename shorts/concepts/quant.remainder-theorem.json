@@ -1,0 +1,170 @@
+{
+ "chapter_id": "quant.remainder-theorem",
+ "chapter": "Remainder Theorem",
+ "sub": "Maths",
+ "practice": "ssc-cgl-remainder-theorem-questions.html",
+ "notes": "remainder-theorem-notes.html",
+ "concepts": [
+  {
+   "title": "Dividend = Divisor × Quotient + Remainder",
+   "lines": [
+    "Dividend = Divisor × Quotient + Remainder.",
+    "Remainder is always ≥ 0 and less than the divisor.",
+    "If the remainder is 0, the divisor divides the number exactly."
+   ],
+   "example": "Divisor 7, quotient 12, remainder 5 → Dividend = 7 × 12 + 5 = 89",
+   "q": "In a division, the divisor is 15, the quotient is 8 and the remainder is 9. What is the dividend?",
+   "opts": [
+    "120",
+    "135",
+    "129",
+    "111"
+   ],
+   "ans": 2,
+   "why": "Dividend = 15 × 8 + 9 = 120 + 9 = 129"
+  },
+  {
+   "title": "Remainder of a Sum and of a Product",
+   "lines": [
+    "Sum: add the separate remainders, then divide that total by the divisor again.",
+    "Product: multiply the separate remainders, then divide that result by the divisor again.",
+    "This keeps numbers small. You never need to calculate the full sum or product."
+   ],
+   "example": "(23 × 17) ÷ 5: rems 3 and 2 → 3 × 2 = 6 → 6 ÷ 5 leaves 1",
+   "q": "What is the remainder when 47 × 52 × 61 is divided by 6?",
+   "opts": [
+    "2",
+    "4",
+    "1",
+    "5"
+   ],
+   "ans": 0,
+   "why": "Rems 5, 4, 1 → 5 × 4 × 1 = 20 → 20 ÷ 6 leaves 2"
+  },
+  {
+   "title": "Negative Remainder Method",
+   "lines": [
+    "A remainder r can also be written as r − divisor. For example, 14 ÷ 15 can be taken as −1.",
+    "Use it when a number is just below the divisor. Products and powers become easy.",
+    "If the final answer is negative, add the divisor to get the true remainder."
+   ],
+   "example": "38 × 39 ÷ 40: (−2) × (−1) = 2 → remainder 2",
+   "q": "What is the remainder when 98 × 97 × 96 is divided by 100?",
+   "opts": [
+    "24",
+    "76",
+    "4",
+    "96"
+   ],
+   "ans": 1,
+   "why": "(−2)(−3)(−4) = −24 → −24 + 100 = 76"
+  },
+  {
+   "title": "Remainder of Large Powers Using Cyclicity",
+   "lines": [
+    "Find the remainders of a^1, a^2, a^3... until they repeat. The repeat length is the cycle.",
+    "Divide the power by the cycle length. The leftover gives the position in the cycle.",
+    "If the leftover is 0, use the last value of the cycle."
+   ],
+   "example": "2^n ÷ 7 rems: 2, 4, 1 (cycle 3). 2^10: 10 = 3×3 + 1 → rem 2",
+   "q": "What is the remainder when 3^50 is divided by 7?",
+   "opts": [
+    "3",
+    "6",
+    "4",
+    "2"
+   ],
+   "ans": 3,
+   "why": "Cycle of 3^n ÷ 7: 3, 2, 6, 4, 5, 1 (length 6). 50 = 6×8 + 2 → 2nd value = 2"
+  },
+  {
+   "title": "Fermat's Little Theorem for Remainders",
+   "lines": [
+    "If p is prime and a is not a multiple of p, then a^(p−1) ÷ p leaves remainder 1.",
+    "Write the power as a multiple of (p−1) plus a leftover. Only the leftover power matters."
+   ],
+   "example": "2^100 ÷ 101: 101 is prime, so the remainder is 1",
+   "q": "What is the remainder when 5^62 is divided by 31?",
+   "opts": [
+    "1",
+    "5",
+    "25",
+    "6"
+   ],
+   "ans": 2,
+   "why": "31 is prime, so 5^30 leaves 1. 5^62 = (5^30)² × 5² → 1 × 25 = 25"
+  },
+  {
+   "title": "Remainder by 9 and 11 (Digit Methods)",
+   "lines": [
+    "÷ 9: add all the digits, then divide that sum by 9. That remainder is the answer.",
+    "÷ 11: from the right, take (odd-place digit sum − even-place digit sum) and divide by 11.",
+    "If the 11-difference is negative, add 11 to get the remainder."
+   ],
+   "example": "58372 ÷ 9: 5+8+3+7+2 = 25 → 2+5 = 7, remainder 7",
+   "q": "What is the remainder when 82546 is divided by 11?",
+   "opts": [
+    "3",
+    "2",
+    "9",
+    "4"
+   ],
+   "ans": 1,
+   "why": "From right: (6+5+8) − (4+2) = 19 − 6 = 13 → 13 ÷ 11 leaves 2"
+  },
+  {
+   "title": "Successive Division Remainders",
+   "lines": [
+    "Successive division: divide N by a, then divide the quotient by b, and so on.",
+    "To find the smallest N, start from the last remainder and work backwards.",
+    "At each step: value = divisor × value + remainder of that step."
+   ],
+   "example": "Divisors 4, 5 with rems 1, 3: smallest N = 4 × 3 + 1 = 13",
+   "q": "A number is divided successively by 3, 5 and 7, leaving remainders 2, 1 and 4. Find the smallest such number.",
+   "opts": [
+    "47",
+    "92",
+    "58",
+    "65"
+   ],
+   "ans": 3,
+   "why": "Work back from the end: 4 × 5 + 1 = 21; 21 × 3 + 2 = 65"
+  },
+  {
+   "title": "Same Number, Two Divisors: Finding the Remainder",
+   "lines": [
+    "Suppose N ÷ d1 leaves r, and d2 is a factor of d1.",
+    "Then N ÷ d2 leaves the same remainder as r ÷ d2.",
+    "Reason: N = d1 × q + r, and d1 × q is fully divisible by d2."
+   ],
+   "example": "N ÷ 36 leaves 25 → N ÷ 12 leaves 25 ÷ 12 → remainder 1",
+   "q": "A number divided by 342 leaves remainder 47. What remainder will it leave when divided by 18?",
+   "opts": [
+    "11",
+    "29",
+    "5",
+    "17"
+   ],
+   "ans": 0,
+   "why": "342 = 18 × 19, so the answer is 47 ÷ 18 → 47 − 36 = 11"
+  },
+  {
+   "title": "a^n − b^n and a^n + b^n Divisibility Rules",
+   "lines": [
+    "a^n − b^n is always divisible by (a − b), for every natural number n.",
+    "a^n − b^n is also divisible by (a + b) when n is even.",
+    "a^n + b^n is divisible by (a + b) when n is odd."
+   ],
+   "example": "7^25 + 3^25: power 25 is odd, so it is divisible by 7 + 3 = 10.",
+   "q": "Which of these numbers divides 47^43 + 43^43 exactly?",
+   "opts": [
+    "4",
+    "86",
+    "90",
+    "94"
+   ],
+   "ans": 2,
+   "why": "n = 43 is odd, so a^n + b^n is divisible by a + b = 47 + 43 = 90."
+  }
+ ]
+}
