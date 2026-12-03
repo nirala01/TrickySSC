@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../app_rating.dart';
 import '../billing.dart';
@@ -1433,6 +1434,64 @@ void _showHelp(BuildContext context, Exam exam) {
             ),
           ),
           qa('I bought a pass on the website. Will it work here?', 'Yes. Sign in with the same Google account or phone number you used on trickyssc.com and your pass opens here too.'),
+          // TSSC-PAYFAQ-V1 (2026-12-02): Google Play payment FAQs
+          const SizedBox(height: 6),
+          Text('Payments (Google Play)', style: baloo(18, color: exam.ink)),
+          const SizedBox(height: 8),
+          qa(
+            'Where can I see my payment details?',
+            '• Email: Google Play sends a receipt to your Play Store Gmail right after you pay. It shows the order number (GPA.xxxx-xxxx-xxxx-xxxxx), the pass name and the amount.\n'
+                '• Play Store app: tap your profile photo → Payments & subscriptions → Budget & history.\n'
+                '• Website: play.google.com → profile → Payments & subscriptions → Budget & history.',
+            action: OutlinedButton.icon(
+              onPressed: () => launchUrl(Uri.parse('https://play.google.com/store/account/orderhistory'), mode: LaunchMode.externalApplication).catchError((_) => false),
+              icon: const Icon(Icons.receipt_long_rounded, size: 18),
+              label: const Text('Open my Google Play orders'),
+            ),
+          ),
+          qa(
+            'Money was deducted but my pass did not open',
+            'Please do not pay again. Close and reopen the app, or tap Check my payment below: the app asks Google Play again and opens your pass by itself. '
+                'If it still does not open, write to contact@trickyssc.com with your GPA order number from the receipt email and we will open it for you. '
+                'If a pass is never opened, Google Play refunds the payment automatically within 3 days.',
+            action: FilledButton.icon(
+              style: FilledButton.styleFrom(backgroundColor: const Color(0xFF16A34A)),
+              onPressed: () {
+                Billing.I.recheck();
+                Navigator.of(c).pop();
+                ScaffoldMessenger.maybeOf(context)?.showSnackBar(const SnackBar(content: Text('Checking with Google Play… your pass opens by itself if the payment is confirmed.')));
+              },
+              icon: const Icon(Icons.refresh_rounded, size: 18),
+              label: const Text('Check my payment'),
+            ),
+          ),
+          qa(
+            'My payment is showing "pending"',
+            'UPI and net banking payments can take a few minutes, sometimes longer, to be confirmed by your bank. Keep using the app: your pass opens by itself once Google Play confirms it. '
+                'Please do not pay again. If the bank does not confirm, Google Play cancels the order and the money goes back to your account.',
+          ),
+          qa(
+            'The app said "Payment did not go through"',
+            'This means Google Play did not charge you, so you can try again. If money still left your account, it is a temporary hold by your bank and it is returned to you, usually within a few working days. '
+                'Your Google Play order history will show that order as cancelled or failed.',
+          ),
+          qa(
+            'I closed Google Play in the middle of paying',
+            'Nothing is charged when you close the payment screen. Open Plans again whenever you are ready.',
+          ),
+          qa(
+            'I paid twice by mistake',
+            'Write to contact@trickyssc.com with both GPA order numbers from your receipt emails and we will refund the extra payment.',
+          ),
+          qa(
+            'The app said my upgrade "does not match your account"',
+            'The upgrade was bought on an account that already has Full Access or no matching pass, so it was not used. Google Play refunds it automatically within 3 days. You do not need to do anything.',
+          ),
+          qa(
+            'I want a refund or have another payment problem',
+            'Write to contact@trickyssc.com with your GPA order number and the Gmail you paid from. We reply within 24 hours.',
+          ),
+          const SizedBox(height: 6),
           qa('Still need help?', 'Write to contact@trickyssc.com. We reply within 24 hours. For a problem inside the app, use Report an issue on this screen.'),
         ]),
       ),
