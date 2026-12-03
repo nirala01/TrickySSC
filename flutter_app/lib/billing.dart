@@ -28,19 +28,8 @@ class UpgradeQuote {
   const UpgradeQuote({required this.paid, required this.full, this.price, this.product, this.owned = const {}});
   bool get offer => paid && !full && price != null;
 
-  /// "Your SSC CGL pass stays valid till 21 Oct 2027. All other courses: 1 year from today."
-  String get validity {
-    const mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    final parts = <String>[];
-    for (final e in exams) {
-      final ms = owned[e.pass];
-      if (ms == null) continue;
-      final d = DateTime.fromMillisecondsSinceEpoch(ms);
-      parts.add('${e.name} pass stays valid till ${d.day} ${mon[d.month - 1]} ${d.year}');
-    }
-    if (parts.isEmpty) return 'All courses: 1 year from today.';
-    return 'Your ${parts.join(', ')}. All other courses: 1 year from today.';
-  }
+  /// TSSC-SYNC-V1 (2026-12-03): Full Access is one key for every course (the website's rule), a year from the upgrade.
+  String get validity => 'Every course opens for 1 year from today, including courses added later.';
 }
 
 /// Play product id of a combo: combo_cgl_chsl (exams in app order). Null if [passes] is not 2 or more exams (but not all of them).
@@ -422,18 +411,8 @@ class Billing with WidgetsBindingObserver {
       }
       final full = exp(ent['allAccess']) != 0 || exp(mods['all-mocks']) != 0 || have == exams.length;
       final paid = have > 0;
-      num total = 0;
-      if (paid && !full) {
-        final sn = await db.collection('payments').where('uid', isEqualTo: uid).get();
-        for (final d in sn.docs) {
-          final p = d.data();
-          if (p['status'] != 'paid' || p['mode'] == 'test') continue;
-          final a = p['amount'];
-          final n = a is num ? a : num.tryParse('$a') ?? 0;
-          if (n > 0 && n < 100000) total += n;
-        }
-      }
-      final int? price = full || !paid ? null : (total >= 70 ? 20 : 49) /* 2026-11-18: no free upgrade any more */;
+      // TSSC-SYNC-V1: the website's rule — one course held: Rs 49, two or more: Rs 20
+      final int? price = full || !paid ? null : (have >= 2 ? 20 : 49);
       return UpgradeQuote(paid: paid, full: full, price: price, product: price == 49 ? 'upgrade_full_49' : (price == 20 ? 'upgrade_full_20' : null), owned: owned);
     } catch (_) {
       return null;

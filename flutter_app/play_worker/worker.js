@@ -73,22 +73,38 @@ async function loadCatalog() {
     } catch (e) {}
   }
 }
-async function websiteProduct(pid, tok, product) {
+// TSSC-SYNC-V1 (2026-12-03): admin pricing (config/pricing) as plain rows, read at most once a minute:
+// [{ id, label, grants, price, live }]. Null when it cannot be read.
+let pricingCache = { at: 0, list: null };
+async function pricing(pid, tok) {
+  if (pricingCache.list && Date.now() - pricingCache.at < 60000) return pricingCache.list;
   try {
     const d = await fsGet(pid, tok, 'config/pricing');
-    const list = ((((d || {}).fields || {}).products || {}).arrayValue || {}).values || [];
-    for (const v of list) {
+    const list = ((((d || {}).fields || {}).products || {}).arrayValue || {}).values;
+    if (!Array.isArray(list)) return null;
+    const out = list.map((v) => {
       const f = (v.mapValue || {}).fields || {};
-      const id = (f.id || {}).stringValue || '';
-      if (id.startsWith('p-upgrade-')) continue;
-      const g = (((f.grants || {}).arrayValue || {}).values || []).map((x) => x.stringValue).filter(Boolean);
-      const mock = g.filter((k) => MOCK_KEYS.includes(k));
-      const hit = product.combo
-        ? mock.length === product.keys.length && product.keys.every((k) => mock.includes(k))
-        : id === 'p-' + product.key;
-      if (hit) return { id, label: (f.label || {}).stringValue || '', grants: g };
-    }
-  } catch (e) {}
+      const pr = f.price || {};
+      return {
+        id: (f.id || {}).stringValue || '', label: (f.label || {}).stringValue || '',
+        grants: (((f.grants || {}).arrayValue || {}).values || []).map((x) => x.stringValue).filter(Boolean),
+        price: Number(pr.integerValue ?? pr.doubleValue ?? pr.stringValue ?? NaN),
+        live: (f.live || {}).booleanValue !== false,
+      };
+    });
+    pricingCache = { at: Date.now(), list: out };
+    return out;
+  } catch (e) { return null; }
+}
+async function websiteProduct(pid, tok, product) {
+  for (const w of (await pricing(pid, tok)) || []) {
+    if (w.id.startsWith('p-upgrade-')) continue;
+    const mock = w.grants.filter((k) => MOCK_KEYS.includes(k));
+    const hit = product.combo
+      ? mock.length === product.keys.length && product.keys.every((k) => mock.includes(k))
+      : w.id === 'p-' + product.key;
+    if (hit) return { id: w.id, label: w.label, grants: w.grants };
+  }
   return null;
 }
 
@@ -170,7 +186,7 @@ async function fsPatch(pid, tok, path, fields, mask, extra = '') {
 }
 
 // ---- Upgrade to Full Access: price from the student's paid orders (plan doc)
-//   paid ₹49 -> pays ₹49 · paid ₹70-97 (combo, or pass + ₹29 add-on) -> ₹20 · paid ₹98+ -> ₹20 (no free upgrade since 2026-11-18) · full access -> nothing
+//   until 2026-12-03 by the amount paid; now the website's rule (see quote): holds 1 course -> p-upgrade-all-1 · 2 or more -> p-upgrade-all-2 · full access -> nothing
 // expiresAt as milliseconds. The website Worker (index.js) saves it as an ISO text, this Worker as a timestamp;
 // both are read. NaN when the pass has no expiry date. (2026-11-18)
 const expMsOf = (f) => {
@@ -212,13 +228,17 @@ function paidTotal(rows) {
 // All Mocks Pass, or the upgrade to it, in the app or on the website) holds it for a year from that payment.
 // Returns that Full Access order still running with the latest end date: { exp (ms), orderId }, or null.
 // A refunded order does not count. Test orders count (they opened the passes too).
-function fullAccess(rows) {
+// TSSC-SYNC-V1: the order is judged by its product. grantedKeys is used only for an order this Worker wrote —
+// a website order lists every pass the account held at that moment, so an old (run out) all-mocks there would
+// make a later single-pass order look like Full Access. [fullIds] = website products that grant all-mocks.
+function fullAccess(rows, fullIds = []) {
   let best = null;
   for (const f of rows) {
     if ((f.status || {}).stringValue !== 'paid' || (f.refunded || {}).booleanValue === true) continue;
     const prod = (f.productId || {}).stringValue || '', course = (f.courseId || {}).stringValue || '';
-    const keys = (((f.grantedKeys || {}).arrayValue || {}).values || []).map((x) => x.stringValue);
-    const isFull = /^upgrade_full_/.test(prod) || prod === 'pass_all_mocks' || /^p-upgrade-all/.test(course) || course === 'p-all-mocks' || course === 'upgrade-full' || keys.includes('all-mocks');
+    const gw = (f.gateway || {}).stringValue || '';
+    const keys = gw === 'google-play' || gw === 'free-upgrade' ? (((f.grantedKeys || {}).arrayValue || {}).values || []).map((x) => x.stringValue) : [];
+    const isFull = /^upgrade_full_/.test(prod) || prod === 'pass_all_mocks' || /^p-upgrade-all/.test(course) || course === 'p-all-mocks' || course === 'upgrade-full' || keys.includes('all-mocks') || fullIds.includes(course);
     if (!isFull) continue;
     const paid = expMsOf(f.paidAt), made = expMsOf(f.createdAt);
     const start = isFinite(paid) ? paid : made;
@@ -228,31 +248,39 @@ function fullAccess(rows) {
   }
   return best;
 }
-// Opens, for a Full Access holder, every course of today's list they do not hold yet (a course added after they
-// paid), till the end of their Full Access year. Courses already running are not touched. Returns the keys opened.
+// TSSC-SYNC-V1: Full Access is the all-mocks key — the same key a website Full Access order writes, and the one
+// every website page and the app read as "every course, also one added later". A Full Access holder whose account
+// lacks it (an upgrade bought in the app before 2026-12-03 opened each course of that day's list instead) gets it
+// here, till the end of their Full Access year. Courses already running are not touched. Returns ['all-mocks'] or [].
 async function openNewCourses(pid, tok, uid, ent, fa) {
-  const fields = {}, mask = ['updatedAt'], added = [];
-  for (const k of Object.values(SHORT).map((v) => v[0])) {
-    if (activeExp(ent, k)) continue;
-    fields[k] = { mapValue: { fields: { active: { booleanValue: true }, expiresAt: ts(fa.exp), source: str('full-access-new-course'), orderId: str(fa.orderId) } } };
-    mask.push('modules.`' + k + '`');
-    added.push(k);
-  }
-  if (!added.length) return added;
-  const st = await fsPatch(pid, tok, `entitlements/${uid}`, { modules: { mapValue: { fields } }, updatedAt: ts(Date.now()) }, mask);
-  console.log('full-new-course', added.join(','), st);
-  return st === 200 ? added : [];
+  const mods = (((((ent || {}).fields || {}).modules || {}).mapValue || {}).fields) || {};
+  // never written before (a key closed by hand from admin premium stays closed) ...
+  if (mods['all-mocks']) return [];
+  // ... and the courses that Full Access order opened are still open (not revoked)
+  const alive = Object.keys(mods).some((k) => {
+    const f = ((mods[k] || {}).mapValue || {}).fields || {};
+    const src = (f.source || {}).stringValue || '', oid = (f.orderId || {}).stringValue || '';
+    return activeExp(ent, k) > 0 && (src === 'upgrade-full' || src === 'full-access-new-course' || (fa.orderId && oid === fa.orderId));
+  });
+  if (!alive) return [];
+  const fields = { 'all-mocks': { mapValue: { fields: { active: { booleanValue: true }, expiresAt: ts(fa.exp), source: str('full-access'), orderId: str(fa.orderId) } } } };
+  const st = await fsPatch(pid, tok, `entitlements/${uid}`, { modules: { mapValue: { fields } }, updatedAt: ts(Date.now()) }, ['updatedAt', 'modules.`all-mocks`']);
+  console.log('full-access-key', st);
+  return st === 200 ? ['all-mocks'] : [];
 }
+// The keys an upgrade opens: all-mocks (TSSC-SYNC-V1 — Full Access itself, a year from the upgrade) and every
+// course of today's list (one already running keeps its own date).
 async function upgradeKeys(pid, tok) {
   const w = await websiteProduct(pid, tok, { key: 'all-mocks', keys: ['all-mocks'] });
   const k = ((w && w.grants) || []).filter((x) => x !== 'all-mocks' && !DROP.includes(x));
-  return k.length ? k : Object.values(SHORT).map((v) => v[0]);
+  return ['all-mocks', ...new Set([...k, ...Object.values(SHORT).map((v) => v[0])])];
 }
 async function quote(pid, tok, uid) {
   let ent = await fsGet(pid, tok, `entitlements/${uid}`);
   // TSSC-FULLNEW-V1: a Full Access holder first gets any course added since they paid
   const rows = await payRows(pid, tok, uid);
-  const fa = fullAccess(rows);
+  const plist = (await pricing(pid, tok)) || [];
+  const fa = fullAccess(rows, plist.filter((w) => w.grants.includes('all-mocks')).map((w) => w.id));
   let added = [];
   if (fa) {
     added = await openNewCourses(pid, tok, uid, ent, fa);
@@ -268,8 +296,18 @@ async function quote(pid, tok, uid) {
   const full = fullFlag || activeExp(ent, 'all-mocks') > 0 || have >= exams.length;
   const paid = have > 0;
   const total = paid ? paidTotal(rows) : 0;
-  const price = full || !paid ? null : total >= 70 ? 20 : 49; // 2026-11-18: no free upgrade any more
-  return { ok: true, paid, full, total, price, product: price === 49 ? 'upgrade_full_49' : price === 20 ? 'upgrade_full_20' : null, owned, added };
+  // TSSC-SYNC-V1: the website's rule and the website's price — one course held: p-upgrade-all-1, two or more:
+  // p-upgrade-all-2 (admin pricing). Offered in the app only when a Play product has that same price; otherwise
+  // no offer here (webPrice still says what the website charges). Pricing unreadable: Rs 49 / Rs 20.
+  let webPrice = null, price = null;
+  if (!full && paid) {
+    const tier = have >= 2 ? 2 : 1;
+    const w = plist.find((x) => x.id === 'p-upgrade-all-' + tier);
+    webPrice = !plist.length ? (tier === 2 ? 20 : 49) : w && w.live && w.price > 0 ? w.price : null;
+    if (Object.values(UPGRADES).includes(webPrice)) price = webPrice;
+  }
+  const product = price === null ? null : Object.keys(UPGRADES).find((k) => UPGRADES[k] === price);
+  return { ok: true, paid, full, have, total, price, webPrice, product, owned, added };
 }
 // Validity rule: a course already running keeps its expiry; every newly opened course gets a year from today.
 async function grantUpgrade(pid, tok, uid, orderId) {

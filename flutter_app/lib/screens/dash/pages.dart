@@ -1090,6 +1090,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
 String planName(String k) {
   final key = k.replaceFirst(RegExp(r'^p-'), '');
+  if (key == 'all-mocks') return 'Full Access (all courses)'; // TSSC-SYNC-V1
   for (final e in exams) {
     if (e.pass == key) return e.passName.isNotEmpty ? e.passName : '${e.name} Mock Test Series';
   }
@@ -1121,6 +1122,14 @@ Future<List<(String, int, bool)>> loadPlans(String uid) async {
       if (t == 0) return;
       out.add(('$k', t, t > DateTime.now().millisecondsSinceEpoch));
     });
+    // TSSC-SYNC-V1: Full Access covers every course till its own date, so a course is listed beside it only
+    // when its own pass runs longer
+    final now = DateTime.now().millisecondsSinceEpoch;
+    var full = 0;
+    for (final p in out) {
+      if (p.$1 == 'all-mocks' && p.$2 > now && p.$2 > full) full = p.$2;
+    }
+    if (full > 0) out.removeWhere((p) => p.$1 != 'all-mocks' && p.$2 <= full);
     out.sort((a, b) => a.$3 != b.$3 ? (a.$3 ? -1 : 1) : a.$2.compareTo(b.$2));
     return out;
   } catch (_) {
@@ -1174,7 +1183,7 @@ class _OrdersPageState extends State<OrdersPage> {
       else
         for (final p in pays)
           PCard(title: s(p['productLabel']).isNotEmpty ? s(p['productLabel']) : planName(s(p['courseId'] ?? p['productId'])), trailing: Text('₹${rupees(p['amount'])}', style: baloo(20, color: exam.c1)), children: [
-            Align(alignment: Alignment.centerLeft, child: p['status'] == 'paid' ? const SoftTag('PAID', cGood, Color(0xFFDCFCE7)) : const SoftTag('NOT COMPLETED', cWarn, Color(0xFFFEF3C7))),
+            Align(alignment: Alignment.centerLeft, child: p['status'] == 'paid' ? (p['refunded'] == true ? const SoftTag('REFUNDED', Color(0xFFB91C1C), Color(0xFFFEE2E2)) /* TSSC-SYNC-V1 */ : const SoftTag('PAID', cGood, Color(0xFFDCFCE7))) : const SoftTag('NOT COMPLETED', cWarn, Color(0xFFFEF3C7))),
             const SizedBox(height: 6),
             KV(p['status'] == 'paid' ? 'Paid on' : 'Tried on', _longDate(_ms(p['paidAt']) == 0 ? _ms(p['createdAt']) : _ms(p['paidAt']))),
             KV('Payment ID', s(p['paymentId']).isEmpty ? '—' : s(p['paymentId'])),
