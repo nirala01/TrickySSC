@@ -1,0 +1,135 @@
+{
+ "chapter_id": "reason.direction-distance",
+ "chapter": "Direction and Distance",
+ "sub": "Reasoning",
+ "practice": "ssc-cgl-direction-distance-questions.html",
+ "notes": null,
+ "concepts": [
+  {
+   "title": "Eight directions and left-right turns",
+   "lines": [
+    "Main: N, E, S, W. Corners: NE, SE, SW, NW, each 45° between two main ones.",
+    "Right turn = 90° clockwise; left turn = 90° anticlockwise.",
+    "Facing North: right → East, left → West. Facing South: right → West, left → East."
+   ],
+   "example": "Facing East, turn left → North; turn right → South.",
+   "q": "Ravi faces West. He turns right. Which direction is he facing now?",
+   "opts": [
+    "South",
+    "North",
+    "East",
+    "North-West"
+   ],
+   "ans": 1,
+   "why": "A right turn is clockwise, so West → North."
+  },
+  {
+   "title": "Final direction after a series of turns",
+   "lines": [
+    "Track the facing direction one turn at a time; ignore the distances walked.",
+    "Two rights or two lefts = opposite direction. One right + one left = back to start.",
+    "Three rights = one left; three lefts = one right."
+   ],
+   "example": "Facing North: right, right, left → East, South, East. Final: East.",
+   "q": "Meena faces South. She turns left, then left again, then right. Which direction is she facing now?",
+   "opts": [
+    "West",
+    "North",
+    "East",
+    "South"
+   ],
+   "ans": 2,
+   "why": "South → left → East → left → North → right → East."
+  },
+  {
+   "title": "Shortest distance with Pythagoras",
+   "lines": [
+    "Net the moves: a = net North-South distance, b = net East-West distance.",
+    "Shortest distance = √(a² + b²), the straight line from start to end.",
+    "Common triples: 3-4-5, 6-8-10, 5-12-13, 8-15-17."
+   ],
+   "example": "Walk 6 km North, 8 km East → distance = √(36 + 64) = 10 km.",
+   "q": "A man walks 10 m North, 12 m East, then 5 m South. How far is he from the starting point?",
+   "opts": [
+    "13 m",
+    "17 m",
+    "15 m",
+    "27 m"
+   ],
+   "ans": 0,
+   "why": "Net 10 − 5 = 5 m North and 12 m East: √(25 + 144) = √169 = 13 m."
+  },
+  {
+   "title": "Direction of the start point from the end point",
+   "lines": [
+    "First find the end point's direction from the start using the net moves.",
+    "Then take the opposite: NE becomes SW, NW becomes SE, N becomes S.",
+    "Read carefully: 'from start' and 'from end' give opposite answers."
+   ],
+   "example": "End is North-East of start → start is South-West of end.",
+   "q": "Priya walks 4 km East, then 3 km South. In which direction is her starting point from her present position?",
+   "opts": [
+    "South-East",
+    "North-East",
+    "South-West",
+    "North-West"
+   ],
+   "ans": 3,
+   "why": "She is South-East of the start, so the start is the opposite: North-West of her."
+  },
+  {
+   "title": "Shadow problems: morning and evening",
+   "lines": [
+    "The Sun rises in the East, so in the morning shadows fall towards the West.",
+    "The Sun sets in the West, so in the evening shadows fall towards the East.",
+    "Shadow on your left in the morning (shadow West) → you face North."
+   ],
+   "example": "Evening, shadow to Amit's right → shadow East → Amit faces North.",
+   "q": "One morning after sunrise, Rahul's shadow fell exactly to his right. Which direction was he facing?",
+   "opts": [
+    "North",
+    "South",
+    "East",
+    "West"
+   ],
+   "ans": 1,
+   "why": "A morning shadow points West, and West is on your right when you face South."
+  },
+  {
+   "title": "Clockwise and anticlockwise degree turns",
+   "lines": [
+    "Clockwise = towards the right (N → E → S → W); anticlockwise = towards the left.",
+    "90° = one main step, 45° = half step (N → NE), 180° = opposite direction.",
+    "Add clockwise turns, subtract anticlockwise turns; the net turn gives the answer."
+   ],
+   "example": "Facing North, turn 135° clockwise → East (90°) → South-East (45°).",
+   "q": "A man faces North-West. He turns 90° clockwise, then 225° anticlockwise. Which direction does he face now?",
+   "opts": [
+    "South-West",
+    "East",
+    "South",
+    "West"
+   ],
+   "ans": 2,
+   "why": "Net turn = 90 − 225 = 135° anticlockwise, so NW → W → SW → S."
+  },
+  {
+   "title": "Coded direction problems (A @ B means A is north of B)",
+   "lines": [
+    "Decode each symbol into a direction, then place the people on a rough grid.",
+    "A @ B (A North of B) also means B is South of A. Reverse it for the other way.",
+    "Combine steps: A North of B and B East of C → A is North-East of C."
+   ],
+   "example": "If P # Q means P is East of Q, then P # Q → Q is West of P.",
+   "q": "A @ B means A is North of B; A $ B means A is East of B. If P @ Q and Q $ R, where is P from R?",
+   "opts": [
+    "North-West",
+    "North-East",
+    "South-East",
+    "South-West"
+   ],
+   "ans": 1,
+   "why": "Q is East of R and P is North of Q, so P is North-East of R."
+  }
+ ]
+}
