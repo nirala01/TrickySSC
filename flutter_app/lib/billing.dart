@@ -82,7 +82,11 @@ class Billing with WidgetsBindingObserver {
   final ValueNotifier<String?> unlocked = ValueNotifier<String?>(null);
 
   /// Ask Google Play again for purchases it has confirmed (the "Check now" button, and on returning to the app).
-  void recheck() => _iap.restorePurchases().catchError((_) {});
+  void recheck() {
+    _iap.restorePurchases().catchError((_) {});
+    // the server may have opened the pass already (Google told it directly); then Play has nothing left to restore
+    _tellNewOrders();
+  }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
@@ -181,6 +185,9 @@ class Billing with WidgetsBindingObserver {
       }
       await p.setStringList(key, told.toList());
       if (name != null) {
+        // opened by the server: nothing is waiting any more
+        _waitIds.clear();
+        waiting.value = null;
         onGranted?.call();
         unlocked.value = name;
       }
@@ -215,6 +222,12 @@ class Billing with WidgetsBindingObserver {
           recordIntent('google-play', _keyOf(pid), {'failedAt': '', 'lastError': 'already owned on Google Play, re-checking'});
           recheck();
           Future<void>.delayed(const Duration(seconds: 4), () => onGranted?.call());
+        } else if (_waitIds.isNotEmpty) {
+          // 2026-12-03: an error from Play while an earlier payment is still being confirmed (slow UPI / bank).
+          // That payment may well succeed, so never say "not charged" here.
+          onMessage?.call('Your payment is still being confirmed by Google Play. Please do not pay again. Your pass opens by itself.');
+          recordIntent('google-play', _keyOf(pid), {'failedAt': '', 'lastError': 'error while a payment is pending: ${p.error?.message ?? ''}'});
+          recheck();
         } else {
           onMessage?.call('Payment did not go through. You have not been charged.');
           recordIntent('failed', _keyOf(pid), {'failedAt': 'google-play', 'lastError': p.error?.message ?? 'error'});
