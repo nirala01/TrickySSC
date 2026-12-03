@@ -21,7 +21,24 @@
     "111"
    ],
    "ans": 2,
-   "why": "Dividend = 15 × 8 + 9 = 120 + 9 = 129"
+   "why": "Dividend = 15 × 8 + 9 = 120 + 9 = 129",
+   "tricks": [
+    {
+     "name": "Reject options with remainder ≥ divisor",
+     "how": "A remainder can never equal or exceed the divisor. Strike out such options before doing any calculation.",
+     "eg": "Divisor 9, remainder 11? Impossible since 11 ≥ 9 → reject that option at once"
+    },
+    {
+     "name": "Divisor = (Dividend − Rem) ÷ Quotient",
+     "how": "To find a missing divisor or quotient, subtract the remainder from the dividend first, then divide.",
+     "eg": "Dividend 89, quotient 12, rem 5 → divisor = (89 − 5) ÷ 12 = 84 ÷ 12 = 7"
+    },
+    {
+     "name": "Least number to add or subtract",
+     "how": "To make N divisible, subtract the remainder, or add (divisor − remainder). Use whichever the question asks.",
+     "eg": "100 ÷ 7 leaves 2 → subtract 2 to get 98, or add 7 − 2 = 5 to get 105"
+    }
+   ]
   },
   {
    "title": "Remainder of a Sum and of a Product",
@@ -39,7 +56,24 @@
     "5"
    ],
    "ans": 0,
-   "why": "Rems 5, 4, 1 → 5 × 4 × 1 = 20 → 20 ÷ 6 leaves 2"
+   "why": "Rems 5, 4, 1 → 5 × 4 × 1 = 20 → 20 ÷ 6 leaves 2",
+   "tricks": [
+    {
+     "name": "Reduce each term before adding",
+     "how": "Replace every number by its remainder first, add those small remainders, then divide the total once more.",
+     "eg": "(47 + 58 + 69) ÷ 10 → 7 + 8 + 9 = 24 → 24 ÷ 10 leaves 4"
+    },
+    {
+     "name": "Reduce step by step in products",
+     "how": "Multiply remainders two at a time and reduce after each step, so the numbers never grow big.",
+     "eg": "(13 × 14 × 15) ÷ 11 → 2 × 3 × 4 = 24 → 24 ÷ 11 leaves 2"
+    },
+    {
+     "name": "One multiple of divisor → remainder 0",
+     "how": "In a product, if any factor is a multiple of the divisor, the whole remainder is 0. Scan the factors first.",
+     "eg": "(25 × 31 × 42) ÷ 7 → 42 = 7 × 6, so remainder is 0"
+    }
+   ]
   },
   {
    "title": "Negative Remainder Method",
@@ -57,7 +91,24 @@
     "96"
    ],
    "ans": 1,
-   "why": "(−2)(−3)(−4) = −24 → −24 + 100 = 76"
+   "why": "(−2)(−3)(−4) = −24 → −24 + 100 = 76",
+   "tricks": [
+    {
+     "name": "Write numbers near divisor as negatives",
+     "how": "For a number just below the divisor d, use (number − d). Small negatives multiply far faster.",
+     "eg": "(97 × 98) ÷ 99 → (−2) × (−1) = 2 → remainder 2"
+    },
+    {
+     "name": "(d − 1)^n ÷ d: odd n → d − 1, even n → 1",
+     "how": "(d − 1) acts as −1. An even power gives 1. An odd power gives −1, which becomes d − 1.",
+     "eg": "14^25 ÷ 15 → (−1)^25 = −1 → −1 + 15 = 14"
+    },
+    {
+     "name": "Negative answer? Add the divisor",
+     "how": "A remainder can't be negative. If your final value is negative, add the divisor to get the true remainder.",
+     "eg": "(29 × 31) ÷ 30 → (−1) × 1 = −1 → −1 + 30 = 29"
+    }
+   ]
   },
   {
    "title": "Remainder of Large Powers Using Cyclicity",
@@ -75,7 +126,24 @@
     "2"
    ],
    "ans": 3,
-   "why": "Cycle of 3^n ÷ 7: 3, 2, 6, 4, 5, 1 (length 6). 50 = 6×8 + 2 → 2nd value = 2"
+   "why": "Cycle of 3^n ÷ 7: 3, 2, 6, 4, 5, 1 (length 6). 50 = 6×8 + 2 → 2nd value = 2",
+   "tricks": [
+    {
+     "name": "Hunt for a power that leaves 1",
+     "how": "If a^k leaves 1, write the big power as (a^k)^m × leftover. Only the leftover power matters.",
+     "eg": "3^50 ÷ 8: 3² = 9 leaves 1, so 3^50 = (3²)^25 → remainder 1"
+    },
+    {
+     "name": "A power leaving −1 also works",
+     "how": "If a^k leaves −1, then (a^k)^odd leaves −1 and (a^k)^even leaves 1. Add the divisor if negative.",
+     "eg": "2^21 ÷ 9: 2³ = 8 → −1, 2^21 = (2³)^7 → −1 → 9 − 1 = 8"
+    },
+    {
+     "name": "Leftover 0 means last value of cycle",
+     "how": "When the power divides exactly by the cycle length, take the last cycle value, not the first.",
+     "eg": "2^9 ÷ 7: cycle 2, 4, 1; 9 = 3 × 3, leftover 0 → remainder 1"
+    }
+   ]
   },
   {
    "title": "Fermat's Little Theorem for Remainders",
@@ -92,7 +160,24 @@
     "6"
    ],
    "ans": 2,
-   "why": "31 is prime, so 5^30 leaves 1. 5^62 = (5^30)² × 5² → 1 × 25 = 25"
+   "why": "31 is prime, so 5^30 leaves 1. 5^62 = (5^30)² × 5² → 1 × 25 = 25",
+   "tricks": [
+    {
+     "name": "Cut the power by multiples of (p − 1)",
+     "how": "Divide the exponent by p − 1. Replace the power by the leftover exponent and compute that small power.",
+     "eg": "2^100 ÷ 13: 100 = 12 × 8 + 4 → 2^4 = 16 → remainder 3"
+    },
+    {
+     "name": "Trap: base is a multiple of p",
+     "how": "Fermat needs a not divisible by p. If a is a multiple of p, the remainder is 0, not 1.",
+     "eg": "14^6 ÷ 7: 14 is a multiple of 7 → remainder 0, not 1"
+    },
+    {
+     "name": "Trap: divisor must be prime",
+     "how": "For a non-prime divisor n, a^(n − 1) need not leave 1. Use cyclicity instead.",
+     "eg": "2^8 ÷ 9 = 256 ÷ 9 → remainder 4, not 1, since 9 is not prime"
+    }
+   ]
   },
   {
    "title": "Remainder by 9 and 11 (Digit Methods)",
@@ -110,7 +195,19 @@
     "4"
    ],
    "ans": 1,
-   "why": "From right: (6+5+8) − (4+2) = 19 − 6 = 13 → 13 ÷ 11 leaves 2"
+   "why": "From right: (6+5+8) − (4+2) = 19 − 6 = 13 → 13 ÷ 11 leaves 2",
+   "tricks": [
+    {
+     "name": "Cast out 9s while adding digits",
+     "how": "Strike digits or pairs that make 9, then add only what is left. This saves time on long numbers.",
+     "eg": "58372 ÷ 9: strike 7 + 2 = 9 → 5 + 8 + 3 = 16 → 1 + 6 = 7"
+    },
+    {
+     "name": "÷ 11: odd places minus even places",
+     "how": "Count places from the right. Sum digits at places 1, 3, 5..., subtract places 2, 4, 6..., reduce by 11.",
+     "eg": "2748 ÷ 11: (8 + 7) − (4 + 2) = 15 − 6 = 9 → remainder 9"
+    }
+   ]
   },
   {
    "title": "Successive Division Remainders",
@@ -128,7 +225,24 @@
     "65"
    ],
    "ans": 3,
-   "why": "Work back from the end: 4 × 5 + 1 = 21; 21 × 3 + 2 = 65"
+   "why": "Work back from the end: 4 × 5 + 1 = 21; 21 × 3 + 2 = 65",
+   "tricks": [
+    {
+     "name": "Build N backwards from last remainder",
+     "how": "Start with the last remainder. Multiply by the previous divisor and add that step's remainder. Repeat.",
+     "eg": "Divisors 3, 4, 5, rems 1, 2, 3: 4 × 3 + 2 = 14 → 3 × 14 + 1 = 43"
+    },
+    {
+     "name": "Last divisor is never multiplied",
+     "how": "For the smallest N, the last divisor is not used at all. Don't waste time multiplying by it.",
+     "eg": "Divisors 2, 3, 7, rems 1, 2, 4: 3 × 4 + 2 = 14 → 2 × 14 + 1 = 29"
+    },
+    {
+     "name": "Remainder by product of divisors",
+     "how": "If N ÷ a leaves r1 and the quotient ÷ b leaves r2, then N ÷ (a × b) leaves r1 + a × r2.",
+     "eg": "N ÷ 4 leaves 1, quotient ÷ 5 leaves 3 → N ÷ 20 leaves 1 + 4 × 3 = 13"
+    }
+   ]
   },
   {
    "title": "Same Number, Two Divisors: Finding the Remainder",
@@ -146,7 +260,24 @@
     "17"
    ],
    "ans": 0,
-   "why": "342 = 18 × 19, so the answer is 47 ÷ 18 → 47 − 36 = 11"
+   "why": "342 = 18 × 19, so the answer is 47 ÷ 18 → 47 − 36 = 11",
+   "tricks": [
+    {
+     "name": "Divide old remainder by new divisor",
+     "how": "If d2 is a factor of d1, just divide the old remainder r by d2. Ignore N completely.",
+     "eg": "N ÷ 45 leaves 31 → N ÷ 15: 31 ÷ 15 → remainder 1"
+    },
+    {
+     "name": "Remainder < new divisor stays same",
+     "how": "If d2 divides d1 and the old remainder is already less than d2, the answer is that remainder itself.",
+     "eg": "N ÷ 56 leaves 5 → N ÷ 8 also leaves 5, since 5 < 8"
+    },
+    {
+     "name": "Trap: d2 not a factor of d1",
+     "how": "If d2 does not divide d1, the remainder is not fixed. Choose 'cannot be determined' if offered.",
+     "eg": "N ÷ 36 leaves 25: N = 25 gives 5 by 10, N = 61 gives 1 → not fixed"
+    }
+   ]
   },
   {
    "title": "a^n − b^n and a^n + b^n Divisibility Rules",
@@ -164,7 +295,24 @@
     "94"
    ],
    "ans": 2,
-   "why": "n = 43 is odd, so a^n + b^n is divisible by a + b = 47 + 43 = 90."
+   "why": "n = 43 is odd, so a^n + b^n is divisible by a + b = 47 + 43 = 90.",
+   "tricks": [
+    {
+     "name": "Even power: divisible by a²−b² too",
+     "how": "If n is even, a^n − b^n divides by a−b and a+b, so also by (a−b)(a+b) = a²−b².",
+     "eg": "5^6 − 3^6 = 14896, divisible by 2, 8 and 25 − 9 = 16 (14896 ÷ 16 = 931)"
+    },
+    {
+     "name": "Odd power sum → remainder 0 by a+b",
+     "how": "For a^n + b^n with odd n, divisor a+b gives remainder 0 directly. No calculation needed.",
+     "eg": "13^41 + 7^41 ÷ 20: power 41 is odd, 13 + 7 = 20 → remainder 0"
+    },
+    {
+     "name": "Regroup the power to spot divisors",
+     "how": "Write 2^n − 1 as (2^k)^(n/k) − 1 for a factor k of n. It divides by 2^k − 1, and by 2^k + 1 if n/k is even.",
+     "eg": "2^60 − 1 = 32^12 − 1^12 → divisible by 31, and by 33 since 12 is even"
+    }
+   ]
   }
  ]
 }
