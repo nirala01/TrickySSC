@@ -21,7 +21,24 @@
     "North-West"
    ],
    "ans": 1,
-   "why": "A right turn is clockwise, so West → North."
+   "why": "A right turn is clockwise, so West → North.",
+   "tricks": [
+    {
+     "name": "Clock face for directions",
+     "how": "Put N at 12, E at 3, S at 6, W at 9. Right turn = add 3 hours, left turn = subtract 3 hours.",
+     "eg": "Facing W (9): right → 12 = N; left → 6 = S."
+    },
+    {
+     "name": "N E S W circle: right is next",
+     "how": "Write N E S W in a circle. A right turn moves one step forward, a left turn one step back.",
+     "eg": "Facing S: right → W (next after S), left → E (before S)."
+    },
+    {
+     "name": "Corner turns stay on corners",
+     "how": "A 90° turn from a corner direction lands on the next corner, skipping the main direction between.",
+     "eg": "Facing NE: right → SE, left → NW."
+    }
+   ]
   },
   {
    "title": "Final direction after a series of turns",
@@ -39,7 +56,24 @@
     "South"
    ],
    "ans": 2,
-   "why": "South → left → East → left → North → right → East."
+   "why": "South → left → East → left → North → right → East.",
+   "tricks": [
+    {
+     "name": "Cancel each R with an L",
+     "how": "Strike off one right against one left. Only the leftover turns decide the final direction.",
+     "eg": "Facing E: L, R, R, L, L → 2 pairs cancel, 1 L left → North."
+    },
+    {
+     "name": "Count rights − lefts",
+     "how": "Find (rights − lefts) and take the remainder on ÷ 4: 0 = same, 1 = right, 2 = opposite, 3 = left.",
+     "eg": "Facing N: R, R, L, R, R → 4 − 1 = 3 → one left → West."
+    },
+    {
+     "name": "Ignore all distances",
+     "how": "Distances never change the facing direction. Read only the turn words to get the final direction.",
+     "eg": "Facing S, walk 5 km, right, walk 3 km, right → W, then N. Final: N."
+    }
+   ]
   },
   {
    "title": "Shortest distance with Pythagoras",
@@ -57,7 +91,24 @@
     "27 m"
    ],
    "ans": 0,
-   "why": "Net 10 − 5 = 5 m North and 12 m East: √(25 + 144) = √169 = 13 m."
+   "why": "Net 10 − 5 = 5 m North and 12 m East: √(25 + 144) = √169 = 13 m.",
+   "tricks": [
+    {
+     "name": "Net first, then Pythagoras",
+     "how": "Subtract opposite moves (N vs S, E vs W) before squaring. Never square the raw distances.",
+     "eg": "10 N, 6 S, 3 E → net 4 N, 3 E → √(16 + 9) = 5 km."
+    },
+    {
+     "name": "Spot the triple, skip the root",
+     "how": "If the net sides are a multiple of 3:4, 6:8, 5:12 or 8:15, write the hypotenuse directly.",
+     "eg": "Net 9 N and 12 E → 3:4 × 3 → distance = 15 km."
+    },
+    {
+     "name": "One net zero → no √ needed",
+     "how": "If the net N to S or net E to W is zero, the shortest distance is simply the other net value.",
+     "eg": "5 E, 4 N, 5 W → net 4 N, 0 E to W → distance 4 km."
+    }
+   ]
   },
   {
    "title": "Direction of the start point from the end point",
@@ -75,7 +126,24 @@
     "North-West"
    ],
    "ans": 3,
-   "why": "She is South-East of the start, so the start is the opposite: North-West of her."
+   "why": "She is South-East of the start, so the start is the opposite: North-West of her.",
+   "tricks": [
+    {
+     "name": "Flip both letters",
+     "how": "Find the end point from the start, then swap each letter: N with S, E with W.",
+     "eg": "End is NW of start → flip → start is SE of end."
+    },
+    {
+     "name": "Stand at the word after 'from'",
+     "how": "The point after 'from' is where you stand. Look from there towards the other point.",
+     "eg": "'Where is A from B?' → stand at B, look towards A."
+    },
+    {
+     "name": "Net zero removes a letter",
+     "how": "If one net is zero, the answer is a main direction, not a corner. Do not pick NE or SW options.",
+     "eg": "3 N, 4 E, 4 W → end due N of start → start due S of end."
+    }
+   ]
   },
   {
    "title": "Shadow problems: morning and evening",
@@ -93,7 +161,24 @@
     "West"
    ],
    "ans": 1,
-   "why": "A morning shadow points West, and West is on your right when you face South."
+   "why": "A morning shadow points West, and West is on your right when you face South.",
+   "tricks": [
+    {
+     "name": "Shadow is opposite the Sun",
+     "how": "Morning Sun in E → shadow W. Evening Sun in W → shadow E. Fix the shadow direction first.",
+     "eg": "At 7 am the shadow falls West; at 5 pm the shadow falls East."
+    },
+    {
+     "name": "Shadow side gives facing",
+     "how": "Morning: shadow left → face N, right → face S. Evening: shadow left → face S, right → face N.",
+     "eg": "Morning, shadow on right → shadow W is on right → facing South."
+    },
+    {
+     "name": "Shadow in front or behind",
+     "how": "Morning: shadow in front → facing W, behind → facing E. Evening: in front → facing E.",
+     "eg": "Evening, shadow behind you → shadow E is behind → facing West."
+    }
+   ]
   },
   {
    "title": "Clockwise and anticlockwise degree turns",
@@ -111,7 +196,24 @@
     "West"
    ],
    "ans": 2,
-   "why": "Net turn = 90 − 225 = 135° anticlockwise, so NW → W → SW → S."
+   "why": "Net turn = 90 − 225 = 135° anticlockwise, so NW → W → SW → S.",
+   "tricks": [
+    {
+     "name": "Divide by 45 to count steps",
+     "how": "Each 45° is one step on N, NE, E, SE, S, SW, W, NW. Count steps clockwise or back.",
+     "eg": "Facing W, 135° clockwise → 3 steps: NW, N, NE → NE."
+    },
+    {
+     "name": "Net turn = clockwise − anti",
+     "how": "Add all clockwise angles, subtract all anticlockwise angles, then apply only the net turn.",
+     "eg": "Facing N: 90° cw, 180° acw, 45° cw → net −45° → NW."
+    },
+    {
+     "name": "Bearings: N 0, E 90, S 180, W 270",
+     "how": "Convert facing to degrees, add the net turn, subtract 360 if over 360, convert back.",
+     "eg": "Facing S (180°), 225° clockwise → 405 − 360 = 45° → NE."
+    }
+   ]
   },
   {
    "title": "Coded direction problems (A @ B means A is north of B)",
@@ -129,7 +231,24 @@
     "South-West"
    ],
    "ans": 1,
-   "why": "Q is East of R and P is North of Q, so P is North-East of R."
+   "why": "Q is East of R and P is North of Q, so P is North-East of R.",
+   "tricks": [
+    {
+     "name": "Make a symbol table first",
+     "how": "Write each symbol with its direction, then place people on a rough grid before reading options.",
+     "eg": "+ = N, × = E: A + B × C → A above B, B right of C → A is NE of C."
+    },
+    {
+     "name": "Reverse means opposite direction",
+     "how": "For the second person's position, flip the decoded direction: N with S, E with W.",
+     "eg": "If M − N means M is South of N, then N is North of M."
+    },
+    {
+     "name": "Same symbol chain keeps direction",
+     "how": "If the same symbol repeats in a chain, the first person is in that same direction from the last.",
+     "eg": "+ = North: A + B + C → A North of B, B North of C → A North of C."
+    }
+   ]
   }
  ]
 }
