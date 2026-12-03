@@ -91,6 +91,14 @@ class Billing with WidgetsBindingObserver {
     _tellNewOrders();
   }
 
+  /// The "Check now" button: the same re-check, with a reply whatever the result (2026-12-03).
+  bool _userCheck = false;
+  void checkNow() {
+    _userCheck = true;
+    onMessage?.call('Checking with Google Play…');
+    recheck();
+  }
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed && waiting.value != null) recheck();
@@ -221,8 +229,15 @@ class Billing with WidgetsBindingObserver {
   bool _restoring = false;
   DateTime? _lastTold;
   Future<void> _afterRestore(Set<String> listed) async {
+    final asked = _userCheck;
+    _userCheck = false;
     final gone = _waitIds.where((id) => !listed.contains(id)).toList();
-    if (gone.isEmpty) return;
+    if (gone.isEmpty) {
+      if (asked && _waitIds.isNotEmpty) {
+        onMessage?.call('Still waiting for your bank to confirm this payment. You have not been charged yet. Your pass opens by itself once it is confirmed.');
+      }
+      return;
+    }
     for (final id in gone) {
       _stopWaiting(id);
     }

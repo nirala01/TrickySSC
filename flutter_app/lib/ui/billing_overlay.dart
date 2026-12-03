@@ -66,7 +66,7 @@ class _BillingOverlayState extends State<BillingOverlay> {
                       style: TextStyle(fontSize: 13.5, height: 1.4, color: softInk)),
                   Row(mainAxisAlignment: MainAxisAlignment.end, children: [
                     TextButton(onPressed: () => setState(() => _hidden = w), child: const Text('Hide')),
-                    TextButton(onPressed: Billing.I.recheck, child: const Text('Check now')),
+                    TextButton(onPressed: Billing.I.checkNow, child: const Text('Check now')),
                   ]),
                 ]),
               ),
