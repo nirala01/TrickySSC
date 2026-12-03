@@ -84,6 +84,9 @@ class _AppShellState extends State<AppShell> {
     final name = Billing.I.unlocked.value;
     if (name == null || !mounted) return;
     Billing.I.unlocked.value = null;
+    // TSSC-PAYDONE-V1 (2026-12-03): close any plans / Full Access / upgrade popup still open behind the
+    // payment, so "Start practising" leads to the mocks and not back to a buy popup
+    Navigator.of(context).popUntil((r) => r is! PopupRoute);
     showDialog<void>(
       context: context,
       builder: (c) => AlertDialog(

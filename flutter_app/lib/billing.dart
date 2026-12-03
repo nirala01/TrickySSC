@@ -98,7 +98,17 @@ class Billing with WidgetsBindingObserver {
     for (final e in exams) {
       if (productFor(e) == productId) return '${e.name} pass';
     }
-    return productId.startsWith('combo_') ? 'combo pass' : 'pass';
+    // TSSC-PAYDONE-V1: a combo is named by its courses ("RRB NTPC + RRB Station Master combo pass")
+    if (productId.startsWith('combo_')) {
+      final names = productId.substring(6).split('_').map((k) {
+        for (final e in exams) {
+          if (e.k == k) return e.name;
+        }
+        return null;
+      }).whereType<String>().toList();
+      return names.length >= 2 ? '${names.join(' + ')} combo pass' : 'combo pass';
+    }
+    return 'pass';
   }
 
   void _stopWaiting(String id) {
