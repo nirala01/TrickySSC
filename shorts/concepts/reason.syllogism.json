@@ -1,0 +1,153 @@
+{
+ "chapter_id": "reason.syllogism",
+ "chapter": "Syllogism",
+ "sub": "Reasoning",
+ "practice": "ssc-cgl-syllogism-questions.html",
+ "notes": null,
+ "concepts": [
+  {
+   "title": "Venn Diagram Method for All, Some, No",
+   "lines": [
+    "All A are B: draw circle A fully inside circle B.",
+    "Some A are B: circles A and B overlap. No A is B: circles are kept fully apart.",
+    "A conclusion is definitely true only if it holds in every possible diagram."
+   ],
+   "example": "All cats are pets → the cat circle sits fully inside the pet circle.",
+   "q": "In a Venn diagram, how is the statement 'No pens are books' shown?",
+   "opts": [
+    "Two separate circles",
+    "Pen circle inside book circle",
+    "Circles partly overlapping",
+    "Book circle inside pen circle"
+   ],
+   "ans": 0,
+   "why": "'No' means nothing is common, so the two circles do not touch at all."
+  },
+  {
+   "title": "'All A are B': Valid Conclusions",
+   "lines": [
+    "All A are B → Some A are B is true, and Some B are A is also true.",
+    "All B are A does NOT follow, because B may be bigger than A.",
+    "All A are B + All B are C → All A are C."
+   ],
+   "example": "All roses are flowers → Some flowers are roses (true).",
+   "q": "Statement: All doctors are graduates. Which conclusion definitely follows?",
+   "opts": [
+    "All graduates are doctors",
+    "Some graduates are doctors",
+    "No graduate is a doctor",
+    "Some doctors are not graduates"
+   ],
+   "ans": 1,
+   "why": "All A are B converts to Some B are A, so some graduates are doctors."
+  },
+  {
+   "title": "'Some A are B' and Its Conversions",
+   "lines": [
+    "Some A are B converts to Some B are A. Both are true together.",
+    "Some A are B does NOT mean All A are B, and it does not mean Some A are not B.",
+    "Two 'Some' statements together give no definite conclusion."
+   ],
+   "example": "Some boys are players → Some players are boys.",
+   "q": "Statement: Some pens are blue. Which conclusion definitely follows?",
+   "opts": [
+    "All pens are blue",
+    "Some pens are not blue",
+    "No blue thing is a pen",
+    "Some blue things are pens"
+   ],
+   "ans": 3,
+   "why": "Some A are B converts to Some B are A. The other options are not certain."
+  },
+  {
+   "title": "'No A is B' and 'Some A are not B'",
+   "lines": [
+    "No A is B → No B is A. It also gives Some A are not B and Some B are not A.",
+    "Some A are not B cannot be converted, so Some B are not A does not follow.",
+    "Some A are not B does not prove that No A is B."
+   ],
+   "example": "No cat is a dog → No dog is a cat, and Some cats are not dogs.",
+   "q": "Statement: No chair is a table. Which conclusion definitely follows?",
+   "opts": [
+    "Some tables are chairs",
+    "All tables are chairs",
+    "Some tables are not chairs",
+    "Some chairs are tables"
+   ],
+   "ans": 2,
+   "why": "No A is B → No B is A, which implies Some B are not A, so some tables are not chairs."
+  },
+  {
+   "title": "Three-Statement Syllogism",
+   "lines": [
+    "Combine two statements at a time using the common (middle) term.",
+    "All+All=All; All+No=No; Some+All=Some; Some+No=Some not.",
+    "Check each conclusion in the least-overlap diagram before accepting it."
+   ],
+   "example": "All A are B, All B are C, Some C are D → All A are C.",
+   "q": "Statements: All pens are books. All books are bags. No bag is a box. Which conclusion follows?",
+   "opts": [
+    "Some boxes are pens",
+    "No pen is a box",
+    "All bags are pens",
+    "Some books are boxes"
+   ],
+   "ans": 1,
+   "why": "All pens are bags and no bag is a box, so no pen is a box (All + No = No)."
+  },
+  {
+   "title": "Either-Or Conclusion Cases",
+   "lines": [
+    "Either I or II follows when neither follows alone but one of them must be true.",
+    "Both must use the same two terms as a pair: Some + No, or All + Some not.",
+    "If either conclusion follows on its own, do not choose either-or."
+   ],
+   "example": "A, B unlinked: I. Some A are B, II. No A is B → Either I or II follows.",
+   "q": "Statements: All cats are pets. Some pets are dogs. Conclusions: I. Some cats are dogs. II. No cat is a dog.",
+   "opts": [
+    "Only I follows",
+    "Only II follows",
+    "Either I or II follows",
+    "Neither I nor II follows"
+   ],
+   "ans": 2,
+   "why": "Cats and dogs have no definite link, but 'Some' or 'No' must be true, so either-or follows."
+  },
+  {
+   "title": "Possibility Conclusions",
+   "lines": [
+    "A possibility conclusion ('can be', 'is a possibility') is true if any valid diagram allows it.",
+    "It fails only when the statements make it impossible, e.g. it goes against a 'No' or 'All'.",
+    "Definite conclusions need all diagrams. A possibility needs just one."
+   ],
+   "example": "Some A are B → 'All A can be B' is possible, so it follows.",
+   "q": "Statement: No pen is a pencil. Conclusion: Some pens being pencils is a possibility. Does it follow?",
+   "opts": [
+    "No, it does not follow",
+    "Yes, it follows",
+    "Only if all pens are pencils",
+    "Cannot be determined"
+   ],
+   "ans": 0,
+   "why": "'No pen is a pencil' is definite, so any overlap is impossible and the possibility fails."
+  },
+  {
+   "title": "Common Wrong Conclusions to Avoid",
+   "lines": [
+    "All A are B does not give All B are A. It only gives Some B are A.",
+    "Some+Some, Some+Some not, and All A are B + Some B are C give no definite link.",
+    "Some A are not B cannot be converted to Some B are not A."
+   ],
+   "example": "All dogs are animals ≠ All animals are dogs.",
+   "q": "Statements: Some books are pens. Some pens are tables. Which conclusion definitely follows?",
+   "opts": [
+    "Some books are tables",
+    "No book is a table",
+    "All tables are books",
+    "Some pens are books"
+   ],
+   "ans": 3,
+   "why": "Some + Some links nothing, but Some books are pens converts to Some pens are books."
+  }
+ ]
+}
