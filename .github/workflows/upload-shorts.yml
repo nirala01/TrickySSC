@@ -2,8 +2,8 @@ name: Upload YouTube Shorts
 
 # TSSC-SHORTS-UPLOAD
 # Every morning (6:30 AM IST) renders the day's 4 concept Shorts (Quant, Reasoning, English, GK) at
-# 8:05 AM, 12:05 PM, 4:05 PM, 8:05 PM IST, plus the trick Shorts for yesterday's Quant, Reasoning and
-# English concepts at 10:05 AM, 2:05 PM, 6:05 PM IST. Each one is shared on Telegram about 10 minutes after it goes live.
+# 8:05 AM, 12:05 PM, 4:05 PM, 8:05 PM IST. Quant, Reasoning and English alternate: a concept one day,
+# its trick Short the next day in the same slot (no concept that day). GK posts a concept every day. Each one is shared on Telegram about 10 minutes after it goes live.
 # Progress is saved in shorts/state.json.
 #
 # Run workflow → mode "test" uploads ONE Short as private, to check the Google setup.
@@ -14,11 +14,8 @@ on:
   schedule:
     - cron: '0 1 * * *'      # 6:30 AM IST: render + schedule today's 4 Shorts
     - cron: '45 2 * * *'     # 8:15 AM IST: share the 8:05 Short on Telegram
-    - cron: '45 4 * * *'     # 10:15 AM IST (Quant tricks)
     - cron: '45 6 * * *'     # 12:15 PM IST
-    - cron: '45 8 * * *'     # 2:15 PM IST (Reasoning tricks)
     - cron: '45 10 * * *'    # 4:15 PM IST
-    - cron: '45 12 * * *'    # 6:15 PM IST (English tricks)
     - cron: '45 14 * * *'    # 8:15 PM IST
   workflow_dispatch:
     inputs:

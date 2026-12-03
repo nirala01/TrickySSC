@@ -19,7 +19,8 @@ OUT = os.path.join(HERE, "out")
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 SNAP_PLAYLISTS = {}
 SLOTS = {"Quant": (8, 5), "Reasoning": (12, 5), "English": (16, 5), "GK": (20, 5)}
-TRICK_SLOTS = {"Quant": (10, 5), "Reasoning": (14, 5), "English": (18, 5)}   # yesterday's concept tricks
+# Quant, Reasoning, English alternate: concept one day, its tricks the next day, in the same slot.
+TRICK_SLOTS = {"Quant": (8, 5), "Reasoning": (12, 5), "English": (16, 5)}
 API = "https://www.googleapis.com/youtube/v3"
 
 
@@ -265,7 +266,12 @@ def main():
     if a.test:
         items = items[:1]
     else:
-        items += [(s_, c_, n_, v_, True) for (s_, c_, n_, v_) in trick_items(state)]
+        # a subject with tricks due posts ONLY the tricks today; its next concept waits for tomorrow
+        due = {t[0]: t for t in trick_items(state)}
+        items = [(s_, *due[s_][1:], True) if s_ in due else (s_, c_, n_, v_, False)
+                 for (s_, c_, n_, v_, _) in items]
+        have = {x[0] for x in items}
+        items += [(*t, True) for s_, t in due.items() if s_ not in have]
     if not items:
         print("Nothing to post today (no written concepts waiting).")
         return
