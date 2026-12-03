@@ -21,7 +21,24 @@
     "6:4:3"
    ],
    "ans": 2,
-   "why": "Multiply each term by LCM 12: 12/3 = 4, 12/4 = 3, 12/6 = 2 → 4:3:2"
+   "why": "Multiply each term by LCM 12: 12/3 = 4, 12/4 = 3, 12/6 = 2 → 4:3:2",
+   "tricks": [
+    {
+     "name": "Convert to the smaller unit first",
+     "how": "Change both quantities to the smaller unit (minutes, paise, cm), then divide both terms by their HCF.",
+     "eg": "50 paise : Rs 2 = 50:200 → divide by 50 → 1:4"
+    },
+    {
+     "name": "Cross multiply two fractions",
+     "how": "For a/b : c/d, skip the LCM and write ad : bc directly, then simplify.",
+     "eg": "2/3 : 3/4 → 2×4 : 3×3 = 8:9"
+    },
+    {
+     "name": "Clear decimals with powers of 10",
+     "how": "Multiply both terms by 10, 100 or 1000 to remove decimals, then cancel the HCF.",
+     "eg": "0.75 : 1.25 → ×100 → 75:125 → divide by 25 → 3:5"
+    }
+   ]
   },
   {
    "title": "Combining Ratios: A:B and B:C into A:B:C",
@@ -38,7 +55,24 @@
     "9:12:7"
    ],
    "ans": 0,
-   "why": "Make B = 12: A:B = 9:12 and B:C = 12:14, so A:B:C = 9:12:14"
+   "why": "Make B = 12: A:B = 9:12 and B:C = 12:14, so A:B:C = 9:12:14",
+   "tricks": [
+    {
+     "name": "N pattern: ac : bc : bd",
+     "how": "For A:B = a:b and B:C = c:d, multiply in an N shape to get ac : bc : bd, then simplify.",
+     "eg": "3:4 and 6:7 → 18:24:28 = 9:12:14"
+    },
+    {
+     "name": "Chain ratio: multiply straight across",
+     "how": "A:D = (product of all first terms) : (product of all second terms) in A:B, B:C, C:D.",
+     "eg": "2:3, 4:5, 6:7 → A:D = 2×4×6 : 3×5×7 = 48:105 = 16:35"
+    },
+    {
+     "name": "pA = qB = rC → take reciprocals",
+     "how": "Write A:B:C = 1/p : 1/q : 1/r, then multiply every term by the LCM of p, q, r.",
+     "eg": "2A = 3B = 4C → 1/2 : 1/3 : 1/4 → ×12 → 6:4:3"
+    }
+   ]
   },
   {
    "title": "Mean, Third and Fourth Proportional",
@@ -56,7 +90,24 @@
     "16"
    ],
    "ans": 3,
-   "why": "Third proportional = b²/a = 12²/9 = 144/9 = 16"
+   "why": "Third proportional = b²/a = 12²/9 = 144/9 = 16",
+   "tricks": [
+    {
+     "name": "Mean proportional: pair square factors",
+     "how": "Do not multiply big numbers. Break a×b into square factors and take the root of each.",
+     "eg": "12 and 75 → √(4×3×3×25) = 2×3×5 = 30"
+    },
+    {
+     "name": "Third proportional = middle² ÷ first",
+     "how": "Square the second number and divide by the first. Do not take a root here; that is the mean.",
+     "eg": "9 and 12 → 144 ÷ 9 = 16; check 9:12 = 12:16"
+    },
+    {
+     "name": "Fourth proportional: means ÷ first",
+     "how": "Multiply the 2nd and 3rd numbers and divide by the 1st (product of means = product of extremes).",
+     "eg": "3, 5, 12 → 5×12 ÷ 3 = 20; check 3:5 = 12:20"
+    }
+   ]
   },
   {
    "title": "Duplicate, Triplicate and Sub-duplicate Ratios",
@@ -73,7 +124,24 @@
     "5:64"
    ],
    "ans": 1,
-   "why": "Sub-duplicate = √25 : √64 = 5:8"
+   "why": "Sub-duplicate = √25 : √64 = 5:8",
+   "tricks": [
+    {
+     "name": "Reverse: given duplicate, take roots",
+     "how": "If the duplicate ratio is given, take square roots to get the original. For triplicate, take cube roots.",
+     "eg": "Duplicate ratio 49:64 → original ratio = 7:8"
+    },
+    {
+     "name": "Simplify first, then power",
+     "how": "Cancel the HCF before squaring or cubing. Smaller numbers mean fewer errors.",
+     "eg": "Triplicate of 6:9 → 2:3 → 8:27"
+    },
+    {
+     "name": "Compound ratio: multiply term by term",
+     "how": "Convert each part first, then compound a:b and c:d as ac:bd.",
+     "eg": "Duplicate of 2:3 with sub duplicate of 9:16 → 4:9 × 3:4 = 12:36 = 1:3"
+    }
+   ]
   },
   {
    "title": "Componendo and Dividendo",
@@ -90,7 +158,24 @@
     "10:3"
    ],
    "ans": 2,
-   "why": "a/b = (7+3)/(7−3) = 10/4 = 5/2, so a:b = 5:2"
+   "why": "a/b = (7+3)/(7−3) = 10/4 = 5/2, so a:b = 5:2",
+   "tricks": [
+    {
+     "name": "Sum/difference form → x/y instantly",
+     "how": "If (x+y)/(x−y) = k, then x/y = (k+1)/(k−1). With k = p/q, use (p+q)/(p−q).",
+     "eg": "(a+b)/(a−b) = 7/3 → a/b = 10/4 = 5/2"
+    },
+    {
+     "name": "Forward use: ratio given, find the form",
+     "how": "If x:y = p:q, then (x+y)/(x−y) = (p+q)/(p−q). No need to find x and y.",
+     "eg": "x:y = 7:5 → (x+y)/(x−y) = 12/2 = 6"
+    },
+    {
+     "name": "Root equations: C and D, then square",
+     "how": "Apply componendo and dividendo to remove the + and −, then square both sides.",
+     "eg": "(√a+√b)/(√a−√b) = 3 → √a/√b = 4/2 = 2 → a:b = 4:1"
+    }
+   ]
   },
   {
    "title": "Dividing an Amount in a Given Ratio",
@@ -108,7 +193,24 @@
     "Rs 630"
    ],
    "ans": 0,
-   "why": "Total parts = 9; 1260 ÷ 9 = 140; C's share = 4 × 140 = Rs 560"
+   "why": "Total parts = 9; 1260 ÷ 9 = 140; C's share = 4 × 140 = Rs 560",
+   "tricks": [
+    {
+     "name": "Find the value of 1 part first",
+     "how": "Divide the amount by the total parts to get 1 part, then multiply by each ratio term.",
+     "eg": "Rs 900 in 2:3:4 → 1 part = 900 ÷ 9 = 100 → Rs 200, 300, 400"
+    },
+    {
+     "name": "Difference given: divide by part gap",
+     "how": "1 part = money difference ÷ difference of ratio terms. Then scale to the total or any share.",
+     "eg": "A:B = 5:3, A gets Rs 400 more → 1 part = 400 ÷ 2 = 200 → total = 8×200 = 1600"
+    },
+    {
+     "name": "Option check: total ÷ sum of parts",
+     "how": "The total must divide exactly by the sum of the ratio terms. Strike out options that do not.",
+     "eg": "3:4:5, options 730, 744, 755 → only 744 ÷ 12 = 62 works"
+    }
+   ]
   },
   {
    "title": "What to Add or Subtract to Get a New Ratio",
@@ -126,7 +228,24 @@
     "3"
    ],
    "ans": 3,
-   "why": "(15−x)/(23−x) = 3/5 → 75 − 5x = 69 − 3x → 2x = 6 → x = 3"
+   "why": "(15−x)/(23−x) = 3/5 → 75 − 5x = 69 − 3x → 2x = 6 → x = 3",
+   "tricks": [
+    {
+     "name": "Add formula: x = (bc − ad)/(d − c)",
+     "how": "Put a, b from the old ratio and c, d from the new ratio straight into the formula.",
+     "eg": "7:11 → 3:4: x = (33 − 28)/(4 − 3) = 5; check 12:16 = 3:4"
+    },
+    {
+     "name": "Subtract formula: x = (ad − bc)/(d − c)",
+     "how": "Same idea for subtraction. Swap the order on top: ad − bc.",
+     "eg": "15:19 → 3:4: x = (60 − 57)/(4 − 3) = 3; check 12:16 = 3:4"
+    },
+    {
+     "name": "Difference stays the same",
+     "how": "Adding the same number keeps the gap fixed. Scale the new ratio to the same gap and subtract.",
+     "eg": "5:9 → 3:4: gap 4 vs 1 → 3:4 = 12:16 → add 12 − 5 = 7"
+    }
+   ]
   },
   {
    "title": "Income and Expenditure Ratio Problems",
@@ -143,7 +262,19 @@
     "Rs 1,200"
    ],
    "ans": 1,
-   "why": "4x − 3y = 600 and 3x − 2y = 600 → x = 600, y = 600; A's income = 4 × 600 = Rs 2,400"
+   "why": "4x − 3y = 600 and 3x − 2y = 600 → x = 600, y = 600; A's income = 4 × 600 = Rs 2,400",
+   "tricks": [
+    {
+     "name": "Equal savings → equal differences",
+     "how": "If savings are equal, the income gap = the expense gap. Scale the ratios to the same gap; saving = part difference.",
+     "eg": "Income 7:5, expense 3:2 → 6:4, saving 7 − 6 = 1 part = Rs 500 → incomes 3500, 2500"
+    },
+    {
+     "name": "Back solve from options",
+     "how": "Take the incomes from an option, subtract the savings, and check whether the expenses fit the given ratio.",
+     "eg": "Income 3:2, expense 5:3, save 2000 each: 12000, 8000 → 10000:6000 = 5:3 ✓"
+    }
+   ]
   },
   {
    "title": "Coins and Notes Ratio Problems",
@@ -162,7 +293,24 @@
    ],
    "ans": 2,
    "why": "Value = 5x×1 + 6x×0.5 + 8x×0.25 = 10x = 210 → x = 21. 50p coins = 6×21 = 126",
-   "explanation": null
+   "explanation": null,
+   "tricks": [
+    {
+     "name": "Value ratio = count × coin value",
+     "how": "Multiply each count term by its coin value, then clear decimals. Never treat the count ratio as the value ratio.",
+     "eg": "Re1, 50p, 25p in 2:3:4 → 2×1 : 3×½ : 4×¼ = 2:1.5:1 = 4:3:2"
+    },
+    {
+     "name": "Find value of one set, then divide",
+     "how": "Add (term × coin value) to get the value of one set. Total value ÷ set value = x. Multiply each term by x.",
+     "eg": "2:3:4 of Re1, 50p, 25p, total Rs 90: set = Rs 4.5 → x = 20 → 40, 60, 80 coins"
+    },
+    {
+     "name": "Equal values → divide by coin value",
+     "how": "If values are equal or in a given ratio, count ratio = value term ÷ coin value. Use paise to avoid decimals.",
+     "eg": "Equal value in Re1, 50p, 25p → counts 100/100 : 100/50 : 100/25 = 1:2:4"
+    }
+   ]
   },
   {
    "title": "Direct and Inverse Proportion",
@@ -180,7 +328,24 @@
     "Rs 180"
    ],
    "ans": 2,
-   "why": "Direct proportion: one pen = 90 ÷ 6 = Rs 15, so 14 pens = 14 × 15 = Rs 210"
+   "why": "Direct proportion: one pen = 90 ÷ 6 = Rs 15, so 14 pens = 14 × 15 = Rs 210",
+   "tricks": [
+    {
+     "name": "Inverse: product stays same",
+     "how": "Men × days is constant for the same work. New days = old men × old days ÷ new men.",
+     "eg": "8 men do a job in 15 days → 10 men take 8 × 15 ÷ 10 = 12 days"
+    },
+    {
+     "name": "Direct: scale by the ratio",
+     "how": "New value = old value × (new quantity ÷ old quantity). More quantity means more cost, so the fraction is > 1.",
+     "eg": "5 pens cost Rs 40 → 8 pens cost 40 × 8/5 = Rs 64"
+    },
+    {
+     "name": "MDH/W formula for mixed problems",
+     "how": "M1×D1×H1 ÷ W1 = M2×D2×H2 ÷ W2. Men, days and hours are inverse to each other. Work is direct.",
+     "eg": "10 men, 6 days, 8 h do 1 job; 12 men at 5 h: D = 10×6×8 ÷ (12×5) = 8 days"
+    }
+   ]
   },
   {
    "title": "Ratio Change When Quantities Are Added or Removed",
@@ -199,7 +364,24 @@
    ],
    "ans": 3,
    "why": "7x : (3x + 10) = 7:5 → 35x = 21x + 70 → x = 5. Milk = 7 × 5 = 35 L",
-   "explanation": null
+   "explanation": null,
+   "tricks": [
+    {
+     "name": "Anchor the unchanged quantity",
+     "how": "Make the unchanged term equal in the old and new ratio. The change in the other term's parts = the amount added.",
+     "eg": "B:G 3:2, 10 boys join → 2:1 = 4:2. Boys 3→4, 1 part = 10 → 30 boys, 20 girls"
+    },
+    {
+     "name": "Same amount added: difference fixed",
+     "how": "If equal amounts are added to or removed from both, the difference does not change. Match the differences first.",
+     "eg": "4:5, add 5 to each → 5:6. Diff 1 in both, 4→5 = 1 part = 5 → numbers 20, 25"
+    },
+    {
+     "name": "Cross-multiply when both change",
+     "how": "(ax + p) : (bx + q) = m : n → n(ax + p) = m(bx + q). Solve for x, then substitute back to check.",
+     "eg": "2:3, add 5 to first, remove 5 from second → 1:1: 2x+5 = 3x−5 → x = 10"
+    }
+   ]
   }
  ]
 }
