@@ -91,7 +91,7 @@ class Billing with WidgetsBindingObserver {
     _tellNewOrders();
   }
 
-  /// The "Check now" button: the same re-check, with a reply whatever the result (2026-12-03).
+  /// The "Check now" button (yellow waiting card): the same re-check, with a reply whatever the result (2026-12-03).
   bool _userCheck = false;
   void checkNow() {
     _userCheck = true;
