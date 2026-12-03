@@ -1,0 +1,133 @@
+{
+ "chapter_id": "reason.ranking-arrangement",
+ "chapter": "Ranking and Order",
+ "sub": "Reasoning",
+ "practice": "ssc-cgl-time-sequence-ranking-questions.html",
+ "notes": null,
+ "concepts": [
+  {
+   "title": "Total = rank from top + rank from bottom − 1",
+   "lines": [
+    "Total people = rank from top + rank from bottom − 1",
+    "Rank from bottom = Total − rank from top + 1",
+    "The same rule works for left and right ranks in a row."
+   ],
+   "example": "Ravi is 12th from top and 19th from bottom → Total = 12 + 19 − 1 = 30",
+   "q": "In a class, Meena is 15th from the top and 26th from the bottom. How many students are in the class?",
+   "opts": [
+    "41",
+    "40",
+    "39",
+    "42"
+   ],
+   "ans": 1,
+   "why": "Total = 15 + 26 − 1 = 40"
+  },
+  {
+   "title": "Positions interchanged: finding the total",
+   "lines": [
+    "When A and B swap places, A's new rank = B's old rank from the same end.",
+    "Now B's old place is known from both ends: A's new rank and B's given rank.",
+    "Total = rank from left + rank from right − 1"
+   ],
+   "example": "A 10th from left, B 15th from right; swap, A is 20th from left → 20+15−1 = 34",
+   "q": "In a row, P is 8th from left and Q is 12th from right. They swap places and P becomes 17th from left. How many are in the row?",
+   "opts": [
+    "27",
+    "29",
+    "28",
+    "30"
+   ],
+   "ans": 2,
+   "why": "P's new spot is Q's old spot: 17th from left, 12th from right → 17 + 12 − 1 = 28"
+  },
+  {
+   "title": "People between two persons (overlap and no-overlap)",
+   "lines": [
+    "A is pth from one end, B is qth from the other end, total is N.",
+    "No overlap (p + q < N): people between = N − (p + q)",
+    "Overlap (p + q > N): people between = p + q − N − 2"
+   ],
+   "example": "40 in row; A 10th from left, B 15th from right → between = 40 − 25 = 15",
+   "q": "In a row of 30 children, Anu is 18th from the left and Raj is 16th from the right. How many children are between them?",
+   "opts": [
+    "2",
+    "4",
+    "3",
+    "1"
+   ],
+   "ans": 0,
+   "why": "Raj is 15th from left (30 − 16 + 1); between 15th and 18th are 16th and 17th = 2"
+  },
+  {
+   "title": "Ordering by height, weight or marks",
+   "lines": [
+    "Write each statement using > or <, then join them into one chain.",
+    "The highest is at one end of the chain and the lowest at the other end.",
+    "If a person's place can't be fixed, the answer cannot be determined."
+   ],
+   "example": "A > B, C < B, D > A → D > A > B > C, so C is the shortest",
+   "q": "P is heavier than Q. R is lighter than Q. S is heavier than P. Who is the second heaviest?",
+   "opts": [
+    "Q",
+    "S",
+    "R",
+    "P"
+   ],
+   "ans": 3,
+   "why": "S > P > Q > R, so P is the second heaviest"
+  },
+  {
+   "title": "Minimum and maximum possible number of people",
+   "lines": [
+    "Ranks p and q are from opposite ends with k people between: two cases exist.",
+    "Maximum (no overlap): Total = p + q + k",
+    "Minimum (overlap): Total = p + q − k − 2"
+   ],
+   "example": "A 14th from front, B 17th from end, 8 between → max = 39, min = 21",
+   "q": "In a queue, X is 10th from front and Y is 12th from back, with 4 people between them. Minimum people in queue?",
+   "opts": [
+    "26",
+    "16",
+    "18",
+    "20"
+   ],
+   "ans": 1,
+   "why": "Overlap case: 10 + 12 − 4 − 2 = 16 (maximum would be 10 + 12 + 4 = 26)"
+  },
+  {
+   "title": "Word arrangement in dictionary order",
+   "lines": [
+    "Compare the first letters; if they are the same, compare the 2nd, then 3rd, and so on.",
+    "If one word is the start of a longer word, the shorter word comes first: CAR before CART."
+   ],
+   "example": "Plan, Plain, Place → Place, Plain, Plan",
+   "q": "Which word comes third in dictionary order? Grant, Grain, Grand, Grape, Grass",
+   "opts": [
+    "Grand",
+    "Grape",
+    "Grant",
+    "Grain"
+   ],
+   "ans": 2,
+   "why": "Order: Grain, Grand, Grant, Grape, Grass → Grant is third"
+  },
+  {
+   "title": "Meaningful and logical order of words",
+   "lines": [
+    "Arrange words in a natural sequence: life cycle, size, process or time.",
+    "Find the first and last stage, then fill the middle in a logical flow."
+   ],
+   "example": "Seed → Plant → Flower → Fruit",
+   "q": "Arrange in a logical order: 1. Adult 2. Child 3. Infant 4. Old 5. Adolescent",
+   "opts": [
+    "3, 5, 2, 1, 4",
+    "2, 3, 5, 1, 4",
+    "3, 2, 1, 5, 4",
+    "3, 2, 5, 1, 4"
+   ],
+   "ans": 3,
+   "why": "Life stages: Infant → Child → Adolescent → Adult → Old = 3, 2, 5, 1, 4"
+  }
+ ]
+}
