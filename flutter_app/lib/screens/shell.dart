@@ -28,6 +28,7 @@ import '../ui/icons3d.dart';
 import '../ui/soft.dart';
 import '../ui/soft_list.dart';
 import '../ui/nav.dart';
+import '../ui/social.dart';
 import '../test/test_screen.dart';
 
 /// The app after sign-in: Home, Mocks, PYQs and Me. Tabs stay loaded, so switching is instant.
@@ -845,7 +846,7 @@ class _HomeTab extends StatelessWidget {
             for (var i = 0; i < r.length; i++) ...[if (i > 0) const SizedBox(width: 8), r[i]],
           ]);
       // a short screen (a phone or tablet held sideways) cannot fit everything: it scrolls
-      final scroll = bc.maxHeight < 300 + rows.length * 112;
+      final scroll = bc.maxHeight < 354 + rows.length * 112;
       final top = <Widget>[
           const UpdateStrip(),
           _PassCard(
@@ -922,6 +923,9 @@ class _HomeTab extends StatelessWidget {
                 for (var i = 0; i < rows.length; i++) ...[if (i > 0) const SizedBox(height: 8), Expanded(child: row(rows[i]))],
               ]),
             ),
+          // TSSC-SOCIAL-V1: Telegram and YouTube under the tiles
+          const SizedBox(height: 10),
+          const SocialStrip(),
         ],
       );
       return scroll
@@ -1368,6 +1372,9 @@ class _MeTab extends StatelessWidget {
         if (u != null)
           row(const Text('🐞', style: TextStyle(fontSize: 22)), 'Report an issue', 'Something not working in the app? Tell us',
               () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ReportIssuePage(user: u, exam: exam)))),
+        // TSSC-SOCIAL-V1: the Telegram and YouTube channels
+        row(const TelegramMark(size: 28), 'Join us on Telegram', 'Daily quiz, PYQ, exam alerts and a doubt group', () => openSocial(context, telegramUrl)),
+        row(const YoutubeMark(size: 24), 'Subscribe on YouTube', 'A 40-second concept Short every day', () => openSocial(context, youtubeUrl)),
         if (u != null)
           row(const Text('⭐', style: TextStyle(fontSize: 22)), 'Rate this app', 'Stars and a suggestion, both optional', () => AppRating.show(context, exam.id)),
         // TSSC-INAPPUPDATE-V1: App updates, with a red dot while a newer version is waiting
