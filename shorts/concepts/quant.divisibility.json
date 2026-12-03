@@ -1,0 +1,188 @@
+{
+ "chapter_id": "quant.divisibility",
+ "chapter": "Divisibility Rules",
+ "sub": "Maths",
+ "practice": "ssc-cgl-divisibility-rules-questions.html",
+ "notes": "divisibility-notes.html",
+ "concepts": [
+  {
+   "title": "Divisibility by 2, 4 and 8",
+   "lines": [
+    "By 2: last digit is even (0, 2, 4, 6 or 8).",
+    "By 4: the number formed by the last 2 digits is divisible by 4 (or ends in 00).",
+    "By 8: the number formed by the last 3 digits is divisible by 8 (or ends in 000)."
+   ],
+   "example": "73,512 → last 3 digits 512 = 8 × 64, so 73,512 is divisible by 8",
+   "q": "Which of these numbers is divisible by 8?",
+   "opts": [
+    "4,316",
+    "7,524",
+    "9,136",
+    "6,842"
+   ],
+   "ans": 2,
+   "why": "Last 3 digits 136 = 8 × 17. 316, 524 and 842 are not multiples of 8."
+  },
+  {
+   "title": "Divisibility by 3 and 9",
+   "lines": [
+    "By 3: the sum of all digits is divisible by 3.",
+    "By 9: the sum of all digits is divisible by 9.",
+    "Every multiple of 9 is a multiple of 3, but not every multiple of 3 is a multiple of 9."
+   ],
+   "example": "45,837 → 4+5+8+3+7 = 27, divisible by 9, so 45,837 = 9 × 5,093",
+   "q": "Which number is divisible by 3 but NOT by 9?",
+   "opts": [
+    "8,142",
+    "5,481",
+    "7,236",
+    "6,453"
+   ],
+   "ans": 0,
+   "why": "8+1+4+2 = 15 is divisible by 3 but not 9. The others have digit sum 18."
+  },
+  {
+   "title": "Divisibility by 5, 10 and 25",
+   "lines": [
+    "By 5: last digit is 0 or 5.",
+    "By 10: last digit is 0.",
+    "By 25: last two digits are 00, 25, 50 or 75."
+   ],
+   "example": "6,475 ends in 75, so it is divisible by 25 and 5, but not by 10",
+   "q": "Which number is divisible by 25 but NOT by 10?",
+   "opts": [
+    "3,450",
+    "2,775",
+    "4,500",
+    "1,535"
+   ],
+   "ans": 1,
+   "why": "2,775 ends in 75, so it is divisible by 25. It does not end in 0, so it is not divisible by 10."
+  },
+  {
+   "title": "Divisibility by 6, 12 and 15 (Co-prime Factors)",
+   "lines": [
+    "Split into co-prime factors: 6 = 2 × 3, 12 = 3 × 4, 15 = 3 × 5.",
+    "The number must pass the divisibility test for BOTH factors.",
+    "Do not use 12 = 2 × 6, because 2 and 6 are not co-prime."
+   ],
+   "example": "2,316: 16 ÷ 4 works, digit sum 12 ÷ 3 works → 2,316 = 12 × 193",
+   "q": "Which of these numbers is divisible by 12?",
+   "opts": [
+    "3,534",
+    "5,216",
+    "2,742",
+    "4,716"
+   ],
+   "ans": 3,
+   "why": "4,716: 16 is divisible by 4 and 4+7+1+6 = 18 is divisible by 3, so it is divisible by 12."
+  },
+  {
+   "title": "Divisibility by 7",
+   "lines": [
+    "Double the last digit and subtract it from the rest of the number.",
+    "If the result is 0 or divisible by 7, the original number is divisible by 7.",
+    "For big numbers, repeat the step until the result is small."
+   ],
+   "example": "672 → 67 − 2×2 = 63 = 7 × 9, so 672 is divisible by 7",
+   "q": "Which of these numbers is divisible by 7?",
+   "opts": [
+    "1,054",
+    "1,084",
+    "1,064",
+    "1,074"
+   ],
+   "ans": 2,
+   "why": "1,064 → 106 − 2×4 = 98 = 7 × 14, so 1,064 = 7 × 152."
+  },
+  {
+   "title": "Divisibility by 11",
+   "lines": [
+    "Find (sum of digits at odd places) − (sum of digits at even places).",
+    "If the difference is 0 or a multiple of 11, the number is divisible by 11.",
+    "You can count places from either end. The test works the same way."
+   ],
+   "example": "61,809 → (6+8+9) − (1+0) = 23 − 1 = 22, so divisible by 11",
+   "q": "Which of these numbers is divisible by 11?",
+   "opts": [
+    "52,743",
+    "37,185",
+    "61,483",
+    "48,213"
+   ],
+   "ans": 3,
+   "why": "48,213: (4+2+3) − (8+1) = 9 − 9 = 0, so it is divisible by 11."
+  },
+  {
+   "title": "Divisibility by 13",
+   "lines": [
+    "Multiply the last digit by 4 and add it to the rest of the number.",
+    "If the result is divisible by 13, the original number is also divisible by 13.",
+    "For large numbers, repeat the step until the result is easy to check."
+   ],
+   "example": "1,183 → 118 + 4×3 = 130 = 13 × 10, so 1,183 is divisible by 13",
+   "q": "Which of these numbers is divisible by 13?",
+   "opts": [
+    "2,187",
+    "2,197",
+    "2,177",
+    "2,207"
+   ],
+   "ans": 1,
+   "why": "2,197 → 219 + 4×7 = 247 = 13 × 19, so 2,197 = 13³."
+  },
+  {
+   "title": "Finding the Missing Digit Using Divisibility",
+   "lines": [
+    "Apply the divisibility rule for the divisor, writing the unknown digit as x.",
+    "Solve for x and keep only values from 0 to 9 that satisfy the rule.",
+    "For 72, test both 8 and 9. For 88, test both 8 and 11 (co-prime parts)."
+   ],
+   "example": "53x8 divisible by 9 → 5+3+x+8 = 16+x = 18 → x = 2",
+   "q": "If the 4-digit number 6x48 is divisible by 11, what is the value of the digit x?",
+   "opts": [
+    "2",
+    "3",
+    "5",
+    "8"
+   ],
+   "ans": 0,
+   "why": "(6+4) − (x+8) = 0 → 2 − x = 0 → x = 2. Check: 6,248 = 11 × 568."
+  },
+  {
+   "title": "Smallest number to add or subtract for exact division",
+   "lines": [
+    "Divide the number by the divisor and find the remainder r.",
+    "Least number to subtract = r. Least number to add = divisor − r.",
+    "If r = 0, the number is already divisible, so nothing is added or subtracted."
+   ],
+   "example": "1000 ÷ 7 leaves r 6: subtract 6 → 994, or add 7 − 6 = 1 → 1001",
+   "q": "What is the least number that must be added to 8457 to make it exactly divisible by 13?",
+   "opts": [
+    "7",
+    "6",
+    "5",
+    "4"
+   ],
+   "ans": 1,
+   "why": "13 × 650 = 8450, so r = 7. Add 13 − 7 = 6 → 8463 = 13 × 651"
+  },
+  {
+   "title": "Numbers of form aaa and abcabc (37 and 1001)",
+   "lines": [
+    "aaa = a × 111 = a × 3 × 37, so every aaa number is divisible by 3, 37 and 111.",
+    "abcabc = abc × 1001 = abc × 7 × 11 × 13, so it is divisible by 7, 11, 13 and 1001."
+   ],
+   "example": "555 = 5 × 111 = 15 × 37; 248248 = 248 × 1001 = 248 × 7 × 11 × 13",
+   "q": "A 6-digit number is formed by writing any 3-digit number twice, like 357357. Such a number is always divisible by:",
+   "opts": [
+    "17",
+    "37",
+    "111",
+    "1001"
+   ],
+   "ans": 3,
+   "why": "abcabc = abc × 1000 + abc = abc × 1001, so 1001 always divides it."
+  }
+ ]
+}
