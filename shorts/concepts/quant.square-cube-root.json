@@ -1,0 +1,168 @@
+{
+ "chapter_id": "quant.square-cube-root",
+ "chapter": "Square Root and Cube Root",
+ "sub": "Maths",
+ "practice": "ssc-cgl-square-cube-root-questions.html",
+ "notes": "square-cube-root-notes.html",
+ "concepts": [
+  {
+   "title": "Squares 1 to 30 and Cubes 1 to 15",
+   "lines": [
+    "Learn squares by heart: 21²=441, 23²=529, 27²=729, 29²=841, 30²=900",
+    "Learn cubes by heart: 11³=1331, 12³=1728, 13³=2197, 14³=2744, 15³=3375",
+    "Recalling these instantly saves time in simplification and root questions."
+   ],
+   "example": "17² + 13³ = 289 + 2197 = 2486",
+   "q": "What is the value of 24² + 12³?",
+   "opts": [
+    "2204",
+    "2314",
+    "2304",
+    "2404"
+   ],
+   "ans": 2,
+   "why": "24² = 576 and 12³ = 1728, so 576 + 1728 = 2304."
+  },
+  {
+   "title": "Square of Numbers Ending in 5",
+   "lines": [
+    "For a number ending in 5, call the digits before the 5 as n.",
+    "Answer = n × (n + 1), then write 25 at the end."
+   ],
+   "example": "85²: 8 × 9 = 72, write 25 at the end → 7225",
+   "q": "What is the value of 115²?",
+   "opts": [
+    "12225",
+    "13225",
+    "13125",
+    "12325"
+   ],
+   "ans": 1,
+   "why": "n = 11, 11 × 12 = 132, attach 25 → 13225."
+  },
+  {
+   "title": "Square of Numbers Near 50 and Near 100",
+   "lines": [
+    "Near 50: for (50 ± a)², first part = 25 ± a, last two digits = a².",
+    "Near 100: for (100 ± a)², first part = 100 ± 2a, last two digits = a².",
+    "Always write a² as two digits, e.g. 9 → 09."
+   ],
+   "example": "53²: 25+3=28, 3²=09 → 2809. 96²: 100−8=92, 4²=16 → 9216",
+   "q": "Using the near-100 method, what is 106²?",
+   "opts": [
+    "11036",
+    "11216",
+    "10636",
+    "11236"
+   ],
+   "ans": 3,
+   "why": "a = 6: 100 + 2×6 = 112 and 6² = 36, so 106² = 11236."
+  },
+  {
+   "title": "Square Root of a Perfect Square by Inspection",
+   "lines": [
+    "Unit digit of root: 1→1/9, 4→2/8, 9→3/7, 6→4/6, 5→5, 0→0.",
+    "Drop the last 2 digits. The largest n with n² ≤ what is left is the tens digit.",
+    "If what is left ≥ n × (n+1), take the bigger unit digit, else the smaller."
+   ],
+   "example": "√5476: ends 6 → 4/6; 7² ≤ 54; 54 < 7×8 = 56 → 74",
+   "q": "What is the square root of 7569?",
+   "opts": [
+    "87",
+    "83",
+    "93",
+    "77"
+   ],
+   "ans": 0,
+   "why": "Ends 9 → 3 or 7; 8² ≤ 75 and 75 ≥ 8×9 = 72, so the root is 87."
+  },
+  {
+   "title": "Cube Root of a Perfect Cube by Inspection",
+   "lines": [
+    "Unit digit of cube root: cube ends 8→2, 2→8, 7→3, 3→7; 0,1,4,5,6,9 stay same.",
+    "Drop the last 3 digits. The largest n with n³ ≤ what is left is the tens digit."
+   ],
+   "example": "Cube root of 39304: ends 4 → 4; 3³ ≤ 39 < 4³ → 34",
+   "q": "What is the cube root of 185193?",
+   "opts": [
+    "53",
+    "63",
+    "57",
+    "47"
+   ],
+   "ans": 2,
+   "why": "Ends 3 → unit digit 7; 5³ = 125 ≤ 185 < 216 = 6³, so the root is 57."
+  },
+  {
+   "title": "Checking a Perfect Square by Its Last Digit",
+   "lines": [
+    "A perfect square never ends in 2, 3, 7 or 8.",
+    "A perfect square always ends in an even number of zeros.",
+    "If a perfect square ends in 5, it must end in 25."
+   ],
+   "example": "4783 ends in 3, so it cannot be a perfect square",
+   "q": "Which of these numbers can never be a perfect square?",
+   "opts": [
+    "6889",
+    "7922",
+    "1024",
+    "5476"
+   ],
+   "ans": 1,
+   "why": "A perfect square never ends in 2, 3, 7 or 8, and 7922 ends in 2."
+  },
+  {
+   "title": "Least Number to Multiply or Divide for a Square",
+   "lines": [
+    "Write the number as a product of prime factors.",
+    "Pair up equal primes, then multiply the unpaired primes together.",
+    "Multiply or divide the number by that product to get a perfect square."
+   ],
+   "example": "180 = 2² × 3² × 5 → multiply by 5 (900) or divide by 5 (36)",
+   "q": "What is the least number by which 2352 must be multiplied to make it a perfect square?",
+   "opts": [
+    "2",
+    "7",
+    "6",
+    "3"
+   ],
+   "ans": 3,
+   "why": "2352 = 2^4 × 3 × 7²; only 3 is unpaired, so 2352 × 3 = 7056 = 84²."
+  },
+  {
+   "title": "Least Number to Add or Subtract for a Square",
+   "lines": [
+    "Find the perfect squares just below and just above the number.",
+    "To subtract: number − square below. To add: square above − number."
+   ],
+   "example": "1000: 31² = 961, 32² = 1024 → subtract 39 or add 24",
+   "q": "What least number must be added to 2000 to make it a perfect square?",
+   "opts": [
+    "25",
+    "64",
+    "36",
+    "24"
+   ],
+   "ans": 0,
+   "why": "44² = 1936 < 2000 < 2025 = 45², so add 2025 − 2000 = 25."
+  },
+  {
+   "title": "Square root of decimals and fractions",
+   "lines": [
+    "Decimal: make the decimal places even, find the root of the digits, keep half the places.",
+    "√0.0144: 144 → 12, 4 decimal places → 2 places, so √0.0144 = 0.12",
+    "Fraction: √(a/b) = √a ÷ √b. Change a mixed fraction to an improper fraction first."
+   ],
+   "example": "√(2 7/9) = √(25/9) = 5/3 = 1 2/3",
+   "q": "What is the value of √0.000729?",
+   "opts": [
+    "0.27",
+    "0.0027",
+    "0.027",
+    "0.00027"
+   ],
+   "ans": 2,
+   "why": "729 = 27². 6 decimal places → 3 places, so √0.000729 = 0.027"
+  }
+ ]
+}
