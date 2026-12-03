@@ -1,0 +1,218 @@
+{
+ "chapter_id": "quant.compound-interest",
+ "chapter": "Compound Interest",
+ "sub": "Maths",
+ "practice": "ssc-cgl-compound-interest-questions.html",
+ "notes": "compound-interest-notes.html",
+ "concepts": [
+  {
+   "title": "CI Formula: A = P(1 + R/100)^n",
+   "lines": [
+    "Amount A = P(1 + R/100)^n, where P = principal, R = rate % per year, n = years.",
+    "Compound Interest CI = A − P. Each year's interest is added to the principal."
+   ],
+   "example": "P = 1000, R = 10%, n = 2: A = 1000 × 1.1 × 1.1 = 1210, CI = 210",
+   "q": "Find the compound interest on Rs 5000 at 20% per annum for 2 years, compounded annually.",
+   "opts": [
+    "Rs 2000",
+    "Rs 2200",
+    "Rs 2100",
+    "Rs 7200"
+   ],
+   "ans": 1,
+   "why": "A = 5000 × 1.2 × 1.2 = 7200; CI = 7200 − 5000 = 2200"
+  },
+  {
+   "title": "CI by Successive Percentage",
+   "lines": [
+    "For 2 years at R%, total CI % = R + R + (R × R)/100.",
+    "10% for 2 years → 10 + 10 + 1 = 21%. For 3 years, combine 21% and 10% again = 33.1%."
+   ],
+   "example": "20% for 2 yrs: 20 + 20 + 400/100 = 44%. On Rs 500, CI = 220",
+   "q": "What is the effective compound interest rate for 2 years at 15% per annum, compounded annually?",
+   "opts": [
+    "30%",
+    "31.5%",
+    "32.5%",
+    "32.25%"
+   ],
+   "ans": 3,
+   "why": "15 + 15 + (15 × 15)/100 = 30 + 2.25 = 32.25%"
+  },
+  {
+   "title": "Fraction Method for CI: Tree and Ratio",
+   "lines": [
+    "Write rate as a fraction: 10% = 1/10, so P : A for 1 year = 10 : 11.",
+    "For n years, raise both to power n: 2 years → 100 : 121, so CI = 21 parts.",
+    "Tree: Year 1 interest = 10; Year 2 = 10 + 1 (interest on interest)."
+   ],
+   "example": "12.5% = 1/8, 2 yrs: P : A = 64 : 81. If P = 6400, A = 8100",
+   "q": "At 25% per annum compound interest, a sum becomes Rs 3125 in 2 years. Find the principal.",
+   "opts": [
+    "Rs 2000",
+    "Rs 2500",
+    "Rs 1800",
+    "Rs 2250"
+   ],
+   "ans": 0,
+   "why": "25% = 1/4, P : A = 4² : 5² = 16 : 25. 25 parts = 3125 → 16 parts = 2000"
+  },
+  {
+   "title": "Half-yearly and Quarterly Compounding",
+   "lines": [
+    "Half-yearly: rate = R/2, time = 2 × years (number of half-years).",
+    "Quarterly: rate = R/4, time = 4 × years (number of quarters)."
+   ],
+   "example": "Rs 1000 at 20% half-yearly for 1 yr: 10% for 2 periods → 1210",
+   "q": "Find the CI on Rs 8000 at 20% per annum for 9 months, compounded quarterly.",
+   "opts": [
+    "Rs 1200",
+    "Rs 1240",
+    "Rs 1261",
+    "Rs 1260"
+   ],
+   "ans": 2,
+   "why": "Rate = 20/4 = 5%, n = 3 quarters. A = 8000 × (21/20)³ = 9261; CI = 1261"
+  },
+  {
+   "title": "CI − SI for 2 Years: P(R/100)²",
+   "lines": [
+    "For 2 years, CI − SI = P × (R/100)².",
+    "The difference is just the interest on the first year's interest."
+   ],
+   "example": "P = 5000, R = 10%: difference = 5000 × (1/10)² = 50",
+   "q": "The difference between CI and SI on a sum for 2 years at 8% per annum is Rs 32. Find the sum.",
+   "opts": [
+    "Rs 6000",
+    "Rs 4000",
+    "Rs 5500",
+    "Rs 5000"
+   ],
+   "ans": 3,
+   "why": "32 = P × (8/100)² = P × 0.0064 → P = 32 ÷ 0.0064 = 5000"
+  },
+  {
+   "title": "CI − SI for 3 Years",
+   "lines": [
+    "For 3 years, CI − SI = P × (R/100)² × (3 + R/100).",
+    "Same as P × R² × (300 + R) ÷ 100³. Valid for annual compounding."
+   ],
+   "example": "P = 1000, R = 10%: 1000 × 1/100 × 3.1 = 31 (CI 331 − SI 300)",
+   "q": "Find the difference between CI and SI on Rs 8000 for 3 years at 5% per annum.",
+   "opts": [
+    "Rs 61",
+    "Rs 60",
+    "Rs 63",
+    "Rs 20"
+   ],
+   "ans": 0,
+   "why": "8000 × (5/100)² × (3 + 0.05) = 20 × 3.05 = 61"
+  },
+  {
+   "title": "Money Becomes n Times at CI",
+   "lines": [
+    "If a sum becomes x times in n years at CI, it becomes x² times in 2n years.",
+    "In general, it becomes x^k times in k × n years (same rate)."
+   ],
+   "example": "Doubles in 4 yrs → 4 times in 8 yrs, 8 times in 12 yrs",
+   "q": "A sum at compound interest becomes 3 times in 5 years. In how many years will it become 27 times?",
+   "opts": [
+    "45 years",
+    "25 years",
+    "15 years",
+    "9 years"
+   ],
+   "ans": 2,
+   "why": "27 = 3³, so time = 3 × 5 = 15 years"
+  },
+  {
+   "title": "Amounts in Two Successive Years: Find Rate",
+   "lines": [
+    "Next year's amount − this year's amount = one year's interest on this year's amount.",
+    "Rate R = (A2 − A1) ÷ A1 × 100, where A1 and A2 are amounts of successive years."
+   ],
+   "example": "Rs 2400 after 2 yrs, Rs 2520 after 3 yrs: R = 120/2400 × 100 = 5%",
+   "q": "A sum at CI amounts to Rs 4840 in 2 years and Rs 5324 in 3 years. Find the rate of interest.",
+   "opts": [
+    "8%",
+    "10%",
+    "12%",
+    "11%"
+   ],
+   "ans": 1,
+   "why": "Interest in 3rd year = 5324 − 4840 = 484. R = 484/4840 × 100 = 10%"
+  },
+  {
+   "title": "Different Rates for Successive Years",
+   "lines": [
+    "For rates R1%, R2%, R3% in successive years: A = P(1+R1/100)(1+R2/100)(1+R3/100)",
+    "The order of the rates does not change the final amount.",
+    "Shortcut: two rates a% and b% combine to a + b + ab/100 percent overall."
+   ],
+   "example": "Rs 1000 at 10% then 20%: 1000 × 1.1 × 1.2 = Rs 1320",
+   "q": "Find the CI on Rs 5000 for 2 years if the rate is 10% in year 1 and 12% in year 2 (compounded annually).",
+   "opts": [
+    "Rs 1100",
+    "Rs 1160",
+    "Rs 1200",
+    "Rs 1120"
+   ],
+   "ans": 1,
+   "why": "A = 5000 × 1.1 × 1.12 = 6160; CI = 6160 − 5000 = Rs 1160"
+  },
+  {
+   "title": "Equal Instalments at Compound Interest",
+   "lines": [
+    "Loan amount = sum of the present values of all the equal instalments.",
+    "Instalment x at R% for n years: P = x/(1+R/100) + x/(1+R/100)² + ... up to n terms",
+    "Solve this equation for x (the instalment) or for P (the loan)."
+   ],
+   "example": "Rs 2100 at 10%, 2 yearly instalments: 2100 = x(10/11 + 100/121) → x = Rs 1210",
+   "q": "A loan is repaid in 2 equal annual instalments of Rs 441 each at 5% CI per annum. Find the loan amount.",
+   "opts": [
+    "Rs 840",
+    "Rs 800",
+    "Rs 820",
+    "Rs 882"
+   ],
+   "ans": 2,
+   "why": "P = 441 × 20/21 + 441 × 400/441 = 420 + 400 = Rs 820"
+  },
+  {
+   "title": "CI for Fractional Years (2½ Years)",
+   "lines": [
+    "For 2½ years at R% compounded annually: A = P(1+R/100)² × (1+R/200)",
+    "The extra ½ year uses half the rate, R/2 %, on the amount after 2 years.",
+    "Same idea for any fraction: for 1/3 year use R/3 %."
+   ],
+   "example": "Rs 10000 at 10% for 2½ yrs: 10000 × 1.21 × 1.05 = Rs 12705",
+   "q": "Find the CI on Rs 4000 at 20% per annum for 2½ years, compounded annually.",
+   "opts": [
+    "Rs 2336",
+    "Rs 2400",
+    "Rs 2240",
+    "Rs 2304"
+   ],
+   "ans": 0,
+   "why": "A = 4000 × 1.44 × 1.1 = 6336; CI = 6336 − 4000 = Rs 2336"
+  },
+  {
+   "title": "Population and Depreciation with CI",
+   "lines": [
+    "Growth: Population after n years = P(1 + R/100)^n",
+    "Depreciation: Value after n years = V(1 − R/100)^n",
+    "Value n years ago: divide by the factor, i.e. P ÷ (1 + R/100)^n"
+   ],
+   "example": "Rs 50000 machine falls 10% yearly: after 2 yrs = 50000 × 0.81 = Rs 40500",
+   "q": "A town's population is 12500. It grows by 4% every year. What will the population be after 2 years?",
+   "opts": [
+    "13500",
+    "13000",
+    "13540",
+    "13520"
+   ],
+   "ans": 3,
+   "why": "12500 × 1.04 = 13000; 13000 × 1.04 = 13520"
+  }
+ ]
+}
