@@ -21,7 +21,24 @@
     "2404"
    ],
    "ans": 2,
-   "why": "24² = 576 and 12³ = 1728, so 576 + 1728 = 2304."
+   "why": "24² = 576 and 12³ = 1728, so 576 + 1728 = 2304.",
+   "tricks": [
+    {
+     "name": "Next square = n² + n + (n+1)",
+     "how": "Get (n+1)² from a known n² by adding n and n+1 to it. This fills any gap in the squares you memorised.",
+     "eg": "24² = 23² + 23 + 24 = 529 + 47 = 576"
+    },
+    {
+     "name": "Teens square: add unit digit, then unit²",
+     "how": "For 11 to 19: number + its unit digit gives the front. Unit digit² gives the last digit. Carry if needed.",
+     "eg": "17²: 17 + 7 = 24, 7² = 49 → 240 + 49 = 289"
+    },
+    {
+     "name": "Cube of 11 to 15 by (10+a)³",
+     "how": "(10+a)³ = 1000 + 300a + 30a² + a³. Rebuild any forgotten cube in seconds.",
+     "eg": "14³ = 1000 + 1200 + 480 + 64 = 2744"
+    }
+   ]
   },
   {
    "title": "Square of Numbers Ending in 5",
@@ -38,7 +55,24 @@
     "12325"
    ],
    "ans": 1,
-   "why": "n = 11, 11 × 12 = 132, attach 25 → 13225."
+   "why": "n = 11, 11 × 12 = 132, attach 25 → 13225.",
+   "tricks": [
+    {
+     "name": "Works for decimals ending in .5",
+     "how": "For n.5, do n × (n+1) and attach .25 after the decimal point.",
+     "eg": "7.5²: 7 × 8 = 56 → 56.25"
+    },
+    {
+     "name": "Same tens, units adding to 10",
+     "how": "If tens parts match and units sum to 10: tens × (tens+1), then the units product as two digits.",
+     "eg": "43 × 47: 4 × 5 = 20, 3 × 7 = 21 → 2021"
+    },
+    {
+     "name": "Three-digit numbers ending in 5",
+     "how": "Take the first two digits as n. Do n × (n+1), then write 25 at the end.",
+     "eg": "115²: 11 × 12 = 132 → 13225"
+    }
+   ]
   },
   {
    "title": "Square of Numbers Near 50 and Near 100",
@@ -56,7 +90,24 @@
     "11236"
    ],
    "ans": 3,
-   "why": "a = 6: 100 + 2×6 = 112 and 6² = 36, so 106² = 11236."
+   "why": "a = 6: 100 + 2×6 = 112 and 6² = 36, so 106² = 11236.",
+   "tricks": [
+    {
+     "name": "Carry over when a² has 3 digits",
+     "how": "Only two digits fit at the end. If a² ≥ 100, carry its hundreds digit into the first part.",
+     "eg": "112²: 100 + 24 = 124, 12² = 144 → 12400 + 144 = 12544"
+    },
+    {
+     "name": "Near 1000: use three digits for a²",
+     "how": "(1000 ± a)²: first part = 1000 ± 2a, last three digits = a², padded with zeros.",
+     "eg": "997²: 1000 − 6 = 994, 3² = 009 → 994009"
+    },
+    {
+     "name": "Near 100 shortcut: number ± a",
+     "how": "For (100 ± a)², 100 ± 2a equals the number ± a. Then attach a² as two digits.",
+     "eg": "104²: 104 + 4 = 108, 4² = 16 → 10816"
+    }
+   ]
   },
   {
    "title": "Square Root of a Perfect Square by Inspection",
@@ -74,7 +125,24 @@
     "77"
    ],
    "ans": 0,
-   "why": "Ends 9 → 3 or 7; 8² ≤ 75 and 75 ≥ 8×9 = 72, so the root is 87."
+   "why": "Ends 9 → 3 or 7; 8² ≤ 75 and 75 ≥ 8×9 = 72, so the root is 87.",
+   "tricks": [
+    {
+     "name": "Decimals: pair digits from the point",
+     "how": "Make pairs of digits on both sides of the decimal point. The root has one decimal place per pair.",
+     "eg": "√0.0729: pairs 07|29 after point → √729 = 27 → 0.27"
+    },
+    {
+     "name": "5-digit squares: left part has 3 digits",
+     "how": "Drop the last 2 digits even if 3 digits remain. Find n with n² ≤ left part, then apply the n × (n+1) test.",
+     "eg": "√15129: ends 9 → 3/7; 12² ≤ 151 < 12 × 13 = 156 → 123"
+    },
+    {
+     "name": "Compare with the square ending in 5",
+     "how": "Root lies between two choices. If the number < (n5)², pick the smaller unit digit, else the bigger.",
+     "eg": "√7056: ends 6 → 84/86; 85² = 7225 > 7056 → 84"
+    }
+   ]
   },
   {
    "title": "Cube Root of a Perfect Cube by Inspection",
@@ -91,7 +159,24 @@
     "47"
    ],
    "ans": 2,
-   "why": "Ends 3 → unit digit 7; 5³ = 125 ≤ 185 < 216 = 6³, so the root is 57."
+   "why": "Ends 3 → unit digit 7; 5³ = 125 ≤ 185 < 216 = 6³, so the root is 57.",
+   "tricks": [
+    {
+     "name": "Only 2↔8 and 3↔7 swap",
+     "how": "Cube endings: 2 and 8 swap, 3 and 7 swap, every other digit stays the same. Read the unit digit instantly.",
+     "eg": "Cube root of 12167: ends 7 → 3; 2³ ≤ 12 < 3³ → 23"
+    },
+    {
+     "name": "6-digit cubes: left part has 3 digits",
+     "how": "Drop the last 3 digits. Find the largest n with n³ ≤ the 3-digit part left over.",
+     "eg": "Cube root of 175616: ends 6 → 6; 5³ = 125 ≤ 175 < 216 → 56"
+    },
+    {
+     "name": "Decimals: group 3 digits from the point",
+     "how": "Make groups of three digits after the decimal point. Each group gives one decimal place.",
+     "eg": "Cube root of 0.000343: groups 000|343 → 0.07"
+    }
+   ]
   },
   {
    "title": "Checking a Perfect Square by Its Last Digit",
@@ -109,7 +194,24 @@
     "5476"
    ],
    "ans": 1,
-   "why": "A perfect square never ends in 2, 3, 7 or 8, and 7922 ends in 2."
+   "why": "A perfect square never ends in 2, 3, 7 or 8, and 7922 ends in 2.",
+   "tricks": [
+    {
+     "name": "Digital root must be 1, 4, 7 or 9",
+     "how": "Add digits until one digit remains. If it is 2, 3, 5, 6 or 8, the number is not a perfect square.",
+     "eg": "1061: 1 + 0 + 6 + 1 = 8 → not a perfect square"
+    },
+    {
+     "name": "Ends in 6 → tens digit must be odd",
+     "how": "Every perfect square ending in 6 has an odd tens digit. An even tens digit rejects it at once.",
+     "eg": "4846: ends in 6 but tens digit 4 is even → not a perfect square"
+    },
+    {
+     "name": "Ends in 1, 4, 9 → tens digit even",
+     "how": "Perfect squares ending in 1, 4 or 9 always have an even tens digit. An odd tens digit rejects it.",
+     "eg": "5331: ends in 1 but tens digit 3 is odd → not a perfect square"
+    }
+   ]
   },
   {
    "title": "Least Number to Multiply or Divide for a Square",
@@ -127,7 +229,24 @@
     "3"
    ],
    "ans": 3,
-   "why": "2352 = 2^4 × 3 × 7²; only 3 is unpaired, so 2352 × 3 = 7056 = 84²."
+   "why": "2352 = 2^4 × 3 × 7²; only 3 is unpaired, so 2352 × 3 = 7056 = 84².",
+   "tricks": [
+    {
+     "name": "Pull out known squares first",
+     "how": "Split the number into a known perfect square × leftover. The square-free leftover is the answer.",
+     "eg": "252 = 36 × 7 → ×7 gives 1764 = 42², ÷7 gives 36 = 6²"
+    },
+    {
+     "name": "Multiply ALL unpaired primes",
+     "how": "Every prime with an odd power must be included. Picking just one prime is the common trap.",
+     "eg": "24 = 2³ × 3 → multiply by 2 × 3 = 6 → 144 = 12²"
+    },
+    {
+     "name": "Get the root straight from the pairs",
+     "how": "After fixing, the root = product of one prime from each pair. No need to find the √ separately.",
+     "eg": "180 × 5 = 900 = 2² × 3² × 5² → root = 2 × 3 × 5 = 30"
+    }
+   ]
   },
   {
    "title": "Least Number to Add or Subtract for a Square",
@@ -144,7 +263,24 @@
     "24"
    ],
    "ans": 0,
-   "why": "44² = 1936 < 2000 < 2025 = 45², so add 2025 − 2000 = 25."
+   "why": "44² = 1936 < 2000 < 2025 = 45², so add 2025 − 2000 = 25.",
+   "tricks": [
+    {
+     "name": "Add = (2n+1) − subtract",
+     "how": "The gap between n² and (n+1)² is 2n+1. Find one answer, then subtract it from 2n+1 for the other.",
+     "eg": "1000: 31² = 961, subtract 39; add = 63 − 39 = 24"
+    },
+    {
+     "name": "Start from round squares",
+     "how": "Jump to the nearest round square like 70² = 4900, then step up or down to bracket the number.",
+     "eg": "5000: 70² = 4900, 71² = 5041 → subtract 100 or add 41"
+    },
+    {
+     "name": "Subtract = long-division remainder",
+     "how": "When finding √ by long division, the final remainder is exactly the number to subtract.",
+     "eg": "√850: 29² = 841, remainder 9 → subtract 9 to get 841"
+    }
+   ]
   },
   {
    "title": "Square root of decimals and fractions",
@@ -162,7 +298,24 @@
     "0.00027"
    ],
    "ans": 2,
-   "why": "729 = 27². 6 decimal places → 3 places, so √0.000729 = 0.027"
+   "why": "729 = 27². 6 decimal places → 3 places, so √0.000729 = 0.027",
+   "tricks": [
+    {
+     "name": "Odd decimal places? Add a zero first",
+     "how": "If decimal places are odd, add a 0 to make them even, then take the root. √0.9 is not 0.3, because 0.3² = 0.09.",
+     "eg": "√0.9 = √0.90 = √90 ÷ 10 ≈ 9.49 ÷ 10 = 0.949, not 0.3"
+    },
+    {
+     "name": "Recurring decimal → fraction first",
+     "how": "Write 0.aaa... as a/9, then take the root of the top and the bottom separately. Works fast for 0.111... and 0.444...",
+     "eg": "√0.444... = √(4/9) = 2/3 = 0.666..."
+    },
+    {
+     "name": "Mixed fraction: never root parts separately",
+     "how": "Change to an improper fraction, then take the root. √(a b/c) ≠ √a + √(b/c). Check that top and bottom are perfect squares.",
+     "eg": "√(6 1/4) = √(25/4) = 5/2 = 2½, not √6 + ½"
+    }
+   ]
   }
  ]
 }
