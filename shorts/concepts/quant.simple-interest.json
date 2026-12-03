@@ -1,0 +1,145 @@
+{
+ "chapter_id": "quant.simple-interest",
+ "chapter": "Simple Interest",
+ "sub": "Maths",
+ "practice": "ssc-cgl-simple-interest-questions.html",
+ "notes": "simple-interest-notes.html",
+ "concepts": [
+  {
+   "title": "SI = P × R × T / 100 and the Amount",
+   "lines": [
+    "SI = P × R × T / 100, where P = principal, R = rate % per year, T = time in years.",
+    "Amount A = P + SI. Interest is charged only on the original principal every year."
+   ],
+   "example": "P = 5000, R = 8%, T = 3 → SI = 5000×8×3/100 = 1200; A = 6200",
+   "q": "Find the amount on Rs 8000 at 6% per annum simple interest for 5 years.",
+   "opts": [
+    "Rs 2400",
+    "Rs 10400",
+    "Rs 10800",
+    "Rs 9920"
+   ],
+   "ans": 1,
+   "why": "SI = 8000×6×5/100 = 2400; Amount = 8000 + 2400 = Rs 10400"
+  },
+  {
+   "title": "Finding Rate, Time or Principal from SI",
+   "lines": [
+    "R = (SI × 100)/(P × T); T = (SI × 100)/(P × R); P = (SI × 100)/(R × T).",
+    "If time is in months, convert it to years first: 9 months = ¾ year."
+   ],
+   "example": "SI = 900 on P = 3000 for 5 yrs → R = 900×100/(3000×5) = 6%",
+   "q": "At what rate % per annum will Rs 4500 earn Rs 1215 simple interest in 3 years?",
+   "opts": [
+    "8%",
+    "7.5%",
+    "9%",
+    "10%"
+   ],
+   "ans": 2,
+   "why": "R = 1215×100/(4500×3) = 121500/13500 = 9%"
+  },
+  {
+   "title": "Money Becomes n Times at Simple Interest",
+   "lines": [
+    "If money becomes n times, the interest earned = (n − 1) × P.",
+    "So R × T = (n − 1) × 100. Doubles → R×T = 100; triples → R×T = 200."
+   ],
+   "example": "Doubles in 8 years → R = 100/8 = 12.5%; triples in 200/12.5 = 16 yrs",
+   "q": "A sum doubles itself in 10 years at simple interest. In how many years will it become 4 times?",
+   "opts": [
+    "30 years",
+    "20 years",
+    "40 years",
+    "25 years"
+   ],
+   "ans": 0,
+   "why": "Doubles: R = 100/10 = 10%. 4 times: R×T = 300 → T = 300/10 = 30 years"
+  },
+  {
+   "title": "Amount After Different Years: Finding P and R",
+   "lines": [
+    "If amount is A1 after T1 years and A2 after T2 years, SI per year = (A2 − A1)/(T2 − T1).",
+    "Then P = A1 − T1 × (SI per year), and R = (SI per year × 100)/P."
+   ],
+   "example": "Rs 6600 in 2 yrs, Rs 7200 in 4 yrs → SI/yr = 300, P = 6000, R = 5%",
+   "q": "A sum amounts to Rs 9440 in 3 years and Rs 10400 in 5 years at simple interest. Find the rate % per annum.",
+   "opts": [
+    "5%",
+    "8%",
+    "7%",
+    "6%"
+   ],
+   "ans": 3,
+   "why": "SI/yr = 960/2 = 480; P = 9440 − 1440 = 8000; R = 480×100/8000 = 6%"
+  },
+  {
+   "title": "Different Rates for Different Periods",
+   "lines": [
+    "Total SI = P × (R1×T1 + R2×T2 + R3×T3)/100.",
+    "Add up rate × time for each period, then apply the SI formula once."
+   ],
+   "example": "P = 2000: 5% for 2 yrs, 8% for 3 yrs → SI = 2000×(10+24)/100 = 680",
+   "q": "Rs 6000 is lent at 4% for the first 2 years, 6% for the next 3 years and 8% after that. Find total SI for 7 years.",
+   "opts": [
+    "Rs 2400",
+    "Rs 2160",
+    "Rs 2520",
+    "Rs 2640"
+   ],
+   "ans": 2,
+   "why": "Rate×time = 4×2 + 6×3 + 8×2 = 42; SI = 6000×42/100 = Rs 2520"
+  },
+  {
+   "title": "Sum Split in Two Parts at Two Rates",
+   "lines": [
+    "Let the parts be x at R1% and (P − x) at R2%, for the same time T.",
+    "Total SI = x×R1×T/100 + (P − x)×R2×T/100; solve the equation for x."
+   ],
+   "example": "Rs 10000 split at 5% and 8%, yearly SI 650 → 5x+8(10000−x)=65000 → x=5000",
+   "q": "Rs 12000 is split into two parts lent at 6% and 9% SI. Total yearly interest is Rs 960. Find the part lent at 6%.",
+   "opts": [
+    "Rs 4000",
+    "Rs 8000",
+    "Rs 6000",
+    "Rs 5000"
+   ],
+   "ans": 0,
+   "why": "6x + 9(12000 − x) = 96000 → 108000 − 3x = 96000 → x = Rs 4000"
+  },
+  {
+   "title": "Equal Annual Instalments at Simple Interest",
+   "lines": [
+    "Each instalment earns SI from its payment date till the final due date.",
+    "For debt A due in n years at R%: A = n×x + x×R×n(n−1)/200, x = each instalment."
+   ],
+   "example": "Debt 1050 due in 2 yrs, R = 10%: 2x + 0.1x = 1050 → x = Rs 500 each",
+   "q": "What equal annual instalment will discharge a debt of Rs 6300 due in 3 years at 5% per annum simple interest?",
+   "opts": [
+    "Rs 2100",
+    "Rs 1950",
+    "Rs 2050",
+    "Rs 2000"
+   ],
+   "ans": 3,
+   "why": "6300 = 3x + x×5×3×2/200 = 3.15x → x = 6300/3.15 = Rs 2000"
+  },
+  {
+   "title": "Change in Interest When the Rate Changes",
+   "lines": [
+    "Change in SI = P × (change in rate) × T / 100.",
+    "If rate rises by r% and SI rises by Rs d over T years, then P = d × 100 / (r × T)."
+   ],
+   "example": "Rate up 2%, 3 yrs, SI rises Rs 360 → P = 360×100/(2×3) = Rs 6000",
+   "q": "Had a sum been lent at a 3% higher rate for 4 years, it would have fetched Rs 480 more SI. Find the sum.",
+   "opts": [
+    "Rs 3600",
+    "Rs 4000",
+    "Rs 4800",
+    "Rs 3200"
+   ],
+   "ans": 1,
+   "why": "P = 480×100/(3×4) = 48000/12 = Rs 4000"
+  }
+ ]
+}
