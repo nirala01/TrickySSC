@@ -21,7 +21,24 @@
     "16%"
    ],
    "ans": 2,
-   "why": "Discount = 1200 − 960 = 240; 240 ÷ 1200 × 100 = 20%"
+   "why": "Discount = 1200 − 960 = 240; 240 ÷ 1200 × 100 = 20%",
+   "tricks": [
+    {
+     "name": "Multiply by the pay percent",
+     "how": "Don't find the discount separately. Multiply MP directly by (100 − D)%. 15% off means you pay 85%.",
+     "eg": "MP 1200, 25% off → 1200 × 75% = 900"
+    },
+    {
+     "name": "Reverse: MP from SP",
+     "how": "Given SP and discount, MP = SP × 100 ÷ (100 − D). Never add D% to SP. That is the common trap.",
+     "eg": "SP 720 after 10% off → MP = 720 × 100/90 = 800, not 792"
+    },
+    {
+     "name": "Use the fraction form of discount",
+     "how": "Convert D% to a fraction: 20% = 1/5, 12.5% = 1/8. Then SP = MP × (1 − fraction).",
+     "eg": "MP 640, 12.5% off → 640 × 7/8 = 560"
+    }
+   ]
   },
   {
    "title": "Successive Discounts: Single Equivalent Discount",
@@ -39,7 +56,24 @@
     "35%"
    ],
    "ans": 1,
-   "why": "25 + 20 − (25 × 20)/100 = 45 − 5 = 40%"
+   "why": "25 + 20 − (25 × 20)/100 = 45 − 5 = 40%",
+   "tricks": [
+    {
+     "name": "Multiply the remaining percents",
+     "how": "Pay % = product of each (100 − D). Fastest for 3 or more discounts: multiply decimals, subtract from 1.",
+     "eg": "10%, 20%, 25% → 0.9 × 0.8 × 0.75 = 0.54 → single discount 46%"
+    },
+    {
+     "name": "Apply the formula twice for three",
+     "how": "Combine the first two with a + b − ab/100, then combine that result with the third discount.",
+     "eg": "20, 10, 5 → 28; then 28 + 5 − 1.4 = 31.6%"
+    },
+    {
+     "name": "Answer is always less than a + b",
+     "how": "The single discount is always below a + b. In MCQs, strike out options equal to or above a + b instantly.",
+     "eg": "15% and 20% → answer < 35%; exact = 35 − 3 = 32%"
+    }
+   ]
   },
   {
    "title": "Markup % and Discount %: Net Profit or Loss",
@@ -56,7 +90,24 @@
     "10% loss"
    ],
    "ans": 3,
-   "why": "50 − 40 − (50 × 40)/100 = −10 → 10% loss (1.5 × 0.6 = 0.9)"
+   "why": "50 − 40 − (50 × 40)/100 = −10 → 10% loss (1.5 × 0.6 = 0.9)",
+   "tricks": [
+    {
+     "name": "Same % up and down means loss",
+     "how": "Markup x% then discount x% always gives a loss of x²/100 %. No other calculation needed.",
+     "eg": "Markup 20%, discount 20% → loss = 400/100 = 4%"
+    },
+    {
+     "name": "Multiplier method",
+     "how": "Net = (100 + m)/100 × (100 − d)/100. Above 1 means profit, below 1 means loss.",
+     "eg": "Markup 50%, discount 20% → 1.5 × 0.8 = 1.2 → 20% profit"
+    },
+    {
+     "name": "Break even check",
+     "how": "Treat the discount as a negative change: m − d − md/100. If the result is 0, there is no profit and no loss.",
+     "eg": "m = 25, d = 20 → 25 − 20 − 5 = 0, no profit no loss"
+    }
+   ]
   },
   {
    "title": "Relation MP : CP When Discount and Profit Given",
@@ -73,7 +124,24 @@
     "6 : 5"
    ],
    "ans": 0,
-   "why": "MP : CP = (100 + 20) : (100 − 20) = 120 : 80 = 3 : 2"
+   "why": "MP : CP = (100 + 20) : (100 − 20) = 120 : 80 = 3 : 2",
+   "tricks": [
+    {
+     "name": "Cross ratio shortcut",
+     "how": "MP : CP = (100 + P) : (100 − D). Simplify the ratio. With a discount, MP is always the bigger term.",
+     "eg": "Profit 25%, discount 20% → 125 : 80 = 25 : 16"
+    },
+    {
+     "name": "Find markup % from the ratio",
+     "how": "Markup % = (MP − CP) ÷ CP × 100 using the ratio terms. Options often ask for markup, not the ratio.",
+     "eg": "Profit 20%, discount 10% → 4 : 3 → markup = 1/3 = 33.33%"
+    },
+    {
+     "name": "Loss case: use 100 − L",
+     "how": "If there is a loss, replace (100 + P) with (100 − L). Then MP : CP = (100 − L) : (100 − D).",
+     "eg": "Loss 4%, discount 20% → 96 : 80 = 6 : 5"
+    }
+   ]
   },
   {
    "title": "Buy x Get y Free as a Discount Percent",
@@ -90,7 +158,24 @@
     "30%"
    ],
    "ans": 2,
-   "why": "Pays for 4 and gets 5 → 1 free out of 5 = 1/5 × 100 = 20%"
+   "why": "Pays for 4 and gets 5 → 1 free out of 5 = 1/5 × 100 = 20%",
+   "tricks": [
+    {
+     "name": "Free items ÷ total items",
+     "how": "Discount % = free items ÷ total items taken. The denominator is x + y, not x. Common trap: y/x.",
+     "eg": "Buy 4 get 1 free → 1/5 = 20%, not 25%"
+    },
+    {
+     "name": "Combine the offer with % off",
+     "how": "If the store also gives a % off, convert the free offer to % first, then use a + b − ab/100.",
+     "eg": "Buy 3 get 1 free (25%) + 20% off → 25 + 20 − 5 = 40%"
+    },
+    {
+     "name": "Price per item check",
+     "how": "Effective price per item = x × price ÷ (x + y). A quick way to compare offers in rupees.",
+     "eg": "Buy 2 get 1, price 60 each → 120 ÷ 3 = 40 each, 33.33% off"
+    }
+   ]
   },
   {
    "title": "Which Is Better: Two Discount Schemes Compared",
@@ -108,7 +193,24 @@
     "Scheme C"
    ],
    "ans": 3,
-   "why": "B = 20 + 15 − 3 = 32%; C = 25 + 10 − 2.5 = 32.5% → C is highest"
+   "why": "B = 20 + 15 − 3 = 32%; C = 25 + 10 − 2.5 = 32.5% → C is highest",
+   "tricks": [
+    {
+     "name": "Compare by pay percent",
+     "how": "Multiply the remaining % for each scheme. The smaller pay % is the better deal for the buyer.",
+     "eg": "25% vs 15% + 10%: pay 75% vs 0.85 × 0.9 = 76.5% → 25% better"
+    },
+    {
+     "name": "Same total: flat always wins",
+     "how": "If the flat % equals the sum of the successive %, flat is better by exactly ab/100 %.",
+     "eg": "30% vs 20% + 10% → flat better by 200/100 = 2%"
+    },
+    {
+     "name": "Difference in money",
+     "how": "Money saved = MP × (difference of single discounts) ÷ 100.",
+     "eg": "MP 5000, 40% vs 37% → 5000 × 3/100 = 150 saved"
+    }
+   ]
   },
   {
    "title": "Discount with GST or Sales Tax",
@@ -125,7 +227,24 @@
     "Rs 2000"
    ],
    "ans": 1,
-   "why": "2000 × 0.8 = 1600; 1600 × 1.18 = 1600 + 288 = 1888"
+   "why": "2000 × 0.8 = 1600; 1600 × 1.18 = 1600 + 288 = 1888",
+   "tricks": [
+    {
+     "name": "Multiply both factors once",
+     "how": "Final = MP × (1 − D/100) × (1 + GST/100). Order doesn't change the answer, so multiply the easiest pair first.",
+     "eg": "MP 2000, 20% off, 5% GST → 2000 × 0.8 × 1.05 = 1680"
+    },
+    {
+     "name": "Net % change formula",
+     "how": "Treat it as −D then +G: net % on MP = G − D − (G × D)/100.",
+     "eg": "10% off, 12% GST → 12 − 10 − 1.2 = 0.8% above MP"
+    },
+    {
+     "name": "Trap: GST on MP",
+     "how": "Never add GST on MP and subtract the discount from MP. Tax is charged only on the discounted price.",
+     "eg": "MP 1000, 10% off, 12% GST → 1008, not 1000 + 120 − 100 = 1020"
+    }
+   ]
   },
   {
    "title": "Marked Price for Required Profit After Discount",
@@ -143,7 +262,24 @@
     "Rs 2500"
    ],
    "ans": 0,
-   "why": "SP = 1500 × 1.2 = 1800; MP = 1800 × 100/75 = 2400"
+   "why": "SP = 1500 × 1.2 = 1800; MP = 1800 × 100/75 = 2400",
+   "tricks": [
+    {
+     "name": "One line formula",
+     "how": "MP = CP × (100 + P) ÷ (100 − D). Cancel before multiplying.",
+     "eg": "CP 450, profit 20%, discount 10% → 450 × 120/90 = 600"
+    },
+    {
+     "name": "Markup % needed",
+     "how": "Required markup % = (P + D) ÷ (100 − D) × 100. This answers 'mark above CP by' directly.",
+     "eg": "P 20, D 10 → 30/90 × 100 = 33.33% above CP"
+    },
+    {
+     "name": "Trap: just adding P% and D%",
+     "how": "Never just add profit % and discount % to CP. Always divide by (100 − D).",
+     "eg": "CP 600, P 20, D 10 → 800, not 600 × 1.3 = 780"
+    }
+   ]
   }
  ]
 }
