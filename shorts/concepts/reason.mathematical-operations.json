@@ -20,7 +20,19 @@
     "17"
    ],
    "ans": 1,
-   "why": "18 ÷ 3 × 4 + 5 − 2 = 6 × 4 + 5 − 2 = 24 + 5 − 2 = 27"
+   "why": "18 ÷ 3 × 4 + 5 − 2 = 6 × 4 + 5 − 2 = 24 + 5 − 2 = 27",
+   "tricks": [
+    {
+     "name": "Rewrite full line before solving",
+     "how": "Convert every symbol in one go and write the new expression. Never solve part of the coded line first.",
+     "eg": "If ÷ means +, − means ×: 8 ÷ 2 − 3 → 8 + 2 × 3 = 8 + 6 = 14"
+    },
+    {
+     "name": "Mutual swap: change each sign once",
+     "how": "When + ↔ ×, convert from the original line only, so a sign changed once is not changed back.",
+     "eg": "+ ↔ ×: 4 + 5 × 2 → 4 × 5 + 2 = 20 + 2 = 22"
+    }
+   ]
   },
   {
    "title": "Interchanging two signs or two numbers",
@@ -37,7 +49,24 @@
     "× and +"
    ],
    "ans": 3,
-   "why": "Swap × and +: 18 ÷ 6 + 2 × 4 = 3 + 8 = 11"
+   "why": "Swap × and +: 18 ÷ 6 + 2 × 4 = 3 + 8 = 11",
+   "tricks": [
+    {
+     "name": "Swap in every place, RHS too",
+     "how": "Change every occurrence of both numbers or signs, including the right side, then solve with BODMAS.",
+     "eg": "Swap 3 and 5: 9 − 5 × 2 = 5 → 9 − 3 × 2 = 3, i.e. 9 − 6 = 3, true"
+    },
+    {
+     "name": "Unit digit reject",
+     "how": "After swapping, check only the unit digit of the LHS. If it differs from the RHS, reject the option.",
+     "eg": "Swap + and ×: 7 + 3 × 6 = 25 → 7 × 3 + 6 = 27, units 7 ≠ 5, reject"
+    },
+    {
+     "name": "Quick size check",
+     "how": "If the swap moves × between big numbers or creates a large minus, compare the rough size with the RHS and reject early.",
+     "eg": "Swap − and ×: 9 × 8 − 2 = 70 → 9 − 8 × 2 = 9 − 16 = −7 ≠ 70, reject"
+    }
+   ]
   },
   {
    "title": "Balancing an equation by choosing the signs",
@@ -54,7 +83,24 @@
     "−, +, ÷"
    ],
    "ans": 0,
-   "why": "15 ÷ 3 × 4 − 8 = 5 × 4 − 8 = 20 − 8 = 12"
+   "why": "15 ÷ 3 × 4 − 8 = 5 × 4 − 8 = 20 − 8 = 12",
+   "tricks": [
+    {
+     "name": "RHS size tells × or ÷",
+     "how": "If RHS is more than the sum of the numbers, × must come. If it is much smaller, look for ÷ or −.",
+     "eg": "5 ? 4 ? 3 = 23: 23 > 5 + 4 + 3 = 12, so × → 5 × 4 + 3 = 23"
+    },
+    {
+     "name": "Put ÷ only where it divides exactly",
+     "how": "Answers are whole numbers, so ÷ usually sits between numbers that divide evenly. Drop the other options.",
+     "eg": "18 ? 6 ? 4 = 12 → 18 ÷ 6 × 4 = 3 × 4 = 12; 18 ÷ 4 not whole, skip"
+    },
+    {
+     "name": "Unit digit check on options",
+     "how": "Find the unit digit of the × or ÷ part first. Keep only options whose last digit matches the RHS.",
+     "eg": "7 ? 8 ? 4 = 60: 7 × 8 = 56, 6 + 4 ends in 0 → 7 × 8 + 4 = 60"
+    }
+   ]
   },
   {
    "title": "Coded inequalities style operations",
@@ -71,7 +117,24 @@
     "R > P"
    ],
    "ans": 2,
-   "why": "P > Q, Q = R and S < R, so P > Q = R > S. Hence P > S"
+   "why": "P > Q, Q = R and S < R, so P > Q = R > S. Hence P > S",
+   "tricks": [
+    {
+     "name": "Decode into one chain",
+     "how": "Rewrite all statements in real signs and join them at the common term. = with > gives >.",
+     "eg": "If $ means =, % means >: X $ Y % Z → X = Y > Z, so X > Z"
+    },
+    {
+     "name": "Opposite signs = no conclusion",
+     "how": "If the chain has > and < (or ≥ and ≤) between two terms, nothing definite follows about those terms.",
+     "eg": "A > B < C → A and C cannot be compared, so the conclusion is false"
+    },
+    {
+     "name": "Either-or for ≥ cases",
+     "how": "If A ≥ C is true but A > C alone and A = C alone are both doubtful, mark either A > C or A = C.",
+     "eg": "P ≥ Q = R → P ≥ R, so either P > R or P = R follows"
+    }
+   ]
   },
   {
    "title": "Trick equations: finding the hidden pattern",
@@ -88,7 +151,24 @@
     "134"
    ],
    "ans": 1,
-   "why": "Write (a + b) then (a − b): 9 + 5 = 14 and 9 − 5 = 4, so the answer is 144"
+   "why": "Write (a + b) then (a − b): 9 + 5 = 14 and 9 − 5 = 4, so the answer is 144",
+   "tricks": [
+    {
+     "name": "Look at RHS size first",
+     "how": "RHS near a + b → sum. Near a × b → product. Much bigger → squares. Very long → results side by side.",
+     "eg": "5 + 4 = 29: 5 × 4 = 20, 20 + 5 + 4 = 29 → product + sum"
+    },
+    {
+     "name": "Split RHS into two results",
+     "how": "If the RHS has extra digits, split it. Each part may be a separate result, like difference and sum.",
+     "eg": "7 + 3 = 410 → 7 − 3 = 4 and 7 + 3 = 10, written side by side"
+    },
+    {
+     "name": "Verify on every line",
+     "how": "Accept a pattern only if it fits all the given lines. Then apply it to the question line.",
+     "eg": "a² + b² fits 2 + 3 = 13 and 3 + 4 = 25 → 4 + 5 = 16 + 25 = 41"
+    }
+   ]
   }
  ]
 }
