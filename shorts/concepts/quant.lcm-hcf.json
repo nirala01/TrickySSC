@@ -21,7 +21,24 @@
     "13"
    ],
    "ans": 1,
-   "why": "667÷391 r 276; 391÷276 r 115; 276÷115 r 46; 115÷46 r 23; 46÷23 r 0 → 23"
+   "why": "667÷391 r 276; 391÷276 r 115; 276÷115 r 46; 115÷46 r 23; 46÷23 r 0 → 23",
+   "tricks": [
+    {
+     "name": "HCF divides the difference",
+     "how": "The HCF also divides the difference of the numbers, so test only the factors of that difference.",
+     "eg": "HCF(391, 425): diff = 34 = 2×17; 17 divides both → HCF = 17"
+    },
+    {
+     "name": "Test options from the largest",
+     "how": "In MCQs, check the largest option first. The first option that divides every number is the HCF.",
+     "eg": "HCF(84, 126), options 14, 21, 42: 42 divides both → HCF = 42"
+    },
+    {
+     "name": "Consecutive numbers → HCF 1",
+     "how": "Two consecutive numbers, or two consecutive odd numbers, are co-prime, so their HCF is 1.",
+     "eg": "HCF(54, 55) = 1; HCF(35, 37) = 1"
+    }
+   ]
   },
   {
    "title": "LCM by Prime Factorisation",
@@ -39,7 +56,24 @@
     "720"
    ],
    "ans": 2,
-   "why": "24 = 2³×3, 36 = 2²×3², 40 = 2³×5 → 2³×3²×5 = 360"
+   "why": "24 = 2³×3, 36 = 2²×3², 40 = 2³×5 → 2³×3²×5 = 360",
+   "tricks": [
+    {
+     "name": "Multiples of the largest number",
+     "how": "Write multiples of the largest number. The first one divisible by all the other numbers is the LCM.",
+     "eg": "LCM(8, 12, 18): 18, 36, 54, 72 → 72 ÷ 8 = 9, 72 ÷ 12 = 6 → 72"
+    },
+    {
+     "name": "Drop numbers that divide others",
+     "how": "If a number divides another given number, ignore it. Then find the LCM of only the remaining numbers.",
+     "eg": "LCM(3, 6, 9, 18): 3, 6 and 9 all divide 18 → LCM = 18"
+    },
+    {
+     "name": "Co-prime → LCM = product",
+     "how": "If two numbers have no common factor, their LCM is simply their product.",
+     "eg": "LCM(8, 15) = 8 × 15 = 120"
+    }
+   ]
   },
   {
    "title": "LCM × HCF = Product of Two Numbers",
@@ -57,7 +91,24 @@
     "112"
    ],
    "ans": 0,
-   "why": "Other = (12 × 336) ÷ 48 = 4032 ÷ 48 = 84"
+   "why": "Other = (12 × 336) ÷ 48 = 4032 ÷ 48 = 84",
+   "tricks": [
+    {
+     "name": "Other number = LCM × HCF ÷ known",
+     "how": "Multiply the LCM by the HCF, then divide by the given number to get the missing number directly.",
+     "eg": "HCF 6, LCM 72, one number 18 → other = 72 × 6 ÷ 18 = 24"
+    },
+    {
+     "name": "LCM must be divisible by HCF",
+     "how": "If the LCM is not a multiple of the HCF, no such pair exists. Use this to reject options at once.",
+     "eg": "HCF 8, LCM 60: 60 ÷ 8 is not whole → impossible pair"
+    },
+    {
+     "name": "Count pairs via co-prime splits",
+     "how": "Split LCM ÷ HCF into co-prime factor pairs (a, b). The numbers are HCF × a and HCF × b.",
+     "eg": "HCF 6, LCM 72: 72 ÷ 6 = 12 = 1×12 or 3×4 → (6, 72), (18, 24)"
+    }
+   ]
   },
   {
    "title": "LCM and HCF of Fractions",
@@ -75,7 +126,24 @@
     "2/27"
    ],
    "ans": 3,
-   "why": "HCF(2, 8, 10) = 2 and LCM(3, 9, 27) = 27 → HCF = 2/27"
+   "why": "HCF(2, 8, 10) = 2 and LCM(3, 9, 27) = 27 → HCF = 2/27",
+   "tricks": [
+    {
+     "name": "HCF: HCF on top, LCM below",
+     "how": "For HCF of fractions, take HCF on top and LCM below. For LCM of fractions, swap them: LCM on top, HCF below.",
+     "eg": "HCF of 2/3, 4/9 = HCF(2, 4) ÷ LCM(3, 9) = 2/9"
+    },
+    {
+     "name": "Reduce fractions first (trap)",
+     "how": "Always write each fraction in lowest terms before applying the formula, or the answer will be wrong.",
+     "eg": "LCM of 6/8, 9/10: use 3/4, 9/10 → LCM(3, 9) ÷ HCF(4, 10) = 9/2"
+    },
+    {
+     "name": "Decimals: equalise decimal places",
+     "how": "Make the decimal places equal, drop the point, find the HCF or LCM, then put the same decimal places back.",
+     "eg": "HCF(0.6, 0.15): 60 and 15 → HCF 15 → 0.15"
+    }
+   ]
   },
   {
    "title": "Greatest Number Leaving Same Remainder",
@@ -92,7 +160,24 @@
     "12"
    ],
    "ans": 2,
-   "why": "Differences: 91−43 = 48, 183−91 = 92, 183−43 = 140 → HCF = 4"
+   "why": "Differences: 91−43 = 48, 183−91 = 92, 183−43 = 140 → HCF = 4",
+   "tricks": [
+    {
+     "name": "Two differences are enough",
+     "how": "Sort the numbers and take only the consecutive differences. The third difference never changes the HCF.",
+     "eg": "62, 132, 237: HCF(70, 105) = 35"
+    },
+    {
+     "name": "Get the remainder in one step",
+     "how": "Once you have the answer, divide the smallest number by it to find the common remainder.",
+     "eg": "62 ÷ 35 → remainder 27; check 132 = 3×35 + 27"
+    },
+    {
+     "name": "Remainder given: subtract it first",
+     "how": "If the common remainder r is given, the answer is the HCF of (each number − r).",
+     "eg": "Greatest no. dividing 47, 82 leaving 2: HCF(45, 80) = 5"
+    }
+   ]
   },
   {
    "title": "Least Number Leaving Same Remainder",
@@ -109,7 +194,19 @@
     "187"
    ],
    "ans": 1,
-   "why": "LCM(12, 15, 20) = 60 → 60 + 7 = 67"
+   "why": "LCM(12, 15, 20) = 60 → 60 + 7 = 67",
+   "tricks": [
+    {
+     "name": "Least n-digit: LCM × k + r",
+     "how": "To find the least n-digit number, pick the smallest k that makes LCM × k + r have n digits.",
+     "eg": "Least 3-digit, remainder 3 with 4, 6, 9: 36 × 3 + 3 = 111"
+    },
+    {
+     "name": "Extra divisibility: try LCM×k + r",
+     "how": "If the number must also be divisible by another number, test k = 1, 2, 3... in LCM × k + r.",
+     "eg": "Rem 3 with 4, 6, 9 and divisible by 7: 36k + 3, k = 4 → 147"
+    }
+   ]
   },
   {
    "title": "Least Number: Different Remainders (Common Gap)",
@@ -126,7 +223,24 @@
     "88"
    ],
    "ans": 3,
-   "why": "6−4 = 9−7 = 15−13 = 2; LCM(6, 9, 15) = 90 → 90 − 2 = 88"
+   "why": "6−4 = 9−7 = 15−13 = 2; LCM(6, 9, 15) = 90 → 90 − 2 = 88",
+   "tricks": [
+    {
+     "name": "Spot the common gap first",
+     "how": "Subtract each remainder from its divisor. If every gap is the same d, the answer is LCM − d.",
+     "eg": "÷ 6, 9, 12 leave 4, 7, 10: d = 2, LCM 36 → 36 − 2 = 34"
+    },
+    {
+     "name": "Least n-digit: LCM × k − d",
+     "how": "Pick the smallest k so that LCM × k − d reaches the required number of digits.",
+     "eg": "Least 3-digit, ÷ 4, 5, 6 leave 3, 4, 5: 60 × 2 − 1 = 119"
+    },
+    {
+     "name": "Verify options: answer + d",
+     "how": "Add d to an option. If the result is divisible by all the divisors, that option is correct.",
+     "eg": "Option 119: 119 + 1 = 120, divisible by 4, 5 and 6 → correct"
+    }
+   ]
   },
   {
    "title": "Numbers from Their Ratio and LCM or HCF",
@@ -144,7 +258,19 @@
     "132"
    ],
    "ans": 0,
-   "why": "x = 420 ÷ (5 × 7) = 12 → numbers 60 and 84 → sum = 144"
+   "why": "x = 420 ÷ (5 × 7) = 12 → numbers 60 and 84 → sum = 144",
+   "tricks": [
+    {
+     "name": "Sum = (a + b) × HCF",
+     "how": "The sum of the numbers is (a + b) × HCF, and the difference is (a − b) × HCF.",
+     "eg": "Ratio 3 : 4, HCF 7 → sum = 7 × 7 = 49 (21 + 28)"
+    },
+    {
+     "name": "Reduce the ratio first (trap)",
+     "how": "Bring the ratio to lowest terms before dividing the LCM, or x and the numbers will come out wrong.",
+     "eg": "Ratio 6 : 8, LCM 96: use 3 : 4 → x = 96 ÷ 12 = 8 → 24, 32"
+    }
+   ]
   },
   {
    "title": "Bells and traffic lights: meeting-again problems",
@@ -162,7 +288,24 @@
     "8:26:12 AM"
    ],
    "ans": 2,
-   "why": "LCM(48, 72, 108) = 432 s = 7 min 12 s; 8:20:00 + 7:12 = 8:27:12 AM"
+   "why": "LCM(48, 72, 108) = 432 s = 7 min 12 s; 8:20:00 + 7:12 = 8:27:12 AM",
+   "tricks": [
+    {
+     "name": "Count meetings: T ÷ LCM, then + 1",
+     "how": "Divide the total time by the LCM, keep only the whole part, then add 1 for the ring at the start.",
+     "eg": "Bells 2,4,6,8 s, 30 min: LCM 24 s, 1800 ÷ 24 = 75 → 75 + 1 = 76 times"
+    },
+    {
+     "name": "Turn a seconds LCM into min:sec",
+     "how": "When the LCM comes out in seconds, split it into minutes and seconds before adding it to the start time.",
+     "eg": "Lights 48,72,108 s: LCM 432 s = 7 min 12 s; from 8:20:00 → 8:27:12"
+    },
+    {
+     "name": "Drop intervals that divide another",
+     "how": "Before taking the LCM, strike out any interval that divides a bigger one in the list. It cannot change the LCM.",
+     "eg": "4,6,8,12,16: drop 4,6,8 → LCM(12,16) = 48"
+    }
+   ]
   },
   {
    "title": "Largest tile and equal-size measuring problems",
@@ -180,7 +323,24 @@
     "143"
    ],
    "ans": 1,
-   "why": "Side = HCF(624, 432) = 48 cm; tiles = (624÷48) × (432÷48) = 13 × 9 = 117"
+   "why": "Side = HCF(624, 432) = 48 cm; tiles = (624÷48) × (432÷48) = 13 × 9 = 117",
+   "tricks": [
+    {
+     "name": "Pieces = total ÷ HCF",
+     "how": "Number of equal pieces or tins = total quantity ÷ HCF. This equals adding each quantity ÷ HCF.",
+     "eg": "Oil 90, 120, 150 L: HCF 30 → (90+120+150) ÷ 30 = 12 tins"
+    },
+    {
+     "name": "Tiles = (L ÷ HCF) × (B ÷ HCF)",
+     "how": "Convert to cm, find the HCF, then multiply the two quotients. This skips the big area division.",
+     "eg": "15 m 17 cm × 9 m 2 cm: 1517, 902; HCF 41 → 37 × 22 = 814 tiles"
+    },
+    {
+     "name": "HCF hides in the differences",
+     "how": "The HCF divides every difference of the numbers. Take the HCF of the small differences, then test it on one number.",
+     "eg": "403, 434, 465: differences 31, 31; 403 = 31 × 13 → HCF = 31"
+    }
+   ]
   }
  ]
 }
