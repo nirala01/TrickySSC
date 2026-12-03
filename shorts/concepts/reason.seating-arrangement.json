@@ -22,7 +22,24 @@
    ],
    "ans": 2,
    "why": "P=1, Q=2, R=3. T is not at an end, so T=4. That leaves seat 5 for S.",
-   "_order": 1
+   "_order": 1,
+   "tricks": [
+    {
+     "name": "Convert 'from right' to 'from left'",
+     "how": "Seat from left = n + 1 − seat from right. Write every clue as a count from the left so all seats use one scale.",
+     "eg": "8 in a row, D is 3rd from right → 8 + 1 − 3 = 6th from left."
+    },
+    {
+     "name": "k people between → seats differ by k + 1",
+     "how": "If k persons sit between X and Y, their seat numbers differ by k + 1. Place both seats directly.",
+     "eg": "2 sit between P and Q, P in seat 2 → Q in seat 5 (seats 3, 4 between)."
+    },
+    {
+     "name": "Branch on 'either end' clues",
+     "how": "When a clue allows two seats, draw two rows (Case 1, Case 2) and drop the case that breaks a later clue.",
+     "eg": "A sits at an end of 6 seats → Case 1: A in seat 1; Case 2: A in seat 6. Test both."
+    }
+   ]
   },
   {
    "title": "Left and Right: Facing North vs Facing South",
@@ -41,7 +58,24 @@
    ],
    "ans": 1,
    "why": "Facing south, right is west. From D go two seats west: C, then B.",
-   "_order": 2
+   "_order": 2,
+   "tricks": [
+    {
+     "name": "'Extreme left' flips for south-facing rows",
+     "how": "Facing north, extreme left = west end. Facing south, extreme left = east end. Mark the end before placing.",
+     "eg": "South-facing, west→east P Q R S: P is extreme right, S is extreme left."
+    },
+    {
+     "name": "Count from the person's own facing",
+     "how": "For 'kth to the left of Y', count from Y's seat using Y's facing. South-facing left means move east.",
+     "eg": "Seats 1 to 7 west→east, Y in seat 4 faces south: 2nd to Y's left is seat 6."
+    },
+    {
+     "name": "Tag every seat N or S in mixed rows",
+     "how": "In mixed rows, write N or S under each seat first. Flip left/right only for the S-tagged people.",
+     "eg": "Seat 3 (S) and seat 4 (N): each sits to the immediate left of the other."
+    }
+   ]
   },
   {
    "title": "Circular Arrangement Facing the Centre",
@@ -60,7 +94,24 @@
    ],
    "ans": 3,
    "why": "Facing centre, right is anticlockwise. Anticlockwise from P: U, then T.",
-   "_order": 3
+   "_order": 3,
+   "tricks": [
+    {
+     "name": "kth to right = (n − k)th to left",
+     "how": "In a circle of n, the kth person to the right is the same as the (n − k)th person to the left.",
+     "eg": "8 people: 3rd to A's right is the same seat as 5th to A's left (3 + 5 = 8)."
+    },
+    {
+     "name": "Opposite seat = n/2 seats away",
+     "how": "With an even number n, the person directly opposite is n/2 seats away in either direction.",
+     "eg": "8 facing centre: the person opposite A is 4th to A's left and 4th to A's right."
+    },
+    {
+     "name": "Fix the first person at seat 1",
+     "how": "Number the seats 1 to n clockwise and put the most-mentioned person at seat 1. Left means add seats.",
+     "eg": "A at seat 1, B is 2nd to A's left → move 2 seats clockwise → B at seat 3."
+    }
+   ]
   },
   {
    "title": "Circular Arrangement Facing Outside",
@@ -79,7 +130,24 @@
    ],
    "ans": 0,
    "why": "Facing outside, left is anticlockwise. Anticlockwise from C, the next seat is B.",
-   "_order": 4
+   "_order": 4,
+   "tricks": [
+    {
+     "name": "Facing out: right = clockwise",
+     "how": "For outward-facing people, count right clockwise and left anticlockwise. This is the reverse of facing the centre.",
+     "eg": "A, B, C, D, E clockwise, facing out: 2nd to A's right is C."
+    },
+    {
+     "name": "Neighbour clues ignore facing",
+     "how": "'Sits next to' or 'sits between' clues do not depend on facing. Place these first, then decide left/right.",
+     "eg": "B sits between A and C whether all face in or out; only the left/right labels change."
+    },
+    {
+     "name": "Opposite-facing neighbours: same side",
+     "how": "If two neighbours face opposite ways, each is on the same side of the other (both left or both right).",
+     "eg": "A faces in, B faces out, B is on A's left → A is also on B's left."
+    }
+   ]
   },
   {
    "title": "Two Parallel Rows Facing Each Other",
@@ -98,7 +166,24 @@
    ],
    "ans": 2,
    "why": "Facing south, left is east, so Q is P's immediate left. Q sits opposite B.",
-   "_order": 5
+   "_order": 5,
+   "tricks": [
+    {
+     "name": "kth from left faces kth from right",
+     "how": "The person kth from the left end of one row faces the person kth from the right end of the other row.",
+     "eg": "5 per row: 2nd from left in the north row faces 2nd from right in the south row."
+    },
+    {
+     "name": "Diagonal = neighbour of opposite",
+     "how": "'Diagonally opposite X' means the immediate neighbour of the person who faces X.",
+     "eg": "P faces A and B sits next to A → B is diagonally opposite P."
+    },
+    {
+     "name": "Write both rows west→east",
+     "how": "Draw both rows west to east so the same column faces each other. Then label each end with left/right.",
+     "eg": "R at the east end facing south is extreme left; C opposite him is extreme right."
+    }
+   ]
   },
   {
    "title": "Square and Rectangular Table Arrangement",
@@ -117,7 +202,24 @@
    ],
    "ans": 3,
    "why": "Facing centre, left is clockwise. Clockwise from B: C, D, E, so E is third to the left.",
-   "_order": 6
+   "_order": 6,
+   "tricks": [
+    {
+     "name": "Corners odd, middles even",
+     "how": "In an 8-seat square, number the corners 1, 3, 5, 7 and the middles 2, 4, 6, 8. Opposite seats keep the same type.",
+     "eg": "A at corner seat 1 → the person opposite A sits at seat 5, also a corner."
+    },
+    {
+     "name": "Corner neighbours are middles",
+     "how": "In an 8-seat square, a corner person's two neighbours always sit at side middles, and the reverse.",
+     "eg": "A sits at a corner → both of A's immediate neighbours sit at middle seats."
+    },
+    {
+     "name": "Flip only the outward faces",
+     "how": "Mark who faces out, often the corners. For them, right = clockwise; for inward faces, left = clockwise.",
+     "eg": "Corner seat 1 faces out: seat 2 (clockwise) is 1st to its right."
+    }
+   ]
   }
  ]
 }
