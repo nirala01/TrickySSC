@@ -1,0 +1,123 @@
+{
+ "chapter_id": "reason.seating-arrangement",
+ "chapter": "Seating Arrangement",
+ "sub": "Reasoning",
+ "practice": "ssc-cgl-seating-arrangement-questions.html",
+ "notes": null,
+ "concepts": [
+  {
+   "title": "Linear Arrangement: Fix the Definite Clue First",
+   "lines": [
+    "Start with clues that fix an exact seat, like 'A sits at an end' or 'B is third from left'.",
+    "Next use neighbour clues (X sits next to Y), then use 'not' clues to remove options.",
+    "Draw numbered seats 1 to n, fill them in, and recheck every clue at the end."
+   ],
+   "example": "5 in a row: C is third from left → put C in seat 3 first, then place the rest.",
+   "q": "P, Q, R, S, T sit in a row facing north. R is in the middle, P at left end, Q next to P, T not at an end. Who is at right end?",
+   "opts": [
+    "T",
+    "Q",
+    "S",
+    "R"
+   ],
+   "ans": 2,
+   "why": "P=1, Q=2, R=3. T is not at an end, so T=4. That leaves seat 5 for S.",
+   "_order": 1
+  },
+  {
+   "title": "Left and Right: Facing North vs Facing South",
+   "lines": [
+    "Facing north: a person's left is west and right is east, same as the reader's left/right.",
+    "Facing south: left is east and right is west, opposite to the reader's left/right.",
+    "Always judge left/right from the person's own seat, never from the page."
+   ],
+   "example": "Row facing south, A B C from west to east: B is on A's left, not A's right.",
+   "q": "A, B, C, D, E sit in a row facing south. From west to east the order is A, B, C, D, E. Who is second to the right of D?",
+   "opts": [
+    "C",
+    "B",
+    "E",
+    "A"
+   ],
+   "ans": 1,
+   "why": "Facing south, right is west. From D go two seats west: C, then B.",
+   "_order": 2
+  },
+  {
+   "title": "Circular Arrangement Facing the Centre",
+   "lines": [
+    "Facing the centre: a person's left is clockwise and right is anticlockwise.",
+    "In a circle every person has exactly 2 neighbours; count seats around the circle.",
+    "Fix one person first; in a circle only relative positions matter."
+   ],
+   "example": "A, B, C, D clockwise facing centre: A's left is B, A's right is D.",
+   "q": "P, Q, R, S, T, U sit in a circle facing the centre, clockwise in that order. Who is second to the right of P?",
+   "opts": [
+    "R",
+    "U",
+    "S",
+    "T"
+   ],
+   "ans": 3,
+   "why": "Facing centre, right is anticlockwise. Anticlockwise from P: U, then T.",
+   "_order": 3
+  },
+  {
+   "title": "Circular Arrangement Facing Outside",
+   "lines": [
+    "Facing outside, the rule flips: right is clockwise and left is anticlockwise.",
+    "Neighbours stay the same; only left and right swap compared with facing the centre.",
+    "In mixed circles, apply the correct rule separately for each person."
+   ],
+   "example": "A, B, C, D clockwise facing out: A's right is B, A's left is D.",
+   "q": "A, B, C, D, E sit in a circle facing outside, clockwise in that order. Who is to the immediate left of C?",
+   "opts": [
+    "B",
+    "D",
+    "E",
+    "A"
+   ],
+   "ans": 0,
+   "why": "Facing outside, left is anticlockwise. Anticlockwise from C, the next seat is B.",
+   "_order": 4
+  },
+  {
+   "title": "Two Parallel Rows Facing Each Other",
+   "lines": [
+    "Row 1 faces south and row 2 faces north; each person faces the one directly opposite.",
+    "Facing south, a person's right is west; facing north, a person's right is east.",
+    "So the right end of one row is directly opposite the left end of the other row."
+   ],
+   "example": "Row 1 faces south P Q R, row 2 faces north A B C (west→east): Q faces B.",
+   "q": "Rows of 4: P, Q, R, S face south; A, B, C, D face north (both listed west to east). Who faces the person to P's immediate left?",
+   "opts": [
+    "A",
+    "D",
+    "B",
+    "C"
+   ],
+   "ans": 2,
+   "why": "Facing south, left is east, so Q is P's immediate left. Q sits opposite B.",
+   "_order": 5
+  },
+  {
+   "title": "Square and Rectangular Table Arrangement",
+   "lines": [
+    "Square or rectangular table facing centre: solve it like a circle; left = clockwise.",
+    "With 8 seats (4 corners + 4 side middles), the person opposite is 4 seats away.",
+    "If some people face outside, apply the flipped rule only to those people."
+   ],
+   "example": "8 at a square table, seats 1 to 8 clockwise: seat 1 sits opposite seat 5.",
+   "q": "A to H sit around a square table facing the centre, clockwise in order A, B, C, D, E, F, G, H. Who is third to the left of B?",
+   "opts": [
+    "G",
+    "F",
+    "H",
+    "E"
+   ],
+   "ans": 3,
+   "why": "Facing centre, left is clockwise. Clockwise from B: C, D, E, so E is third to the left.",
+   "_order": 6
+  }
+ ]
+}
