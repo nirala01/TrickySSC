@@ -157,4 +157,23 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    # The outcome is also written to shorts/upload-result.json (committed by the workflow),
+    # so it can be read without opening the Actions log.
+    res_path = os.path.join(HERE, "upload-result.json")
+    import io, contextlib
+    buf = io.StringIO()
+    ok, err = True, ""
+    try:
+        with contextlib.redirect_stdout(buf):
+            main()
+    except SystemExit as e:
+        ok, err = (e.code in (None, 0)), str(e.code or "")
+    except Exception as e:
+        ok, err = False, f"{type(e).__name__}: {e}"
+    print(buf.getvalue())
+    json.dump({"when": dt.datetime.now(IST).strftime("%Y-%m-%d %H:%M IST"), "ok": ok,
+               "error": err[:800], "log": buf.getvalue()[-3000:]},
+              open(res_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if not ok:
+        print(err)
+        sys.exit(1)
