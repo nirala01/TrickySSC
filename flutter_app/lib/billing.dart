@@ -205,8 +205,20 @@ class Billing with WidgetsBindingObserver {
       final wasWaiting = _waitIds.contains(p.productID);
       if (p.status == PurchaseStatus.error || p.status == PurchaseStatus.canceled) _stopWaiting(p.productID);
       if (p.status == PurchaseStatus.error) {
-        onMessage?.call('Payment did not go through. You have not been charged.');
-        recordIntent('failed', _keyOf(p.productID), {'failedAt': 'google-play', 'lastError': p.error?.message ?? 'error'});
+        // 2026-12-03: Google Play refused the purchase because this Play account already holds this pass (an
+        // earlier payment not closed yet). Nothing new is charged: check that earlier payment again, which opens
+        // the pass, instead of saying the payment failed.
+        final owned = (p.error?.message ?? '').contains('itemAlreadyOwned');
+        final pid = p.productID.isEmpty ? _lastProduct : p.productID;
+        if (owned) {
+          onMessage?.call('You have already paid for this pass. You were not charged again. Opening it now…');
+          recordIntent('google-play', _keyOf(pid), {'failedAt': '', 'lastError': 'already owned on Google Play, re-checking'});
+          recheck();
+          Future<void>.delayed(const Duration(seconds: 4), () => onGranted?.call());
+        } else {
+          onMessage?.call('Payment did not go through. You have not been charged.');
+          recordIntent('failed', _keyOf(pid), {'failedAt': 'google-play', 'lastError': p.error?.message ?? 'error'});
+        }
       }
       if (p.status == PurchaseStatus.canceled) {
         // 2026-12-03: closing the Google Play sheet used to show nothing
@@ -260,6 +272,7 @@ class Billing with WidgetsBindingObserver {
   }
 
   String _lastError = '';
+  String _lastProduct = ''; // the pass last sent to Google Play (an error from Play carries no product id)
 
   Future<bool> _verify(PurchaseDetails p) async {
     // "busy": the Worker is opening this same purchase from Google's own notification right now — ask again.
@@ -407,6 +420,7 @@ class Billing with WidgetsBindingObserver {
     final u = FirebaseAuth.instance.currentUser;
     if (u == null) return;
     recordIntent('google-play', _keyOf(d.id));
+    _lastProduct = d.id;
     opening.value = true;
     try {
       await _iap.buyConsumable(purchaseParam: PurchaseParam(productDetails: d, applicationUserName: u.uid), autoConsume: false);
