@@ -1,0 +1,225 @@
+{
+ "chapter_id": "quant.profit-loss",
+ "chapter": "Profit and Loss",
+ "sub": "Maths",
+ "practice": "ssc-cgl-profit-loss-questions.html",
+ "notes": "profit-loss-notes.html",
+ "concepts": [
+  {
+   "title": "CP, SP, Profit % and Loss %: Base is Always CP",
+   "lines": [
+    "Profit = SP − CP; Loss = CP − SP",
+    "Profit % = (Profit ÷ CP) × 100; Loss % = (Loss ÷ CP) × 100",
+    "Always divide by CP, never by SP, unless the question says otherwise"
+   ],
+   "example": "CP = Rs 400, SP = Rs 500 → Profit = 100, Profit % = 100/400 × 100 = 25%",
+   "q": "A shopkeeper buys a chair for Rs 800 and sells it for Rs 680. What is his loss percentage?",
+   "opts": [
+    "12%",
+    "15%",
+    "17.65%",
+    "20%"
+   ],
+   "ans": 1,
+   "why": "Loss = 800 − 680 = 120; Loss % = 120/800 × 100 = 15%"
+  },
+  {
+   "title": "Finding SP from CP and CP from SP Using Multipliers",
+   "lines": [
+    "SP = CP × (100 + Profit%)/100; for loss use (100 − Loss%)/100",
+    "CP = SP × 100/(100 + Profit%); for loss use 100/(100 − Loss%)",
+    "20% profit → × 6/5; 25% loss → × 3/4; 15% profit → × 23/20"
+   ],
+   "example": "SP = Rs 690 at 15% profit → CP = 690 × 100/115 = Rs 600",
+   "q": "By selling a watch for Rs 1,360, a man loses 15%. What is the cost price of the watch?",
+   "opts": [
+    "Rs 1,156",
+    "Rs 1,564",
+    "Rs 1,640",
+    "Rs 1,600"
+   ],
+   "ans": 3,
+   "why": "CP = 1360 × 100/85 = 1360 × 20/17 = Rs 1,600"
+  },
+  {
+   "title": "Same SP: One at x% Gain, One at x% Loss",
+   "lines": [
+    "Two items sold at the same SP, one at x% gain and the other at x% loss",
+    "The overall result is always a LOSS of (x²/100)%",
+    "Loss in Rs = Total SP × x²/(10000 − x²)"
+   ],
+   "example": "Two items at Rs 990 each, 10% gain and 10% loss → loss = 10²/100 = 1%",
+   "q": "Two cycles are sold for Rs 3,000 each, one at 20% profit and the other at 20% loss. What is the overall result?",
+   "opts": [
+    "4% loss",
+    "No profit no loss",
+    "4% gain",
+    "2% loss"
+   ],
+   "ans": 0,
+   "why": "Same SP, x% gain and x% loss → loss = x²/100 = 400/100 = 4%"
+  },
+  {
+   "title": "CP of x Articles = SP of y Articles",
+   "lines": [
+    "If CP of x articles = SP of y articles, Profit % = (x − y)/y × 100",
+    "If x < y it is a loss: Loss % = (y − x)/y × 100",
+    "Always divide by y, the number of articles sold"
+   ],
+   "example": "CP of 15 = SP of 12 → Profit % = (15 − 12)/12 × 100 = 25%",
+   "q": "The cost price of 18 pens equals the selling price of 15 pens. Find the profit percentage.",
+   "opts": [
+    "16.67%",
+    "18%",
+    "20%",
+    "25%"
+   ],
+   "ans": 2,
+   "why": "Profit % = (18 − 15)/15 × 100 = 3/15 × 100 = 20%"
+  },
+  {
+   "title": "Buy x for Rs a, Sell y for Rs b",
+   "lines": [
+    "CP of 1 article = a/x and SP of 1 article = b/y",
+    "Or take LCM of x and y articles and find total CP and total SP",
+    "Profit % = (SP − CP)/CP × 100 using per-article or LCM values"
+   ],
+   "example": "Buy 4 for Rs 3, sell 3 for Rs 4 → on 12: CP 9, SP 16, profit 7/9 = 77.78%",
+   "q": "Oranges are bought at 6 for Rs 10 and sold at 4 for Rs 8. Find the profit percentage.",
+   "opts": [
+    "25%",
+    "20%",
+    "16.67%",
+    "33.33%"
+   ],
+   "ans": 1,
+   "why": "On 12 oranges: CP = Rs 20, SP = Rs 24; profit = 4/20 × 100 = 20%"
+  },
+  {
+   "title": "Dishonest Dealer: False Weights",
+   "lines": [
+    "Dealer claims to sell at CP but gives less weight than he claims",
+    "Gain % = (True weight − False weight)/False weight × 100",
+    "Divide the error by the weight he actually gives, not the true weight"
+   ],
+   "example": "Uses 900 g for 1 kg → Gain = 100/900 × 100 = 11.11%",
+   "q": "A shopkeeper sells rice at cost price but uses a weight of 960 g instead of 1 kg. Find his gain percentage.",
+   "opts": [
+    "4%",
+    "3.85%",
+    "4.5%",
+    "4.17%"
+   ],
+   "ans": 3,
+   "why": "Gain % = 40/960 × 100 = 1/24 × 100 = 4.17% (4 1/6%)"
+  },
+  {
+   "title": "False Weight Plus Profit or Loss Together",
+   "lines": [
+    "Total multiplier = (True weight/False weight) × (100 ± price %)/100",
+    "Use + if he sells above CP (profit), − if he sells below CP (loss)",
+    "Overall gain % = (multiplier − 1) × 100"
+   ],
+   "example": "10% profit and 900 g for 1 kg → 110/100 × 1000/900 = 11/9 → 22.22% gain",
+   "q": "A dealer sells sugar at 4% loss on cost price but uses 800 g instead of 1 kg. Find his overall gain or loss percentage.",
+   "opts": [
+    "20% gain",
+    "21% gain",
+    "25% gain",
+    "16% gain"
+   ],
+   "ans": 0,
+   "why": "96/100 × 1000/800 = 0.96 × 1.25 = 1.2 → overall gain 20%"
+  },
+  {
+   "title": "Successive Selling Through a Chain: A to B to C",
+   "lines": [
+    "Each seller's SP becomes the next buyer's CP",
+    "Final price = A's CP × (1 ± r1/100) × (1 ± r2/100) × ...",
+    "Use + for profit, − for loss at each step; work backward by dividing"
+   ],
+   "example": "A buys at Rs 1,000, sells to B at 10% gain, B to C at 20% gain → C pays Rs 1,320",
+   "q": "A sells an article to B at 20% profit and B sells it to C at 25% loss. If C pays Rs 1,800, what did A pay?",
+   "opts": [
+    "Rs 1,900",
+    "Rs 2,100",
+    "Rs 2,000",
+    "Rs 1,620"
+   ],
+   "ans": 2,
+   "why": "A's CP × 6/5 × 3/4 = 1800 → A's CP × 9/10 = 1800 → A's CP = Rs 2,000"
+  },
+  {
+   "title": "Sold for Rs x more, profit becomes y%",
+   "lines": [
+    "Change in SP equals change in profit/loss % of CP. Both are measured on the same CP.",
+    "Count loss as negative: going from 10% loss to 5% gain is a change of 15%.",
+    "CP = (extra amount ÷ change in %) × 100"
+   ],
+   "example": "10% loss; sold Rs 60 more gives 5% gain → 15% of CP = 60 → CP = Rs 400",
+   "q": "An article is sold at 8% profit. Had it been sold for Rs 72 more, the profit would be 20%. Find its cost price.",
+   "opts": [
+    "Rs 500",
+    "Rs 600",
+    "Rs 720",
+    "Rs 900"
+   ],
+   "ans": 1,
+   "why": "Change = 20% − 8% = 12% of CP = 72 → CP = 72 ÷ 12 × 100 = Rs 600"
+  },
+  {
+   "title": "Profit % on SP versus profit % on CP",
+   "lines": [
+    "If profit is r% of SP, profit % on CP = r ÷ (100 − r) × 100",
+    "If profit is p% of CP, profit % on SP = p ÷ (100 + p) × 100",
+    "SP is bigger than CP, so the same profit is a smaller % of SP."
+   ],
+   "example": "Profit 20% on SP → on CP = 20 ÷ 80 × 100 = 25%",
+   "q": "A shopkeeper's profit is 25% of his cost price. What is his profit as a percentage of the selling price?",
+   "opts": [
+    "25%",
+    "18%",
+    "20%",
+    "22.5%"
+   ],
+   "ans": 2,
+   "why": "Take CP = 100, so SP = 125 and profit = 25 → 25 ÷ 125 × 100 = 20%"
+  },
+  {
+   "title": "Mixing two lots bought at different prices",
+   "lines": [
+    "Total CP = (qty1 × rate1) + (qty2 × rate2). Average cost = total CP ÷ total qty",
+    "SP per kg for p% gain = average cost × (100 + p) ÷ 100",
+    "Do not average the two rates directly unless the quantities are equal."
+   ],
+   "example": "30 kg at Rs 40 + 20 kg at Rs 50 = Rs 2200 for 50 kg → avg Rs 44/kg",
+   "q": "20 kg rice at Rs 30/kg is mixed with 30 kg at Rs 35/kg. At what price per kg should the mix be sold to gain 20%?",
+   "opts": [
+    "Rs 38.40",
+    "Rs 39",
+    "Rs 40.20",
+    "Rs 39.60"
+   ],
+   "ans": 3,
+   "why": "CP = 600 + 1050 = 1650 for 50 kg = Rs 33/kg; 33 × 1.2 = Rs 39.60"
+  },
+  {
+   "title": "Break-even and overall profit on two articles",
+   "lines": [
+    "Overall profit % = (total profit − total loss) ÷ total CP × 100. Use amounts, not % values.",
+    "Do not simply add or average the two percentages.",
+    "Break-even (no profit, no loss): the profit amount on one = the loss amount on the other."
+   ],
+   "example": "CP 400 at 10% gain (+40), CP 200 at 20% loss (−40) → no profit, no loss",
+   "q": "Two articles cost Rs 500 and Rs 300. The first is sold at 12% profit and the second at 10% loss. What is the overall result?",
+   "opts": [
+    "3.75% profit",
+    "1% profit",
+    "2% profit",
+    "3.75% loss"
+   ],
+   "ans": 0,
+   "why": "Profit 60 − loss 30 = Rs 30 on total CP 800 → 30 ÷ 800 × 100 = 3.75% profit"
+  }
+ ]
+}
