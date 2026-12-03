@@ -83,7 +83,10 @@ class Billing with WidgetsBindingObserver {
 
   /// Ask Google Play again for purchases it has confirmed (the "Check now" button, and on returning to the app).
   void recheck() {
-    _iap.restorePurchases().catchError((_) {});
+    _restoring = true;
+    _iap.restorePurchases().catchError((_) {
+      _restoring = false;
+    });
     // the server may have opened the pass already (Google told it directly); then Play has nothing left to restore
     _tellNewOrders();
   }
@@ -138,7 +141,12 @@ class Billing with WidgetsBindingObserver {
     _sub ??= _iap.purchaseStream.listen(_onPurchases, onError: (_) {});
     // purchases paid for but not yet opened (app closed mid-way, slow payment)
     _iap.isAvailable().then((ok) {
-      if (ok) _iap.restorePurchases().catchError((_) {});
+      if (ok) {
+        _restoring = true;
+        _iap.restorePurchases().catchError((_) {
+          _restoring = false;
+        });
+      }
     }).catchError((_) {});
     _tellNewOrders();
   }
@@ -158,15 +166,17 @@ class Billing with WidgetsBindingObserver {
     } catch (_) {}
   }
 
-  Future<void> _tellNewOrders() async {
+  /// True when a new order was announced ("Payment successful").
+  Future<bool> _tellNewOrders() async {
     if (_telling) {
       _tellAgain = true;
-      return;
+      return false;
     }
+    var announced = false;
     _telling = true;
     try {
       final u = FirebaseAuth.instance.currentUser;
-      if (u == null) return;
+      if (u == null) return false;
       final p = await SharedPreferences.getInstance();
       final key = 'play_orders_told.${u.uid}';
       final first = !p.containsKey(key); // first run of this version: nothing old is announced
@@ -190,6 +200,8 @@ class Billing with WidgetsBindingObserver {
         waiting.value = null;
         onGranted?.call();
         unlocked.value = name;
+        announced = true;
+        _lastTold = DateTime.now();
       }
     } catch (_) {
     } finally {
@@ -199,9 +211,37 @@ class Billing with WidgetsBindingObserver {
         _tellNewOrders();
       }
     }
+    return announced;
+  }
+
+  // TSSC-PAYSTEPS-V2 (2026-12-03): a payment that was pending and that the bank then declined simply disappears
+  // from Google Play (no update arrives), so the "waiting" card stayed up for ever. A re-check (restorePurchases)
+  // lists every purchase Play still holds, pending ones included: a waited-for pass missing from that list is no
+  // longer pending. Either the server opened it (Google told it directly: "Payment successful") or it was cancelled.
+  bool _restoring = false;
+  DateTime? _lastTold;
+  Future<void> _afterRestore(Set<String> listed) async {
+    final gone = _waitIds.where((id) => !listed.contains(id)).toList();
+    if (gone.isEmpty) return;
+    for (final id in gone) {
+      _stopWaiting(id);
+    }
+    // another check may be announcing this order right now: wait for it, then look again
+    while (_telling) {
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    }
+    if (await _tellNewOrders()) return;
+    final lt = _lastTold;
+    if (lt != null && DateTime.now().difference(lt) < const Duration(minutes: 2)) return;
+    onMessage?.call('Your pending payment was not completed by the bank, so Google Play cancelled it. You have not been charged.');
+    for (final id in gone) {
+      recordIntent('failed', _keyOf(id), {'failedAt': 'pending-cancelled', 'lastError': 'pending payment not completed'});
+    }
   }
 
   Future<void> _onPurchases(List<PurchaseDetails> list) async {
+    final fromRestore = _restoring && list.every((p) => p.status == PurchaseStatus.restored);
+    if (fromRestore) _restoring = false;
     for (final p in list) {
       if (p.status == PurchaseStatus.pending) {
         _waitIds.add(p.productID);
@@ -282,6 +322,7 @@ class Billing with WidgetsBindingObserver {
         } catch (_) {}
       }
     }
+    if (fromRestore) await _afterRestore({for (final p in list) p.productID});
   }
 
   String _lastError = '';
