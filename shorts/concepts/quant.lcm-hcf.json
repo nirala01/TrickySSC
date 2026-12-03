@@ -1,0 +1,186 @@
+{
+ "chapter_id": "quant.lcm-hcf",
+ "chapter": "LCM and HCF",
+ "sub": "Maths",
+ "practice": "ssc-cgl-lcm-hcf-questions.html",
+ "notes": "lcm-hcf-notes.html",
+ "concepts": [
+  {
+   "title": "HCF by Prime Factorisation and Division",
+   "lines": [
+    "Prime factorisation: HCF = product of common primes, each with its lowest power.",
+    "Division: divide larger by smaller, then divisor by remainder, till remainder is 0.",
+    "The last divisor (when the remainder becomes 0) is the HCF."
+   ],
+   "example": "HCF(36, 48): 36 = 2²×3², 48 = 2^4×3 → 2²×3 = 12",
+   "q": "Using the division method, find the HCF of 391 and 667.",
+   "opts": [
+    "17",
+    "23",
+    "29",
+    "13"
+   ],
+   "ans": 1,
+   "why": "667÷391 r 276; 391÷276 r 115; 276÷115 r 46; 115÷46 r 23; 46÷23 r 0 → 23"
+  },
+  {
+   "title": "LCM by Prime Factorisation",
+   "lines": [
+    "Write each number as a product of primes.",
+    "LCM = product of all primes that appear, each taken with its highest power.",
+    "LCM is always a multiple of every given number."
+   ],
+   "example": "LCM(12, 18): 12 = 2²×3, 18 = 2×3² → 2²×3² = 36",
+   "q": "What is the LCM of 24, 36 and 40?",
+   "opts": [
+    "120",
+    "240",
+    "360",
+    "720"
+   ],
+   "ans": 2,
+   "why": "24 = 2³×3, 36 = 2²×3², 40 = 2³×5 → 2³×3²×5 = 360"
+  },
+  {
+   "title": "LCM × HCF = Product of Two Numbers",
+   "lines": [
+    "For any two numbers: LCM × HCF = first number × second number.",
+    "So unknown number = (LCM × HCF) ÷ known number.",
+    "Works only for two numbers, not for three or more."
+   ],
+   "example": "12 and 18: LCM 36, HCF 6 → 36 × 6 = 216 = 12 × 18",
+   "q": "HCF of two numbers is 12 and their LCM is 336. If one number is 48, find the other.",
+   "opts": [
+    "84",
+    "72",
+    "96",
+    "112"
+   ],
+   "ans": 0,
+   "why": "Other = (12 × 336) ÷ 48 = 4032 ÷ 48 = 84"
+  },
+  {
+   "title": "LCM and HCF of Fractions",
+   "lines": [
+    "HCF of fractions = HCF of numerators ÷ LCM of denominators.",
+    "LCM of fractions = LCM of numerators ÷ HCF of denominators.",
+    "Write every fraction in its lowest terms first."
+   ],
+   "example": "LCM of 2/3 and 4/9 = LCM(2, 4) ÷ HCF(3, 9) = 4/3",
+   "q": "What is the HCF of 2/3, 8/9 and 10/27?",
+   "opts": [
+    "2/3",
+    "40/3",
+    "1/27",
+    "2/27"
+   ],
+   "ans": 3,
+   "why": "HCF(2, 8, 10) = 2 and LCM(3, 9, 27) = 27 → HCF = 2/27"
+  },
+  {
+   "title": "Greatest Number Leaving Same Remainder",
+   "lines": [
+    "If N leaves the same remainder with a, b, c, then N divides all their differences.",
+    "Required greatest number = HCF of (b − a), (c − b) and (c − a)."
+   ],
+   "example": "62, 132, 237 → differences 70, 105, 175 → HCF = 35",
+   "q": "Find the greatest number that divides 43, 91 and 183 leaving the same remainder in each case.",
+   "opts": [
+    "8",
+    "2",
+    "4",
+    "12"
+   ],
+   "ans": 2,
+   "why": "Differences: 91−43 = 48, 183−91 = 92, 183−43 = 140 → HCF = 4"
+  },
+  {
+   "title": "Least Number Leaving Same Remainder",
+   "lines": [
+    "Least number leaving the same remainder r with each divisor = LCM of divisors + r.",
+    "Other such numbers: 2 × LCM + r, 3 × LCM + r, and so on."
+   ],
+   "example": "Remainder 3 with 4, 6, 9: LCM = 36 → 36 + 3 = 39",
+   "q": "Find the least number which when divided by 12, 15 and 20 leaves remainder 7 in each case.",
+   "opts": [
+    "57",
+    "67",
+    "127",
+    "187"
+   ],
+   "ans": 1,
+   "why": "LCM(12, 15, 20) = 60 → 60 + 7 = 67"
+  },
+  {
+   "title": "Least Number: Different Remainders (Common Gap)",
+   "lines": [
+    "Check if divisor − remainder is the same for every divisor; call it d.",
+    "Then least number = LCM of divisors − d."
+   ],
+   "example": "÷4, 5, 6 leave 3, 4, 5: d = 1, LCM = 60 → 60 − 1 = 59",
+   "q": "Find the least number which when divided by 6, 9 and 15 leaves remainders 4, 7 and 13 respectively.",
+   "opts": [
+    "92",
+    "86",
+    "90",
+    "88"
+   ],
+   "ans": 3,
+   "why": "6−4 = 9−7 = 15−13 = 2; LCM(6, 9, 15) = 90 → 90 − 2 = 88"
+  },
+  {
+   "title": "Numbers from Their Ratio and LCM or HCF",
+   "lines": [
+    "If numbers are in ratio a : b (lowest terms), take them as ax and bx; then HCF = x.",
+    "LCM = a × b × x, so x = LCM ÷ (a × b).",
+    "If HCF is given, the numbers are simply a × HCF and b × HCF."
+   ],
+   "example": "Ratio 3 : 4, LCM 84 → x = 84 ÷ 12 = 7 → numbers 21 and 28",
+   "q": "Two numbers are in the ratio 5 : 7 and their LCM is 420. What is their sum?",
+   "opts": [
+    "144",
+    "120",
+    "168",
+    "132"
+   ],
+   "ans": 0,
+   "why": "x = 420 ÷ (5 × 7) = 12 → numbers 60 and 84 → sum = 144"
+  },
+  {
+   "title": "Bells and traffic lights: meeting-again problems",
+   "lines": [
+    "Events repeating at different intervals happen together again after the LCM of the intervals.",
+    "Times together in period T, counting the start = whole part of (T ÷ LCM) + 1.",
+    "Convert all intervals to the same unit (seconds or minutes) before taking the LCM."
+   ],
+   "example": "Bells every 6, 8, 12 min ring together at 9:00; LCM = 24 → next together at 9:24",
+   "q": "Three traffic lights change every 48 s, 72 s and 108 s. If they change together at 8:20:00 AM, when will they next change together?",
+   "opts": [
+    "8:24:48 AM",
+    "8:28:12 AM",
+    "8:27:12 AM",
+    "8:26:12 AM"
+   ],
+   "ans": 2,
+   "why": "LCM(48, 72, 108) = 432 s = 7 min 12 s; 8:20:00 + 7:12 = 8:27:12 AM"
+  },
+  {
+   "title": "Largest tile and equal-size measuring problems",
+   "lines": [
+    "Largest equal piece, tile or measure that fits all lengths exactly = HCF of the lengths.",
+    "Square tiles on a floor: side = HCF(length, breadth); number of tiles = floor area ÷ side².",
+    "Convert all lengths to the same unit (e.g. cm) before finding the HCF."
+   ],
+   "example": "Rods 84, 98, 126 cm: longest equal piece = HCF = 14 cm, pieces = 6+7+9 = 22",
+   "q": "A room 6 m 24 cm long and 4 m 32 cm wide is paved with equal square tiles. Find the least number of tiles needed.",
+   "opts": [
+    "108",
+    "117",
+    "126",
+    "143"
+   ],
+   "ans": 1,
+   "why": "Side = HCF(624, 432) = 48 cm; tiles = (624÷48) × (432÷48) = 13 × 9 = 117"
+  }
+ ]
+}
