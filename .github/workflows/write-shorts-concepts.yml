@@ -1,0 +1,57 @@
+name: Write Shorts concepts
+
+# TSSC-SHORTS-WRITER
+# Writes the YouTube Shorts course (shorts/syllabus.json, about 1,066 concepts) with the Claude API,
+# one chapter at a time, checks every answer with a second blind Claude pass, and pushes each
+# finished chapter to shorts/concepts/. Stops by itself before the budget cap (SHORTS_BUDGET_USD).
+#
+# Runs on its own: when this file or the writer changes, and every 3 hours until all chapters exist
+# (a run with nothing left to write exits in seconds and costs nothing).
+# Needs the repo secret ANTHROPIC_API_KEY.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'shorts/write_concepts.py'
+      - 'shorts/syllabus.json'
+      - '.github/workflows/write-shorts-concepts.yml'
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      max_chapters:
+        description: 'Chapters to write in this run'
+        required: false
+        default: '25'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: write-shorts-concepts
+  cancel-in-progress: false
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install font checker
+        run: pip install --quiet fonttools
+
+      - name: Write chapters
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SHORTS_BUDGET_USD: '90'
+          MAX_CHAPTERS: ${{ github.event.inputs.max_chapters || '25' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python shorts/write_concepts.py --commit --max-chapters "$MAX_CHAPTERS"

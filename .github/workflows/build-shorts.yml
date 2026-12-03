@@ -1,0 +1,67 @@
+name: Build YouTube Shorts
+
+# TSSC-SHORTS-V1
+# Renders TrickySSC YouTube Shorts from shorts/queue.json with shorts/make_shorts.py.
+# Each Short = <id>.mp4 + <id>.txt (title, description with tracked links, tags).
+# Download them from the run's "shorts" artifact and schedule them in YouTube Studio.
+#
+# Run workflow -> leave "ids" blank to render every item not marked "done",
+# or give ids like 015,016. "limit" renders only the first N of those.
+
+on:
+  workflow_dispatch:
+    inputs:
+      chapter:
+        description: 'Concept chapter to render, e.g. quant.number-system (blank = old queue.json)'
+        required: false
+        default: ''
+      ids:
+        description: 'Short ids, e.g. 015,016 or 01,02 for a chapter (blank = all)'
+        required: false
+        default: ''
+      limit:
+        description: 'Render at most this many (0 = no limit)'
+        required: false
+        default: '0'
+
+concurrency:
+  group: build-shorts
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install ffmpeg and Python packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install --quiet pillow numpy
+
+      - name: Render Shorts
+        env:
+          CHAPTER: ${{ github.event.inputs.chapter }}
+          IDS: ${{ github.event.inputs.ids }}
+          LIMIT: ${{ github.event.inputs.limit }}
+        run: |
+          args=""
+          [ -n "$CHAPTER" ] && args="$args --chapter $CHAPTER"
+          [ -n "$IDS" ] && args="$args --ids $IDS"
+          [ -n "$LIMIT" ] && [ "$LIMIT" != "0" ] && args="$args --limit $LIMIT"
+          python shorts/make_shorts.py $args --out shorts/out
+          ls -la shorts/out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shorts
+          path: shorts/out/
+          retention-days: 30
