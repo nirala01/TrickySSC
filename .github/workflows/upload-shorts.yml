@@ -11,7 +11,11 @@ name: Upload YouTube Shorts
 
 on:
   schedule:
-    - cron: '0 1 * * *'
+    - cron: '0 1 * * *'      # 6:30 AM IST: render + schedule today's 4 Shorts
+    - cron: '45 2 * * *'     # 8:15 AM IST: share the 8:05 Short on Telegram
+    - cron: '45 6 * * *'     # 12:15 PM IST
+    - cron: '45 10 * * *'    # 4:15 PM IST
+    - cron: '45 14 * * *'    # 8:15 PM IST
   workflow_dispatch:
     inputs:
       mode:
@@ -44,6 +48,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install ffmpeg and Python packages
+        if: github.event.schedule == '' || github.event.schedule == '0 1 * * *'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
@@ -54,15 +59,24 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CRON: ${{ github.event.schedule }}
           MODE: ${{ github.event.inputs.mode || 'daily' }}
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
             grep -qi daily shorts/upload-test-request.txt && MODE=daily || MODE=test
           fi
+          if [ -n "$CRON" ] && [ "$CRON" != "0 1 * * *" ]; then MODE=telegram; fi
+          grep -qi telegram shorts/upload-test-request.txt && [ "${{ github.event_name }}" = "push" ] && MODE=telegram
+          echo "Mode: $MODE"
           if [ "$MODE" = "test" ]; then
             python shorts/upload_daily.py --test
+          elif [ "$MODE" = "telegram" ]; then
+            python shorts/upload_daily.py --telegram
           else
             python shorts/upload_daily.py
+            python shorts/upload_daily.py --telegram
           fi
 
       - name: Save progress

@@ -168,10 +168,57 @@ def playlist_for(tok, state, ch, title):
     return res["id"]
 
 
+def telegram():
+    """Share each Short on the Telegram channel once it has gone public (TSSC-SHORTS-TG)."""
+    import html
+    tok_, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if not tok_ or not chat:
+        raise SystemExit("TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID secrets are missing.")
+    state = load(STATE, {"posted": {}, "playlists": {}})
+    syl = load(os.path.join(HERE, "syllabus.json"), {})
+    chap = {c["id"]: (s["name"], c) for s in syl["subjects"] for c in s["chapters"]}
+    now = dt.datetime.now(dt.timezone.utc)
+    sent = 0
+    for vid, v in sorted(state["posted"].items(), key=lambda kv: kv[1]["publish"]):
+        if v.get("telegram") or dt.datetime.fromisoformat(v["publish"]) > now:
+            continue
+        subject, ch = chap.get(vid.rsplit("-", 1)[0], ("SSC", {"name": "", "practice": ""}))
+        title = v["title"].replace(" #shorts", "").split(" | ")[0]
+        concept = title.split(": ", 1)[1] if ": " in title else title
+        n = int(vid.rsplit("-", 1)[1])
+        cfile = os.path.join(HERE, "concepts", vid.rsplit("-", 1)[0] + ".json")
+        of = len(load(cfile, {}).get("concepts", [])) or "?"
+        e = html.escape
+        text = (f"🎬 <b>{e(subject)} Concept · {e(ch['name'])} {n}/{of}</b>\n"
+                f"{e(concept)}\n\n"
+                f"▶️ Watch (40 sec): https://youtube.com/shorts/{v['video']}\n"
+                + (f"📝 Practise {e(ch['name'])} free: https://trickyssc.com/{ch['practice']}?utm_source=telegram\n"
+                   if ch.get("practice") else "")
+                + (f"📚 Full chapter playlist: https://www.youtube.com/playlist?list={v['playlist']}\n"
+                   if str(v.get("playlist", "")).startswith("PL") else "")
+                + "\nNew concept every day in Quant, Reasoning, English and GK. Subscribe: https://youtube.com/@trickysscofficial")
+        data = json.dumps({"chat_id": chat, "text": text, "parse_mode": "HTML"}).encode()
+        req = urllib.request.Request(f"https://api.telegram.org/bot{tok_}/sendMessage", data=data,
+                                     headers={"Content-Type": "application/json"})
+        try:
+            urllib.request.urlopen(req, timeout=60).read()
+        except urllib.error.HTTPError as err:
+            raise SystemExit(f"Telegram error {err.code}: {err.read().decode(errors='replace')[:300]}")
+        v["telegram"] = now.isoformat()
+        save(state)
+        sent += 1
+        print(f"Telegram: shared {vid} (https://youtube.com/shorts/{v['video']})")
+    if not sent:
+        print("Telegram: nothing new to share yet.")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--telegram", action="store_true", help="share Shorts that have gone public on Telegram")
     a = ap.parse_args()
+    if a.telegram:
+        return telegram()
     for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
         if not os.environ.get(k):
             raise SystemExit(f"Secret {k} is missing: add it in repo Settings → Secrets and variables → Actions.")
