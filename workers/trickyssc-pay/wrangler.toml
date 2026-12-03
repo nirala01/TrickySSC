@@ -1,0 +1,8 @@
+# trickyssc-pay — Razorpay payments and admin Grant / Revoke for trickyssc.com.
+# Deployed by .github/workflows/deploy-pay-worker.yml. Its secrets (Razorpay keys, Firebase service
+# account, webhook secret) live in Cloudflare only and are never changed by a deploy.
+name = "trickyssc-pay"
+main = "worker.js"
+compatibility_date = "2024-09-23"
+workers_dev = true
+keep_vars = true
