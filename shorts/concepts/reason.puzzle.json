@@ -1,0 +1,99 @@
+{
+ "chapter_id": "reason.puzzle",
+ "chapter": "Puzzles",
+ "sub": "Reasoning",
+ "practice": "ssc-cgl-puzzle-questions.html",
+ "notes": null,
+ "concepts": [
+  {
+   "title": "Table method for person–city–profession puzzles",
+   "lines": [
+    "Draw a grid: persons as rows, cities and professions as columns.",
+    "Put Y where a clue confirms a match and × where a clue rules it out.",
+    "When a row or column has only one empty box left, that box must be Y."
+   ],
+   "example": "A, B, C live in Delhi, Pune, Goa. A not Delhi, B in Goa → A Pune, C Delhi",
+   "q": "P, Q, R are a doctor, teacher and lawyer. P is neither doctor nor lawyer. Q is not a lawyer. Who is the lawyer?",
+   "opts": [
+    "P",
+    "Q",
+    "R",
+    "Cannot be determined"
+   ],
+   "ans": 2,
+   "why": "P must be the teacher. Q is not a lawyer, so Q is the doctor. That leaves R as the lawyer."
+  },
+  {
+   "title": "Floor-based puzzles",
+   "lines": [
+    "Number floors from the bottom: the lowest is floor 1, unless a ground floor is stated.",
+    "'Above' means any higher floor. 'Immediately above' means the very next floor.",
+    "Place fixed clues (exact floor) first, then place the relative clues."
+   ],
+   "example": "5 floors. A is on floor 3, B immediately above A → B is on floor 4.",
+   "q": "In a 5-floor building (floor 1 at bottom), X is on floor 2, Y is two floors above X, Z is just below Y. Z's floor?",
+   "opts": [
+    "Floor 3",
+    "Floor 4",
+    "Floor 1",
+    "Floor 5"
+   ],
+   "ans": 0,
+   "why": "Y is on floor 2 + 2 = 4. Z is immediately below Y, so Z is on floor 3."
+  },
+  {
+   "title": "Day and month scheduling puzzles",
+   "lines": [
+    "List days Mon to Sun (or months Jan to Dec) in order as fixed slots.",
+    "'Before/after' means any earlier/later slot. 'Just before/after' means the next slot.",
+    "Count gaps carefully: 2 days between Mon and Thu means Tue and Wed."
+   ],
+   "example": "A's meeting is on Wed. B's is two days after A → B's is on Fri.",
+   "q": "Six people have meetings Mon to Sat, one each day. P is on Thu. Q is two days before P. R is just after Q. R's day?",
+   "opts": [
+    "Monday",
+    "Tuesday",
+    "Friday",
+    "Wednesday"
+   ],
+   "ans": 3,
+   "why": "Two days before Thu is Tue, so Q is on Tue. The day just after Tue is Wed, so R is on Wed."
+  },
+  {
+   "title": "Comparison puzzles: taller, older, heavier",
+   "lines": [
+    "Write each clue with > or <: 'A is taller than B' becomes A > B.",
+    "Join the clues into a chain: A > B and B > C give A > B > C, so A is the tallest.",
+    "If two people are never compared, their order cannot be determined."
+   ],
+   "example": "P > Q, R < Q, S > P → S > P > Q > R, so S is the tallest.",
+   "q": "A is heavier than B. C is lighter than B. D is heavier than A. Who is the second lightest?",
+   "opts": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "ans": 1,
+   "why": "The order is D > A > B > C. C is the lightest, so B is the second lightest."
+  },
+  {
+   "title": "Using negative clues to eliminate",
+   "lines": [
+    "A 'not' clue removes one option: mark × in that box of the grid.",
+    "When all but one option are crossed out for a person, the last one is the answer.",
+    "Use negative clues to fill the gaps left after placing the positive clues."
+   ],
+   "example": "Ravi likes tea, coffee or milk. Not tea, not milk → Ravi likes coffee.",
+   "q": "M, N, O each like one of red, blue, green. M doesn't like red or blue. N doesn't like red. What colour does O like?",
+   "opts": [
+    "Blue",
+    "Green",
+    "Red",
+    "Cannot be determined"
+   ],
+   "ans": 2,
+   "why": "M must like green. N can't like red, so N likes blue. That leaves red for O."
+  }
+ ]
+}
