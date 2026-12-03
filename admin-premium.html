@@ -60,6 +60,7 @@ font-family:'Rajdhani',sans-serif;letter-spacing:.02em;white-space:nowrap;}
 .p-stage{background:#F1F5F9;color:#475569;}
 .p-fail{background:#FEE2E2;color:#B91C1C;}   /* TSSC-INTENT-V2 */
 .p-app{background:#DCFCE7;color:#166534;}     /* TSSC-PLAYPAY-V1 */
+.p-refund{background:#FEE2E2;color:#991B1B;font-weight:800;}     /* TSSC-PLAYREFUND-V1 */
 /* TSSC-FOLLOWUP-V1 */
 .fu{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.35rem;}
 .act.wa{border-color:#BBF7D0;color:#15803D;} .act.wa:hover{border-color:#22C55E;color:#166534;}
@@ -417,6 +418,7 @@ function payRow(p) {
     status: p.status || 'created',
     mode: p.mode || 'live',
     paymentId: p.paymentId || '',
+    refunded: p.refunded === true, refundedAt: ts(p.refundedAt), refundNote: p.refundNote || '',   /* TSSC-PLAYREFUND-V1: flagged by the trickyssc-play Worker; the pass is NOT closed automatically */
     gateway: p.gateway || 'razorpay',                    /* TSSC-PLAYPAY-V1: google-play = bought in the Android app */
     /* Login method: a Google account carries an email on the payment doc;
        a mobile-OTP account has none, so the mobile is the only identifier. */
@@ -693,7 +695,8 @@ function render() {
     <div class="stat orange"><div class="k">Started, not paid</div><div class="v">${abandoned.length}</div></div>
     <div class="stat orange"><div class="k">Students who never paid</div><div class="v">${unpaidPeople.size}</div></div>
     <div class="stat"><div class="k">Test payments</div><div class="v">${paid.length - live.length}</div></div>
-    <div class="stat green"><div class="k">Paid in app (Play)</div><div class="v">${live.filter(r => r.gateway === 'google-play').length}</div></div>`;
+    <div class="stat green"><div class="k">Paid in app (Play)</div><div class="v">${live.filter(r => r.gateway === 'google-play').length}</div></div>${live.some(r => r.refunded) ? `
+    <div class="stat"><div class="k">Refunded on Play (check pass)</div><div class="v" style="color:#B91C1C">${live.filter(r => r.refunded).length}</div></div>` : ''}`;
 
   $('empty').hidden = rows.length > 0;
   if (!rows.length) {
@@ -734,6 +737,7 @@ function render() {
       <td data-l="Amount" class="mono">₹${r.amount}</td>
       <td data-l="Status">
         <span class="pill p-${r.status === 'paid' ? 'paid' : 'created'}">${esc(r.status)}</span>
+        ${r.refunded ? '<span class="pill p-refund" title="Google Play refunded this order' + (r.refundedAt ? ' on ' + esc(fmt(r.refundedAt)) : '') + '. The pass is still open — press Revoke in Actions to close it.">⚠ ' + esc(r.refundNote || 'refunded on Google Play') + (r.courseActive ? ' · pass still open' : '') + '</span>' : ''}   <!-- TSSC-PLAYREFUND-V1 -->
         ${r.mode === 'test' ? '<span class="pill p-test">test mode</span>' : ''}   <!-- TSSC-ADMINKEYS-V1: "live" was Razorpay mode, not access -->
         ${r.status !== 'paid' ? whyUnpaid(r, paidUidCourse) : ''}   <!-- TSSC-WHYUNPAID-V1 -->
       </td>
