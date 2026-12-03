@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>App and website sync audit - TrickySSC admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#F4F6FA;color:#0F172A;line-height:1.45}
+.wrap{max-width:1100px;margin:0 auto;padding:1rem}
+h1{font-size:1.3rem;margin:.2rem 0 .1rem}
+.sub{color:#64748B;font-size:.9rem;margin-bottom:1rem}
+.bar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:.55rem .95rem;background:#FF6B00;color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:#0F172A;border:1px solid #CBD5E1}
+button:disabled{opacity:.5;cursor:default}
+.msg{font-size:.9rem;color:#475569}.msg.err{color:#B91C1C;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem;margin-bottom:1rem}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:.7rem .8rem}
+.card .k{font-size:.72rem;color:#64748B;text-transform:uppercase;letter-spacing:.3px;font-weight:700}
+.card .v{font-size:1.4rem;font-weight:800}
+.sec{background:#fff;border:1px solid #E2E8F0;border-radius:12px;margin-bottom:.8rem;overflow:hidden}
+.sec>summary{cursor:pointer;padding:.75rem .9rem;font-weight:700;display:flex;gap:.6rem;align-items:center;list-style:none}
+.sec>summary::-webkit-details-marker{display:none}
+.tag{flex:none;min-width:2.2rem;text-align:center;border-radius:100px;padding:.1rem .55rem;font-size:.8rem;font-weight:800}
+.t-ok{background:#DCFCE7;color:#15803D}.t-bad{background:#FEE2E2;color:#B91C1C}.t-warn{background:#FEF3C7;color:#92400E}.t-info{background:#E0F2FE;color:#075985}
+.why{padding:0 .9rem .6rem;color:#475569;font-size:.88rem}
+.tw{overflow-x:auto;padding:0 .9rem .9rem}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid #EEF2F7;vertical-align:top}
+th{font-size:.7rem;text-transform:uppercase;color:#64748B;letter-spacing:.3px}
+td.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;word-break:break-all}
+#gate{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:1.2rem;max-width:420px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>App and website sync audit</h1>
+  <div class="sub">Reads the live price list, the app course list, every order and every pass, and lists what does not match. It only reads &mdash; nothing is changed from this page. Fix a student from <a href="admin-premium.html">admin premium</a> (Grant / Revoke).</div>
+
+  <div id="gate">
+    <p style="margin-top:0">Sign in with the admin Google account.</p>
+    <button id="signin">Sign in with Google</button>
+    <div id="gateMsg" class="msg" style="margin-top:.6rem"></div>
+  </div>
+
+  <div id="app" hidden>
+    <div class="bar">
+      <button id="run">Run the audit</button>
+      <button id="copy" class="ghost" disabled>Copy the report</button>
+      <button id="signout" class="ghost">Sign out</button>
+      <span id="who" class="msg"></span>
+    </div>
+    <div id="msg" class="msg"></div>
+    <div id="cards" class="cards"></div>
+    <div id="out"></div>
+  </div>
+</div>
+
+<script src="https://trickyssc.com/tssc-pricing.js"></script>
+<script type="module">
+/* TSSC-SYNCAUDIT-V1 (2026-12-03) — one page that checks the app and the website against each other:
+   course lists, prices, passes, Full Access, validity, orders and refunds. Read-only. */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signOut }
+  from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const app = initializeApp({
+  apiKey:"AIzaSyC4kjEYEZ6Zit9su9V5xpUhMd7vLhE90zA",
+  authDomain:"trickyssc-17bb3.firebaseapp.com",
+  projectId:"trickyssc-17bb3",
+  storageBucket:"trickyssc-17bb3.firebasestorage.app",
+  messagingSenderId:"450627057220",
+  appId:"1:450627057220:web:366267bf437d94f20c6e11"
+});
+const auth = getAuth(app), db = getFirestore(app);
+const ADMINS = ['nirala01@gmail.com','ashish@trickyssc.com'];
+const isAdmin = e => !!e && (ADMINS.includes(e) || /@trickyssc\.com$/.test(e));
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DAY = 86400000, YEAR = 365 * DAY, FOREVER = 8640000000000000;
+const ts = v => {
+  if (!v) return 0;
+  if (typeof v === 'string') return Date.parse(v) || 0;
+  if (typeof v === 'number') return v < 1e12 ? v * 1000 : v;
+  if (v.toDate) { try { return v.toDate().getTime(); } catch (e) { return 0; } }
+  if (v.seconds) return v.seconds * 1000;
+  return 0;
+};
+const fmtD = t => !t ? '-' : t >= FOREVER ? 'no end date' : new Date(t).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric', timeZone:'Asia/Kolkata' });
+/* till when a pass runs: 0 = not open, FOREVER = open with no end date */
+const liveTill = g => { if (!g || g.active !== true) return 0; const t = ts(g.expiresAt); return t ? (t > Date.now() ? t : 0) : FOREVER; };
+
+$('signin').onclick = async () => {
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch (e) { $('gateMsg').className = 'msg err'; $('gateMsg').textContent = e.message; }
+};
+$('signout').onclick = () => signOut(auth);
+onAuthStateChanged(auth, async user => {
+  if (!user) { $('gate').hidden = false; $('app').hidden = true; return; }
+  if (!isAdmin(user.email)) {
+    $('gateMsg').className = 'msg err'; $('gateMsg').textContent = user.email + ' is not an admin account.';
+    await signOut(auth); return;
+  }
+  $('gate').hidden = true; $('app').hidden = false; $('who').textContent = user.email;
+});
+
+let REPORT = '';
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(REPORT); $('msg').textContent = 'Report copied. Paste it in the chat.'; }
+  catch (e) { $('msg').textContent = 'Could not copy. Select the page text and copy it.'; }
+};
+
+$('run').onclick = async () => {
+  $('run').disabled = true; $('copy').disabled = true;
+  $('msg').className = 'msg'; $('msg').textContent = 'Reading the price list, the app course list, orders and passes…';
+  $('cards').innerHTML = ''; $('out').innerHTML = '';
+  try { await run(); $('msg').textContent = 'Done. ' + new Date().toLocaleString('en-IN', { timeZone:'Asia/Kolkata' }) + ' IST'; $('copy').disabled = false; }
+  catch (e) { console.error(e); $('msg').className = 'msg err'; $('msg').textContent = 'Could not finish: ' + e.message; }
+  $('run').disabled = false;
+};
+
+async function run() {
+  const [cat, catalog, paySnap, entSnap] = await Promise.all([
+    window.TSSC_PRICING.load(true),
+    fetch('https://trickyssc.com/flutter_app/catalog.json?t=' + Date.now()).then(r => r.json()),
+    getDocs(collection(db, 'payments')),
+    getDocs(collection(db, 'entitlements'))
+  ]);
+  if (cat.fallback) throw new Error('the price list (config/pricing) could not be read');
+
+  const SERIES = (window.TSSC_SERIES_ALL || []).slice();
+  const NAMES = window.TSSC_SERIES_NAMES || {};
+  const exams = (catalog.exams || []).filter(e => e && e.live !== false);
+  const products = cat.products || [];
+  const prod = id => products.find(p => p.id === id) || null;
+  const isUp = p => /^p-upgrade-/.test(p.id);
+  const seriesOf = p => (p.grants || []).filter(k => SERIES.includes(k));
+  const sections = [];
+  const add = (level, title, why, head, rows) => sections.push({ level, title, why, head, rows });
+
+  /* ---------- A. course lists and prices ---------- */
+  const a1 = [];
+  exams.forEach(e => { if (!SERIES.includes(e.pass)) a1.push([e.name, e.pass, 'In the app course list (catalog.json) but not in the website list (tssc-pricing.js TSSC_SERIES_ALL)']); });
+  SERIES.forEach(k => { if (!exams.some(e => e.pass === k)) a1.push([NAMES[k] || k, k, 'In the website list but not in the app course list (catalog.json)']); });
+  SERIES.forEach(k => {
+    const p = prod('p-' + k);
+    if (!p) a1.push([NAMES[k] || k, k, 'No product p-' + k + ' in admin pricing: the single pass cannot be bought']);
+    else if (p.live === false) a1.push([NAMES[k] || k, k, 'Product p-' + k + ' is not Live in admin pricing']);
+    else if (!(p.grants || []).includes(k)) a1.push([NAMES[k] || k, k, 'Product p-' + k + ' does not grant ' + k]);
+  });
+  products.forEach(p => (p.grants || []).forEach(k => {
+    if (!SERIES.includes(k) && k !== 'all-mocks' && !/dashboard|chapter/.test(k) && !(cat.entitlements || {})[k])
+      a1.push([p.label || p.id, k, 'Product ' + p.id + ' grants a key that no course uses']);
+  }));
+  add(a1.length ? 'bad' : 'ok', 'Course lists: app, website and price list', 'Every course must be in all three: the app course list, the website list and admin pricing.', ['Course', 'Key', 'Problem'], a1);
+
+  const a2 = [];
+  const full = prod('p-all-mocks'), u1 = prod('p-upgrade-all-1'), u2 = prod('p-upgrade-all-2'), u3 = prod('p-upgrade-all-3');
+  if (!full || full.live === false) a2.push(['p-all-mocks', '', 'Full Access product is missing or not Live']);
+  else if (!(full.grants || []).includes('all-mocks')) a2.push(['p-all-mocks', 'Rs ' + full.price, 'Does not grant the all-mocks key: courses added later will stay locked for its buyers']);
+  [[u1, 'p-upgrade-all-1', 'holds 1 course'], [u2, 'p-upgrade-all-2', 'holds 2 or more courses']].forEach(([p, id, who]) => {
+    if (!p || p.live === false) a2.push([id, '', 'Upgrade product is missing or not Live: a student who ' + who + ' is offered no upgrade on the website, and none in the app']);
+    else {
+      if (!(p.grants || []).includes('all-mocks')) a2.push([id, 'Rs ' + p.price, 'Does not grant the all-mocks key']);
+      if (p.price !== 49 && p.price !== 20) a2.push([id, 'Rs ' + p.price, 'The app can only sell an upgrade at Rs 49 or Rs 20 (Play products upgrade_full_49 / upgrade_full_20). At this price the app shows no upgrade; the website still sells it']);
+    }
+  });
+  if (u3 && u3.live !== false) a2.push(['p-upgrade-all-3', 'Rs ' + u3.price, 'Used on the website for a student holding 3 or more courses; the app uses the p-upgrade-all-2 price for them']);
+  add(a2.length ? 'bad' : 'ok', 'Full Access and upgrade products', 'One rule on both sides: holds 1 course = p-upgrade-all-1, holds 2 or more = p-upgrade-all-2, and Full Access is the all-mocks key.', ['Product', 'Price', 'Problem'], a2);
+
+  /* price table to compare with Play Console by eye (this page cannot read Play prices) */
+  const kOf = key => (exams.find(e => e.pass === key) || {}).k || '';
+  const playOf = p => {
+    if (/^p-upgrade-all-/.test(p.id)) return p.price === 49 ? 'upgrade_full_49' : p.price === 20 ? 'upgrade_full_20' : '(none at this price)';
+    if (isUp(p)) return '(website only)';
+    if ((p.grants || []).includes('all-mocks')) return 'pass_all_mocks';
+    const s = seriesOf(p);
+    if (s.length === 1) { const e = exams.find(x => x.pass === s[0]); return e ? (e.play || 'pass_' + e.pass.replace('-mocks', '').replace(/-/g, '_')) : '(course not in the app)'; }
+    if (s.length > 1) { const ks = exams.filter(e => s.includes(e.pass)).map(e => e.k); return ks.length === s.length ? 'combo_' + ks.join('_') : '(course not in the app)'; }
+    return '(website only)';
+  };
+  const a3 = products.filter(p => p.live !== false).sort((x, y) => (x.order || 0) - (y.order || 0))
+    .map(p => [p.label || p.id, p.id, 'Rs ' + p.price, playOf(p), (p.grants || []).join(', ')]);
+  add('info', 'Price list: website product and its Google Play product', 'While the app sells passes, each Play product must be Active in Play Console at the same price. This page cannot read Play Console, so compare by eye.', ['Website product', 'Id', 'Website price', 'Play product id', 'Opens'], a3);
+
+  /* ---------- B. students: orders against passes ---------- */
+  const ENT = {}; entSnap.forEach(d => { ENT[d.id] = d.data() || {}; });
+  const PAY = []; paySnap.forEach(d => { const p = d.data() || {}; p._id = d.id; PAY.push(p); });
+  const paid = PAY.filter(p => p.status === 'paid' && p.mode !== 'test');
+  const byUid = {}; paid.forEach(p => { (byUid[p.uid] = byUid[p.uid] || []).push(p); });
+  const who = p => [p.name || '', p.email || '', p.mobile || ''].filter(Boolean).join(' · ') || p.uid;
+  const paidAt = p => ts(p.paidAt) || ts(p.createdAt);
+  const fullTill = e => Math.max(liveTill(e && e.allAccess), liveTill(((e && e.modules) || {})['all-mocks']));
+  const isPlay = p => p.gateway === 'google-play';
+  /* what an order opens: the app records exactly that; a website order is read from its product */
+  const keysOf = p => {
+    if (isPlay(p) || p.gateway === 'free-upgrade') return (p.grantedKeys || []).slice();
+    const w = prod(p.courseId);
+    return w ? (w.grants || []).slice() : (p.grantedKeys || []).slice();
+  };
+  const isFullOrder = p => keysOf(p).includes('all-mocks') || /^p-upgrade-all|^p-all-mocks$|^upgrade-full$/.test(p.courseId || '') || /^upgrade_full_|^pass_all_mocks$/.test(p.productId || '');
+
+  const b1 = [], b2 = [], b3 = [], b4 = [], b6 = [], b7 = [], b8 = [];
+  let handOnly = 0;
+  Object.keys(byUid).forEach(uid => {
+    const rows = byUid[uid].slice().sort((x, y) => paidAt(x) - paidAt(y)), e = ENT[uid] || {}, mods = e.modules || {}, ft = fullTill(e);
+    rows.forEach(p => {
+      const at = paidAt(p), keys = keysOf(p).filter(k => !/dashboard/.test(k));
+      if (p.refunded === true) {
+        const open = keys.filter(k => liveTill(mods[k]) || ft);
+        if (open.length) b4.push([who(p), p.productLabel || p.courseId, 'Rs ' + (p.amount ?? ''), fmtD(ts(p.refundedAt)), open.join(', '), p.orderId || p._id]);
+        return;
+      }
+      if (!keys.length || Date.now() - at > YEAR) return;               // a pass older than a year has run out
+      const shut = keys.filter(k => !liveTill(mods[k]) && !ft);
+      if (shut.length === keys.length)
+        b1.push([who(p), p.productLabel || p.courseId, 'Rs ' + (p.amount ?? ''), fmtD(at), isPlay(p) ? 'app' : 'website', shut.map(k => k + (mods[k] ? (mods[k].active === false ? ' (closed by hand)' : ' (ran out ' + fmtD(ts(mods[k].expiresAt)) + ')') : ' (never opened)')).join(', '), p.orderId || p._id]);
+      if (isFullOrder(p) && !liveTill(mods['all-mocks']) && !liveTill(e.allAccess) && shut.length < keys.length)
+        b2.push([who(p), p.productLabel || p.courseId, fmtD(at), isPlay(p) ? 'app' : 'website', SERIES.filter(k => !liveTill(mods[k])).join(', ') || '(none now)', p.orderId || p._id]);
+      if (isPlay(p) && !(Number(p.amount) > 0)) b7.push([who(p), p.productLabel || p.productId, fmtD(at), p.orderId || p._id]);
+      if (!isPlay(p) && p.gateway !== 'free-upgrade') {
+        const w = prod(p.courseId), g = p.grantedKeys || [];
+        if (w && g.some(k => !(w.grants || []).includes(k))) b8.push(1);
+      }
+    });
+    /* a pass that runs longer than the orders that opened it explain */
+    Object.keys(mods).forEach(k => {
+      const m = mods[k], till = liveTill(m);
+      if (!till || till >= FOREVER || /admin|manual|grant/i.test(String(m.source || '')) || /dashboard/.test(k)) return;
+      const mine = rows.filter(p => p.refunded !== true && keysOf(p).includes(k));
+      if (!mine.length) return;
+      const most = paidAt(mine[0]) + YEAR * mine.length + 3 * DAY;
+      if (till > most) b3.push([who(mine[mine.length - 1]), k, mine.length + ' order(s), first ' + fmtD(paidAt(mine[0])), fmtD(till), Math.round((till - most + 3 * DAY) / DAY) + ' days extra', uid]);
+    });
+  });
+  Object.keys(ENT).forEach(uid => {
+    const mods = (ENT[uid] || {}).modules || {};
+    if (!byUid[uid] && (fullTill(ENT[uid]) || Object.keys(mods).some(k => !/dashboard/.test(k) && liveTill(mods[k])))) handOnly++;
+  });
+  /* the same phone or email paying under two logins: the second login looks "locked" to the student */
+  const byPerson = {};
+  paid.forEach(p => { [String(p.mobile || '').replace(/\D/g, '').slice(-10), String(p.email || '').toLowerCase()].filter(x => x.length > 5)
+    .forEach(id => { (byPerson[id] = byPerson[id] || new Set()).add(p.uid); }); });
+  Object.keys(byPerson).forEach(id => { if (byPerson[id].size > 1) b6.push([id, byPerson[id].size + ' logins', [...byPerson[id]].join(', ')]); });
+
+  add(b1.length ? 'bad' : 'ok', 'Paid in the last year, but nothing that order bought is open', 'The student paid and the pass is not open on the account. "Closed by hand" means it was revoked from admin premium; "never opened" needs a Grant.', ['Student', 'Bought', 'Paid', 'On', 'Where', 'State of the pass', 'Order'], b1);
+  add(b2.length ? 'warn' : 'ok', 'Full Access bought, but the account has no all-mocks key', 'These students see a course added later as locked on the website. After the new trickyssc-play Worker is deployed the key is added by itself when the student opens the app; or grant the All Mocks Pass from admin premium.', ['Student', 'Bought', 'Paid', 'Where', 'Courses not open now', 'Order'], b2);
+  add(b4.length ? 'warn' : 'ok', 'Refunded on Google Play, pass still open', 'By your rule a refund only flags the order. Revoke from admin premium if the pass should close.', ['Student', 'Bought', 'Amount', 'Refunded', 'Still open', 'Order'], b4);
+  add(b3.length ? 'warn' : 'ok', 'Pass runs longer than its orders explain', 'One order gives one year. A longer date usually means the year was added twice for one payment. It is in the student\'s favour; listed so you know.', ['Student', 'Key', 'Orders', 'Runs till', 'Extra', 'Account'], b3);
+  add(b6.length ? 'warn' : 'ok', 'Same phone or email paid under two logins', 'Google sign-in and mobile OTP are separate accounts. A student who paid on one and signs in with the other sees the course locked.', ['Phone / email', 'Logins', 'Account ids'], b6);
+  add(b7.length ? 'info' : 'ok', 'App orders with no amount recorded', 'Google confirmed the payment while the app was closed; the amount is filled in when the student next opens the app.', ['Student', 'Bought', 'Paid', 'Order'], b7);
+  add('info', 'For information', '', ['What', 'Count'], [
+    ['Paid orders (real money)', paid.length],
+    ['of these, bought in the app (Google Play)', paid.filter(isPlay).length],
+    ['Accounts with a paid order', Object.keys(byUid).length],
+    ['Accounts with an open pass but no paid order (opened by hand or test)', handOnly],
+    ['Website orders whose record lists more keys than the product opens (display only)', b8.length]
+  ]);
+
+  /* ---------- paint ---------- */
+  const count = l => sections.filter(s => s.level === l).reduce((n, s) => n + s.rows.length, 0);
+  $('cards').innerHTML =
+    `<div class="card"><div class="k">Problems</div><div class="v" style="color:${count('bad') ? '#B91C1C' : '#15803D'}">${count('bad')}</div></div>` +
+    `<div class="card"><div class="k">To look at</div><div class="v" style="color:${count('warn') ? '#92400E' : '#15803D'}">${count('warn')}</div></div>` +
+    `<div class="card"><div class="k">Courses</div><div class="v">${SERIES.length}</div></div>` +
+    `<div class="card"><div class="k">Paid orders</div><div class="v">${paid.length}</div></div>`;
+  const tagCls = { ok: 't-ok', bad: 't-bad', warn: 't-warn', info: 't-info' };
+  $('out').innerHTML = sections.map(s => `
+    <details class="sec" ${s.level === 'bad' || s.level === 'warn' ? 'open' : ''}>
+      <summary><span class="tag ${tagCls[s.level]}">${s.level === 'ok' ? 'OK' : s.level === 'info' ? 'i' : s.rows.length}</span>${esc(s.title)}</summary>
+      ${s.why ? `<div class="why">${esc(s.why)}</div>` : ''}
+      ${s.rows.length ? `<div class="tw"><table><thead><tr>${s.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${
+        s.rows.map(r => `<tr>${r.map(c => `<td${/^(order_|GPA|pay_|play_)/.test(String(c)) ? ' class="mono"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
+    </details>`).join('');
+  REPORT = 'TrickySSC sync audit, ' + new Date().toISOString() + '\n' + sections.map(s =>
+    '\n## ' + s.title + ' [' + (s.level === 'ok' ? 'OK' : s.level + ' ' + s.rows.length) + ']\n' +
+    (s.rows.length ? s.head.join(' | ') + '\n' + s.rows.map(r => r.join(' | ')).join('\n') + '\n' : '')).join('');
+}
+</script>
+</body>
+</html>

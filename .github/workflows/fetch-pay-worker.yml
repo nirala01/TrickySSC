@@ -1,0 +1,68 @@
+name: Fetch trickyssc-pay Worker code
+
+# Copies the code that is LIVE on the Cloudflare Worker "trickyssc-pay" (Razorpay payments, admin Grant / Revoke)
+# into workers/trickyssc-pay/live.js. The index.js at the top of this repo is an older copy, so the live code must
+# be read before anything in it is changed. Nothing on Cloudflare is changed by this workflow.
+# Needs the repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (the same two the
+# "Deploy trickyssc-play Worker" workflow uses). Secrets of the Worker are never part of its code.
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Deploy trickyssc-play Worker"]
+    types: [completed]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the live code
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Add the repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, then run this workflow again."
+            exit 1
+          fi
+          curl -fsS -D /tmp/head.txt -o /tmp/body.bin \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/trickyssc-pay/content/v2"
+          mkdir -p workers/trickyssc-pay
+          python3 - <<'PY'
+          import email, re, sys
+          head = open('/tmp/head.txt', encoding='latin-1').read()
+          body = open('/tmp/body.bin', 'rb').read()
+          m = re.search(r'(?im)^content-type:\s*(.+)$', head)
+          ctype = m.group(1).strip() if m else ''
+          parts = []
+          if 'multipart' in ctype:
+              msg = email.message_from_bytes(b'Content-Type: ' + ctype.encode() + b'\r\n\r\n' + body)
+              for p in msg.walk():
+                  if p.is_multipart():
+                      continue
+                  data = p.get_payload(decode=True) or b''
+                  parts.append((p.get_filename() or p.get_param('name', header='content-disposition') or '', data))
+          else:
+              parts.append(('index.js', body))
+          parts = [x for x in parts if x[1].strip()]
+          if not parts:
+              sys.exit('No code came back from Cloudflare.')
+          name, data = max(parts, key=lambda x: len(x[1]))
+          open('workers/trickyssc-pay/live.js', 'wb').write(data)
+          print('saved', name, len(data), 'bytes;', len(parts), 'part(s)')
+          PY
+      - name: Save it in the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add workers/trickyssc-pay/live.js
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -m "chore: copy of the live trickyssc-pay Worker code"
+          git pull --rebase origin main
+          git push origin HEAD:main

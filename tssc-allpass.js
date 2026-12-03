@@ -13,7 +13,9 @@
    Dismissing it hides it for the rest of the browser session. */
 (function () {
   'use strict';
-  var SERIES  = ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-sm-mocks'];
+  /* TSSC-SYNC-V1: the one list of tssc-pricing.js (every page loads it before this file) */
+  var SERIES  = (window.TSSC_SERIES_ALL && window.TSSC_SERIES_ALL.length) ? window.TSSC_SERIES_ALL :
+                ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks'];
   var DISMISS = 'tssc_allup_dismissed';
   var RUPEE   = '₹';
 
@@ -24,7 +26,7 @@
     try { var u = JSON.parse(localStorage.getItem('tssc_user') || 'null'); return (u && u.uid) || ''; }
     catch (e) { return ''; }
   }
-  /* number of series held: 0-6, or null while the page has not read it yet */
+  /* number of series held, or null while the page has not read it yet */
   function held() {
     var id = uid();
     if (!id) return 0;
@@ -80,7 +82,7 @@
     t.appendChild(document.createTextNode(
       'You already hold ' + (n === 1 ? 'a mock pass' : n + ' mock passes') + ', so you pay only the difference. '));
     var em = document.createElement('i');
-    em.textContent = 'Every SSC CGL, CHSL, GD, MTS, RRB NTPC and Station Master mock + every new series added, for 1 year.';
+    em.textContent = 'Every SSC CGL, CHSL, GD, MTS, RRB NTPC, NTPC UG and Station Master mock + every new series added, for 1 year.';
     t.appendChild(em);
 
     var go = document.createElement('a'); go.className = 'au-go';
@@ -104,9 +106,13 @@
     if (!P || typeof P.load !== 'function') return;
     P.load().then(function (cat) {
       if (!cat || cat.fallback) return;
-      var id = 'p-upgrade-all-' + Math.min(n, 3), p = null;
-      for (var i = 0; i < (cat.products || []).length; i++)
-        if (cat.products[i].id === id && cat.products[i].live !== false) p = cat.products[i];
+      /* TSSC-SYNC-V1 — same rule as the mock pages and the app: 1 held = p-upgrade-all-1, 2 or more = p-upgrade-all-2 */
+      function live(t) {
+        for (var i = 0; i < (cat.products || []).length; i++)
+          if (cat.products[i].id === 'p-upgrade-all-' + t && cat.products[i].live !== false) return cat.products[i];
+        return null;
+      }
+      var t = Math.min(n, 3), p = live(t) || (t === 3 ? live(2) : null);
       /* TSSC-PAID98-V1 — not for a student who has already paid Rs 98 or more */
       if (p && p.price > 0) (function(cb){ function go(){ try{ window.tsscPaid98().then(function(y){ if(!y) cb(); }, cb); }catch(e){ cb(); } } if(window.tsscPaid98){ go(); return; } var s=document.createElement('script'); s.src='/tssc-paid98.js'; s.onload=go; s.onerror=cb; document.head.appendChild(s); })(function () { show(n, p.price); });
     }, function () {});

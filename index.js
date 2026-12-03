@@ -1,3 +1,6 @@
+/* NOTE (2026-12-03): this file is an OLDER copy. The code live on Cloudflare has more in it (for example
+   /admin/grant used by admin-premium.html). Do not deploy this file. The workflow "Fetch trickyssc-pay Worker
+   code" saves the live code to workers/trickyssc-pay/live.js. */
 /* ============================================================================
    trickyssc-pay — the payment server.
 

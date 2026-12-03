@@ -1043,7 +1043,7 @@ const FU_FROM = 'contact@trickyssc.com';
 const HOSTINGER_INBOX = 'https://mail.hostinger.com/0/mailboxes/INBOX';
 const MAIL_API = 'https://trickyssc-mail.nirala01.workers.dev';
 const SITE = 'https://trickyssc.com/';
-const SERIES = ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-sm-mocks'];
+const SERIES = (window.TSSC_SERIES_ALL && window.TSSC_SERIES_ALL.length) ? window.TSSC_SERIES_ALL : ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks'];   /* TSSC-SYNC-V1: the one list of tssc-pricing.js */
 
 const FU_OPEN = 'Greetings from Team TrickySSC. ';
 const FU_HELP = 'Any doubt or payment problem? Just reply, we will help you right away.';
@@ -1270,7 +1270,7 @@ function fuVars(key, rec) {
     link = SITE + (fuExamPage(rec) || (/combo/.test(String(rec.courseId)) ? '' : 'ssc-cgl-mock-test.html?pass=all'));
   } else if (key === 'upgrade') {
     const n = fuHeld(rec.uid).keys.length || 1;
-    price = (fuProduct('p-upgrade-all-' + n) || {}).price || null;
+    price = (fuProduct('p-upgrade-all-' + Math.min(n, 3)) || (n >= 3 ? fuProduct('p-upgrade-all-2') : null) || {}).price || null;   /* TSSC-SYNC-V1: 2 or more = the p-upgrade-all-2 price */
   } else if (key === 'welcome' || key === 'welcomeAll') {
     link = SITE + (key === 'welcome' ? fuExamPage(rec) : '');
   } else {

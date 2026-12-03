@@ -264,11 +264,24 @@ const COURSE = {
   'p-upgrade-chsl':       { name: 'SSC CHSL Mock Test Series 2026 (upgrade)', chip: 'SSC CHSL', cls: 'ex-chsl' },
   'p-upgrade-cgl':        { name: 'SSC CGL Mock Test Series 2026 (upgrade)',  chip: 'SSC CGL',  cls: 'ex-cgl' }
 };
+/* TSSC-SYNC-V1 (2026-12-03) — every series and Full Access have a name here (orders bought in the app and
+   on the website read the same), and a course covered by Full Access shows the Full Access date. */
 const KEYNAME = {
+  'all-mocks':         'Full Access \u2014 every mock series, also the ones added later',
   'ssc-cgl-mocks':     'SSC CGL mock tests (Tier I + Tier II)',
-  'ssc-chsl-mocks':    'SSC CHSL mock tests (Tier I + Tier II)'
+  'ssc-chsl-mocks':    'SSC CHSL mock tests (Tier I + Tier II)',
+  'ssc-gd-mocks':      'SSC GD Constable mock tests',
+  'ssc-mts-mocks':     'SSC MTS mock tests',
+  'rrb-ntpc-mocks':    'RRB NTPC (Graduate) mock tests',
+  'rrb-ntpc-ug-mocks': 'RRB NTPC UG mock tests',
+  'rrb-sm-mocks':      'RRB Station Master mock tests'
 };
-const KEYORDER = ['ssc-cgl-mocks', 'ssc-chsl-mocks'];
+const KEYORDER = ['all-mocks', 'ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks'];
+/* till when Full Access runs on this account (0 = no Full Access now) */
+function fullTill(ent) {
+  const live = g => { if (!g || g.active !== true) return 0; const t = ts(g.expiresAt); return t ? (t > Date.now() ? t : 0) : 8640000000000000; };
+  return Math.max(live(ent && ent.allAccess), live(((ent && ent.modules) || {})['all-mocks']));
+}
 /* TSSC-NODASHPRO-V1 (2026-10-17) — rank and analysis are free for everyone now, so the
    old Dashboard Pro key is never listed as part of a purchase. */
 const FREE_NOW = k => k === 'ssc-cgl-dashboard' || k === 'p-ssc-cgl-dashboard';
@@ -279,6 +292,12 @@ const keyRank = k => { const i = KEYORDER.indexOf(k); return i < 0 ? 99 : i; };
 function keysFor(p, mods) {
   const id = p.courseId || p.productId || '';
   let keys = (Array.isArray(p.grantedKeys) && p.grantedKeys.length) ? p.grantedKeys.slice() : [];
+  /* TSSC-SYNC-V1 — a website order's record can list every pass the account held that day; keep the
+     ones this order itself opened when that can be told */
+  if (keys.length > 1 && p.orderId) {
+    const mine = keys.filter(k => mods[k] && mods[k].orderId === p.orderId);
+    if (mine.length) keys = mine;
+  }
   if (!keys.length) {
     if (mods[id]) keys = [id];
     else if (mods[String(id).replace(/^p-/, '')]) keys = [String(id).replace(/^p-/, '')];
@@ -307,8 +326,13 @@ function card(p, ent) {
       : keys.length
       ? '<ul>' + keys.map(k => {
           const m = mods[k];
-          const t = m ? ts(m.expiresAt) : 0;
+          const full = fullTill(ent);                       /* TSSC-SYNC-V1 */
+          let t = m ? ts(m.expiresAt) : 0;
           const label = esc(KEYNAME[k] || String(k).replace(/-/g, ' '));
+          if (full && k !== 'all-mocks' && !(m && m.active === true && t > full))
+            return `<li>\u2705 ${label} &mdash; <span class="d">${full > 4e15 ? 'open with your Full Access' : 'open with your Full Access till ' + esc(fmtD(full))}</span></li>`;
+          if (m && m.active === true && !t)
+            return `<li>\u2705 ${label} &mdash; <span class="d">access is open</span></li>`;
           if (m && m.active === true && t > Date.now())
             return `<li>\u2705 ${label} &mdash; <span class="d">access till ${esc(fmtD(t))}</span></li>`;
           if (t)
@@ -325,7 +349,7 @@ function card(p, ent) {
         <div class="order-kicker">Course purchased</div>
         <div class="order-course">${esc(name)}${c.chip ? `<span class="exam-chip ${c.cls}">${esc(c.chip)}</span>` : ''}</div>
         <div style="margin-top:.35rem;">
-          <span class="pill ${paid ? 'p-paid' : 'p-pending'}">${paid ? 'paid' : 'not completed'}</span>
+          <span class="pill ${paid ? 'p-paid' : 'p-pending'}">${paid ? 'paid' : 'not completed'}</span>${p.gateway === 'google-play' ? ' <span class="pill p-pending" style="background:#E0F2FE;color:#075985;">bought in the app</span>' : ''}${p.refunded === true ? ' <span class="pill p-pending" style="background:#FEE2E2;color:#B91C1C;">refunded</span>' : ''}
         </div>
       </div>
       <div class="order-amt">&#8377;${esc(p.amount ?? '')}</div>
@@ -380,12 +404,23 @@ onAuthStateChanged(auth, async user => {
     const rows = snap.docs.map(d => d.data())
       .sort((a, b) => (ts(b.paidAt) || ts(b.createdAt)) - (ts(a.paidAt) || ts(a.createdAt)));
 
-    const html = rows.map(p => card(p, ent)).join('');     /* TSSC-ORDERCARD-V2 */
+    /* TSSC-SYNC-V1 — "Your access now", the same summary the app shows above its orders */
+    const mods0 = (ent && ent.modules) || {}, fullT = fullTill(ent);
+    const liveNow = Object.keys(mods0).filter(k => k !== 'all-mocks' && !FREE_NOW(k) && mods0[k] && mods0[k].active === true &&
+      (!ts(mods0[k].expiresAt) || ts(mods0[k].expiresAt) > Date.now()) && !(fullT && !(ts(mods0[k].expiresAt) > fullT)))
+      .sort((a, b) => keyRank(a) - keyRank(b));
+    const planRows = (fullT ? [`<li>\u2705 ${esc(KEYNAME['all-mocks'])} &mdash; <span class="d">${fullT > 4e15 ? 'open' : 'till ' + esc(fmtD(fullT))}</span></li>`] : [])
+      .concat(liveNow.map(k => `<li>\u2705 ${esc(KEYNAME[k] || String(k).replace(/-/g, ' '))} &mdash; <span class="d">${ts(mods0[k].expiresAt) ? 'till ' + esc(fmtD(ts(mods0[k].expiresAt))) : 'open'}</span></li>`));
+    const plan = `<div class="order"><div class="gets" style="margin-top:0;"><div class="gets-h">Your access now (website and app)</div>${
+      planRows.length ? '<ul>' + planRows.join('') + '</ul>' : '<div class="gets-none">No active pass on this account.</div>'}</div></div>`;
+
+    const html = plan + rows.map(p => card(p, ent)).join('');     /* TSSC-ORDERCARD-V2 */
 
     out.innerHTML = html + `
       <div class="note">
         Keep your <strong>Payment ID</strong> handy if you ever need to contact us about a
-        purchase. A receipt was also emailed to you by Razorpay at the time of payment.
+        purchase. A receipt was also emailed to you at the time of payment (by Razorpay, or by
+        Google Play for a purchase made in the app).
         Questions? Write to
         <a href="mailto:contact@trickyssc.com">contact@trickyssc.com</a> &mdash;
         we reply within 24 hours.

@@ -188,6 +188,19 @@
     return cat.products.filter(function (p) { return p.id === id; })[0] || null;
   }
 
+  /* TSSC-SYNC-V1 (2026-12-03) — every mock series, in ONE place. The mock pages, the upgrade strip
+     (tssc-allpass.js), My orders and the admin pages read this list, so a course added later is counted
+     the same way everywhere (which upgrade price a holder sees, "you already have this", Full Access).
+     ADDING A COURSE: add its key and name here, and the course in flutter_app/catalog.json. */
+  root.TSSC_SERIES_ALL = ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks',
+                          'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks'];
+  root.TSSC_SERIES_NAMES = {
+    'ssc-cgl-mocks': 'SSC CGL mocks', 'ssc-chsl-mocks': 'SSC CHSL mocks', 'ssc-gd-mocks': 'SSC GD mocks',
+    'ssc-mts-mocks': 'SSC MTS mocks', 'rrb-ntpc-mocks': 'RRB NTPC mocks',
+    'rrb-ntpc-ug-mocks': 'RRB NTPC UG mocks', 'rrb-sm-mocks': 'RRB Station Master mocks',
+    'all-mocks': 'Full Access (every mock series)'
+  };
+
   root.TSSC_PRICING = {
     load: load,
     bust: bust,

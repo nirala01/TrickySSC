@@ -4818,10 +4818,10 @@ function paintUpsell(up, lead, cat, upgraded) {
    or null when it cannot be read. fresh=true skips the copy this page already
    read (used once more just before payment). Dashboard Pro is not a series:
    owning it never hides the CGL plan that also includes it. */
-const TSSC_SERIES = ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-sm-mocks'];   /* TSSC-ALLPASS-V1: every series, so no plan re-sells one already held */
-const TSSC_SERIES_NAME = { 'ssc-cgl-mocks': 'SSC CGL mocks', 'ssc-chsl-mocks': 'SSC CHSL mocks', 'ssc-gd-mocks': 'SSC GD mocks', 'ssc-mts-mocks': 'SSC MTS mocks', 'rrb-ntpc-mocks': 'RRB NTPC mocks', 'rrb-sm-mocks': 'RRB Station Master mocks' };
+const TSSC_SERIES = (window.TSSC_SERIES_ALL && window.TSSC_SERIES_ALL.length) ? window.TSSC_SERIES_ALL.slice() : ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks'];   /* TSSC-SYNC-V1: one list for every page (tssc-pricing.js) */   /* TSSC-ALLPASS-V1: every series, so no plan re-sells one already held */
+const TSSC_SERIES_NAME = Object.assign({ 'ssc-cgl-mocks': 'SSC CGL mocks', 'ssc-chsl-mocks': 'SSC CHSL mocks', 'ssc-gd-mocks': 'SSC GD mocks', 'ssc-mts-mocks': 'SSC MTS mocks', 'rrb-ntpc-mocks': 'RRB NTPC mocks', 'rrb-ntpc-ug-mocks': 'RRB NTPC UG mocks', 'rrb-sm-mocks': 'RRB Station Master mocks' }, window.TSSC_SERIES_NAMES || {});
 /* add-on (p-upgrade-…) for series X is sold only to holders of one of these */
-const TSSC_UPGRADE_IF = { 'ssc-cgl-mocks': ['ssc-chsl-mocks'], 'ssc-chsl-mocks': ['ssc-cgl-mocks'], 'ssc-gd-mocks': ['ssc-chsl-mocks'], 'ssc-mts-mocks': [], 'rrb-ntpc-mocks': [], 'rrb-sm-mocks': [] };
+const TSSC_UPGRADE_IF = { 'ssc-cgl-mocks': ['ssc-chsl-mocks'], 'ssc-chsl-mocks': ['ssc-cgl-mocks'], 'ssc-gd-mocks': ['ssc-chsl-mocks'], 'ssc-mts-mocks': [], 'rrb-ntpc-mocks': [], 'rrb-ntpc-ug-mocks': [], 'rrb-sm-mocks': [] };
 /* the combo that gets its own box in step 1 on this page */
 const TSSC_UPSELL_KEY = { 'ssc-cgl-mocks': 'ssc-chsl-mocks', 'ssc-chsl-mocks': 'ssc-cgl-mocks', 'ssc-gd-mocks': 'ssc-chsl-mocks', 'ssc-mts-mocks': 'ssc-gd-mocks', 'rrb-ntpc-mocks': 'rrb-sm-mocks', 'rrb-sm-mocks': 'rrb-ntpc-mocks' };   /* TSSC-RRBCOMBO-V1: RRB NTPC + Station Master */
 async function ownedKeysForBuy(fresh) {
@@ -4849,14 +4849,16 @@ function tsscSellsOwned(p, own) { return !!own && (own.all || tsscSeries(p).some
    grant the all-mocks key, which every page and engine treats as every series.
    null = nothing to offer (holds nothing, holds everything, or not Live). */
 function tsscAllUpgrade(cat, own) {
-  if (!own || own.all || !own.keys.size) return null;
-  const id = 'p-upgrade-all-' + Math.min(own.keys.size, 3);
-  return ((cat && cat.products) || []).find(p => p.id === id && p.live !== false) || null;
+  if (!own || own.all || !own.keys.size || own.keys.size >= TSSC_SERIES.length) return null;
+  /* TSSC-SYNC-V1 — same rule as the app: 1 series held = p-upgrade-all-1, 2 or more = p-upgrade-all-2
+     (a p-upgrade-all-3 product, if one is ever added, is used for 3 or more) */
+  const n = Math.min(own.keys.size, 3), live = i => ((cat && cat.products) || []).find(p => p.id === 'p-upgrade-all-' + i && p.live !== false);
+  return live(n) || (n === 3 ? live(2) : null) || null;
 }
 function tsscUpgradeAllowed(p, own) {
   if (!own || tsscSellsOwned(p, own)) return false;
   /* TSSC-ALLUP-V1 — the All Mocks Pass upgrade: only the price for the number of series held */
-  if (/^p-upgrade-all-/.test(p.id)) return own.keys.size > 0 && p.id === 'p-upgrade-all-' + Math.min(own.keys.size, 3);
+  if (/^p-upgrade-all-/.test(p.id)) return own.keys.size > 0 && (p.id === 'p-upgrade-all-' + Math.min(own.keys.size, 3) || (own.keys.size >= 3 && p.id === 'p-upgrade-all-2'));   /* TSSC-SYNC-V1 */
   return tsscSeries(p).every(k => (TSSC_UPGRADE_IF[k] || []).some(q => own.keys.has(q)));
 }
 
@@ -5640,11 +5642,7 @@ async function loadEntitlement(uid) {
     window.tsscOwnsOther = grantActive(d.allAccess) || grantActive((d.modules || {})['ssc-cgl-mocks']);   /* TSSC-DUSSEHRA-V1 */
     {                                              /* TSSC-ENTCACHE-V2: both series */
       const all = grantActive(d.allAccess) || grantActive((d.modules || {})['all-mocks']), mods = d.modules || {};   /* TSSC-ALLPASS-V1 */
-      const m = { 'ssc-cgl-mocks':  all || grantActive(mods['ssc-cgl-mocks']),
-                  'ssc-chsl-mocks': all || grantActive(mods['ssc-chsl-mocks']),
-                  'ssc-gd-mocks':   all || grantActive(mods['ssc-gd-mocks']),
-                  'ssc-mts-mocks':  all || grantActive(mods['ssc-mts-mocks']),
-                  'rrb-ntpc-mocks': all || grantActive(mods['rrb-ntpc-mocks']) };   /* TSSC-ALLUP-V1: all five series, so the upgrade price can be worked out */
+      const m = {}; TSSC_SERIES.forEach(k => { m[k] = all || grantActive(mods[k]); });   /* TSSC-SYNC-V1: every series, so the upgrade price can be worked out */
       m[CFG.module] = owned;
       window.tsscOwnsOther = !!m[OTHER_KEY];
       writeCache(uid, m);
