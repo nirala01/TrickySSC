@@ -6,8 +6,7 @@ name: Upload YouTube Shorts
 # Progress is saved in shorts/state.json.
 #
 # Run workflow → mode "test" uploads ONE Short as private, to check the Google setup.
-# The daily schedule stays off until the repo variable SHORTS_DAILY is set to "on"
-# (Settings → Secrets and variables → Actions → Variables).
+# A push that changes shorts/upload-test-request.txt runs the mode written in that file (test or daily).
 # Needs secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
 
 on:
@@ -35,7 +34,6 @@ concurrency:
 
 jobs:
   upload:
-    if: github.event_name != 'schedule' || vars.SHORTS_DAILY == 'on'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -56,8 +54,11 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          MODE: ${{ github.event.inputs.mode || (github.event_name == 'push' && 'test') || 'daily' }}
+          MODE: ${{ github.event.inputs.mode || 'daily' }}
         run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            grep -qi daily shorts/upload-test-request.txt && MODE=daily || MODE=test
+          fi
           if [ "$MODE" = "test" ]; then
             python shorts/upload_daily.py --test
           else
