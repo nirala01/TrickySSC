@@ -21,7 +21,19 @@
     "24"
    ],
    "ans": 2,
-   "why": "Y = 25, so X = 24 and W = 23."
+   "why": "Y = 25, so X = 24 and W = 23.",
+   "tricks": [
+    {
+     "name": "Number to letter via EJOTY",
+     "how": "For a number, find the nearest multiple of 5 and take its EJOTY letter. Then step forward or back.",
+     "eg": "22: T = 20, so 22 = T + 2 = V."
+    },
+    {
+     "name": "Position from Z end = 27 − position",
+     "how": "For backward position (Z = 1), subtract the forward position from 27. No counting needed.",
+     "eg": "K is 11th from A, so from Z it is 27 − 11 = 16th."
+    }
+   ]
   },
   {
    "title": "Opposite Letters: A and Z, B and Y (Sum 27)",
@@ -38,7 +50,24 @@
     "N"
    ],
    "ans": 1,
-   "why": "K = 11, and 27 − 11 = 16, which is P."
+   "why": "K = 11, and 27 − 11 = 16, which is P.",
+   "tricks": [
+    {
+     "name": "Memory words for opposite pairs",
+     "how": "Learn pairs as words: AZ Azad, BY Boy, GT GT Road, HS High School, IR Indian Railway, KP Kevin Pietersen.",
+     "eg": "Opposite of R? Think IR = Indian Railway, so R and I are opposites."
+    },
+    {
+     "name": "Sum 27 test for any pair",
+     "how": "Add the two positions. If the total is 27, the letters are opposites. Faster than reciting the alphabet.",
+     "eg": "F(6) + U(21) = 27, so F and U are opposites."
+    },
+    {
+     "name": "Opposite lies in the other half",
+     "how": "A to M pair with N to Z. M and N are the middle pair, so an A to M letter's opposite is always in N to Z.",
+     "eg": "Opposite of P(16): 27 − 16 = 11 = K, which is in the A to M half."
+    }
+   ]
   },
   {
    "title": "Letter Shifting Codes: +1, −2 and Mixed Patterns",
@@ -56,7 +85,24 @@
     "QNSR"
    ],
    "ans": 0,
-   "why": "Pattern +1, −2, +1, −2: P→Q, O→M, R→S, T→R = QMSR."
+   "why": "Pattern +1, −2, +1, −2: P→Q, O→M, R→S, T→R = QMSR.",
+   "tricks": [
+    {
+     "name": "Wrap past Z: subtract 26",
+     "how": "If the shifted value goes above 26, subtract 26. If it goes to 0 or below, add 26.",
+     "eg": "Y + 3 = 25 + 3 = 28 → 28 − 26 = 2 = B."
+    },
+    {
+     "name": "Find shift of first two letters",
+     "how": "Get the shift of letters 1 and 2 to spot the pattern (same, +1 +2 +3, +1 −1). Then confirm on letter 3.",
+     "eg": "CAT → DCW: C+1, A+2, T+3 → pattern +1, +2, +3."
+    },
+    {
+     "name": "Eliminate options by first letter",
+     "how": "Apply the shift to the first letter only and strike out options. Check the last letter if two remain.",
+     "eg": "CAT with +2 each: C + 2 = E, so keep only options starting with E (ECV)."
+    }
+   ]
   },
   {
    "title": "Reverse-Order and Swap-Pairs Codes",
@@ -74,7 +120,24 @@
     "LFWORE"
    ],
    "ans": 3,
-   "why": "Pairs swapped: GA→AG, RD→DR, EN→NE. So FL→LF, OW→WO, ER→RE = LFWORE."
+   "why": "Pairs swapped: GA→AG, RD→DR, EN→NE. So FL→LF, OW→WO, ER→RE = LFWORE.",
+   "tricks": [
+    {
+     "name": "Check first and last letter only",
+     "how": "In a reverse code, the code's first letter is the word's last letter and vice versa. Use this to drop options fast.",
+     "eg": "MOTHER reversed must start with R and end with M → REHTOM."
+    },
+    {
+     "name": "Odd letter count: last one stays",
+     "how": "In swap-pairs coding of an odd-length word, the last letter has no pair, so it stays in place.",
+     "eg": "TABLE → TA, BL, E → AT, LB, E → ATLBE."
+    },
+    {
+     "name": "Split at middle for half-reverse",
+     "how": "Cut the word into two equal halves, reverse each half separately, then join them.",
+     "eg": "GARDEN → GAR + DEN → RAG + NED → RAGNED."
+    }
+   ]
   },
   {
    "title": "Opposite-Letter Coding",
@@ -91,7 +154,24 @@
     "VLT"
    ],
    "ans": 2,
-   "why": "Opposites: D(4)→W(23), O(15)→L(12), G(7)→T(20). Each pair sums to 27."
+   "why": "Opposites: D(4)→W(23), O(15)→L(12), G(7)→T(20). Each pair sums to 27.",
+   "tricks": [
+    {
+     "name": "Spot it with one letter pair",
+     "how": "If the first letter and its code add to 27, assume opposite coding. Confirm with one more letter.",
+     "eg": "GOLD → TLOW: G(7) + T(20) = 27 and O(15) + L(12) = 27 → opposite code."
+    },
+    {
+     "name": "Decode with the same rule",
+     "how": "Opposite coding works both ways, so decoding a code word uses the exact same swap as encoding.",
+     "eg": "TLOW → T→G, L→O, O→L, W→D → GOLD."
+    },
+    {
+     "name": "Pair letters in a word just swap",
+     "how": "If a word contains both letters of a pair, like L and O, they simply trade places in the code.",
+     "eg": "LOVE → L→O, O→L, V→E, E→V → OLEV."
+    }
+   ]
   },
   {
    "title": "Number Coding: Sum and Product of Letter Positions",
@@ -109,7 +189,19 @@
     "27"
    ],
    "ans": 1,
-   "why": "DOG = 4 + 15 + 7 = 26 (sum). So CAT = 3 + 1 + 20 = 24."
+   "why": "DOG = 4 + 15 + 7 = 26 (sum). So CAT = 3 + 1 + 20 = 24.",
+   "tricks": [
+    {
+     "name": "Try reverse positions if sum fails",
+     "how": "If the forward sum does not match, add the reverse positions (27 − n) of each letter instead.",
+     "eg": "AB = 51: Z(26) + Y(25) = 51, so reverse positions are added."
+    },
+    {
+     "name": "Anagrams share the same code",
+     "how": "Sum and product ignore letter order, so words with the same letters get the same number.",
+     "eg": "If CAT = 24 by sum, then ACT = 1 + 3 + 20 = 24 too."
+    }
+   ]
   },
   {
    "title": "Coding by Letter Position with an Operation",
@@ -127,7 +219,24 @@
     "41814"
    ],
    "ans": 3,
-   "why": "ACE: 1×2, 3×2, 5×2 = 2, 6, 10. BIG: 2×2, 9×2, 7×2 = 4, 18, 14 → 41814."
+   "why": "ACE: 1×2, 3×2, 5×2 = 2, 6, 10. BIG: 2×2, 9×2, 7×2 = 4, 18, 14 → 41814.",
+   "tricks": [
+    {
+     "name": "Confirm rule with a second letter",
+     "how": "When one letter fits two rules, test another letter. Only the true rule fits every letter.",
+     "eg": "C → 6, E → 10: ×2 gives 10 but +3 gives 8, so rule is ×2."
+    },
+    {
+     "name": "Split the code into letter blocks",
+     "how": "Square or ×2 values can be 1 or 2 digits. Break the code into the right blocks before decoding.",
+     "eg": "4116 for 3 letters → 4, 1, 16 = 2², 1², 4² → B, A, D → BAD."
+    },
+    {
+     "name": "Match the last block with options",
+     "how": "Compute only the last letter's value and pick the option ending in it.",
+     "eg": "BAD with square rule: D = 4² = 16, so the code must end in 16."
+    }
+   ]
   },
   {
    "title": "Word Coded as Another Word: Substitution",
@@ -144,7 +253,19 @@
     "Red"
    ],
    "ans": 0,
-   "why": "Milk is white, and white is called black in this code. So the answer is black."
+   "why": "Milk is white, and white is called black in this code. So the answer is black.",
+   "tricks": [
+    {
+     "name": "Real answer first, then rename",
+     "how": "Ignore the codes and answer the question as in real life. Then replace that answer with its code name.",
+     "eg": "If water is called milk, what do we drink? Real: water → answer milk."
+    },
+    {
+     "name": "Rename only once, not in a chain",
+     "how": "In a chain of renames, replace the real answer with its direct code name. Do not keep renaming.",
+     "eg": "Sky = sea, sea = road. Birds fly in sky, so answer is sea, not road."
+    }
+   ]
   },
   {
    "title": "Sentence Coding: Code of a Common Word",
@@ -163,7 +284,24 @@
    ],
    "ans": 1,
    "why": "\"is\" is the only word in both sentences, and \"pi\" is the only code in both codes.",
-   "chapter": "Coding-Decoding"
+   "chapter": "Coding-Decoding",
+   "tricks": [
+    {
+     "name": "Common word = common code",
+     "how": "Find the one word in both sentences, then the one code in both codes. They match, whatever their order.",
+     "eg": "'sun is hot' = la pa ri, 'sun set' = pa no → sun = pa, set = no"
+    },
+    {
+     "name": "Never match by position",
+     "how": "Codes are shuffled. The first word need not be the first code. Only repetition across sentences decides.",
+     "eg": "'red pen' = ka mo, 'red ink' = mo zu → red = mo, not ka, though red is first"
+    },
+    {
+     "name": "Spot 'cannot be determined'",
+     "how": "If two words always appear together, their two codes cannot be split. Mark the answer as cannot be determined.",
+     "eg": "'go home now' = ti ra se, 'go now' = ra ti → home = se, go = ti or ra"
+    }
+   ]
   },
   {
    "title": "Mixed Letter-Number-Symbol Coding",
@@ -182,7 +320,19 @@
    ],
    "ans": 2,
    "why": "D = 4, O = $, G = 7 (common to both), T = 2. So TOD = 2$4.",
-   "chapter": "Coding-Decoding"
+   "chapter": "Coding-Decoding",
+   "tricks": [
+    {
+     "name": "Lock shared letters first",
+     "how": "Letters common to two words take the codes common to both. The leftover letter in each word gets the leftover code.",
+     "eg": "MAT = 4@7, TAN = 7@3 → A,T ↔ @,7 so M = 4, N = 3"
+    },
+    {
+     "name": "Kill options with one letter",
+     "how": "Decode one letter of the new word and strike out every option without its code at that place.",
+     "eg": "PART: P = 2, so reject options not starting with 2. Then T = 9 at end → 2#59"
+    }
+   ]
   },
   {
    "title": "Vowels and Consonants Coded Differently",
@@ -201,7 +351,24 @@
    ],
    "ans": 3,
    "why": "Consonants +2: R→T, S→U. Vowels −1: O→N, E→D. So ROSE → TNUD.",
-   "chapter": "Coding-Decoding"
+   "chapter": "Coding-Decoding",
+   "tricks": [
+    {
+     "name": "Mark vowels before coding",
+     "how": "Underline A, E, I, O, U first. Y is a consonant in SSC coding. Then apply the two rules.",
+     "eg": "PLAY: only A is a vowel; P, L, Y are consonants, so only A takes the vowel rule"
+    },
+    {
+     "name": "Memorise vowel neighbours",
+     "how": "A±1 = Z/B, E±1 = D/F, I±1 = H/J, O±1 = N/P, U±1 = T/V. Shifted vowels become consonants.",
+     "eg": "Vowel +1, consonant −1: EGO → E+1 = F, G−1 = F, O+1 = P → FFP"
+    },
+    {
+     "name": "Check vowel position in options",
+     "how": "Code only the vowel and look at its place in each option. One letter often removes most options.",
+     "eg": "Vowel +1, consonant −1, CAT: 2nd letter must be B, so reject options without B there"
+    }
+   ]
   }
  ]
 }
