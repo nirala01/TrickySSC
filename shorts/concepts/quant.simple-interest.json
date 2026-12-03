@@ -20,7 +20,24 @@
     "Rs 9920"
    ],
    "ans": 1,
-   "why": "SI = 8000×6×5/100 = 2400; Amount = 8000 + 2400 = Rs 10400"
+   "why": "SI = 8000×6×5/100 = 2400; Amount = 8000 + 2400 = Rs 10400",
+   "tricks": [
+    {
+     "name": "Find 1 year SI first",
+     "how": "1 year SI = R% of P. Multiply it by the number of years, then add P for the amount.",
+     "eg": "P=5000, R=8%: 1 yr SI = 400; 3 yrs → 1200; A = 6200"
+    },
+    {
+     "name": "Turn awkward rates into fractions",
+     "how": "12.5% = 1/8, 6.25% = 1/16, 20% = 1/5. Divide P by the denominator to get 1 year SI.",
+     "eg": "P=4800, R=12.5%, T=2: 4800÷8 = 600/yr → SI = 1200"
+    },
+    {
+     "name": "Amount in one step",
+     "how": "A = P × (100 + R×T)/100. Skip finding SI separately when only the amount is asked.",
+     "eg": "P=5000, R=8%, T=3: A = 5000×124/100 = 6200"
+    }
+   ]
   },
   {
    "title": "Finding Rate, Time or Principal from SI",
@@ -37,7 +54,24 @@
     "10%"
    ],
    "ans": 2,
-   "why": "R = 1215×100/(4500×3) = 121500/13500 = 9%"
+   "why": "R = 1215×100/(4500×3) = 121500/13500 = 9%",
+   "tricks": [
+    {
+     "name": "Total % first, then split by time",
+     "how": "SI ÷ P × 100 gives the total % for all years. Divide by T to get R, or divide by R to get T.",
+     "eg": "SI 900 on 3000 = 30% total; over 5 yrs → R = 6%"
+    },
+    {
+     "name": "Convert months before the formula",
+     "how": "Trap: T must be in years. 9 months = ¾, 18 months = 3/2, 73 days = 1/5 year (days ÷ 365).",
+     "eg": "P=4000, R=6%, 9 months: SI = 4000×6×¾/100 = 180"
+    },
+    {
+     "name": "R equals T? Take the square root",
+     "how": "When rate and time are equal, R² = SI×100/P, so R = T = √(SI×100/P).",
+     "eg": "SI = ¼ of P, R = T: R² = 25 → R = 5%, T = 5 yrs"
+    }
+   ]
   },
   {
    "title": "Money Becomes n Times at Simple Interest",
@@ -54,7 +88,24 @@
     "25 years"
    ],
    "ans": 0,
-   "why": "Doubles: R = 100/10 = 10%. 4 times: R×T = 300 → T = 300/10 = 30 years"
+   "why": "Doubles: R = 100/10 = 10%. 4 times: R×T = 300 → T = 300/10 = 30 years",
+   "tricks": [
+    {
+     "name": "R × T = (n − 1) × 100",
+     "how": "Money n times → R×T = (n−1)×100. Doubles 100, triples 200, 4 times 300. Divide by the known value.",
+     "eg": "Triples in 10 yrs → R = 200/10 = 20%"
+    },
+    {
+     "name": "Time scales with (n − 1)",
+     "how": "At the same rate, time to become n times is proportional to (n − 1). No need to find R.",
+     "eg": "Doubles in 8 yrs → triples in 8×2 = 16, 5 times in 8×4 = 32 yrs"
+    },
+    {
+     "name": "Works for fractional growth too",
+     "how": "Becomes 7/4 times means SI = ¾P, so R×T = 75. Use (n − 1)×100 for any fraction n.",
+     "eg": "Becomes 7/4 times in 6 yrs: R×T = 75 → R = 75/6 = 12.5%"
+    }
+   ]
   },
   {
    "title": "Amount After Different Years: Finding P and R",
@@ -71,7 +122,24 @@
     "6%"
    ],
    "ans": 3,
-   "why": "SI/yr = 960/2 = 480; P = 9440 − 1440 = 8000; R = 480×100/8000 = 6%"
+   "why": "SI/yr = 960/2 = 480; P = 9440 − 1440 = 8000; R = 480×100/8000 = 6%",
+   "tricks": [
+    {
+     "name": "Amount gap ÷ year gap = yearly SI",
+     "how": "Subtract the two amounts and divide by the year gap. Remove T1 years of SI from A1 to get P.",
+     "eg": "7200 − 6600 = 600 in 2 yrs → 300/yr; P = 6600 − 600 = 6000"
+    },
+    {
+     "name": "Direct P formula",
+     "how": "P = (A1×T2 − A2×T1)/(T2 − T1). Cross multiply each amount with the other year.",
+     "eg": "(6600×4 − 7200×2)/2 = (26400 − 14400)/2 = 6000"
+    },
+    {
+     "name": "Rate from yearly SI",
+     "how": "R = yearly SI ÷ P × 100. Verify: P + T1 × yearly SI must equal A1.",
+     "eg": "300/6000 × 100 = 5%; check 6000 + 2×300 = 6600"
+    }
+   ]
   },
   {
    "title": "Different Rates for Different Periods",
@@ -88,7 +156,24 @@
     "Rs 2640"
    ],
    "ans": 2,
-   "why": "Rate×time = 4×2 + 6×3 + 8×2 = 42; SI = 6000×42/100 = Rs 2520"
+   "why": "Rate×time = 4×2 + 6×3 + 8×2 = 42; SI = 6000×42/100 = Rs 2520",
+   "tricks": [
+    {
+     "name": "Add up R × T as total %",
+     "how": "Multiply each rate by its years and add them. That total % of P is the whole SI.",
+     "eg": "5%×2 + 8%×3 = 34%; 34% of 2000 = 680"
+    },
+    {
+     "name": "Reverse for P from total %",
+     "how": "If total SI is given, P = SI × 100 ÷ (sum of R×T). Saves solving equations.",
+     "eg": "SI 680, 5% for 2 yrs, 8% for 3 yrs: P = 68000/34 = 2000"
+    },
+    {
+     "name": "Average rate = sum of R×T ÷ years",
+     "how": "Divide the total % by total years to get one equivalent rate for the whole period.",
+     "eg": "34% over 5 yrs → average rate 6.8% per year"
+    }
+   ]
   },
   {
    "title": "Sum Split in Two Parts at Two Rates",
@@ -105,7 +190,19 @@
     "Rs 5000"
    ],
    "ans": 0,
-   "why": "6x + 9(12000 − x) = 96000 → 108000 − 3x = 96000 → x = Rs 4000"
+   "why": "6x + 9(12000 − x) = 96000 → 108000 − 3x = 96000 → x = Rs 4000",
+   "tricks": [
+    {
+     "name": "Alligation on rates",
+     "how": "Average rate = total SI×100/(P×T). Parts ratio = (R2 − avg) : (avg − R1), lower rate part first.",
+     "eg": "Avg 6.5%: (8−6.5):(6.5−5) = 1:1 → Rs 5000 each"
+    },
+    {
+     "name": "Equal SI from both parts",
+     "how": "If both parts earn equal SI in the same time, parts are in the inverse ratio of rates, R2 : R1.",
+     "eg": "Rs 13000 at 5% and 8%, equal SI: ratio 8:5 → 8000 and 5000"
+    }
+   ]
   },
   {
    "title": "Equal Annual Instalments at Simple Interest",
@@ -122,7 +219,24 @@
     "Rs 2000"
    ],
    "ans": 3,
-   "why": "6300 = 3x + x×5×3×2/200 = 3.15x → x = 6300/3.15 = Rs 2000"
+   "why": "6300 = 3x + x×5×3×2/200 = 3.15x → x = 6300/3.15 = Rs 2000",
+   "tricks": [
+    {
+     "name": "Take each instalment as 100 units",
+     "how": "An instalment paid with k years left grows to 100 + R×k. Add all, equate to the debt, find 1 unit.",
+     "eg": "2 yrs, 10%: 110 + 100 = 210 units = 1050 → x = 100 units = 500"
+    },
+    {
+     "name": "Quick unit total for n instalments",
+     "how": "Total units = 100n + R×n(n−1)/2. For 3 instalments this is 300 + 3R.",
+     "eg": "Debt 6300, 3 yrs, 5%: 110+105+100 = 315 units → x = 2000"
+    },
+    {
+     "name": "Last instalment earns nothing",
+     "how": "Trap: the last instalment is paid on the due date, so it earns zero interest; the first earns (n − 1) yrs.",
+     "eg": "4 yrs: interest years 3 + 2 + 1 + 0 = 6, so units = 400 + 6R"
+    }
+   ]
   },
   {
    "title": "Change in Interest When the Rate Changes",
@@ -139,7 +253,24 @@
     "Rs 3200"
    ],
    "ans": 1,
-   "why": "P = 480×100/(3×4) = 48000/12 = Rs 4000"
+   "why": "P = 480×100/(3×4) = 48000/12 = Rs 4000",
+   "tricks": [
+    {
+     "name": "Only the rate gap matters",
+     "how": "Change in SI = P × (rate change) × T/100. Ignore the original rate completely.",
+     "eg": "Rate up 2% for 3 yrs = 6% of P = 360 → P = 6000"
+    },
+    {
+     "name": "SI is proportional to rate",
+     "how": "With P and T fixed, new SI = old SI × new rate ÷ old rate.",
+     "eg": "SI 1200 at 8%; at 10% → 1200×10/8 = 1500"
+    },
+    {
+     "name": "Same idea for change in time",
+     "how": "Extra years at the same rate: change in SI = P × R × (extra years)/100.",
+     "eg": "2 more yrs at 5% adds Rs 400 → 10% of P = 400 → P = 4000"
+    }
+   ]
   }
  ]
 }
