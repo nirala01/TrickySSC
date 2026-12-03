@@ -20,7 +20,24 @@
     "Rs 7200"
    ],
    "ans": 1,
-   "why": "A = 5000 × 1.2 × 1.2 = 7200; CI = 7200 − 5000 = 2200"
+   "why": "A = 5000 × 1.2 × 1.2 = 7200; CI = 7200 − 5000 = 2200",
+   "tricks": [
+    {
+     "name": "Use the rate multiplier",
+     "how": "Change R% into a multiplier: 10% → 1.1, 5% → 1.05. Multiply P by it n times instead of expanding the formula.",
+     "eg": "P = 2000, 5%, 2 yrs: 2000 × 1.05 = 2100, × 1.05 = 2205, CI = 205"
+    },
+    {
+     "name": "Year by year: add interest on new amount",
+     "how": "Find each year's interest on the latest amount and add it. This is faster than powers for 2 or 3 years.",
+     "eg": "8000 at 5%, 3 yrs: +400 = 8400, +420 = 8820, +441 = 9261, CI = 1261"
+    },
+    {
+     "name": "Trap: CI asked, not amount",
+     "how": "Options often include A as a trap. If the question asks for interest, always subtract P at the end.",
+     "eg": "1000 at 10%, 2 yrs gives A = 1210; CI = 1210 − 1000 = 210, not 1210"
+    }
+   ]
   },
   {
    "title": "CI by Successive Percentage",
@@ -37,7 +54,24 @@
     "32.25%"
    ],
    "ans": 3,
-   "why": "15 + 15 + (15 × 15)/100 = 30 + 2.25 = 32.25%"
+   "why": "15 + 15 + (15 × 15)/100 = 30 + 2.25 = 32.25%",
+   "tricks": [
+    {
+     "name": "Effective % formula a + b + ab/100",
+     "how": "Combine two years at a% and b% as a + b + ab/100. It works even when the rate differs each year.",
+     "eg": "10% then 20%: 10 + 20 + 200/100 = 32%. On Rs 1000, CI = 320"
+    },
+    {
+     "name": "Memorise the 2 year CI % table",
+     "how": "5% → 10.25%, 10% → 21%, 15% → 32.25%, 20% → 44%, 25% → 56.25%. Apply it directly to P.",
+     "eg": "Rs 4000 at 5% for 2 yrs: 10.25% of 4000 = 410"
+    },
+    {
+     "name": "3 years: combine 2 year % with R again",
+     "how": "Get the 2 year %, then combine it with R once more using a + b + ab/100.",
+     "eg": "20% for 3 yrs: 44 + 20 + 880/100 = 72.8%. On 1000, CI = 728"
+    }
+   ]
   },
   {
    "title": "Fraction Method for CI: Tree and Ratio",
@@ -55,7 +89,24 @@
     "Rs 2250"
    ],
    "ans": 0,
-   "why": "25% = 1/4, P : A = 4² : 5² = 16 : 25. 25 parts = 3125 → 16 parts = 2000"
+   "why": "25% = 1/4, P : A = 4² : 5² = 16 : 25. 25 parts = 3125 → 16 parts = 2000",
+   "tricks": [
+    {
+     "name": "Rate as 1/x → ratio x : (x + 1)",
+     "how": "Write R as 1/x, so P : A for 1 year = x : (x + 1). Raise both terms to power n for n years.",
+     "eg": "25% for 2 yrs: 16 : 25, CI = 9 parts. If CI = 900, P = 1600"
+    },
+    {
+     "name": "Match given value to its part",
+     "how": "Find which ratio term the given value matches (P, A or CI). Get the value of 1 part, then scale the rest.",
+     "eg": "10%, 2 yrs: 100 : 121. If A = 2420, 1 part = 20, P = 2000, CI = 420"
+    },
+    {
+     "name": "Tree for interest of a single year",
+     "how": "At 10% on 1000, yearly CI = 100, 110, 121. Use this to find the interest of one specific year only.",
+     "eg": "CI for 3rd year only on Rs 5000 at 10%: 121/1000 × 5000 = 605"
+    }
+   ]
   },
   {
    "title": "Half-yearly and Quarterly Compounding",
@@ -72,7 +123,24 @@
     "Rs 1260"
    ],
    "ans": 2,
-   "why": "Rate = 20/4 = 5%, n = 3 quarters. A = 8000 × (21/20)³ = 9261; CI = 1261"
+   "why": "Rate = 20/4 = 5%, n = 3 quarters. A = 8000 × (21/20)³ = 9261; CI = 1261",
+   "tricks": [
+    {
+     "name": "Half yearly: halve rate, double time",
+     "how": "Use R/2 for 2n periods. If that gives 2 periods, apply the 2 year CI % trick directly.",
+     "eg": "Rs 8000 at 10% half yearly, 1 yr: 5% for 2 → 10.25%, CI = 820"
+    },
+    {
+     "name": "Quarterly: quarter rate, 4 × time",
+     "how": "Use R/4 as the rate and count quarters. 6 months = 2 quarters, 9 months = 3 quarters.",
+     "eg": "Rs 10000 at 20% quarterly, 6 months: 5% for 2 quarters → CI = 1025"
+    },
+    {
+     "name": "Check: half yearly CI > annual CI",
+     "how": "More frequent compounding always gives more interest. If your half yearly answer is not higher, recheck it.",
+     "eg": "Rs 1000 at 20% for 1 yr: annual CI = 200, half yearly CI = 210"
+    }
+   ]
   },
   {
    "title": "CI − SI for 2 Years: P(R/100)²",
@@ -89,7 +157,24 @@
     "Rs 5000"
    ],
    "ans": 3,
-   "why": "32 = P × (8/100)² = P × 0.0064 → P = 32 ÷ 0.0064 = 5000"
+   "why": "32 = P × (8/100)² = P × 0.0064 → P = 32 ÷ 0.0064 = 5000",
+   "tricks": [
+    {
+     "name": "Reverse: P = D × (100/R)²",
+     "how": "When the difference D is given, find P in one step: P = D × (100/R)².",
+     "eg": "Difference 36 at 6%: P = 36 × (100/6)² = 36 × 10000/36 = 10000"
+    },
+    {
+     "name": "Diff = 1 year SI × R/100",
+     "how": "The difference equals one year's SI times R/100. Use this when SI is given instead of P.",
+     "eg": "2 yr SI = 800 at 8%: 1 yr SI = 400, CI − SI = 400 × 8/100 = 32"
+    },
+    {
+     "name": "Rate from CI and SI: R = 200 × D ÷ SI",
+     "how": "For 2 years, R = 200 × (CI − SI) ÷ SI. This is quick when both CI and SI are given.",
+     "eg": "CI = 440, SI = 400 for 2 yrs: R = 200 × 40/400 = 20%"
+    }
+   ]
   },
   {
    "title": "CI − SI for 3 Years",
@@ -106,7 +191,24 @@
     "Rs 20"
    ],
    "ans": 0,
-   "why": "8000 × (5/100)² × (3 + 0.05) = 20 × 3.05 = 61"
+   "why": "8000 × (5/100)² × (3 + 0.05) = 20 × 3.05 = 61",
+   "tricks": [
+    {
+     "name": "Memorise base differences",
+     "how": "Rs 1000 at 10% → diff 31; Rs 8000 at 5% → diff 61. Scale either one to the given principal.",
+     "eg": "Rs 16000 at 5% for 3 yrs: 2 × 61 = 122"
+    },
+    {
+     "name": "3 yr diff = 2 yr diff × (300 + R)/100",
+     "how": "Get the 3 year difference from the 2 year difference without finding P.",
+     "eg": "2 yr diff = 50 at 10%: 3 yr diff = 50 × 310/100 = 155"
+    },
+    {
+     "name": "Reverse to find P",
+     "how": "P = D × 100³ ÷ [R² × (300 + R)]. Plug in the given difference D directly.",
+     "eg": "Diff 93 at 10%: P = 93 × 1000000 ÷ (100 × 310) = 3000"
+    }
+   ]
   },
   {
    "title": "Money Becomes n Times at CI",
@@ -123,7 +225,24 @@
     "9 years"
    ],
    "ans": 2,
-   "why": "27 = 3³, so time = 3 × 5 = 15 years"
+   "why": "27 = 3³, so time = 3 × 5 = 15 years",
+   "tricks": [
+    {
+     "name": "Times go as powers, years as multiples",
+     "how": "If a sum becomes x times in n yrs, it becomes x² in 2n and x³ in 3n. Years add when the times multiply.",
+     "eg": "Triples in 5 yrs → 9 times in 10 yrs, 27 times in 15 yrs"
+    },
+    {
+     "name": "Trap: double time ≠ double money",
+     "how": "At CI, 2n years gives x² times, not 2x times. Options showing 2x are the trap.",
+     "eg": "Rs 500 doubles in 3 yrs: after 6 yrs = 2000, not 1000"
+    },
+    {
+     "name": "Write target as power of x",
+     "how": "Express the new multiple as x^k. Then years = k × n.",
+     "eg": "4 times in 2 yrs: 64 times = 4³ → 3 × 2 = 6 yrs"
+    }
+   ]
   },
   {
    "title": "Amounts in Two Successive Years: Find Rate",
@@ -140,7 +259,24 @@
     "11%"
    ],
    "ans": 1,
-   "why": "Interest in 3rd year = 5324 − 4840 = 484. R = 484/4840 × 100 = 10%"
+   "why": "Interest in 3rd year = 5324 − 4840 = 484. R = 484/4840 × 100 = 10%",
+   "tricks": [
+    {
+     "name": "Rate = difference ÷ earlier amount",
+     "how": "Subtract the two successive amounts and divide by the earlier one, not the later one.",
+     "eg": "Rs 1210 after 2 yrs, 1331 after 3 yrs: R = 121/1210 × 100 = 10%"
+    },
+    {
+     "name": "Then step back to find P",
+     "how": "Once R is known, divide the earlier amount by (1 + R/100) once for each year to reach P.",
+     "eg": "R = 10%, A after 2 yrs = 1210: P = 1210 ÷ 1.1 ÷ 1.1 = 1000"
+    },
+    {
+     "name": "Amounts 2 years apart: square root",
+     "how": "If the amounts are 2 yrs apart, A2 ÷ A1 = (1 + R/100)². Take the square root to get the rate.",
+     "eg": "6400 after 2 yrs, 8100 after 4 yrs: √(81/64) = 9/8 → R = 12.5%"
+    }
+   ]
   },
   {
    "title": "Different Rates for Successive Years",
@@ -158,7 +294,19 @@
     "Rs 1120"
    ],
    "ans": 1,
-   "why": "A = 5000 × 1.1 × 1.12 = 6160; CI = 6160 − 5000 = Rs 1160"
+   "why": "A = 5000 × 1.1 × 1.12 = 6160; CI = 6160 − 5000 = Rs 1160",
+   "tricks": [
+    {
+     "name": "Two rates: a + b + ab/100",
+     "how": "Merge two yearly rates into one net % with a + b + ab/100, then apply that single % to the principal.",
+     "eg": "10% then 20%: 10 + 20 + 200/100 = 32% → Rs 1000 becomes Rs 1320"
+    },
+    {
+     "name": "Three rates: merge two at a time",
+     "how": "Combine the first two rates into a net %, then combine that result with the third rate the same way.",
+     "eg": "10%, 20%, 10%: 32%, then 32 + 10 + 3.2 = 45.2% → Rs 1000 becomes Rs 1452"
+    }
+   ]
   },
   {
    "title": "Equal Instalments at Compound Interest",
@@ -176,7 +324,24 @@
     "Rs 882"
    ],
    "ans": 2,
-   "why": "P = 441 × 20/21 + 441 × 400/441 = 420 + 400 = Rs 820"
+   "why": "P = 441 × 20/21 + 441 × 400/441 = 420 + 400 = Rs 820",
+   "tricks": [
+    {
+     "name": "Unit method for 2 instalments",
+     "how": "At R = 1/r, P:A is r:(r+1) for 1 yr and r²:(r+1)² for 2 yrs. Equalise A; add principal parts.",
+     "eg": "10%: 110:121 and 100:121 → 210 units = Rs 2100 → instalment 121 × 10 = Rs 1210"
+    },
+    {
+     "name": "3 instalments at 10%: 3310 : 1331",
+     "how": "Principal parts 1210 + 1100 + 1000 = 3310 units for each instalment of 1331 units. Scale to the given loan.",
+     "eg": "Loan Rs 3310 at 10%, 3 instalments → 1 unit = Rs 1 → each instalment = Rs 1331"
+    },
+    {
+     "name": "Instalment > Loan ÷ n",
+     "how": "Each instalment includes interest, so it must exceed loan ÷ n. Eliminate options at or below that value.",
+     "eg": "Rs 2100, 2 instalments: each must exceed Rs 1050, so options like Rs 1000 are out"
+    }
+   ]
   },
   {
    "title": "CI for Fractional Years (2½ Years)",
@@ -194,7 +359,24 @@
     "Rs 2304"
    ],
    "ans": 0,
-   "why": "A = 4000 × 1.44 × 1.1 = 6336; CI = 6336 − 4000 = Rs 2336"
+   "why": "A = 4000 × 1.44 × 1.1 = 6336; CI = 6336 − 4000 = Rs 2336",
+   "tricks": [
+    {
+     "name": "Half year → half rate",
+     "how": "Compound for whole years at R%, then multiply by (1 + R/200) for the extra ½ year on the new amount.",
+     "eg": "Rs 8000 at 10% for 1½ yrs: 8000 × 1.1 × 1.05 = Rs 9240"
+    },
+    {
+     "name": "Net % with a + b + ab/100",
+     "how": "Treat 2½ yrs as rates R, R, R/2. Merge them into one net % and apply it once.",
+     "eg": "10% for 2½ yrs: 21%, then 21 + 5 + 1.05 = 27.05% → Rs 10000 becomes Rs 12705"
+    },
+    {
+     "name": "Trap: never use power 2.5",
+     "how": "(1 + R/100)^2.5 is wrong for annual compounding. For a 1/3 year use R/3 %, for ¼ year use R/4 %.",
+     "eg": "Rs 5000 at 12% for 4/3 yrs: 5000 × 1.12 × 1.04 = Rs 5824"
+    }
+   ]
   },
   {
    "title": "Population and Depreciation with CI",
@@ -212,7 +394,24 @@
     "13520"
    ],
    "ans": 3,
-   "why": "12500 × 1.04 = 13000; 13000 × 1.04 = 13520"
+   "why": "12500 × 1.04 = 13000; 13000 × 1.04 = 13520",
+   "tricks": [
+    {
+     "name": "Depreciation: merge with minus signs",
+     "how": "Use a + b + ab/100 with negative signs: two 10% falls give −10 − 10 + 1 = −19% net.",
+     "eg": "Rs 50000 machine, 10% fall for 2 yrs: 50000 × 81% = Rs 40500"
+    },
+    {
+     "name": "Rise then fall ≠ no change",
+     "how": "+R% then −R% always gives a net loss of R²/100 %, whatever the order.",
+     "eg": "Population 10000: +10% then −10% → net −1% → 9900, not 10000"
+    },
+    {
+     "name": "Years ago → divide by factor",
+     "how": "To go back n years, divide the present value by (1 + R/100)^n. Never subtract R% each year.",
+     "eg": "12100 now, growing 10% yearly: 2 yrs ago = 12100 ÷ 1.21 = 10000"
+    }
+   ]
   }
  ]
 }
