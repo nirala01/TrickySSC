@@ -1,0 +1,97 @@
+{
+ "chapter_id": "reason.missing-number",
+ "chapter": "Missing Number",
+ "sub": "Reasoning",
+ "practice": "ssc-cgl-missing-number-questions.html",
+ "notes": null,
+ "concepts": [
+  {
+   "title": "Row-wise and column-wise rules in a grid",
+   "lines": [
+    "First test rows: does the 3rd number come from the 1st and 2nd by +, −, × or ÷?",
+    "If rows fail, test columns the same way. The rule must work for every complete row or column.",
+    "Then apply that same rule to the row or column that has the missing number."
+   ],
+   "example": "Rows 2,3,6 and 4,5,20 → 3rd = 1st × 2nd, so row 3,7,? gives 21.",
+   "q": "Grid rows read: 5, 3, 16 | 6, 4, 20 | 7, 2, ?. Find the missing number.",
+   "opts": [
+    "14",
+    "18",
+    "16",
+    "9"
+   ],
+   "ans": 1,
+   "why": "(5+3)×2 = 16, (6+4)×2 = 20 → (7+2)×2 = 18."
+  },
+  {
+   "title": "Circle and triangle figures: centre from corners",
+   "lines": [
+    "The centre number is built from the corner or outer numbers of the same figure.",
+    "Common rules: sum of corners, product of corners, or product of two ± the third.",
+    "Find the rule in one figure, check it in another, then use it for the missing centre."
+   ],
+   "example": "Triangle corners 2, 3, 4 with centre 24 → centre = product 2×3×4.",
+   "q": "Triangle corners 2,5,3 → centre 13; corners 4,6,1 → centre 25. Corners 3,7,2 → centre ?",
+   "opts": [
+    "21",
+    "12",
+    "23",
+    "42"
+   ],
+   "ans": 2,
+   "why": "First × second + third: 2×5+3 = 13, 4×6+1 = 25 → 3×7+2 = 23."
+  },
+  {
+   "title": "Rules using squares and cubes of the outer numbers",
+   "lines": [
+    "If the answer is much bigger than the outer numbers, try squares (n²) or cubes (n³).",
+    "Common: a² + b², a² − b², a³ + b³. Learn squares up to 30 and cubes up to 15."
+   ],
+   "example": "Outer 3 and 4 → centre 25, since 3² + 4² = 9 + 16 = 25.",
+   "q": "Pairs give results: (2, 3) → 35, (1, 4) → 65. Then (3, 3) → ?",
+   "opts": [
+    "18",
+    "27",
+    "36",
+    "54"
+   ],
+   "ans": 3,
+   "why": "Sum of cubes: 2³+3³ = 35, 1³+4³ = 65 → 3³+3³ = 27+27 = 54."
+  },
+  {
+   "title": "Products minus sums: cross patterns",
+   "lines": [
+    "In a cross figure, pair opposite arms: top with bottom, left with right.",
+    "Try product of one pair minus sum (or product) of the other pair to get the centre."
+   ],
+   "example": "Arms top 6, bottom 2, left 3, right 1 → 6×2 − 3×1 = 9 in centre.",
+   "q": "Crosses (top, bottom, left, right → centre): 5,4,3,2 → 15; 6,3,5,1 → 12; 7,3,4,2 → ?",
+   "opts": [
+    "15",
+    "13",
+    "21",
+    "11"
+   ],
+   "ans": 0,
+   "why": "Top×bottom − (left+right): 20−5 = 15, 18−6 = 12 → 21−6 = 15."
+  },
+  {
+   "title": "Same rule in three figures: testing quickly",
+   "lines": [
+    "One rule fits all figures: find it in figure 1, confirm in figure 2, apply to figure 3.",
+    "Test simple rules first: sum, product, difference; then squares, cubes and mixed rules.",
+    "Plug options into the rule; odd/even and size checks cut wrong choices fast."
+   ],
+   "example": "Fig 1: 2,3,4 → 9; Fig 2: 5,1,6 → 12; so Fig 3: 3,3,7 → 13 (sum).",
+   "q": "Figure 1: 8, 2, 5 → 50. Figure 2: 9, 3, 4 → 48. Figure 3: 6, 3, 7 → ?",
+   "opts": [
+    "48",
+    "63",
+    "25",
+    "45"
+   ],
+   "ans": 1,
+   "why": "(First + second) × third: (8+2)×5 = 50, (9+3)×4 = 48 → (6+3)×7 = 63."
+  }
+ ]
+}
