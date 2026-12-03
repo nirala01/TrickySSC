@@ -1,0 +1,205 @@
+{
+ "chapter_id": "quant.ratio-proportion",
+ "chapter": "Ratio and Proportion",
+ "sub": "Maths",
+ "practice": "ssc-cgl-ratio-proportion-questions.html",
+ "notes": "ratio-proportion-notes.html",
+ "concepts": [
+  {
+   "title": "Ratio Basics and Simplifying Ratios",
+   "lines": [
+    "A ratio a:b compares two quantities of the same kind, written in the same unit.",
+    "To simplify, divide both terms by their HCF: 12:18 → 2:3 (HCF is 6).",
+    "For fractions, multiply all terms by the LCM of denominators: 1/2 : 1/3 → 3:2."
+   ],
+   "example": "45 min : 2 hours = 45:120 → divide by HCF 15 → 3:8",
+   "q": "Simplify the ratio 1/3 : 1/4 : 1/6.",
+   "opts": [
+    "3:4:6",
+    "2:3:4",
+    "4:3:2",
+    "6:4:3"
+   ],
+   "ans": 2,
+   "why": "Multiply each term by LCM 12: 12/3 = 4, 12/4 = 3, 12/6 = 2 → 4:3:2"
+  },
+  {
+   "title": "Combining Ratios: A:B and B:C into A:B:C",
+   "lines": [
+    "Make the common term B equal in both ratios, using the LCM of its two values.",
+    "Shortcut: if A:B = a:b and B:C = c:d, then A:B:C = ac : bc : bd."
+   ],
+   "example": "A:B = 2:3, B:C = 4:5 → 8:12 and 12:15 → A:B:C = 8:12:15",
+   "q": "If A:B = 3:4 and B:C = 6:7, find A:B:C.",
+   "opts": [
+    "9:12:14",
+    "3:4:7",
+    "18:24:21",
+    "9:12:7"
+   ],
+   "ans": 0,
+   "why": "Make B = 12: A:B = 9:12 and B:C = 12:14, so A:B:C = 9:12:14"
+  },
+  {
+   "title": "Mean, Third and Fourth Proportional",
+   "lines": [
+    "Mean proportional of a and b = √(ab).",
+    "Third proportional of a and b = b²/a (because a:b = b:x).",
+    "Fourth proportional of a, b, c = (b × c)/a (because a:b = c:x)."
+   ],
+   "example": "Mean proportional of 4 and 9 = √36 = 6; third of 4 and 6 = 36 ÷ 4 = 9",
+   "q": "Find the third proportional to 9 and 12.",
+   "opts": [
+    "15",
+    "18",
+    "14",
+    "16"
+   ],
+   "ans": 3,
+   "why": "Third proportional = b²/a = 12²/9 = 144/9 = 16"
+  },
+  {
+   "title": "Duplicate, Triplicate and Sub-duplicate Ratios",
+   "lines": [
+    "Duplicate ratio of a:b = a²:b². Triplicate ratio = a³:b³.",
+    "Sub-duplicate ratio = √a:√b. Sub-triplicate = cube root of a : cube root of b."
+   ],
+   "example": "For 4:9 → duplicate 16:81, triplicate 64:729, sub-duplicate 2:3",
+   "q": "What is the sub-duplicate ratio of 25:64?",
+   "opts": [
+    "625:4096",
+    "5:8",
+    "8:5",
+    "5:64"
+   ],
+   "ans": 1,
+   "why": "Sub-duplicate = √25 : √64 = 5:8"
+  },
+  {
+   "title": "Componendo and Dividendo",
+   "lines": [
+    "If a/b = c/d, then (a+b)/(a−b) = (c+d)/(c−d).",
+    "If (x+y)/(x−y) = k, then x/y = (k+1)/(k−1). This works both ways."
+   ],
+   "example": "(x+y)/(x−y) = 5/3 → x/y = (5+3)/(5−3) = 8/2 = 4",
+   "q": "If (a+b)/(a−b) = 7/3, find a:b.",
+   "opts": [
+    "7:3",
+    "2:5",
+    "5:2",
+    "10:3"
+   ],
+   "ans": 2,
+   "why": "a/b = (7+3)/(7−3) = 10/4 = 5/2, so a:b = 5:2"
+  },
+  {
+   "title": "Dividing an Amount in a Given Ratio",
+   "lines": [
+    "Add the ratio terms to get the total parts.",
+    "Each share = (its ratio term ÷ total parts) × amount.",
+    "Convert fractional ratios to whole numbers first, e.g. 1/2 : 1/3 → 3:2."
+   ],
+   "example": "Divide Rs 600 in 2:3 → 600×2/5 = Rs 240 and 600×3/5 = Rs 360",
+   "q": "Rs 1,260 is divided among A, B and C in the ratio 2:3:4. What is C's share?",
+   "opts": [
+    "Rs 560",
+    "Rs 420",
+    "Rs 280",
+    "Rs 630"
+   ],
+   "ans": 0,
+   "why": "Total parts = 9; 1260 ÷ 9 = 140; C's share = 4 × 140 = Rs 560"
+  },
+  {
+   "title": "What to Add or Subtract to Get a New Ratio",
+   "lines": [
+    "Number x added to both terms of a:b to make c:d: x = (bc − ad)/(d − c).",
+    "Number x subtracted from both terms: x = (ad − bc)/(d − c).",
+    "Or simply solve (a ± x)/(b ± x) = c/d by cross-multiplying."
+   ],
+   "example": "What added to 5:9 makes 3:4? (5+x)/(9+x) = 3/4 → 20+4x = 27+3x → x = 7",
+   "q": "What number must be subtracted from each of 15 and 23 so that the ratio becomes 3:5?",
+   "opts": [
+    "2",
+    "4",
+    "5",
+    "3"
+   ],
+   "ans": 3,
+   "why": "(15−x)/(23−x) = 3/5 → 75 − 5x = 69 − 3x → 2x = 6 → x = 3"
+  },
+  {
+   "title": "Income and Expenditure Ratio Problems",
+   "lines": [
+    "Savings = Income − Expenditure.",
+    "Take incomes as ax, bx and expenditures as cy, dy. Form savings equations and solve."
+   ],
+   "example": "Income 5:4, expense 3:2, each saves 1000 → 5x−3y = 4x−2y = 1000 → x = y = 500",
+   "q": "Incomes of A and B are in the ratio 4:3 and expenditures 3:2. If each saves Rs 600, find A's income.",
+   "opts": [
+    "Rs 1,800",
+    "Rs 2,400",
+    "Rs 3,000",
+    "Rs 1,200"
+   ],
+   "ans": 1,
+   "why": "4x − 3y = 600 and 3x − 2y = 600 → x = 600, y = 600; A's income = 4 × 600 = Rs 2,400"
+  },
+  {
+   "title": "Coins and Notes Ratio Problems",
+   "lines": [
+    "The ratio of coin counts is not the ratio of their values. Count × coin value = value.",
+    "Let the counts be ax, bx, cx. Total value = sum of (count × coin value). Solve for x.",
+    "Put every coin value in the same unit (rupees or paise) before you add."
+   ],
+   "example": "Re 1, 50p, 25p coins in 2:3:4 → value ratio 2 : 1.5 : 1 = 4:3:2",
+   "q": "A bag has Re 1, 50 paise and 25 paise coins in ratio 5:6:8. Total value is Rs 210. How many 50 paise coins are there?",
+   "opts": [
+    "105",
+    "168",
+    "126",
+    "63"
+   ],
+   "ans": 2,
+   "why": "Value = 5x×1 + 6x×0.5 + 8x×0.25 = 10x = 210 → x = 21. 50p coins = 6×21 = 126",
+   "explanation": null
+  },
+  {
+   "title": "Direct and Inverse Proportion",
+   "lines": [
+    "Direct: both increase or decrease together, so x ÷ y stays constant (x1/y1 = x2/y2).",
+    "Inverse: one increases as the other decreases, so x × y stays constant (x1 × y1 = x2 × y2).",
+    "Cost and quantity are direct. Men and days for the same work are inverse."
+   ],
+   "example": "12 men finish a job in 10 days → 15 men take 12 × 10 ÷ 15 = 8 days",
+   "q": "If 6 pens cost Rs 90, what is the cost of 14 pens at the same rate?",
+   "opts": [
+    "Rs 196",
+    "Rs 225",
+    "Rs 210",
+    "Rs 180"
+   ],
+   "ans": 2,
+   "why": "Direct proportion: one pen = 90 ÷ 6 = Rs 15, so 14 pens = 14 × 15 = Rs 210"
+  },
+  {
+   "title": "Ratio Change When Quantities Are Added or Removed",
+   "lines": [
+    "Write the quantities as ax and bx. Apply the addition or removal. Equate to the new ratio.",
+    "(ax + p) : (bx + q) = m : n → n(ax + p) = m(bx + q). Solve for x.",
+    "Anything not added or removed stays the same. Use it as your anchor."
+   ],
+   "example": "Boys:girls = 3:2. 10 boys join → 2:1. (3x + 10) = 2 × 2x → x = 10",
+   "q": "Milk and water in a mixture are in ratio 7:3. Adding 10 litres of water makes it 7:5. Find the quantity of milk.",
+   "opts": [
+    "30 litres",
+    "42 litres",
+    "28 litres",
+    "35 litres"
+   ],
+   "ans": 3,
+   "why": "7x : (3x + 10) = 7:5 → 35x = 21x + 70 → x = 5. Milk = 7 × 5 = 35 L",
+   "explanation": null
+  }
+ ]
+}
