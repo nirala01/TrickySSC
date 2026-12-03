@@ -20,7 +20,24 @@
     "Mars"
    ],
    "ans": 2,
-   "why": "Mercury, Venus and Mars are planets; Moon is a natural satellite of Earth."
+   "why": "Mercury, Venus and Mars are planets; Moon is a natural satellite of Earth.",
+   "tricks": [
+    {
+     "name": "Go from narrow to broad category",
+     "how": "Test the narrowest link first (e.g., Indian rivers); widen to broad groups like living or nonliving only if it fails.",
+     "eg": "Ganga, Yamuna, Nile, Godavari → all rivers; only Nile is outside India, so odd."
+    },
+    {
+     "name": "Watch words with double meanings",
+     "how": "Words like Bat, Mercury, Java have two meanings; pick the meaning that fits the other three words.",
+     "eg": "Mercury, Venus, Mars, Iron → Mercury here is a planet, so Iron is odd, not Mercury."
+    },
+    {
+     "name": "Group by function, not look",
+     "how": "Group by what things do: tools that cut, instruments you blow, organs that pump. Use usually decides, not shape.",
+     "eg": "Knife, Scissors, Blade, Hammer → first three cut; Hammer strikes, so Hammer is odd."
+    }
+   ]
   },
   {
    "title": "Letter-Cluster Odd One Out: Gap Patterns",
@@ -37,7 +54,24 @@
     "TVX"
    ],
    "ans": 0,
-   "why": "BDF, HJL, TVX follow +2, +2; KMP is +2, +3 (K=11, M=13, P=16)."
+   "why": "BDF, HJL, TVX follow +2, +2; KMP is +2, +3 (K=11, M=13, P=16).",
+   "tricks": [
+    {
+     "name": "Use EJOTY to get positions fast",
+     "how": "E=5, J=10, O=15, T=20, Y=25; count one or two steps from the nearest anchor instead of from A.",
+     "eg": "R = T(20) − 2 = 18; W = Y(25) − 2 = 23; so RTW gaps are +2, +3."
+    },
+    {
+     "name": "Opposite letters add to 27",
+     "how": "A+Z = B+Y = 27. If gaps look random, test whether the two letters in each group are opposites.",
+     "eg": "AZ, BY, CX, DV → first three sum to 27; D+V = 4+22 = 26, so DV is odd."
+    },
+    {
+     "name": "Compare first gaps, then second",
+     "how": "Check the first gap in all options; if one differs it is odd. If all match, check the second gap.",
+     "eg": "BDF, HJL, PRT, KMP → first gaps all +2; second gaps +2, +2, +2, +3; KMP odd."
+    }
+   ]
   },
   {
    "title": "Odd One Out Using Vowel and Consonant Counts",
@@ -54,7 +88,24 @@
     "ADE"
    ],
    "ans": 3,
-   "why": "EFG, IJK, OPQ each have one vowel followed by two consonants; ADE has two vowels."
+   "why": "EFG, IJK, OPQ each have one vowel followed by two consonants; ADE has two vowels.",
+   "tricks": [
+    {
+     "name": "Check vowel position, not just count",
+     "how": "If counts match, check where the vowel sits: start, middle or end. The group with it in a different slot is odd.",
+     "eg": "AKL, EMN, IPQ, BOR → first three start with a vowel; BOR has it in the middle, so odd."
+    },
+    {
+     "name": "Mark vowels V, consonants C",
+     "how": "Rewrite each option as a V/C pattern like VCV or CVC; the option with a different pattern is odd.",
+     "eg": "ABE = VCV, IKO = VCV, UMA = VCV, OPR = VCC → OPR is odd."
+    },
+    {
+     "name": "Treat Y as a consonant",
+     "how": "Only A, E, I, O, U are vowels in SSC; count Y as a consonant unless the question says otherwise.",
+     "eg": "BYT, CRT, MNP, DOG → first three have 0 vowels; DOG has O, so DOG is odd."
+    }
+   ]
   },
   {
    "title": "Number Odd One Out: Primes, Squares, Cubes",
@@ -71,7 +122,19 @@
     "43"
    ],
    "ans": 1,
-   "why": "29, 37 and 43 are prime; 51 = 3 × 17 is not prime."
+   "why": "29, 37 and 43 are prime; 51 = 3 × 17 is not prime.",
+   "tricks": [
+    {
+     "name": "Squares never end in 2, 3, 7, 8",
+     "how": "A perfect square never ends in 2, 3, 7 or 8, and its repeated digit sum is always 1, 4, 7 or 9.",
+     "eg": "121, 169, 196, 227 → 227 ends in 7, so it cannot be a square; 227 is odd."
+    },
+    {
+     "name": "Watch numbers both square and cube",
+     "how": "1, 64, 729 (n^6) are both squares and cubes; they can fit two groups, so test the others first.",
+     "eg": "1, 64, 729, 512 → first three are squares and cubes; 512 = 8³ only, so 512 odd."
+    }
+   ]
   },
   {
    "title": "Number-Pair Odd One Out: One Rule for Each Pair",
@@ -88,7 +151,24 @@
     "(5, 120)"
    ],
    "ans": 3,
-   "why": "Second number = cube of the first; 5³ = 125, not 120."
+   "why": "Second number = cube of the first; 5³ = 125, not 120.",
+   "tricks": [
+    {
+     "name": "Try n² or n³ plus/minus k first",
+     "how": "Most SSC pairs use n² + k, n² − k, n³ + k or n³ − k. Compute first² and first³, then find the fixed gap.",
+     "eg": "(2, 9), (3, 28), (4, 65), (5, 124) → n³ + 1; 5³ + 1 = 126, so (5, 124) odd."
+    },
+    {
+     "name": "Confirm the rule on two pairs",
+     "how": "One pair can fit many rules; confirm the rule on a second pair before applying it to all four.",
+     "eg": "(2, 4) fits ×2 and square; (3, 9) fits only square, so rule = square."
+    },
+    {
+     "name": "Try n × (n + 1) for big jumps",
+     "how": "If the second is a bit more than first², test n × (n + 1); if a bit less, test n × (n − 1).",
+     "eg": "(6, 42), (7, 56), (8, 72), (9, 80) → n × (n + 1); 9 × 10 = 90, so (9, 80) odd."
+    }
+   ]
   },
   {
    "title": "Number-Set Odd One Out: Sum, Product, Difference",
@@ -105,7 +185,24 @@
     "(8, 2, 10)"
    ],
    "ans": 0,
-   "why": "Third number = sum of first two; 7 + 4 = 11, not 12."
+   "why": "Third number = sum of first two; 7 + 4 = 11, not 12.",
+   "tricks": [
+    {
+     "name": "Size of c picks the operation",
+     "how": "If c is near a + b, try sum; if much bigger, try product; if smaller than both, try difference or division.",
+     "eg": "(8, 3, 24), (9, 4, 36), (7, 5, 35), (6, 4, 25) → c big, so ×; 6 × 4 = 24, odd."
+    },
+    {
+     "name": "Plain rule fails? Try mixed rules",
+     "how": "If plain × or + fails, test a × b + a, a × b − b, a² + b² or (a + b)².",
+     "eg": "(2, 3, 13), (1, 4, 17), (3, 4, 25), (2, 5, 30) → c = a² + b²; 4 + 25 = 29, odd."
+    },
+    {
+     "name": "Result can be the middle number",
+     "how": "The result may sit in the middle: b = a + c or b = a × c. Test every position, not only the last.",
+     "eg": "(3, 15, 5), (4, 28, 7), (2, 18, 9), (6, 30, 4) → b = a × c; 6 × 4 = 24, odd."
+    }
+   ]
   },
   {
    "title": "Odd One Out by Digit Sum and Divisibility",
@@ -122,7 +219,24 @@
     "176"
    ],
    "ans": 2,
-   "why": "132, 154, 176 are divisible by 11 (11×12, 11×14, 11×16); 196 is not."
+   "why": "132, 154, 176 are divisible by 11 (11×12, 11×14, 11×16); 196 is not.",
+   "tricks": [
+    {
+     "name": "Divisible by 11: alternate digit sum",
+     "how": "Add and subtract digits alternately from the left; if the result is 0 or a multiple of 11, it divides by 11.",
+     "eg": "121, 253, 374, 465 → 4 − 6 + 5 = 3, not 0 or 11; so 465 is odd."
+    },
+    {
+     "name": "Test 7: double last digit, subtract",
+     "how": "Remove the last digit, double it, and subtract from the rest; if the result divides by 7, so does the number.",
+     "eg": "91, 133, 161, 187 → 18 − 14 = 4, not a multiple of 7; so 187 is odd."
+    },
+    {
+     "name": "Reduce to one digit (digital root)",
+     "how": "Keep adding digits until one digit is left; compare these roots instead of big digit sums.",
+     "eg": "378, 459, 567, 685 → roots 9, 9, 9, 1 (6+8+5=19→10→1); 685 is odd."
+    }
+   ]
   }
  ]
 }
