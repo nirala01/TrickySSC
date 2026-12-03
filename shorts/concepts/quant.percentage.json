@@ -1,0 +1,272 @@
+{
+ "chapter_id": "quant.percentage",
+ "chapter": "Percentage",
+ "sub": "Maths",
+ "practice": "ssc-cgl-percentage-questions.html",
+ "notes": "percentage-notes.html",
+ "concepts": [
+  {
+   "title": "Percentage to Fraction Table: 1/2 to 1/20",
+   "lines": [
+    "1/2 = 50%, 1/3 = 33.33%, 1/4 = 25%, 1/5 = 20%, 1/6 = 16.67%, 1/7 = 14 2/7%",
+    "1/8 = 12.5%, 1/9 = 11.11%, 1/10 = 10%, 1/11 = 9.09%, 1/12 = 8.33%",
+    "1/13 = 7.69%, 1/14 = 7.14%, 1/15 = 6.67%, 1/16 = 6.25%, 1/20 = 5%"
+   ],
+   "example": "5/8 = 5 × 12.5% = 62.5%; 2/9 = 2 × 11.11% = 22.22%",
+   "q": "What is 7/12 expressed as a percentage?",
+   "opts": [
+    "56.67%",
+    "57.14%",
+    "58.33%",
+    "62.5%"
+   ],
+   "ans": 2,
+   "why": "1/12 = 8.33%, so 7/12 = 7 × 8.33% = 58.33%"
+  },
+  {
+   "title": "Finding x% of a Number Quickly",
+   "lines": [
+    "Break x% into easy parts: 10% (shift decimal one place left), 5% (half of 10%), 1% (÷ 100).",
+    "Then add or subtract the parts: 35% = 10% + 10% + 10% + 5%; 19% = 20% − 1%."
+   ],
+   "example": "19% of 600 = 20% (120) − 1% (6) = 114",
+   "q": "What is 35% of 840?",
+   "opts": [
+    "294",
+    "284",
+    "304",
+    "252"
+   ],
+   "ans": 0,
+   "why": "10% = 84, so 30% = 252 and 5% = 42; 252 + 42 = 294"
+  },
+  {
+   "title": "x% of y = y% of x",
+   "lines": [
+    "x% of y = (x × y)/100 = y% of x, so you can swap the two numbers.",
+    "Swap when it makes the maths easier: 4% of 75 = 75% of 4 = 3."
+   ],
+   "example": "16% of 50 = 50% of 16 = 8",
+   "q": "What is 64% of 25?",
+   "opts": [
+    "15",
+    "18",
+    "20",
+    "16"
+   ],
+   "ans": 3,
+   "why": "Swap: 64% of 25 = 25% of 64 = 64 ÷ 4 = 16"
+  },
+  {
+   "title": "Percentage Increase and Decrease",
+   "lines": [
+    "% change = (Change ÷ Original value) × 100. Always divide by the OLD value.",
+    "After x% rise: New = Original × (100 + x)/100; after x% fall: New = Original × (100 − x)/100"
+   ],
+   "example": "Price 80 → 100: increase = 20/80 × 100 = 25%",
+   "q": "A shirt's price falls from Rs 500 to Rs 420. What is the percentage decrease?",
+   "opts": [
+    "19.05%",
+    "16%",
+    "8%",
+    "20%"
+   ],
+   "ans": 1,
+   "why": "Decrease = 80; 80/500 × 100 = 16% (divide by the original 500)"
+  },
+  {
+   "title": "A is x% More Than B: How Much Less Is B Than A",
+   "lines": [
+    "If A is x% more than B, then B is less than A by [x/(100 + x)] × 100%.",
+    "If A is x% less than B, then B is more than A by [x/(100 − x)] × 100%."
+   ],
+   "example": "A is 25% more than B: B is 25/125 × 100 = 20% less than A",
+   "q": "Ram's salary is 20% less than Shyam's. By what percent is Shyam's salary more than Ram's?",
+   "opts": [
+    "20%",
+    "16.67%",
+    "25%",
+    "22.5%"
+   ],
+   "ans": 2,
+   "why": "x/(100 − x) × 100 = 20/80 × 100 = 25%"
+  },
+  {
+   "title": "Successive Percentage Change: a + b + ab/100",
+   "lines": [
+    "Two successive changes of a% and b% give a net change of (a + b + ab/100)%.",
+    "Use + for increase and − for decrease. Positive result = net rise, negative = net fall."
+   ],
+   "example": "+20% then +10%: 20 + 10 + (20 × 10)/100 = 32% net increase",
+   "q": "A price is increased by 25% and then decreased by 20%. What is the net percentage change?",
+   "opts": [
+    "5% increase",
+    "5% decrease",
+    "1% decrease",
+    "No change"
+   ],
+   "ans": 3,
+   "why": "25 + (−20) + (25 × −20)/100 = 5 − 5 = 0, so no change"
+  },
+  {
+   "title": "Increase Then Decrease by the Same x%",
+   "lines": [
+    "If a value rises by x% and then falls by x% (or falls first, then rises), it always ends lower.",
+    "Net change = −x²/100 %, i.e. a decrease of x²/100 percent."
+   ],
+   "example": "+10% then −10%: net = −(10²)/100 = −1%, i.e. a 1% decrease",
+   "q": "A salary is increased by 30% and then decreased by 30%. What is the net change?",
+   "opts": [
+    "9% decrease",
+    "No change",
+    "9% increase",
+    "3% decrease"
+   ],
+   "ans": 0,
+   "why": "Net = −x²/100 = −(30²)/100 = −9%, so a 9% decrease"
+  },
+  {
+   "title": "Price Rise and Consumption Cut for Same Expenditure",
+   "lines": [
+    "Expenditure = Price × Consumption. To keep it the same, consumption moves opposite to price.",
+    "Price up r%: cut use by r/(100 + r) × 100%. Price down r%: raise use by r/(100 − r) × 100%."
+   ],
+   "example": "Petrol up 25%: cut use by 25/125 × 100 = 20% to keep spending same",
+   "q": "Sugar price rises by 20%. By what percent must a family cut consumption so that expenditure stays the same?",
+   "opts": [
+    "20%",
+    "16.67%",
+    "15%",
+    "25%"
+   ],
+   "ans": 1,
+   "why": "20/(100 + 20) × 100 = 20/120 × 100 = 16.67%"
+  },
+  {
+   "title": "Population Growth and Depreciation",
+   "lines": [
+    "Growth: Population after n years = P × (1 + r/100)^n",
+    "Depreciation: Value after n years = V × (1 − r/100)^n",
+    "To find the value n years ago, divide: P ÷ (1 + r/100)^n"
+   ],
+   "example": "Population 10000 grows 10% yearly. After 2 years = 10000 × 1.1 × 1.1 = 12100",
+   "q": "A machine worth Rs. 50000 depreciates at 20% per year. What is its value after 2 years?",
+   "opts": [
+    "Rs. 30000",
+    "Rs. 32000",
+    "Rs. 34000",
+    "Rs. 40000"
+   ],
+   "ans": 1,
+   "why": "Each year the value becomes 80%: 50000 × 0.8 × 0.8 = 32000"
+  },
+  {
+   "title": "Income, Expenditure and Savings",
+   "lines": [
+    "Income = Expenditure + Savings",
+    "If expense is x% of income, savings = (100 − x)% of income",
+    "Take income = 100, then compare actual amounts, not just percentages"
+   ],
+   "example": "Income 20000, spends 75%, so savings = 25% of 20000 = 5000",
+   "q": "A man saves 20% of his income. His income rises 20% and expenses rise 10%. By what % do savings rise?",
+   "opts": [
+    "20%",
+    "30%",
+    "40%",
+    "60%"
+   ],
+   "ans": 3,
+   "why": "Income 100 gives savings 20. New savings = 120 − 88 = 32. Rise = 12/20 × 100 = 60%"
+  },
+  {
+   "title": "Pass Marks and Maximum Marks",
+   "lines": [
+    "Pass marks = Marks obtained + marks by which he failed",
+    "If pass marks are x% of max, then Max marks = Pass marks × 100 ÷ x",
+    "Two students: difference in % = difference in marks"
+   ],
+   "example": "Pass is 40%. Student gets 150, fails by 10, so 160 = 40% and Max = 400",
+   "q": "A student scores 30% and fails by 15 marks. Another scores 40% and gets 35 more than pass marks. Find max marks.",
+   "opts": [
+    "500",
+    "400",
+    "450",
+    "600"
+   ],
+   "ans": 0,
+   "why": "40% − 30% = 10% = 15 + 35 = 50 marks, so 100% = 500"
+  },
+  {
+   "title": "Election and Valid-Vote Problems",
+   "lines": [
+    "Valid votes = Total votes − Invalid votes",
+    "Candidates' percentages are usually taken of VALID votes only",
+    "Two candidates: winning margin = (winner% − loser%) of valid votes"
+   ],
+   "example": "1000 votes, 10% invalid, so 900 valid. Winner gets 60%, so 540 votes",
+   "q": "In a 2-candidate election, 20% votes were invalid. Winner got 55% of valid votes and won by 800. Find total votes.",
+   "opts": [
+    "8000",
+    "9000",
+    "10000",
+    "12000"
+   ],
+   "ans": 2,
+   "why": "55% − 45% = 10% of valid = 800, so valid = 8000 = 80% of total. Total = 10000"
+  },
+  {
+   "title": "Mixture Percentage: Salt, Water and Concentration",
+   "lines": [
+    "Concentration % = (Salt ÷ Total solution) × 100",
+    "Adding or evaporating water changes the total, but salt stays the same",
+    "Equate salt before and after to find the unknown quantity"
+   ],
+   "example": "40 L with 10% salt has 4 L salt. Add 10 L water: 4/50 = 8% salt",
+   "q": "60 kg of a solution has 10% salt. How much water must evaporate to make it 15% salt?",
+   "opts": [
+    "20 kg",
+    "10 kg",
+    "15 kg",
+    "30 kg"
+   ],
+   "ans": 0,
+   "why": "Salt = 6 kg stays the same. 6 is 15% of 40 kg, so 60 − 40 = 20 kg water evaporates"
+  },
+  {
+   "title": "Percentage Change in Area When Sides Change",
+   "lines": [
+    "Area = length × breadth, so use the successive change: a + b + ab/100",
+    "Square or circle: side or radius changes x%, area changes (2x + x²/100)%",
+    "Use a − sign for any decrease in the formula"
+   ],
+   "example": "Length +20%, breadth −10%: 20 − 10 − 200/100 = +8% area",
+   "q": "Each side of a square is increased by 30%. By what percent does its area increase?",
+   "opts": [
+    "60%",
+    "63%",
+    "90%",
+    "69%"
+   ],
+   "ans": 3,
+   "why": "30 + 30 + (30 × 30)/100 = 69%"
+  },
+  {
+   "title": "Venn-Type Percentage: Pass in Both, Fail in Both",
+   "lines": [
+    "Failed in at least one = Fail A + Fail B − Fail both",
+    "Passed in both = 100 − (failed in at least one)",
+    "Passed in at least one = 100 − Failed in both"
+   ],
+   "example": "Fail Hindi 30%, Eng 20%, both 10%. Pass both = 100 − 40 = 60%",
+   "q": "In a test, 35% failed in Maths, 25% failed in English and 15% failed in both. What % passed in both?",
+   "opts": [
+    "40%",
+    "55%",
+    "45%",
+    "60%"
+   ],
+   "ans": 1,
+   "why": "Failed in at least one = 35 + 25 − 15 = 45%, so passed in both = 100 − 45 = 55%"
+  }
+ ]
+}
