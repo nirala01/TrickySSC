@@ -189,21 +189,59 @@ const activeExp = (ent, key) => {
   if (!isFinite(e)) return NO_EXPIRY;
   return e > Date.now() ? e : 0;
 };
-async function paidTotal(pid, tok, uid) {
+// Every payment row of this student (payments where uid == uid), as Firestore field maps.
+async function payRows(pid, tok, uid) {
   const r = await fetch(`${fsBase(pid)}:runQuery`, {
     method: 'POST', headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json' },
     body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'payments' }], where: { fieldFilter: { field: { fieldPath: 'uid' }, op: 'EQUAL', value: { stringValue: uid } } } } }),
   });
-  if (r.status !== 200) return 0;
+  if (r.status !== 200) return [];
+  return (await r.json()).map((row) => ((row || {}).document || {}).fields).filter(Boolean);
+}
+function paidTotal(rows) {
   let total = 0;
-  for (const row of await r.json()) {
-    const f = ((row || {}).document || {}).fields;
-    if (!f || (f.status || {}).stringValue !== 'paid' || (f.mode || {}).stringValue === 'test') continue;
+  for (const f of rows) {
+    if ((f.status || {}).stringValue !== 'paid' || (f.mode || {}).stringValue === 'test') continue;
     const a = f.amount || {};
     const n = Number(a.integerValue ?? a.doubleValue ?? a.stringValue ?? 0);
     if (isFinite(n) && n > 0 && n < 100000) total += n;
   }
   return total;
+}
+// TSSC-FULLNEW-V1 (2026-12-03): Full Access covers courses added later. A student who bought Full Access (the
+// All Mocks Pass, or the upgrade to it, in the app or on the website) holds it for a year from that payment.
+// Returns that Full Access order still running with the latest end date: { exp (ms), orderId }, or null.
+// A refunded order does not count. Test orders count (they opened the passes too).
+function fullAccess(rows) {
+  let best = null;
+  for (const f of rows) {
+    if ((f.status || {}).stringValue !== 'paid' || (f.refunded || {}).booleanValue === true) continue;
+    const prod = (f.productId || {}).stringValue || '', course = (f.courseId || {}).stringValue || '';
+    const keys = (((f.grantedKeys || {}).arrayValue || {}).values || []).map((x) => x.stringValue);
+    const isFull = /^upgrade_full_/.test(prod) || prod === 'pass_all_mocks' || /^p-upgrade-all/.test(course) || course === 'p-all-mocks' || course === 'upgrade-full' || keys.includes('all-mocks');
+    if (!isFull) continue;
+    const paid = expMsOf(f.paidAt), made = expMsOf(f.createdAt);
+    const start = isFinite(paid) ? paid : made;
+    if (!isFinite(start)) continue;
+    const exp = start + VALID_DAYS * 86400000;
+    if (exp > Date.now() && (!best || exp > best.exp)) best = { exp, orderId: (f.orderId || {}).stringValue || '' };
+  }
+  return best;
+}
+// Opens, for a Full Access holder, every course of today's list they do not hold yet (a course added after they
+// paid), till the end of their Full Access year. Courses already running are not touched. Returns the keys opened.
+async function openNewCourses(pid, tok, uid, ent, fa) {
+  const fields = {}, mask = ['updatedAt'], added = [];
+  for (const k of Object.values(SHORT).map((v) => v[0])) {
+    if (activeExp(ent, k)) continue;
+    fields[k] = { mapValue: { fields: { active: { booleanValue: true }, expiresAt: ts(fa.exp), source: str('full-access-new-course'), orderId: str(fa.orderId) } } };
+    mask.push('modules.`' + k + '`');
+    added.push(k);
+  }
+  if (!added.length) return added;
+  const st = await fsPatch(pid, tok, `entitlements/${uid}`, { modules: { mapValue: { fields } }, updatedAt: ts(Date.now()) }, mask);
+  console.log('full-new-course', added.join(','), st);
+  return st === 200 ? added : [];
 }
 async function upgradeKeys(pid, tok) {
   const w = await websiteProduct(pid, tok, { key: 'all-mocks', keys: ['all-mocks'] });
@@ -211,7 +249,15 @@ async function upgradeKeys(pid, tok) {
   return k.length ? k : Object.values(SHORT).map((v) => v[0]);
 }
 async function quote(pid, tok, uid) {
-  const ent = await fsGet(pid, tok, `entitlements/${uid}`);
+  let ent = await fsGet(pid, tok, `entitlements/${uid}`);
+  // TSSC-FULLNEW-V1: a Full Access holder first gets any course added since they paid
+  const rows = await payRows(pid, tok, uid);
+  const fa = fullAccess(rows);
+  let added = [];
+  if (fa) {
+    added = await openNewCourses(pid, tok, uid, ent, fa);
+    if (added.length) ent = await fsGet(pid, tok, `entitlements/${uid}`);
+  }
   const f = (ent || {}).fields || {};
   const allAcc = (((f.allAccess || {}).mapValue || {}).fields || {});
   const fullFlag = (allAcc.active || {}).booleanValue === true && (!isFinite(expMsOf(allAcc.expiresAt)) || expMsOf(allAcc.expiresAt) > Date.now());
@@ -221,9 +267,9 @@ async function quote(pid, tok, uid) {
   for (const k of exams) { const e = activeExp(ent, k); if (e) { have++; if (e !== NO_EXPIRY) owned[k] = e; } }
   const full = fullFlag || activeExp(ent, 'all-mocks') > 0 || have >= exams.length;
   const paid = have > 0;
-  const total = paid ? await paidTotal(pid, tok, uid) : 0;
+  const total = paid ? paidTotal(rows) : 0;
   const price = full || !paid ? null : total >= 70 ? 20 : 49; // 2026-11-18: no free upgrade any more
-  return { ok: true, paid, full, total, price, product: price === 49 ? 'upgrade_full_49' : price === 20 ? 'upgrade_full_20' : null, owned };
+  return { ok: true, paid, full, total, price, product: price === 49 ? 'upgrade_full_49' : price === 20 ? 'upgrade_full_20' : null, owned, added };
 }
 // Validity rule: a course already running keeps its expiry; every newly opened course gets a year from today.
 async function grantUpgrade(pid, tok, uid, orderId) {

@@ -157,6 +157,9 @@ class Billing with WidgetsBindingObserver {
       }
     }).catchError((_) {});
     _tellNewOrders();
+    // TSSC-FULLNEW-V1: a Full Access holder gets a course added after they paid. The Worker opens it when asked
+    // for the student's offer, so ask once at start and reload the passes.
+    quote().then((_) => onGranted?.call()).catchError((_) {});
   }
 
   // TSSC-PAYSTEPS-V1: "Payment successful" also for a pass that opened while the app was closed (Google told the
