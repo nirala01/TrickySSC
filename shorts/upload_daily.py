@@ -97,9 +97,14 @@ def upload(tok, mp4, meta, publish_at, test):
             status["publishAt"] = publish_at.strftime("%Y-%m-%dT%H:%M:%SZ")
         else:
             status["privacyStatus"] = "public"         # slot already passed: publish now
-    body = {"snippet": {"title": meta["TITLE"][:100], "description": meta["DESCRIPTION"][:4900],
-                        "tags": [t.strip() for t in meta.get("TAGS", "").split(",") if t.strip()][:15],
-                        "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "zxx"},
+    clean = lambda x: x.replace("<", "‹").replace(">", "›")      # YouTube rejects < and >
+    tags, total = [], 0
+    for t in meta.get("TAGS", "").split(","):
+        t = clean(t).strip().replace('"', "")
+        if t and len(t) <= 60 and total + len(t) + 3 <= 400:
+            tags.append(t); total += len(t) + 3
+    body = {"snippet": {"title": clean(meta["TITLE"])[:100], "description": clean(meta["DESCRIPTION"])[:4900],
+                        "tags": tags, "categoryId": "27", "defaultLanguage": "en"},
             "status": status}
     size = os.path.getsize(mp4)
     _, hd = api(tok, "POST", "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
