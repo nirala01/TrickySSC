@@ -21,7 +21,24 @@
     "DEPART"
    ],
    "ans": 2,
-   "why": "DEPARTMENT has only one R, but TRADER needs two R."
+   "why": "DEPARTMENT has only one R, but TRADER needs two R.",
+   "tricks": [
+    {
+     "name": "Reject options with a foreign letter",
+     "how": "Scan each option for any letter missing from the given word. Eliminate it at once, before counting anything.",
+     "eg": "From TEACHER: BEACH has B, which is not in TEACHER, so it is out at once."
+    },
+    {
+     "name": "Write counts of repeated letters",
+     "how": "Note each repeated letter of the given word with its count. Any option needing more copies is wrong.",
+     "eg": "TEACHER has E×2, T×1. TEETH needs T×2, so it cannot be formed."
+    },
+    {
+     "name": "Cross out letters as you use them",
+     "how": "Strike each letter in the given word as the option uses it. If a needed letter is already struck, reject.",
+     "eg": "CHEAT from TEACHER: C, H, E, A, T each struck once, so it can be formed."
+    }
+   ]
   },
   {
    "title": "Letters in the same position as in the alphabet",
@@ -39,7 +56,19 @@
     "5"
    ],
    "ans": 1,
-   "why": "A is 1st (A=1), D is 4th (D=4), E is 5th (E=5), so 3 letters match."
+   "why": "A is 1st (A=1), D is 4th (D=4), E is 5th (E=5), so 3 letters match.",
+   "tricks": [
+    {
+     "name": "Only ranks up to word length can match",
+     "how": "In a word of L letters, a letter can match only if its rank ≤ L. Ignore all later letters of the alphabet.",
+     "eg": "ABDOMEN (7): check only A to G: A1 yes, B2 yes, D 3rd≠4, E 6th≠5 → 2"
+    },
+    {
+     "name": "Use EJOTY anchors for ranks",
+     "how": "Jump to the nearest of E5, J10, O15, T20, Y25, then count a step or two to get any rank fast.",
+     "eg": "R: T=20, two back → R=18. L: J=10, two ahead → L=12."
+    }
+   ]
   },
   {
    "title": "Pairs of letters with the same gap as in alphabet",
@@ -57,7 +86,24 @@
     "3"
    ],
    "ans": 3,
-   "why": "DE are neighbours, D...H are 4 apart in both, E...H are 3 apart in both, so 3 pairs."
+   "why": "DE are neighbours, D...H are 4 apart in both, E...H are 3 apart in both, so 3 pairs.",
+   "tricks": [
+    {
+     "name": "Rank difference = distance in word",
+     "how": "Write ranks under the letters. A pair counts if their rank difference equals how far apart they are in the word.",
+     "eg": "BAD = 2,1,4: BA diff 1, 1 apart yes; BD diff 2, 2 apart yes; AD diff 3 no → 2"
+    },
+    {
+     "name": "Skip pairs too far apart in alphabet",
+     "how": "In a word of L letters the max distance is L − 1. If two letters differ by more than that, skip the pair.",
+     "eg": "MONKEY (6): M=13, E=5 differ by 8 > 5, so M and E can never pair."
+    },
+    {
+     "name": "Neighbours first: consecutive letters",
+     "how": "First scan adjacent letters that are consecutive in the alphabet either way (ST or TS), then check wider gaps.",
+     "eg": "STONE: ST adjacent and consecutive, ON adjacent and consecutive; no others → 2"
+    }
+   ]
   },
   {
    "title": "Rearranging letters: nth letter from left or right",
@@ -75,7 +121,24 @@
     "T"
    ],
    "ans": 0,
-   "why": "Sorted order is A E L N P T, and the 2nd letter from the right is P."
+   "why": "Sorted order is A E L N P T, and the 2nd letter from the right is P.",
+   "tricks": [
+    {
+     "name": "nth from right = (total − n + 1)th from left",
+     "how": "After rearranging, convert a right side position into a left side one with this formula and count once.",
+     "eg": "MANGO → A G M N O: 2nd from right = (5−2+1) = 4th from left = N"
+    },
+    {
+     "name": "Reverse order = read ascending from right",
+     "how": "For reverse alphabetical order, sort ascending and count the same position from the right end.",
+     "eg": "MANGO in reverse order: 1st from left = last of A G M N O = O"
+    },
+    {
+     "name": "Keep every copy of repeated letters",
+     "how": "A repeated letter fills one place per copy. Dropping a copy shifts all later positions.",
+     "eg": "APPLE sorted: A E L P P, so 4th and 5th from left are both P."
+    }
+   ]
   },
   {
    "title": "Jumbled word and the odd letter group",
@@ -93,7 +156,24 @@
     "PAGRE"
    ],
    "ans": 2,
-   "why": "APPLE, MANGO and GRAPE are fruits; RACTOR gives CARROT, a vegetable."
+   "why": "APPLE, MANGO and GRAPE are fruits; RACTOR gives CARROT, a vegetable.",
+   "tricks": [
+    {
+     "name": "Use common endings and clusters",
+     "how": "Look for chunks like ER, ING, TH, CH, SH in the jumble, then build the word around them.",
+     "eg": "RTEIG: spot ER for the end → TIGER."
+    },
+    {
+     "name": "Fix the category from the easiest group",
+     "how": "Solve the most obvious group first to set the category, then test the rest only for fit in that category.",
+     "eg": "TAC→CAT, ODG→DOG set 'animals'; SORE→ROSE fails, so ROSE is odd."
+    },
+    {
+     "name": "Pick the anagram that fits the category",
+     "how": "Some jumbles give two words. Choose the one matching the category, not the first one you see.",
+     "eg": "TAC can be ACT or CAT; with DOG and COW, take CAT."
+    }
+   ]
   },
   {
    "title": "Number and symbol sequence: counting with conditions",
@@ -111,7 +191,24 @@
     "4"
    ],
    "ans": 1,
-   "why": "Only the 5s at the 2nd and 11th places have 3 before and 7 after them."
+   "why": "Only the 5s at the 2nd and 11th places have 3 before and 7 after them.",
+   "tricks": [
+    {
+     "name": "Start from the rarer item in the condition",
+     "how": "If the condition has two items, mark the less frequent one and check its neighbour. Fewer checks means fewer misses.",
+     "eg": "2 4 6 4 8 4 6, 4 followed by 6: left of both 6s is 4 → 2"
+    },
+    {
+     "name": "Turn the condition into a pattern",
+     "how": "Write the condition as a block (e.g. 2 4 6) and slide this window across the series, counting matches.",
+     "eg": "4 preceded by 2 and followed by 6: find '2 4 6' in 2 4 6 4 8 4 6 → 1"
+    },
+    {
+     "name": "Apply 'but not' as a filter",
+     "how": "First count all items meeting the main condition, then remove those that meet the 'not' part.",
+     "eg": "4 followed by 6 but not preceded by 2: 2 found, remove 2 4 6 → 1"
+    }
+   ]
   },
   {
    "title": "Alphabetical order of words",
@@ -129,7 +226,24 @@
     "Danger"
    ],
    "ans": 3,
-   "why": "Order: Damage, Dance, Danger, Dangle (M<N, C<G, E<L), so the 3rd is Danger."
+   "why": "Order: Damage, Dance, Danger, Dangle (M<N, C<G, E<L), so the 3rd is Danger.",
+   "tricks": [
+    {
+     "name": "Skip the common prefix",
+     "how": "Ignore the letters both words share at the start. Decide only at the first letter where they differ.",
+     "eg": "CHARGE, CHARM: skip CHAR, G < M → CHARGE comes first."
+    },
+    {
+     "name": "Shorter prefix word comes first",
+     "how": "If a word is the start of another, place it before all words that extend it, then order those.",
+     "eg": "CARD, CAR, CARE → CAR, CARD, CARE (D comes before E)"
+    },
+    {
+     "name": "Group by first letter, then sort",
+     "how": "Put words into groups by first letter, then sort inside each group by the next letters.",
+     "eg": "BEAR, APPLE, BALL, ANT → A: ANT, APPLE; B: BALL, BEAR"
+    }
+   ]
   }
  ]
 }
