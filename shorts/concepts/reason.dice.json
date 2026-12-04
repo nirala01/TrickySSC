@@ -1,0 +1,99 @@
+{
+ "chapter_id": "reason.dice",
+ "chapter": "Dice",
+ "sub": "Reasoning",
+ "practice": "ssc-cgl-dice-cube-cuboid-questions.html",
+ "notes": null,
+ "concepts": [
+  {
+   "title": "Standard and ordinary dice: opposite faces sum to 7",
+   "lines": [
+    "Standard dice: opposite faces add to 7, so the pairs are (1, 6), (2, 5) and (3, 4).",
+    "Ordinary dice: numbers 1 to 6 are placed freely, so the sum of 7 rule may not apply.",
+    "All six faces together add to 21 (1 + 2 + 3 + 4 + 5 + 6)."
+   ],
+   "example": "Top shows 6 → bottom is 1. Top shows 2 → bottom is 5 (since 2 + 5 = 7).",
+   "q": "A standard dice shows 1, 2 and 3 on its three visible faces. What is the sum of the three hidden faces?",
+   "opts": [
+    "12",
+    "21",
+    "15",
+    "9"
+   ],
+   "ans": 2,
+   "why": "The hidden faces are 6, 5 and 4 (opposite 1, 2 and 3), so 6 + 5 + 4 = 15."
+  },
+  {
+   "title": "Two positions of a dice: one common face",
+   "lines": [
+    "Find the face common to both views and check its position in each view.",
+    "If it sits in the same place, faces in matching places are opposite each other.",
+    "Faces seen together in one view are adjacent, never opposite."
+   ],
+   "example": "(top 1, front 2, right 3) and (top 1, front 5, right 4) → (2, 5), (3, 4) opposite",
+   "q": "View 1: top A, front B, right C. View 2: top A, front D, right E. Which letter is opposite B?",
+   "opts": [
+    "D",
+    "E",
+    "C",
+    "A"
+   ],
+   "ans": 0,
+   "why": "A is on top in both views, so faces in matching places are opposite: B with D, C with E."
+  },
+  {
+   "title": "Two positions: two common faces",
+   "lines": [
+    "If two faces are common in both views, the remaining (uncommon) faces are opposite.",
+    "This holds even if the two common faces sit in different places in each view.",
+    "Reason: only two faces touch both common faces, and they lie on opposite sides."
+   ],
+   "example": "Views (A, B, C) and (A, B, F): A and B are common, so C is opposite F.",
+   "q": "Two views of a dice show 4, 5, 2 and 4, 2, 6. Which number is opposite 5?",
+   "opts": [
+    "3",
+    "1",
+    "4",
+    "6"
+   ],
+   "ans": 3,
+   "why": "4 and 2 are common to both views, so the uncommon faces 5 and 6 are opposite."
+  },
+  {
+   "title": "Open dice (net): which faces are opposite",
+   "lines": [
+    "In a straight row of faces, two faces with exactly one face between them are opposite.",
+    "Two faces that touch each other in the net can never be opposite.",
+    "Faces attached above and below the same square of the row are opposite."
+   ],
+   "example": "Row 1, 2, 3, 4 in a line → 1 is opposite 3 and 2 is opposite 4.",
+   "q": "A cross shaped net has the row P Q R S, with T above Q and U below Q. Which face is opposite T?",
+   "opts": [
+    "R",
+    "U",
+    "S",
+    "P"
+   ],
+   "ans": 1,
+   "why": "T and U sit above and below the same square Q, so they are opposite."
+  },
+  {
+   "title": "Folding a net into a cube: choosing the right cube",
+   "lines": [
+    "First find the three opposite pairs from the net.",
+    "A cube view showing both faces of an opposite pair is impossible.",
+    "A correct view shows three faces that are all adjacent in the folded cube."
+   ],
+   "example": "Pairs (A, F), (B, D), (C, E): a cube showing A, B, F is wrong as A, F are opposite.",
+   "q": "A net has opposite pairs (1, 6), (2, 4) and (3, 5). Which three faces can be seen together on the cube?",
+   "opts": [
+    "1, 6, 2",
+    "2, 4, 5",
+    "1, 2, 3",
+    "3, 5, 1"
+   ],
+   "ans": 2,
+   "why": "Every other option has an opposite pair; only 1, 2, 3 has none, so they can meet at a corner."
+  }
+ ]
+}
