@@ -21,7 +21,24 @@
     "48 years"
    ],
    "ans": 2,
-   "why": "4x + 7x = 66 → 11x = 66 → x = 6, so B = 7 × 6 = 42 years"
+   "why": "4x + 7x = 66 → 11x = 66 → x = 6, so B = 7 × 6 = 42 years",
+   "tricks": [
+    {
+     "name": "One part = sum ÷ total ratio parts",
+     "how": "Add the ratio terms and divide the sum by it to get one part. Multiply each term by that part.",
+     "eg": "4:7, sum 66 → 66 ÷ 11 = 6 → ages 24 and 42"
+    },
+    {
+     "name": "Use the ratio gap when difference is given",
+     "how": "If the age difference is given, divide it by the difference of the ratio terms to get one part.",
+     "eg": "3:5, difference 12 → 12 ÷ 2 = 6 → ages 18 and 30"
+    },
+    {
+     "name": "Multiples filter on options",
+     "how": "Each age must be a multiple of its ratio term. Reject any option that is not.",
+     "eg": "Ratio 5:7 → ages are multiples of 5 and 7; 25, 35 OK, 24, 36 rejected"
+    }
+   ]
   },
   {
    "title": "Ages n Years Ago and n Years Hence",
@@ -39,7 +56,24 @@
     "65 years"
    ],
    "ans": 0,
-   "why": "Each brother gains 5 years: 45 + 3 × 5 = 60 years"
+   "why": "Each brother gains 5 years: 45 + 3 × 5 = 60 years",
+   "tricks": [
+    {
+     "name": "Total change = people × years",
+     "how": "For a group, add or subtract (number of people × years) on the total instead of changing each age.",
+     "eg": "4 people total 120 now → 5 yrs later 120 + 4×5 = 140"
+    },
+    {
+     "name": "Ago to hence: add the full gap",
+     "how": "To jump from n years ago to m years hence, add n + m directly to the old age.",
+     "eg": "Age 6 yrs ago was 14 → 4 yrs hence = 14 + 6 + 4 = 24"
+    },
+    {
+     "name": "The gap between two people is fixed",
+     "how": "The age gap never changes. Find one person's age at any time, then add or subtract the gap for the other.",
+     "eg": "A is 7 yrs older than B; B will be 20 in 5 yrs → A will be 27 then"
+    }
+   ]
   },
   {
    "title": "Ratio of Ages Changing Over Time",
@@ -57,7 +91,24 @@
     "42 years"
    ],
    "ans": 1,
-   "why": "4(5x + 6) = 3(7x + 6) → 20x + 24 = 21x + 18 → x = 6, so P = 30"
+   "why": "4(5x + 6) = 3(7x + 6) → 20x + 24 = 21x + 18 → x = 6, so P = 30",
+   "tricks": [
+    {
+     "name": "Equal ratio differences → 1 part = years",
+     "how": "If both ratios have the same difference, the change in one term equals the years passed. That gives one part.",
+     "eg": "3:4 → 4:5 both differ by 1; 3→4 is 5 yrs → 1 part = 5 → ages 15, 20"
+    },
+    {
+     "name": "Scale ratios to match differences",
+     "how": "If the differences don't match, scale one ratio so they do, then compare terms to get one part.",
+     "eg": "5:7 now, 3:4 after 6 yrs → 6:8; 5→6 = 6 yrs → ages 30, 42"
+    },
+    {
+     "name": "Ratio moves toward 1 over time",
+     "how": "Older:younger ratio falls toward 1 as years pass, so past ratios are bigger. Reject options that break this.",
+     "eg": "Now 3:2, so 5 yrs ago ratio must exceed 1.5; option 4:3 is impossible"
+    }
+   ]
   },
   {
    "title": "Father-Son Age Multiple Problems",
@@ -75,7 +126,24 @@
     "36 years"
    ],
    "ans": 3,
-   "why": "3x + 12 = 2(x + 12) → x = 12, so father = 3 × 12 = 36 years"
+   "why": "3x + 12 = 2(x + 12) → x = 12, so father = 3 × 12 = 36 years",
+   "tricks": [
+    {
+     "name": "Son = sum ÷ (k + 1)",
+     "how": "If father = k × son and the sum is given, son = sum ÷ (k + 1) instantly.",
+     "eg": "Father 5× son, sum 48 → son 48 ÷ 6 = 8, father 40"
+    },
+    {
+     "name": "Gap = (k − 1) × son",
+     "how": "If father is k times son, the gap = (k − 1) × son. Use the given gap to find the son directly.",
+     "eg": "Father 4× son, gap 30 → 3 × son = 30 → son 10, father 40"
+    },
+    {
+     "name": "Two multiples → equate the fixed gap",
+     "how": "Write gap = (k − 1) × son's age at both times and equate them. This avoids long two-variable equations.",
+     "eg": "Now 3×, 5 yrs ago 4× → 2S = 3(S − 5) → S = 15, F = 45"
+    }
+   ]
   },
   {
    "title": "Average Age and Age of a New Member",
@@ -93,7 +161,24 @@
     "32 years"
    ],
    "ans": 2,
-   "why": "9 × 17 − 8 × 15 = 153 − 120 = 33 years"
+   "why": "9 × 17 − 8 × 15 = 153 − 120 = 33 years",
+   "tricks": [
+    {
+     "name": "New member = new avg + old count × rise",
+     "how": "New member's age = new average + (old number of members × increase in average). No totals needed.",
+     "eg": "5 members avg 20, new avg 21 → 21 + 5×1 = 26"
+    },
+    {
+     "name": "Replacement: diff = count × avg change",
+     "how": "If one person replaces another, new age − old age = number of members × change in average.",
+     "eg": "8 people, avg rises 2 when a 30 yr old is replaced → new = 30 + 16 = 46"
+    },
+    {
+     "name": "Same group: avg rises by years passed",
+     "how": "Same members after n years → the average simply goes up by n. Don't recompute totals.",
+     "eg": "Family avg 24 three years ago, no one joined → avg now 27"
+    }
+   ]
   },
   {
    "title": "Solving Age Problems by Option Checking",
@@ -111,7 +196,24 @@
     "14 years"
    ],
    "ans": 1,
-   "why": "Try 10: A = 14. Six years ago they were 8 and 4, and 8 = 2 × 4, so it fits"
+   "why": "Try 10: A = 14. Six years ago they were 8 and 4, and 8 = 2 × 4, so it fits",
+   "tricks": [
+    {
+     "name": "Check the easiest condition first",
+     "how": "Test the ratio or sum first, where most options fail. Then verify the survivor with the time condition.",
+     "eg": "Sum 45, ratio 4:5 → only 20, 25; 5 yrs ago 15:20 = 3:4 confirms"
+    },
+    {
+     "name": "Multiples filter on present ages",
+     "how": "Present ages must be multiples of their ratio terms. Strike out options that are not, without calculating.",
+     "eg": "Ratio 3:7 → younger age divides by 3; options 14, 16 out, 12 stays"
+    },
+    {
+     "name": "Check the future ratio with multiples",
+     "how": "Ages after n years must also be multiples of the new ratio terms. Add n to each option and check.",
+     "eg": "After 4 yrs ratio 5:6 → option 26, 32 becomes 30, 36 = 5:6, fits"
+    }
+   ]
   }
  ]
 }
