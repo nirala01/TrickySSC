@@ -1,0 +1,114 @@
+{
+ "chapter_id": "quant.statistics",
+ "chapter": "Statistics",
+ "sub": "Maths",
+ "practice": "ssc-cgl-statistics-questions.html",
+ "notes": "statistics-notes.html",
+ "concepts": [
+  {
+   "title": "Mean of Raw and Grouped Data",
+   "lines": [
+    "Raw data: Mean = Sum of all observations ÷ Number of observations",
+    "Grouped data: Mean = (sum of f × x) ÷ (sum of f), where f = frequency of value x",
+    "For class intervals, x = class mid-point = (lower limit + upper limit) ÷ 2"
+   ],
+   "example": "Mean of 4, 8, 12, 16 = 40 ÷ 4 = 10",
+   "q": "Values 2, 4, 6 have frequencies 3, 2, 5 respectively. What is the mean?",
+   "opts": [
+    "4",
+    "4.2",
+    "4.4",
+    "4.6"
+   ],
+   "ans": 2,
+   "why": "Sum of f×x = 6 + 8 + 30 = 44; sum of f = 10; mean = 44 ÷ 10 = 4.4"
+  },
+  {
+   "title": "Median of Raw and Grouped Data",
+   "lines": [
+    "Raw data: arrange in order. If n is odd, median = ((n+1)/2)th term",
+    "If n is even, median = average of (n/2)th and (n/2 + 1)th terms",
+    "Grouped: Median = l + [(n/2 − cf) ÷ f] × h, cf = cum. freq. before median class"
+   ],
+   "example": "Median of 7, 3, 9, 5 → 3, 5, 7, 9 → (5 + 7) ÷ 2 = 6",
+   "q": "In grouped data, median class 20 to 30 has f = 10, n = 50, cumulative frequency before it = 18. Median?",
+   "opts": [
+    "25",
+    "26",
+    "28",
+    "27"
+   ],
+   "ans": 3,
+   "why": "Median = 20 + [(25 − 18) ÷ 10] × 10 = 20 + 7 = 27"
+  },
+  {
+   "title": "Mode and Empirical Relation",
+   "lines": [
+    "Mode = the value that occurs most often in the data",
+    "Empirical relation: Mode = 3 Median − 2 Mean (for moderately skewed data)"
+   ],
+   "example": "Mean 20, Median 22 → Mode = 3×22 − 2×20 = 66 − 40 = 26",
+   "q": "Mode of a data is 24 and mean is 30. Using the empirical relation, find the median.",
+   "opts": [
+    "26",
+    "28",
+    "27",
+    "32"
+   ],
+   "ans": 1,
+   "why": "24 = 3 Median − 2×30 → 3 Median = 84 → Median = 28"
+  },
+  {
+   "title": "Range, Variance and Standard Deviation",
+   "lines": [
+    "Range = Highest value − Lowest value",
+    "Variance = average of (x − mean)² = (sum of x²) ÷ n − (mean)²",
+    "Standard deviation (SD) = √Variance"
+   ],
+   "example": "Data 2, 4, 6, 8: mean 5, squared deviations 9,1,1,9 → variance 5, SD √5",
+   "q": "Find the variance of 3, 5, 7, 9, 11.",
+   "opts": [
+    "8",
+    "10",
+    "2√2",
+    "6"
+   ],
+   "ans": 0,
+   "why": "Mean = 7; squared deviations 16 + 4 + 0 + 4 + 16 = 40; variance = 40 ÷ 5 = 8"
+  },
+  {
+   "title": "Effect of Adding or Multiplying a Constant",
+   "lines": [
+    "Add k to each value: mean, median, mode increase by k; range, SD, variance unchanged",
+    "Multiply each value by k: mean, median, mode, range, SD all × k; variance × k²"
+   ],
+   "example": "Mean 10, SD 2. Each value × 3 → mean 30, SD 6, variance 36",
+   "q": "Mean of a data is 15 and SD is 4. Each value is multiplied by 2 and then 5 is added. New mean and SD?",
+   "opts": [
+    "35 and 13",
+    "30 and 8",
+    "35 and 16",
+    "35 and 8"
+   ],
+   "ans": 3,
+   "why": "Mean = 15×2 + 5 = 35; SD = 4×2 = 8 (adding 5 does not change SD)"
+  },
+  {
+   "title": "Corrected Mean After a Wrong Observation",
+   "lines": [
+    "Correct sum = Wrong sum − wrong value + correct value",
+    "Correct mean = Correct sum ÷ n, or old mean + (correct − wrong) ÷ n"
+   ],
+   "example": "Mean of 10 numbers 20; 15 read as 25 → (200 − 25 + 15) ÷ 10 = 19",
+   "q": "Mean of 25 observations was 36. Later, 48 was found wrongly taken as 23. Find the correct mean.",
+   "opts": [
+    "36.5",
+    "35",
+    "37",
+    "38"
+   ],
+   "ans": 2,
+   "why": "Correct sum = 25×36 − 23 + 48 = 925; correct mean = 925 ÷ 25 = 37"
+  }
+ ]
+}
