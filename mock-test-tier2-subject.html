@@ -3165,6 +3165,7 @@ window.imgFail = function (el) {
     const _seen=JSON.parse(localStorage.getItem(_aKey)||'{}');
     if(_pid) _seen['p:'+_pid]=1;
     if(_mid) _seen['m:'+_mid]=1;
+    if(_mid||_pid) _seen['r:'+(_mid||_pid)]={id:attemptId,t:Date.now()};   /* TSSC-VIEWSOL-V1: lets the mock list show View Solution at once */
     localStorage.setItem(_aKey,JSON.stringify(_seen));
   }catch(e){}
   lastResultPayload={attemptId,payload};

@@ -2295,33 +2295,79 @@ function _loadLocalAttempts() {
 function _applyPills() {
   document.querySelectorAll('.mc-attempt').forEach(btn => {
     const card = btn.closest('.mock-card');
-    if (card && card.classList.contains('locked')) return;
+    if (card && card.classList.contains('locked')) { const _s = btn.parentNode && btn.parentNode.querySelector('.mc-sol'); if (_s) _s.remove(); return; }
     const pe = btn.getAttribute('data-pid-en');
     const ph = btn.getAttribute('data-pid-hi');
     if ((pe && __attempted.has(pe)) || (ph && __attempted.has(ph))) {
       btn.innerHTML = '\u21bb Re-attempt';
     }
+    _solLink(btn, pe, ph);   /* TSSC-VIEWSOL-V1 */
   });
 }
 window.tsscApplyPills = _applyPills;  /* TSSC-PAYWALL-V1 */
 
+/* TSSC-VIEWSOL-V1 — "View Solution" below Re-attempt: reopens the latest attempt (answers + solutions) */
+const __review = {};   /* paperId / mockId -> { id, t } of the latest attempt that carries answers */
+let __solUid = null;
+function _noteReview(key, a, docId) {
+  if (!key || !docId || !Array.isArray(a.answers) || !a.answers.length) return;
+  const ts = a.timestamp, t = (ts && ts.toMillis) ? ts.toMillis() : (ts && ts.seconds ? ts.seconds * 1000 : (Date.parse(a.clientSubmittedAt || '') || 0));
+  if (!__review[key] || t >= __review[key].t) __review[key] = { id: String(docId), t: t };
+}
+function _loadLocalReview() {
+  try {
+    const seen = JSON.parse(localStorage.getItem('tssc_attempted') || '{}');
+    Object.keys(seen).forEach(k => {
+      if (k.indexOf('r:') !== 0) return;
+      const v = seen[k], key = k.slice(2);
+      if (v && v.id && (!__review[key] || (v.t || 0) > __review[key].t)) __review[key] = { id: String(v.id), t: v.t || 0 };
+    });
+  } catch (e) {}
+}
+function _solLink(btn, pe, ph) {
+  const foot = btn.parentNode; if (!foot) return;
+  let a = foot.querySelector('.mc-sol');
+  const re = pe && __review[pe], rh = ph && __review[ph];
+  const r = (re && rh) ? (rh.t > re.t ? rh : re) : (re || rh);
+  const url = r ? btn.getAttribute(r === rh ? 'data-hi' : 'data-en') : '';
+  if (!r || !url) { if (a) a.remove(); return; }
+  if (!a) {
+    a = document.createElement('a');
+    a.className = 'mc-sol';
+    a.title = 'See your answers and the solutions of this mock';
+    a.style.cssText = "flex:1 0 100%;display:block;box-sizing:border-box;text-align:center;margin-top:0.35rem;background:#fff;color:#0D9488;border:1.5px solid #5EEAD4;border-radius:8px;padding:0.4rem 0.8rem;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.76rem;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;";
+    a.textContent = '📖 View Solution';
+    btn.insertAdjacentElement('afterend', a);
+  }
+  a.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + 'review=' + encodeURIComponent(r.id);
+}
+window.addEventListener('pageshow', e => {   /* Back button from the test (bfcache): repaint and re-read */
+  if (!e || !e.persisted || !__solUid) return;
+  _loadLocalAttempts(); _loadLocalReview(); _applyPills(); _syncAttempts(__solUid, true);
+});
+
 function _resetPills() {
   __attempted.clear();
+  __solUid = null; Object.keys(__review).forEach(k => delete __review[k]); document.querySelectorAll('.mc-sol').forEach(x => x.remove());   /* TSSC-VIEWSOL-V1 */
   document.querySelectorAll('.mc-attempt').forEach(btn => {
     const card = btn.closest('.mock-card');
     if (!card || !card.classList.contains('locked')) btn.innerHTML = '\u25b6 Attempt Test';
   });
 }
 
-async function _syncAttempts(uid) {
+async function _syncAttempts(uid, force) {
   if (!uid) return;
+  __solUid = uid;   /* TSSC-VIEWSOL-V1 */
   const _ck = 'tssc_attempts_' + uid, _ttl = 10 * 60 * 1000;
-  try {
+  if (!force) try {
     const _c = sessionStorage.getItem(_ck);
     if (_c) {
       const _o = JSON.parse(_c);
-      if (Date.now() - (_o.ts || 0) < _ttl && Array.isArray(_o.p)) {
-        _o.p.forEach(id => __attempted.add(id)); _applyPills(); return;
+      /* TSSC-VIEWSOL-V1: the cache must carry review ids, and a mock finished after it was written forces a fresh read */
+      const _had = new Set(Array.isArray(_o.p) ? _o.p : []);
+      const _fresh = [...__attempted].every(id => _had.has(id));
+      if (Date.now() - (_o.ts || 0) < _ttl && Array.isArray(_o.p) && _o.r && _fresh) {
+        _o.p.forEach(id => __attempted.add(id)); Object.assign(__review, _o.r); _loadLocalReview(); _applyPills(); return;
       }
     }
   } catch (e) {}
@@ -2331,15 +2377,17 @@ async function _syncAttempts(uid) {
       const a = d.data() || {};
       if (a.paperId) __attempted.add(a.paperId);
       if (a.mockId)  __attempted.add(a.mockId);
+      _noteReview(a.mockId, a, d.id); _noteReview(a.paperId, a, d.id);   /* TSSC-VIEWSOL-V1 */
     });
-    try { sessionStorage.setItem(_ck, JSON.stringify({ ts: Date.now(), p: [...__attempted] })); } catch (e) {}
+    _loadLocalReview();
+    try { sessionStorage.setItem(_ck, JSON.stringify({ ts: Date.now(), p: [...__attempted], r: __review })); } catch (e) {}
     _applyPills();
   } catch (e) { console.warn('attempts sync failed:', e.message); }
 }
 
 onAuthStateChanged(_aAuth, user => {
   if (!user) { _resetPills(); return; }
-  _loadLocalAttempts(); _applyPills();
+  _loadLocalAttempts(); _loadLocalReview(); _applyPills();   /* TSSC-VIEWSOL-V1 */
   _syncAttempts(user.uid);
 });
 </script>
