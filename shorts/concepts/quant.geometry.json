@@ -1,0 +1,529 @@
+{
+ "chapter_id": "quant.geometry",
+ "chapter": "Geometry",
+ "sub": "Maths",
+ "practice": "ssc-cgl-geometry-questions.html",
+ "notes": "geometry-notes.html",
+ "concepts": [
+  {
+   "title": "Parallel Lines and a Transversal",
+   "lines": [
+    "Corresponding angles are equal. Alternate interior angles are equal.",
+    "Co-interior (same-side interior) angles add up to 180°.",
+    "Vertically opposite angles are always equal."
+   ],
+   "example": "If one angle is 65°, its alternate angle is 65° and its co-interior angle is 115°.",
+   "q": "Two parallel lines are cut by a transversal. Co-interior angles are (2x + 10)° and (3x + 20)°. Find x.",
+   "opts": [
+    "26",
+    "34",
+    "30",
+    "40"
+   ],
+   "ans": 2,
+   "why": "Co-interior angles sum to 180°: 5x + 30 = 180, so x = 30."
+  },
+  {
+   "title": "Triangle Angle Sum and Exterior Angle Property",
+   "lines": [
+    "The three angles of a triangle always add up to 180°.",
+    "An exterior angle equals the sum of the two interior opposite angles.",
+    "The three exterior angles, one at each vertex, add up to 360°."
+   ],
+   "example": "Angles 50° and 60° → third = 70°, exterior at third vertex = 110°.",
+   "q": "An exterior angle of a triangle is 120°. The interior opposite angles are in ratio 1 : 3. Find the smaller one.",
+   "opts": [
+    "30°",
+    "40°",
+    "60°",
+    "90°"
+   ],
+   "ans": 0,
+   "why": "Exterior = sum of opposite interior angles: x + 3x = 120, so x = 30°."
+  },
+  {
+   "title": "Triangle Inequality and Types of Triangles",
+   "lines": [
+    "The sum of any two sides must be greater than the third side.",
+    "The difference of any two sides must be less than the third side.",
+    "If c is the longest side: c² = a² + b² right, c² < a² + b² acute, c² > a² + b² obtuse."
+   ],
+   "example": "Sides 4, 5, 7: 4 + 5 > 7, so valid. 49 > 16 + 25 = 41, so obtuse.",
+   "q": "Two sides of a triangle are 6 cm and 10 cm. How many integer values can the third side take?",
+   "opts": [
+    "9",
+    "10",
+    "12",
+    "11"
+   ],
+   "ans": 3,
+   "why": "10 − 6 < x < 10 + 6 → 4 < x < 16, so x = 5 to 15, which is 11 values."
+  },
+  {
+   "title": "Congruence Rules: SSS, SAS, ASA, RHS",
+   "lines": [
+    "Valid rules: SSS, SAS (angle between the two sides), ASA/AAS, RHS (right angle-hypotenuse-side).",
+    "AAA and SSA do NOT prove congruence. AAA only proves similarity.",
+    "Corresponding parts of congruent triangles are equal (CPCT)."
+   ],
+   "example": "AB = PQ, BC = QR, included angle B = Q → ABC and PQR congruent by SAS.",
+   "q": "Which of the following is NOT a valid congruence rule for triangles?",
+   "opts": [
+    "SAS",
+    "AAA",
+    "RHS",
+    "ASA"
+   ],
+   "ans": 1,
+   "why": "AAA only shows the same shape (similar). Sizes may differ, so it cannot prove congruence."
+  },
+  {
+   "title": "Similar Triangles and Ratio of Areas",
+   "lines": [
+    "Similar triangles have equal angles and corresponding sides in the same ratio.",
+    "Ratio of areas = square of the ratio of corresponding sides.",
+    "Perimeters, heights and medians are in the same ratio as the sides."
+   ],
+   "example": "Sides in ratio 2 : 3 → areas in ratio 4 : 9.",
+   "q": "Areas of two similar triangles are 81 cm² and 144 cm². What is the ratio of their corresponding medians?",
+   "opts": [
+    "9 : 16",
+    "4 : 3",
+    "3 : 4",
+    "27 : 64"
+   ],
+   "ans": 2,
+   "why": "Medians are in the ratio of the sides = √81 : √144 = 9 : 12 = 3 : 4."
+  },
+  {
+   "title": "Basic Proportionality Theorem (Thales)",
+   "lines": [
+    "A line parallel to one side of a triangle divides the other two sides in the same ratio.",
+    "In triangle ABC, if DE is parallel to BC (D on AB, E on AC), then AD/DB = AE/EC.",
+    "Converse: if a line divides two sides in the same ratio, it is parallel to the third side."
+   ],
+   "example": "AD = 3, DB = 6, AE = 2 → 3/6 = 2/EC, so EC = 4.",
+   "q": "In triangle ABC, DE is parallel to BC, D on AB, E on AC. AD = 4, DB = 6, AC = 15. Find AE.",
+   "opts": [
+    "6",
+    "9",
+    "5",
+    "7.5"
+   ],
+   "ans": 0,
+   "why": "AD/AB = AE/AC → 4/10 = AE/15, so AE = 6."
+  },
+  {
+   "title": "Mid-point Theorem",
+   "lines": [
+    "The line joining the mid-points of two sides of a triangle is parallel to the third side.",
+    "Its length is half of the third side.",
+    "Converse: a line through a mid-point, parallel to another side, bisects the third side."
+   ],
+   "example": "BC = 14 cm → segment joining mid-points of AB and AC = 7 cm.",
+   "q": "Sides of a triangle are 8, 12 and 16 cm. Find the perimeter of the triangle formed by joining the mid-points.",
+   "opts": [
+    "36 cm",
+    "9 cm",
+    "24 cm",
+    "18 cm"
+   ],
+   "ans": 3,
+   "why": "Each new side is half an original side, so perimeter = ½ × 36 = 18 cm."
+  },
+  {
+   "title": "Angle Bisector Theorem (Internal and External)",
+   "lines": [
+    "If the internal bisector of angle A meets BC at D, then BD/DC = AB/AC.",
+    "If the external bisector of angle A meets BC extended at E, then BE/CE = AB/AC."
+   ],
+   "example": "AB = 6, AC = 9, BC = 10 → BD/DC = 2/3, so BD = 4 and DC = 6.",
+   "q": "In triangle PQR, PQ = 8 cm, PR = 12 cm, QR = 15 cm. The bisector of angle P meets QR at S. Find QS.",
+   "opts": [
+    "9 cm",
+    "6 cm",
+    "7.5 cm",
+    "5 cm"
+   ],
+   "ans": 1,
+   "why": "QS/SR = 8/12 = 2/3, so QS = 15 × 2/5 = 6 cm."
+  },
+  {
+   "title": "Centroid: medians divide in 2 : 1",
+   "lines": [
+    "Centroid G is the point where the three medians of a triangle meet.",
+    "G divides each median in 2 : 1. The longer part is from the vertex to G.",
+    "So AG = 2/3 of median AD and GD = 1/3 of AD."
+   ],
+   "example": "Median AD = 18 cm → AG = 12 cm and GD = 6 cm.",
+   "q": "In triangle ABC, G is the centroid and median AD = 15 cm. What is the length of AG?",
+   "opts": [
+    "5 cm",
+    "7.5 cm",
+    "10 cm",
+    "12 cm"
+   ],
+   "ans": 2,
+   "why": "AG = 2/3 × AD = 2/3 × 15 = 10 cm."
+  },
+  {
+   "title": "Incentre and inradius: r = Area / s",
+   "lines": [
+    "Incentre I is where the three angle bisectors of a triangle meet.",
+    "Inradius r = Area / s, where s = (a + b + c)/2 is the semi-perimeter.",
+    "I is at the same distance from all three sides, and that distance is r."
+   ],
+   "example": "Sides 5, 12, 13: s = 15, Area = 30, so r = 30 ÷ 15 = 2.",
+   "q": "A triangle has sides 13 cm, 14 cm and 15 cm. Its area is 84 cm². Find its inradius.",
+   "opts": [
+    "4 cm",
+    "6 cm",
+    "3 cm",
+    "5 cm"
+   ],
+   "ans": 0,
+   "why": "s = (13 + 14 + 15)/2 = 21, so r = 84 ÷ 21 = 4 cm."
+  },
+  {
+   "title": "Circumcentre and circumradius: R = abc / 4Δ",
+   "lines": [
+    "Circumcentre O is where the perpendicular bisectors of the three sides meet.",
+    "O is equidistant from all three vertices. Circumradius R = abc / (4 × Area).",
+    "O lies inside an acute triangle, at the hypotenuse midpoint of a right one, outside an obtuse one."
+   ],
+   "example": "Sides 6, 8, 10, Area 24: R = (6×8×10) ÷ (4×24) = 480 ÷ 96 = 5.",
+   "q": "A triangle has sides 5 cm, 5 cm and 6 cm, and area 12 cm². Find its circumradius.",
+   "opts": [
+    "3 cm",
+    "25/6 cm",
+    "4 cm",
+    "25/8 cm"
+   ],
+   "ans": 3,
+   "why": "R = (5×5×6) ÷ (4×12) = 150 ÷ 48 = 25/8 cm."
+  },
+  {
+   "title": "Orthocentre and the angle at it: 180° − A",
+   "lines": [
+    "Orthocentre H is the point where the three altitudes of a triangle meet.",
+    "Angle BHC = 180° − A. Similarly, AHC = 180° − B and AHB = 180° − C.",
+    "H lies inside an acute triangle, at the right-angle vertex of a right one, outside an obtuse one."
+   ],
+   "example": "If angle A = 70°, then angle BHC = 180° − 70° = 110°.",
+   "q": "H is the orthocentre of acute triangle ABC. If angle BHC = 125°, find angle A.",
+   "opts": [
+    "35°",
+    "55°",
+    "62.5°",
+    "65°"
+   ],
+   "ans": 1,
+   "why": "Angle BHC = 180° − A, so A = 180° − 125° = 55°."
+  },
+  {
+   "title": "Angle at incentre: 90° + A/2",
+   "lines": [
+    "I is the incentre, where the internal angle bisectors of triangle ABC meet.",
+    "Angle BIC = 90° + A/2. Similarly, AIC = 90° + B/2 and AIB = 90° + C/2.",
+    "Reason: BIC = 180° − (B + C)/2 = 180° − (180° − A)/2 = 90° + A/2."
+   ],
+   "example": "If angle A = 60°, then angle BIC = 90° + 30° = 120°.",
+   "q": "I is the incentre of triangle ABC. If angle BIC = 115°, find angle A.",
+   "opts": [
+    "25°",
+    "65°",
+    "50°",
+    "40°"
+   ],
+   "ans": 2,
+   "why": "90° + A/2 = 115° → A/2 = 25° → A = 50°."
+  },
+  {
+   "title": "Pythagoras theorem and common triplets",
+   "lines": [
+    "In a right triangle: hypotenuse² = base² + perpendicular² (c² = a² + b²).",
+    "Common triplets: (3,4,5), (5,12,13), (7,24,25), (8,15,17), (9,40,41), (20,21,29).",
+    "Multiples also work: (6,8,10), (9,12,15), (10,24,26)."
+   ],
+   "example": "Legs 8 and 15: hypotenuse = √(64 + 225) = √289 = 17.",
+   "q": "The hypotenuse of a right triangle is 25 cm and one side is 7 cm. Find the third side.",
+   "opts": [
+    "24 cm",
+    "18 cm",
+    "26 cm",
+    "20 cm"
+   ],
+   "ans": 0,
+   "why": "√(25² − 7²) = √(625 − 49) = √576 = 24 cm."
+  },
+  {
+   "title": "Right triangle: inradius, circumradius, altitude",
+   "lines": [
+    "Circumradius R = hypotenuse/2, because the circumcentre is the midpoint of the hypotenuse.",
+    "Inradius r = (a + b − c)/2, where a and b are the legs and c is the hypotenuse.",
+    "Altitude on the hypotenuse = (a × b)/c."
+   ],
+   "example": "Legs 6, 8, hyp 10: R = 5, r = (6+8−10)/2 = 2, altitude = 48/10 = 4.8.",
+   "q": "In a right triangle with legs 5 cm and 12 cm, find the altitude drawn on the hypotenuse.",
+   "opts": [
+    "6.5 cm",
+    "2 cm",
+    "30/13 cm",
+    "60/13 cm"
+   ],
+   "ans": 3,
+   "why": "Hypotenuse = 13, so altitude = (5 × 12) ÷ 13 = 60/13 cm."
+  },
+  {
+   "title": "Equilateral triangle: height, area, inradius, circumradius",
+   "lines": [
+    "For side a: height h = (√3/2)a and area = (√3/4)a².",
+    "Inradius r = a/(2√3) = h/3. Circumradius R = a/√3 = 2h/3.",
+    "So R = 2r. The centroid, incentre, circumcentre and orthocentre are the same point."
+   ],
+   "example": "Side 6 cm: h = 3√3, area = 9√3, r = √3, R = 2√3 cm.",
+   "q": "The circumradius of an equilateral triangle is 8 cm. What is its inradius?",
+   "opts": [
+    "16 cm",
+    "4 cm",
+    "4√3 cm",
+    "8/√3 cm"
+   ],
+   "ans": 1,
+   "why": "In an equilateral triangle R = 2r, so r = 8 ÷ 2 = 4 cm."
+  },
+  {
+   "title": "Apollonius theorem and length of a median",
+   "lines": [
+    "Apollonius: AB² + AC² = 2(AD² + BD²), where D is the mid-point of BC",
+    "Median to side a: m = ½√(2b² + 2c² − a²)",
+    "Sum of squares of the 3 medians = ¾ × (sum of squares of the 3 sides)"
+   ],
+   "example": "Sides 6, 8, 10: median to 10 = ½√(72 + 128 − 100) = ½√100 = 5",
+   "q": "In triangle ABC, AB = 7, AC = 9 and BC = 8. Find the length of median AD.",
+   "opts": [
+    "6",
+    "7",
+    "8",
+    "7.5"
+   ],
+   "ans": 1,
+   "why": "AD = ½√(2×49 + 2×81 − 64) = ½√196 = 7"
+  },
+  {
+   "title": "Parallelogram, rhombus, rectangle, square properties",
+   "lines": [
+    "Parallelogram: opposite sides and angles equal; diagonals bisect each other",
+    "Rhombus: all sides equal; diagonals bisect at 90°. Area = ½ × d1 × d2",
+    "Rectangle: diagonals equal. Square: diagonals equal and at 90°, diagonal = side × √2"
+   ],
+   "example": "Rhombus diagonals 16 and 12: side = √(8² + 6²) = 10, area = ½×16×12 = 96",
+   "q": "The diagonals of a rhombus are 24 cm and 10 cm. What is its perimeter?",
+   "opts": [
+    "48 cm",
+    "68 cm",
+    "52 cm",
+    "26 cm"
+   ],
+   "ans": 2,
+   "why": "Half-diagonals 12 and 5 → side = √(144 + 25) = 13; perimeter = 4 × 13 = 52 cm"
+  },
+  {
+   "title": "Trapezium properties and mid-segment",
+   "lines": [
+    "Trapezium: one pair of parallel sides a and b. Area = ½ × (a + b) × h",
+    "Mid-segment (joins mid-points of legs) is parallel to the bases and = ½(a + b)",
+    "Angles on the same leg add to 180°. Isosceles trapezium: legs and diagonals equal"
+   ],
+   "example": "Parallel sides 10 and 18: mid-segment = ½(10 + 18) = 14",
+   "q": "A trapezium has parallel sides 12 cm and 20 cm and area 128 cm². Find the distance between the parallel sides.",
+   "opts": [
+    "8 cm",
+    "16 cm",
+    "6 cm",
+    "10 cm"
+   ],
+   "ans": 0,
+   "why": "Area = ½ × (12 + 20) × h → 128 = 16h → h = 8 cm"
+  },
+  {
+   "title": "Polygon: interior, exterior angles and number of diagonals",
+   "lines": [
+    "Sum of interior angles of an n-sided polygon = (n − 2) × 180°",
+    "Regular polygon: each exterior angle = 360°/n; interior + exterior = 180°",
+    "Number of diagonals = n(n − 3)/2"
+   ],
+   "example": "Regular hexagon: exterior = 360°/6 = 60°, interior = 120°, diagonals = 9",
+   "q": "Each interior angle of a regular polygon is 140°. How many diagonals does it have?",
+   "opts": [
+    "36",
+    "20",
+    "35",
+    "27"
+   ],
+   "ans": 3,
+   "why": "Exterior = 180° − 140° = 40°, n = 360/40 = 9; diagonals = 9 × 6 / 2 = 27"
+  },
+  {
+   "title": "Circle: chord properties and perpendicular from the centre",
+   "lines": [
+    "The perpendicular from the centre to a chord bisects the chord",
+    "r² = d² + (half chord)², where d = distance of the chord from the centre",
+    "Equal chords are equidistant from the centre; a longer chord is nearer the centre"
+   ],
+   "example": "r = 13, chord 24: distance from centre = √(13² − 12²) = 5",
+   "q": "A chord of length 16 cm is at a distance of 6 cm from the centre of a circle. What is the radius?",
+   "opts": [
+    "8 cm",
+    "12 cm",
+    "10 cm",
+    "9 cm"
+   ],
+   "ans": 2,
+   "why": "Half chord = 8; r = √(8² + 6²) = √100 = 10 cm"
+  },
+  {
+   "title": "Angle at centre is twice the angle at the circumference",
+   "lines": [
+    "Angle subtended by an arc at the centre = 2 × angle it subtends on the remaining circle",
+    "If angle AOB = 2θ at centre O, angle ACB = θ for any point C on the major arc",
+    "If C is on the minor arc, angle ACB = ½ × reflex angle AOB = 180° − θ"
+   ],
+   "example": "Angle AOB = 110° at centre O → angle ACB = 55° (C on major arc)",
+   "q": "O is the centre of a circle and angle AOB = 100°. C is a point on the minor arc AB. Find angle ACB.",
+   "opts": [
+    "130°",
+    "50°",
+    "100°",
+    "80°"
+   ],
+   "ans": 0,
+   "why": "Reflex angle AOB = 360° − 100° = 260°; angle ACB = ½ × 260° = 130°"
+  },
+  {
+   "title": "Angles in the same segment and in a semicircle",
+   "lines": [
+    "Angles in the same segment (same arc, same side of the chord) are equal",
+    "Angle in a semicircle is 90°: a diameter subtends a right angle on the circle",
+    "Angle in the major segment is acute; angle in the minor segment is obtuse"
+   ],
+   "example": "AB is a diameter, C on circle, angle CAB = 35° → angle CBA = 90° − 35° = 55°",
+   "q": "AB is a diameter of a circle and C is a point on the circle. If AC = 6 cm and BC = 8 cm, find the radius.",
+   "opts": [
+    "10 cm",
+    "4 cm",
+    "7 cm",
+    "5 cm"
+   ],
+   "ans": 3,
+   "why": "Angle ACB = 90°, so AB = √(36 + 64) = 10 cm; radius = 10/2 = 5 cm"
+  },
+  {
+   "title": "Cyclic quadrilateral properties",
+   "lines": [
+    "Opposite angles of a cyclic quadrilateral add up to 180°",
+    "An exterior angle of a cyclic quadrilateral equals the interior opposite angle",
+    "Rectangle, square and isosceles trapezium are cyclic; a rhombus is not (unless square)"
+   ],
+   "example": "ABCD cyclic, angle A = 75° → angle C = 180° − 75° = 105°",
+   "q": "In cyclic quadrilateral ABCD, angle A = (2x + 10)° and angle C = (3x + 20)°. Find angle C.",
+   "opts": [
+    "70°",
+    "110°",
+    "100°",
+    "80°"
+   ],
+   "ans": 1,
+   "why": "2x + 10 + 3x + 20 = 180 → x = 30; angle C = 3(30) + 20 = 110°"
+  },
+  {
+   "title": "Tangent properties and tangent-secant theorem",
+   "lines": [
+    "A tangent is perpendicular to the radius at the point of contact.",
+    "Two tangents drawn from an external point to a circle are equal in length.",
+    "Tangent-secant: if tangent PT and secant PAB are drawn from P, then PT² = PA × PB."
+   ],
+   "example": "PA = 4, PB = 9 → PT² = 4 × 9 = 36, so PT = 6",
+   "q": "From an external point P, a tangent PT and a secant PAB are drawn. If PA = 3 cm and AB = 9 cm, find PT.",
+   "opts": [
+    "5 cm",
+    "6 cm",
+    "3√3 cm",
+    "9 cm"
+   ],
+   "ans": 1,
+   "why": "PB = 3 + 9 = 12; PT² = PA × PB = 3 × 12 = 36 → PT = 6 cm"
+  },
+  {
+   "title": "Alternate segment theorem",
+   "lines": [
+    "Angle between a tangent and a chord at the point of contact = angle in the alternate segment.",
+    "Alternate segment = the part of the circle on the other side of the chord from that angle.",
+    "Tangent at A, chord AB: the tangent-chord angle = angle ACB, with C in the alternate segment."
+   ],
+   "example": "Tangent at A makes 65° with chord AB → angle ACB (alternate segment) = 65°.",
+   "q": "A tangent at A makes 70° with chord AB. C lies in the alternate segment and angle ABC = 50°. Find angle BAC.",
+   "opts": [
+    "70°",
+    "50°",
+    "60°",
+    "80°"
+   ],
+   "ans": 2,
+   "why": "Angle ACB = 70° (alternate segment), so angle BAC = 180° − 70° − 50° = 60°."
+  },
+  {
+   "title": "Intersecting chords theorem",
+   "lines": [
+    "If chords AB and CD meet at P inside a circle, then PA × PB = PC × PD.",
+    "The same rule holds for two secants from an outside point P, using lengths measured from P."
+   ],
+   "example": "PA = 4, PB = 6, PC = 3 → PD = 4 × 6 ÷ 3 = 8",
+   "q": "Chords AB and CD of a circle intersect at P. AP = 6 cm, PB = 4 cm and CP = 3 cm. Find CD.",
+   "opts": [
+    "8 cm",
+    "12 cm",
+    "13 cm",
+    "11 cm"
+   ],
+   "ans": 3,
+   "why": "PD = (6 × 4) ÷ 3 = 8 cm; CD = CP + PD = 3 + 8 = 11 cm"
+  },
+  {
+   "title": "Direct and transverse common tangents: lengths",
+   "lines": [
+    "Let d be the distance between the centres and r1, r2 the radii.",
+    "Direct common tangent length = √(d² − (r1 − r2)²).",
+    "Transverse common tangent length = √(d² − (r1 + r2)²)."
+   ],
+   "example": "d = 13, r1 = 8, r2 = 3 → direct = √(169 − 25) = √144 = 12",
+   "q": "Two circles of radii 5 cm and 3 cm have centres 17 cm apart. Find the length of the transverse common tangent.",
+   "opts": [
+    "15 cm",
+    "√285 cm",
+    "16 cm",
+    "12 cm"
+   ],
+   "ans": 0,
+   "why": "Transverse = √(d² − (r1 + r2)²) = √(289 − 64) = √225 = 15 cm"
+  },
+  {
+   "title": "Two circles: number of common tangents",
+   "lines": [
+    "Separate (d > r1 + r2): 4 tangents. Touching externally (d = r1 + r2): 3 tangents.",
+    "Intersecting (r1 − r2 < d < r1 + r2): 2 tangents. Touching internally (d = r1 − r2): 1.",
+    "One inside the other, not touching (d < r1 − r2): 0 tangents. Take r1 ≥ r2."
+   ],
+   "example": "r1 = 5, r2 = 3, d = 8 → d = r1 + r2, touching externally → 3 tangents",
+   "q": "Two circles have radii 7 cm and 4 cm, and their centres are 5 cm apart. How many common tangents can be drawn?",
+   "opts": [
+    "1",
+    "3",
+    "2",
+    "4"
+   ],
+   "ans": 2,
+   "why": "7 − 4 = 3 < d = 5 < 7 + 4 = 11, so the circles intersect → 2 common tangents"
+  }
+ ]
+}
