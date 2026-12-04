@@ -21,7 +21,24 @@
     "4.6"
    ],
    "ans": 2,
-   "why": "Sum of f×x = 6 + 8 + 30 = 44; sum of f = 10; mean = 44 ÷ 10 = 4.4"
+   "why": "Sum of f×x = 6 + 8 + 30 = 44; sum of f = 10; mean = 44 ÷ 10 = 4.4",
+   "tricks": [
+    {
+     "name": "Assumed mean shortcut",
+     "how": "Pick a middle value A, subtract A from every value. Mean = A + (sum of deviations ÷ n).",
+     "eg": "48, 50, 53, 49: A=50, devs −2,0,3,−1, sum 0 → mean = 50 + 0 = 50"
+    },
+    {
+     "name": "Equal-gap data: average the ends",
+     "how": "If values rise by the same gap (AP), mean = (first + last) ÷ 2. No need to add everything.",
+     "eg": "Mean of 3, 7, 11, 15, 19 = (3 + 19) ÷ 2 = 11"
+    },
+    {
+     "name": "Step deviation for grouped data",
+     "how": "With equal class width h, use u = (x − A) ÷ h. Mean = A + (sum fu ÷ sum f) × h.",
+     "eg": "x 10,20,30; f 2,3,5: A=20, u −1,0,1, sum fu 3 → 20 + (3÷10)×10 = 23"
+    }
+   ]
   },
   {
    "title": "Median of Raw and Grouped Data",
@@ -39,7 +56,24 @@
     "27"
    ],
    "ans": 3,
-   "why": "Median = 20 + [(25 − 18) ÷ 10] × 10 = 20 + 7 = 27"
+   "why": "Median = 20 + [(25 − 18) ÷ 10] × 10 = 20 + 7 = 27",
+   "tricks": [
+    {
+     "name": "Never take the middle before sorting",
+     "how": "Always arrange values in order first. The middle of the jumbled list is a common trap.",
+     "eg": "7, 3, 9, 5, 1 → 1, 3, 5, 7, 9 → median 5, not 9"
+    },
+    {
+     "name": "Equal-gap data: median = mean",
+     "how": "For data in AP, median = mean = (first + last) ÷ 2, whether n is odd or even.",
+     "eg": "5, 10, 15, 20, 25, 30 → median = (5 + 30) ÷ 2 = 17.5"
+    },
+    {
+     "name": "Median class: first cf ≥ n/2",
+     "how": "In grouped data, find n/2, then pick the first class whose cumulative frequency reaches it.",
+     "eg": "n=50, cf 8, 20, 32, 45, 50: n/2 = 25 → first cf ≥ 25 is 32, so 3rd class"
+    }
+   ]
   },
   {
    "title": "Mode and Empirical Relation",
@@ -56,7 +90,24 @@
     "32"
    ],
    "ans": 1,
-   "why": "24 = 3 Median − 2×30 → 3 Median = 84 → Median = 28"
+   "why": "24 = 3 Median − 2×30 → 3 Median = 84 → Median = 28",
+   "tricks": [
+    {
+     "name": "Mode − Mean = 3(Median − Mean)",
+     "how": "Find the gap between median and mean, triple it, and add it to the mean. Keep the sign.",
+     "eg": "Mean 40, Median 38 → Mode = 40 + 3×(−2) = 34"
+    },
+    {
+     "name": "Mean = (3 Median − Mode) ÷ 2",
+     "how": "Rearrange the empirical rule directly when the mean is asked. This avoids solving an equation.",
+     "eg": "Mode 30, Median 26 → Mean = (78 − 30) ÷ 2 = 24"
+    },
+    {
+     "name": "Median = (Mode + 2 Mean) ÷ 3",
+     "how": "When mode and mean are given, plug them straight in to get the median.",
+     "eg": "Mode 18, Mean 24 → Median = (18 + 48) ÷ 3 = 22"
+    }
+   ]
   },
   {
    "title": "Range, Variance and Standard Deviation",
@@ -74,7 +125,24 @@
     "6"
    ],
    "ans": 0,
-   "why": "Mean = 7; squared deviations 16 + 4 + 0 + 4 + 16 = 40; variance = 40 ÷ 5 = 8"
+   "why": "Mean = 7; squared deviations 16 + 4 + 0 + 4 + 16 = 40; variance = 40 ÷ 5 = 8",
+   "tricks": [
+    {
+     "name": "Variance = mean of squares − square of mean",
+     "how": "Add the squares, divide by n, then subtract mean². This is faster than finding each deviation.",
+     "eg": "2, 4, 6, 8: sum x² = 120 → 120÷4 − 5² = 30 − 25 = 5"
+    },
+    {
+     "name": "AP data: variance = (n² − 1)d² ÷ 12",
+     "how": "For n terms with common gap d, use this formula directly. SD = √ of the result.",
+     "eg": "2, 4, 6, 8: n=4, d=2 → (16 − 1) × 4 ÷ 12 = 5, SD √5"
+    },
+    {
+     "name": "Two numbers: SD = difference ÷ 2",
+     "how": "For just two values a and b, SD = (larger − smaller) ÷ 2. Variance is its square.",
+     "eg": "SD of 6 and 14 = (14 − 6) ÷ 2 = 4, variance 16"
+    }
+   ]
   },
   {
    "title": "Effect of Adding or Multiplying a Constant",
@@ -91,7 +159,24 @@
     "35 and 8"
    ],
    "ans": 3,
-   "why": "Mean = 15×2 + 5 = 35; SD = 4×2 = 8 (adding 5 does not change SD)"
+   "why": "Mean = 15×2 + 5 = 35; SD = 4×2 = 8 (adding 5 does not change SD)",
+   "tricks": [
+    {
+     "name": "Adding moves centre, not spread",
+     "how": "Adding or subtracting k changes mean, median and mode by k. SD, variance and range stay the same.",
+     "eg": "Mean 10, SD 2; add 5 to each → mean 15, SD still 2, variance 4"
+    },
+    {
+     "name": "y = ax + b: SD ignores b",
+     "how": "New mean = a×mean + b. New SD = |a| × SD. New variance = a² × variance.",
+     "eg": "Mean 10, SD 2; y = 3x − 4 → mean 30 − 4 = 26, SD 6"
+    },
+    {
+     "name": "Negative multiplier: SD stays positive",
+     "how": "Multiplying by −k scales SD by k, never giving −SD. Variance is multiplied by k².",
+     "eg": "SD 4; each × (−2) → SD 8, not −8; variance 16 × 4 = 64"
+    }
+   ]
   },
   {
    "title": "Corrected Mean After a Wrong Observation",
@@ -108,7 +193,24 @@
     "38"
    ],
    "ans": 2,
-   "why": "Correct sum = 25×36 − 23 + 48 = 925; correct mean = 925 ÷ 25 = 37"
+   "why": "Correct sum = 25×36 − 23 + 48 = 925; correct mean = 925 ÷ 25 = 37",
+   "tricks": [
+    {
+     "name": "Adjust the mean, skip the sum",
+     "how": "New mean = old mean + (correct − wrong) ÷ n. There is no need to rebuild the total.",
+     "eg": "Mean of 10 numbers 20; 15 read as 25 → 20 + (15 − 25) ÷ 10 = 19"
+    },
+    {
+     "name": "Many errors: net the changes",
+     "how": "Add all (correct − wrong) values into one net change, then divide by n once.",
+     "eg": "n=20, mean 40; 32 read as 23, 60 read as 66 → +9 − 6 = 3 → 40.15"
+    },
+    {
+     "name": "'A read as B': B is the wrong value",
+     "how": "In 'A read as B', B went into the wrong sum. Subtract B and add A. Reversing them flips the answer.",
+     "eg": "'15 read as 25' → wrong 25, correct 15 → mean falls by 10 ÷ n"
+    }
+   ]
   }
  ]
 }
