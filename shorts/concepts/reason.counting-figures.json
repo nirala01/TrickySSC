@@ -21,7 +21,24 @@
     "20"
    ],
    "ans": 1,
-   "why": "n = 5 parts → 5×6/2 = 15 triangles."
+   "why": "n = 5 parts → 5×6/2 = 15 triangles.",
+   "tricks": [
+    {
+     "name": "Apex lines: n(n+1)/2",
+     "how": "Count the small triangles along the base (n). Total triangles = n(n+1)/2.",
+     "eg": "5 small triangles on base → 5×6/2 = 15 triangles"
+    },
+    {
+     "name": "Parallel cuts: multiply by (k+1)",
+     "how": "If k lines cut across parallel to the base, find the apex count first, then multiply by (k+1).",
+     "eg": "4 base parts, 1 parallel line → 10 × 2 = 20 triangles"
+    },
+    {
+     "name": "Count rays, then choose 2",
+     "how": "Count all lines from the apex, including the 2 sides (r). Any 2 of them make a triangle: r(r−1)/2.",
+     "eg": "5 rays from apex (incl. sides) → 5×4/2 = 10 triangles"
+    }
+   ]
   },
   {
    "title": "Counting triangles in a square with diagonals",
@@ -39,7 +56,24 @@
     "20"
    ],
    "ans": 2,
-   "why": "8 smallest + 4 like ABO (2 parts) + 4 halves like ABC (4 parts) = 16"
+   "why": "8 smallest + 4 like ABO (2 parts) + 4 halves like ABC (4 parts) = 16",
+   "tricks": [
+    {
+     "name": "Square + both diagonals = 8",
+     "how": "Memorise it. 4 small triangles at the centre + 4 half-square triangles. Never recount.",
+     "eg": "Square ABCD, diagonals: AOB, BOC, COD, DOA + ABC, BCD, CDA, DAB = 8"
+    },
+    {
+     "name": "Add both midlines → 16",
+     "how": "Diagonals plus both lines joining midpoints of opposite sides: count by size 8 + 4 + 4.",
+     "eg": "8 smallest + 4 of two pieces + 4 half-squares = 16 triangles"
+    },
+    {
+     "name": "Label points, list once",
+     "how": "Name every corner and crossing, write each triangle as 3 letters, and skip any repeat of the same letters.",
+     "eg": "AOB and BOA are the same triangle → count once; diagonals give 8"
+    }
+   ]
   },
   {
    "title": "Counting squares in an n × n grid",
@@ -57,7 +91,24 @@
     "30"
    ],
    "ans": 3,
-   "why": "1² + 2² + 3² + 4² = 1 + 4 + 9 + 16 = 30"
+   "why": "1² + 2² + 3² + 4² = 1 + 4 + 9 + 16 = 30",
+   "tricks": [
+    {
+     "name": "Squares = n(n+1)(2n+1)/6",
+     "how": "For an n × n grid, put n into the sum-of-squares formula instead of counting by hand.",
+     "eg": "4 × 4 grid → 4×5×9/6 = 30 squares"
+    },
+    {
+     "name": "k × k fits (n − k + 1)² times",
+     "how": "To count squares of only one size, use (n − k + 1)².",
+     "eg": "5 × 5 grid, 3 × 3 squares → (5 − 3 + 1)² = 9"
+    },
+    {
+     "name": "Memorise 1, 5, 14, 30, 55, 91, 140, 204",
+     "how": "These are the total squares for n = 1 to 8. Spot the grid size and read off the answer.",
+     "eg": "8 × 8 chessboard → 204 squares, not 64"
+    }
+   ]
   },
   {
    "title": "Counting rectangles in a grid",
@@ -75,7 +126,24 @@
     "30"
    ],
    "ans": 0,
-   "why": "(3×4/2) × (3×4/2) = 6 × 6 = 36"
+   "why": "(3×4/2) × (3×4/2) = 6 × 6 = 36",
+   "tricks": [
+    {
+     "name": "m(m+1)/2 × n(n+1)/2",
+     "how": "Pick 2 of the (m+1) lines one way and 2 of the (n+1) lines the other way, then multiply.",
+     "eg": "3 × 3 grid: (3×4/2) × (3×4/2) = 6 × 6 = 36 rectangles"
+    },
+    {
+     "name": "Non-squares = rectangles − squares",
+     "how": "If the question says rectangles that are not squares, subtract the square count from the total.",
+     "eg": "3 × 3 grid: 36 − 14 = 22 non-square rectangles"
+    },
+    {
+     "name": "Single strip: n(n+1)/2",
+     "how": "One row of n boxes gives n(n+1)/2 rectangles, the same as a 1 × n grid.",
+     "eg": "Row of 4 boxes: 4×5/2 = 10 rectangles"
+    }
+   ]
   },
   {
    "title": "Counting straight lines in a figure",
@@ -93,7 +161,24 @@
     "14"
    ],
    "ans": 1,
-   "why": "4 horizontal + 4 vertical + 2 diagonals = 10 straight lines"
+   "why": "4 horizontal + 4 vertical + 2 diagonals = 10 straight lines",
+   "tricks": [
+    {
+     "name": "Count by direction",
+     "how": "Count all horizontal lines, then vertical, then slanting ones, and add the three totals.",
+     "eg": "Square with 1 vertical midline: 2 horizontal + 3 vertical = 5 lines"
+    },
+    {
+     "name": "Extend, don't split",
+     "how": "A line running straight through crossing points is one line. Never count its pieces separately.",
+     "eg": "Diagonal through centre O: AC is 1 line, not AO + OC = 2"
+    },
+    {
+     "name": "Every bend starts a new line",
+     "how": "Wherever a path turns, the straight line ends and a new one begins.",
+     "eg": "Path A→B→C with a turn at B: AB and BC = 2 straight lines"
+    }
+   ]
   },
   {
    "title": "Counting circles and other shapes",
@@ -111,7 +196,24 @@
     "7"
    ],
    "ans": 3,
-   "why": "3² − 3 + 1 = 7 (3 single, 3 shared by two, 1 shared by all)"
+   "why": "3² − 3 + 1 = 7 (3 single, 3 shared by two, 1 shared by all)",
+   "tricks": [
+    {
+     "name": "Concentric: n circles, n − 1 rings",
+     "how": "Count the boundaries only. n circles give 1 inner disc + (n − 1) rings.",
+     "eg": "4 concentric circles → 4 circles, 1 disc + 3 rings"
+    },
+    {
+     "name": "Venn regions = n² − n + 1",
+     "how": "When every pair of circles crosses, the maximum number of regions inside is n² − n + 1.",
+     "eg": "3 Venn circles → 9 − 3 + 1 = 7 regions inside"
+    },
+    {
+     "name": "Cuts don't add circles",
+     "how": "Trace each full circle once. Lines or diameters cutting it make sectors, not extra circles.",
+     "eg": "Circle with 2 diameters: still 1 circle, 4 sectors"
+    }
+   ]
   }
  ]
 }
