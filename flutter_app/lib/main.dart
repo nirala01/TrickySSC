@@ -11,6 +11,7 @@ import 'profile.dart';
 import 'screens/choose_exam.dart';
 import 'screens/login.dart';
 import 'screens/shell.dart';
+import 'ucb.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -35,6 +36,7 @@ class TrickyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      navigatorKey: appNavigator, // TSSC-UCB-V1
       title: 'TrickySSC',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(

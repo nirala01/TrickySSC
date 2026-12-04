@@ -349,7 +349,7 @@ function card(p, ent) {
         <div class="order-kicker">Course purchased</div>
         <div class="order-course">${esc(name)}${c.chip ? `<span class="exam-chip ${c.cls}">${esc(c.chip)}</span>` : ''}</div>
         <div style="margin-top:.35rem;">
-          <span class="pill ${paid ? 'p-paid' : 'p-pending'}">${paid ? 'paid' : 'not completed'}</span>${p.gateway === 'google-play' ? ' <span class="pill p-pending" style="background:#E0F2FE;color:#075985;">bought in the app</span>' : ''}${p.refunded === true ? ' <span class="pill p-pending" style="background:#FEE2E2;color:#B91C1C;">refunded</span>' : ''}
+          <span class="pill ${paid ? 'p-paid' : 'p-pending'}">${paid ? 'paid' : 'not completed'}</span>${p.gateway === 'google-play' || p.gateway === 'razorpay-app' ? ' <span class="pill p-pending" style="background:#E0F2FE;color:#075985;">bought in the app</span>' : ''}${p.refunded === true ? ' <span class="pill p-pending" style="background:#FEE2E2;color:#B91C1C;">refunded</span>' : ''}
         </div>
       </div>
       <div class="order-amt">&#8377;${esc(p.amount ?? '')}</div>

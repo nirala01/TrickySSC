@@ -12,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'data.dart';
 import 'profile.dart';
+import 'ucb.dart';
 import 'ui/sect_note.dart';
 import 'ui/soft.dart';
 
@@ -69,6 +70,13 @@ class Billing with WidgetsBindingObserver {
 
   /// The name of a pass just opened, for the "Payment successful" message.
   final ValueNotifier<String?> unlocked = ValueNotifier<String?>(null);
+
+  /// TSSC-UCB-V1: a Razorpay step in progress ("Opening Razorpay…", "Opening your pass…"); null = none.
+  final ValueNotifier<String?> step = ValueNotifier<String?>(null);
+
+  /// The pass last sent to Google Play (also the one a Razorpay choice is for).
+  String get lastProduct => _lastProduct;
+  String keyOf(String productId) => _keyOf(productId);
 
   /// Ask Google Play again for purchases it has confirmed (the "Check now" button, and on returning to the app).
   void recheck() {
@@ -159,6 +167,8 @@ class Billing with WidgetsBindingObserver {
     // TSSC-FULLNEW-V1: a Full Access holder gets a course added after they paid. The Worker opens it when asked
     // for the student's offer, so ask once at start and reload the passes.
     quote().then((_) => onGranted?.call()).catchError((_) {});
+    // TSSC-UCB-V1: Google Play's choice screen (Google Play or Razorpay), when catalog.json turns it on
+    Ucb.I.init();
   }
 
   // TSSC-PAYSTEPS-V1: "Payment successful" also for a pass that opened while the app was closed (Google told the

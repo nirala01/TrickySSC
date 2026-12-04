@@ -467,7 +467,84 @@ async function rtdn(sa, pid, body) {
   return json({ ok: true, skipped: 'not-used' });   // test message, a cancelled pending payment, subscriptions
 }
 
+// ---- TSSC-UCB-V1 (2026-12-04): user choice billing (Razorpay inside the app, next to Google Play) ----
+// The trickyssc-pay Worker creates and opens these orders (payments/{razorpay order id} with channel
+// 'android-ucb', the externalTransactionToken from Google Play's choice screen, and the student's state).
+// Google requires every such sale to be reported within 24 hours, and a refund to be reported too. A cron
+// (every 15 minutes) reports what is not yet reported; a failed report is retried at the next run.
+// Google charges its fee on reported sales (Play's fee less 4%) and invoices it monthly.
+const IN_STATES = ['ANDAMAN AND NICOBAR ISLANDS', 'ANDHRA PRADESH', 'ARUNACHAL PRADESH', 'ASSAM', 'BIHAR', 'CHANDIGARH', 'CHHATTISGARH',
+  'DADRA AND NAGAR HAVELI AND DAMAN AND DIU', 'DELHI', 'GOA', 'GUJARAT', 'HARYANA', 'HIMACHAL PRADESH', 'JAMMU AND KASHMIR', 'JHARKHAND',
+  'KARNATAKA', 'KERALA', 'LADAKH', 'LAKSHADWEEP', 'MADHYA PRADESH', 'MAHARASHTRA', 'MANIPUR', 'MEGHALAYA', 'MIZORAM', 'NAGALAND', 'ODISHA',
+  'PUDUCHERRY', 'PUNJAB', 'RAJASTHAN', 'SIKKIM', 'TAMIL NADU', 'TELANGANA', 'TRIPURA', 'UTTAR PRADESH', 'UTTARAKHAND', 'WEST BENGAL'];
+// Google's id for the sale: 1-63 characters of a-z 0-9 _ -, no personal data. Razorpay order ids are case-sensitive,
+// so the id is a hash of the order id (stable, so a retry never reports the same sale twice).
+async function ucbExternalId(orderId) {
+  const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(orderId)));
+  return 'rzp-' + [...h.slice(0, 20)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+const fv = (f, k) => {
+  const x = (f || {})[k] || {};
+  return x.stringValue ?? x.timestampValue ?? (x.booleanValue != null ? x.booleanValue : x.integerValue != null ? Number(x.integerValue) : x.doubleValue);
+};
+async function ucbReport(sa, pid) {
+  const tok = await accessToken(sa);
+  const r = await fetch(`${fsBase(pid)}:runQuery`, {
+    method: 'POST', headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json' },
+    body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'payments' }], where: { fieldFilter: { field: { fieldPath: 'channel' }, op: 'EQUAL', value: { stringValue: 'android-ucb' } } }, limit: 500 } }),
+  });
+  if (r.status !== 200) { console.log('ucb-query', r.status); return { error: 'query ' + r.status }; }
+  const rows = (await r.json()).map((x) => (x || {}).document).filter(Boolean);
+  const api = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${PACKAGE}/externalTransactions`;
+  const out = { reported: 0, refunds: 0, failed: 0 };
+  for (const doc of rows) {
+    const f = doc.fields || {}, path = doc.name.split('/documents/')[1];
+    if (fv(f, 'status') !== 'paid') continue;
+    const orderId = fv(f, 'orderId') || path.split('/').pop();
+    const extId = fv(f, 'ucbExternalId') || await ucbExternalId(orderId);
+    const now = Date.now();
+    if (!fv(f, 'ucbReportedAt')) {
+      const amount = Number(fv(f, 'amount') || 0);
+      const state = IN_STATES.includes(fv(f, 'ucbState')) ? fv(f, 'ucbState') : '';
+      const body = {
+        originalPreTaxAmount: { priceMicros: String(Math.round(amount * 1e6)), currency: 'INR' },
+        originalTaxAmount: { priceMicros: '0', currency: 'INR' },  // no GST registration: no tax charged
+        transactionTime: new Date(Date.parse(fv(f, 'paidAt')) || now).toISOString(),
+        oneTimeTransaction: { externalTransactionToken: fv(f, 'ucbToken') || '' },
+        userTaxAddress: state ? { regionCode: 'IN', administrativeArea: state } : { regionCode: 'IN' },
+      };
+      if (fv(f, 'mode') === 'test') body.testPurchase = {};
+      const res = await fetch(`${api}?externalTransactionId=${extId}`, { method: 'POST', headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      const txt = await res.text();
+      const ok = res.status === 200 || res.status === 409;   // 409: Google already has it
+      await fsPatch(pid, tok, path, ok
+        ? { ucbExternalId: str(extId), ucbReportedAt: ts(now), ucbReportError: str('') }
+        : { ucbExternalId: str(extId), ucbReportError: str(`${res.status} ${txt}`.slice(0, 300)), ucbLastTry: ts(now) },
+        ok ? ['ucbExternalId', 'ucbReportedAt', 'ucbReportError'] : ['ucbExternalId', 'ucbReportError', 'ucbLastTry']);
+      if (ok) out.reported++; else { out.failed++; console.log('ucb-report', res.status, txt.slice(0, 200)); }
+      if (!ok) continue;
+    }
+    // a refund (flagged by the trickyssc-pay Worker from Razorpay's refund event, or by hand) is reported once
+    if (fv(f, 'refunded') === true && !fv(f, 'ucbRefundReportedAt')) {
+      const body = { refundTime: new Date(Date.parse(fv(f, 'refundedAt')) || now).toISOString(), fullRefund: {} };
+      const res = await fetch(`${api}/${extId}:refund`, { method: 'POST', headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      const txt = await res.text();
+      const ok = res.status === 200 || (res.status === 400 && /already|refunded|canceled/i.test(txt));
+      await fsPatch(pid, tok, path, ok ? { ucbRefundReportedAt: ts(now) } : { ucbReportError: str(`refund ${res.status} ${txt}`.slice(0, 300)) },
+        ok ? ['ucbRefundReportedAt'] : ['ucbReportError']);
+      if (ok) out.refunds++; else { out.failed++; console.log('ucb-refund', res.status, txt.slice(0, 200)); }
+    }
+  }
+  return out;
+}
+
 export default {
+  // TSSC-UCB-V1: every 15 minutes, report app Razorpay sales and refunds to Google Play
+  async scheduled(event, env, ctx) {
+    if (!env.GOOGLE_SA_JSON) return;
+    const sa = JSON.parse(env.GOOGLE_SA_JSON);
+    ctx.waitUntil(ucbReport(sa, sa.project_id).then((o) => console.log('ucb-run', JSON.stringify(o))).catch((e) => console.log('ucb-run-error', String(e).slice(0, 200))));
+  },
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });

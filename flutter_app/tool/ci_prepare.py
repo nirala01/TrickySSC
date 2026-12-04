@@ -90,6 +90,18 @@ for d in ("drawable", "drawable-v21"):
 </resources>
 ''', encoding="utf-8")
 
+# 2c''. Razorpay checkout (TSSC-UCB-V1): keep its classes when the release build shrinks the code
+(dst / "app/proguard-rules.pro").write_text("""-keepattributes *Annotation*
+-dontwarn com.razorpay.**
+-keep class com.razorpay.** {*;}
+-optimizations !method/inlining/
+-keepclasseswithmembers class * {
+  public void onPayment*(...);
+}
+-dontwarn proguard.annotation.Keep
+-dontwarn proguard.annotation.KeepClassMembers
+""", encoding="utf-8")
+
 # 2d. skip the release "lint vital" check: it crashes inside a plugin (google_sign_in_android)
 #     and only checks code style, not whether the app works.
 root = dst / "build.gradle.kts" if (dst / "build.gradle.kts").exists() else dst / "build.gradle"

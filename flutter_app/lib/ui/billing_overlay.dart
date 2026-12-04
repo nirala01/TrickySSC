@@ -82,6 +82,10 @@ class _BillingOverlayState extends State<BillingOverlay> {
         valueListenable: Billing.I.busy,
         builder: (_, b, __) => b ? _wait('Confirming your payment…\nPlease wait, do not close the app.') : const SizedBox.shrink(),
       ),
+      ValueListenableBuilder<String?>(
+        valueListenable: Billing.I.step, // TSSC-UCB-V1: Razorpay steps
+        builder: (_, t, __) => t != null ? _wait(t) : const SizedBox.shrink(),
+      ),
     ]);
   }
 }

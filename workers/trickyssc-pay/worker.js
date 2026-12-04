@@ -298,6 +298,12 @@ async function upgradeAllowed(uid, product, token) {
 async function handleOrder(req, env, origin) {
   const body = await req.json().catch(() => ({}));
   const { idToken, courseId, name, mobile, place } = body;
+  /* TSSC-UCB-V1 (2026-12-04) — an order from the Android app's user choice billing (Razorpay chosen on
+     Google Play's choice screen). It carries Google's externalTransactionToken and the student's state;
+     the trickyssc-play Worker reports the sale to Google Play from these (Google requires it within 24 h). */
+  const ucbToken = String(body.ucbToken || '').slice(0, 2000);
+  const ucbState = String(body.ucbState || '').toUpperCase().trim();
+  if (ucbToken && !ucbState) return json({ error: 'Please choose your state.' }, 400, origin);
 
   const user = await verifyIdToken(idToken);
   if (!user) return json({ error: 'Please sign in again.' }, 401, origin);
@@ -357,6 +363,8 @@ async function handleOrder(req, env, origin) {
     currency: 'INR',
     status: 'created',
     catalogVersion: priced.version,
+    ...(ucbToken ? { channel: 'android-ucb', gateway: 'razorpay-app', ucbToken, ucbState,
+                     playProductId: String(body.playProductId || '').slice(0, 80), platform: 'app' } : {}),
     mode: String(env.RAZORPAY_KEY_ID).startsWith('rzp_test') ? 'test' : 'live',
     createdAt: new Date().toISOString()
   }, token);

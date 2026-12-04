@@ -381,6 +381,9 @@ List<Exam> exams = List.of(_builtIn);
 /// TSSC-OPENCAT-V1: group key -> its card's words (name, sub, title), from catalog.json "groups".
 Map<String, Map<String, String>> examGroups = const {};
 
+/// TSSC-UCB-V1: catalog.json "payments" ({"ucb": true} = Razorpay next to Google Play in the app; "ucbTesters": [emails]).
+Map<String, dynamic> payments = const {};
+
 /// Goes up each time [exams] is replaced, so open screens can rebuild.
 final ValueNotifier<int> catalogVersion = ValueNotifier(0);
 
@@ -432,6 +435,7 @@ class Catalog {
         }
       }
       examGroups = g;
+      payments = j['payments'] is Map ? Map<String, dynamic>.from(j['payments'] as Map) : const {};
       aicApplyCatalog(j); // All India Challenge series ("aic", "aicChsl"): on / off, first day, last round
       _v = v;
       exams = list;

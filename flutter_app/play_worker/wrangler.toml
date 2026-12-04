@@ -10,3 +10,7 @@ keep_vars = true
 
 [observability]
 enabled = true
+
+# TSSC-UCB-V1: report app Razorpay sales (user choice billing) to Google Play every 15 minutes
+[triggers]
+crons = ["*/15 * * * *"]

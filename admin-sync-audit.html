@@ -203,7 +203,7 @@ async function run() {
   };
   const isFullOrder = p => keysOf(p).includes('all-mocks') || /^p-upgrade-all|^p-all-mocks$|^upgrade-full$/.test(p.courseId || '') || /^upgrade_full_|^pass_all_mocks$/.test(p.productId || '');
 
-  const b1 = [], b2 = [], b3 = [], b4 = [], b6 = [], b7 = [], b8 = [];
+  const b1 = [], b2 = [], b3 = [], b4 = [], b6 = [], b7 = [], b8 = [], b9 = [];
   let handOnly = 0;
   Object.keys(byUid).forEach(uid => {
     const rows = byUid[uid].slice().sort((x, y) => paidAt(x) - paidAt(y)), e = ENT[uid] || {}, mods = e.modules || {}, ft = fullTill(e);
@@ -220,6 +220,9 @@ async function run() {
         b1.push([who(p), p.productLabel || p.courseId, 'Rs ' + (p.amount ?? ''), fmtD(at), isPlay(p) ? 'app' : 'website', shut.map(k => k + (mods[k] ? (mods[k].active === false ? ' (closed by hand)' : ' (ran out ' + fmtD(ts(mods[k].expiresAt)) + ')') : ' (never opened)')).join(', '), p.orderId || p._id]);
       if (isFullOrder(p) && !liveTill(mods['all-mocks']) && !liveTill(e.allAccess) && shut.length < keys.length)
         b2.push([who(p), p.productLabel || p.courseId, fmtD(at), isPlay(p) ? 'app' : 'website', SERIES.filter(k => !liveTill(mods[k])).join(', ') || '(none now)', p.orderId || p._id]);
+      /* TSSC-UCB-V1: Razorpay sales made inside the app must reach Google Play within 24 hours */
+      if (p.channel === 'android-ucb' && (!p.ucbReportedAt || (p.refunded === true && !p.ucbRefundReportedAt)) && Date.now() - at > 3600000)
+        b9.push([who(p), p.productLabel || p.courseId, 'Rs ' + (p.amount ?? ''), fmtD(at), p.ucbReportedAt ? 'refund not reported' : 'sale not reported', p.ucbReportError || '-', p.orderId || p._id]);
       if (isPlay(p) && !(Number(p.amount) > 0)) b7.push([who(p), p.productLabel || p.productId, fmtD(at), p.orderId || p._id]);
       if (!isPlay(p) && p.gateway !== 'free-upgrade') {
         const w = prod(p.courseId), g = p.grantedKeys || [];
@@ -251,10 +254,12 @@ async function run() {
   add(b4.length ? 'warn' : 'ok', 'Refunded on Google Play, pass still open', 'By your rule a refund only flags the order. Revoke from admin premium if the pass should close.', ['Student', 'Bought', 'Amount', 'Refunded', 'Still open', 'Order'], b4);
   add(b3.length ? 'warn' : 'ok', 'Pass runs longer than its orders explain', 'One order gives one year. A longer date usually means the year was added twice for one payment. It is in the student\'s favour; listed so you know.', ['Student', 'Key', 'Orders', 'Runs till', 'Extra', 'Account'], b3);
   add(b6.length ? 'warn' : 'ok', 'Same phone or email paid under two logins', 'Google sign-in and mobile OTP are separate accounts. A student who paid on one and signs in with the other sees the course locked.', ['Phone / email', 'Logins', 'Account ids'], b6);
+  add(b9.length ? 'bad' : 'ok', 'Razorpay sales in the app not yet reported to Google Play', 'Google requires each one within 24 hours. The trickyssc-play Worker reports them every 15 minutes; the error column says why one failed.', ['Student', 'Bought', 'Paid', 'On', 'What', 'Last error', 'Order'], b9);
   add(b7.length ? 'info' : 'ok', 'App orders with no amount recorded', 'Google confirmed the payment while the app was closed; the amount is filled in when the student next opens the app.', ['Student', 'Bought', 'Paid', 'Order'], b7);
   add('info', 'For information', '', ['What', 'Count'], [
     ['Paid orders (real money)', paid.length],
     ['of these, bought in the app (Google Play)', paid.filter(isPlay).length],
+    ['of these, bought in the app (Razorpay)', paid.filter(p => p.channel === 'android-ucb').length],
     ['Accounts with a paid order', Object.keys(byUid).length],
     ['Accounts with an open pass but no paid order (opened by hand or test)', handOnly],
     ['Website orders whose record lists more keys than the product opens (display only)', b8.length]
