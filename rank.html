@@ -249,7 +249,7 @@ function estimatedRankCard(paperId, marks, maxMarks){
 // Language-agnostic leaderboard key: drop a trailing hi/en/hindi/english token
 // so Hindi and English candidates for the same paper share one ranking.
 function lbBaseId(id){
-  return String(id||'').replace(/([_\-])(hi|en|hindi|english)$/i,'');
+  return String(id||'').replace(/^(.*?[^_\-])[_\-](hi|en|hindi|english)$/i,'$1');
 }
 
 const params = new URLSearchParams(location.search);

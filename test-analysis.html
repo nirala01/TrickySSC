@@ -1828,8 +1828,8 @@ function renderAttempts(attempts) {
     const _sm = (!_isChapter && window.tsscSubjMarks) ? window.tsscSubjMarks(a) : {};
     const _lb = _isChapter ? (a.lbKey||(function(){ const c=String(a.chapterId||a.chapter||'').replace(/[^a-zA-Z0-9]/g,''); return c?'cw_'+c+'_L'+(parseInt(a.level)||1)+'_T'+(parseInt(a.testNum)||1):''; })())   /* TSSC-CWRANK-V1 */
       : (a.testKind==='pyq-subject') ? '' : (a.testKind==='mock-subject' && a.subjectKey)
-      ? String(a.baseMockId||String(a.mockId||'').replace(/__[a-z]+$/i,'')).replace(/([_\-])(hi|en|hindi|english)$/i,'')+'__'+a.subjectKey   /* TSSC-SUBJECT-MOCK-V1 */
-      : String(a.paperId||a.mockId||'').replace(/([_\-])(hi|en|hindi|english)$/i,'');
+      ? String(a.baseMockId||String(a.mockId||'').replace(/__[a-z]+$/i,'')).replace(/^(.*?[^_\-])[_\-](hi|en|hindi|english)$/i,'$1')+'__'+a.subjectKey   /* TSSC-SUBJECT-MOCK-V1 */
+      : String(a.paperId||a.mockId||'').replace(/^(.*?[^_\-])[_\-](hi|en|hindi|english)$/i,'$1');
     /* TSSC-REVIEW-V1 — only attempts that carry the answers log can be reopened */
     const _canReview = !!(a.id && Array.isArray(a.answers) && a.answers.length);
     return `<tr>
@@ -1981,8 +1981,8 @@ const tsOf = a => a.timestamp?.toDate ? a.timestamp.toDate().getTime() : (a.clie
 const cwLbKey = a => { const c=String(a.chapterId||a.chapter||'').replace(/[^a-zA-Z0-9]/g,''); return c ? 'cw_'+c+'_L'+(parseInt(a.level)||1)+'_T'+(parseInt(a.testNum)||1) : ''; };
 const lbKey = a => { if(isChapter(a)) return a.lbKey||cwLbKey(a);
   if(a.testKind==='pyq-subject') return '';
-  if(a.testKind==='mock-subject' && a.subjectKey){ const b=a.baseMockId||String(a.mockId||'').replace(/__[a-z]+$/i,''); return b ? String(b).replace(/([_\-])(hi|en|hindi|english)$/i,'')+'__'+a.subjectKey : ''; }   /* TSSC-SUBJECT-MOCK-V1 */
-  const id=a.paperId||a.mockId||''; return id ? String(id).replace(/([_\-])(hi|en|hindi|english)$/i,'') : ''; };
+  if(a.testKind==='mock-subject' && a.subjectKey){ const b=a.baseMockId||String(a.mockId||'').replace(/__[a-z]+$/i,''); return b ? String(b).replace(/^(.*?[^_\-])[_\-](hi|en|hindi|english)$/i,'$1')+'__'+a.subjectKey : ''; }   /* TSSC-SUBJECT-MOCK-V1 */
+  const id=a.paperId||a.mockId||''; return id ? String(id).replace(/^(.*?[^_\-])[_\-](hi|en|hindi|english)$/i,'$1') : ''; };
 const examTier = a => (a.exam||'ssc-cgl')+'|'+(isTier2(a)?'tier2':'tier1');
 /* TSSC-DASHNAV-V2: the full name of the test as the student saw it (date/shift or mock number kept) */
 function fullTestName(a){
