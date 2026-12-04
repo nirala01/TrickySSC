@@ -73,9 +73,11 @@ String cwKey(Att a) {
 
 String lbKeyOf(Att a) {
   if (isChapter(a)) return s(a['lbKey']).isNotEmpty ? s(a['lbKey']) : cwKey(a);
-  if (a['testKind'] == 'pyq-subject') return '';
-  if (a['testKind'] == 'mock-subject' && s(a['subjectKey']).isNotEmpty) {
-    final b = s(a['baseMockId']).isNotEmpty ? s(a['baseMockId']) : s(a['mockId']).replaceAll(RegExp(r'__[a-z]+$', caseSensitive: false), '');
+  // TSSC-PYQSUBLB-V1 (2026-12-04): a previous-year paper's subject section has its own board too (the test writes
+  // it under the same key: lbBase of its id), so its analysis shows rank and leaderboard like a mock section
+  if ((a['testKind'] == 'mock-subject' || a['testKind'] == 'pyq-subject') && s(a['subjectKey']).isNotEmpty) {
+    final base = a['testKind'] == 'pyq-subject' ? s(a['basePaperId']) : s(a['baseMockId']);
+    final b = base.isNotEmpty ? base : s(a['mockId']).replaceAll(RegExp(r'__[a-z]+$', caseSensitive: false), '');
     return b.isEmpty ? '' : '${_strip(b)}__${a['subjectKey']}';
   }
   final id = s(a['paperId']).isNotEmpty ? s(a['paperId']) : s(a['mockId']);
