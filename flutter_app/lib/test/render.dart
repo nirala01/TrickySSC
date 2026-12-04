@@ -81,8 +81,13 @@ String? _table(List<String> parts) {
   return b.toString();
 }
 
+// TSSC-PARTLABEL-V1: spot-the-error part labels "(1)/ word" are shown as "(1) word" (same as the website).
+final RegExp _partLbl = RegExp(r'\(([A-Ea-e1-9]|[ivIV]{1,4})\)\s*/(?=\s+[A-Za-z]|[A-Za-z]{2})\s*');
+String _labels(String s) => s.replaceAllMapped(_partLbl, (m) => '(${m[1]}) ');
+
 /// Question text → HTML (website: formatQText).
 String questionHtml(String raw) {
+  raw = _labels(raw);
   raw = raw.replaceFirst(RegExp(r'^\s*\[FIGURE-BASED\]\s*', caseSensitive: false), '');
   if (raw.isEmpty) return '';
   raw = _resolveImg(raw);
@@ -103,6 +108,7 @@ String questionHtml(String raw) {
 /// Option and solution text → HTML (website: [BR] handling + renderContent).
 String contentHtml(String raw) {
   if (raw.isEmpty) return '';
+  raw = _labels(raw);
   var s = _resolveImg(raw.split('[BR]').join('<br>'));
   final hasTags = RegExp(r'<[a-z]', caseSensitive: false).hasMatch(s);
   if (!hasTags) s = s.replaceAll('\n', '<br>');
