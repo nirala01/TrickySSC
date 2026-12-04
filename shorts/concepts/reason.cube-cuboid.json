@@ -1,0 +1,99 @@
+{
+ "chapter_id": "reason.cube-cuboid",
+ "chapter": "Cube and Cuboid",
+ "sub": "Reasoning",
+ "practice": "ssc-cgl-dice-cube-cuboid-questions.html",
+ "notes": null,
+ "concepts": [
+  {
+   "title": "Cutting a painted cube into n³ small cubes",
+   "lines": [
+    "If each edge of a cube is divided into n equal parts, it gives n³ small cubes.",
+    "n = big cube edge ÷ small cube edge. Cuts needed = (n − 1) in each of the 3 directions.",
+    "Total cuts = 3(n − 1). Only the outer surface (6 faces) of the big cube is painted."
+   ],
+   "example": "Edge divided into 4 parts → 4³ = 64 small cubes using 3 × 3 = 9 cuts",
+   "q": "A cube of edge 12 cm is painted and cut into small cubes of edge 3 cm. How many small cubes are formed?",
+   "opts": [
+    "16",
+    "64",
+    "48",
+    "36"
+   ],
+   "ans": 1,
+   "why": "n = 12 ÷ 3 = 4, so number of small cubes = 4³ = 64."
+  },
+  {
+   "title": "Cubes with 3, 2, 1 and 0 faces painted",
+   "lines": [
+    "3 faces painted = 8 (corners). 2 faces painted = 12(n − 2) (edges, without corners).",
+    "1 face painted = 6(n − 2)² (face centres). 0 faces painted = (n − 2)³ (hidden inside).",
+    "Check: 8 + 12(n − 2) + 6(n − 2)² + (n − 2)³ = n³"
+   ],
+   "example": "n = 4: 3 faces = 8, 2 faces = 24, 1 face = 24, 0 faces = 8. Total = 64",
+   "q": "A painted cube is cut into 125 equal small cubes. How many small cubes have exactly two faces painted?",
+   "opts": [
+    "54",
+    "27",
+    "24",
+    "36"
+   ],
+   "ans": 3,
+   "why": "n = 5, so cubes with 2 faces painted = 12(n − 2) = 12 × 3 = 36."
+  },
+  {
+   "title": "Cube painted in different colours on opposite faces",
+   "lines": [
+    "Each pair of opposite faces gets one colour (3 pairs, 3 colours), so adjacent faces differ.",
+    "8 corner cubes show all 3 colours. 12(n − 2) edge cubes show exactly 2 colours.",
+    "Cubes with only one colour = 6(n − 2)². For one colour pair, it is 2(n − 2)²."
+   ],
+   "example": "n = 3: 8 cubes with 3 colours, 12 with 2 colours, 6 with 1 colour",
+   "q": "A cube's opposite faces are painted red-red, blue-blue, green-green. It is cut into 64 equal cubes. How many show only red?",
+   "opts": [
+    "8",
+    "16",
+    "4",
+    "24"
+   ],
+   "ans": 0,
+   "why": "n = 4. Each red face has (4 − 2)² = 4 such cubes. There are 2 red faces, so 2 × 4 = 8."
+  },
+  {
+   "title": "Cuboid cutting: counting small pieces",
+   "lines": [
+    "A cuboid with a, b, c pieces along its 3 edges gives a × b × c small pieces.",
+    "If painted: 0 faces = (a−2)(b−2)(c−2). 3 faces = 8 corners (when a, b, c ≥ 2).",
+    "2 faces = 4[(a−2) + (b−2) + (c−2)]. 1 face = 2[(a−2)(b−2) + (b−2)(c−2) + (c−2)(a−2)]."
+   ],
+   "example": "Painted 6×4×3 cuboid into 1 cm cubes → 72 cubes; 0 faces painted = 4×2×1 = 8",
+   "q": "A painted cuboid 5 cm × 4 cm × 3 cm is cut into 1 cm cubes. How many cubes have exactly two faces painted?",
+   "opts": [
+    "20",
+    "18",
+    "24",
+    "30"
+   ],
+   "ans": 2,
+   "why": "Two faces painted = 4[(5−2) + (4−2) + (3−2)] = 4 × 6 = 24."
+  },
+  {
+   "title": "Minimum cuts for a required number of pieces",
+   "lines": [
+    "With x, y, z straight cuts in 3 directions, pieces = (x + 1)(y + 1)(z + 1).",
+    "To get the most pieces, split the cuts as equally as possible among the 3 directions.",
+    "Minimum cuts for N pieces: write N = a × b × c with a, b, c close. Cuts = a + b + c − 3."
+   ],
+   "example": "64 pieces = 4 × 4 × 4 → minimum cuts = 4 + 4 + 4 − 3 = 9",
+   "q": "What is the minimum number of straight cuts needed to cut a cube into 100 identical pieces, without rearranging pieces?",
+   "opts": [
+    "9",
+    "11",
+    "10",
+    "12"
+   ],
+   "ans": 1,
+   "why": "100 = 5 × 5 × 4, so cuts = 4 + 4 + 3 = 11. 10 cuts give at most 5 × 4 × 4 = 80 pieces."
+  }
+ ]
+}
