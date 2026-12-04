@@ -1,0 +1,117 @@
+{
+ "chapter_id": "reason.counting-figures",
+ "chapter": "Counting Figures",
+ "sub": "Reasoning",
+ "practice": "ssc-cgl-figure-series-classification-analogy-questions.html",
+ "notes": null,
+ "concepts": [
+  {
+   "title": "Counting triangles in a divided triangle",
+   "lines": [
+    "Lines from the top vertex split the base into n parts → total triangles = n(n+1)/2.",
+    "If k lines also cut across parallel to the base, multiply by (k+1).",
+    "Or count singles, then pairs, then bigger groups, so nothing is missed."
+   ],
+   "example": "3 lines from apex make 4 small triangles → 4×5/2 = 10 triangles",
+   "q": "Lines from the top vertex of a triangle divide it into 5 small triangles side by side. How many triangles in all?",
+   "opts": [
+    "10",
+    "15",
+    "12",
+    "20"
+   ],
+   "ans": 1,
+   "why": "n = 5 parts → 5×6/2 = 15 triangles."
+  },
+  {
+   "title": "Counting triangles in a square with diagonals",
+   "lines": [
+    "Square with both diagonals: 4 small triangles + 4 half-square triangles = 8.",
+    "Add both lines joining midpoints of opposite sides: total becomes 16.",
+    "Count by size: smallest first, then those made of 2 pieces, then 4 pieces."
+   ],
+   "example": "Square ABCD, diagonals meet at O: AOB, BOC, COD, DOA + ABC, BCD, CDA, DAB = 8",
+   "q": "A square has both diagonals and both lines joining midpoints of opposite sides. How many triangles are formed?",
+   "opts": [
+    "8",
+    "12",
+    "16",
+    "20"
+   ],
+   "ans": 2,
+   "why": "8 smallest + 4 like ABO (2 parts) + 4 halves like ABC (4 parts) = 16"
+  },
+  {
+   "title": "Counting squares in an n × n grid",
+   "lines": [
+    "Total squares = 1² + 2² + 3² + ... + n² = n(n+1)(2n+1)/6.",
+    "A k × k square fits in (n − k + 1)² positions.",
+    "An 8 × 8 chessboard has 204 squares."
+   ],
+   "example": "3 × 3 grid: 9 (1×1) + 4 (2×2) + 1 (3×3) = 14 squares",
+   "q": "How many squares in all are there in a 4 × 4 grid of equal small squares?",
+   "opts": [
+    "16",
+    "20",
+    "25",
+    "30"
+   ],
+   "ans": 3,
+   "why": "1² + 2² + 3² + 4² = 1 + 4 + 9 + 16 = 30"
+  },
+  {
+   "title": "Counting rectangles in a grid",
+   "lines": [
+    "An m × n grid has (m+1) and (n+1) lines; any 2 of each form a rectangle.",
+    "Total rectangles = m(m+1)/2 × n(n+1)/2 (this includes squares).",
+    "Rectangles that are not squares = total rectangles − total squares."
+   ],
+   "example": "2 × 3 grid: (2×3/2) × (3×4/2) = 3 × 6 = 18 rectangles",
+   "q": "How many rectangles (including squares) are there in a 3 × 3 grid of equal small squares?",
+   "opts": [
+    "36",
+    "14",
+    "22",
+    "30"
+   ],
+   "ans": 0,
+   "why": "(3×4/2) × (3×4/2) = 6 × 6 = 36"
+  },
+  {
+   "title": "Counting straight lines in a figure",
+   "lines": [
+    "Count horizontal, vertical and slanting lines separately, then add.",
+    "A line passing straight through many points or crossings is still one line.",
+    "A bent or broken path counts as separate straight lines."
+   ],
+   "example": "Square with both diagonals: 4 sides + 2 diagonals = 6 straight lines",
+   "q": "A square is divided into a 3 × 3 grid of equal small squares, and both its diagonals are drawn. How many straight lines?",
+   "opts": [
+    "8",
+    "10",
+    "12",
+    "14"
+   ],
+   "ans": 1,
+   "why": "4 horizontal + 4 vertical + 2 diagonals = 10 straight lines"
+  },
+  {
+   "title": "Counting circles and other shapes",
+   "lines": [
+    "Count each complete circle once, even if other circles or lines cut through it.",
+    "n concentric circles = n circles, forming 1 inner disc and n − 1 rings.",
+    "n circles, each pair crossing (Venn style), make at most n² − n + 1 regions inside."
+   ],
+   "example": "2 overlapping circles: 2 circles, 3 regions (left only, common, right only)",
+   "q": "Three circles overlap like a Venn diagram, each pair crossing and all three sharing a centre part. How many regions inside?",
+   "opts": [
+    "6",
+    "8",
+    "9",
+    "7"
+   ],
+   "ans": 3,
+   "why": "3² − 3 + 1 = 7 (3 single, 3 shared by two, 1 shared by all)"
+  }
+ ]
+}
