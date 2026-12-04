@@ -21,7 +21,24 @@
     "Thursday"
    ],
    "ans": 1,
-   "why": "The gap includes 29 Feb 2020, so 366 days = 2 odd days → Thursday + 2 = Saturday"
+   "why": "The gap includes 29 Feb 2020, so 366 days = 2 odd days → Thursday + 2 = Saturday",
+   "tricks": [
+    {
+     "name": "Same date next year: shift +1 or +2",
+     "how": "A date moves 1 weekday ahead per year, or 2 if a 29 Feb falls between the two dates.",
+     "eg": "10 Mar 2023 Fri → 10 Mar 2024 Sun, +2 since 29 Feb 2024 is crossed"
+    },
+    {
+     "name": "Jan or Feb trap: check the starting year",
+     "how": "For Jan or Feb dates, +2 needs the starting year to be leap. For Mar to Dec, it needs the next year to be leap.",
+     "eg": "1 Jan 2024 Mon → 1 Jan 2025 Wed (+2); 1 Mar 2024 Fri → 1 Mar 2025 Sat (+1)"
+    },
+    {
+     "name": "Odd days over n years = n + leap count",
+     "how": "Count the years, add the number of leap years inside, divide by 7. The remainder is the shift.",
+     "eg": "1 Jan 2016 Fri → 1 Jan 2024: 8 + 2 leaps = 10 → rem 3 → Monday"
+    }
+   ]
   },
   {
    "title": "Leap year rule and century years",
@@ -39,7 +56,19 @@
     "2400"
    ],
    "ans": 3,
-   "why": "2400 ÷ 400 = 6 exactly; 1800, 1900 and 2100 are not divisible by 400"
+   "why": "2400 ÷ 400 = 6 exactly; 1800, 1900 and 2100 are not divisible by 400",
+   "tricks": [
+    {
+     "name": "Test only the last two digits ÷ 4",
+     "how": "For a non-century year, check just the last two digits for divisibility by 4.",
+     "eg": "1996 → 96 ÷ 4 = 24 → leap; 2034 → 34 ÷ 4 leaves 2 → not leap"
+    },
+    {
+     "name": "Century: drop 00, then test ÷ 4",
+     "how": "For a century year, remove the two zeros. If what remains is divisible by 4, it is a leap year.",
+     "eg": "2400 → 24 ÷ 4 = 6 → leap; 1900 → 19 not ÷ 4 → not leap"
+    }
+   ]
   },
   {
    "title": "Odd days in 100, 200, 300 and 400 years",
@@ -57,7 +86,24 @@
     "5 odd days"
    ],
    "ans": 1,
-   "why": "1500 = 1200 + 300; 1200 years give 0 odd days, 300 years give 1 → total 1 odd day"
+   "why": "1500 = 1200 + 300; 1200 years give 0 odd days, 300 years give 1 → total 1 odd day",
+   "tricks": [
+    {
+     "name": "Centuries cycle 5, 3, 1, 0",
+     "how": "Divide the hundreds by 4. Remainder 1 → 5 odd days, 2 → 3, 3 → 1, 0 → 0.",
+     "eg": "1700 yrs: 17 ÷ 4 rem 1 → 5 odd days; 1800 yrs: rem 2 → 3 odd days"
+    },
+    {
+     "name": "Century's last day: never Tue, Thu, Sat",
+     "how": "Odd days 5, 3, 1, 0 give only Fri, Wed, Mon, Sun. Reject Tue, Thu and Sat options instantly.",
+     "eg": "31 Dec 2000 → 0 odd days → Sunday; 31 Dec 1900 → 1 → Monday"
+    },
+    {
+     "name": "Century's first day: never Wed, Fri, Sun",
+     "how": "First day = last day of the previous century + 1, so it can only be Sat, Thu, Tue or Mon.",
+     "eg": "1 Jan 1901 = Mon + 1 = Tuesday; 1 Jan 2001 = Sun + 1 = Monday"
+    }
+   ]
   },
   {
    "title": "Day of the week for a given date",
@@ -75,7 +121,24 @@
     "Sunday"
    ],
    "ans": 2,
-   "why": "1900 yrs→1, 49 yrs→5 (12 leap), 26 days→5; total 11 → 4 odd days → Thursday"
+   "why": "1900 yrs→1, 49 yrs→5 (12 leap), 26 days→5; total 11 → 4 odd days → Thursday",
+   "tricks": [
+    {
+     "name": "Leftover years: Y + quotient of Y ÷ 4",
+     "how": "Odd days in Y leftover years = Y + leap years = Y + quotient of Y ÷ 4. Then take the remainder ÷ 7.",
+     "eg": "46 years → 46 + 11 = 57 → 57 ÷ 7 rem 1 odd day"
+    },
+    {
+     "name": "Month codes, then add the date",
+     "how": "Add month odd days up to the previous month, add the date, then take the remainder ÷ 7.",
+     "eg": "15 Aug: 3+0+3+2+3+2+3 = 16, + 15 = 31 → 31 ÷ 7 rem 3"
+    },
+    {
+     "name": "Start from a known anchor date",
+     "how": "Begin from a date you know, like 1 Jan 2023 Sun, and add the odd days of the gap. This skips century work.",
+     "eg": "15 Aug 2023 is 226 days after 1 Jan → rem 2 → Sun + 2 = Tuesday"
+    }
+   ]
   },
   {
    "title": "Same calendar year: when does it repeat",
@@ -93,7 +156,19 @@
     "2024"
    ],
    "ans": 1,
-   "why": "2019 is leap+3, so it repeats after 11 years: odd days 2019–2029 total 14 → 0, and 2030 is ordinary"
+   "why": "2019 is leap+3, so it repeats after 11 years: odd days 2019–2029 total 14 → 0, and 2030 is ordinary",
+   "tricks": [
+    {
+     "name": "Year ÷ 4 remainder gives the gap",
+     "how": "Remainder 0 → +28, 1 → +6, 2 or 3 → +11. Valid only when no 1900 or 2100 lies between.",
+     "eg": "2026 ÷ 4 rem 2 → +11 → 2037; 2025 rem 1 → +6 → 2031"
+    },
+    {
+     "name": "Trap: a non-leap century breaks the rule",
+     "how": "If 1900 or 2100 lies in the span, count odd days year by year instead of using 6, 11 or 28.",
+     "eg": "1900 to 1905: 1+1+1+1+2+1 = 7 → 1900 repeats in 1906, not 1928"
+    }
+   ]
   },
   {
    "title": "Day after or before n days",
@@ -110,7 +185,24 @@
     "Sunday"
    ],
    "ans": 0,
-   "why": "100 = 14×7 + 2 → 2 odd days; go back 2 days from Wednesday → Monday"
+   "why": "100 = 14×7 + 2 → 2 odd days; go back 2 days from Wednesday → Monday",
+   "tricks": [
+    {
+     "name": "Cut big n with known multiples of 7",
+     "how": "Subtract the nearest multiple of 7 (70, 140, 350, 364, 700) to get the remainder fast.",
+     "eg": "Mon + 365 days: 365 − 364 = 1 → Tuesday"
+    },
+    {
+     "name": "Days ago: back r = forward 7 − r",
+     "how": "For days before, count back by the remainder r or forward by 7 − r, whichever is easier.",
+     "eg": "Wed, 45 days ago: rem 3 → back 3 = Sunday (forward 4 is also Sunday)"
+    },
+    {
+     "name": "Trap: 'nth day' means n − 1 days after",
+     "how": "If today is counted as day 1, the nth day is only n − 1 days after today.",
+     "eg": "Today Mon; 10th day counting today = after 9 days → rem 2 → Wednesday"
+    }
+   ]
   },
   {
    "title": "Clock angle: | 30H − 5.5M |",
@@ -127,7 +219,24 @@
     "115°"
    ],
    "ans": 3,
-   "why": "|30×10 − 5.5×10| = |300 − 55| = 245° > 180°, so angle = 360° − 245° = 115°"
+   "why": "|30×10 − 5.5×10| = |300 − 55| = 245° > 180°, so angle = 360° − 245° = 115°",
+   "tricks": [
+    {
+     "name": "5.5M = 5M + half of M",
+     "how": "Work out 5.5M mentally as 5 times M plus half of M, then subtract it from 30H.",
+     "eg": "4:46 → 5.5×46 = 230 + 23 = 253; |120 − 253| = 133°"
+    },
+    {
+     "name": "Above 180°? Subtract it from 360°",
+     "how": "If |30H − 5.5M| exceeds 180°, the smaller angle is 360° minus the result.",
+     "eg": "9:10 → |270 − 55| = 215° → 360 − 215 = 145°"
+    },
+    {
+     "name": "Reverse: M = 2(30H ± θ) ÷ 11",
+     "how": "To find when the hands make angle θ between H and H+1, try both + and − and keep values from 0 to 60.",
+     "eg": "90° between 3 and 4: 2(90 ± 90) ÷ 11 → 0 or 32 8/11 min past 3"
+    }
+   ]
   },
   {
    "title": "Hands together, opposite, right angles: times per day",
@@ -144,7 +253,24 @@
     "22"
    ],
    "ans": 2,
-   "why": "Right angles occur 22 times in 12 hours, so 2 × 22 = 44 times in 24 hours"
+   "why": "Right angles occur 22 times in 12 hours, so 2 × 22 = 44 times in 24 hours",
+   "tricks": [
+    {
+     "name": "Meeting time: 60H ÷ 11 min past H",
+     "how": "The hands coincide between H and H+1 at 60H/11 minutes past H. They meet every 65 5/11 min.",
+     "eg": "Between 4 and 5: 60×4 ÷ 11 = 240/11 = 21 9/11 min past 4"
+    },
+    {
+     "name": "Opposite: 2(30H ± 180) ÷ 11 min past H",
+     "how": "Use 30H − 180 for H ≥ 7 and 30H + 180 for H ≤ 4. Between 5 and 7 they are opposite only at 6:00.",
+     "eg": "Between 7 and 8: 2(210 − 180) ÷ 11 = 60/11 = 5 5/11 min past 7"
+    },
+    {
+     "name": "Straight line = together + opposite",
+     "how": "Straight-line count = coincide + opposite. Right angles = 2 per hour minus the shared 3:00 and 9:00.",
+     "eg": "24 h: 22 + 22 = 44 straight; right angles 2×24 − 4 = 44"
+    }
+   ]
   },
   {
    "title": "Time when hands coincide between two hours",
@@ -162,7 +288,24 @@
     "22 2/11 min past 4"
    ],
    "ans": 2,
-   "why": "Time = 60H ÷ 11 = 60 × 4 ÷ 11 = 240/11 = 21 9/11 min past 4."
+   "why": "Time = 60H ÷ 11 = 60 × 4 ÷ 11 = 240/11 = 21 9/11 min past 4.",
+   "tricks": [
+    {
+     "name": "Split as 5H + 5H/11",
+     "how": "Coincide minutes past H = 5H + 5H/11. Take 5H, then add the same number divided by 11.",
+     "eg": "Between 4 and 5: 20 + 20/11 = 21 9/11 min past 4"
+    },
+    {
+     "name": "Add 720/11 min per coincidence",
+     "how": "Starting from 12:00, the k-th coincidence comes after k × 720/11 min (65 5/11 min each).",
+     "eg": "2nd after 12: 2 × 720/11 = 130 10/11 min → 2:10 10/11"
+    },
+    {
+     "name": "No coincidence between 11 and 12",
+     "how": "60 × 11 ÷ 11 = 60 min, which is 12:00 itself. So 11 times in 12 h and 22 times in a day, not 24.",
+     "eg": "Between 11 and 12: 60 × 11 ÷ 11 = 60 min → happens only at 12:00"
+    }
+   ]
   },
   {
    "title": "Mirror image and water image of a clock time",
@@ -179,7 +322,24 @@
     "6:35"
    ],
    "ans": 0,
-   "why": "Mirror time = 11:60 − 4:25 = 7:35."
+   "why": "Mirror time = 11:60 − 4:25 = 7:35.",
+   "tricks": [
+    {
+     "name": "Mirror: subtract from 11:60",
+     "how": "Mirror time = 11:60 − time. Check: time + mirror time must equal 12:00.",
+     "eg": "Mirror of 4:25: 11:60 − 4:25 = 7:35; check 4:25 + 7:35 = 12:00"
+    },
+    {
+     "name": "Use 23:60 for 11:00 to 12:59",
+     "how": "If the time is from 11:00 to 12:59, subtract from 23:60 instead, or you get a zero or negative hour.",
+     "eg": "Mirror of 12:20: 23:60 − 12:20 = 11:40"
+    },
+    {
+     "name": "Water image: subtract from 18:30",
+     "how": "Water image = 18:30 − time. If the hour is over 12, remove 12. Check: time + image = 18:30 or 6:30.",
+     "eg": "Water image of 7:15: 18:30 − 7:15 = 11:15"
+    }
+   ]
   },
   {
    "title": "Clock gaining or losing time",
@@ -197,7 +357,24 @@
     "4:36 pm"
    ],
    "ans": 3,
-   "why": "9 am to 5 pm = 8 hours; loss = 3 × 8 = 24 min; clock shows 5:00 − 0:24 = 4:36 pm."
+   "why": "9 am to 5 pm = 8 hours; loss = 3 × 8 = 24 min; clock shows 5:00 − 0:24 = 4:36 pm.",
+   "tricks": [
+    {
+     "name": "Total error = x × t",
+     "how": "Multiply the error per hour by the hours since the clock was set. Add it for a gain, subtract it for a loss.",
+     "eg": "Loses 3 min/h, set right at 8 am: at 2 pm, 3 × 6 = 18 min lost → shows 1:42 pm"
+    },
+    {
+     "name": "Shown to true: × 60/(60+x)",
+     "how": "If the clock gains x min/h, true time = shown time × 60/(60+x). For a loss, use 60/(60−x).",
+     "eg": "Gains 5 min/h, shows 13 h passed: true = 13 × 60/65 = 12 h"
+    },
+    {
+     "name": "Correct again when error = 720 min",
+     "how": "A clock shows the right time again once its total gain or loss reaches 12 h = 720 min.",
+     "eg": "Gains 2 min/h: 720 ÷ 2 = 360 h = 15 days to show the correct time again"
+    }
+   ]
   }
  ]
 }
