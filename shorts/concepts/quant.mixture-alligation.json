@@ -21,7 +21,24 @@
     "1:3"
    ],
    "ans": 2,
-   "why": "(75 − 70):(70 − 60) = 5:10 = 1:2 (cheaper : dearer)"
+   "why": "(75 − 70):(70 − 60) = 5:10 = 1:2 (cheaper : dearer)",
+   "tricks": [
+    {
+     "name": "Water costs zero",
+     "how": "When water is mixed, take its price as 0 and put it as the cheaper item in the cross.",
+     "eg": "Milk Rs 40/L, mixture costs Rs 30/L → water:milk = (40−30):(30−0) = 10:30 = 1:3"
+    },
+    {
+     "name": "Mean is nearer the bigger share",
+     "how": "Whichever price the mean is closer to, that item has the larger share. Use this to reject wrong options fast.",
+     "eg": "Rs 20 and Rs 30, mean 26 is nearer 30 → more dearer rice → 2:3 fits, 3:2 does not"
+    },
+    {
+     "name": "Ratio parts to actual quantity",
+     "how": "Once you have the ratio, divide the total quantity by the sum of the parts to get one part.",
+     "eg": "Ratio 2:3, total 50 kg → 1 part = 50÷5 = 10 → cheaper 20 kg, dearer 30 kg"
+    }
+   ]
   },
   {
    "title": "Mean price of a mixture",
@@ -39,7 +56,24 @@
     "Rs 43"
    ],
    "ans": 0,
-   "why": "(4 × 36 + 6 × 46) ÷ 10 = (144 + 276) ÷ 10 = Rs 42"
+   "why": "(4 × 36 + 6 × 46) ÷ 10 = (144 + 276) ÷ 10 = Rs 42",
+   "tricks": [
+    {
+     "name": "Deviation from the lower price",
+     "how": "Take the lower price as base. Add (dearer qty × price gap) ÷ total qty. This avoids big multiplication.",
+     "eg": "3 kg at 40 + 2 kg at 50 → 40 + (2×10)÷5 = 40 + 4 = Rs 44/kg"
+    },
+    {
+     "name": "Equal quantities = simple average",
+     "how": "If both quantities are equal, the mean price is just (p1 + p2) ÷ 2.",
+     "eg": "5 kg at Rs 40 + 5 kg at Rs 50 → mean = (40+50)÷2 = Rs 45/kg"
+    },
+    {
+     "name": "Option check by weight",
+     "how": "The mean leans toward the price with the larger quantity. Eliminate options on the wrong side of the midpoint.",
+     "eg": "3 kg at 40, 2 kg at 50 → more at 40, so mean < 45 → Rs 44 fits"
+    }
+   ]
   },
   {
    "title": "Mixing two mixtures of different ratios",
@@ -57,7 +91,24 @@
     "19:11"
    ],
    "ans": 3,
-   "why": "Milk = ½(2/3 + 3/5) = 19/30, water = 11/30 → 19:11"
+   "why": "Milk = ½(2/3 + 3/5) = 19/30, water = 11/30 → 19:11",
+   "tricks": [
+    {
+     "name": "Milk = quantity × milk fraction",
+     "how": "Turn each ratio into a milk fraction, then multiply by the litres of that mixture.",
+     "eg": "4 L of 3:1 → milk = 4 × 3/4 = 3 L; 6 L of 1:1 → milk = 6 × 1/2 = 3 L"
+    },
+    {
+     "name": "Equal parts: average the fractions",
+     "how": "For equal quantities, average the two milk fractions. The result gives milk out of the whole mixture.",
+     "eg": "3:1 (6/8) + 1:1 (4/8) equally → milk = 5/8, water = 3/8 → 5:3"
+    },
+    {
+     "name": "Make ratio sums equal first",
+     "how": "For equal quantities, scale both ratios to the same total parts, then add the parts directly.",
+     "eg": "2:3 and 3:7 mixed equally → 4:6 + 3:7 (both 10 parts) → milk:water = 7:13"
+    }
+   ]
   },
   {
    "title": "Adding water or milk to change a ratio",
@@ -74,7 +125,24 @@
     "50 L"
    ],
    "ans": 1,
-   "why": "Milk 40 L stays fixed. For 1:2, water = 80 L. Add 80 − 20 = 60 L"
+   "why": "Milk 40 L stays fixed. For 1:2, water = 80 L. Add 80 − 20 = 60 L",
+   "tricks": [
+    {
+     "name": "Anchor the liquid not added",
+     "how": "Keep the unadded liquid fixed. Find the new required amount of the other one and subtract the old amount.",
+     "eg": "60 L at 2:1 → milk 40, water 20. For 1:1, water = 40 → add 20 L water"
+    },
+    {
+     "name": "Work in ratio units",
+     "how": "Keep the fixed part's number the same in both ratios. The change in the other part, in units, is the amount added.",
+     "eg": "40 L, 3:1 → 3:2; water +1 part, 1 part = 40÷4 = 10 L → add 10 L water"
+    },
+    {
+     "name": "Use LCM if fixed parts differ",
+     "how": "If the fixed liquid has different numbers in the two ratios, rescale both to its LCM, then compare the other part.",
+     "eg": "35 L at 4:3, want 2:3 = 4:6 → water +3 parts, 1 part = 5 L → add 15 L"
+    }
+   ]
   },
   {
    "title": "Replacement of a part: the (1 − x/V)^n formula",
@@ -92,7 +160,24 @@
     "59.04 L"
    ],
    "ans": 1,
-   "why": "80 × (1 − 8/80)³ = 80 × 0.729 = 58.32 L"
+   "why": "80 × (1 − 8/80)³ = 80 × 0.729 = 58.32 L",
+   "tricks": [
+    {
+     "name": "Power the fraction, not the litres",
+     "how": "Write (V−x)/V as a simple fraction and raise it to the power n. Multiply by V only at the end.",
+     "eg": "40 L, 4 L out 3 times → 40 × (9/10)³ = 40 × 0.729 = 29.16 L milk"
+    },
+    {
+     "name": "Direct final ratio",
+     "how": "Final milk:water = (V−x)^n : [V^n − (V−x)^n]. You do not need the litres.",
+     "eg": "40 L, 4 L replaced twice → 36² : 40² − 36² = 1296:304 = 81:19"
+    },
+    {
+     "name": "Reverse with the nth root",
+     "how": "If the final amount is given, take the nth root of left/V to get 1 − x/V, then solve for x.",
+     "eg": "64 L milk, x L replaced twice, 49 L left → √(49/64) = 7/8 → x = 64/8 = 8 L"
+    }
+   ]
   },
   {
    "title": "Alligation on percentages: profit and interest",
@@ -109,7 +194,19 @@
     "Rs 1500"
    ],
    "ans": 2,
-   "why": "Mean rate = 500/5000 = 10%. Ratio (12−10):(10−8) = 1:1 → Rs 2500 at 8%"
+   "why": "Mean rate = 500/5000 = 10%. Ratio (12−10):(10−8) = 1:1 → Rs 2500 at 8%",
+   "tricks": [
+    {
+     "name": "Loss = negative profit",
+     "how": "Write a loss % as a negative number in the cross and subtract carefully.",
+     "eg": "10% loss and 20% profit, overall 5% profit → (20−5):(5−(−10)) = 15:15 = 1:1"
+    },
+    {
+     "name": "Total interest → mean rate first",
+     "how": "Convert the total interest into an overall rate on the full sum, then cross the two rates.",
+     "eg": "Rs 1000 at 5% and 8%, interest Rs 65 → mean 6.5% → 1.5:1.5 = 1:1 → Rs 500 each"
+    }
+   ]
   },
   {
    "title": "Alligation on speeds and averages",
@@ -126,7 +223,24 @@
     "2.5 hours"
    ],
    "ans": 0,
-   "why": "Avg = 300/6 = 50. Time ratio (60−50):(50−40) = 1:1 → 3 h at 40 km/h"
+   "why": "Avg = 300/6 = 50. Time ratio (60−50):(50−40) = 1:1 → 3 h at 40 km/h",
+   "tricks": [
+    {
+     "name": "Time ratio × speed = distance",
+     "how": "Alligation on speeds gives the time ratio. Multiply each time by its speed to get the distance ratio.",
+     "eg": "40 and 60 km/h, avg 48 → time 12:8 = 3:2; distance 40×3 : 60×2 = 1:1"
+    },
+    {
+     "name": "Equal distance → harmonic mean",
+     "how": "If the distances are equal, average speed = 2xy ÷ (x + y). Do not take the simple average.",
+     "eg": "Equal distances at 40 and 60 km/h → 2×40×60 ÷ 100 = 48 km/h, not 50"
+    },
+    {
+     "name": "Averages give headcount ratio",
+     "how": "Cross the group averages with the overall average to get the ratio of people, then split the total.",
+     "eg": "Avg 50, sections 45 and 60 → (60−50):(50−45) = 2:1 → 60 students = 40 + 20"
+    }
+   ]
   },
   {
    "title": "Milkman selling at cost price with water added",
@@ -144,7 +258,24 @@
     "5:1"
    ],
    "ans": 1,
-   "why": "Profit % = water/milk × 100 → 20 = W/M × 100 → W:M = 1:5"
+   "why": "Profit % = water/milk × 100 → 20 = W/M × 100 → W:M = 1:5",
+   "tricks": [
+    {
+     "name": "Water:milk = profit% : 100",
+     "how": "At cost price, the gain % is the water-to-milk ratio. Simplify it directly.",
+     "eg": "Gain 20% → water:milk = 20:100 = 1:5 → water = 1/6 of mixture"
+    },
+    {
+     "name": "Water share = P ÷ (100 + P)",
+     "how": "The fraction of water in the mixture is P/(100+P). Use this when the question asks for water as % of mixture.",
+     "eg": "Gain 25% → water = 25/125 = 1/5 = 20% of the mixture"
+    },
+    {
+     "name": "SP above CP: find mixture cost",
+     "how": "Divide SP by (1 + gain%) to get the mixture's cost per litre, then cross it with water at 0.",
+     "eg": "CP 40, SP 45, gain 25% → mix cost 45÷1.25 = 36 → water:milk = 4:36 = 1:9"
+    }
+   ]
   }
  ]
 }
