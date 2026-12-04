@@ -1,0 +1,133 @@
+{
+ "chapter_id": "quant.pipe-cistern",
+ "chapter": "Pipes and Cisterns",
+ "sub": "Maths",
+ "practice": "ssc-cgl-pipe-cistern-questions.html",
+ "notes": "pipe-cistern-notes.html",
+ "concepts": [
+  {
+   "title": "Inlet and Outlet Pipes by the LCM Method",
+   "lines": [
+    "Take tank capacity = LCM of all the given times, in units.",
+    "Inlet rate = +capacity ÷ its time. Outlet rate = −capacity ÷ its time.",
+    "Net rate = sum of all rates. Time to fill = capacity ÷ net rate."
+   ],
+   "example": "A fills in 10 h, B empties in 15 h: LCM 30, net rate 3 − 2 = 1/h → 30 h",
+   "q": "Pipe A fills a tank in 12 hours and pipe B empties it in 20 hours. If both are opened together, the tank fills in:",
+   "opts": [
+    "25 hours",
+    "8 hours",
+    "30 hours",
+    "32 hours"
+   ],
+   "ans": 2,
+   "why": "LCM 60: A = +5/h, B = −3/h, net 2/h → 60 ÷ 2 = 30 hours"
+  },
+  {
+   "title": "Two Pipes Filling Together",
+   "lines": [
+    "If A fills a tank in a hours and B in b hours, together they take ab/(a + b) hours.",
+    "Rates add: together they fill 1/a + 1/b of the tank per hour."
+   ],
+   "example": "A in 6 h, B in 12 h: together 6×12/(6+12) = 72/18 = 4 h",
+   "q": "Pipes A and B can fill a tank in 15 minutes and 10 minutes. How long will they take to fill it together?",
+   "opts": [
+    "6 min",
+    "5 min",
+    "12.5 min",
+    "7.5 min"
+   ],
+   "ans": 0,
+   "why": "Together time = 15×10/(15+10) = 150/25 = 6 min"
+  },
+  {
+   "title": "Fill Pipe with a Leak at the Bottom",
+   "lines": [
+    "Pipe fills in a hours, but takes b hours with a leak (b > a).",
+    "Leak rate = 1/a − 1/b per hour.",
+    "Leak alone empties the full tank in ab/(b − a) hours."
+   ],
+   "example": "Fills in 6 h, takes 8 h with leak: leak empties in 6×8/(8−6) = 24 h",
+   "q": "A pipe fills a tank in 4 hours. Due to a leak it takes 5 hours. The leak alone can empty the full tank in:",
+   "opts": [
+    "9 hours",
+    "1 hour",
+    "10 hours",
+    "20 hours"
+   ],
+   "ans": 3,
+   "why": "Leak time = 4×5/(5−4) = 20/1 = 20 hours"
+  },
+  {
+   "title": "Pipes Opened Alternately",
+   "lines": [
+    "Find the work done in one full cycle, e.g. 1 hour of A + 1 hour of B.",
+    "Run full cycles until the tank is nearly full, then finish with the next pipe in turn.",
+    "Check hour by hour near the end. The tank may fill partway through a cycle."
+   ],
+   "example": "A 4 h, B 6 h, hourly, A first: 2 h → 5 of 12; 4 h → 10; A adds 2 in 2/3 h → 4 2/3 h",
+   "q": "Pipes A and B fill a tank in 10 h and 15 h. They are opened alternately for 1 hour each, A first. The tank fills in:",
+   "opts": [
+    "11 hours",
+    "12.5 hours",
+    "11 2/3 hours",
+    "12 hours"
+   ],
+   "ans": 3,
+   "why": "LCM 30: 2 h cycle = 3+2 = 5; 10 h → 25; A adds 3 (28), B adds 2 → 30 in 12 h"
+  },
+  {
+   "title": "One Pipe Closed After Some Time",
+   "lines": [
+    "Work done by each pipe = its rate × the time it actually ran.",
+    "Total work of all pipes = 1 full tank (or LCM units). Solve for the unknown time."
+   ],
+   "example": "A 10 h, B 15 h; both 4 h then B shut: 4×5 = 20 of 30, A does 10 more in 10/3 h",
+   "q": "Pipes A and B fill a tank in 20 min and 30 min. Both are opened, and B is closed after 6 min. Total time to fill the tank:",
+   "opts": [
+    "18 min",
+    "16 min",
+    "10 min",
+    "15 min"
+   ],
+   "ans": 1,
+   "why": "LCM 60: 6 min × (3+2) = 30; A fills the other 30 at 3/min in 10 min; total 16 min"
+  },
+  {
+   "title": "Tank Capacity from a Leak and an Inlet Rate",
+   "lines": [
+    "A leak empties the full tank in x h. With an inlet of r litres/h open, it empties in y h.",
+    "Leak rate − inlet rate = net rate: C/x − r = C/y, so capacity C = r × xy/(y − x).",
+    "Keep units the same: change litres/min to litres/h (× 60) first."
+   ],
+   "example": "Leak 6 h, inlet 4 L/min = 240 L/h, empties in 8 h: C = 240×6×8/2 = 5760 L",
+   "q": "A leak empties a full tank in 3 hours. An inlet filling 6 litres/min is opened, and the tank now empties in 4 hours. Capacity is:",
+   "opts": [
+    "4320 litres",
+    "1440 litres",
+    "2160 litres",
+    "8640 litres"
+   ],
+   "ans": 0,
+   "why": "6 L/min = 360 L/h; C = 360 × 3 × 4/(4 − 3) = 4320 litres"
+  },
+  {
+   "title": "Pipes of different diameters",
+   "lines": [
+    "Water flow through a pipe varies as the square of its diameter (its cross-section area).",
+    "Time to fill varies inversely as the square of the diameter.",
+    "Double the diameter → 4 times the flow → ¼ of the time."
+   ],
+   "example": "Pipe A (2 cm) fills in 36 min. Pipe B (6 cm) → 36 × (2/6)² = 4 min",
+   "q": "A pipe of diameter 2 cm fills a tank in 45 minutes. How long will a 3 cm diameter pipe take to fill the same tank?",
+   "opts": [
+    "30 min",
+    "15 min",
+    "20 min",
+    "25 min"
+   ],
+   "ans": 2,
+   "why": "Time varies as 1/d²: 45 × (2/3)² = 45 × 4/9 = 20 min"
+  }
+ ]
+}
