@@ -20,7 +20,24 @@
     "19"
    ],
    "ans": 1,
-   "why": "Sum = 18 × 6 = 108; sixth number = 108 − 85 = 23"
+   "why": "Sum = 18 × 6 = 108; sixth number = 108 − 85 = 23",
+   "tricks": [
+    {
+     "name": "Deviation method",
+     "how": "Pick a round base, add each value's deviation from it, divide by count, add the result to the base.",
+     "eg": "47, 52, 55, 50: base 50 → (−3 + 2 + 5 + 0) ÷ 4 = 1 → avg = 51"
+    },
+    {
+     "name": "Missing value from deviations",
+     "how": "Missing value = Required average − Sum of the known values' deviations from that average.",
+     "eg": "Avg of 5 must be 40; four are 38, 42, 35, 41 → deviations −2+2−5+1 = −4 → 5th = 44"
+    },
+    {
+     "name": "Same change to every value",
+     "how": "Add or subtract k to every value → average changes by k. Multiply each by k → average also × k.",
+     "eg": "Avg of marks = 45; add 5 to each → 50; double each instead → 90"
+    }
+   ]
   },
   {
    "title": "Average of Consecutive Numbers and of an AP",
@@ -38,7 +55,24 @@
     "37"
    ],
    "ans": 2,
-   "why": "Average of 7 consecutive numbers = 4th (middle) number = 33, so numbers are 30 to 36; largest = 36"
+   "why": "Average of 7 consecutive numbers = 4th (middle) number = 33, so numbers are 30 to 36; largest = 36",
+   "tricks": [
+    {
+     "name": "Pair from both ends",
+     "how": "Average of an AP = average of any two terms equally far from the ends, not just the first and last.",
+     "eg": "Avg of 3, 7, 11, 15, 19, 23 = (11 + 15) ÷ 2 = 13"
+    },
+    {
+     "name": "Count first, then sum",
+     "how": "Count = (Last − First) ÷ d + 1. Then Sum = Average × Count, so you never add terms one by one.",
+     "eg": "Multiples of 7 from 14 to 98: count = 84 ÷ 7 + 1 = 13, avg 56, sum = 728"
+    },
+    {
+     "name": "Largest term from the average",
+     "how": "n consecutive terms, gap d, average A: largest = A + (n − 1) ÷ 2 × d, smallest = A − the same amount.",
+     "eg": "7 consecutive odd numbers, avg 25 → largest = 25 + 3 × 2 = 31"
+    }
+   ]
   },
   {
    "title": "Average of First n Natural, Even and Odd Numbers",
@@ -56,7 +90,24 @@
     "26"
    ],
    "ans": 3,
-   "why": "Average of first n even numbers = n + 1 = 25 + 1 = 26"
+   "why": "Average of first n even numbers = n + 1 = 25 + 1 = 26",
+   "tricks": [
+    {
+     "name": "Average of first n squares",
+     "how": "Average of 1², 2², ..., n² = (n + 1)(2n + 1) ÷ 6.",
+     "eg": "First 10 squares: 11 × 21 ÷ 6 = 38.5"
+    },
+    {
+     "name": "Average of first n cubes",
+     "how": "Average of 1³, 2³, ..., n³ = n(n + 1)² ÷ 4.",
+     "eg": "First 4 cubes: 4 × 5² ÷ 4 = 25 (1 + 8 + 27 + 64 = 100, ÷ 4 = 25)"
+    },
+    {
+     "name": "Trap: first n even vs even up to n",
+     "how": "'First 20 even' means 2 to 40. 'Even numbers up to 20' means 2 to 20, which is only 10 terms.",
+     "eg": "First 20 even: avg = 21. Even up to 20: (2 + 20) ÷ 2 = 11"
+    }
+   ]
   },
   {
    "title": "Person Added or Removed: New Average",
@@ -74,7 +125,24 @@
     "57 kg"
    ],
    "ans": 0,
-   "why": "Teacher = 40 + 16 × 1 = 56 kg (check: 16 × 41 − 15 × 40 = 656 − 600 = 56)"
+   "why": "Teacher = 40 + 16 × 1 = 56 kg (check: 16 × 41 − 15 × 40 = 656 − 600 = 56)",
+   "tricks": [
+    {
+     "name": "Newcomer from old average",
+     "how": "Newcomer = Old average + New count × Rise in average.",
+     "eg": "Avg of 10 = 15, rises by 1 when one joins → newcomer = 15 + 11 × 1 = 26"
+    },
+    {
+     "name": "Leaver from old average",
+     "how": "Removed value = Old average − New count × Rise. If the average falls, add: Old avg + New count × Fall.",
+     "eg": "Avg of 10 = 15; one leaves, avg becomes 16 → leaver = 15 − 9 × 1 = 6"
+    },
+    {
+     "name": "Newcomer from new average",
+     "how": "Newcomer = New average + Old count × Rise. Use this when the question gives the new average directly.",
+     "eg": "30 students avg 14; teacher joins, avg becomes 15 → teacher = 15 + 30 × 1 = 45"
+    }
+   ]
   },
   {
    "title": "Person Replaced: Change in Average",
@@ -92,7 +160,24 @@
     "58.5 kg"
    ],
    "ans": 2,
-   "why": "New = 45 + 10 × 1.5 = 45 + 15 = 60 kg"
+   "why": "New = 45 + 10 × 1.5 = 45 + 15 = 60 kg",
+   "tricks": [
+    {
+     "name": "Count × Change, count fixed",
+     "how": "New person = Old person ± Count × Change. Do not add 1 to the count; it stays the same.",
+     "eg": "8 men, avg up 2 kg, 60 kg man replaced → new = 60 + 8 × 2 = 76 kg"
+    },
+    {
+     "name": "Two people replaced",
+     "how": "Sum of the two newcomers = Sum of the two who left ± Count × Change in average.",
+     "eg": "Avg of 6 rises 3 kg; men of 40, 50 kg leave → newcomers total 90 + 18 = 108 kg"
+    },
+    {
+     "name": "Convert units first",
+     "how": "If the change is in grams but weights are in kg (or months vs years), convert before multiplying.",
+     "eg": "Avg of 20 rises 500 g, 45 kg man replaced → new = 45 + 20 × 0.5 = 55 kg"
+    }
+   ]
   },
   {
    "title": "Wrong Entry Correction in Average",
@@ -110,7 +195,24 @@
     "48"
    ],
    "ans": 1,
-   "why": "Correct sum = 25 × 46 − 37 + 62 = 1175; correct average = 1175 ÷ 25 = 47"
+   "why": "Correct sum = 25 × 46 − 37 + 62 = 1175; correct average = 1175 ÷ 25 = 47",
+   "tricks": [
+    {
+     "name": "Shift the average directly",
+     "how": "Correct avg = Old avg + (Correct − Wrong) ÷ Count. There is no need to find the total sum.",
+     "eg": "Avg of 10 = 20; 34 read as 43 → 20 + (34 − 43) ÷ 10 = 19.1"
+    },
+    {
+     "name": "Reversed digits: 9 × digit gap",
+     "how": "When a 2-digit number is read with its digits reversed, error = 9 × (difference of its digits).",
+     "eg": "34 read as 43: error = 9 × 1 = 9; 72 read as 27: error = 9 × 5 = 45"
+    },
+    {
+     "name": "Several wrong entries: net error",
+     "how": "Net error = Sum of correct values − Sum of wrong values. Divide by count to get the shift.",
+     "eg": "Avg of 25 = 40; 36, 52 read as 63, 25 → net = 88 − 88 = 0, avg stays 40"
+    }
+   ]
   },
   {
    "title": "Average of Two Groups Combined (Weighted Average)",
@@ -127,7 +229,24 @@
     "66"
    ],
    "ans": 3,
-   "why": "(40 × 72 + 60 × 62) ÷ 100 = (2880 + 3720) ÷ 100 = 66"
+   "why": "(40 × 72 + 60 × 62) ÷ 100 = (2880 + 3720) ÷ 100 = 66",
+   "tricks": [
+    {
+     "name": "Start from one group's average",
+     "how": "Combined = A1 + (A2 − A1) × n2 ÷ (n1 + n2). Works with small numbers and no big products.",
+     "eg": "30 boys avg 60, 20 girls avg 70 → 60 + 10 × 20 ÷ 50 = 64"
+    },
+    {
+     "name": "Group ratio by alligation",
+     "how": "n1 : n2 = (A2 − Combined) : (Combined − A1). Use when the group sizes are not given.",
+     "eg": "Boys 60, girls 70, class 64 → boys : girls = (70 − 64):(64 − 60) = 6:4 = 3:2"
+    },
+    {
+     "name": "Equal groups: plain mean",
+     "how": "If both groups have the same size, the combined average is just (A1 + A2) ÷ 2.",
+     "eg": "Two sections of 40 each, avg 55 and 65 → combined = (55 + 65) ÷ 2 = 60"
+    }
+   ]
   },
   {
    "title": "Average Speed: Equal Distances and Equal Times",
@@ -145,7 +264,19 @@
     "65 km/h"
    ],
    "ans": 0,
-   "why": "Equal times, so average speed = (50 + 70) ÷ 2 = 60 km/h"
+   "why": "Equal times, so average speed = (50 + 70) ÷ 2 = 60 km/h",
+   "tricks": [
+    {
+     "name": "Three equal distances",
+     "how": "Speeds x, y, z over equal distances: average speed = 3xyz ÷ (xy + yz + zx).",
+     "eg": "20, 30, 60 km/h: 3 × 36000 ÷ (600 + 1800 + 1200) = 108000 ÷ 3600 = 30 km/h"
+    },
+    {
+     "name": "Unequal parts: total ÷ total",
+     "how": "If both distances and times differ, find each time first, then divide Total distance by Total time.",
+     "eg": "120 km at 60 km/h (2 h) + 60 km at 20 km/h (3 h) → 180 ÷ 5 = 36 km/h"
+    }
+   ]
   },
   {
    "title": "Batting and Bowling Average Problems",
@@ -163,7 +294,24 @@
     "90"
    ],
    "ans": 2,
-   "why": "12.4n + 26 = 12(n + 5) → 12.4n + 26 = 12n + 60 → 0.4n = 34 → n = 85"
+   "why": "12.4n + 26 = 12(n + 5) → 12.4n + 26 = 12n + 60 → 0.4n = 34 → n = 85",
+   "tricks": [
+    {
+     "name": "Next score = new avg + rise × old innings",
+     "how": "Score needed = target avg + (increase × old innings). No need to find both totals.",
+     "eg": "Avg 40 in 10 innings, want 42 → next = 42 + 2×10 = 62"
+    },
+    {
+     "name": "New avg from one big score",
+     "how": "If one score lifts the avg by k, new avg = that score − k × old innings.",
+     "eg": "87 in 17th innings lifts avg by 3 → new avg = 87 − 3×16 = 39"
+    },
+    {
+     "name": "Bowling: old wickets = gap ÷ fall",
+     "how": "Old wickets = (new avg × wickets now − runs given now) ÷ fall in average.",
+     "eg": "Avg 12.4; 5 wkts for 26 → avg 12: (12×5 − 26) ÷ 0.4 = 34 ÷ 0.4 = 85 wkts"
+    }
+   ]
   },
   {
    "title": "Average of Overlapping Groups",
@@ -181,7 +329,24 @@
     "64"
    ],
    "ans": 0,
-   "why": "5th = 5×48 + 5×54 − 9×50 = 240 + 270 − 450 = 60"
+   "why": "5th = 5×48 + 5×54 − 9×50 = 240 + 270 − 450 = 60",
+   "tricks": [
+    {
+     "name": "Deviation shortcut for common number",
+     "how": "Common no. = overall avg + (size1 × dev1) + (size2 × dev2), where dev = group avg − overall avg.",
+     "eg": "11 nos avg 30; first 6 avg 28, last 6 avg 33 → 30 − 12 + 18 = 36"
+    },
+    {
+     "name": "Sizes add above total → overlap",
+     "how": "If group sizes add to more than the count, the extra numbers are shared. Add both sums, then subtract the total.",
+     "eg": "9 nos avg 20; first 5 avg 18, last 5 avg 23 → 5th = 90 + 115 − 180 = 25"
+    },
+    {
+     "name": "Sizes add below total → gap number",
+     "how": "If one number is left out of both groups, it equals the total minus both group sums.",
+     "eg": "11 nos avg 30; first 5 avg 28, last 5 avg 33 → 6th = 330 − 140 − 165 = 25"
+    }
+   ]
   },
   {
    "title": "Average Age of a Family After n Years",
@@ -199,7 +364,24 @@
     "2 years"
    ],
    "ans": 3,
-   "why": "Now 6 members total = 6 × 23 = 138; with baby 7 × 20 = 140 → baby = 140 − 138 = 2 years"
+   "why": "Now 6 members total = 6 × 23 = 138; with baby 7 × 20 = 140 → baby = 140 − 138 = 2 years",
+   "tricks": [
+    {
+     "name": "Shift the average, not every age",
+     "how": "Add n to the avg for n years later, subtract n for n years ago. Multiply by members only if the total is asked.",
+     "eg": "6 members avg 25 now → 3 yrs ago avg = 22, total = 6×22 = 132"
+    },
+    {
+     "name": "Baby joins: compare totals today",
+     "how": "Bring the old total to today (+ members × n). Baby's age = new total with baby − that total.",
+     "eg": "5 avg 17, 3 yrs ago; baby born, avg still 17 → 6×17 − (85+15) = 2 yrs"
+    },
+    {
+     "name": "Replacement: age gap = members × n",
+     "how": "If a member is replaced and today's avg equals the avg n yrs ago, old − new = members × n.",
+     "eg": "5 members; after a swap avg same as 4 yrs ago → age gap = 5 × 4 = 20 yrs"
+    }
+   ]
   }
  ]
 }
