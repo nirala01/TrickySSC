@@ -20,7 +20,19 @@
     "150 m"
    ],
    "ans": 2,
-   "why": "When A finishes at 4 min, B has run 4.5 min = 4.5/5 × 1000 = 900 m. A wins by 100 m."
+   "why": "When A finishes at 4 min, B has run 4.5 min = 4.5/5 × 1000 = 900 m. A wins by 100 m.",
+   "tricks": [
+    {
+     "name": "Start + win margin = level race margin",
+     "how": "If A gives B x m start and still wins by y m, then in a level race A beats B by (x + y) m.",
+     "eg": "100 m: A gives 10 m start, wins by 5 m → A : B = 100 : 85, beats by 15 m."
+    },
+    {
+     "name": "Convert time start to metres",
+     "how": "A t second start equals (B's speed × t) metres. Work the whole question in metres after that.",
+     "eg": "B runs 5 m/s and gets a 4 s start → same as a 20 m start."
+    }
+   ]
   },
   {
    "title": "A beats B by x metres or t seconds",
@@ -38,7 +50,24 @@
     "28 s"
    ],
    "ans": 0,
-   "why": "B's speed = 35 ÷ 7 = 5 m/s, B's time = 200 ÷ 5 = 40 s, A's time = 40 − 7 = 33 s."
+   "why": "B's speed = 35 ÷ 7 = 5 m/s, B's time = 200 ÷ 5 = 40 s, A's time = 40 − 7 = 33 s.",
+   "tricks": [
+    {
+     "name": "Use loser's speed: x ÷ t",
+     "how": "The x m and t s gaps belong to the loser, so x ÷ t gives B's speed, never A's.",
+     "eg": "A beats B by 20 m or 4 s → B's speed = 20 ÷ 4 = 5 m/s."
+    },
+    {
+     "name": "B's time = L × t ÷ x",
+     "how": "Find B's race time directly, then subtract t to get A's race time.",
+     "eg": "100 m, 20 m or 4 s: B = 100 × 4 ÷ 20 = 20 s, A = 20 − 4 = 16 s."
+    },
+    {
+     "name": "A's speed from the distance ratio",
+     "how": "A : B = L : (L − x). Multiply B's speed by L ÷ (L − x) to get A's speed.",
+     "eg": "100 m, beaten by 20 m, B = 5 m/s → A = 5 × 100 ÷ 80 = 6.25 m/s."
+    }
+   ]
   },
   {
    "title": "Dead heat condition",
@@ -55,7 +84,24 @@
     "36 m"
    ],
    "ans": 3,
-   "why": "Speed A : B = 7 : 4. B runs 84 × 4/7 = 48 m in A's time, so start = 84 − 48 = 36 m."
+   "why": "Speed A : B = 7 : 4. B runs 84 × 4/7 = 48 m in A's time, so start = 84 − 48 = 36 m.",
+   "tricks": [
+    {
+     "name": "Start = L × (a − b) ÷ a",
+     "how": "For speed ratio a : b, the slower runner's start for a dead heat is L × (a − b) ÷ a.",
+     "eg": "5 : 4 in a 100 m race → start = 100 × 1 ÷ 5 = 20 m."
+    },
+    {
+     "name": "Time start = difference in race times",
+     "how": "For a dead heat with a time start, B's start equals B's race time minus A's race time.",
+     "eg": "A runs 100 m in 20 s, B in 25 s → B needs a 5 s start."
+    },
+    {
+     "name": "Dead heat start gives speed ratio",
+     "how": "If an x m start makes it a dead heat, speeds are L : (L − x). Simplify the ratio at once.",
+     "eg": "100 m, 25 m start, dead heat → A : B = 100 : 75 = 4 : 3."
+    }
+   ]
   },
   {
    "title": "Three runners: A beats B, B beats C, so A beats C by",
@@ -73,7 +119,24 @@
     "225 m"
    ],
    "ans": 1,
-   "why": "When A runs 1000 m, B runs 900 m and C runs 900 × 850/1000 = 765 m. So 1000 − 765 = 235 m."
+   "why": "When A runs 1000 m, B runs 900 m and C runs 900 × 850/1000 = 765 m. So 1000 − 765 = 235 m.",
+   "tricks": [
+    {
+     "name": "x + y − xy ÷ L shortcut",
+     "how": "Same race length: A beats C by x + y − (x × y ÷ L) metres. No ratios needed.",
+     "eg": "100 m: 20 m and 10 m → 20 + 10 − 200 ÷ 100 = 28 m."
+    },
+    {
+     "name": "Chain ratios with B as common term",
+     "how": "Write A : B and B : C with B = L. Then C's distance = (L − x)(L − y) ÷ L.",
+     "eg": "A : B = 100 : 80, B : C = 100 : 90 → C = 80 × 90 ÷ 100 = 72, A : C = 100 : 72."
+    },
+    {
+     "name": "Trap: margins never simply add",
+     "how": "A beats C by less than x + y because B's margin over C is spread over a full L, but B runs only L − x.",
+     "eg": "10 m and 10 m in 100 m → not 20 m. Correct is 10 + 10 − 1 = 19 m."
+    }
+   ]
   },
   {
    "title": "Circular races and games of 100 points",
@@ -91,7 +154,24 @@
     "9 points"
    ],
    "ans": 2,
-   "why": "When A scores 100, B scores 80 and C 72. B : C = 80 : 72 = 100 : 90, so B gives C 10 points."
+   "why": "When A scores 100, B scores 80 and C 72. B : C = 80 : 72 = 100 : 90, so B gives C 10 points.",
+   "tricks": [
+    {
+     "name": "Points chain: multiply the remainders",
+     "how": "C's score when A makes 100 = (100 − x)(100 − y) ÷ 100, where x and y are the points given.",
+     "eg": "20 and 25 points → 80 × 75 ÷ 100 = 60, so A gives C 40 points."
+    },
+    {
+     "name": "Opposite add, same direction subtract",
+     "how": "First meeting time = track length ÷ (sum of speeds) if opposite, or ÷ (difference) if same direction.",
+     "eg": "400 m track, 6 and 4 m/s → opposite 400 ÷ 10 = 40 s; same 400 ÷ 2 = 200 s."
+    },
+    {
+     "name": "Meet at start = LCM of lap times",
+     "how": "Find each runner's time for one lap. Their LCM is when they first meet at the starting point.",
+     "eg": "Laps of 12 s and 18 s → LCM = 36 s, so they meet at start after 36 s."
+    }
+   ]
   }
  ]
 }
