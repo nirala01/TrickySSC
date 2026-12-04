@@ -21,7 +21,24 @@
     "32 hours"
    ],
    "ans": 2,
-   "why": "LCM 60: A = +5/h, B = −3/h, net 2/h → 60 ÷ 2 = 30 hours"
+   "why": "LCM 60: A = +5/h, B = −3/h, net 2/h → 60 ÷ 2 = 30 hours",
+   "tricks": [
+    {
+     "name": "Mark outlets negative, add once",
+     "how": "Write units per hour for each pipe: inlets +, outlets −. Add them once, then divide capacity by the net.",
+     "eg": "A 12 h, B 20 h, C empties 30 h: LCM 60, 5 + 3 − 2 = 6/h → 60 ÷ 6 = 10 h"
+    },
+    {
+     "name": "Negative net means the tank empties",
+     "how": "If outlet units beat inlet units, the net is negative. A full tank then empties in capacity ÷ net units.",
+     "eg": "Full tank, A fills 20 h, B empties 12 h: LCM 60, 3 − 5 = −2/h → empties in 30 h"
+    },
+    {
+     "name": "Part tank: use part of the LCM",
+     "how": "For a fraction of the tank, take that fraction of the LCM units, then divide by the net rate.",
+     "eg": "A 10 h, B empties 15 h, fill 2/3 tank: 2/3 × 30 = 20 units, net 1/h → 20 h"
+    }
+   ]
   },
   {
    "title": "Two Pipes Filling Together",
@@ -38,7 +55,19 @@
     "7.5 min"
    ],
    "ans": 0,
-   "why": "Together time = 15×10/(15+10) = 150/25 = 6 min"
+   "why": "Together time = 15×10/(15+10) = 150/25 = 6 min",
+   "tricks": [
+    {
+     "name": "Three pipes: abc/(ab + bc + ca)",
+     "how": "For three filling pipes, together time = product ÷ sum of pairwise products. There is no need to add fractions.",
+     "eg": "2 h, 3 h, 6 h: 36/(6 + 18 + 12) = 36/36 = 1 h"
+    },
+    {
+     "name": "Find the other pipe: aT/(a − T)",
+     "how": "If A takes a h and both together take T h, then B alone takes aT/(a − T) hours.",
+     "eg": "A 6 h, together 4 h: B = 6×4/(6 − 4) = 24/2 = 12 h"
+    }
+   ]
   },
   {
    "title": "Fill Pipe with a Leak at the Bottom",
@@ -56,7 +85,19 @@
     "20 hours"
    ],
    "ans": 3,
-   "why": "Leak time = 4×5/(5−4) = 20/1 = 20 hours"
+   "why": "Leak time = 4×5/(5−4) = 20/1 = 20 hours",
+   "tricks": [
+    {
+     "name": "LCM units: leak = rate difference",
+     "how": "Take the LCM of both times. Pipe units minus pipe-with-leak units gives the leak's units per hour.",
+     "eg": "Fills 6 h, with leak 8 h: LCM 24, 4 − 3 = 1/h → leak empties in 24 h"
+    },
+    {
+     "name": "Extra time given: use a and a + t",
+     "how": "If the leak adds t hours, the with-leak time is a + t. Apply a(a + t)/t directly.",
+     "eg": "Fills 3 h, leak adds ½ h: 3 × 3.5 / 0.5 = 10.5/0.5 = 21 h"
+    }
+   ]
   },
   {
    "title": "Pipes Opened Alternately",
@@ -74,7 +115,24 @@
     "12 hours"
    ],
    "ans": 3,
-   "why": "LCM 30: 2 h cycle = 3+2 = 5; 10 h → 25; A adds 3 (28), B adds 2 → 30 in 12 h"
+   "why": "LCM 30: 2 h cycle = 3+2 = 5; 10 h → 25; A adds 3 (28), B adds 2 → 30 in 12 h",
+   "tricks": [
+    {
+     "name": "Trap: don't divide by cycle work",
+     "how": "Capacity ÷ cycle work gives a wrong answer. Run whole cycles, then finish with the next pipe hour by hour.",
+     "eg": "A 4 h, B 6 h: 12 ÷ 5 → 4.8 h is wrong; 4 h → 10, A adds 2 in 2/3 h → 4 2/3 h"
+    },
+    {
+     "name": "With an outlet, stop cycles early",
+     "how": "Stop the cycles once the remaining amount ≤ the inlet's hourly work. The tank fills before the outlet runs again.",
+     "eg": "Tank 20, A +4/h, B −2/h: 16 h → 16, A adds 4 → full at 17 h, not 20 h"
+    },
+    {
+     "name": "Check who starts first",
+     "how": "Changing the starting pipe changes the last step, so the answer changes. Always read which pipe opens first.",
+     "eg": "A 4 h, B 6 h, B first: 4 h → 10, B adds 2 in 1 h → 5 h (A first gives 4 2/3 h)"
+    }
+   ]
   },
   {
    "title": "One Pipe Closed After Some Time",
@@ -91,7 +149,19 @@
     "15 min"
    ],
    "ans": 1,
-   "why": "LCM 60: 6 min × (3+2) = 30; A fills the other 30 at 3/min in 10 min; total 16 min"
+   "why": "LCM 60: 6 min × (3+2) = 30; A fills the other 30 at 3/min in 10 min; total 16 min",
+   "tricks": [
+    {
+     "name": "Full-time pipe first, then the other",
+     "how": "The pipe that runs for the whole time does its known work. The rest of the tank was done by the closed pipe.",
+     "eg": "A 10 h, B 15 h, total 8 h: A does 8×3 = 24 of 30; B did 6 → ran 6 ÷ 2 = 3 h"
+    },
+    {
+     "name": "Shut t h before full: add it back",
+     "how": "Pretend the shut pipe also ran those t hours. Time = (capacity + its t-hour work) ÷ combined rate.",
+     "eg": "A 10 h, B 15 h, B shut 5 h before full: (30 + 2×5) ÷ 5 = 8 h"
+    }
+   ]
   },
   {
    "title": "Tank Capacity from a Leak and an Inlet Rate",
@@ -109,7 +179,24 @@
     "8640 litres"
    ],
    "ans": 0,
-   "why": "6 L/min = 360 L/h; C = 360 × 3 × 4/(4 − 3) = 4320 litres"
+   "why": "6 L/min = 360 L/h; C = 360 × 3 × 4/(4 − 3) = 4320 litres",
+   "tricks": [
+    {
+     "name": "Inlet alone time = xy/(y − x)",
+     "how": "Find the time the inlet alone takes to fill the tank. Then capacity = inlet rate × that time.",
+     "eg": "Leak 6 h, with inlet 8 h: 6×8/2 = 24 h → C = 240 × 24 = 5760 L"
+    },
+    {
+     "name": "Units method: inlet = rate gap",
+     "how": "Take the LCM of x and y as units. The inlet's units per hour = leak units − net units. Match this to its litres.",
+     "eg": "LCM 24: leak 4, net 3 → inlet 1 unit = 240 L → C = 24 × 240 = 5760 L"
+    },
+    {
+     "name": "Trap: convert per minute to per hour",
+     "how": "If the times are in hours, change the litres/min rate to litres/h (× 60) before using the formula.",
+     "eg": "4 L/min = 240 L/h; using 4 gives 4×48/2 = 96 L, which is wrong"
+    }
+   ]
   },
   {
    "title": "Pipes of different diameters",
@@ -127,7 +214,24 @@
     "25 min"
    ],
    "ans": 2,
-   "why": "Time varies as 1/d²: 45 × (2/3)² = 45 × 4/9 = 20 min"
+   "why": "Time varies as 1/d²: 45 × (2/3)² = 45 × 4/9 = 20 min",
+   "tricks": [
+    {
+     "name": "Square the ratio, flip for time",
+     "how": "Flow ratio = (diameter ratio)². The time ratio is the same squares, swapped.",
+     "eg": "Diameters 2 : 3 → flow 4 : 9 → time 9 : 4"
+    },
+    {
+     "name": "Radius ratio works the same",
+     "how": "Radii are in the same ratio as diameters, so square the radius ratio directly. No need to double first.",
+     "eg": "Radius 3 cm vs 1 cm → 9 times flow → 45 min ÷ 9 = 5 min"
+    },
+    {
+     "name": "Convert to equal small pipes",
+     "how": "A pipe k times wider equals k² small pipes. Add up the small pipes, then divide the small pipe's time.",
+     "eg": "2 cm pipe fills 40 min; 2 cm + 4 cm = 1 + 4 = 5 small pipes → 40 ÷ 5 = 8 min"
+    }
+   ]
   }
  ]
 }
