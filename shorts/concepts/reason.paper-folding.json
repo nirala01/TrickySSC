@@ -21,7 +21,24 @@
     "12"
    ],
    "ans": 1,
-   "why": "One fold gives 2 layers, so 3 punches × 2 layers = 6 holes."
+   "why": "One fold gives 2 layers, so 3 punches × 2 layers = 6 holes.",
+   "tricks": [
+    {
+     "name": "Mirror only across the fold",
+     "how": "Flip the hole to the other side of the fold at the same distance. Its position along the fold stays the same.",
+     "eg": "Vertical middle fold, hole 1 cm right of fold near top → 2nd hole 1 cm left of fold, near top"
+    },
+    {
+     "name": "Punch on fold = 1 hole",
+     "how": "If the punch touches the fold line, count it as one single hole sitting on that line, not two.",
+     "eg": "Fold in half, punch on the fold edge → opened sheet shows 1 hole on the centre line"
+    },
+    {
+     "name": "Reject non-symmetric options",
+     "how": "The opened sheet must be a mirror image about the fold line. Strike out options that are not symmetric.",
+     "eg": "Vertical fold: option with 3 holes on the left and 1 on the right → wrong, reject it"
+    }
+   ]
   },
   {
    "title": "Two and three folds: unfolding step by step",
@@ -39,7 +56,24 @@
     "16"
    ],
    "ans": 3,
-   "why": "3 folds give 2³ = 8 layers, so 2 punches × 8 = 16 holes."
+   "why": "3 folds give 2³ = 8 layers, so 2 punches × 8 = 16 holes.",
+   "tricks": [
+    {
+     "name": "Count first: punches × 2^n",
+     "how": "Before tracing positions, find the total holes and eliminate options with a different count.",
+     "eg": "2 folds, 2 punches off the folds → 2 × 4 = 8 holes; reject 4-hole and 6-hole options"
+    },
+    {
+     "name": "Undo the last fold first",
+     "how": "Open the most recent fold and mirror the holes. Then open the earlier fold and mirror all holes again.",
+     "eg": "Fold top→bottom, left→right: undo left→right → 2 holes at bottom; undo top→bottom → 4"
+    },
+    {
+     "name": "Equal holes in every quarter",
+     "how": "After 2 perpendicular half-folds, each quarter of the opened sheet holds the same holes, mirrored.",
+     "eg": "2 folds, 1 punch → exactly 1 hole per quarter; an option with 2 in one quarter is wrong"
+    }
+   ]
   },
   {
    "title": "Diagonal folds",
@@ -57,7 +91,19 @@
     "Near bottom-right corner"
    ],
    "ans": 2,
-   "why": "Across this diagonal the left edge mirrors onto the top edge, so the other hole is at the top edge middle."
+   "why": "Across this diagonal the left edge mirrors onto the top edge, so the other hole is at the top edge middle.",
+   "tricks": [
+    {
+     "name": "TR-BL diagonal: top↔right, left↔bottom",
+     "how": "For the other diagonal, pair the top edge with the right edge and the left edge with the bottom edge.",
+     "eg": "Fold along TR-BL diagonal; hole near top-left corner → mirror hole near bottom-right"
+    },
+    {
+     "name": "Hole on the diagonal stays single",
+     "how": "A punch lying on the diagonal fold line opens as one hole and does not move.",
+     "eg": "Punch at the centre of a square folded along its diagonal → still just 1 hole at centre"
+    }
+   ]
   },
   {
    "title": "Paper cutting: counting the holes after opening",
@@ -75,7 +121,19 @@
     "6"
    ],
    "ans": 0,
-   "why": "Semicircle on the fold opens as 1 full circle; the circle away from it gives 2. Total = 1 + 2 = 3."
+   "why": "Semicircle on the fold opens as 1 full circle; the circle away from it gives 2. Total = 1 + 2 = 3.",
+   "tricks": [
+    {
+     "name": "Corner snip at fold meeting point",
+     "how": "Find the corner where all fold lines meet. A cut there opens as one hole at the centre of the sheet.",
+     "eg": "Fold in half twice, snip the corner where both folds meet → 1 diamond hole at centre"
+    },
+    {
+     "name": "Cut on open outer edge = notch",
+     "how": "A cut on the paper's raw outer edge makes notches on the sheet's border, not holes inside.",
+     "eg": "Fold left onto right, cut the open right edge → 2 notches, on left and right edges"
+    }
+   ]
   },
   {
    "title": "Transparent sheet folding along a dotted line",
@@ -93,7 +151,24 @@
     "Dot top-left; cross top-right"
    ],
    "ans": 1,
-   "why": "The dot flips from top-left to top-right; the cross is on the unmoved right half and stays at bottom-right."
+   "why": "The dot flips from top-left to top-right; the cross is on the unmoved right half and stays at bottom-right.",
+   "tricks": [
+    {
+     "name": "Flip only the folded half",
+     "how": "Copy the unmoved half as it is. Mirror only the folded half across the dotted line and overlay the two.",
+     "eg": "Triangle pointing left in left half; fold left onto right → it points right in right half"
+    },
+    {
+     "name": "Keep the same distance from the line",
+     "how": "Each mark lands at the same distance on the other side. The coordinate along the line never changes.",
+     "eg": "Dot 2 cm left of vertical line, 1 cm from top → lands 2 cm right of it, still 1 cm from top"
+    },
+    {
+     "name": "Horizontal line flips up-down only",
+     "how": "Folding on a horizontal line swaps top and bottom. Left-right order stays the same, so check only vertical direction.",
+     "eg": "Triangle pointing up in top half; fold top down → it points down in bottom half"
+    }
+   ]
   }
  ]
 }
