@@ -21,7 +21,24 @@
     "40"
    ],
    "ans": 2,
-   "why": "Co-interior angles sum to 180°: 5x + 30 = 180, so x = 30."
+   "why": "Co-interior angles sum to 180°: 5x + 30 = 180, so x = 30.",
+   "tricks": [
+    {
+     "name": "Only two values: x and 180° − x",
+     "how": "With two parallels and a transversal, all 8 angles are either x or 180° − x. Find one, you get all.",
+     "eg": "One angle 70° → the 8 angles are four of 70° and four of 110°."
+    },
+    {
+     "name": "Z, F and C shapes",
+     "how": "Z shape → alternate angles equal. F shape → corresponding angles equal. C shape → co-interior angles sum to 180°.",
+     "eg": "C shape with angles 3x and 2x: 5x = 180°, so x = 36°."
+    },
+    {
+     "name": "Bend between parallels = sum of angles",
+     "how": "If a line bends at a point between two parallels, the bend angle = sum of the angles it makes with each line.",
+     "eg": "Angles 40° and 35° at the two parallels → angle at the bend = 75°."
+    }
+   ]
   },
   {
    "title": "Triangle Angle Sum and Exterior Angle Property",
@@ -39,7 +56,24 @@
     "90°"
    ],
    "ans": 0,
-   "why": "Exterior = sum of opposite interior angles: x + 3x = 120, so x = 30°."
+   "why": "Exterior = sum of opposite interior angles: x + 3x = 120, so x = 30°.",
+   "tricks": [
+    {
+     "name": "Exterior angle directly, skip third angle",
+     "how": "Exterior angle = sum of the two remote interior angles. You do not need to find the third angle first.",
+     "eg": "Remote angles 45° and 75° → exterior angle = 120° directly."
+    },
+    {
+     "name": "Angle ratio → split 180°",
+     "how": "If the angles are in ratio a : b : c, then 1 part = 180° ÷ (a + b + c). Multiply each ratio term by it.",
+     "eg": "Ratio 2 : 3 : 4 → 9 parts, 1 part = 20°, so angles are 40°, 60°, 80°."
+    },
+    {
+     "name": "Bisector angle = 90° + A/2",
+     "how": "Internal bisectors of angles B and C meet at O: angle BOC = 90° + A/2. For external bisectors it is 90° − A/2.",
+     "eg": "A = 60° → angle BOC between internal bisectors = 90° + 30° = 120°."
+    }
+   ]
   },
   {
    "title": "Triangle Inequality and Types of Triangles",
@@ -57,7 +91,24 @@
     "11"
    ],
    "ans": 3,
-   "why": "10 − 6 < x < 10 + 6 → 4 < x < 16, so x = 5 to 15, which is 11 values."
+   "why": "10 − 6 < x < 10 + 6 → 4 < x < 16, so x = 5 to 15, which is 11 values.",
+   "tricks": [
+    {
+     "name": "Third side: difference < x < sum",
+     "how": "The third side lies strictly between the difference and the sum of the other two sides.",
+     "eg": "Sides 5 and 9 → 4 < x < 14, so integer x = 5 to 13: 9 values."
+    },
+    {
+     "name": "Check only the two smallest sides",
+     "how": "Sort the sides. If the two smaller ones add to more than the largest, the triangle is valid. One check is enough.",
+     "eg": "3, 4, 8: 3 + 4 = 7 < 8 → not a triangle."
+    },
+    {
+     "name": "Spot right triangles by triplets",
+     "how": "Memorise 3-4-5, 5-12-13, 8-15-17, 7-24-25 and their multiples to spot right triangles without squaring.",
+     "eg": "Sides 9, 12, 15 = 3 × (3, 4, 5) → right triangle instantly."
+    }
+   ]
   },
   {
    "title": "Congruence Rules: SSS, SAS, ASA, RHS",
@@ -75,7 +126,24 @@
     "ASA"
    ],
    "ans": 1,
-   "why": "AAA only shows the same shape (similar). Sizes may differ, so it cannot prove congruence."
+   "why": "AAA only shows the same shape (similar). Sizes may differ, so it cannot prove congruence.",
+   "tricks": [
+    {
+     "name": "SAS needs the included angle",
+     "how": "Before using SAS, check that the angle lies between the two given sides. If it does not, it is SSA, which fails.",
+     "eg": "AB = PQ, BC = QR, angle A = angle P → SSA, not a valid proof."
+    },
+    {
+     "name": "RHS: the only SSA that works",
+     "how": "In right triangles, the hypotenuse and one side are enough (RHS). The third side follows by Pythagoras.",
+     "eg": "Hypotenuse 13 and side 5 in both right triangles → congruent, third side 12."
+    },
+    {
+     "name": "Eliminate AAA and SSA options first",
+     "how": "In MCQs, strike out AAA and SSA first. AAA proves only similarity, never congruence.",
+     "eg": "Equilateral triangles of side 3 and 6: AAA holds, but they are not congruent."
+    }
+   ]
   },
   {
    "title": "Similar Triangles and Ratio of Areas",
@@ -93,7 +161,24 @@
     "27 : 64"
    ],
    "ans": 2,
-   "why": "Medians are in the ratio of the sides = √81 : √144 = 9 : 12 = 3 : 4."
+   "why": "Medians are in the ratio of the sides = √81 : √144 = 9 : 12 = 3 : 4.",
+   "tricks": [
+    {
+     "name": "Area ratio → square root for sides",
+     "how": "Given an area ratio, take its square root to get the ratio of sides, heights, medians or perimeters.",
+     "eg": "Areas 16 : 25 → medians in ratio 4 : 5."
+    },
+    {
+     "name": "Convert AD : DB to AD : AB, then square",
+     "how": "For a line parallel to the base, add the parts to get AD : AB, then square. Trap: squaring AD : DB directly.",
+     "eg": "AD : DB = 1 : 2 → AD : AB = 1 : 3, ADE : ABC = 1 : 9, ADE : DECB = 1 : 8."
+    },
+    {
+     "name": "Only areas get squared",
+     "how": "Perimeters, heights, medians and angle bisectors are in the same ratio as the sides. They are not squared.",
+     "eg": "Perimeters 36 and 24, a side of the first is 9 → matching side = 9 × 24/36 = 6."
+    }
+   ]
   },
   {
    "title": "Basic Proportionality Theorem (Thales)",
@@ -111,7 +196,24 @@
     "7.5"
    ],
    "ans": 0,
-   "why": "AD/AB = AE/AC → 4/10 = AE/15, so AE = 6."
+   "why": "AD/AB = AE/AC → 4/10 = AE/15, so AE = 6.",
+   "tricks": [
+    {
+     "name": "Use whole-side ratio for DE",
+     "how": "Also AD/AB = AE/AC = DE/BC. Use this when a full side or DE is given or asked.",
+     "eg": "AD = 2, DB = 3, BC = 10 → DE = 10 × 2/5 = 4."
+    },
+    {
+     "name": "Cross-multiply: x² terms cancel",
+     "how": "When the parts are given in x, use AD × EC = DB × AE. The x² terms often cancel, leaving a linear equation.",
+     "eg": "AD = x, DB = x − 2, AE = x + 2, EC = x − 1: x² − x = x² − 4 → x = 4."
+    },
+    {
+     "name": "Test parallel by comparing ratios",
+     "how": "To check whether DE is parallel to BC, compare AD/DB and AE/EC. Equal ratios → parallel. Unequal → not parallel.",
+     "eg": "AD = 4, DB = 6, AE = 6, EC = 9: 4/6 = 6/9 = 2/3 → DE parallel to BC."
+    }
+   ]
   },
   {
    "title": "Mid-point Theorem",
@@ -129,7 +231,24 @@
     "18 cm"
    ],
    "ans": 3,
-   "why": "Each new side is half an original side, so perimeter = ½ × 36 = 18 cm."
+   "why": "Each new side is half an original side, so perimeter = ½ × 36 = 18 cm.",
+   "tricks": [
+    {
+     "name": "Mid-point triangle: ½ perimeter, ¼ area",
+     "how": "Joining the mid-points of all 3 sides makes 4 congruent triangles. The inner one has half the perimeter and ¼ the area.",
+     "eg": "Perimeter 30, area 48 → mid-point triangle has perimeter 15, area 12."
+    },
+    {
+     "name": "Quadrilateral mid-points → parallelogram",
+     "how": "Joining the mid-points of any quadrilateral gives a parallelogram with half the area and perimeter = d1 + d2.",
+     "eg": "Diagonals 10 and 14 → mid-point parallelogram perimeter = 24."
+    },
+    {
+     "name": "Reverse: double the mid-segments",
+     "how": "Each mid-segment is half the side it is parallel to, so double it to get the original side.",
+     "eg": "Mid-segments 3, 4, 5 → original triangle sides 6, 8, 10."
+    }
+   ]
   },
   {
    "title": "Angle Bisector Theorem (Internal and External)",
@@ -146,7 +265,19 @@
     "5 cm"
    ],
    "ans": 1,
-   "why": "QS/SR = 8/12 = 2/3, so QS = 15 × 2/5 = 6 cm."
+   "why": "QS/SR = 8/12 = 2/3, so QS = 15 × 2/5 = 6 cm.",
+   "tricks": [
+    {
+     "name": "Split BC directly in ratio AB : AC",
+     "how": "BD = BC × AB/(AB + AC) and DC = BC × AC/(AB + AC). No equations needed.",
+     "eg": "AB = 5, AC = 7, BC = 18 → BD = 18 × 5/12 = 7.5, DC = 10.5."
+    },
+    {
+     "name": "Shorter side gets shorter segment",
+     "how": "BD is next to AB and DC is next to AC. The segment beside the shorter side is the shorter one. Avoid swapping.",
+     "eg": "AB = 8, AC = 12 → BD : DC = 2 : 3, BD is the smaller part."
+    }
+   ]
   },
   {
    "title": "Centroid: medians divide in 2 : 1",
@@ -164,7 +295,24 @@
     "12 cm"
    ],
    "ans": 2,
-   "why": "AG = 2/3 × AD = 2/3 × 15 = 10 cm."
+   "why": "AG = 2/3 × AD = 2/3 × 15 = 10 cm.",
+   "tricks": [
+    {
+     "name": "Median in 3 equal parts",
+     "how": "Divide the median by 3. Vertex to G gets 2 parts, G to side gets 1 part.",
+     "eg": "Median 27 → 1 part = 9, so AG = 18 and GD = 9."
+    },
+    {
+     "name": "From AG get GD and median",
+     "how": "GD is half of AG, and the full median is 1.5 × AG. No need to set up ratios.",
+     "eg": "AG = 10 → GD = 5, median AD = 15."
+    },
+    {
+     "name": "Centroid makes 6 equal areas",
+     "how": "Medians cut the triangle into 6 equal-area parts. GBC, GCA and GAB are each 1/3 of the total.",
+     "eg": "Area ABC = 60 → area GBC = 20, each small triangle = 10."
+    }
+   ]
   },
   {
    "title": "Incentre and inradius: r = Area / s",
@@ -182,7 +330,24 @@
     "5 cm"
    ],
    "ans": 0,
-   "why": "s = (13 + 14 + 15)/2 = 21, so r = 84 ÷ 21 = 4 cm."
+   "why": "s = (13 + 14 + 15)/2 = 21, so r = 84 ÷ 21 = 4 cm.",
+   "tricks": [
+    {
+     "name": "Triplet sides: area = ½ × legs",
+     "how": "If the sides form a Pythagorean triplet, skip Heron. Area = ½ × two smaller sides, then r = Area/s.",
+     "eg": "Sides 8, 15, 17: s = 20, area = 60, so r = 60 ÷ 20 = 3."
+    },
+    {
+     "name": "Memorise 13, 14, 15",
+     "how": "Most asked non-right triangle: s = 21, area = 84, r = 4. For multiples, r scales by the same factor.",
+     "eg": "Sides 26, 28, 30: twice 13, 14, 15, so r = 2 × 4 = 8."
+    },
+    {
+     "name": "Reverse it: Area = r × s",
+     "how": "If inradius and perimeter are given, area is just r × half the perimeter.",
+     "eg": "r = 4, perimeter 30 → s = 15, area = 4 × 15 = 60."
+    }
+   ]
   },
   {
    "title": "Circumcentre and circumradius: R = abc / 4Δ",
@@ -200,7 +365,24 @@
     "25/8 cm"
    ],
    "ans": 3,
-   "why": "R = (5×5×6) ÷ (4×12) = 150 ÷ 48 = 25/8 cm."
+   "why": "R = (5×5×6) ÷ (4×12) = 150 ÷ 48 = 25/8 cm.",
+   "tricks": [
+    {
+     "name": "Right triangle: R = hypotenuse/2",
+     "how": "If the sides form a triplet or an angle is 90°, skip abc/(4 × Area). R is half the hypotenuse.",
+     "eg": "Sides 5, 12, 13 → R = 13 ÷ 2 = 6.5."
+    },
+    {
+     "name": "One side + opposite angle",
+     "how": "Use a = 2R sin A, so R = a ÷ (2 sin A). Faster than finding area.",
+     "eg": "a = 10, A = 30° → R = 10 ÷ (2 × ½) = 10."
+    },
+    {
+     "name": "Locate O by checking squares",
+     "how": "Largest side² vs sum of other two squares: less → acute, O inside. Equal → midpoint. More → outside.",
+     "eg": "4, 5, 6: 36 < 16 + 25 = 41 → acute, O lies inside."
+    }
+   ]
   },
   {
    "title": "Orthocentre and the angle at it: 180° − A",
@@ -218,7 +400,24 @@
     "65°"
    ],
    "ans": 1,
-   "why": "Angle BHC = 180° − A, so A = 180° − 125° = 55°."
+   "why": "Angle BHC = 180° − A, so A = 180° − 125° = 55°.",
+   "tricks": [
+    {
+     "name": "Reverse: A = 180° − BHC",
+     "how": "If the angle at the orthocentre is given, subtract it from 180° to get the opposite vertex angle.",
+     "eg": "Angle BHC = 130° → angle A = 180° − 130° = 50°."
+    },
+    {
+     "name": "Don't mix H, I and O angles",
+     "how": "Angle at B, C seen from: orthocentre = 180° − A, incentre = 90° + A/2, circumcentre = 2A.",
+     "eg": "A = 50°: BHC = 130°, BIC = 115°, BOC = 100°."
+    },
+    {
+     "name": "Right angle → H is that vertex",
+     "how": "In a right triangle the two legs are altitudes, so they meet at the right-angle vertex.",
+     "eg": "Angle B = 90° → orthocentre H is B itself; no work needed."
+    }
+   ]
   },
   {
    "title": "Angle at incentre: 90° + A/2",
@@ -236,7 +435,24 @@
     "40°"
    ],
    "ans": 2,
-   "why": "90° + A/2 = 115° → A/2 = 25° → A = 50°."
+   "why": "90° + A/2 = 115° → A/2 = 25° → A = 50°.",
+   "tricks": [
+    {
+     "name": "Reverse: A = 2(BIC − 90°)",
+     "how": "If angle BIC is given, subtract 90° and double the result to get angle A.",
+     "eg": "BIC = 125° → A = 2 × (125° − 90°) = 2 × 35° = 70°."
+    },
+    {
+     "name": "Excentre angle: 90° − A/2",
+     "how": "External bisectors of B and C meet at excentre E. Angle BEC = 90° − A/2, so BIC + BEC = 180°.",
+     "eg": "A = 40° → BEC = 90° − 20° = 70°, and BIC = 110°."
+    },
+    {
+     "name": "BIC is always obtuse",
+     "how": "Since A/2 > 0, BIC is always more than 90° and less than 180°. Eliminate options of 90° or less.",
+     "eg": "Options 80°, 100°, 125° → 80° is impossible for BIC."
+    }
+   ]
   },
   {
    "title": "Pythagoras theorem and common triplets",
@@ -254,7 +470,24 @@
     "20 cm"
    ],
    "ans": 0,
-   "why": "√(25² − 7²) = √(625 − 49) = √576 = 24 cm."
+   "why": "√(25² − 7²) = √(625 − 49) = √576 = 24 cm.",
+   "tricks": [
+    {
+     "name": "Odd leg n: (n²−1)/2, (n²+1)/2",
+     "how": "For any odd leg n, the other leg and the hypotenuse are (n² − 1)/2 and (n² + 1)/2.",
+     "eg": "n = 11: 121 → 60 and 61, so (11, 60, 61)."
+    },
+    {
+     "name": "Even leg 2m: m² − 1, m² + 1",
+     "how": "Halve the even leg to get m. Other leg = m² − 1, hypotenuse = m² + 1.",
+     "eg": "Leg 12 → m = 6 → 35 and 37, so (12, 35, 37)."
+    },
+    {
+     "name": "Take out common factor first",
+     "how": "Divide the sides by their HCF, spot the basic triplet, then multiply back. This avoids big squares.",
+     "eg": "Legs 21, 28 = 7 × (3, 4) → hypotenuse = 7 × 5 = 35."
+    }
+   ]
   },
   {
    "title": "Right triangle: inradius, circumradius, altitude",
@@ -272,7 +505,24 @@
     "60/13 cm"
    ],
    "ans": 3,
-   "why": "Hypotenuse = 13, so altitude = (5 × 12) ÷ 13 = 60/13 cm."
+   "why": "Hypotenuse = 13, so altitude = (5 × 12) ÷ 13 = 60/13 cm.",
+   "tricks": [
+    {
+     "name": "Triplet → R and r instantly",
+     "how": "R = hypotenuse ÷ 2 and r = (sum of legs − hypotenuse) ÷ 2. No area needed.",
+     "eg": "5, 12, 13: R = 6.5, r = (17 − 13) ÷ 2 = 2."
+    },
+    {
+     "name": "R + r = half the sum of legs",
+     "how": "Adding R = c/2 and r = (a + b − c)/2 gives R + r = (a + b)/2.",
+     "eg": "Legs 8, 15: R + r = 23 ÷ 2 = 11.5 (R = 8.5, r = 3)."
+    },
+    {
+     "name": "Altitude = leg × leg ÷ hyp",
+     "how": "Altitude on hypotenuse = product of legs ÷ hypotenuse. Same as 2 × Area ÷ hypotenuse.",
+     "eg": "9, 12, 15: altitude = 108 ÷ 15 = 7.2."
+    }
+   ]
   },
   {
    "title": "Equilateral triangle: height, area, inradius, circumradius",
@@ -290,7 +540,24 @@
     "8/√3 cm"
    ],
    "ans": 1,
-   "why": "In an equilateral triangle R = 2r, so r = 8 ÷ 2 = 4 cm."
+   "why": "In an equilateral triangle R = 2r, so r = 8 ÷ 2 = 4 cm.",
+   "tricks": [
+    {
+     "name": "r : R : h = 1 : 2 : 3",
+     "how": "Inradius is h/3 and circumradius is 2h/3. Find any one, then get the others from the ratio.",
+     "eg": "h = 9 → r = 3, R = 6."
+    },
+    {
+     "name": "Area from height: h²/√3",
+     "how": "If only the height is given, area = h² ÷ √3. No need to find the side first.",
+     "eg": "h = 3√3 → area = 27 ÷ √3 = 9√3."
+    },
+    {
+     "name": "Incircle : circumcircle area = 1 : 4",
+     "how": "Since R = 2r, the circumcircle area is 4 times the incircle area.",
+     "eg": "Incircle area 10π → circumcircle area = 4 × 10π = 40π."
+    }
+   ]
   },
   {
    "title": "Apollonius theorem and length of a median",
@@ -308,7 +575,24 @@
     "7.5"
    ],
    "ans": 1,
-   "why": "AD = ½√(2×49 + 2×81 − 64) = ½√196 = 7"
+   "why": "AD = ½√(2×49 + 2×81 − 64) = ½√196 = 7",
+   "tricks": [
+    {
+     "name": "Right triangle: median = hypotenuse/2",
+     "how": "If a² + b² = c², the median to the longest side is just c/2. Skip the formula.",
+     "eg": "Sides 5, 12, 13: 25 + 144 = 169, so median to 13 = 13/2 = 6.5"
+    },
+    {
+     "name": "Sum of medians² = ¾ × sum of sides²",
+     "how": "Add the squares of the sides and multiply by ¾. Reverse: sum of sides² = 4/3 × sum of medians².",
+     "eg": "Sides 6, 8, 10: 36 + 64 + 100 = 200 → medians² sum = ¾ × 200 = 150"
+    },
+    {
+     "name": "Isosceles: median to base = altitude",
+     "how": "The median to the base meets it at 90°, so m = √(leg² − (base/2)²). No Apollonius needed.",
+     "eg": "Sides 5, 5, 6: median to 6 = √(25 − 9) = 4"
+    }
+   ]
   },
   {
    "title": "Parallelogram, rhombus, rectangle, square properties",
@@ -326,7 +610,24 @@
     "26 cm"
    ],
    "ans": 2,
-   "why": "Half-diagonals 12 and 5 → side = √(144 + 25) = 13; perimeter = 4 × 13 = 52 cm"
+   "why": "Half-diagonals 12 and 5 → side = √(144 + 25) = 13; perimeter = 4 × 13 = 52 cm",
+   "tricks": [
+    {
+     "name": "Rhombus side: halve diagonals, spot triplet",
+     "how": "The half diagonals and the side form a right triangle. Side = √(sum of half diagonals²).",
+     "eg": "Diagonals 24 and 10: halves 12 and 5 → side = 13 (5, 12, 13)"
+    },
+    {
+     "name": "Square area = diagonal² / 2",
+     "how": "If only the diagonal is given, square it and halve it. There is no need to find the side.",
+     "eg": "Square diagonal 10: area = 100/2 = 50"
+    },
+    {
+     "name": "Parallelogram: d1² + d2² = 2(a² + b²)",
+     "how": "This is Apollonius applied twice. Use it to find the second diagonal in one step.",
+     "eg": "Sides 6, 8, diagonal 10: other² = 2(36 + 64) − 100 = 100 → 10"
+    }
+   ]
   },
   {
    "title": "Trapezium properties and mid-segment",
@@ -344,7 +645,24 @@
     "10 cm"
    ],
    "ans": 0,
-   "why": "Area = ½ × (12 + 20) × h → 128 = 16h → h = 8 cm"
+   "why": "Area = ½ × (12 + 20) × h → 128 = 16h → h = 8 cm",
+   "tricks": [
+    {
+     "name": "Area = mid-segment × height",
+     "how": "The mid-segment already equals ½(a + b). If it is given, just multiply it by the height.",
+     "eg": "Bases 10 and 18, height 5: mid-segment 14, area = 14 × 5 = 70"
+    },
+    {
+     "name": "Isosceles trapezium: overhang = (b − a)/2",
+     "how": "Drop perpendiculars from the short base. Each side piece = (b − a)/2, then h = √(leg² − piece²).",
+     "eg": "Bases 10, 22, legs 10: piece = 6, h = √(100 − 36) = 8"
+    },
+    {
+     "name": "Diagonal mid-points gap = ½(b − a)",
+     "how": "The segment joining the mid-points of the diagonals lies on the mid-segment and = half the difference of the bases.",
+     "eg": "Bases 18 and 10: gap between diagonal mid-points = ½(18 − 10) = 4"
+    }
+   ]
   },
   {
    "title": "Polygon: interior, exterior angles and number of diagonals",
@@ -362,7 +680,24 @@
     "27"
    ],
    "ans": 3,
-   "why": "Exterior = 180° − 140° = 40°, n = 360/40 = 9; diagonals = 9 × 6 / 2 = 27"
+   "why": "Exterior = 180° − 140° = 40°, n = 360/40 = 9; diagonals = 9 × 6 / 2 = 27",
+   "tricks": [
+    {
+     "name": "Find n via the exterior angle",
+     "how": "Given the interior angle, exterior = 180° − interior, then n = 360°/exterior. This beats using (n − 2)180°.",
+     "eg": "Interior 156°: exterior 24°, n = 360/24 = 15"
+    },
+    {
+     "name": "Interior : exterior = (n − 2) : 2",
+     "how": "For ratio questions, set (n − 2)/2 equal to the given ratio and solve for n directly.",
+     "eg": "Interior : exterior = 4 : 1 → (n − 2)/2 = 4 → n = 10"
+    },
+    {
+     "name": "Memorise diagonal counts",
+     "how": "n(n − 3)/2 gives 5:5, 6:9, 7:14, 8:20, 10:35, 12:54. Diagonals = sides only for a pentagon.",
+     "eg": "Octagon: 8 × 5/2 = 20 diagonals"
+    }
+   ]
   },
   {
    "title": "Circle: chord properties and perpendicular from the centre",
@@ -380,7 +715,24 @@
     "9 cm"
    ],
    "ans": 2,
-   "why": "Half chord = 8; r = √(8² + 6²) = √100 = 10 cm"
+   "why": "Half chord = 8; r = √(8² + 6²) = √100 = 10 cm",
+   "tricks": [
+    {
+     "name": "Halve the chord first (common trap)",
+     "how": "The right triangle uses HALF the chord with r and d. Using the full chord is the most common mistake.",
+     "eg": "r = 5, chord 8: use 4, d = √(25 − 16) = 3"
+    },
+    {
+     "name": "Spot the triplet in r, d, half chord",
+     "how": "r is always the hypotenuse. Check for 3, 4, 5 or 5, 12, 13 or 8, 15, 17 multiples before calculating.",
+     "eg": "r = 10, d = 6: half chord = 8 (6, 8, 10), chord = 16"
+    },
+    {
+     "name": "Two parallel chords: subtract or add d",
+     "how": "Find each chord's distance from the centre. Same side of the centre → subtract; opposite sides → add.",
+     "eg": "r = 13, chords 24 and 10: d = 5, 12 → gap 7 or 17"
+    }
+   ]
   },
   {
    "title": "Angle at centre is twice the angle at the circumference",
@@ -398,7 +750,24 @@
     "80°"
    ],
    "ans": 0,
-   "why": "Reflex angle AOB = 360° − 100° = 260°; angle ACB = ½ × 260° = 130°"
+   "why": "Reflex angle AOB = 360° − 100° = 260°; angle ACB = ½ × 260° = 130°",
+   "tricks": [
+    {
+     "name": "Centre angle = 2 × circle angle",
+     "how": "Halve the centre angle to get the circle angle, or double the circle angle to get the centre angle.",
+     "eg": "Angle ACB = 40° (C on major arc) → angle AOB = 80°"
+    },
+    {
+     "name": "C on minor arc: 180° − half centre angle",
+     "how": "If C lies on the small arc, the answer is obtuse: 180° − ½ angle AOB. Check the figure first.",
+     "eg": "Angle AOB = 110°, C on minor arc → angle ACB = 180° − 55° = 125°"
+    },
+    {
+     "name": "Angle OAB = 90° − angle ACB",
+     "how": "OA = OB, so triangle OAB is isosceles. With C on the major arc, base angle = 90° − angle ACB.",
+     "eg": "Angle ACB = 50° → angle AOB = 100° → angle OAB = 90° − 50° = 40°"
+    }
+   ]
   },
   {
    "title": "Angles in the same segment and in a semicircle",
@@ -416,7 +785,24 @@
     "5 cm"
    ],
    "ans": 3,
-   "why": "Angle ACB = 90°, so AB = √(36 + 64) = 10 cm; radius = 10/2 = 5 cm"
+   "why": "Angle ACB = 90°, so AB = √(36 + 64) = 10 cm; radius = 10/2 = 5 cm",
+   "tricks": [
+    {
+     "name": "See a diameter → mark 90° at once",
+     "how": "A triangle on a diameter is right-angled at the third point, so the other two angles add to 90°.",
+     "eg": "AB diameter, angle ABC = 62° → angle CAB = 90° − 62° = 28°"
+    },
+    {
+     "name": "Same chord, same side → same angle",
+     "how": "Find the chord both angles stand on. If both vertices are on the same arc, the angles are equal.",
+     "eg": "C, D on same arc: angle ACB = 40° → angle ADB = 40° (both on AB)"
+    },
+    {
+     "name": "Right triangle in circle: R = hypotenuse/2",
+     "how": "The hypotenuse of an inscribed right triangle is a diameter, so circumradius = hypotenuse/2.",
+     "eg": "Right triangle 6, 8, 10 in a circle: diameter 10, radius = 5"
+    }
+   ]
   },
   {
    "title": "Cyclic quadrilateral properties",
@@ -434,7 +820,24 @@
     "80°"
    ],
    "ans": 1,
-   "why": "2x + 10 + 3x + 20 = 180 → x = 30; angle C = 3(30) + 20 = 110°"
+   "why": "2x + 10 + 3x + 20 = 180 → x = 30; angle C = 3(30) + 20 = 110°",
+   "tricks": [
+    {
+     "name": "Pair opposite angles only",
+     "how": "A + C = 180° and B + D = 180°. Adjacent angles need not add to 180°, which is a common trap.",
+     "eg": "Angle B = 110° → angle D = 180° − 110° = 70°"
+    },
+    {
+     "name": "Exterior angle = interior opposite",
+     "how": "Extend any side. The outside angle equals the angle at the opposite vertex, so no subtraction is needed.",
+     "eg": "Angle BAD = 85° → exterior angle at C (DC extended) = 85°"
+    },
+    {
+     "name": "Cyclic parallelogram = rectangle",
+     "how": "A parallelogram inside a circle has all angles 90°, so its diagonal is a diameter.",
+     "eg": "Cyclic parallelogram 6 × 8: diagonal 10 = diameter, radius = 5"
+    }
+   ]
   },
   {
    "title": "Tangent properties and tangent-secant theorem",
@@ -452,7 +855,24 @@
     "9 cm"
    ],
    "ans": 1,
-   "why": "PB = 3 + 9 = 12; PT² = PA × PB = 3 × 12 = 36 → PT = 6 cm"
+   "why": "PB = 3 + 9 = 12; PT² = PA × PB = 3 × 12 = 36 → PT = 6 cm",
+   "tricks": [
+    {
+     "name": "Two tangents: angle P + angle AOB = 180°",
+     "how": "Radii meet tangents at 90°, so in quad OAPB, angle at P + angle at O = 180°. OP bisects angle P.",
+     "eg": "Angle APB = 70° → angle AOB = 180° − 70° = 110°, angle OPA = 35°"
+    },
+    {
+     "name": "Circle inside quad: opposite sides sum equal",
+     "how": "Equal tangents from each vertex give AB + CD = BC + AD for a quadrilateral drawn around a circle.",
+     "eg": "AB = 6, BC = 7, CD = 8 → AD = 6 + 8 − 7 = 7"
+    },
+    {
+     "name": "PB is the whole secant, not AB",
+     "how": "In PT² = PA × PB, PB runs from P to the far point. If AB is given, add: PB = PA + AB.",
+     "eg": "PA = 4, AB = 5 → PB = 9, PT² = 36, PT = 6 (not √20)"
+    }
+   ]
   },
   {
    "title": "Alternate segment theorem",
@@ -470,7 +890,24 @@
     "80°"
    ],
    "ans": 2,
-   "why": "Angle ACB = 70° (alternate segment), so angle BAC = 180° − 70° − 50° = 60°."
+   "why": "Angle ACB = 70° (alternate segment), so angle BAC = 180° − 70° − 50° = 60°.",
+   "tricks": [
+    {
+     "name": "Tangent chord angle = half central angle",
+     "how": "Angle between tangent and chord at A is half the angle the chord makes at the centre O.",
+     "eg": "Tangent chord angle 65° → angle AOB = 2 × 65° = 130°"
+    },
+    {
+     "name": "Point on the near arc: use 180° − angle",
+     "how": "If D lies on the arc inside the tangent chord angle, ACBD is cyclic, so angle ADB = 180° − that angle.",
+     "eg": "Tangent chord angle 65°, D on near arc → angle ADB = 180° − 65° = 115°"
+    },
+    {
+     "name": "Radius trick: angle OAB = 90° − angle",
+     "how": "OA is perpendicular to the tangent, so angle between radius OA and chord AB = 90° − tangent chord angle.",
+     "eg": "Tangent chord angle 65° → angle OAB = angle OBA = 25°, angle AOB = 130°"
+    }
+   ]
   },
   {
    "title": "Intersecting chords theorem",
@@ -487,7 +924,24 @@
     "11 cm"
    ],
    "ans": 3,
-   "why": "PD = (6 × 4) ÷ 3 = 8 cm; CD = CP + PD = 3 + 8 = 11 cm"
+   "why": "PD = (6 × 4) ÷ 3 = 8 cm; CD = CP + PD = 3 + 8 = 11 cm",
+   "tricks": [
+    {
+     "name": "Secant trap: measure both lengths from P",
+     "how": "For external P use PA × PB with PB = PA + AB. Never multiply the outer part by the chord itself.",
+     "eg": "PA = 3, AB = 5, PC = 4 → PB = 8, PD = 3 × 8 ÷ 4 = 6"
+    },
+    {
+     "name": "Perpendicular diameter: half chord² = product",
+     "how": "A diameter perpendicular to a chord bisects it, so (half chord)² = product of the two diameter parts.",
+     "eg": "Diameter parts 4 and 9 → half chord = √36 = 6, chord = 12"
+    },
+    {
+     "name": "Inside point: PA × PB = r² − OP²",
+     "how": "For any chord through an inside point P, the product of parts is the same: r² − OP², with O the centre.",
+     "eg": "r = 10, OP = 6 → PA × PB = 100 − 36 = 64; if PA = 4, PB = 16"
+    }
+   ]
   },
   {
    "title": "Direct and transverse common tangents: lengths",
@@ -505,7 +959,24 @@
     "12 cm"
    ],
    "ans": 0,
-   "why": "Transverse = √(d² − (r1 + r2)²) = √(289 − 64) = √225 = 15 cm"
+   "why": "Transverse = √(d² − (r1 + r2)²) = √(289 − 64) = √225 = 15 cm",
+   "tricks": [
+    {
+     "name": "Direct uses Difference, transverse uses sum",
+     "how": "D for Direct, D for Difference: subtract (r1 − r2)². Transverse crosses between circles, so use (r1 + r2)².",
+     "eg": "d = 13, r1 = 8, r2 = 3 → transverse = √(169 − 121) = √48 = 4√3"
+    },
+    {
+     "name": "Direct² − transverse² = 4 r1 r2",
+     "how": "Know one tangent length? Get the other instantly from this; no need to know d.",
+     "eg": "r1 = 8, r2 = 3, direct = 12 → transverse² = 144 − 96 = 48"
+    },
+    {
+     "name": "Touching circles: direct = 2√(r1 × r2)",
+     "how": "When circles touch externally d = r1 + r2, so the direct tangent simplifies to 2√(r1 r2).",
+     "eg": "r1 = 9, r2 = 4, touching → direct = 2√36 = 12"
+    }
+   ]
   },
   {
    "title": "Two circles: number of common tangents",
@@ -523,7 +994,24 @@
     "4"
    ],
    "ans": 2,
-   "why": "7 − 4 = 3 < d = 5 < 7 + 4 = 11, so the circles intersect → 2 common tangents"
+   "why": "7 − 4 = 3 < d = 5 < 7 + 4 = 11, so the circles intersect → 2 common tangents",
+   "tricks": [
+    {
+     "name": "Find r1 + r2 and r1 − r2 first",
+     "how": "Place d against these two numbers: beyond sum 4, at sum 3, between 2, at difference 1, below 0.",
+     "eg": "r1 = 7, r2 = 3, d = 5 → 4 < 5 < 10 → intersecting → 2 tangents"
+    },
+    {
+     "name": "Touching means odd: 3 or 1",
+     "how": "Touch outside → 3, touch inside → 1. If d equals the sum or difference, the answer is odd.",
+     "eg": "r1 = 9, r2 = 4, d = 5 → d = r1 − r2 → internal touch → 1 tangent"
+    },
+    {
+     "name": "Concentric circles: 0 tangents",
+     "how": "Same centre means d = 0 < r1 − r2, so the smaller circle is fully inside: no common tangent.",
+     "eg": "r1 = 6, r2 = 2, d = 0 → concentric → 0 common tangents"
+    }
+   ]
   }
  ]
 }
