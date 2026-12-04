@@ -1,0 +1,99 @@
+{
+ "chapter_id": "reason.embedded-figure",
+ "chapter": "Embedded Figures and Completion",
+ "sub": "Reasoning",
+ "practice": "ssc-cgl-paper-folding-embedded-figures-questions.html",
+ "notes": null,
+ "concepts": [
+  {
+   "title": "Embedded figure: matching lines and angles, not size",
+   "lines": [
+    "Hidden figure X must appear with the same shape, angles and direction; no turning, no flipping.",
+    "Trace X's lines inside each option: count the lines and check every angle (45°, 60°, 90°).",
+    "Judge by lines and angles, not by the size or overall look of the big figure."
+   ],
+   "example": "Equilateral X can't hide in a square with diagonals: angles there are only 45°, 90°",
+   "q": "X is an equilateral triangle. In which figure can X be found hidden? (The hexagon is regular.)",
+   "opts": [
+    "Square + both diagonals",
+    "Rectangle + one diagonal",
+    "Circle + one diameter",
+    "Hexagon + its 3 long diagonals"
+   ],
+   "ans": 3,
+   "why": "Hexagon's 3 long diagonals make 6 equilateral triangles; others form only right or no triangles."
+  },
+  {
+   "title": "Eliminating options with a missing edge",
+   "lines": [
+    "List every edge of X: its outer sides plus any inner lines like diagonals or midlines.",
+    "If even one edge of X is missing in an option, reject that option at once.",
+    "Extra lines in an option never eliminate it; only missing lines do."
+   ],
+   "example": "X = triangle with a median; option shows the triangle but no median → reject it",
+   "q": "X is a square with both its diagonals. In which option can X NOT be embedded? (All squares are the same size as X.)",
+   "opts": [
+    "Square + diagonals + circle",
+    "Square + one diagonal only",
+    "Square + diagonals + midlines",
+    "Square + diagonals + rhombus"
+   ],
+   "ans": 1,
+   "why": "With one diagonal missing, an edge of X is absent, so reject; extra lines in others don't matter."
+  },
+  {
+   "title": "Figure completion: quarter-symmetry patterns",
+   "lines": [
+    "Many completion figures are split into 4 equal quarters, symmetric about both centre lines.",
+    "Missing quarter = mirror image of the quarter beside it, across the line they share.",
+    "Check: it also equals the opposite quarter turned 180°; shading and dots must match."
+   ],
+   "example": "Top-left arrow points up-left → missing bottom-right arrow points down-right",
+   "q": "A square figure is mirror symmetric about both centre lines. Top-left quarter has a dot at the figure's top-left corner. Where is it in bottom-right?",
+   "opts": [
+    "Midpoint of bottom edge",
+    "Figure's centre point",
+    "Figure's bottom-right corner",
+    "Midpoint of right edge"
+   ],
+   "ans": 2,
+   "why": "Mirror across vertical line → top-right corner; then across horizontal line → bottom-right corner."
+  },
+  {
+   "title": "Pattern completion by rotation",
+   "lines": [
+    "If the given parts aren't mirror images, test rotation: each part is the last one turned 90°.",
+    "Find the direction (clockwise or anticlockwise) from 2 neighbours, then turn once more.",
+    "Clockwise turn moves: top edge → right edge → bottom edge → left edge."
+   ],
+   "example": "Top-left arrow up, top-right right, bottom-right down → bottom-left points left",
+   "q": "Quarters follow a 90° clockwise turn. Top-left quarter has a thick line along the figure's top edge. Where is it in top-right?",
+   "opts": [
+    "Along figure's right edge",
+    "Along figure's top edge",
+    "On vertical centre line",
+    "On horizontal centre line"
+   ],
+   "ans": 0,
+   "why": "A 90° clockwise turn moves the top edge to the right edge; a mirror would keep it on top."
+  },
+  {
+   "title": "Forming a figure from given pieces",
+   "lines": [
+    "Area check: total area of all pieces must equal the area of the final figure.",
+    "Size check: no piece can be longer or wider than the figure it must fit into.",
+    "Pieces may be turned to fit; match edges and corners so no gap or overlap is left."
+   ],
+   "example": "6 × 4 rectangle (area 24) = three 2 × 4 pieces side by side (3 × 8 = 24)",
+   "q": "Which set of pieces, with no overlap and no gap, can form a 4 × 4 square?",
+   "opts": [
+    "Two 1 × 8 strips",
+    "Four 2 × 2 squares",
+    "Three 2 × 2 squares",
+    "Two 3 × 3 squares"
+   ],
+   "ans": 1,
+   "why": "Four 2 × 2 squares give area 16 and fit as a 2 by 2 grid; 1 × 8 strips are longer than 4."
+  }
+ ]
+}
