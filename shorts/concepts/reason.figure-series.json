@@ -21,7 +21,24 @@
     "South West"
    ],
    "ans": 2,
-   "why": "N → W → S is 90° anticlockwise each step, so the next turn takes South to East."
+   "why": "N → W → S is 90° anticlockwise each step, so the next turn takes South to East.",
+   "tricks": [
+    {
+     "name": "Count compass steps of 45°",
+     "how": "Each neighbour on the 8 point compass is one 45° step, so 90° is 2 steps. Count steps between figures.",
+     "eg": "N to E is 2 steps = 90°, so the next 90° clockwise turn from E points S."
+    },
+    {
+     "name": "270° clockwise = 90° anticlockwise",
+     "how": "If no option matches, convert: x° clockwise is the same as (360 − x)° anticlockwise.",
+     "eg": "N turned 270° clockwise points W, the same as N turned 90° anticlockwise."
+    },
+    {
+     "name": "Write the angle gaps",
+     "how": "Convert each direction to degrees from N, find the gaps, then extend the gap series.",
+     "eg": "N → NE → SE → W: gaps 45°, 90°, 135°, so next is +180° → E."
+    }
+   ]
   },
   {
    "title": "Figure series: element added or removed each step",
@@ -39,7 +56,24 @@
     "20"
    ],
    "ans": 0,
-   "why": "Dots added: +1, +2, +3, +4, so next is +5: 12 + 5 = 17."
+   "why": "Dots added: +1, +2, +3, +4, so next is +5: 12 + 5 = 17.",
+   "tricks": [
+    {
+     "name": "Write counts, find the gap series",
+     "how": "Write the element count under each figure and find the differences to see if the gap is constant or growing.",
+     "eg": "Dots 1, 2, 4, 7 → gaps +1, +2, +3, so the next figure has 11 dots."
+    },
+    {
+     "name": "Cut options by count first",
+     "how": "Count elements in each option and remove those with the wrong count, then check position in the rest.",
+     "eg": "Next needs 5 lines: cut the options with 4 or 6 lines, check placement in the rest."
+    },
+    {
+     "name": "Track where the new piece lands",
+     "how": "Mark the side where each new element appears and follow its direction of movement.",
+     "eg": "New lines appear at top, right, bottom → the next new line goes on the left."
+    }
+   ]
   },
   {
    "title": "Movement of elements around the corners",
@@ -57,7 +91,24 @@
     "Bottom right"
    ],
    "ans": 3,
-   "why": "Total 1 + 2 + 3 = 6 moves = one full round (4) + 2, so top left moves 2 corners to bottom right."
+   "why": "Total 1 + 2 + 3 = 6 moves = one full round (4) + 2, so top left moves 2 corners to bottom right.",
+   "tricks": [
+    {
+     "name": "Number corners 1 to 4",
+     "how": "Top left 1, top right 2, bottom right 3, bottom left 4. Add the step and subtract 4 if the sum is above 4.",
+     "eg": "Star at 3 moves 2 steps: 3 + 2 = 5, 5 − 4 = 1, so top left."
+    },
+    {
+     "name": "3 clockwise = 1 anticlockwise",
+     "how": "On 4 corners, a 3 step clockwise move lands at the same corner as a 1 step anticlockwise move.",
+     "eg": "Circle at top left moves 3 clockwise = 1 anticlockwise → bottom left."
+    },
+    {
+     "name": "2 steps = diagonal opposite",
+     "how": "A 2 corner move always lands on the diagonally opposite corner, and the pattern repeats every 2 figures.",
+     "eg": "Dot moving 2 corners: top right → bottom left → top right again."
+    }
+   ]
   },
   {
    "title": "Figure analogy: same change applied again",
@@ -75,7 +126,24 @@
     "Arrow pointing left"
    ],
    "ans": 1,
-   "why": "Up to right is a 90° clockwise turn. Turning left 90° clockwise gives up."
+   "why": "Up to right is a 90° clockwise turn. Turning left 90° clockwise gives up.",
+   "tricks": [
+    {
+     "name": "Use a fixed change checklist",
+     "how": "Check A to B in order: rotation, shading, count, size, position. Note every change and apply all of them to C.",
+     "eg": "A→B: rotated 90° and shaded. The option with only rotation applied is wrong."
+    },
+    {
+     "name": "Copy the change, not the count",
+     "how": "Apply the same increase or decrease to C. Do not copy B's final number.",
+     "eg": "Triangle 2 dots → 4 dots (+2), so square 3 dots → 5 dots, not 4."
+    },
+    {
+     "name": "Inner and outer swap",
+     "how": "If the inner and outer shapes trade places from A to B, swap the inner and outer shapes of C the same way.",
+     "eg": "Circle in square → square in circle, so triangle in circle → circle in triangle."
+    }
+   ]
   },
   {
    "title": "Figure odd one out: rotation versus reflection",
@@ -93,7 +161,24 @@
     "F rotated 270°"
    ],
    "ans": 2,
-   "why": "Rotations keep the shape of F. A mirror image flips it, and no rotation can produce that."
+   "why": "Rotations keep the shape of F. A mirror image flips it, and no rotation can produce that.",
+   "tricks": [
+    {
+     "name": "Trace parts clockwise",
+     "how": "List the parts of each figure in clockwise order. Rotations keep the same order; the reversed order is the mirror.",
+     "eg": "Dot, line, arc in 3 figures; dot, arc, line in the 4th → the 4th is the mirror."
+    },
+    {
+     "name": "Align one marker, check the other",
+     "how": "Mentally turn each figure so one key part points up, then see which side the second part is on.",
+     "eg": "Turn all so the arrow points up: dot on the right in 3, on the left in 1 → odd one."
+    },
+    {
+     "name": "Use an asymmetric letter test",
+     "how": "Treat the figure like the letter F or R. Any turn keeps it readable; a backward version is a flip.",
+     "eg": "F turned 180° is still a turned F; a backward F at any angle is a mirror, so odd."
+    }
+   ]
   },
   {
    "title": "Dot situation: which regions share the dot",
@@ -111,7 +196,24 @@
     "Inside circle only"
    ],
    "ans": 0,
-   "why": "The dot must share exactly the same shapes: inside the circle and triangle, but not the square."
+   "why": "The dot must share exactly the same shapes: inside the circle and triangle, but not the square.",
+   "tricks": [
+    {
+     "name": "Write a letter code for the dot",
+     "how": "Write the shapes holding the dot as letters, then look only for a region with exactly that code.",
+     "eg": "Dot in circle and square only → code CS; skip options where CS lies inside the triangle."
+    },
+    {
+     "name": "Cut options with no overlap",
+     "how": "If the required shapes do not overlap at all in an option, eliminate it at once.",
+     "eg": "Need circle and triangle overlap: cut any option where they do not touch."
+    },
+    {
+     "name": "Two dots: find the rarer region first",
+     "how": "Check the harder region first, such as a triple overlap, then check the second dot only in the options that are left.",
+     "eg": "Dot 1 in all 3 shapes, dot 2 in square only: find a triple overlap, then a square only part."
+    }
+   ]
   }
  ]
 }
