@@ -20,7 +20,24 @@
     "South"
    ],
    "ans": 1,
-   "why": "A vertical mirror swaps left and right, so East becomes West."
+   "why": "A vertical mirror swaps left and right, so East becomes West.",
+   "tricks": [
+    {
+     "name": "Clock mirror: subtract from 11:60",
+     "how": "For a mirror image of a clock, subtract the shown time from 11:60. Use 23:60 if time is 11:00 to 12:59.",
+     "eg": "3:40 → 11:60 − 3:40 = 8:20, so the mirror shows 8:20."
+    },
+    {
+     "name": "Height never changes",
+     "how": "Check top and bottom first. Every part keeps its height. Reject any option where a part moved up or down.",
+     "eg": "Dot at top-left of figure → top-right in image. Options with the dot at bottom are wrong."
+    },
+    {
+     "name": "Everything facing right now faces left",
+     "how": "A line slanting up to the right slants up to the left. Any part pointing right now points left.",
+     "eg": "b → d, p → q, and a flag waving right waves left in the mirror image."
+    }
+   ]
   },
   {
    "title": "Letters and Numbers Same in a Mirror",
@@ -37,7 +54,24 @@
     "5"
    ],
    "ans": 2,
-   "why": "A, H and M have a vertical line of symmetry. B, K and N change, so the answer is 3."
+   "why": "A, H and M have a vertical line of symmetry. B, K and N change, so the answer is 3.",
+   "tricks": [
+    {
+     "name": "Mnemonic: HI TOM, YUV WAX",
+     "how": "These 11 capitals (A H I M O T U V W X Y) stay unchanged in a mirror. Any other capital flips.",
+     "eg": "MAX uses M, A, X from the list, so each letter keeps its shape in a mirror."
+    },
+    {
+     "name": "Imaginary vertical line test",
+     "how": "Draw a line down the middle of the letter. If both halves match, the letter is unchanged in the mirror.",
+     "eg": "T: halves match → unchanged. K: arms only on right → it flips."
+    },
+    {
+     "name": "Only 0 and 8 among digits",
+     "how": "Digits 2 3 4 5 6 7 9 always flip in a mirror, so check them first when comparing options.",
+     "eg": "In 2080, 0 and 8 keep shape. Only 2 must appear reversed in the image."
+    }
+   ]
   },
   {
    "title": "Mirror Image of a Word or Number String",
@@ -54,7 +88,24 @@
     "HOT"
    ],
    "ans": 3,
-   "why": "Reverse the order of TOH to get HOT. T, O and H are symmetric, so their shapes do not change."
+   "why": "Reverse the order of TOH to get HOT. T, O and H are symmetric, so their shapes do not change.",
+   "tricks": [
+    {
+     "name": "All symmetric letters: just reverse",
+     "how": "If every letter is from A H I M O T U V W X Y, the mirror image is simply the word written backwards.",
+     "eg": "MAT → TAM. WAY → YAW. No letter changes shape."
+    },
+    {
+     "name": "Check the first character",
+     "how": "The image always starts with the mirrored last character. Eliminate options that start with anything else.",
+     "eg": "For PEN, the correct image must begin with a reversed N. Drop all others."
+    },
+    {
+     "name": "Track one asymmetric letter",
+     "how": "Pick one letter like R, S or N. In the right option it faces the opposite way and sits at the mirrored position.",
+     "eg": "In the RAT image, R comes last and faces left. Reject options where R faces right."
+    }
+   ]
   },
   {
    "title": "Water Image: Top-Bottom Flip Rule",
@@ -71,7 +122,24 @@
     "d"
    ],
    "ans": 0,
-   "why": "Flipping d top to bottom moves its stem downward while the bowl stays on the left, so it looks like q."
+   "why": "Flipping d top to bottom moves its stem downward while the bowl stays on the left, so it looks like q.",
+   "tricks": [
+    {
+     "name": "Never reverse the order",
+     "how": "A water image keeps the letter order. Each letter only goes upside down. Options with reversed order are wrong.",
+     "eg": "CAT in water: order stays C, A, T. C is unchanged, A and T turn upside down."
+    },
+    {
+     "name": "Water pairs: M/W, b/p, d/q, n/u",
+     "how": "Memorise these pairs. Each letter turns into its partner in water, so you can spot them instantly.",
+     "eg": "bun in water reads pnu: b → p, u → n, n → u, order unchanged."
+    },
+    {
+     "name": "Left side stays left",
+     "how": "Only top and bottom swap. A feature on the left of the figure stays on the left in the water image.",
+     "eg": "Dot at top-left of a figure → bottom-left in its water image."
+    }
+   ]
   },
   {
    "title": "Letters That Look the Same in Water",
@@ -88,7 +156,24 @@
     "5"
    ],
    "ans": 1,
-   "why": "B, K and D have a horizontal line of symmetry. A, M and U change, so the answer is 3."
+   "why": "B, K and D have a horizontal line of symmetry. A, M and U change, so the answer is 3.",
+   "tricks": [
+    {
+     "name": "Mnemonic: BOX HIKED C",
+     "how": "These 9 capitals (B C D E H I K O X) look the same in water. All other capitals turn upside down.",
+     "eg": "DECK uses D, E, C, K, so its water image still reads DECK."
+    },
+    {
+     "name": "H I O X: safe in both images",
+     "how": "Only these 4 are unchanged in both mirror and water. A mirror still reverses the word order.",
+     "eg": "HOX in water stays HOX. In a mirror it reads XOH."
+    },
+    {
+     "name": "Digits 0, 3, 8 survive water",
+     "how": "These digits have a horizontal line of symmetry, so they stay the same in water. Other digits flip.",
+     "eg": "383 in water stays 383, but 2 and 6 appear upside down."
+    }
+   ]
   },
   {
    "title": "Mirror Placed at Different Sides (MN Line)",
@@ -105,7 +190,24 @@
     "p"
    ],
    "ans": 2,
-   "why": "A mirror below flips top and bottom. The stem of p moves upward with the bowl still on the right, giving b."
+   "why": "A mirror below flips top and bottom. The stem of p moves upward with the bowl still on the right, giving b.",
+   "tricks": [
+    {
+     "name": "Left = right, above = below",
+     "how": "MN on the left or right gives the same image. MN above or below gives the same image. Only direction matters.",
+     "eg": "MN left or right of b → both show d. MN above or below b → both show p."
+    },
+    {
+     "name": "Standing MN: left-right; lying MN: top-bottom",
+     "how": "Check MN direction first. A standing line swaps left and right. A lying line swaps top and bottom.",
+     "eg": "Flag on top of pole, MN below → flag at bottom. MN on right → flag stays on top."
+    },
+    {
+     "name": "Nearest part stays nearest",
+     "how": "The part touching MN in the figure also touches MN in the image, at the same height or position.",
+     "eg": "Dot on right edge, MN on right → dot on left edge of image, beside MN."
+    }
+   ]
   }
  ]
 }
