@@ -248,7 +248,10 @@ class Rich extends StatelessWidget {
             textStyle: TextStyle(fontSize: size, color: color),
             onErrorFallback: (err) => Text(e.text, style: TextStyle(fontSize: size, color: color)),
           );
-          return display ? Center(child: Padding(padding: const EdgeInsets.symmetric(vertical: 4), child: w)) : InlineCustomWidget(child: w);
+          // TSSC-FITMATH-V1: a wide formula shrinks to fit the screen width instead of running off
+          // the right edge (website: fitMath).
+          final fit = _FitMath(child: w);
+          return display ? Center(child: Padding(padding: const EdgeInsets.symmetric(vertical: 4), child: fit)) : InlineCustomWidget(child: fit);
         }
         if (e.localName == 'img') {
           final src = e.attributes['src'] ?? '';
@@ -259,6 +262,15 @@ class Rich extends StatelessWidget {
       },
     );
   }
+}
+
+/// Scales a formula down so it never overflows the line (it is never enlarged).
+class _FitMath extends StatelessWidget {
+  final Widget child;
+  const _FitMath({required this.child});
+
+  @override
+  Widget build(BuildContext context) => FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: child);
 }
 
 /// A figure that shows a loader, and a "Tap to retry" box if it fails.
