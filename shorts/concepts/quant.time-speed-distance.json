@@ -20,7 +20,24 @@
     "72 km/h"
    ],
    "ans": 1,
-   "why": "Speed = 450 ÷ 25 = 18 m/s; 18 × 18/5 = 64.8 km/h"
+   "why": "Speed = 450 ÷ 25 = 18 m/s; 18 × 18/5 = 64.8 km/h",
+   "tricks": [
+    {
+     "name": "Multiples of 18 convert instantly",
+     "how": "If km/h is a multiple of 18, divide by 18 and multiply by 5. Memorise 18→5, 36→10, 54→15, 72→20, 90→25.",
+     "eg": "90 km/h = 90 ÷ 18 × 5 = 25 m/s"
+    },
+    {
+     "name": "m/s to km/h: just × 3.6",
+     "how": "18/5 = 3.6, so multiply m/s by 3.6. Divide km/h by 3.6 to go back to m/s.",
+     "eg": "15 m/s × 3.6 = 54 km/h"
+    },
+    {
+     "name": "Match units before the formula",
+     "how": "With km/h and minutes, change minutes to hours (÷ 60) first. Mixed units is the most common trap.",
+     "eg": "60 km/h for 45 min = 60 × 45/60 = 45 km, not 2700 km"
+    }
+   ]
   },
   {
    "title": "Average Speed: Equal Distances and Equal Times",
@@ -38,7 +55,24 @@
     "45 km/h"
    ],
    "ans": 2,
-   "why": "Equal times, so average = (30 + 50)/2 = 40 km/h"
+   "why": "Equal times, so average = (30 + 50)/2 = 40 km/h",
+   "tricks": [
+    {
+     "name": "Equal distance answer < simple average",
+     "how": "For equal distances the answer is always below (x + y)/2, so cut every option equal to or above it.",
+     "eg": "40 and 60 km/h: answer < 50, so 48 fits; 50 and 52 are out"
+    },
+    {
+     "name": "3 equal distances: 3xyz/(xy+yz+zx)",
+     "how": "For three equal stretches at x, y, z, use 3xyz ÷ (xy + yz + zx) in one step.",
+     "eg": "10, 20, 60: 3×10×20×60/(200+1200+600) = 36000/2000 = 18 km/h"
+    },
+    {
+     "name": "Equal time means simple average",
+     "how": "If equal hours (not equal km) are spent at each speed, just take (x + y)/2. Read hours vs km carefully.",
+     "eg": "1 h at 40 and 1 h at 60 km/h: (40 + 60)/2 = 50 km/h"
+    }
+   ]
   },
   {
    "title": "Speed Ratio and Time Ratio for Same Distance",
@@ -55,7 +89,24 @@
     "60 min"
    ],
    "ans": 3,
-   "why": "Time ratio = 6 : 5; B's time = 72 × 5/6 = 60 min"
+   "why": "Time ratio = 6 : 5; B's time = 72 × 5/6 = 60 min",
+   "tricks": [
+    {
+     "name": "Flip ratio, then use the gap",
+     "how": "Speeds a:b give times b:a. Set the ratio difference equal to the given time gap to find 1 unit.",
+     "eg": "Speeds 3:4, B saves 10 min → times 4:3, 1 unit = 10, A = 40 min"
+    },
+    {
+     "name": "Three speeds: reciprocals × LCM",
+     "how": "For speeds a:b:c, times = 1/a : 1/b : 1/c. Multiply by the LCM to clear fractions.",
+     "eg": "Speeds 2:3:4 → times 1/2 : 1/3 : 1/4, × 12 = 6:4:3"
+    },
+    {
+     "name": "Speed +1/n → time −1/(n+1)",
+     "how": "Speed up by 1/n and time falls by 1/(n+1). Speed down by 1/n and time rises by 1/(n−1).",
+     "eg": "Speed +25% (1/4) → time −1/5 = 20%; 30 min becomes 24 min"
+    }
+   ]
   },
   {
    "title": "Late and Early: Finding the Distance",
@@ -72,7 +123,24 @@
     "4.5 km"
    ],
    "ans": 0,
-   "why": "D = (5 × 6)/(6 − 5) × (6 + 4)/60 = 30 × 1/6 = 5 km"
+   "why": "D = (5 × 6)/(6 − 5) × (6 + 4)/60 = 30 × 1/6 = 5 km",
+   "tricks": [
+    {
+     "name": "Late + early add; late + late subtract",
+     "how": "One late and one early: add the minutes. Both late or both early: subtract. Then ÷ 60 for hours.",
+     "eg": "Late 10 min, early 5 min → 15 min = ¼ h; late 10 and late 4 → 6 min"
+    },
+    {
+     "name": "Product ÷ difference × time gap",
+     "how": "D = (S1 × S2)/(S2 − S1) × time gap in hours. Get the product part first, then multiply.",
+     "eg": "6 and 8 km/h, 15 min gap: D = 6×8/2 × 15/60 = 24 × ¼ = 6 km"
+    },
+    {
+     "name": "Plug options to verify",
+     "how": "Check D/S1 − D/S2 in minutes against the time gap. This is fast when options are small numbers.",
+     "eg": "3 km: 3/4 h − 3/5 h = 45 − 36 = 9 min = 5 + 4, correct"
+    }
+   ]
   },
   {
    "title": "Speed Changed to a Fraction: Usual Time",
@@ -89,7 +157,24 @@
     "50 min"
    ],
    "ans": 1,
-   "why": "New time = 5/4 of T, so extra = T/4 = 15 min, giving T = 60 min"
+   "why": "New time = 5/4 of T, so extra = T/4 = 15 min, giving T = 60 min",
+   "tricks": [
+    {
+     "name": "Slower: extra time = 1 part",
+     "how": "Speed a/b means time b/a. The (b − a) parts equal the late time. Usual time = a parts.",
+     "eg": "¾ speed, 20 min late: times 3:4, 1 part = 20, usual = 60 min"
+    },
+    {
+     "name": "Faster: saved time = 1 part",
+     "how": "Speed a/b with a > b gives times a:b. The (a − b) parts equal the early time. Usual time = a parts.",
+     "eg": "5/4 of speed, 10 min early: times 5:4, 1 part = 10, usual = 50 min"
+    },
+    {
+     "name": "Convert % to fraction first",
+     "how": "20% slower means speed 4/5, so time is 5/4: the extra time is ¼ of usual. Then scale up.",
+     "eg": "20% slower, 15 min late: extra = ¼ of usual, so usual = 15 × 4 = 60 min"
+    }
+   ]
   },
   {
    "title": "Relative Speed: Same and Opposite Direction",
@@ -107,7 +192,24 @@
     "4.5 hours"
    ],
    "ans": 2,
-   "why": "Relative speed = 4 + 5 = 9 km/h; time = 18 ÷ 9 = 2 hours"
+   "why": "Relative speed = 4 + 5 = 9 km/h; time = 18 ÷ 9 = 2 hours",
+   "tricks": [
+    {
+     "name": "Chase time = gap ÷ difference",
+     "how": "For a chase, divide the head distance by the speed difference. Speeds must be in the same units.",
+     "eg": "Thief 2 km ahead at 40, police at 50: 2/(50 − 40) = 0.2 h = 12 min"
+    },
+    {
+     "name": "Add or subtract first, convert once",
+     "how": "Find the relative speed in km/h, then apply × 5/18 only once instead of converting each speed.",
+     "eg": "Trains 54 and 36 km/h, opposite: 90 × 5/18 = 25 m/s"
+    },
+    {
+     "name": "Late start: build the gap first",
+     "how": "If one starts later, gap = early starter's speed × head start. Then divide by the relative speed.",
+     "eg": "A at 30 starts 2 h early, B at 50: gap 60 km, catch in 60/20 = 3 h"
+    }
+   ]
   },
   {
    "title": "Meeting Point of Two People Starting Together",
@@ -125,7 +227,24 @@
     "120 km"
    ],
    "ans": 3,
-   "why": "Distance from P = 210 × 40/(40 + 30) = 120 km"
+   "why": "Distance from P = 210 × 40/(40 + 30) = 120 km",
+   "tricks": [
+    {
+     "name": "Split distance in speed ratio",
+     "how": "Distances till meeting follow S1:S2. Divide D by the ratio sum and multiply by each part.",
+     "eg": "D = 90 km, speeds 4:5 → 90/9 = 10, A covers 40 km, B covers 50 km"
+    },
+    {
+     "name": "x km from midpoint → 2x extra",
+     "how": "If they meet x km from the midpoint, the faster one covered 2x more. Time = 2x ÷ (S1 − S2).",
+     "eg": "30 and 20 km/h, meet 10 km from middle: 20/10 = 2 h, D = 50 × 2 = 100 km"
+    },
+    {
+     "name": "Different start: remove head start",
+     "how": "Subtract the distance the early starter covers alone, then divide the rest by the combined speed.",
+     "eg": "D = 110, A at 30 starts 1 h early, B at 20: (110 − 30)/50 = 1.6 h"
+    }
+   ]
   },
   {
    "title": "After Meeting: Times T1, T2 and Speed Ratio √(T2/T1)",
@@ -143,7 +262,24 @@
     "16 : 25"
    ],
    "ans": 0,
-   "why": "Speed ratio = √T2 : √T1 = √25 : √16 = 5 : 4"
+   "why": "Speed ratio = √T2 : √T1 = √25 : √16 = 5 : 4",
+   "tricks": [
+    {
+     "name": "Root of the OTHER person's time",
+     "how": "A's speed matches √ of B's after-meeting time. Putting √T1 under A is the classic trap.",
+     "eg": "T1 = 16 h, T2 = 9 h → A : B = √9 : √16 = 3 : 4"
+    },
+    {
+     "name": "Meeting time = √(T1 × T2)",
+     "how": "Time before meeting is the geometric mean. Add T1 to get A's total journey time.",
+     "eg": "T1 = 4 h, T2 = 9 h → meet after √36 = 6 h; A's total = 6 + 4 = 10 h"
+    },
+    {
+     "name": "Distance from one known speed",
+     "how": "A's total time = √(T1 × T2) + T1. Multiply by A's speed to get the full distance.",
+     "eg": "A = 30 km/h, T1 = 4, T2 = 9: total = 6 + 4 = 10 h → D = 300 km"
+    }
+   ]
   },
   {
    "title": "Train Crossing a Pole and a Platform",
@@ -161,7 +297,24 @@
     "500 m"
    ],
    "ans": 1,
-   "why": "72 km/h = 20 m/s; distance = 20 × 25 = 500 m; platform = 500 − 200 = 300 m"
+   "why": "72 km/h = 20 m/s; distance = 20 × 25 = 500 m; platform = 500 − 200 = 300 m",
+   "tricks": [
+    {
+     "name": "Pole and platform times give speed",
+     "how": "Speed = platform length ÷ (platform time − pole time). Then train length = speed × pole time.",
+     "eg": "Pole 10 s, 300 m platform 30 s: speed = 300 ÷ 20 = 15 m/s, train = 15 × 10 = 150 m"
+    },
+    {
+     "name": "18 km/h = 5 m/s ladder",
+     "how": "Memorise multiples of 18: 36 = 10, 54 = 15, 72 = 20, 90 = 25, 108 = 30 m/s. No 5/18 working needed.",
+     "eg": "72 km/h = 20 m/s, so a 200 m train crosses a pole in 200 ÷ 20 = 10 s"
+    },
+    {
+     "name": "Never drop the train's own length",
+     "how": "For a platform or bridge, add train length to platform length. Using platform alone is the most common trap.",
+     "eg": "150 m train, 250 m platform, 20 m/s: 400 ÷ 20 = 20 s, not 250 ÷ 20 = 12.5 s"
+    }
+   ]
   },
   {
    "title": "Two Trains Crossing Each Other",
@@ -179,7 +332,24 @@
     "108 s"
    ],
    "ans": 3,
-   "why": "Relative speed = 10 km/h = 25/9 m/s; time = 300 × 9/25 = 108 s"
+   "why": "Relative speed = 10 km/h = 25/9 m/s; time = 300 × 9/25 = 108 s",
+   "tricks": [
+    {
+     "name": "Add or subtract in km/h, convert once",
+     "how": "Combine speeds in km/h first, then multiply by 5/18 just once, instead of converting each speed separately.",
+     "eg": "Opposite at 54 and 36 km/h: 90 km/h = 25 m/s; 250 m total ÷ 25 = 10 s"
+    },
+    {
+     "name": "Two timings give both speeds",
+     "how": "Sum of speeds = total length ÷ opposite time; difference = total length ÷ same way time. Solve the pair.",
+     "eg": "300 m total, 10 s opposite, 30 s same: sum 30, diff 10 → speeds 20 and 10 m/s"
+    },
+    {
+     "name": "Same direction means subtract",
+     "how": "Overtaking is slow: use S1 − S2. Adding speeds for same direction trains gives a wrong, much smaller time.",
+     "eg": "100 m and 150 m at 20 and 15 m/s same way: 250 ÷ 5 = 50 s, not 250 ÷ 35"
+    }
+   ]
   },
   {
    "title": "Train Crossing a Man Walking or Running",
@@ -197,7 +367,24 @@
     "48 km/h"
    ],
    "ans": 0,
-   "why": "Relative speed = 150 ÷ 10 = 15 m/s = 54 km/h; train = 54 + 6 = 60 km/h"
+   "why": "Relative speed = 150 ÷ 10 = 15 m/s = 54 km/h; train = 54 + 6 = 60 km/h",
+   "tricks": [
+    {
+     "name": "Treat the man as a moving pole",
+     "how": "Distance is train length only. Combine speeds in km/h (− same way, + towards), then convert once.",
+     "eg": "150 m train at 60 km/h, man 6 km/h same way: 54 km/h = 15 m/s → 150 ÷ 15 = 10 s"
+    },
+    {
+     "name": "Find man's speed from passing time",
+     "how": "Relative speed = train length ÷ time. Man's speed = train speed − relative speed (same direction).",
+     "eg": "100 m train at 45 km/h passes man in 10 s: 36 km/h relative → man = 45 − 36 = 9 km/h"
+    },
+    {
+     "name": "Towards the train = add speeds",
+     "how": "A man walking towards the train shortens crossing time, so add; walking away lengthens it, so subtract.",
+     "eg": "110 m train at 60 km/h, man 6 km/h towards: 66 km/h = 55/3 m/s → 110 × 3/55 = 6 s"
+    }
+   ]
   },
   {
    "title": "Police and Thief Chase Problems",
@@ -215,7 +402,24 @@
     "8 hours"
    ],
    "ans": 2,
-   "why": "Gap = 8 × 1 = 8 km; relative speed = 10 − 8 = 2 km/h; time = 8 ÷ 2 = 4 hours"
+   "why": "Gap = 8 × 1 = 8 km; relative speed = 10 − 8 = 2 km/h; time = 8 ÷ 2 = 4 hours",
+   "tricks": [
+    {
+     "name": "Convert head start into a gap first",
+     "how": "Gap = thief speed × head start time (+ any starting distance). Then time = gap ÷ speed difference.",
+     "eg": "Thief 8 km/h, 15 min ahead: gap 2 km; police 10 km/h → catch in 2 ÷ 2 = 1 h"
+    },
+    {
+     "name": "Distance run by police = speed × time",
+     "how": "Once catch time is known, police distance = police speed × time; thief distance = that minus the gap.",
+     "eg": "Gap 200 m, 10 and 8 m/s: caught in 100 s; police runs 1000 m, thief runs 800 m"
+    },
+    {
+     "name": "Match units: metres with km/h trap",
+     "how": "If the gap is in metres and speeds in km/h, turn the gap into km first, then convert hours to minutes.",
+     "eg": "Gap 100 m, speeds 10 and 8 km/h: 0.1 ÷ 2 = 0.05 h = 3 minutes"
+    }
+   ]
   },
   {
    "title": "Stoppage Time per Hour of a Bus or Train",
@@ -233,7 +437,24 @@
     "15 min"
    ],
    "ans": 3,
-   "why": "Stoppage = (80 − 60) ÷ 80 × 60 = 20/80 × 60 = 15 minutes per hour"
+   "why": "Stoppage = (80 − 60) ÷ 80 × 60 = 20/80 × 60 = 15 minutes per hour",
+   "tricks": [
+    {
+     "name": "Base speed 60? Difference = minutes",
+     "how": "Minutes stopped per hour = (lost speed ÷ speed without stops) × 60. If that speed is 60, lost speed is the answer.",
+     "eg": "Speeds 60 and 48 km/h: 12/60 × 60 = 12 minutes per hour"
+    },
+    {
+     "name": "Reduce the fraction before × 60",
+     "how": "Simplify lost speed ÷ original speed to a small fraction like ¼ or 1/6, then take that part of 60 minutes.",
+     "eg": "Speeds 80 and 60 km/h: 20/80 = ¼, and ¼ of 60 = 15 minutes per hour"
+    },
+    {
+     "name": "Divide by the faster speed, not slower",
+     "how": "The denominator is always the speed without stops. Dividing by the slower speed is the classic option trap.",
+     "eg": "Speeds 54 and 45 km/h: 9/54 × 60 = 10 min, not 9/45 × 60 = 12 min"
+    }
+   ]
   },
   {
    "title": "Circular Track: First Meeting and Meeting at Start",
@@ -251,7 +472,24 @@
     "800 s"
    ],
    "ans": 0,
-   "why": "One round: 400/8 = 50 s, 400/5 = 80 s; LCM of 50 and 80 = 400 s"
+   "why": "One round: 400/8 = 50 s, 400/5 = 80 s; LCM of 50 and 80 = 400 s",
+   "tricks": [
+    {
+     "name": "Same direction first meeting: subtract",
+     "how": "Faster runner must gain one full lap: time = track ÷ (S1 − S2). Opposite way: track ÷ (S1 + S2).",
+     "eg": "Track 600 m, 5 and 3 m/s same way: first meet in 600 ÷ 2 = 300 s"
+    },
+    {
+     "name": "Meet at start = LCM of lap times",
+     "how": "Find each lap time = track ÷ speed, then take LCM. Direction does not matter for meeting at the start.",
+     "eg": "Track 600 m, 5 and 3 m/s: laps 120 s and 200 s → LCM = 600 s"
+    },
+    {
+     "name": "Count distinct meeting points from ratio",
+     "how": "Reduce speed ratio a:b to lowest terms. Distinct meeting points: a + b if opposite, a − b if same direction.",
+     "eg": "Speeds 5 : 3 m/s: opposite → 5 + 3 = 8 points; same direction → 5 − 3 = 2 points"
+    }
+   ]
   }
  ]
 }
