@@ -1,0 +1,135 @@
+{
+ "chapter_id": "quant.probability",
+ "chapter": "Probability",
+ "sub": "Maths",
+ "practice": "ssc-cgl-probability-questions.html",
+ "notes": "probability-notes.html",
+ "concepts": [
+  {
+   "title": "Probability Basics: Favourable over Total",
+   "lines": [
+    "P(E) = Number of favourable outcomes ÷ Total number of outcomes",
+    "Probability always lies between 0 and 1: 0 = impossible, 1 = certain",
+    "Sum of probabilities of all outcomes of an experiment = 1"
+   ],
+   "example": "Pick a number from 1 to 10. P(prime) = 4/10 = 2/5 (2, 3, 5, 7)",
+   "q": "A number is chosen at random from 1 to 20. What is the probability that it is a multiple of 3?",
+   "opts": [
+    "1/4",
+    "3/10",
+    "1/3",
+    "7/20"
+   ],
+   "ans": 1,
+   "why": "Multiples of 3: 3, 6, 9, 12, 15, 18 = 6. P = 6/20 = 3/10"
+  },
+  {
+   "title": "Coins: 1, 2 and 3 Tosses",
+   "lines": [
+    "Total outcomes for n coin tosses = 2^n: 1 toss → 2, 2 tosses → 4, 3 tosses → 8",
+    "2 coins: HH, HT, TH, TT. 3 coins: HHH, HHT, HTH, THH, HTT, THT, TTH, TTT",
+    "Count favourable cases from this list, then divide by total"
+   ],
+   "example": "2 coins tossed: P(exactly one head) = 2/4 = ½ (HT, TH)",
+   "q": "Three coins are tossed together. What is the probability of getting exactly two heads?",
+   "opts": [
+    "1/4",
+    "1/2",
+    "3/8",
+    "5/8"
+   ],
+   "ans": 2,
+   "why": "Exactly 2 heads: HHT, HTH, THH = 3 of 8 outcomes. P = 3/8"
+  },
+  {
+   "title": "Dice: One and Two Dice Sums",
+   "lines": [
+    "One die: 6 outcomes (1 to 6). Two dice: 6 × 6 = 36 outcomes",
+    "Sum 7 is most common (6 ways). Sums 2 and 12 come in only 1 way each",
+    "Ways for sums 2 to 7: 1, 2, 3, 4, 5, 6; sums 8 to 12: 5, 4, 3, 2, 1"
+   ],
+   "example": "Two dice: P(sum = 7) = 6/36 = 1/6",
+   "q": "Two dice are thrown together. What is the probability that the sum of the numbers is 9?",
+   "opts": [
+    "1/12",
+    "5/36",
+    "1/6",
+    "1/9"
+   ],
+   "ans": 3,
+   "why": "Sum 9: (3,6), (4,5), (5,4), (6,3) = 4 ways. P = 4/36 = 1/9"
+  },
+  {
+   "title": "Cards: A 52-Card Deck",
+   "lines": [
+    "52 cards = 4 suits × 13. Spades and clubs are black; hearts and diamonds are red",
+    "26 red, 26 black. Each suit has A, 2 to 10, J, Q, K",
+    "Face cards: J, Q, K → 12 in all. Aces = 4, Kings = 4"
+   ],
+   "example": "P(drawing a king) = 4/52 = 1/13",
+   "q": "One card is drawn from a well-shuffled deck of 52 cards. What is the probability that it is a red face card?",
+   "opts": [
+    "3/26",
+    "3/13",
+    "1/13",
+    "1/26"
+   ],
+   "ans": 0,
+   "why": "Red face cards: J, Q, K of hearts and diamonds = 6. P = 6/52 = 3/26"
+  },
+  {
+   "title": "Balls from a Bag: With and Without Replacement",
+   "lines": [
+    "With replacement: ball goes back, so the total stays the same for every draw",
+    "Without replacement: total and that colour both drop by 1 after each draw",
+    "For balls drawn together, use nCr: favourable ways ÷ total ways"
+   ],
+   "example": "3 red, 2 blue. Two draws without replacement: P(both red) = 3/5 × 2/4 = 3/10",
+   "q": "A bag has 4 red and 6 green balls. Two balls are drawn one by one with replacement. What is P(both red)?",
+   "opts": [
+    "2/15",
+    "4/25",
+    "6/25",
+    "2/5"
+   ],
+   "ans": 1,
+   "why": "With replacement total stays 10: 4/10 × 4/10 = 16/100 = 4/25"
+  },
+  {
+   "title": "Complementary Events and 'At Least One'",
+   "lines": [
+    "P(not E) = 1 − P(E)",
+    "P(at least one) = 1 − P(none)",
+    "Use it when counting 'none' is easier than counting all favourable cases"
+   ],
+   "example": "3 coins: P(at least one head) = 1 − P(TTT) = 1 − 1/8 = 7/8",
+   "q": "Two dice are thrown together. What is the probability that at least one die shows a 6?",
+   "opts": [
+    "1/3",
+    "25/36",
+    "11/36",
+    "1/6"
+   ],
+   "ans": 2,
+   "why": "P(no 6) = 5/6 × 5/6 = 25/36. So P(at least one 6) = 1 − 25/36 = 11/36"
+  },
+  {
+   "title": "Permutation and Combination Basics for Counting",
+   "lines": [
+    "nPr = n! ÷ (n − r)! → arrangements, order matters",
+    "nCr = n! ÷ [r! × (n − r)!] → selections, order does not matter",
+    "In probability, use nCr when items are drawn together"
+   ],
+   "example": "10C2 = (10 × 9) ÷ 2 = 45 ways to pick 2 balls from 10",
+   "q": "From a bag of 5 white and 3 black balls, 2 balls are drawn at random together. Find P(both white).",
+   "opts": [
+    "25/64",
+    "5/16",
+    "3/7",
+    "5/14"
+   ],
+   "ans": 3,
+   "why": "5C2 ÷ 8C2 = 10 ÷ 28 = 5/14"
+  }
+ ]
+}
