@@ -1,0 +1,149 @@
+{
+ "chapter_id": "quant.algebraic-formula",
+ "chapter": "Algebra: Identities",
+ "sub": "Maths",
+ "practice": "ssc-cgl-algebraic-formula-questions.html",
+ "notes": "algebraic-formula-notes.html",
+ "concepts": [
+  {
+   "title": "(a + b)², (a − b)² and a² − b²",
+   "lines": [
+    "(a + b)² = a² + 2ab + b² and (a − b)² = a² − 2ab + b²",
+    "a² − b² = (a + b)(a − b)",
+    "(a + b)² − (a − b)² = 4ab; (a + b)² + (a − b)² = 2(a² + b²)"
+   ],
+   "example": "103 × 97 = (100 + 3)(100 − 3) = 10000 − 9 = 9991",
+   "q": "If a + b = 10 and ab = 21, what is the value of a² + b²?",
+   "opts": [
+    "42",
+    "58",
+    "79",
+    "100"
+   ],
+   "ans": 1,
+   "why": "a² + b² = (a + b)² − 2ab = 100 − 42 = 58"
+  },
+  {
+   "title": "(a + b)³ and (a − b)³",
+   "lines": [
+    "(a + b)³ = a³ + b³ + 3ab(a + b)",
+    "(a − b)³ = a³ − b³ − 3ab(a − b)",
+    "With x and 1/x: x³ + 1/x³ = (x + 1/x)³ − 3(x + 1/x)"
+   ],
+   "example": "a + b = 5, ab = 6 → a³ + b³ = 125 − 3 × 6 × 5 = 125 − 90 = 35",
+   "q": "If x − 1/x = 3, what is the value of x³ − 1/x³?",
+   "opts": [
+    "27",
+    "30",
+    "36",
+    "18"
+   ],
+   "ans": 2,
+   "why": "x³ − 1/x³ = (x − 1/x)³ + 3(x − 1/x) = 27 + 9 = 36"
+  },
+  {
+   "title": "a³ + b³ and a³ − b³",
+   "lines": [
+    "a³ + b³ = (a + b)(a² − ab + b²)",
+    "a³ − b³ = (a − b)(a² + ab + b²)",
+    "Sign rule: first bracket has the same sign, middle term opposite, last always +"
+   ],
+   "example": "(17³ + 13³) ÷ (17² − 17 × 13 + 13²) = 17 + 13 = 30",
+   "q": "Find the value of (47³ − 23³) ÷ (47² + 47 × 23 + 23²).",
+   "opts": [
+    "70",
+    "34",
+    "1081",
+    "24"
+   ],
+   "ans": 3,
+   "why": "a³ − b³ = (a − b)(a² + ab + b²), so the quotient = a − b = 47 − 23 = 24"
+  },
+  {
+   "title": "(a + b + c)² expansion",
+   "lines": [
+    "(a + b + c)² = a² + b² + c² + 2(ab + bc + ca)",
+    "So a² + b² + c² = (a + b + c)² − 2(ab + bc + ca)"
+   ],
+   "example": "a + b + c = 6, ab + bc + ca = 11 → a² + b² + c² = 36 − 22 = 14",
+   "q": "If a² + b² + c² = 29 and ab + bc + ca = 26, find a + b + c (a, b, c positive).",
+   "opts": [
+    "9",
+    "81",
+    "√55",
+    "7"
+   ],
+   "ans": 0,
+   "why": "(a + b + c)² = 29 + 2 × 26 = 81, so a + b + c = 9"
+  },
+  {
+   "title": "a³ + b³ + c³ − 3abc and the a + b + c = 0 case",
+   "lines": [
+    "a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² − ab − bc − ca)",
+    "If a + b + c = 0, then a³ + b³ + c³ = 3abc"
+   ],
+   "example": "a = 2, b = 3, c = −5: 8 + 27 − 125 = −90 = 3 × 2 × 3 × (−5)",
+   "q": "What is the value of 13³ − 6³ − 7³?",
+   "opts": [
+    "546",
+    "0",
+    "1638",
+    "1342"
+   ],
+   "ans": 2,
+   "why": "13 + (−6) + (−7) = 0, so value = 3 × 13 × (−6) × (−7) = 1638"
+  },
+  {
+   "title": "a² + b² + c² − ab − bc − ca as a sum of squares",
+   "lines": [
+    "a² + b² + c² − ab − bc − ca = ½[(a − b)² + (b − c)² + (c − a)²]",
+    "It is always ≥ 0, and equals 0 only when a = b = c"
+   ],
+   "example": "a = 5, b = 6, c = 7: ½[(−1)² + (−1)² + 2²] = ½ × 6 = 3",
+   "q": "If a = 25, b = 27 and c = 29, find a² + b² + c² − ab − bc − ca.",
+   "opts": [
+    "12",
+    "24",
+    "6",
+    "8"
+   ],
+   "ans": 0,
+   "why": "½[(−2)² + (−2)² + 4²] = ½ × 24 = 12"
+  },
+  {
+   "title": "Componendo-dividendo in algebra",
+   "lines": [
+    "If a/b = c/d, then (a + b)/(a − b) = (c + d)/(c − d)",
+    "Works backwards too: (a + b)/(a − b) = p/q gives a/b = (p + q)/(p − q)"
+   ],
+   "example": "(x + y)/(x − y) = 5/3 → x/y = (5 + 3)/(5 − 3) = 8/2 = 4",
+   "q": "If (a + b)/(a − b) = 7/3, what is a : b?",
+   "opts": [
+    "7 : 3",
+    "2 : 5",
+    "10 : 3",
+    "5 : 2"
+   ],
+   "ans": 3,
+   "why": "By componendo-dividendo, a/b = (7 + 3)/(7 − 3) = 10/4 = 5/2"
+  },
+  {
+   "title": "Sum of squares equal to zero: each term is zero",
+   "lines": [
+    "For real numbers, a square is never negative",
+    "So if p² + q² + r² = 0, then p = 0, q = 0 and r = 0",
+    "Method: make perfect squares, e.g. x² − 4x + 4 = (x − 2)²"
+   ],
+   "example": "(a − 2)² + (b + 3)² = 0 → a = 2, b = −3, so a + b = −1",
+   "q": "If a² + b² + 2a − 8b + 17 = 0, what is the value of a + b?",
+   "opts": [
+    "−3",
+    "3",
+    "5",
+    "−5"
+   ],
+   "ans": 1,
+   "why": "(a + 1)² + (b − 4)² = 0, so a = −1, b = 4 and a + b = 3"
+  }
+ ]
+}
