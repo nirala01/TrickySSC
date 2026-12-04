@@ -21,7 +21,24 @@
     "28"
    ],
    "ans": 2,
-   "why": "Adding: 2x = 16 → x = 8, so y = 4; xy = 8 × 4 = 32"
+   "why": "Adding: 2x = 16 → x = 8, so y = 4; xy = 8 × 4 = 32",
+   "tricks": [
+    {
+     "name": "Back-substitute the options",
+     "how": "Skip solving. Put each option into the equation; the one that balances both sides is the answer.",
+     "eg": "3x + 5 = 20, options 4, 5, 6: 3×5 + 5 = 20 → x = 5"
+    },
+    {
+     "name": "Swapped coefficients: add and subtract",
+     "how": "If ax + by = c and bx + ay = d, add them to get x + y and subtract them to get x − y. Then solve instantly.",
+     "eg": "3x + 2y = 12, 2x + 3y = 13: x + y = 5, x − y = −1 → x = 2, y = 3"
+    },
+    {
+     "name": "Clear fractions with the LCM first",
+     "how": "Multiply every term by the LCM of the denominators so the equation has whole numbers only.",
+     "eg": "x/2 + x/3 = 10: ×6 → 3x + 2x = 60 → x = 12"
+    }
+   ]
   },
   {
    "title": "Condition for Unique, No and Infinite Solutions",
@@ -39,7 +56,24 @@
     "6"
    ],
    "ans": 1,
-   "why": "No solution: 3/6 = k/8 → k = 4, and 7/11 ≠ ½, so the lines are parallel"
+   "why": "No solution: 3/6 = k/8 → k = 4, and 7/11 ≠ ½, so the lines are parallel",
+   "tricks": [
+    {
+     "name": "Check a and b ratios first",
+     "how": "If a1/a2 ≠ b1/b2, the solution is unique at once. Look at c1/c2 only when the first two ratios are equal.",
+     "eg": "2x + 3y = 5, 4x + 5y = 9: 2/4 ≠ 3/5 → unique solution"
+    },
+    {
+     "name": "Find k for no solution",
+     "how": "Set a1/a2 = b1/b2 to get k, then confirm c1/c2 is different. If c1/c2 is also equal, it is infinite.",
+     "eg": "kx + 2y = 5, 3x + y = 1: k/3 = 2/1 → k = 6; 5/1 ≠ 2 → no solution"
+    },
+    {
+     "name": "Spot the multiple",
+     "how": "Is eq 2 just eq 1 times a number? Whole equation multiplied → infinite. Only the left side → no solution.",
+     "eg": "x + 2y = 3, 2x + 4y = 7: left side ×2 but 3×2 = 6 ≠ 7 → no solution"
+    }
+   ]
   },
   {
    "title": "Remainder Theorem and Factor Theorem",
@@ -57,7 +91,24 @@
     "7"
    ],
    "ans": 3,
-   "why": "p(2) = 8 − 12 + 2k − 10 = 0 → 2k = 14 → k = 7"
+   "why": "p(2) = 8 − 12 + 2k − 10 = 0 → 2k = 14 → k = 7",
+   "tricks": [
+    {
+     "name": "Divisor = 0 gives the x to plug in",
+     "how": "Set the divisor to 0, solve for x and put it in p(x). (x + 2) → x = −2; (2x − 1) → x = ½.",
+     "eg": "x³ + 2x − 3 ÷ (x + 2): p(−2) = −8 − 4 − 3 = −15"
+    },
+    {
+     "name": "Coefficient sum 0 → (x − 1) is a factor",
+     "how": "If all coefficients add to 0, (x − 1) is a factor. If odd-power and even-power sums are equal, (x + 1) is.",
+     "eg": "x³ − 6x² + 11x − 6: 1 − 6 + 11 − 6 = 0 → (x − 1) is a factor"
+    },
+    {
+     "name": "Unknown k: set p(a) = 0",
+     "how": "For a given factor (x − a), put x = a, equate the result to 0 and solve for k in one line.",
+     "eg": "(x − 2) is a factor of x² + kx + 6: 4 + 2k + 6 = 0 → k = −5"
+    }
+   ]
   },
   {
    "title": "Max and Min Value of a Quadratic Expression",
@@ -75,7 +126,24 @@
     "11"
    ],
    "ans": 0,
-   "why": "x = −8/(2 × −2) = 2; value = −8 + 16 + 5 = 13"
+   "why": "x = −8/(2 × −2) = 2; value = −8 + 16 + 5 = 13",
+   "tricks": [
+    {
+     "name": "Complete the square",
+     "how": "Rewrite the expression as (x + p)² + q. The square is at least 0, so q is the minimum.",
+     "eg": "x² + 4x + 7 = (x + 2)² + 3 → minimum = 3 at x = −2"
+    },
+    {
+     "name": "Direct formula (4ac − b²)/(4a)",
+     "how": "Plug a, b, c straight into (4ac − b²)/(4a) to get the extreme value without finding x first.",
+     "eg": "−2x² + 8x + 5: (−40 − 64)/(−8) = 13 → maximum = 13"
+    },
+    {
+     "name": "Sign of a decides max or min",
+     "how": "Trap: if a < 0 there is no minimum, only a maximum. If a > 0 there is only a minimum. Check a first.",
+     "eg": "5 + 4x − x²: a = −1 → maximum only, at x = 2: 5 + 8 − 4 = 9"
+    }
+   ]
   },
   {
    "title": "AM ≥ GM for Minimum Values",
@@ -93,7 +161,24 @@
     "18"
    ],
    "ans": 2,
-   "why": "AM ≥ GM: 9x + 16/x ≥ 2√(9x × 16/x) = 2√144 = 24"
+   "why": "AM ≥ GM: 9x + 16/x ≥ 2√(9x × 16/x) = 2√144 = 24",
+   "tricks": [
+    {
+     "name": "ax + b/x minimum = 2√(ab)",
+     "how": "For x > 0, the minimum of ax + b/x is 2√(ab). It occurs when ax = b/x, that is x = √(b/a).",
+     "eg": "9x + 16/x: min = 2√144 = 24, at x = 4/3"
+    },
+    {
+     "name": "Fixed sum → maximum product at equal parts",
+     "how": "If a + b is fixed, ab is maximum when a = b. Split the sum into two equal halves.",
+     "eg": "a + b = 20: max of ab = 10 × 10 = 100"
+    },
+    {
+     "name": "Positive terms only",
+     "how": "Trap: AM ≥ GM needs positive terms. For x < 0, x + 1/x ≤ −2, so −2 is its maximum, not a minimum.",
+     "eg": "x = −1: x + 1/x = −1 − 1 = −2, the largest value for x < 0"
+    }
+   ]
   },
   {
    "title": "Degree, Zeros and Coefficients of a Polynomial",
@@ -111,7 +196,24 @@
     "13"
    ],
    "ans": 3,
-   "why": "α + β = 5, αβ = 6; α² + β² = (α + β)² − 2αβ = 25 − 12 = 13"
+   "why": "α + β = 5, αβ = 6; α² + β² = (α + β)² − 2αβ = 25 − 12 = 13",
+   "tricks": [
+    {
+     "name": "Watch the minus in the sum of zeros",
+     "how": "Sum = −(x coefficient)/(x² coefficient). Product = constant/(x² coefficient). Keep the signs as they are.",
+     "eg": "3x² + 5x − 2: sum = −5/3, product = −2/3"
+    },
+    {
+     "name": "Build the quadratic from its roots",
+     "how": "A quadratic with roots α and β is x² − (sum)x + product = 0. Write it directly.",
+     "eg": "Roots 2 and 5: x² − 7x + 10 = 0"
+    },
+    {
+     "name": "α² + β² = (α + β)² − 2αβ",
+     "how": "Find α² + β² from the sum and product of the zeros without solving for the roots.",
+     "eg": "x² − 5x + 6: α² + β² = 25 − 12 = 13"
+    }
+   ]
   },
   {
    "title": "Word Problems with Simultaneous Equations",
@@ -129,7 +231,24 @@
     "Rs 25"
    ],
    "ans": 1,
-   "why": "Adding: 5(p + b) = 150 → p + b = 30; subtracting: b − p = 10 → b = 20"
+   "why": "Adding: 5(p + b) = 150 → p + b = 30; subtracting: b − p = 10 → b = 20",
+   "tricks": [
+    {
+     "name": "Sum and difference formula",
+     "how": "Given sum S and difference D, larger = (S + D)/2 and smaller = (S − D)/2. No equations needed.",
+     "eg": "Sum 64, difference 16: (64 + 16)/2 = 40, (64 − 16)/2 = 24"
+    },
+    {
+     "name": "Test options on both conditions",
+     "how": "Check each option against both facts in the question. The option that satisfies both is the answer.",
+     "eg": "Father = 3 × son, sum 48: 36, 12 → 36 = 3 × 12, 36 + 12 = 48"
+    },
+    {
+     "name": "Digit reversal: difference = 9(x − y)",
+     "how": "For a two-digit number 10x + y, number − reversed number = 9(x − y). Divide the difference by 9.",
+     "eg": "Number − reversed = 27 → 27 ÷ 9 = 3, so the digits differ by 3"
+    }
+   ]
   }
  ]
 }
