@@ -21,7 +21,24 @@
     "168 cm²"
    ],
    "ans": 2,
-   "why": "s = 21; Area = √(21×8×7×6) = √7056 = 84 cm²"
+   "why": "s = 21; Area = √(21×8×7×6) = √7056 = 84 cm²",
+   "tricks": [
+    {
+     "name": "Spot a triplet, skip Heron",
+     "how": "If sides form a triplet like 3,4,5 or 5,12,13 or 8,15,17, area = ½ × product of the two smaller sides",
+     "eg": "Sides 8, 15, 17: 8² + 15² = 17², so Area = ½ × 8 × 15 = 60"
+    },
+    {
+     "name": "Pair factors inside Heron's root",
+     "how": "Before multiplying, break s, s − a, s − b, s − c into factors and pair them into perfect squares",
+     "eg": "Sides 13, 14, 15: s = 21; √(21×8×7×6) = √(7²×3²×4²) = 7×3×4 = 84"
+    },
+    {
+     "name": "Altitude to any side = 2 × Area ÷ side",
+     "how": "Area is the same for every base, so find the area once, then get the altitude to any side",
+     "eg": "Sides 5, 12, 13, Area 30: altitude to 13 = 2 × 30 ÷ 13 = 60/13"
+    }
+   ]
   },
   {
    "title": "Equilateral and Isosceles Triangle Area",
@@ -39,7 +56,24 @@
     "18√3 cm²"
    ],
    "ans": 1,
-   "why": "Area = (√3/4) × 12² = (√3/4) × 144 = 36√3 cm²"
+   "why": "Area = (√3/4) × 12² = (√3/4) × 144 = 36√3 cm²",
+   "tricks": [
+    {
+     "name": "Equilateral from height: Area = h²/√3",
+     "how": "When the height h is given, skip finding the side and use Area = h²/√3 directly",
+     "eg": "h = 6√3: Area = (6√3)²/√3 = 108/√3 = 36√3"
+    },
+    {
+     "name": "Isosceles = two right triangles",
+     "how": "Drop the height to the base. Half the base and the equal side often form a triplet, giving the height instantly",
+     "eg": "a = 13, b = 10: half base 5, so height 12; Area = ½ × 10 × 12 = 60"
+    },
+    {
+     "name": "Area k√3 → side = 2√k",
+     "how": "Reverse question: if the equilateral area is k√3, then a²/4 = k, so side = 2√k",
+     "eg": "Area 25√3: side = 2√25 = 10; check (√3/4) × 100 = 25√3"
+    }
+   ]
   },
   {
    "title": "Rectangle and Square: Area, Perimeter, Diagonal",
@@ -57,7 +91,24 @@
     "50 cm²"
    ],
    "ans": 3,
-   "why": "Area of square = d²/2 = 10²/2 = 100/2 = 50 cm²"
+   "why": "Area of square = d²/2 = 10²/2 = 100/2 = 50 cm²",
+   "tricks": [
+    {
+     "name": "Square from diagonal: Area = d²/2",
+     "how": "Never find the side first. Square the diagonal and halve it",
+     "eg": "Diagonal 10: Area = 100/2 = 50"
+    },
+    {
+     "name": "Scaled triplet gives diagonal",
+     "how": "Divide l and b by their HCF. If you get a triplet pair like 3, 4, scale up its hypotenuse",
+     "eg": "Rectangle 12 × 16: it is (3, 4, 5) × 4, so diagonal = 5 × 4 = 20"
+    },
+    {
+     "name": "Area from perimeter and diagonal",
+     "how": "(l + b)² − (l² + b²) = 2lb, so Area = [(P/2)² − d²] ÷ 2. No need to find l and b",
+     "eg": "P = 28, d = 10: l + b = 14; Area = (196 − 100)/2 = 48"
+    }
+   ]
   },
   {
    "title": "Parallelogram, Rhombus and Trapezium Area",
@@ -75,7 +126,24 @@
     "70 cm²"
    ],
    "ans": 0,
-   "why": "Area = ½ × (10 + 16) × 7 = ½ × 26 × 7 = 91 cm²"
+   "why": "Area = ½ × (10 + 16) × 7 = ½ × 26 × 7 = 91 cm²",
+   "tricks": [
+    {
+     "name": "Rhombus: missing diagonal via triplet",
+     "how": "Half diagonals and the side form a right triangle. Find the other half diagonal using a triplet, then double it",
+     "eg": "Side 13, d1 = 24: halves 12 and 5, so d2 = 10; Area = ½ × 24 × 10 = 120"
+    },
+    {
+     "name": "Rhombus height = Area ÷ side",
+     "how": "A rhombus is a parallelogram, so Area = side × height. Use this when the height is asked",
+     "eg": "Side 10, Area 96: height = 96 ÷ 10 = 9.6"
+    },
+    {
+     "name": "Trapezium = average side × height",
+     "how": "Take the average of the parallel sides first, then multiply by the height. This avoids the ½ step",
+     "eg": "Parallel sides 10, 16, height 5: average 13 × 5 = 65"
+    }
+   ]
   },
   {
    "title": "Circle: Circumference, Area, Sector and Arc",
@@ -93,7 +161,24 @@
     "11 cm²"
    ],
    "ans": 1,
-   "why": "Area = (45/360) × πr² = (1/8) × (22/7) × 196 = (1/8) × 616 = 77 cm²"
+   "why": "Area = (45/360) × πr² = (1/8) × (22/7) × 196 = (1/8) × 616 = 77 cm²",
+   "tricks": [
+    {
+     "name": "Memorise r = 7 values, then scale",
+     "how": "r = 7 gives C = 44 and A = 154. For r = 7k, C = 44k and A = 154k²",
+     "eg": "r = 21 = 3 × 7: Area = 9 × 154 = 1386, C = 3 × 44 = 132"
+    },
+    {
+     "name": "Sector area = ½ × arc × r",
+     "how": "Once the arc length is known, skip θ/360 for the area. Just use ½ × arc × radius",
+     "eg": "r = 7, θ = 90°: arc = 11, so sector = ½ × 11 × 7 = 38.5"
+    },
+    {
+     "name": "Area straight from circumference",
+     "how": "A = C²/(4π). With π = 22/7, divide C² by 88/7 without finding r",
+     "eg": "C = 44: A = 44² × 7/88 = 1936 × 7/88 = 154"
+    }
+   ]
   },
   {
    "title": "Path Around and Inside a Rectangle; Crossroads",
@@ -111,7 +196,24 @@
     "525 m²"
    ],
    "ans": 2,
-   "why": "Area = w(l + b − w) = 5 × (60 + 40 − 5) = 5 × 95 = 475 m²"
+   "why": "Area = w(l + b − w) = 5 × (60 + 40 − 5) = 5 × 95 = 475 m²",
+   "tricks": [
+    {
+     "name": "Outside path = perimeter × w + 4w²",
+     "how": "Multiply the field perimeter by the path width, then add the 4 corner squares (w² each)",
+     "eg": "20 × 15, w = 2: 70 × 2 + 4 × 4 = 140 + 16 = 156 m²"
+    },
+    {
+     "name": "Inside path = perimeter × w − 4w²",
+     "how": "Corners overlap inside, so subtract 4w² instead of adding it",
+     "eg": "20 × 15, w = 2: 70 × 2 − 16 = 124; check 300 − 16 × 11 = 124"
+    },
+    {
+     "name": "Crossroads: subtract the centre once",
+     "how": "The two roads share a w × w square in the middle. Area = w × (l + b) − w², counting the centre only once",
+     "eg": "Park 60 × 40, roads 3 m: 3 × (60 + 40 − 3) = 3 × 97 = 291 m²"
+    }
+   ]
   },
   {
    "title": "Percentage Change in Area When Dimensions Change",
@@ -129,7 +231,19 @@
     "90%"
    ],
    "ans": 0,
-   "why": "Net = 30 + 30 + (30 × 30)/100 = 60 + 9 = 69%"
+   "why": "Net = 30 + 30 + (30 × 30)/100 = 60 + 9 = 69%",
+   "tricks": [
+    {
+     "name": "Net % = x + y + xy/100 with signs",
+     "how": "Put the minus sign on a decrease. Equal rise and fall always gives a net loss of x²/100 %",
+     "eg": "Length +20%, breadth −20%: 20 − 20 − 400/100 = −4%"
+    },
+    {
+     "name": "Constant area: compensating decrease",
+     "how": "If one side rises x%, the other must fall by x/(100 + x) × 100% to keep the area unchanged",
+     "eg": "Length +25%: breadth must fall 25/125 × 100 = 20%"
+    }
+   ]
   },
   {
    "title": "Wheel Revolutions and Distance Covered",
@@ -147,7 +261,19 @@
     "200"
    ],
    "ans": 3,
-   "why": "Circumference = (22/7) × 70 = 220 cm = 2.2 m; 440 ÷ 2.2 = 200 revolutions"
+   "why": "Circumference = (22/7) × 70 = 220 cm = 2.2 m; 440 ÷ 2.2 = 200 revolutions",
+   "tricks": [
+    {
+     "name": "Convert to cm, then divide",
+     "how": "Change km or m to cm first: 1 km = 100000 cm. Then revolutions = distance ÷ circumference",
+     "eg": "d = 70 cm: one round = 220 cm; 4.4 km = 440000 cm → 2000 rounds"
+    },
+    {
+     "name": "rpm × circumference = speed",
+     "how": "Distance per minute = revolutions per minute × circumference. Convert the units only at the end",
+     "eg": "r = 35 cm, 100 rpm: 220 × 100 = 22000 cm = 220 m per minute"
+    }
+   ]
   },
   {
    "title": "Cube and Cuboid: Volume, Surface Area, Diagonal",
@@ -164,7 +290,24 @@
     "343 cm³"
    ],
    "ans": 1,
-   "why": "6a² = 216 → a² = 36 → a = 6 cm, so V = 6³ = 216 cm³"
+   "why": "6a² = 216 → a² = 36 → a = 6 cm, so V = 6³ = 216 cm³",
+   "tricks": [
+    {
+     "name": "Diagonal² = (l + b + h)² − TSA",
+     "how": "If the sum of the sides and the TSA are given, subtract TSA from sum². No need to find each side.",
+     "eg": "Sum 19, TSA 192: d² = 361 − 192 = 169, so d = 13"
+    },
+    {
+     "name": "Volume = √(product of 3 face areas)",
+     "how": "If the face areas lb, bh, hl are given, V = √(lb × bh × hl). Skip solving for l, b, h.",
+     "eg": "Faces 48, 12, 36: V = √(48 × 12 × 36) = √20736 = 144"
+    },
+    {
+     "name": "Cube TSA = 2 × diagonal²",
+     "how": "Cube diagonal d = a√3 gives a² = d²/3, so TSA = 6a² = 2d². Get TSA straight from the diagonal.",
+     "eg": "Diagonal 4√3: TSA = 2 × 48 = 96 (check: side 4, 6 × 16 = 96)"
+    }
+   ]
   },
   {
    "title": "Cylinder: Curved Surface, Total Surface, Volume",
@@ -182,7 +325,24 @@
     "462 cm²"
    ],
    "ans": 2,
-   "why": "TSA = 2πr(r + h) = 2 × 22/7 × 7 × (7 + 3) = 44 × 10 = 440 cm²"
+   "why": "TSA = 2πr(r + h) = 2 × 22/7 × 7 × (7 + 3) = 44 × 10 = 440 cm²",
+   "tricks": [
+    {
+     "name": "r = 2 × Volume ÷ CSA",
+     "how": "V ÷ CSA = πr²h ÷ 2πrh = r/2. Get the radius in one step when both V and CSA are given.",
+     "eg": "V 1540, CSA 440: r = 2 × 1540 ÷ 440 = 7"
+    },
+    {
+     "name": "Volume changes as r² × h",
+     "how": "For % change questions, multiply the factors: new V = (r factor)² × (h factor) × old V.",
+     "eg": "r +10%, h −10%: 1.21 × 0.9 = 1.089, so volume rises 8.9%"
+    },
+    {
+     "name": "TSA : CSA = (r + h) : h",
+     "how": "TSA = 2πr(r + h) and CSA = 2πrh. If CSA is known, multiply it by (r + h)/h to get TSA.",
+     "eg": "r 7, h 10, CSA 440: TSA = 440 × 17/10 = 748"
+    }
+   ]
   },
   {
    "title": "Cone: Slant Height, Surface Area and Volume",
@@ -200,7 +360,24 @@
     "1232 cm²"
    ],
    "ans": 0,
-   "why": "l = √(49 + 576) = √625 = 25; CSA = πrl = 22/7 × 7 × 25 = 550 cm²"
+   "why": "l = √(49 + 576) = √625 = 25; CSA = πrl = 22/7 × 7 × 25 = 550 cm²",
+   "tricks": [
+    {
+     "name": "Spot triplets for slant height",
+     "how": "Check if r and h fit 3,4,5 / 5,12,13 / 7,24,25 / 8,15,17 or their multiples. Then l is the third number, no root needed.",
+     "eg": "r 7, h 24: l = 25 directly (7, 24, 25 triplet)"
+    },
+    {
+     "name": "Cone = 1/3 of the same cylinder",
+     "how": "A cone and a cylinder with the same r and h: the cone volume is exactly 1/3. Three cones fill one cylinder.",
+     "eg": "r 7, h 12: cylinder = 1848, so cone = 1848 ÷ 3 = 616"
+    },
+    {
+     "name": "Sector to cone: R becomes l",
+     "how": "A sector of radius R and angle θ rolled into a cone gives slant l = R and base radius r = R × θ/360.",
+     "eg": "Sector R 10, 216°: r = 10 × 216/360 = 6, l = 10, so h = 8"
+    }
+   ]
   },
   {
    "title": "Sphere and Hemisphere: Surface Area and Volume",
@@ -217,7 +394,24 @@
     "462 cm²"
    ],
    "ans": 3,
-   "why": "TSA = 3πr² = 3 × 22/7 × 49 = 3 × 154 = 462 cm²"
+   "why": "TSA = 3πr² = 3 × 22/7 × 49 = 3 × 154 = 462 cm²",
+   "tricks": [
+    {
+     "name": "Find πr² once, then multiply",
+     "how": "Sphere SA = 4 × πr², hemisphere CSA = 2 × πr², hemisphere TSA = 3 × πr². TSA adds the flat circle.",
+     "eg": "r 7, πr² = 154: CSA = 308, TSA = 462, sphere SA = 616"
+    },
+    {
+     "name": "Radius × k: SA × k², volume × k³",
+     "how": "For scaling questions, square the factor for surface area and cube it for volume.",
+     "eg": "r doubled: SA × 4, V × 8. r +10%: SA +21%, V +33.1%"
+    },
+    {
+     "name": "Sphere: r = 3 × Volume ÷ SA",
+     "how": "V ÷ SA = (4/3)πr³ ÷ 4πr² = r/3. Use it when both volume and surface area are given.",
+     "eg": "V = 36π, SA = 36π: r = 3 × 36π ÷ 36π = 3"
+    }
+   ]
   },
   {
    "title": "Frustum of a Cone",
@@ -235,7 +429,24 @@
     "24π cm³"
    ],
    "ans": 1,
-   "why": "V = (1/3)π × 3 × (16 + 4 + 8) = 28π cm³"
+   "why": "V = (1/3)π × 3 × (16 + 4 + 8) = 28π cm³",
+   "tricks": [
+    {
+     "name": "Slant: triplet on (R − r) and h",
+     "how": "Take the difference of radii and the height. If they form a Pythagorean triplet, read l directly.",
+     "eg": "R 10, r 4, h 8: R − r = 6, so l = 10 (6, 8, 10)"
+    },
+    {
+     "name": "If R = 2r, bracket = 7r²",
+     "how": "R² + r² + Rr becomes 4r² + r² + 2r² = 7r², so V = (7/3)πhr². This saves three squarings.",
+     "eg": "R 6, r 3, h 4: V = (1/3)π × 4 × 7 × 9 = 84π"
+    },
+    {
+     "name": "Open bucket: add only the bottom",
+     "how": "A bucket has no top lid, so area = π(R + r)l + πr², where r is the smaller bottom radius.",
+     "eg": "R 6, r 3, l 5: 45π + 9π = 54π (do not add 36π too)"
+    }
+   ]
   },
   {
    "title": "Prism: Volume and Lateral Surface Area",
@@ -253,7 +464,24 @@
     "160 cm²"
    ],
    "ans": 3,
-   "why": "LSA = perimeter of base × height = (4 × 5) × 8 = 160 cm²"
+   "why": "LSA = perimeter of base × height = (4 × 5) × 8 = 160 cm²",
+   "tricks": [
+    {
+     "name": "Unroll the walls into one rectangle",
+     "how": "Lateral faces flatten into one rectangle: width = base perimeter, height = h. LSA = perimeter × h.",
+     "eg": "Hexagon side 4, h 10: LSA = 24 × 10 = 240"
+    },
+    {
+     "name": "Hexagon base = 6 equilateral triangles",
+     "how": "Regular hexagon area = 6 × (√3/4)a². Then multiply by the height for the volume.",
+     "eg": "Side 2, h 5: base = 6 × √3 = 6√3, V = 30√3"
+    },
+    {
+     "name": "TSA: never forget both bases",
+     "how": "TSA = LSA + 2 × base area. The usual trap is adding only one base or none.",
+     "eg": "Equilateral base side 4, h 10: LSA 120, TSA = 120 + 2 × 4√3 = 120 + 8√3"
+    }
+   ]
   },
   {
    "title": "Pyramid and Tetrahedron",
@@ -271,7 +499,24 @@
     "8√3 cm²"
    ],
    "ans": 2,
-   "why": "4 equilateral faces, each (√3/4) × 4² = 4√3, so TSA = 16√3 cm²"
+   "why": "4 equilateral faces, each (√3/4) × 4² = 4√3, so TSA = 16√3 cm²",
+   "tricks": [
+    {
+     "name": "Slant height ≠ vertical height",
+     "how": "Square pyramid: slant = √(h² + (a/2)²). Use slant for LSA and vertical h for volume.",
+     "eg": "Base 6, h 4: slant = √(16 + 9) = 5, LSA = ½ × 24 × 5 = 60"
+    },
+    {
+     "name": "Tetrahedron: V = √2a³/12",
+     "how": "Rationalise a³/(6√2) once as √2a³/12. TSA = √3a² means 4 equilateral faces.",
+     "eg": "a 6: V = √2 × 216 ÷ 12 = 18√2, TSA = 36√3"
+    },
+    {
+     "name": "Pyramid = 1/3 of the same prism",
+     "how": "A pyramid with the same base and height as a prism has exactly 1/3 of its volume.",
+     "eg": "Base area 36, h 4: prism = 144, pyramid = 144 ÷ 3 = 48"
+    }
+   ]
   },
   {
    "title": "Melting and Recasting: Volume Stays the Same",
@@ -288,7 +533,24 @@
     "6 cm"
    ],
    "ans": 0,
-   "why": "(4/3)π × 27 = (1/3)π × 9 × h → 36 = 3h → h = 12 cm"
+   "why": "(4/3)π × 27 = (1/3)π × 9 × h → 36 = 3h → h = 12 cm",
+   "tricks": [
+    {
+     "name": "Count = (R ÷ r)³ for spheres",
+     "how": "π and 4/3 cancel. Divide the radii first, then cube the result. This keeps the numbers small.",
+     "eg": "r 10 into r 2 balls: (10/2)³ = 5³ = 125 balls"
+    },
+    {
+     "name": "Many spheres into one: add cubes",
+     "how": "Melting several spheres into one: R³ = r1³ + r2³ + r3³. Then take the cube root.",
+     "eg": "Radii 3, 4, 5: 27 + 64 + 125 = 216, so R = 6"
+    },
+    {
+     "name": "Sphere to wire: cancel π first",
+     "how": "Equate only the non π parts: (4/3)r³ = R²h for sphere to cylinder. Solve for h directly.",
+     "eg": "Sphere r 3 into wire radius 1: (4/3) × 27 = 1 × h, so h = 36"
+    }
+   ]
   },
   {
    "title": "% Change in Volume: Radius or Height Changes",
@@ -306,7 +568,24 @@
     "68.8%"
    ],
    "ans": 1,
-   "why": "Volume depends on r³: 1.2³ = 1.728, so the increase is 72.8%."
+   "why": "Volume depends on r³: 1.2³ = 1.728, so the increase is 72.8%.",
+   "tricks": [
+    {
+     "name": "Successive % rule for r²h",
+     "how": "r up x% → r² changes by 2x + x²/100 %. Then combine with h's % change using a + b + ab/100.",
+     "eg": "r up 20%, h down 10%: r² +44%; 44 − 10 − 4.4 = 29.6% volume rise"
+    },
+    {
+     "name": "Fraction method for cubes",
+     "how": "Write the % as a fraction (25% up = 5/4). Cube it for a sphere, square it for cylinder radius. No decimal cubing.",
+     "eg": "Sphere r up 25%: (5/4)³ = 125/64, rise = 61/64 ≈ 95.3%"
+    },
+    {
+     "name": "Diameter % = radius % trap",
+     "how": "A % change in diameter is the same % change in radius. Do not halve the percentage.",
+     "eg": "Sphere diameter up 10% → r up 10% → volume × 1.331, up 33.1%"
+    }
+   ]
   },
   {
    "title": "Inscribed Shapes: Sphere in Cube, Cone in Cylinder",
@@ -324,7 +603,19 @@
     "810 cm³"
    ],
    "ans": 2,
-   "why": "Cone volume = 1/3 × cylinder volume = 1/3 × 270 = 90 cm³."
+   "why": "Cone volume = 1/3 × cylinder volume = 1/3 × 270 = 90 cm³.",
+   "tricks": [
+    {
+     "name": "Sphere in cube = π/6 of cube",
+     "how": "Largest sphere volume = πa³/6, about 52% of the cube. Skip finding r separately.",
+     "eg": "a = 6: π × 216 ÷ 6 = 36π cm³"
+    },
+    {
+     "name": "Cube in sphere: a = 2R/√3",
+     "how": "Use cube diagonal = sphere diameter directly. When R has √3 in it, a comes out whole.",
+     "eg": "R = 3√3: a = 2 × 3√3 ÷ √3 = 6, cube volume = 216"
+    }
+   ]
   },
   {
    "title": "Water Flow Through a Pipe into a Tank",
@@ -342,7 +633,24 @@
     "77 litres"
    ],
    "ans": 3,
-   "why": "Area = 154 cm², speed = 500 cm/s: 154 × 500 = 77000 cm³ = 77 litres."
+   "why": "Area = 154 cm², speed = 500 cm/s: 154 × 500 = 77000 cm³ = 77 litres.",
+   "tricks": [
+    {
+     "name": "km/h × 5/18 → m/s first",
+     "how": "Match flow speed units to pipe radius units before multiplying. A cm radius with km/h speed is the main trap.",
+     "eg": "7.2 km/h = 2 m/s; r = 0.1 m → flow = π × 0.01 × 2 = 0.02π m³/s"
+    },
+    {
+     "name": "Cylindrical tank: π cancels",
+     "how": "Time = R²H ÷ (r² × speed). Keep all lengths in the same unit.",
+     "eg": "Tank R 1 m, H 2 m; pipe r 0.1 m, 2 m/s: t = 2 ÷ 0.02 = 100 s"
+    },
+    {
+     "name": "m³/s × 1000 = litres/s",
+     "how": "Convert flow to litres early: 1 m³ = 1000 L, 1 L = 1000 cm³. Multiply by 60 for per minute.",
+     "eg": "0.02 m³/s = 20 L/s = 1200 L per minute"
+    }
+   ]
   },
   {
    "title": "Hollow Cylinder and Hollow Sphere",
@@ -360,7 +668,24 @@
     "32π"
    ],
    "ans": 0,
-   "why": "4/3 × π × (4³ − 2³) = 4/3 × π × 56 = 224π/3 cm³."
+   "why": "4/3 × π × (4³ − 2³) = 4/3 × π × 56 = 224π/3 cm³.",
+   "tricks": [
+    {
+     "name": "R² − r² = (R + r)(R − r)",
+     "how": "Factor instead of squaring big radii. Sum × thickness gives R² − r² in one step.",
+     "eg": "R = 5, r = 3: 8 × 2 = 16, V = 22/7 × 14 × 16 = 704 cm³"
+    },
+    {
+     "name": "R³ − r³ = (R − r)(R² + Rr + r²)",
+     "how": "Use the cube identity for hollow spheres. The bracket often cancels with 7 or 21.",
+     "eg": "R = 4, r = 1: 3 × 21 = 63, V = 4/3 × 22/7 × 63 = 264 cm³"
+    },
+    {
+     "name": "TSA = 2π(R + r)(h + R − r)",
+     "how": "Factor the hollow cylinder total surface into one product to save steps.",
+     "eg": "R = 4, r = 3, h = 13: 2 × 22/7 × 7 × 14 = 616 cm²"
+    }
+   ]
   }
  ]
 }
