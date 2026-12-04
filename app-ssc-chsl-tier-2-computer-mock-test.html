@@ -1799,7 +1799,7 @@ function _loadLocalAttempts() {
 function _applyPills() {
   document.querySelectorAll('.mc-attempt').forEach(btn => {
     const card = btn.closest('.mock-card');
-    if (card && card.classList.contains('locked')) { const _s = btn.parentNode && btn.parentNode.querySelector('.mc-sol'); if (_s) _s.remove(); return; }
+    if (card && card.classList.contains('locked')) { const _s = card.querySelector('.mc-sol'); if (_s) _s.remove(); return; }
     const pe = btn.getAttribute('data-pid-en');
     const ph = btn.getAttribute('data-pid-hi');
     if ((pe && __attempted.has(pe)) || (ph && __attempted.has(ph))) {
@@ -1829,8 +1829,8 @@ function _loadLocalReview() {
   } catch (e) {}
 }
 function _solLink(btn, pe, ph) {
-  const foot = btn.parentNode; if (!foot) return;
-  let a = foot.querySelector('.mc-sol');
+  const foot = (btn.closest && btn.closest('.mc-foot')) || btn.parentNode; if (!foot || !foot.parentNode) return;
+  let a = foot.parentNode.querySelector('.mc-sol');   /* sits under the card's button row, outside the flex row */
   const re = pe && __review[pe], rh = ph && __review[ph];
   const r = (re && rh) ? (rh.t > re.t ? rh : re) : (re || rh);
   const url = r ? btn.getAttribute(r === rh ? 'data-hi' : 'data-en') : '';
@@ -1839,9 +1839,9 @@ function _solLink(btn, pe, ph) {
     a = document.createElement('a');
     a.className = 'mc-sol';
     a.title = 'See your answers and the solutions of this mock';
-    a.style.cssText = "flex:1 0 100%;display:block;box-sizing:border-box;text-align:center;margin-top:0.35rem;background:#fff;color:#0D9488;border:1.5px solid #5EEAD4;border-radius:8px;padding:0.4rem 0.8rem;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.76rem;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;";
+    a.style.cssText = "display:block;width:100%;box-sizing:border-box;text-align:center;margin-top:0.35rem;background:#fff;color:#0D9488;border:1.5px solid #5EEAD4;border-radius:8px;padding:0.4rem 0.8rem;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.76rem;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;";
     a.textContent = '📖 View Solution';
-    btn.insertAdjacentElement('afterend', a);
+    foot.insertAdjacentElement('afterend', a);
   }
   a.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + 'review=' + encodeURIComponent(r.id);
 }
