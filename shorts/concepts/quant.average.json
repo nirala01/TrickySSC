@@ -1,0 +1,205 @@
+{
+ "chapter_id": "quant.average",
+ "chapter": "Average",
+ "sub": "Maths",
+ "practice": "ssc-cgl-average-questions.html",
+ "notes": "average-notes.html",
+ "concepts": [
+  {
+   "title": "Average Basics: Sum = Average × Count",
+   "lines": [
+    "Average = Sum of all values ÷ Number of values",
+    "So Sum = Average × Count, and Count = Sum ÷ Average"
+   ],
+   "example": "Average of 5 numbers is 12 → Sum = 12 × 5 = 60",
+   "q": "The average of 6 numbers is 18. Five of them add up to 85. What is the sixth number?",
+   "opts": [
+    "21",
+    "23",
+    "25",
+    "19"
+   ],
+   "ans": 1,
+   "why": "Sum = 18 × 6 = 108; sixth number = 108 − 85 = 23"
+  },
+  {
+   "title": "Average of Consecutive Numbers and of an AP",
+   "lines": [
+    "In an AP, Average = (First term + Last term) ÷ 2",
+    "Odd count of consecutive numbers: average = the middle number",
+    "Even count: average = mean of the two middle numbers"
+   ],
+   "example": "Average of 11, 14, 17, 20, 23 = (11 + 23) ÷ 2 = 17",
+   "q": "The average of 7 consecutive numbers is 33. What is the largest of these numbers?",
+   "opts": [
+    "35",
+    "39",
+    "36",
+    "37"
+   ],
+   "ans": 2,
+   "why": "Average of 7 consecutive numbers = 4th (middle) number = 33, so numbers are 30 to 36; largest = 36"
+  },
+  {
+   "title": "Average of First n Natural, Even and Odd Numbers",
+   "lines": [
+    "First n natural numbers: average = (n + 1) ÷ 2",
+    "First n even numbers: average = n + 1",
+    "First n odd numbers: average = n"
+   ],
+   "example": "Average of first 20 natural numbers = (20 + 1) ÷ 2 = 10.5",
+   "q": "What is the average of the first 25 even numbers?",
+   "opts": [
+    "25",
+    "50",
+    "27",
+    "26"
+   ],
+   "ans": 3,
+   "why": "Average of first n even numbers = n + 1 = 25 + 1 = 26"
+  },
+  {
+   "title": "Person Added or Removed: New Average",
+   "lines": [
+    "Added: New average = (Old sum + new value) ÷ (n + 1)",
+    "Removed: New average = (Old sum − removed value) ÷ (n − 1)",
+    "Shortcut: Newcomer = Old average + New count × rise in average"
+   ],
+   "example": "Avg age of 10 boys = 15. Add a 26-yr-old: new avg = (150 + 26) ÷ 11 = 16",
+   "q": "The average weight of 15 students is 40 kg. When the teacher joins, the average rises by 1 kg. Find the teacher's weight.",
+   "opts": [
+    "56 kg",
+    "55 kg",
+    "41 kg",
+    "57 kg"
+   ],
+   "ans": 0,
+   "why": "Teacher = 40 + 16 × 1 = 56 kg (check: 16 × 41 − 15 × 40 = 656 − 600 = 56)"
+  },
+  {
+   "title": "Person Replaced: Change in Average",
+   "lines": [
+    "New person = Old person + (Count × Change in average)",
+    "If the average rises, the newcomer is heavier. If it falls, subtract instead.",
+    "Count stays the same, because one person leaves and one joins."
+   ],
+   "example": "Avg of 8 men rises by 2 kg when a 60 kg man is replaced: new = 60 + 8×2 = 76 kg",
+   "q": "The average weight of 10 students rises by 1.5 kg when a 45 kg student is replaced. Find the new student's weight.",
+   "opts": [
+    "55 kg",
+    "46.5 kg",
+    "60 kg",
+    "58.5 kg"
+   ],
+   "ans": 2,
+   "why": "New = 45 + 10 × 1.5 = 45 + 15 = 60 kg"
+  },
+  {
+   "title": "Wrong Entry Correction in Average",
+   "lines": [
+    "Correct sum = Wrong sum − Wrong value + Correct value",
+    "Correct average = Correct sum ÷ Count (count does not change)",
+    "Shortcut: change in average = (Correct value − Wrong value) ÷ Count"
+   ],
+   "example": "Avg of 10 numbers = 20; 34 was read as 43 → correct avg = 20 − 9 ÷ 10 = 19.1",
+   "q": "The average of 25 numbers was found to be 46. Later, 62 was found wrongly copied as 37. What is the correct average?",
+   "opts": [
+    "45",
+    "47",
+    "46.5",
+    "48"
+   ],
+   "ans": 1,
+   "why": "Correct sum = 25 × 46 − 37 + 62 = 1175; correct average = 1175 ÷ 25 = 47"
+  },
+  {
+   "title": "Average of Two Groups Combined (Weighted Average)",
+   "lines": [
+    "Combined average = (n1 × A1 + n2 × A2) ÷ (n1 + n2)",
+    "The result always lies between A1 and A2, closer to the bigger group's average"
+   ],
+   "example": "30 boys avg 60, 20 girls avg 70 → (1800 + 1400) ÷ 50 = 64",
+   "q": "In a class, 40 students average 72 marks and 60 students average 62 marks. What is the average of the whole class?",
+   "opts": [
+    "67",
+    "65",
+    "68",
+    "66"
+   ],
+   "ans": 3,
+   "why": "(40 × 72 + 60 × 62) ÷ 100 = (2880 + 3720) ÷ 100 = 66"
+  },
+  {
+   "title": "Average Speed: Equal Distances and Equal Times",
+   "lines": [
+    "Equal distances at x and y: average speed = 2xy ÷ (x + y)",
+    "Equal times at x and y: average speed = (x + y) ÷ 2",
+    "Always true: average speed = Total distance ÷ Total time"
+   ],
+   "example": "Goes at 40 km/h, returns at 60 km/h → 2 × 40 × 60 ÷ 100 = 48 km/h",
+   "q": "A car travels for 2 hours at 50 km/h and then for another 2 hours at 70 km/h. What is its average speed?",
+   "opts": [
+    "60 km/h",
+    "58.3 km/h",
+    "62 km/h",
+    "65 km/h"
+   ],
+   "ans": 0,
+   "why": "Equal times, so average speed = (50 + 70) ÷ 2 = 60 km/h"
+  },
+  {
+   "title": "Batting and Bowling Average Problems",
+   "lines": [
+    "Batting average = total runs ÷ innings; bowling average = runs given ÷ wickets",
+    "Score needed in next innings to raise average by k = old average + k × new innings",
+    "Always work with totals: new total − old total = runs scored or given now"
+   ],
+   "example": "Avg 40 in 10 innings; for avg 42, next score = 42×11 − 400 = 462 − 400 = 62",
+   "q": "A bowler's average is 12.4. He takes 5 wickets for 26 runs and his average falls by 0.4. Wickets taken before this?",
+   "opts": [
+    "72",
+    "80",
+    "85",
+    "90"
+   ],
+   "ans": 2,
+   "why": "12.4n + 26 = 12(n + 5) → 12.4n + 26 = 12n + 60 → 0.4n = 34 → n = 85"
+  },
+  {
+   "title": "Average of Overlapping Groups",
+   "lines": [
+    "If two groups share a middle number, it is counted twice in their sums",
+    "Common number = sum of first group + sum of last group − total sum",
+    "For 9 numbers split as first 5 and last 5, the 5th number is the common one"
+   ],
+   "example": "11 nos avg 30; first 6 avg 28, last 6 avg 33 → 6th = 168 + 198 − 330 = 36",
+   "q": "Average of 9 numbers is 50. Average of the first 5 is 48 and of the last 5 is 54. Find the 5th number.",
+   "opts": [
+    "60",
+    "50",
+    "56",
+    "64"
+   ],
+   "ans": 0,
+   "why": "5th = 5×48 + 5×54 − 9×50 = 240 + 270 − 450 = 60"
+  },
+  {
+   "title": "Average Age of a Family After n Years",
+   "lines": [
+    "After n years every member is n years older, so the average rises by n",
+    "n years ago the average was lower by n; the total changes by members × n",
+    "If a baby is born or someone joins, find both totals, then subtract"
+   ],
+   "example": "5 members, avg 30 now → after 4 years avg = 34, total = 5 × 34 = 170",
+   "q": "3 years ago, a family of 6 had average age 20. With a baby born since, the average today is still 20. Baby's age?",
+   "opts": [
+    "1 year",
+    "1.5 years",
+    "3 years",
+    "2 years"
+   ],
+   "ans": 3,
+   "why": "Now 6 members total = 6 × 23 = 138; with baby 7 × 20 = 140 → baby = 140 − 138 = 2 years"
+  }
+ ]
+}
