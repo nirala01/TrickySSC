@@ -21,7 +21,24 @@
     "12/5"
    ],
    "ans": 2,
-   "why": "Base = √(13² − 5²) = √144 = 12, so tan θ = P/B = 5/12"
+   "why": "Base = √(13² − 5²) = √144 = 12, so tan θ = P/B = 5/12",
+   "tricks": [
+    {
+     "name": "Memorise Pythagorean triplets",
+     "how": "Learn 3-4-5, 5-12-13, 8-15-17, 7-24-25 and their multiples. If two sides fit, write the third instantly.",
+     "eg": "tan θ = 5/12 → H = 13, so sin θ = 5/13, cos θ = 12/13"
+    },
+    {
+     "name": "One ratio gives all others",
+     "how": "Use the given ratio's numerator and denominator as two sides, find the third side, then read off any ratio.",
+     "eg": "cos θ = 8/17 → B = 8, H = 17, P = 15, so tan θ = 15/8"
+    },
+    {
+     "name": "Decimal ratio → fraction first",
+     "how": "Convert a decimal value to a fraction to spot the triplet hidden in it.",
+     "eg": "sin θ = 0.6 = 3/5 → P = 3, H = 5, B = 4, so cos θ = 4/5 = 0.8"
+    }
+   ]
   },
   {
    "title": "Values at 0°, 30°, 45°, 60°, 90°",
@@ -39,7 +56,24 @@
     "15/4"
    ],
    "ans": 0,
-   "why": "3 + 2 × ½ − ¾ = 4 − ¾ = 13/4"
+   "why": "3 + 2 × ½ − ¾ = 4 − ¾ = 13/4",
+   "tricks": [
+    {
+     "name": "sin = √n/2 for n = 0 to 4",
+     "how": "Write √0/2, √1/2, √2/2, √3/2, √4/2 for 0°, 30°, 45°, 60°, 90°. Reverse the list to get cos.",
+     "eg": "sin 60° = √3/2 and cos 60° = √1/2 = ½"
+    },
+    {
+     "name": "tan = √(n/(4 − n))",
+     "how": "For n = 0 to 3 (0°, 30°, 45°, 60°), tan = √(n/(4 − n)). At n = 4 (90°) the denominator is 0, so tan is not defined.",
+     "eg": "tan 30° = √(1/3) = 1/√3; tan 60° = √(3/1) = √3"
+    },
+    {
+     "name": "Squared values are n/4",
+     "how": "sin² at 0°, 30°, 45°, 60°, 90° = 0, ¼, ½, ¾, 1. This saves time in sin² and cos² sums.",
+     "eg": "sin²30° + sin²45° + sin²60° = ¼ + ½ + ¾ = 3/2"
+    }
+   ]
   },
   {
    "title": "Reciprocal and Quotient Relations",
@@ -57,7 +91,24 @@
     "4/3"
    ],
    "ans": 3,
-   "why": "sin θ × sec θ = sin θ/cos θ = tan θ = 4/3"
+   "why": "sin θ × sec θ = sin θ/cos θ = tan θ = 4/3",
+   "tricks": [
+    {
+     "name": "Just flip the fraction",
+     "how": "Given sec, cosec or cot, flip it to get cos, sin or tan directly. There is no need to draw a triangle.",
+     "eg": "sec θ = 5/4 → cos θ = 4/5"
+    },
+    {
+     "name": "Spot reciprocal pairs, cancel to 1",
+     "how": "Scan for sin × cosec, cos × sec or tan × cot of the same angle. Each pair becomes 1.",
+     "eg": "tan 35° × cot 35° × sin 20° × cosec 20° = 1 × 1 = 1"
+    },
+    {
+     "name": "Stuck? Convert all to sin and cos",
+     "how": "Rewrite tan, cot, sec and cosec in terms of sin and cos, then cancel common terms.",
+     "eg": "tan θ × cos θ = (sin θ/cos θ) × cos θ = sin θ"
+    }
+   ]
   },
   {
    "title": "Three Pythagorean Identities",
@@ -75,7 +126,19 @@
     "tan²θ"
    ],
    "ans": 1,
-   "why": "1 + tan²θ = sec²θ and 1 − sin²θ = cos²θ; sec²θ × cos²θ = 1"
+   "why": "1 + tan²θ = sec²θ and 1 − sin²θ = cos²θ; sec²θ × cos²θ = 1",
+   "tricks": [
+    {
+     "name": "Replace 1 − sin², 1 + tan² at sight",
+     "how": "1 − sin² = cos², 1 − cos² = sin², 1 + tan² = sec², 1 + cot² = cosec². Swap them and simplify.",
+     "eg": "(1 + tan²θ) cos²θ = sec²θ × cos²θ = 1"
+    },
+    {
+     "name": "Factor 4th powers as a² − b²",
+     "how": "Split a 4th-power difference into two brackets. The bracket sin² + cos² becomes 1.",
+     "eg": "sin^4θ − cos^4θ = (sin²θ − cos²θ)(sin²θ + cos²θ) = sin²θ − cos²θ"
+    }
+   ]
   },
   {
    "title": "Complementary Angles: sin(90° − θ) = cos θ",
@@ -93,7 +156,24 @@
     "30°"
    ],
    "ans": 2,
-   "why": "2x + 10° + 3x − 20° = 90° → 5x = 100° → x = 20°"
+   "why": "2x + 10° + 3x − 20° = 90° → 5x = 100° → x = 20°",
+   "tricks": [
+    {
+     "name": "Angles add to 90° → convert one",
+     "how": "If two angles sum to 90°, change one into its co-ratio so the terms cancel or match.",
+     "eg": "tan 25° × tan 65° = tan 25° × cot 25° = 1"
+    },
+    {
+     "name": "sin A = cos B → A + B = 90°",
+     "how": "Equate the sum of the two angles to 90° and solve for x directly.",
+     "eg": "sin 3x = cos 2x → 3x + 2x = 90° → x = 18°"
+    },
+    {
+     "name": "Long tan products equal 1",
+     "how": "Pair the first and last terms (1° with 89°, and so on). Each pair gives 1, and tan 45° = 1.",
+     "eg": "tan 1° × tan 2° ... × tan 89° = 1, as each pair gives 1 and tan 45° = 1"
+    }
+   ]
   },
   {
    "title": "sec θ + tan θ = k: Finding sec θ − tan θ",
@@ -111,7 +191,24 @@
     "3/5"
    ],
    "ans": 3,
-   "why": "sec θ − tan θ = ½, so sec θ = 5/4 and tan θ = 3/4; sin θ = tan θ/sec θ = 3/5"
+   "why": "sec θ − tan θ = ½, so sec θ = 5/4 and tan θ = 3/4; sin θ = tan θ/sec θ = 3/5",
+   "tricks": [
+    {
+     "name": "sec − tan = 1/k instantly",
+     "how": "If sec θ + tan θ = k, write sec θ − tan θ = 1/k at once, without any working.",
+     "eg": "sec θ + tan θ = 2 → sec θ − tan θ = ½"
+    },
+    {
+     "name": "sin θ = (k² − 1)/(k² + 1)",
+     "how": "If sec θ + tan θ = k, get sin θ directly from this formula. It skips finding sec and tan.",
+     "eg": "k = 3 → sin θ = (9 − 1)/(9 + 1) = 8/10 = 4/5"
+    },
+    {
+     "name": "Same trick for cosec + cot",
+     "how": "If cosec θ + cot θ = k, then cosec θ − cot θ = 1/k and cosec θ = (k + 1/k)/2.",
+     "eg": "cosec θ + cot θ = 5 → cosec θ − cot θ = 1/5, cosec θ = 13/5"
+    }
+   ]
   },
   {
    "title": "Signs in Four Quadrants (ASTC) and Allied Angles",
@@ -129,7 +226,24 @@
     "½"
    ],
    "ans": 1,
-   "why": "sin 300° = sin(360° − 60°) = −sin 60° (IV quadrant, sin is negative) = −√3/2"
+   "why": "sin 300° = sin(360° − 60°) = −sin 60° (IV quadrant, sin is negative) = −√3/2",
+   "tricks": [
+    {
+     "name": "Add Sugar To Coffee (ASTC)",
+     "how": "Quadrants I to IV: All, Sin, Tan, Cos are positive. Find the quadrant first, then attach the sign.",
+     "eg": "sin 210° is in Q3, where sin is negative → −sin 30° = −½"
+    },
+    {
+     "name": "Use 180° or 360° base: no swap",
+     "how": "Write the angle as 180° ± θ or 360° − θ. The ratio stays the same and only the sign changes.",
+     "eg": "tan 300° = tan(360° − 60°) = −tan 60° = −√3"
+    },
+    {
+     "name": "Remove multiples of 360°",
+     "how": "Subtract 360°, 720° and so on from a big angle first. The value does not change.",
+     "eg": "sin 750° = sin(720° + 30°) = sin 30° = ½"
+    }
+   ]
   },
   {
    "title": "Degree and Radian Conversion",
@@ -147,7 +261,24 @@
     "150°"
    ],
    "ans": 0,
-   "why": "5π/12 × 180/π = 5 × 15 = 75°"
+   "why": "5π/12 × 180/π = 5 × 15 = 75°",
+   "tricks": [
+    {
+     "name": "Put π = 180° directly",
+     "how": "To convert radians to degrees, just substitute 180° for π and simplify.",
+     "eg": "5π/6 = 5 × 180°/6 = 150°"
+    },
+    {
+     "name": "Divide by 180, then attach π",
+     "how": "To convert degrees to radians, write degree/180 as a fraction, reduce it, then multiply by π.",
+     "eg": "135° → 135/180 = ¾ → 3π/4 radians"
+    },
+    {
+     "name": "Minutes ÷ 60 → decimal degree",
+     "how": "Convert minutes to a decimal degree first, then change the whole angle to radians.",
+     "eg": "22°30' = 22 + 30/60 = 22.5° = 22.5 × π/180 = π/8"
+    }
+   ]
   },
   {
    "title": "sin(A ± B), cos(A ± B) and tan(A ± B)",
@@ -165,7 +296,24 @@
     "1/√3"
    ],
    "ans": 0,
-   "why": "tan(45° − 30°) = (1 − 1/√3)/(1 + 1/√3) = (√3 − 1)/(√3 + 1) = 2 − √3"
+   "why": "tan(45° − 30°) = (1 − 1/√3)/(1 + 1/√3) = (√3 − 1)/(√3 + 1) = 2 − √3",
+   "tricks": [
+    {
+     "name": "sin keeps the sign, cos flips it",
+     "how": "sin copies the bracket sign. cos takes the opposite sign: cos(A − B) uses +, cos(A + B) uses −.",
+     "eg": "cos 15° = cos(45° − 30°) = (1/√2)(√3/2) + (1/√2)(½) = (√3 + 1)/(2√2)"
+    },
+    {
+     "name": "Memorise 15° and 75° values",
+     "how": "sin 15° = cos 75° = (√3 − 1)/(2√2). tan 15° = 2 − √3 and tan 75° = 2 + √3. Use them directly.",
+     "eg": "tan 15° + tan 75° = (2 − √3) + (2 + √3) = 4"
+    },
+    {
+     "name": "(1 + tan A)/(1 − tan A) = tan(45° + A)",
+     "how": "tan 45° = 1, so this is tan(45° + A). Also (cos A + sin A)/(cos A − sin A) = tan(45° + A).",
+     "eg": "(1 + tan 15°)/(1 − tan 15°) = tan 60° = √3"
+    }
+   ]
   },
   {
    "title": "Double angle and triple angle formulas",
@@ -183,7 +331,24 @@
     "−1/27"
    ],
    "ans": 1,
-   "why": "cos 3A = 4cos³A − 3cos A = 4(1/27) − 1 = 4/27 − 1 = −23/27"
+   "why": "cos 3A = 4cos³A − 3cos A = 4(1/27) − 1 = 4/27 − 1 = −23/27",
+   "tricks": [
+    {
+     "name": "Spot 2 sin A cos A as sin 2A",
+     "how": "When you see 2 × sin × cos of the same angle, double the angle and read the value from the table.",
+     "eg": "2 sin 15° cos 15° = sin 30° = ½"
+    },
+    {
+     "name": "Spot cos 2A in any of its 3 forms",
+     "how": "cos²A − sin²A, 2cos²A − 1 and 1 − 2sin²A all equal cos 2A. Double the angle instead of squaring.",
+     "eg": "1 − 2sin²15° = cos 30° = √3/2"
+    },
+    {
+     "name": "Spot triple angle patterns",
+     "how": "3sin A − 4sin³A = sin 3A and 4cos³A − 3cos A = cos 3A. Note the order: sin starts with 3, cos starts with 4.",
+     "eg": "4cos³20° − 3cos 20° = cos 60° = ½"
+    }
+   ]
   },
   {
    "title": "Maximum and minimum of a sin θ + b cos θ",
@@ -201,7 +366,24 @@
     "20"
    ],
    "ans": 3,
-   "why": "Max = √(25 + 144) + 7 = 13 + 7 = 20"
+   "why": "Max = √(25 + 144) + 7 = 13 + 7 = 20",
+   "tricks": [
+    {
+     "name": "Use triplets for √(a² + b²)",
+     "how": "Coefficients from triplets give the root at once: (3,4)→5, (5,12)→13, (8,15)→17, (7,24)→25.",
+     "eg": "8 sin θ + 15 cos θ: max = 17, min = −17"
+    },
+    {
+     "name": "Minus sign between terms does not matter",
+     "how": "a and b get squared, so a sin θ − b cos θ has the same max and min as a sin θ + b cos θ.",
+     "eg": "6 sin θ − 8 cos θ: max = √(36 + 64) = 10, min = −10"
+    },
+    {
+     "name": "Shift by the constant",
+     "how": "Find √(a² + b²) first. Then add it to and subtract it from the constant c to get max and min.",
+     "eg": "7 + 3 sin θ − 4 cos θ: max = 7 + 5 = 12, min = 7 − 5 = 2"
+    }
+   ]
   },
   {
    "title": "Max and min of a sin²θ + b cos²θ and similar",
@@ -219,7 +401,24 @@
     "36"
    ],
    "ans": 2,
-   "why": "Min = (√4 + √9)² = (2 + 3)² = 25"
+   "why": "Min = (√4 + √9)² = (2 + 3)² = 25",
+   "tricks": [
+    {
+     "name": "Range = the two coefficients",
+     "how": "For a sin²θ + b cos²θ, just read the two coefficients: the larger is max and the smaller is min. No working needed.",
+     "eg": "5 sin²θ + 2 cos²θ: max = 5, min = 2"
+    },
+    {
+     "name": "tan² + cot² type: min = 2√(ab)",
+     "how": "Multiply the two coefficients, take the root and double it. There is only a minimum, never a maximum.",
+     "eg": "4 tan²θ + 9 cot²θ: min = 2√36 = 12"
+    },
+    {
+     "name": "sec² + cosec² type: min = (√a + √b)²",
+     "how": "Take the root of each coefficient, add, then square. Do not use 2√(ab) here; that is the common trap.",
+     "eg": "4 sec²θ + 9 cosec²θ: min = (2 + 3)² = 25, not 2√36 = 12"
+    }
+   ]
   },
   {
    "title": "Value putting: taking θ = 45° or 0°",
@@ -237,7 +436,24 @@
     "sin θ cos θ"
    ],
    "ans": 0,
-   "why": "Put θ = 45°: (√2 − 1/√2)(√2 − 1/√2)(1 + 1) = (1/√2)(1/√2)(2) = 1"
+   "why": "Put θ = 45°: (√2 − 1/√2)(√2 − 1/√2)(1 + 1) = (1/√2)(1/√2)(2) = 1",
+   "tricks": [
+    {
+     "name": "Put θ = 45° in identity questions",
+     "how": "If the answer must hold for every θ, put θ = 45° (sin = cos = 1/√2, tan = 1) and match the option.",
+     "eg": "(sin θ + cos θ)² − 2 sin θ cos θ: θ = 45° → 2 − 1 = 1"
+    },
+    {
+     "name": "Avoid angles that make a term undefined",
+     "how": "With tan or sec, avoid 90°. With cot or cosec, avoid 0°. Pick 0°, 45° or 60° so every term stays defined.",
+     "eg": "sec²θ − tan²θ: put θ = 0° → 1 − 0 = 1"
+    },
+    {
+     "name": "Tie between options? Test a second angle",
+     "how": "If two options give the same value at 45°, put θ = 0° or 30° and keep only the option that still matches.",
+     "eg": "At 45°, 2sin²θ and 1 both give 1. At 0° they give 0 and 1, so they differ"
+    }
+   ]
   },
   {
    "title": "Product series: tan 1° tan 2° … tan 89° and sin/cos",
@@ -255,7 +471,24 @@
     "8½"
    ],
    "ans": 3,
-   "why": "17 terms: 8 pairs (5° & 85°, …, 40° & 50°) give 8, plus sin²45° = ½ → 8½"
+   "why": "17 terms: 8 pairs (5° & 85°, …, 40° & 50°) give 8, plus sin²45° = ½ → 8½",
+   "tricks": [
+    {
+     "name": "Pair θ with 90° − θ in tan products",
+     "how": "tan θ × tan(90° − θ) = tan θ × cot θ = 1. Check that the angles pair to 90°; tan 45° = 1 stands alone.",
+     "eg": "tan 5° tan 25° tan 45° tan 65° tan 85° = 1"
+    },
+    {
+     "name": "Hunt for a zero factor first",
+     "how": "Before calculating, look for cos 90°, sin 0° or a bracket like (tan 45° − 1). One zero makes the whole product 0.",
+     "eg": "(tan 1° − 1)(tan 2° − 1) ... (tan 89° − 1) = 0, as tan 45° − 1 = 0"
+    },
+    {
+     "name": "Sum of squares = number of terms ÷ 2",
+     "how": "For sin² or cos² terms whose angles pair to 90° (θ and 90° − θ), the sum is simply the term count ÷ 2.",
+     "eg": "sin²5° + sin²10° + ... + sin²85°: 17 terms → 17/2 = 8½"
+    }
+   ]
   },
   {
    "title": "A + B = 45° or 90°: (1 + tan A)(1 + tan B) results",
@@ -273,7 +506,24 @@
     "1"
    ],
    "ans": 1,
-   "why": "5° + 40° = 45° and 10° + 35° = 45°, so each pair gives 2: 2 × 2 = 4"
+   "why": "5° + 40° = 45° and 10° + 35° = 45°, so each pair gives 2: 2 × 2 = 4",
+   "tricks": [
+    {
+     "name": "A + B = 45° → answer 2",
+     "how": "If the two angles add to 45°, (1 + tan A)(1 + tan B) = 2 and (cot A − 1)(cot B − 1) = 2. No values needed.",
+     "eg": "(1 + tan 13°)(1 + tan 32°) = 2; (cot 13° − 1)(cot 32° − 1) = 2"
+    },
+    {
+     "name": "Long chain: count pairs, answer 2^pairs",
+     "how": "Group the terms into pairs adding to 45°; each pair gives 2. If 1 + tan 45° appears, it is one more factor of 2.",
+     "eg": "(1 + tan 1°)(1 + tan 2°) ... (1 + tan 44°) = 2^22 (22 pairs)"
+    },
+    {
+     "name": "A + B = 90° → product 1, squares sum 1",
+     "how": "When A + B = 90°: tan A tan B = 1, cot A cot B = 1, sin²A + sin²B = 1 and cos²A + cos²B = 1.",
+     "eg": "sin²20° + sin²70° = 1 and tan 20° tan 70° = 1"
+    }
+   ]
   },
   {
    "title": "sin θ + cos θ = k: finding sin θ cos θ and powers",
@@ -291,7 +541,24 @@
     "7/10"
    ],
    "ans": 2,
-   "why": "Square: 1 + 2 sin θ cos θ = 49/25 → 2 sin θ cos θ = 24/25 → sin θ cos θ = 12/25"
+   "why": "Square: 1 + 2 sin θ cos θ = 49/25 → 2 sin θ cos θ = 24/25 → sin θ cos θ = 12/25",
+   "tricks": [
+    {
+     "name": "Square it to get sin θ cos θ",
+     "how": "sin θ cos θ = (k² − 1)/2. If instead sin θ − cos θ = k, then sin θ cos θ = (1 − k²)/2.",
+     "eg": "sin θ + cos θ = 7/5 → sin θ cos θ = (49/25 − 1)/2 = 12/25"
+    },
+    {
+     "name": "Cubes: k(1 − p) where p = sin θ cos θ",
+     "how": "Find p first, then sin³θ + cos³θ = k(1 − p). It comes from a³ + b³ = (a + b)(a² − ab + b²) with a² + b² = 1.",
+     "eg": "k = 7/5, p = 12/25 → sin³θ + cos³θ = 7/5 × 13/25 = 91/125"
+    },
+    {
+     "name": "Fourth powers: 1 − 2p²",
+     "how": "sin^4 θ + cos^4 θ = (sin²θ + cos²θ)² − 2p² = 1 − 2p². Reuse the same p.",
+     "eg": "p = 12/25 → sin^4 θ + cos^4 θ = 1 − 2 × 144/625 = 337/625"
+    }
+   ]
   }
  ]
 }
