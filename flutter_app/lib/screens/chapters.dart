@@ -9,7 +9,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data.dart';
 import '../test/engine.dart';
 import '../test/test_screen.dart';
-import '../ui/icons3d.dart';
 import '../ui/soft.dart';
 import '../ui/soft_list.dart';
 import 'dash/logic.dart' show chapterNames, loadPyqChapterMap;

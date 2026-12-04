@@ -16,6 +16,9 @@ import 'ucb.dart';
 import 'ui/sect_note.dart';
 import 'ui/soft.dart';
 
+/// The line under a Buy button: who takes the payment.
+String get payNote => Ucb.I.on ? 'Pay with Google Play or Razorpay (UPI, cards).' : 'Payment is handled by Google Play.';
+
 const String playApi = 'https://trickyssc-play.nirala01.workers.dev';
 const String allMocksProduct = 'pass_all_mocks';
 const List<String> upgradeProducts = ['upgrade_full_49', 'upgrade_full_20'];
@@ -167,13 +170,19 @@ class Billing with WidgetsBindingObserver {
     // TSSC-FULLNEW-V1: a Full Access holder gets a course added after they paid. The Worker opens it when asked
     // for the student's offer, so ask once at start and reload the passes.
     quote().then((_) => onGranted?.call()).catchError((_) {});
-    // TSSC-UCB-V1: Google Play's choice screen (Google Play or Razorpay), when catalog.json turns it on
+    // TSSC-UCB-V1: Google Play's choice screen (Google Play or Razorpay), when catalog.json turns it on.
+    // Also when a newer catalog.json arrives later (the switch is read from it).
     Ucb.I.init();
+    if (!_catListen) {
+      _catListen = true;
+      catalogVersion.addListener(Ucb.I.init);
+    }
   }
 
   // TSSC-PAYSTEPS-V1: "Payment successful" also for a pass that opened while the app was closed (Google told the
   // Worker directly, or the app was closed before the payment was confirmed). Each Google Play order is announced
   // once per phone: the order numbers already announced are kept on the phone.
+  bool _catListen = false;
   bool _telling = false, _tellAgain = false;
   Future<void> _markTold(String orderId) async {
     final u = FirebaseAuth.instance.currentUser;
@@ -302,8 +311,13 @@ class Billing with WidgetsBindingObserver {
       }
       if (p.status == PurchaseStatus.canceled) {
         // 2026-12-03: closing the Google Play sheet used to show nothing
-        onMessage?.call(wasWaiting ? 'Your pending payment was cancelled. You have not been charged.' : 'Payment cancelled. You have not been charged.');
-        recordIntent('failed', _keyOf(p.productID), {'failedAt': 'dismissed', 'lastError': 'closed Google Play'});
+        // TSSC-AUDIT-V1: picking Razorpay on Google's choice screen closes the Play sheet too: no "cancelled" then
+        final pid = p.productID;
+        Future<void>.delayed(const Duration(milliseconds: 1500), () {
+          if (Ucb.I.busy) return;
+          onMessage?.call(wasWaiting ? 'Your pending payment was cancelled. You have not been charged.' : 'Payment cancelled. You have not been charged.');
+          recordIntent('failed', _keyOf(pid), {'failedAt': 'dismissed', 'lastError': 'closed Google Play'});
+        });
       }
       if (p.status == PurchaseStatus.purchased || p.status == PurchaseStatus.restored) {
         // fresh: paid just now, or a payment we were waiting on (it may come back as "restored")
@@ -612,7 +626,7 @@ class Billing with WidgetsBindingObserver {
               child: Text('Get Full Access, pay $price more', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
             ),
             const SizedBox(height: 6),
-            Text('Payment is handled by Google Play.',
+            Text(payNote,
                 textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: softMuted)),
           ]),
         ),
@@ -775,7 +789,7 @@ class Billing with WidgetsBindingObserver {
                   margin: const EdgeInsets.only(top: 10),
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
                   decoration: BoxDecoration(color: const Color(0xFFFEF3C7), borderRadius: BorderRadius.circular(12)),
-                  child: Text('📅 ${exam.name} mocks open on 10 December. Full Access opens the mocks already uploaded today.',
+                  child: Text('📅 ${exam.name} mocks open on ${exam.holdDay}. Full Access opens the mocks already uploaded today.',
                       style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: Color(0xFF92400E))),
                 ),
               const SizedBox(height: 14),
@@ -791,7 +805,7 @@ class Billing with WidgetsBindingObserver {
                     style: const TextStyle(fontSize: 15, color: softInk, fontWeight: FontWeight.w600),
                   ),
                 ),
-              const Text('Payment is handled by Google Play.', textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: softMuted)),
+              Text(payNote, textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: softMuted)),
             ]),
           ),
         );

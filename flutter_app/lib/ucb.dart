@@ -49,6 +49,14 @@ class Ucb {
   Razorpay? _rzp;
   String _productId = '';
   bool _paying = false;
+  DateTime? _choiceAt;
+
+  /// True when Google's choice screen is switched on for this account.
+  bool get on => _on;
+
+  /// True while a Razorpay payment chosen on Google's screen is under way (or was chosen a moment ago).
+  /// Google Play may report the closed Play sheet as "cancelled" at the same time; that message is then not shown.
+  bool get busy => _paying || (_choiceAt != null && DateTime.now().difference(_choiceAt!) < const Duration(seconds: 10));
 
   /// True when this account should get Google's choice screen (catalog.json "payments").
   static bool get wanted {
@@ -73,6 +81,7 @@ class Ucb {
 
   /// The student picked Razorpay on Google Play's choice screen.
   Future<void> _onChoice(dynamic details) async {
+    _choiceAt = DateTime.now();
     if (_paying) return;
     String pid = Billing.I.lastProduct;
     try {

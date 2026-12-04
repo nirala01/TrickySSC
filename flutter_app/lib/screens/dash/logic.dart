@@ -805,7 +805,7 @@ Future<LbInfo> fetchRank(String key, String uid, {Att? from, bool fresh = false}
     final me = res[0] as DocumentSnapshot<Map<String, dynamic>>;
     final board = res[1] as QuerySnapshot<Map<String, dynamic>>;
     if (!me.exists) {
-      if (from != null && lbKeyOf(from) == key && await _restoreRow(key, uid, from)) return fetchRank(key, uid);
+      if (from != null && lbKeyOf(from) == key && await _restoreRow(key, uid, from)) return await fetchRank(key, uid);
       return LbInfo(none: true);
     }
     final md = me.data()!;

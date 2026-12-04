@@ -624,6 +624,9 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
 
   void _unitTimeUp() {
     if (_lastUnit) {
+      // TSSC-AUDIT-V1: close the palette / a confirm box first, or it stayed open over the submitted test
+      // and the test screen was left behind with its clock stopped
+      if (mounted) Navigator.of(context).popUntil((r) => r is! PopupRoute);
       _submit();
     } else {
       // TSSC-EXAMUI-V1: silent section change — no dialog. Anything open (palette, a confirm box) is closed,

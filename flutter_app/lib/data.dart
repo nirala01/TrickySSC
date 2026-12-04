@@ -78,6 +78,13 @@ class Exam {
     final t = DateTime.tryParse(holdUntil);
     return t != null && DateTime.now().isBefore(t);
   }
+  /// The day the hold ends, as "10 December" (from holdUntil). TSSC-AUDIT-V1: was written into the app as text.
+  String get holdDay {
+    final t = DateTime.tryParse(holdUntil)?.toLocal();
+    if (t == null) return '';
+    const mo = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    return '${t.day} ${mo[t.month - 1]}';
+  }
   /// TSSC-SM-SECTEST-V1: the exam has subject / section mocks (the Subject mocks tile).
   bool get hasSubjectMocks => subjects.isNotEmpty || secTests.isNotEmpty;
   SecTest? secTest(String key) {

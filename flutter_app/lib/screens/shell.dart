@@ -111,7 +111,6 @@ class _AppShellState extends State<AppShell> {
     );
   }
 
-  @override
   void _toHome() {
     if (mounted && _tab != 0) setState(() => _tab = 0);
   }
@@ -225,7 +224,7 @@ class _AppShellState extends State<AppShell> {
   void _buy() {
     // TSSC-UGHOLD-V1: already holds this course's pass, but the course is on hold
     if (widget.exam.held && heldOwned.contains(widget.exam.pass)) {
-      _say('Available by 10 December. Your ${widget.exam.name} pass opens these mocks on 10 Dec.');
+      _say('Available by ${widget.exam.holdDay}. Your ${widget.exam.name} pass opens these mocks on ${widget.exam.holdDay}.');
       return;
     }
     Billing.I.showBuySheet(context, widget.exam);
@@ -1360,7 +1359,10 @@ class _MeTab extends StatelessWidget {
             () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => AboutPage(color: exam.c1)))),
         // TSSC-HELPFAQ-V1 (2026-12-02): Help opens a short FAQ; the first answer is "update the app" for a missing course
         row(const Text('✉️', style: TextStyle(fontSize: 22)), 'Help', 'FAQ · contact@trickyssc.com', () => _showHelp(context, exam)),
+        // TSSC-AUDIT-V1 (2026-12-04): Google Play asks for the privacy policy and a way to delete the account inside the app
+        row(const Text('🔒', style: TextStyle(fontSize: 22)), 'Privacy policy and terms', 'How your data is used', () => openSocial(context, 'https://trickyssc.com/privacy-policy.html')),
         row(const Icon(Icons.logout_rounded, color: Color(0xFFDC2626)), 'Sign out', '', onSignOut, color: const Color(0xFFDC2626)),
+        if (u != null) row(const Icon(Icons.person_remove_outlined, color: Color(0xFF94A3B8)), 'Delete my account', 'Remove your account and data', () => _deleteAccount(context, u), color: const Color(0xFF64748B)),
         const Padding(
           padding: EdgeInsets.fromLTRB(6, 10, 6, 0),
           child: Text('TrickySSC is a private practice app, not affiliated with SSC, RRB or any government body. Official information: ssc.gov.in, rrbapply.gov.in.',
@@ -1368,6 +1370,34 @@ class _MeTab extends StatelessWidget {
         ),
       ],
     );
+  }
+}
+
+/// TSSC-AUDIT-V1: "Delete my account" on the Me tab. The request goes to contact@trickyssc.com (email or WhatsApp)
+/// with the account id, the same way as trickyssc.com/delete-account.html (acknowledged within 48 hours, deleted within 30 days).
+Future<void> _deleteAccount(BuildContext context, User u) async {
+  final who = u.email ?? u.phoneNumber ?? '';
+  final body = 'Please delete my TrickySSC account and all its data.\n\nSign-in: $who\nAccount id: ${u.uid}';
+  final pick = await showDialog<String>(
+    context: context,
+    builder: (c) => AlertDialog(
+      title: const Text('Delete your account?'),
+      content: const Text(
+          'Your account, test attempts, ranks and saved questions will be deleted permanently within 30 days, and any pass on it ends. Passes are not refunded. Payment records are kept as the law requires.\n\nSend the request by email or WhatsApp. It already carries your account details.'),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(c), child: const Text('Keep my account')),
+        TextButton(onPressed: () => Navigator.pop(c, 'wa'), child: const Text('WhatsApp')),
+        FilledButton(onPressed: () => Navigator.pop(c, 'mail'), style: FilledButton.styleFrom(backgroundColor: const Color(0xFFDC2626)), child: const Text('Email')),
+      ],
+    ),
+  );
+  if (pick == null || !context.mounted) return;
+  final url = pick == 'mail'
+      ? 'mailto:contact@trickyssc.com?subject=${Uri.encodeComponent('Delete my TrickySSC account')}&body=${Uri.encodeComponent(body)}'
+      : 'https://wa.me/918957116586?text=${Uri.encodeComponent(body)}';
+  final ok = await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication).catchError((_) => false);
+  if (!ok && context.mounted) {
+    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Write to contact@trickyssc.com from your sign-in email to delete your account.'), duration: Duration(seconds: 6)));
   }
 }
 
