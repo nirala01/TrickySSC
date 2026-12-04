@@ -20,7 +20,24 @@
     "−2 and 6"
    ],
    "ans": 2,
-   "why": "x² + 4x − 3x − 12 = (x + 4)(x − 3) = 0 → x = −4 or 3"
+   "why": "x² + 4x − 3x − 12 = (x + 4)(x − 3) = 0 → x = −4 or 3",
+   "tricks": [
+    {
+     "name": "Sign rule for splitting the middle term",
+     "how": "If c > 0, both parts take the sign of b. If c < 0, signs differ and the bigger part takes the sign of b.",
+     "eg": "x² − x − 12 = 0: c < 0, parts −4, +3 → (x − 4)(x + 3), x = 4 or −3"
+    },
+    {
+     "name": "a + b + c = 0 → roots 1 and c/a",
+     "how": "Add the coefficients first. If the total is 0, skip factoring: one root is 1, the other is c/a.",
+     "eg": "3x² − 5x + 2 = 0: 3 − 5 + 2 = 0 → roots 1 and 2/3"
+    },
+    {
+     "name": "a − b + c = 0 → roots −1 and −c/a",
+     "how": "If a − b + c = 0, then x = −1 is a root and the other root is −c/a. Check this before factoring.",
+     "eg": "2x² + 5x + 3 = 0: 2 − 5 + 3 = 0 → roots −1 and −3/2"
+    }
+   ]
   },
   {
    "title": "Quadratic formula and discriminant",
@@ -37,7 +54,24 @@
     "49"
    ],
    "ans": 1,
-   "why": "D = b² − 4ac = (−7)² − 4 × 2 × 3 = 49 − 24 = 25"
+   "why": "D = b² − 4ac = (−7)² − 4 × 2 × 3 = 49 − 24 = 25",
+   "tricks": [
+    {
+     "name": "Even b: use half of b",
+     "how": "If b is even, let k = b/2. Then x = [−k + √(k² − ac)]/a or [−k − √(k² − ac)]/a. Smaller numbers.",
+     "eg": "x² − 6x + 4 = 0: k = −3, √(9 − 4) = √5 → x = 3 + √5 or 3 − √5"
+    },
+    {
+     "name": "Surd roots come in pairs",
+     "how": "With rational a, b, c, if one root is p + √q the other must be p − √q. Write it instantly.",
+     "eg": "x² − 4x + 1 = 0 has root 2 + √3 → other root is 2 − √3 (sum 4, product 1)"
+    },
+    {
+     "name": "Check options by sum and product",
+     "how": "Do not run the formula. Add the two roots in each option to match −b/a, then multiply to match c/a.",
+     "eg": "x² − 4x + 1 = 0: option 2 + √3, 2 − √3 → sum 4, product 4 − 3 = 1 → correct"
+    }
+   ]
   },
   {
    "title": "Nature of roots from the discriminant",
@@ -55,7 +89,24 @@
     "9"
    ],
    "ans": 3,
-   "why": "Equal roots → D = 0: 36 − 4k = 0 → k = 9"
+   "why": "Equal roots → D = 0: 36 − 4k = 0 → k = 9",
+   "tricks": [
+    {
+     "name": "a and c of opposite sign → real roots",
+     "how": "If ac < 0, then −4ac > 0, so D > 0 surely. Roots are real and unequal, no calculation needed.",
+     "eg": "3x² + 7x − 5 = 0: ac = −15 < 0 → D > 0, real and unequal roots"
+    },
+    {
+     "name": "Equal roots means b² = 4ac",
+     "how": "For equal roots set b² = 4ac and solve for k directly. The two values of k often differ only in sign.",
+     "eg": "x² + kx + 9 = 0 has equal roots: k² = 36 → k = 6 or −6"
+    },
+    {
+     "name": "Perfect square D → rational roots",
+     "how": "Compute D. If it is a perfect square like 25 or 49, roots are rational; if not, they are irrational surds.",
+     "eg": "2x² − 7x + 3 = 0: D = 49 − 24 = 25 = 5² → rational roots 3 and ½"
+    }
+   ]
   },
   {
    "title": "Sum and product of roots",
@@ -72,7 +123,24 @@
     "31"
    ],
    "ans": 0,
-   "why": "α + β = 5, αβ = 3 → α² + β² = 25 − 2 × 3 = 19"
+   "why": "α + β = 5, αβ = 3 → α² + β² = 25 − 2 × 3 = 19",
+   "tricks": [
+    {
+     "name": "Sum flips sign of b, product keeps c",
+     "how": "Sum = −b/a, so change the sign of b. Product = c/a, keep the sign of c. Most errors are this sign slip.",
+     "eg": "3x² + 12x − 15 = 0: sum = −12/3 = −4, product = −15/3 = −5"
+    },
+    {
+     "name": "Difference of roots = √D ÷ a",
+     "how": "With a > 0, the gap between the roots is √D/a. Use it for questions on difference without solving.",
+     "eg": "x² − 7x + 10 = 0: D = 49 − 40 = 9 → difference = √9 ÷ 1 = 3 (roots 5, 2)"
+    },
+    {
+     "name": "Sum of reciprocals = −b/c",
+     "how": "1/p + 1/q = (p + q)/pq = (−b/a)/(c/a) = −b/c. Read it straight off the equation.",
+     "eg": "2x² − 8x + 6 = 0: 1/p + 1/q = 8/6 = 4/3 (roots 1, 3 → 1 + 1/3)"
+    }
+   ]
   },
   {
    "title": "Forming an equation from its roots",
@@ -89,7 +157,24 @@
     "x² + 3x − 28 = 0"
    ],
    "ans": 3,
-   "why": "Sum = 4 + (−7) = −3, product = −28 → x² − (−3)x + (−28) = x² + 3x − 28 = 0"
+   "why": "Sum = 4 + (−7) = −3, product = −28 → x² − (−3)x + (−28) = x² + 3x − 28 = 0",
+   "tricks": [
+    {
+     "name": "Fraction root b/a → factor (ax − b)",
+     "how": "Turn each root into a factor without fractions: root 2/3 gives (3x − 2). Multiply the factors out.",
+     "eg": "Roots 2/3 and −1: (3x − 2)(x + 1) = 0 → 3x² + x − 2 = 0"
+    },
+    {
+     "name": "Negative sum gives a +x term",
+     "how": "The middle term is −(sum)x. If the sum is negative, the x term becomes positive. Check it in options.",
+     "eg": "Roots −3 and −4: sum −7, product 12 → x² + 7x + 12 = 0"
+    },
+    {
+     "name": "Surd pair formula",
+     "how": "Roots p + √q and p − √q give x² − 2px + (p² − q) = 0 in one step.",
+     "eg": "Roots 3 + √2, 3 − √2: x² − 6x + (9 − 2) = 0 → x² − 6x + 7 = 0"
+    }
+   ]
   },
   {
    "title": "Equation whose roots are reciprocals or squares",
@@ -107,7 +192,24 @@
     "x² − 5x + 2 = 0"
    ],
    "ans": 2,
-   "why": "New sum = 3² − 2 × 2 = 5, new product = 2² = 4 → x² − 5x + 4 = 0"
+   "why": "New sum = 3² − 2 × 2 = 5, new product = 2² = 4 → x² − 5x + 4 = 0",
+   "tricks": [
+    {
+     "name": "Reciprocal roots: read coefficients backwards",
+     "how": "Swap first and last coefficients, keep the middle one with its sign. No sum or product work needed.",
+     "eg": "5x² − 3x + 7 = 0 → reciprocal roots: 7x² − 3x + 5 = 0"
+    },
+    {
+     "name": "Negative roots: flip only the middle sign",
+     "how": "To get roots −p and −q, replace x by −x, which just changes the sign of the x term.",
+     "eg": "x² − 5x + 6 = 0 (roots 2, 3) → roots −2, −3: x² + 5x + 6 = 0"
+    },
+    {
+     "name": "Squared roots in one line",
+     "how": "For roots p² and q²: a²x² − (b² − 2ac)x + c² = 0. Plug a, b, c straight in.",
+     "eg": "x² − 5x + 6 = 0: b² − 2ac = 25 − 12 = 13 → x² − 13x + 36 = 0 (roots 4, 9)"
+    }
+   ]
   },
   {
    "title": "Common root condition",
@@ -125,7 +227,24 @@
     "3"
    ],
    "ans": 0,
-   "why": "Subtract: (x² − 3x + 2) − (x² + x − 6) = −4x + 8 = 0 → x = 2"
+   "why": "Subtract: (x² − 3x + 2) − (x² + x − 6) = −4x + 8 = 0 → x = 2",
+   "tricks": [
+    {
+     "name": "Same x² coefficient: just subtract",
+     "how": "When a1 = a2, subtracting removes x². Solve the linear result to get the common root at once.",
+     "eg": "x² − 5x + 6 = 0 and x² − 7x + 10 = 0: subtract → 2x − 4 = 0 → x = 2"
+    },
+    {
+     "name": "Test roots of the easy equation",
+     "how": "If one equation factors easily, put each of its roots into the other one to find k. Check options this way.",
+     "eg": "x² − 3x + 2 = 0 has roots 1, 2. In x² + kx + 4 = 0, x = 2 gives 8 + 2k = 0, k = −4"
+    },
+    {
+     "name": "Both roots common: equal ratios",
+     "how": "If a1/a2 = b1/b2 = c1/c2, one equation is a multiple of the other, so both roots are shared.",
+     "eg": "2x² + 6x + 4 = 0 and x² + 3x + 2 = 0: 2/1 = 6/3 = 4/2 → both roots common"
+    }
+   ]
   }
  ]
 }
