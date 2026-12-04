@@ -21,7 +21,24 @@
     "9.5 km/h"
    ],
    "ans": 1,
-   "why": "Upstream = 15 − 4 = 11 km/h"
+   "why": "Upstream = 15 − 4 = 11 km/h",
+   "tricks": [
+    {
+     "name": "Boat speed sits exactly midway",
+     "how": "Upstream, boat, downstream are b − s, b, b + s: equal gaps of s. Use this to check options fast.",
+     "eg": "Boat 12, stream 3 → 9, 12, 15; gap of 3 on each side of 12"
+    },
+    {
+     "name": "Raft or log moves at stream speed",
+     "how": "Anything floating without power has boat speed 0, so it drifts downstream at exactly the stream speed.",
+     "eg": "Log in a 3 km/h stream drifts 3 × 4 = 12 km in 4 hours"
+    },
+    {
+     "name": "Reject options where s ≥ b",
+     "how": "If stream speed equals or exceeds boat speed, upstream speed is 0 or negative, so the boat cannot go up.",
+     "eg": "Boat 5, stream 5 → upstream = 5 − 5 = 0, boat cannot move upstream"
+    }
+   ]
   },
   {
    "title": "Boat and stream speed from the two speeds",
@@ -38,7 +55,24 @@
     "5 km/h"
    ],
    "ans": 2,
-   "why": "Stream = (18 − 10) ÷ 2 = 4 km/h"
+   "why": "Stream = (18 − 10) ÷ 2 = 4 km/h",
+   "tricks": [
+    {
+     "name": "Average for boat, half-gap for stream",
+     "how": "Boat = average of the two speeds; stream = half their difference. Do it mentally, no equations needed.",
+     "eg": "Down 18, up 10 → boat = 28 ÷ 2 = 14, stream = 8 ÷ 2 = 4 km/h"
+    },
+    {
+     "name": "Get both speeds from d and t first",
+     "how": "If distance and times are given, first find down = d ÷ t1 and up = d ÷ t2, then apply the formulas.",
+     "eg": "36 km down in 3 h, up in 6 h → 12 and 6 → boat 9, stream 3 km/h"
+    },
+    {
+     "name": "Verify by adding and subtracting",
+     "how": "Check your answer: boat + stream must equal downstream, and boat − stream must equal upstream.",
+     "eg": "Boat 16, stream 4 → 16 + 4 = 20, 16 − 4 = 12; matches down 20, up 12"
+    }
+   ]
   },
   {
    "title": "Same distance up and down: total time",
@@ -55,7 +89,24 @@
     "9 hours"
    ],
    "ans": 3,
-   "why": "36 ÷ 12 + 36 ÷ 6 = 3 + 6 = 9 hours"
+   "why": "36 ÷ 12 + 36 ÷ 6 = 3 + 6 = 9 hours",
+   "tricks": [
+    {
+     "name": "One-line formula 2db ÷ (b² − s²)",
+     "how": "Skip the two fractions. Multiply 2 × d × b and divide by b² − s² in one step.",
+     "eg": "d = 30, b = 8, s = 2 → 2 × 30 × 8 ÷ 60 = 8 h (30 ÷ 10 + 30 ÷ 6 = 8)"
+    },
+    {
+     "name": "Reverse it to find distance",
+     "how": "If total time T is given, d = T × (b² − s²) ÷ (2b). Find the one-way distance directly.",
+     "eg": "T = 5 h, b = 10, s = 2 → d = 5 × 96 ÷ 20 = 24 km"
+    },
+    {
+     "name": "Current always adds time",
+     "how": "A round trip in flowing water takes longer than in still water. Reject any option ≤ 2d ÷ b.",
+     "eg": "24 km each way, b = 10: still water 4.8 h; with s = 2 it takes 5 h"
+    }
+   ]
   },
   {
    "title": "Finding distance from time difference",
@@ -73,7 +124,24 @@
     "45 km"
    ],
    "ans": 1,
-   "why": "D = 1×(225 − 9)÷6 = 36 km; check 36/12 − 36/18 = 3 − 2 = 1 hr"
+   "why": "D = 1×(225 − 9)÷6 = 36 km; check 36/12 − 36/18 = 3 − 2 = 1 hr",
+   "tricks": [
+    {
+     "name": "Convert minutes to hours first",
+     "how": "Write the gap as a fraction of an hour (30 min = ½) before using D = gap × (b² − s²) ÷ 2s.",
+     "eg": "Gap 30 min, b = 10, s = 2 → D = ½ × 96 ÷ 4 = 12 km (12 ÷ 8 − 12 ÷ 12 = ½)"
+    },
+    {
+     "name": "Try multiples of LCM of speeds",
+     "how": "Distance is usually a multiple of the LCM of down and up speeds. Test those options first.",
+     "eg": "Down 12, up 8 → LCM 24: 24 ÷ 8 − 24 ÷ 12 = 3 − 2 = 1 h gap"
+    },
+    {
+     "name": "Flip formula for time gap",
+     "how": "If distance is given, the time gap = D × 2s ÷ (b² − s²). Same formula rearranged.",
+     "eg": "D = 24, b = 10, s = 2 → gap = 24 × 4 ÷ 96 = 1 hour"
+    }
+   ]
   },
   {
    "title": "Average speed for a round trip in a river",
@@ -90,7 +158,24 @@
     "6.5 km/h"
    ],
    "ans": 2,
-   "why": "Down 10, up 6 → 2 × 10 × 6 ÷ 16 = 120 ÷ 16 = 7.5 km/h"
+   "why": "Down 10, up 6 → 2 × 10 × 6 ÷ 16 = 120 ÷ 16 = 7.5 km/h",
+   "tricks": [
+    {
+     "name": "Use (b² − s²) ÷ b directly",
+     "how": "If boat and stream speeds are given, skip finding D and U; compute (b² − s²) ÷ b.",
+     "eg": "b = 8, s = 4 → (64 − 16) ÷ 8 = 6 km/h (check: 2 × 12 × 4 ÷ 16 = 6)"
+    },
+    {
+     "name": "Trap: average is not (D + U) ÷ 2",
+     "how": "(D + U) ÷ 2 gives boat speed, not average speed. Avg speed is always lower, so drop that option.",
+     "eg": "Down 12, up 4: (12 + 4) ÷ 2 = 8 is wrong; correct avg = 96 ÷ 16 = 6"
+    },
+    {
+     "name": "Avg = boat speed − s² ÷ b",
+     "how": "The average falls short of boat speed by exactly s² ÷ b. Subtract that small amount mentally.",
+     "eg": "b = 10, s = 2 → drop = 4 ÷ 10 = 0.4 → avg = 10 − 0.4 = 9.6 km/h"
+    }
+   ]
   },
   {
    "title": "Ratio of boat speed to stream speed",
@@ -107,7 +192,24 @@
     "4:1"
    ],
    "ans": 1,
-   "why": "D:U = 2:1, so b:s = (2+1):(2−1) = 3:1"
+   "why": "D:U = 2:1, so b:s = (2+1):(2−1) = 3:1",
+   "tricks": [
+    {
+     "name": "Times k : 1 → b : s = (k+1):(k−1)",
+     "how": "When upstream takes k times as long, write b : s = (k + 1) : (k − 1) at once.",
+     "eg": "Upstream takes twice as long → b : s = (2 + 1) : (2 − 1) = 3 : 1"
+    },
+    {
+     "name": "Time ratio flips to speed ratio",
+     "how": "Up : down time = p : q means D : U = p : q. Then b : s = (p + q) : (p − q).",
+     "eg": "Times up : down = 5 : 3 → D : U = 5 : 3 → b : s = 8 : 2 = 4 : 1"
+    },
+    {
+     "name": "Scale ratio to get actual speed",
+     "how": "Once you have b : s, use the one given speed to find the multiplier and get the other.",
+     "eg": "k = 2, boat 12 km/h → b : s = 3 : 1 → s = 4 (down 16, up 8, ratio 2)"
+    }
+   ]
   }
  ]
 }
