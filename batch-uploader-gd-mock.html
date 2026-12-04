@@ -766,7 +766,15 @@ function validateMock(p) {
   else if (!/^\d{1,3}$/.test(m.mockNum)) errs.push('mock number must be a whole number');
   if (!m.year)    warns.push('no year — the mock still works, the card just shows no year');
 
+  /* TSSC-PATCH1LANG-V1: in patch mode one language may be left out entirely (e.g. a Hindi Part D-only patch) —
+     that language's questions AND solutions CSVs must both be absent, and at least one language must be present */
+  const skipLang = { en: false, hi: false };
+  if (isPatch()) {
+    for (const [lg, a, b] of [['en','qEn','sEn'],['hi','qHi','sHi']]) skipLang[lg] = !p.files[a] && !p.files[b];
+    if (skipLang.en && skipLang.hi) errs.push('patch mode: no CSVs found for either language');
+  }
   for (const [k, label] of [['qEn','questions-EN'],['qHi','questions-HI'],['sEn','solutions-EN'],['sHi','solutions-HI']]) {
+    if (skipLang[k.slice(1).toLowerCase()]) continue;   /* TSSC-PATCH1LANG-V1 */
     if (!p.files[k]) { errs.push(`${label}.csv is missing`); continue; }
     const rows = p.rows[k] || [];
     if (!rows.length) { errs.push(`${label}.csv has no data rows`); continue; }
@@ -806,7 +814,7 @@ function validateMock(p) {
   const want = CHSL_QCOUNT[m.tier] || 80;
   if (isPatch()) {
     /* TSSC-PATCH-V1 */
-    warns.push(`PATCH MODE — only EN Q${qEn.map(r => parseInt(r.qNum)).join(', Q')}${qHi.length ? ` and HI Q${qHi.map(r => parseInt(r.qNum)).join(', Q')}` : ''} will be rewritten; the mock card is not touched`);
+    warns.push(`PATCH MODE — only ${[qEn.length ? `EN Q${qEn.map(r => parseInt(r.qNum)).join(', Q')}` : '', qHi.length ? `HI Q${qHi.map(r => parseInt(r.qNum)).join(', Q')}` : ''].filter(Boolean).join(' and ')} will be rewritten; the mock card is not touched`);   /* TSSC-PATCH1LANG-V1 */
     if (p.dupMode === 'replace') errs.push('patch mode cannot be combined with "Delete + reimport" — set this mock back to overwrite');
     if (p.existing) {
       if (!p.existing.en.count && !p.existing.hi.count) errs.push('patch mode: this mock is not in Firestore yet — upload the full mock first');
