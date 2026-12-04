@@ -21,7 +21,24 @@
     "36"
    ],
    "ans": 1,
-   "why": "n = 12 ÷ 3 = 4, so number of small cubes = 4³ = 64."
+   "why": "n = 12 ÷ 3 = 4, so number of small cubes = 4³ = 64.",
+   "tricks": [
+    {
+     "name": "Cuts given → n = cuts ÷ 3 + 1",
+     "how": "If total cuts are equal in 3 directions, divide by 3 and add 1 to get n, then cubes = n³.",
+     "eg": "12 cuts → 12 ÷ 3 = 4 per direction → n = 5 → 5³ = 125 cubes"
+    },
+    {
+     "name": "Cubes given → cube root gives n",
+     "how": "Take cube root of total small cubes to get n; cuts = 3(n − 1). Use this n in all face formulas.",
+     "eg": "216 cubes → n = 6 → cuts = 3 × 5 = 15"
+    },
+    {
+     "name": "Total surface grows n times",
+     "how": "Total surface of all small cubes = n × big cube surface. So painted part = 1/n of it, unpainted = (n − 1)/n.",
+     "eg": "Edge 4, n = 4: big surface 96, all small cubes 384 = 4 × 96 → unpainted ¾"
+    }
+   ]
   },
   {
    "title": "Cubes with 3, 2, 1 and 0 faces painted",
@@ -39,7 +56,24 @@
     "36"
    ],
    "ans": 3,
-   "why": "n = 5, so cubes with 2 faces painted = 12(n − 2) = 12 × 3 = 36."
+   "why": "n = 5, so cubes with 2 faces painted = 12(n − 2) = 12 × 3 = 36.",
+   "tricks": [
+    {
+     "name": "Put k = n − 2 first",
+     "how": "Find k = n − 2 once. Then 2 faces = 12k, 1 face = 6k², 0 faces = k³, 3 faces = 8 always.",
+     "eg": "n = 5, k = 3: 12×3 = 36, 6×9 = 54, 27, and 8 → 36 + 54 + 27 + 8 = 125"
+    },
+    {
+     "name": "Reverse from a given count",
+     "how": "If 0 face cubes = m, n = cube root of m + 2. If 1 face cubes = m, n = √(m ÷ 6) + 2.",
+     "eg": "27 unpainted → n − 2 = 3 → n = 5; 96 one face → √16 + 2 = 6"
+    },
+    {
+     "name": "At least one face = n³ − (n − 2)³",
+     "how": "For painted cubes, subtract the hidden inner cube from the total. No need to add the 3, 2 and 1 face counts.",
+     "eg": "n = 6: 216 − 4³ = 216 − 64 = 152 cubes have paint"
+    }
+   ]
   },
   {
    "title": "Cube painted in different colours on opposite faces",
@@ -57,7 +91,24 @@
     "24"
    ],
    "ans": 0,
-   "why": "n = 4. Each red face has (4 − 2)² = 4 such cubes. There are 2 red faces, so 2 × 4 = 8."
+   "why": "n = 4. Each red face has (4 − 2)² = 4 such cubes. There are 2 red faces, so 2 × 4 = 8.",
+   "tricks": [
+    {
+     "name": "Only one given colour = 2(n − 2)²",
+     "how": "A colour sits on 2 opposite faces, so cubes showing only that colour = 2(n − 2)², a third of 6(n − 2)².",
+     "eg": "n = 4: only red = 2 × 2² = 8; one colour in total = 6 × 4 = 24"
+    },
+    {
+     "name": "Two given colours = 4(n − 2)",
+     "how": "Two colours meet on 4 edges, so cubes with exactly those 2 colours = 4(n − 2). The 3 pairs make 12(n − 2).",
+     "eg": "n = 5: only red and blue = 4 × 3 = 12; all 2 colour cubes = 3 × 12 = 36"
+    },
+    {
+     "name": "Cubes showing a colour = 2n²",
+     "how": "Opposite faces share no small cube, so cubes having a given colour at all = 2n² (n ≥ 2).",
+     "eg": "n = 4: cubes with some red = 2 × 4² = 32"
+    }
+   ]
   },
   {
    "title": "Cuboid cutting: counting small pieces",
@@ -75,7 +126,24 @@
     "30"
    ],
    "ans": 2,
-   "why": "Two faces painted = 4[(5−2) + (4−2) + (3−2)] = 4 × 6 = 24."
+   "why": "Two faces painted = 4[(5−2) + (4−2) + (3−2)] = 4 × 6 = 24.",
+   "tricks": [
+    {
+     "name": "Subtract 2 from each edge first",
+     "how": "Let p = a−2, q = b−2, r = c−2. 0 faces = pqr, 2 faces = 4(p+q+r), 1 face = 2(pq+qr+rp).",
+     "eg": "6×4×3 → 4,2,1: 0 faces 8, 2 faces 28, 1 face 28, corners 8; sum 72"
+    },
+    {
+     "name": "Turn edges into piece counts",
+     "how": "Divide each edge by the small cube edge to get a, b, c first. Then apply the formulas, never on cm values.",
+     "eg": "12×8×6 cm into 2 cm cubes → 6×4×3 = 72; 0 faces = 4×2×1 = 8"
+    },
+    {
+     "name": "Edge with 1 piece → none unpainted",
+     "how": "If a, b or c is 1, every piece touches the surface, so 0 faces = 0. Do not use (a−2)(b−2)(c−2) here.",
+     "eg": "5×4×1 slab → 20 pieces, all painted; not 3×2×(−1) = −6"
+    }
+   ]
   },
   {
    "title": "Minimum cuts for a required number of pieces",
@@ -93,7 +161,24 @@
     "12"
    ],
    "ans": 1,
-   "why": "100 = 5 × 5 × 4, so cuts = 4 + 4 + 3 = 11. 10 cuts give at most 5 × 4 × 4 = 80 pieces."
+   "why": "100 = 5 × 5 × 4, so cuts = 4 + 4 + 3 = 11. 10 cuts give at most 5 × 4 × 4 = 80 pieces.",
+   "tricks": [
+    {
+     "name": "Max pieces: share cuts equally",
+     "how": "Split k cuts into 3 near equal parts, add 1 to each part and multiply to get the maximum pieces.",
+     "eg": "10 cuts → 4, 3, 3 → 5 × 4 × 4 = 80 pieces maximum"
+    },
+    {
+     "name": "Min cuts: factors near cube root",
+     "how": "Break N into 3 factors as close as possible to the cube root of N. Cuts = sum of factors − 3.",
+     "eg": "24 pieces → 2 × 3 × 4 → 9 − 3 = 6 cuts, not 1 × 1 × 24 → 23 cuts"
+    },
+    {
+     "name": "Perfect cube N → cuts = 3(n − 1)",
+     "how": "If N = n³, minimum cuts = 3(n − 1) directly. No need to try other factors.",
+     "eg": "125 = 5³ → 3 × 4 = 12 cuts"
+    }
+   ]
   }
  ]
 }
