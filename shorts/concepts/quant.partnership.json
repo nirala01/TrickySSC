@@ -20,7 +20,19 @@
     "Rs 2000"
    ],
    "ans": 1,
-   "why": "Ratio 5:7:8, total 20; C = 8/20 × 4000 = Rs 1600"
+   "why": "Ratio 5:7:8, total 20; C = 8/20 × 4000 = Rs 1600",
+   "tricks": [
+    {
+     "name": "One part value method",
+     "how": "Divide total profit by the sum of ratio parts to get 1 part. Multiply by each partner's parts.",
+     "eg": "Ratio 2:3:5, profit 20000 → 1 part = 20000 ÷ 10 = 2000 → C gets 5×2000 = 10000"
+    },
+    {
+     "name": "Difference given: use part difference",
+     "how": "If the difference of shares is given, divide it by the difference of ratio parts to get 1 part.",
+     "eg": "Ratio 3:5, B gets 800 more → 1 part = 800 ÷ 2 = 400 → total = 8×400 = 3200"
+    }
+   ]
   },
   {
    "title": "Compound Partnership: Capital × Time",
@@ -37,7 +49,24 @@
     "Rs 1350"
    ],
    "ans": 3,
-   "why": "6000×5 : 5000×9 = 30000:45000 = 2:3; B = 3/5 × 2250 = Rs 1350"
+   "why": "6000×5 : 5000×9 = 30000:45000 = 2:3; B = 3/5 × 2250 = Rs 1350",
+   "tricks": [
+    {
+     "name": "Simplify capital and time separately",
+     "how": "Reduce the capital ratio and the time ratio first, then multiply term by term. This avoids big numbers.",
+     "eg": "3000:4000 = 3:4, times 8:9 → 3×8 : 4×9 = 24:36 = 2:3"
+    },
+    {
+     "name": "Same unit for time",
+     "how": "Convert all times to months before multiplying. Mixing years and months is a common trap.",
+     "eg": "A 5000 for 1 year, B 6000 for 6 months → 5000×12 : 6000×6 = 5:3"
+    },
+    {
+     "name": "Fraction capitals: multiply by LCM",
+     "how": "If capitals are given as fractions, multiply every term by the LCM of the denominators to get whole numbers.",
+     "eg": "1/2 : 1/3 : 1/4, LCM 12 → 6:4:3"
+    }
+   ]
   },
   {
    "title": "Partner Joins or Leaves in Between",
@@ -54,7 +83,24 @@
     "Rs 2800"
    ],
    "ans": 0,
-   "why": "A: 8000×12 = 96000, B: 9000×8 = 72000 → 4:3; B = 3/7 × 7000 = Rs 3000"
+   "why": "A: 8000×12 = 96000, B: 9000×8 = 72000 → 4:3; B = 3/7 × 7000 = Rs 3000",
+   "tricks": [
+    {
+     "name": "Joins after x → 12 − x months",
+     "how": "A partner who joins after x months invests for 12 − x months. Using x itself is the most common trap.",
+     "eg": "B joins after 3 months → 9 months; 9000×12 : 12000×9 = 1:1"
+    },
+    {
+     "name": "Leaves after x → x months only",
+     "how": "A partner who leaves after x months invests for exactly x months. Do not subtract it from 12.",
+     "eg": "A 6000 full year, B 8000 leaves after 4 months → 6000×12 : 8000×4 = 9:4"
+    },
+    {
+     "name": "Check the total period",
+     "how": "If the profit is for 18 or 24 months, subtract from that period, not from 12.",
+     "eg": "Profit after 2 years, C joins after 8 months → C invests 24 − 8 = 16 months"
+    }
+   ]
   },
   {
    "title": "Capital Changed During the Year",
@@ -71,7 +117,24 @@
     "8:7"
    ],
    "ans": 2,
-   "why": "A = 4000×8 + 3000×4 = 44000; B = 3000×12 = 36000 → 44000:36000 = 11:9"
+   "why": "A = 4000×8 + 3000×4 = 44000; B = 3000×12 = 36000 → 44000:36000 = 11:9",
+   "tricks": [
+    {
+     "name": "Base × 12 + extra × months",
+     "how": "Take the original capital for the full year, then add the extra amount × the months it stayed. This is faster than splitting.",
+     "eg": "5000×12 + 2000×6 = 60000 + 12000 = 72000"
+    },
+    {
+     "name": "Withdrawal: subtract the missing part",
+     "how": "Take the original capital × 12, then subtract the withdrawn amount × the months it was absent.",
+     "eg": "A 10000, takes out 4000 after 4 months → 120000 − 4000×8 = 88000"
+    },
+    {
+     "name": "Work in thousands",
+     "how": "Drop three zeros from all capitals before multiplying. The ratio stays the same and the arithmetic gets easier.",
+     "eg": "5×6 + 7×6 = 72 units; B 6000×12 → 6×12 = 72 units → ratio 1:1"
+    }
+   ]
   },
   {
    "title": "Working and Sleeping Partner: Salary First",
@@ -89,7 +152,24 @@
     "Rs 3600"
    ],
    "ans": 1,
-   "why": "A gets 20% = 1000; rest 4000 in 3:2 → A gets 2400; total = 1000 + 2400 = Rs 3400"
+   "why": "A gets 20% = 1000; rest 4000 in 3:2 → A gets 2400; total = 1000 + 2400 = Rs 3400",
+   "tricks": [
+    {
+     "name": "Salary first, then the ratio",
+     "how": "Subtract the salary or commission before splitting. Never divide the total profit directly.",
+     "eg": "Profit 10000, 10% to worker = 1000; ratio 1:2 on 9000 → 3000 and 6000"
+    },
+    {
+     "name": "Worker total = salary + share",
+     "how": "The working partner's answer is salary plus capital share. Students often forget to add the salary.",
+     "eg": "Worker share 3000 + salary 1000 = 4000; sleeping partner gets 6000"
+    },
+    {
+     "name": "Commission on net profit: use 110",
+     "how": "If commission is 10% of profit after commission, take total = 110 parts, net profit = 100 parts.",
+     "eg": "Profit 11000 → net = 11000 × 100/110 = 10000, commission = 1000"
+    }
+   ]
   },
   {
    "title": "Finding Capital or Time from Profit Ratio",
@@ -106,7 +186,24 @@
     "3 months"
    ],
    "ans": 3,
-   "why": "6000×12 = 8000×t → t = 9 months invested; so B joined after 12 − 9 = 3 months"
+   "why": "6000×12 = 8000×t → t = 9 months invested; so B joined after 12 − 9 = 3 months",
+   "tricks": [
+    {
+     "name": "Time ratio = profit ÷ capital",
+     "how": "Divide each profit term by its capital term, then clear the fractions with the LCM.",
+     "eg": "Capitals 3:4, profits 1:2 → 1/3 : 2/4, ×12 → 4:6 = 2:3"
+    },
+    {
+     "name": "Capital ratio = profit ÷ time",
+     "how": "To find capitals, divide each profit term by its time term, then simplify.",
+     "eg": "Profits 5:3, times 10:6 months → 5/10 : 3/6 = ½ : ½ = 1:1"
+    },
+    {
+     "name": "Solve for the joining month",
+     "how": "Write C1×12 : C2×(12 − x) = P1:P2, cross-multiply and solve for x.",
+     "eg": "4000×12 : 6000×(12 − x) = 2:1 → 12 − x = 4 → B joined after 8 months"
+    }
+   ]
   }
  ]
 }
