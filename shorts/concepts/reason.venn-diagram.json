@@ -21,7 +21,24 @@
     "Mammals in Fish, Whales apart"
    ],
    "ans": 1,
-   "why": "Every whale is a mammal, and no fish is a mammal, so Fish is a separate circle."
+   "why": "Every whale is a mammal, and no fish is a mammal, so Fish is a separate circle.",
+   "tricks": [
+    {
+     "name": "Find the parent class first",
+     "how": "Spot any class fully inside another and draw it inside first, then check the remaining pairs.",
+     "eg": "Rose, Flower, Plant: rose inside flower inside plant → three nested circles."
+    },
+    {
+     "name": "Can one member be both?",
+     "how": "For each pair ask if one real member can be both. Yes → overlap. Impossible → separate.",
+     "eg": "Pen, Pencil, Stationery: no pen is a pencil → two separate circles inside stationery."
+    },
+    {
+     "name": "Opposite classes never overlap",
+     "how": "Opposites like Men and Women are always separate, even when both overlap a third class.",
+     "eg": "Men, Women, Teachers: men and women separate, and both overlap teachers."
+    }
+   ]
   },
   {
    "title": "Reading regions: only A, A and B, all three",
@@ -39,7 +56,24 @@
     "Doctors and Women only"
    ],
    "ans": 2,
-   "why": "This region is common to Women and Singers but outside Doctors, so it is the Women and Singers only part."
+   "why": "This region is common to Women and Singers but outside Doctors, so it is the Women and Singers only part.",
+   "tricks": [
+    {
+     "name": "Count the circles around a region",
+     "how": "1 enclosing circle = only that class. 2 = exactly those two. 3 = all three.",
+     "eg": "Region inside Doctors and Singers only → doctors who sing but are not women."
+    },
+    {
+     "name": "Outside a circle = NOT that class",
+     "how": "For each circle the region lies outside, add a NOT word, then read the full phrase.",
+     "eg": "Inside Women only → women who are neither doctors nor singers."
+    },
+    {
+     "name": "Eliminate by the NOT condition",
+     "how": "If the question excludes a class, strike out every number inside that circle, then pick from the rest.",
+     "eg": "Doctors who are not women: drop all numbers inside Women, choose from the rest of Doctors."
+    }
+   ]
   },
   {
    "title": "Counting from a labelled Venn diagram",
@@ -57,7 +91,24 @@
     "9"
    ],
    "ans": 0,
-   "why": "B = only B + AB only + BC only + all three = 6 + 3 + 2 + 1 = 12."
+   "why": "B = only B + AB only + BC only + all three = 6 + 3 + 2 + 1 = 12.",
+   "tricks": [
+    {
+     "name": "Only vs and: centre decides",
+     "how": "A and B = lens + centre. Only A and B = lens alone. Read the question word first.",
+     "eg": "Lens 3, centre 2: A and B = 3 + 2 = 5; only A and B = 3."
+    },
+    {
+     "name": "Not A = grand total − A total",
+     "how": "For a not in A question, subtract the full A circle from the grand total.",
+     "eg": "Grand total 15, A total 8 → not in A = 15 − 8 = 7."
+    },
+    {
+     "name": "Exactly two = three lenses, no centre",
+     "how": "Add only the three two circle regions and leave out the centre.",
+     "eg": "AB only 3, BC only 4, CA only 2 → exactly two = 3 + 4 + 2 = 9."
+    }
+   ]
   },
   {
    "title": "Venn word problems with the two set formula",
@@ -74,7 +125,24 @@
     "9"
    ],
    "ans": 3,
-   "why": "At least one = 35 + 28 − 12 = 51, so neither = 60 − 51 = 9."
+   "why": "At least one = 35 + 28 − 12 = 51, so neither = 60 − 51 = 9.",
+   "tricks": [
+    {
+     "name": "Only one = A + B − 2 × both",
+     "how": "Subtract both twice to get people in exactly one set, with no need to find each only.",
+     "eg": "Tea 30, coffee 25, both 10 → only one = 55 − 20 = 35."
+    },
+    {
+     "name": "Both = A + B − at least one",
+     "how": "If everyone likes at least one, the extra beyond the total is the both group.",
+     "eg": "50 people, Hindi 35, English 25 → both = 35 + 25 − 50 = 10."
+    },
+    {
+     "name": "Neither in one line",
+     "how": "Neither = Total − (A + B − both). Compute the bracket first, then subtract.",
+     "eg": "Class 60, tea 30, coffee 25, both 10 → neither = 60 − 45 = 15."
+    }
+   ]
   },
   {
    "title": "Three set formula and \"at least one\"",
@@ -92,7 +160,24 @@
     "17"
    ],
    "ans": 2,
-   "why": "At least one = 120 − 37 + 5 = 88, so none = 100 − 88 = 12."
+   "why": "At least one = 120 − 37 + 5 = 88, so none = 100 − 88 = 12.",
+   "tricks": [
+    {
+     "name": "Exactly two = pairs − 3 × ABC",
+     "how": "Each pair count includes ABC once, so remove it three times.",
+     "eg": "AB 5, BC 4, CA 3, ABC 2 → exactly two = 12 − 6 = 6."
+    },
+    {
+     "name": "Exactly one = sum − 2(pairs) + 3ABC",
+     "how": "Use A + B + C − 2(AB + BC + CA) + 3 × ABC for people in only one set.",
+     "eg": "A 20, B 15, C 10, pairs 12, ABC 2 → 45 − 24 + 6 = 27."
+    },
+    {
+     "name": "ABC ≤ smallest pair",
+     "how": "The all three group can never exceed the smallest pair count. Use this to eliminate options.",
+     "eg": "AB 5, BC 4, CA 3 → ABC ≤ 3, so option 4 is wrong."
+    }
+   ]
   }
  ]
 }
