@@ -21,7 +21,24 @@
     "59"
    ],
    "ans": 1,
-   "why": "a20 = 5 + (20 − 1) × 3 = 5 + 57 = 62"
+   "why": "a20 = 5 + (20 − 1) × 3 = 5 + 57 = 62",
+   "tricks": [
+    {
+     "name": "Jump from any known term",
+     "how": "Skip finding a: am = an + (m − n)d. Move forward or back from any term you already know.",
+     "eg": "a5 = 20, d = 3 → a12 = 20 + 7 × 3 = 41"
+    },
+    {
+     "name": "Get d from any two terms",
+     "how": "d = (difference of the terms) ÷ (difference of their positions). Then a = known term − (n − 1)d.",
+     "eg": "a4 = 15, a9 = 35 → d = 20 ÷ 5 = 4, a = 15 − 3 × 4 = 3"
+    },
+    {
+     "name": "nth term from the end",
+     "how": "Count backward from the last term l: nth term from end = l − (n − 1)d.",
+     "eg": "3, 7, ..., 99: 5th from end = 99 − 4 × 4 = 83"
+    }
+   ]
   },
   {
    "title": "Sum of n Terms of an AP",
@@ -39,7 +56,24 @@
     "345"
    ],
    "ans": 2,
-   "why": "S15 = 15/2 × [2 × 4 + 14 × 3] = 15/2 × 50 = 375"
+   "why": "S15 = 15/2 × [2 × 4 + 14 × 3] = 15/2 × 50 = 375",
+   "tricks": [
+    {
+     "name": "Sum = count × average",
+     "how": "Sum = n × (first + last)/2. For an odd count, the average is the middle term, so sum = n × middle.",
+     "eg": "5 + 9 + 13 + 17 + 21 = 5 × 13 = 65"
+    },
+    {
+     "name": "First n odd numbers sum to n²",
+     "how": "1 + 3 + 5 + ... up to n terms = n². Find n as (last + 1)/2.",
+     "eg": "1 + 3 + ... + 19: n = 20/2 = 10, sum = 10² = 100"
+    },
+    {
+     "name": "First n even numbers = n(n + 1)",
+     "how": "2 + 4 + ... + 2n = n(n + 1). Find n as last ÷ 2.",
+     "eg": "2 + 4 + ... + 50: n = 25, sum = 25 × 26 = 650"
+    }
+   ]
   },
   {
    "title": "Arithmetic Mean and Inserting Means",
@@ -57,7 +91,24 @@
     "24"
    ],
    "ans": 0,
-   "why": "d = (37 − 7)/(5 + 1) = 5, so the means are 12, 17, 22, ... and the third mean = 22"
+   "why": "d = (37 − 7)/(5 + 1) = 5, so the means are 12, 17, 22, ... and the third mean = 22",
+   "tricks": [
+    {
+     "name": "Divide by n + 1, not n",
+     "how": "Inserting n means makes n + 2 terms, so there are n + 1 gaps: d = (b − a)/(n + 1). Dividing by n is the trap.",
+     "eg": "4 AMs between 3 and 23: d = 20 ÷ 5 = 4 → 7, 11, 15, 19"
+    },
+    {
+     "name": "Sum of AMs without finding them",
+     "how": "Sum of n inserted AMs = n × (a + b)/2. No need to find d or each mean.",
+     "eg": "5 AMs between 4 and 28: sum = 5 × 16 = 80"
+    },
+    {
+     "name": "Middle mean is the plain average",
+     "how": "When an odd number of AMs is inserted, the middle one always equals (a + b)/2.",
+     "eg": "3 AMs between 2 and 18: middle AM = 20/2 = 10 directly"
+    }
+   ]
   },
   {
    "title": "Geometric Progression: nth Term and Sum",
@@ -75,7 +126,24 @@
     "728"
    ],
    "ans": 3,
-   "why": "S6 = 2(3^6 − 1)/(3 − 1) = 729 − 1 = 728"
+   "why": "S6 = 2(3^6 − 1)/(3 − 1) = 729 − 1 = 728",
+   "tricks": [
+    {
+     "name": "Sum using last term",
+     "how": "If the last term l is given, Sn = (l × r − a)/(r − 1). No need to find n or big powers.",
+     "eg": "2 + 6 + 18 + 54: (54 × 3 − 2)/2 = 160/2 = 80"
+    },
+    {
+     "name": "Find r by dividing two terms",
+     "how": "am ÷ an = r^(m − n). Divide the given terms, then take the matching root.",
+     "eg": "a3 = 12, a6 = 96 → r³ = 96 ÷ 12 = 8 → r = 2"
+    },
+    {
+     "name": "For r < 1 flip the formula",
+     "how": "When 0 < r < 1, use Sn = a(1 − r^n)/(1 − r) to avoid negative signs.",
+     "eg": "16 + 8 + 4 + 2: 16(1 − 1/16) ÷ ½ = 15 × 2 = 30"
+    }
+   ]
   },
   {
    "title": "Sum of an Infinite GP",
@@ -93,7 +161,24 @@
     "81"
    ],
    "ans": 1,
-   "why": "Sum = 27/(1 − 1/3) = 27 × 3/2 = 40.5"
+   "why": "Sum = 27/(1 − 1/3) = 27 × 3/2 = 40.5",
+   "tricks": [
+    {
+     "name": "Check r before using a/(1 − r)",
+     "how": "r = 2nd term ÷ 1st term. Use a/(1 − r) only if −1 < r < 1. Keep the sign of r when it is negative.",
+     "eg": "9 − 3 + 1 − ...: r = −1/3, sum = 9 ÷ 4/3 = 27/4 = 6.75"
+    },
+    {
+     "name": "Recurring decimal as infinite GP",
+     "how": "0.ababab... is a GP with r = 1/100, so it equals ab/99. With one repeating digit a, it equals a/9.",
+     "eg": "0.272727... = 27/99 = 3/11"
+    },
+    {
+     "name": "Bouncing ball total distance",
+     "how": "Dropped from height h, rebounding to r of its height each time: total distance = h(1 + r)/(1 − r).",
+     "eg": "h = 10 m, r = ½: 10 × 1.5 ÷ 0.5 = 30 m"
+    }
+   ]
   },
   {
    "title": "Harmonic Progression and AM-GM-HM Relation",
@@ -111,7 +196,24 @@
     "21"
    ],
    "ans": 2,
-   "why": "GM² = AM × HM = 25 × 16 = 400, so GM = 20"
+   "why": "GM² = AM × HM = 25 × 16 = 400, so GM = 20",
+   "tricks": [
+    {
+     "name": "Get the third mean from two",
+     "how": "Use GM² = AM × HM. Any two of AM, GM, HM of two numbers give the third instantly.",
+     "eg": "AM = 15, GM = 12 → HM = 144 ÷ 15 = 9.6"
+    },
+    {
+     "name": "Flip HP to AP and back",
+     "how": "Take reciprocals to get an AP, find the needed term with a + (n − 1)d, then flip it back.",
+     "eg": "1/2, 1/5, 1/8, ...: AP 2, 5, 8 → 10th = 29 → term = 1/29"
+    },
+    {
+     "name": "Use AM ≥ GM ≥ HM to reject options",
+     "how": "For positive unequal numbers AM > GM > HM. They are equal only if a = b. Cut any option that breaks this order.",
+     "eg": "If AM = 10, an option giving GM = 12 is wrong as GM cannot exceed AM"
+    }
+   ]
   },
   {
    "title": "Number of Terms Divisible by k in a Range",
@@ -129,7 +231,24 @@
     "31"
    ],
    "ans": 0,
-   "why": "First multiple is 207 and last is 495: (495 − 207) ÷ 9 + 1 = 32 + 1 = 33"
+   "why": "First multiple is 207 and last is 495: (495 − 207) ÷ 9 + 1 = 32 + 1 = 33",
+   "tricks": [
+    {
+     "name": "Up to B minus up to A − 1",
+     "how": "Count = whole part of B ÷ k minus whole part of (A − 1) ÷ k. No need to find first and last multiples.",
+     "eg": "Multiples of 6 from 50 to 150: 25 − 8 = 17"
+    },
+    {
+     "name": "Divisible by both: use LCM",
+     "how": "Numbers divisible by both a and b are exactly the multiples of LCM(a, b).",
+     "eg": "1 to 300 divisible by 4 and 6: LCM 12 → 300 ÷ 12 = 25"
+    },
+    {
+     "name": "Divisible by a or b: add and subtract",
+     "how": "Count(a) + Count(b) − Count(LCM), so numbers divisible by both are not counted twice.",
+     "eg": "1 to 100 by 3 or 5: 33 + 20 − 6 = 47"
+    }
+   ]
   }
  ]
 }
