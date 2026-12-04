@@ -1,0 +1,150 @@
+{
+ "chapter_id": "quant.mixture-alligation",
+ "chapter": "Mixture and Alligation",
+ "sub": "Maths",
+ "practice": "ssc-cgl-mixture-alligation-questions.html",
+ "notes": "mixture-alligation-notes.html",
+ "concepts": [
+  {
+   "title": "Rule of alligation: the cross method",
+   "lines": [
+    "Write cheaper price c, dearer price d, and the mean price m of the mixture.",
+    "Cheaper : Dearer = (d − m) : (m − c)",
+    "The mean price must lie between the two prices."
+   ],
+   "example": "Rs 20 and Rs 30 rice, mean Rs 26 → (30−26):(26−20) = 4:6 = 2:3",
+   "q": "In what ratio must tea at Rs 60/kg be mixed with tea at Rs 75/kg to get a mixture worth Rs 70/kg?",
+   "opts": [
+    "2:1",
+    "3:2",
+    "1:2",
+    "1:3"
+   ],
+   "ans": 2,
+   "why": "(75 − 70):(70 − 60) = 5:10 = 1:2 (cheaper : dearer)"
+  },
+  {
+   "title": "Mean price of a mixture",
+   "lines": [
+    "Mean price = total cost ÷ total quantity.",
+    "Mean = (q1 × p1 + q2 × p2) ÷ (q1 + q2)",
+    "The mean always lies between the cheaper and dearer price."
+   ],
+   "example": "3 kg at Rs 40 + 2 kg at Rs 50 → (120 + 100) ÷ 5 = Rs 44/kg",
+   "q": "4 kg of sugar at Rs 36/kg is mixed with 6 kg at Rs 46/kg. What is the price per kg of the mixture?",
+   "opts": [
+    "Rs 42",
+    "Rs 41",
+    "Rs 40",
+    "Rs 43"
+   ],
+   "ans": 0,
+   "why": "(4 × 36 + 6 × 46) ÷ 10 = (144 + 276) ÷ 10 = Rs 42"
+  },
+  {
+   "title": "Mixing two mixtures of different ratios",
+   "lines": [
+    "Find the milk and water in each mixture separately.",
+    "Add all the milk, add all the water, then write the new ratio.",
+    "For equal quantities, average the milk fractions of the two mixtures."
+   ],
+   "example": "4 L of 3:1 + 6 L of 1:1 → milk 3+3 = 6, water 1+3 = 4 → 3:2",
+   "q": "Vessels A and B hold milk:water as 2:1 and 3:2. Equal amounts are mixed. Find milk:water in the mix.",
+   "opts": [
+    "5:3",
+    "11:19",
+    "17:13",
+    "19:11"
+   ],
+   "ans": 3,
+   "why": "Milk = ½(2/3 + 3/5) = 19/30, water = 11/30 → 19:11"
+  },
+  {
+   "title": "Adding water or milk to change a ratio",
+   "lines": [
+    "The liquid you do not add stays fixed; use it as the anchor.",
+    "Scale the new ratio to the fixed part; the increase in the other part is the amount added."
+   ],
+   "example": "40 L, milk:water 3:1 → milk 30, water 10. For 3:2, water = 20 → add 10 L",
+   "q": "A 60 L mixture has milk and water in ratio 2:1. How much water must be added to make the ratio 1:2?",
+   "opts": [
+    "40 L",
+    "60 L",
+    "80 L",
+    "50 L"
+   ],
+   "ans": 1,
+   "why": "Milk 40 L stays fixed. For 1:2, water = 80 L. Add 80 − 20 = 60 L"
+  },
+  {
+   "title": "Replacement of a part: the (1 − x/V)^n formula",
+   "lines": [
+    "From V litres of pure liquid, x litres are taken out and replaced with water, n times.",
+    "Pure liquid left = V × (1 − x/V)^n",
+    "Water in the vessel = V − pure liquid left."
+   ],
+   "example": "40 L milk, 4 L replaced by water twice → 40 × (9/10)² = 32.4 L milk",
+   "q": "A vessel has 80 L of pure milk. 8 L is taken out and replaced with water. This is done 3 times. Milk left?",
+   "opts": [
+    "56 L",
+    "58.32 L",
+    "57.6 L",
+    "59.04 L"
+   ],
+   "ans": 1,
+   "why": "80 × (1 − 8/80)³ = 80 × 0.729 = 58.32 L"
+  },
+  {
+   "title": "Alligation on percentages: profit and interest",
+   "lines": [
+    "Treat the % rates like prices; the overall % is the mean.",
+    "Part at lower % : part at higher % = (high − mean) : (mean − low)"
+   ],
+   "example": "Goods sold at 10% and 25% profit, overall 15% → (25−15):(15−10) = 2:1",
+   "q": "Rs 5000 is lent, part at 8% and rest at 12% simple interest. Yearly interest is Rs 500. Amount lent at 8%?",
+   "opts": [
+    "Rs 2000",
+    "Rs 3000",
+    "Rs 2500",
+    "Rs 1500"
+   ],
+   "ans": 2,
+   "why": "Mean rate = 500/5000 = 10%. Ratio (12−10):(10−8) = 1:1 → Rs 2500 at 8%"
+  },
+  {
+   "title": "Alligation on speeds and averages",
+   "lines": [
+    "Average speed is the mean; alligation gives the ratio of TIME, not distance.",
+    "For average marks or age, alligation gives the ratio of number of people."
+   ],
+   "example": "Class avg 60, boys 55, girls 70 → boys:girls = (70−60):(60−55) = 2:1",
+   "q": "A man travels 6 hours, partly at 40 km/h and partly at 60 km/h, covering 300 km. Time spent at 40 km/h?",
+   "opts": [
+    "3 hours",
+    "2 hours",
+    "4 hours",
+    "2.5 hours"
+   ],
+   "ans": 0,
+   "why": "Avg = 300/6 = 50. Time ratio (60−50):(50−40) = 1:1 → 3 h at 40 km/h"
+  },
+  {
+   "title": "Milkman selling at cost price with water added",
+   "lines": [
+    "Profit comes only from the water, which costs nothing.",
+    "Profit % = water ÷ milk × 100",
+    "So water : milk = profit% : 100"
+   ],
+   "example": "Gains 25% at CP → water:milk = 25:100 = 1:4, water = 1/5 of mixture",
+   "q": "A milkman sells milk at cost price but gains 20% by adding water. What is the ratio of water to milk?",
+   "opts": [
+    "1:4",
+    "1:5",
+    "1:6",
+    "5:1"
+   ],
+   "ans": 1,
+   "why": "Profit % = water/milk × 100 → 20 = W/M × 100 → W:M = 1:5"
+  }
+ ]
+}
