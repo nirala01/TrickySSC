@@ -1,0 +1,98 @@
+{
+ "chapter_id": "reason.venn-diagram",
+ "chapter": "Venn Diagrams",
+ "sub": "Reasoning",
+ "practice": "ssc-cgl-venn-diagram-questions.html",
+ "notes": null,
+ "concepts": [
+  {
+   "title": "Choosing the right diagram for three classes",
+   "lines": [
+    "If every member of one class belongs to another, draw it fully inside that circle.",
+    "If two classes share only some members, draw overlapping circles. If none, draw separate.",
+    "Check each pair (inside, overlap or separate), then pick the matching figure."
+   ],
+   "example": "Doctors, Women, Singers: each pair shares some members, so all three overlap.",
+   "q": "Which diagram correctly shows the relation between Mammals, Whales and Fish?",
+   "opts": [
+    "All three separate",
+    "Whales in Mammals, Fish apart",
+    "All three overlap",
+    "Mammals in Fish, Whales apart"
+   ],
+   "ans": 1,
+   "why": "Every whale is a mammal, and no fish is a mammal, so Fish is a separate circle."
+  },
+  {
+   "title": "Reading regions: only A, A and B, all three",
+   "lines": [
+    "Only A: the part inside circle A but outside every other circle.",
+    "A and B only: the common part of A and B, excluding the part that is also in C.",
+    "All three: the central region shared by circles A, B and C."
+   ],
+   "example": "Circles Doctors, Women, Singers: the centre shows women doctors who sing.",
+   "q": "Circles are Doctors, Women and Singers. Which region shows women who sing but are not doctors?",
+   "opts": [
+    "Centre of all three",
+    "Only Women",
+    "Women and Singers only",
+    "Doctors and Women only"
+   ],
+   "ans": 2,
+   "why": "This region is common to Women and Singers but outside Doctors, so it is the Women and Singers only part."
+  },
+  {
+   "title": "Counting from a labelled Venn diagram",
+   "lines": [
+    "Total in a circle = sum of all numbers inside that circle, including shared parts.",
+    "Only means a single region. Both includes the centre unless only is stated.",
+    "Grand total = sum of every number inside all the circles."
+   ],
+   "example": "Only A 5, only B 7, A and B 3: A total = 5 + 3 = 8; grand total = 15.",
+   "q": "Only A 8, only B 6, only C 4, AB only 3, BC only 2, AC only 5, all three 1. How many are in B in total?",
+   "opts": [
+    "12",
+    "11",
+    "6",
+    "9"
+   ],
+   "ans": 0,
+   "why": "B = only B + AB only + BC only + all three = 6 + 3 + 2 + 1 = 12."
+  },
+  {
+   "title": "Venn word problems with the two set formula",
+   "lines": [
+    "At least one: n(A or B) = n(A) + n(B) − n(both).",
+    "Only A = n(A) − both. Neither = Total − n(A or B)."
+   ],
+   "example": "Tea 30, coffee 25, both 10 → at least one = 30 + 25 − 10 = 45.",
+   "q": "In a class of 60, 35 like cricket, 28 like football and 12 like both. How many like neither?",
+   "opts": [
+    "12",
+    "21",
+    "3",
+    "9"
+   ],
+   "ans": 3,
+   "why": "At least one = 35 + 28 − 12 = 51, so neither = 60 − 51 = 9."
+  },
+  {
+   "title": "Three set formula and \"at least one\"",
+   "lines": [
+    "At least one = A + B + C − (AB + BC + CA) + ABC",
+    "Here AB, BC and CA are full both counts that already include the all three group.",
+    "None = Total − at least one."
+   ],
+   "example": "A 20, B 15, C 10, AB 5, BC 4, CA 3, ABC 2 → 45 − 12 + 2 = 35.",
+   "q": "Out of 100: 50 read H, 40 read E, 30 read U; 15 read H and E, 10 E and U, 12 H and U, 5 all. How many read none?",
+   "opts": [
+    "7",
+    "22",
+    "12",
+    "17"
+   ],
+   "ans": 2,
+   "why": "At least one = 120 − 37 + 5 = 88, so none = 100 − 88 = 12."
+  }
+ ]
+}
