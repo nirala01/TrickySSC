@@ -21,7 +21,24 @@
     "40%"
    ],
    "ans": 1,
-   "why": "Total = 120 + 180 + 300 = 600; 180/600 × 100 = 30%."
+   "why": "Total = 120 + 180 + 300 = 600; 180/600 × 100 = 30%.",
+   "tricks": [
+    {
+     "name": "Total once, reuse for every share",
+     "how": "Find the row or column total first and write it down. Every share question is then just part ÷ that total.",
+     "eg": "Sales 40, 60, 100 → total 200; shares 20%, 30%, 50%"
+    },
+    {
+     "name": "All shares must add to 100%",
+     "how": "If the shares of all items don't sum to 100%, recheck. The last share = 100 − sum of the others.",
+     "eg": "Shares 20% and 30% → third item = 100 − 50 = 50%"
+    },
+    {
+     "name": "Cut the ratio by HCF straight away",
+     "how": "Simplify A : B by the HCF at once. Small numbers make matching the options instant.",
+     "eg": "60 : 100 → HCF 20 → 3 : 5"
+    }
+   ]
   },
   {
    "title": "Bar graph: comparing and percentage change",
@@ -39,7 +56,24 @@
     "20%"
    ],
    "ans": 3,
-   "why": "Decrease = 250 − 200 = 50; 50/250 × 100 = 20% (divide by old value 250)."
+   "why": "Decrease = 250 − 200 = 50; 50/250 × 100 = 20% (divide by old value 250).",
+   "tricks": [
+    {
+     "name": "Base = value after 'than' or 'from'",
+     "how": "In 'A is what % more than B' or 'change from X', the value after than or from is the denominator.",
+     "eg": "100 is what % more than 80? 20/80 × 100 = 25%"
+    },
+    {
+     "name": "Rise % ≠ fall % for the same gap",
+     "how": "Going up and coming down by the same amount give different % because the base changes.",
+     "eg": "80 → 100 is +25%, but 100 → 80 is 20/100 = 20% decrease"
+    },
+    {
+     "name": "Use new ÷ old for quick % change",
+     "how": "% change = (new ÷ old − 1) × 100. This is fast when new/old is a neat fraction.",
+     "eg": "60 → 75: 75/60 = 1.25 → 25% increase"
+    }
+   ]
   },
   {
    "title": "Line graph: growth rate between years",
@@ -57,7 +91,24 @@
     "30%"
    ],
    "ans": 2,
-   "why": "Rise = 75 − 60 = 15; 15/60 × 100 = 25%."
+   "why": "Rise = 75 − 60 = 15; 15/60 × 100 = 25%.",
+   "tricks": [
+    {
+     "name": "Steepest line ≠ highest % growth",
+     "how": "A big rise on a big base can be a smaller % than a small rise on a small base. Always divide by last year.",
+     "eg": "20 → 30 is 50%, but 100 → 120 is only 20% though the rise is bigger"
+    },
+    {
+     "name": "Spot multiples: 1.5× = 50%, 2× = 100%",
+     "how": "Check how many times the old value the new one is: 1.25 × old = 25%, 1.5 × old = 50%, 2 × old = 100%.",
+     "eg": "Profit 40 → 60: 60 = 1.5 × 40 → 50% growth"
+    },
+    {
+     "name": "Equal rises: smaller base wins",
+     "how": "If two years rise by the same amount, the year with the smaller previous value has the higher % growth.",
+     "eg": "40 → 50 (25%) beats 50 → 60 (20%); both rise by 10"
+    }
+   ]
   },
   {
    "title": "Pie chart: degrees to percentage to value",
@@ -74,7 +125,24 @@
     "Rs 12,000"
    ],
    "ans": 0,
-   "why": "90/360 = ¼; ¼ × 36,000 = Rs 9000."
+   "why": "90/360 = ¼; ¼ × 36,000 = Rs 9000.",
+   "tricks": [
+    {
+     "name": "Degrees ÷ 3.6 = percentage",
+     "how": "Since 360° = 100%, divide any sector angle by 3.6 to get its percentage directly.",
+     "eg": "72° ÷ 3.6 = 20%; 90° ÷ 3.6 = 25%"
+    },
+    {
+     "name": "Build angles from 36° and 18°",
+     "how": "Know 36° = 10%, 18° = 5%, 90° = 25%, 180° = 50%. Build any angle from these in your head.",
+     "eg": "54° = 36° + 18° = 10% + 5% = 15%"
+    },
+    {
+     "name": "Reduce degrees/360 to a fraction",
+     "how": "Simplify degrees/360 into a small fraction first, then apply it to the total.",
+     "eg": "72° of 5000 → 72/360 = 1/5 → 5000 ÷ 5 = 1000"
+    }
+   ]
   },
   {
    "title": "Two pie charts with different totals",
@@ -92,7 +160,24 @@
     "30"
    ],
    "ans": 3,
-   "why": "A: 30% of 400 = 120; B: 25% of 600 = 150; 150 − 120 = 30."
+   "why": "A: 30% of 400 = 120; B: 25% of 600 = 150; 150 − 120 = 30.",
+   "tricks": [
+    {
+     "name": "Convert to values before comparing",
+     "how": "Never compare raw % across two pies. Find % × total ÷ 100 for each, then compare.",
+     "eg": "20% of 500 = 100 vs 15% of 800 = 120 → second is larger"
+    },
+    {
+     "name": "Skip ÷100: compare % × total",
+     "how": "Both values share the same ÷100, so just compare sector % × pie total for each.",
+     "eg": "20 × 500 = 10000 vs 15 × 800 = 12000 → second is larger"
+    },
+    {
+     "name": "Same % in both pies: use total ratio",
+     "how": "If a sector has the same % in both pies, its values are in the ratio of the two pie totals.",
+     "eg": "25% of 600 vs 25% of 900 → ratio 600 : 900 = 2 : 3"
+    }
+   ]
   },
   {
    "title": "Average and ratio questions from a chart",
@@ -110,7 +195,24 @@
     "4:3"
    ],
    "ans": 1,
-   "why": "Average = 200 ÷ 4 = 50; highest = 60; 60:50 = 6:5."
+   "why": "Average = 200 ÷ 4 = 50; highest = 60; 60:50 = 6:5.",
+   "tricks": [
+    {
+     "name": "Assumed base: average the deviations",
+     "how": "Pick a value near the middle, find each value's difference from it, average those, then add back.",
+     "eg": "60, 70, 80, 90 with base 70: −10, 0, +10, +20 → avg 5 → 75"
+    },
+    {
+     "name": "Evenly spaced values: (first + last) ÷ 2",
+     "how": "If values rise by a fixed step, average = (first + last) ÷ 2. There is no need to add all.",
+     "eg": "60, 70, 80, 90 → (60 + 90) ÷ 2 = 75"
+    },
+    {
+     "name": "Equal groups: ratio of totals",
+     "how": "For groups of the same size, ratio of averages = ratio of totals, so skip the division.",
+     "eg": "Totals 300 and 360 over 4 years each → averages ratio 300 : 360 = 5 : 6"
+    }
+   ]
   },
   {
    "title": "Histogram and frequency polygon reading",
@@ -128,7 +230,24 @@
     "(50, 6)"
    ],
    "ans": 2,
-   "why": "The polygon uses class mark (40 + 60) ÷ 2 = 50 and height = frequency 12."
+   "why": "The polygon uses class mark (40 + 60) ÷ 2 = 50 and height = frequency 12.",
+   "tricks": [
+    {
+     "name": "Next class mark = previous + width",
+     "how": "Find the first midpoint, then keep adding the class width for the rest when widths are equal.",
+     "eg": "Classes 20 to 30, 30 to 40, 40 to 50 → marks 25, 35, 45"
+    },
+    {
+     "name": "Add only the bars asked for",
+     "how": "Total = sum of all frequencies. For 'less than' or 'more than', add only the bars on that side.",
+     "eg": "Frequencies 5, 8, 12, 5 → total 30; first two classes = 5 + 8 = 13"
+    },
+    {
+     "name": "Unequal widths: height ≠ frequency",
+     "how": "If widths are unequal, bar height is density: frequency = height × (width ÷ standard width).",
+     "eg": "Height 6, width 20 when standard is 10 → frequency = 6 × 2 = 12"
+    }
+   ]
   },
   {
    "title": "Fast approximation tricks for DI",
@@ -146,7 +265,24 @@
     "900"
    ],
    "ans": 0,
-   "why": "12.5% = 1/8; 7984 is about 8000; 8000 ÷ 8 = 1000 (exact value 998)."
+   "why": "12.5% = 1/8; 7984 is about 8000; 8000 ÷ 8 = 1000 (exact value 998).",
+   "tricks": [
+    {
+     "name": "Swap percentages for fractions",
+     "how": "Replace 12.5% with 1/8, 16.67% with 1/6, 33.33% with 1/3 and 37.5% with 3/8, then round the number.",
+     "eg": "37.5% of 4816 is about 3/8 × 4800 = 1800"
+    },
+    {
+     "name": "Cross multiply to compare fractions",
+     "how": "To compare a/b with c/d, compare a × d with c × b. The larger product means the larger fraction.",
+     "eg": "7/9 vs 11/14: 7 × 14 = 98 < 11 × 9 = 99 → 11/14 is larger"
+    },
+    {
+     "name": "Round only when options are far apart",
+     "how": "If options differ by 10% or more, round to easy numbers. If options are close, calculate exactly.",
+     "eg": "49.8% of 601 → 50% of 600 = 300; pick the option nearest 300"
+    }
+   ]
   }
  ]
 }
