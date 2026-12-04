@@ -1,0 +1,297 @@
+{
+ "chapter_id": "quant.trigonometry",
+ "chapter": "Trigonometry",
+ "sub": "Maths",
+ "practice": "ssc-cgl-trigonometry-questions.html",
+ "notes": "trigonometry-notes.html",
+ "concepts": [
+  {
+   "title": "Trigonometric Ratios in a Right Triangle",
+   "lines": [
+    "sin θ = Perpendicular/Hypotenuse, cos θ = Base/Hypotenuse, tan θ = Perpendicular/Base",
+    "Memory trick: Pandit Badri Prasad, Har Har Bole (P/H, B/H, P/B)",
+    "Find a missing side with Pythagoras: H² = P² + B²"
+   ],
+   "example": "P = 3, B = 4 → H = 5, so sin θ = 3/5, cos θ = 4/5, tan θ = 3/4",
+   "q": "In a right triangle, the side opposite θ is 5 and the hypotenuse is 13. What is tan θ?",
+   "opts": [
+    "12/13",
+    "5/13",
+    "5/12",
+    "12/5"
+   ],
+   "ans": 2,
+   "why": "Base = √(13² − 5²) = √144 = 12, so tan θ = P/B = 5/12"
+  },
+  {
+   "title": "Values at 0°, 30°, 45°, 60°, 90°",
+   "lines": [
+    "sin 0°, 30°, 45°, 60°, 90° = 0, ½, 1/√2, √3/2, 1 (think √0/2, √1/2, √2/2, √3/2, √4/2)",
+    "cos values are the same list in reverse: 1, √3/2, 1/√2, ½, 0",
+    "tan = sin/cos: 0, 1/√3, 1, √3, and not defined at 90°"
+   ],
+   "example": "sin 30° + cos 60° = ½ + ½ = 1",
+   "q": "What is the value of tan² 60° + 2 sin² 45° − cos² 30°?",
+   "opts": [
+    "13/4",
+    "11/4",
+    "3",
+    "15/4"
+   ],
+   "ans": 0,
+   "why": "3 + 2 × ½ − ¾ = 4 − ¾ = 13/4"
+  },
+  {
+   "title": "Reciprocal and Quotient Relations",
+   "lines": [
+    "cosec θ = 1/sin θ, sec θ = 1/cos θ, cot θ = 1/tan θ",
+    "tan θ = sin θ/cos θ and cot θ = cos θ/sin θ",
+    "So sin θ × cosec θ = cos θ × sec θ = tan θ × cot θ = 1"
+   ],
+   "example": "sin θ = 2/3 → cosec θ = 3/2",
+   "q": "If tan θ = 4/3, what is the value of sin θ × sec θ?",
+   "opts": [
+    "3/4",
+    "4/5",
+    "5/3",
+    "4/3"
+   ],
+   "ans": 3,
+   "why": "sin θ × sec θ = sin θ/cos θ = tan θ = 4/3"
+  },
+  {
+   "title": "Three Pythagorean Identities",
+   "lines": [
+    "sin²θ + cos²θ = 1",
+    "sec²θ − tan²θ = 1, i.e. 1 + tan²θ = sec²θ",
+    "cosec²θ − cot²θ = 1, i.e. 1 + cot²θ = cosec²θ"
+   ],
+   "example": "(1 − sin²θ) sec²θ = cos²θ × sec²θ = 1",
+   "q": "Simplify: (1 + tan²θ)(1 − sin²θ)",
+   "opts": [
+    "0",
+    "1",
+    "sin²θ",
+    "tan²θ"
+   ],
+   "ans": 1,
+   "why": "1 + tan²θ = sec²θ and 1 − sin²θ = cos²θ; sec²θ × cos²θ = 1"
+  },
+  {
+   "title": "Complementary Angles: sin(90° − θ) = cos θ",
+   "lines": [
+    "sin(90° − θ) = cos θ and cos(90° − θ) = sin θ",
+    "tan(90° − θ) = cot θ, sec(90° − θ) = cosec θ, and vice versa",
+    "If sin A = cos B (both acute), then A + B = 90°"
+   ],
+   "example": "sin 70°/cos 20° = cos 20°/cos 20° = 1",
+   "q": "If sin(2x + 10°) = cos(3x − 20°), where both angles are acute, find x.",
+   "opts": [
+    "16°",
+    "24°",
+    "20°",
+    "30°"
+   ],
+   "ans": 2,
+   "why": "2x + 10° + 3x − 20° = 90° → 5x = 100° → x = 20°"
+  },
+  {
+   "title": "sec θ + tan θ = k: Finding sec θ − tan θ",
+   "lines": [
+    "sec²θ − tan²θ = 1, so (sec θ + tan θ)(sec θ − tan θ) = 1",
+    "If sec θ + tan θ = k, then sec θ − tan θ = 1/k",
+    "Add: sec θ = (k + 1/k)/2; subtract: tan θ = (k − 1/k)/2"
+   ],
+   "example": "sec θ + tan θ = 3 → sec θ − tan θ = 1/3, so sec θ = 5/3",
+   "q": "If sec θ + tan θ = 2, what is the value of sin θ?",
+   "opts": [
+    "4/5",
+    "5/4",
+    "3/4",
+    "3/5"
+   ],
+   "ans": 3,
+   "why": "sec θ − tan θ = ½, so sec θ = 5/4 and tan θ = 3/4; sin θ = tan θ/sec θ = 3/5"
+  },
+  {
+   "title": "Signs in Four Quadrants (ASTC) and Allied Angles",
+   "lines": [
+    "Quadrant I: All +, II: Sin (cosec) +, III: Tan (cot) +, IV: Cos (sec) +",
+    "180° ± θ or 360° − θ: ratio stays same; 90° ± θ or 270° ± θ: sin↔cos, tan↔cot",
+    "Then fix the sign using the quadrant the angle falls in"
+   ],
+   "example": "cos 120° = cos(180° − 60°) = −cos 60° = −½",
+   "q": "What is the value of sin 300°?",
+   "opts": [
+    "√3/2",
+    "−√3/2",
+    "−½",
+    "½"
+   ],
+   "ans": 1,
+   "why": "sin 300° = sin(360° − 60°) = −sin 60° (IV quadrant, sin is negative) = −√3/2"
+  },
+  {
+   "title": "Degree and Radian Conversion",
+   "lines": [
+    "π radians = 180°",
+    "Degrees to radians: multiply by π/180; radians to degrees: multiply by 180/π",
+    "1 radian ≈ 57.3°; also 1° = 60 minutes and 1 minute = 60 seconds"
+   ],
+   "example": "120° = 120 × π/180 = 2π/3 radians",
+   "q": "Convert 5π/12 radians into degrees.",
+   "opts": [
+    "75°",
+    "60°",
+    "105°",
+    "150°"
+   ],
+   "ans": 0,
+   "why": "5π/12 × 180/π = 5 × 15 = 75°"
+  },
+  {
+   "title": "sin(A ± B), cos(A ± B) and tan(A ± B)",
+   "lines": [
+    "sin(A ± B) = sin A cos B ± cos A sin B (the sign stays the same)",
+    "cos(A + B) = cos A cos B − sin A sin B; cos(A − B) has a + sign in the middle",
+    "tan(A + B) = (tan A + tan B)/(1 − tan A tan B); both signs flip for A − B"
+   ],
+   "example": "sin 75° = sin(45° + 30°) = (1/√2)(√3/2) + (1/√2)(½) = (√3 + 1)/(2√2)",
+   "q": "What is the value of tan 15°?",
+   "opts": [
+    "2 − √3",
+    "2 + √3",
+    "√3 − 1",
+    "1/√3"
+   ],
+   "ans": 0,
+   "why": "tan(45° − 30°) = (1 − 1/√3)/(1 + 1/√3) = (√3 − 1)/(√3 + 1) = 2 − √3"
+  },
+  {
+   "title": "Double angle and triple angle formulas",
+   "lines": [
+    "sin 2A = 2 sin A cos A; tan 2A = 2 tan A/(1 − tan²A)",
+    "cos 2A = cos²A − sin²A = 2cos²A − 1 = 1 − 2sin²A",
+    "sin 3A = 3sin A − 4sin³A; cos 3A = 4cos³A − 3cos A; tan 3A = (3tan A − tan³A)/(1 − 3tan²A)"
+   ],
+   "example": "If sin A = 3/5 and cos A = 4/5, then sin 2A = 2 × 3/5 × 4/5 = 24/25",
+   "q": "If cos A = 1/3, what is the value of cos 3A?",
+   "opts": [
+    "23/27",
+    "−23/27",
+    "−7/9",
+    "−1/27"
+   ],
+   "ans": 1,
+   "why": "cos 3A = 4cos³A − 3cos A = 4(1/27) − 1 = 4/27 − 1 = −23/27"
+  },
+  {
+   "title": "Maximum and minimum of a sin θ + b cos θ",
+   "lines": [
+    "Maximum of a sin θ + b cos θ = +√(a² + b²)",
+    "Minimum of a sin θ + b cos θ = −√(a² + b²)",
+    "For c + a sin θ + b cos θ, add c to both: max = c + √(a² + b²), min = c − √(a² + b²)"
+   ],
+   "example": "3 sin θ + 4 cos θ: max = √(9 + 16) = 5, min = −5",
+   "q": "What is the maximum value of 5 sin θ + 12 cos θ + 7?",
+   "opts": [
+    "13",
+    "17",
+    "24",
+    "20"
+   ],
+   "ans": 3,
+   "why": "Max = √(25 + 144) + 7 = 13 + 7 = 20"
+  },
+  {
+   "title": "Max and min of a sin²θ + b cos²θ and similar",
+   "lines": [
+    "a sin²θ + b cos²θ lies between a and b: max = the larger, min = the smaller",
+    "Min of a tan²θ + b cot²θ = 2√(ab) for a, b > 0; there is no maximum",
+    "Min of a sec²θ + b cosec²θ = (√a + √b)² for a, b > 0"
+   ],
+   "example": "3 sin²θ + 7 cos²θ = 3 + 4cos²θ, so max = 7, min = 3",
+   "q": "What is the minimum value of 4 sec²θ + 9 cosec²θ?",
+   "opts": [
+    "13",
+    "12",
+    "25",
+    "36"
+   ],
+   "ans": 2,
+   "why": "Min = (√4 + √9)² = (2 + 3)² = 25"
+  },
+  {
+   "title": "Value putting: taking θ = 45° or 0°",
+   "lines": [
+    "If an expression is an identity (true for all θ), put an easy value like 45° or 0°",
+    "At 45°, sin = cos = 1/√2 and tan = cot = 1; make sure no term becomes undefined",
+    "If two options give the same value, test a second angle to separate them"
+   ],
+   "example": "(sin θ + cos θ)² + (sin θ − cos θ)²: put θ = 45° → 2 + 0 = 2",
+   "q": "What is (sec θ − cos θ)(cosec θ − sin θ)(tan θ + cot θ) equal to?",
+   "opts": [
+    "1",
+    "0",
+    "2",
+    "sin θ cos θ"
+   ],
+   "ans": 0,
+   "why": "Put θ = 45°: (√2 − 1/√2)(√2 − 1/√2)(1 + 1) = (1/√2)(1/√2)(2) = 1"
+  },
+  {
+   "title": "Product series: tan 1° tan 2° … tan 89° and sin/cos",
+   "lines": [
+    "Pair tan θ with tan(90° − θ) = cot θ: product 1, so tan 1° tan 2° … tan 89° = 1",
+    "If one factor is 0, the whole product is 0: cos 1° cos 2° … cos 90° = 0",
+    "sin²1° + sin²2° + … + sin²89° = 44½ (44 pairs of sin² + cos² = 1, plus sin²45° = ½)"
+   ],
+   "example": "tan 10° tan 20° tan 45° tan 70° tan 80° = 1 × 1 × 1 = 1",
+   "q": "What is the value of sin²5° + sin²10° + sin²15° + … + sin²85°?",
+   "opts": [
+    "9",
+    "8",
+    "17/4",
+    "8½"
+   ],
+   "ans": 3,
+   "why": "17 terms: 8 pairs (5° & 85°, …, 40° & 50°) give 8, plus sin²45° = ½ → 8½"
+  },
+  {
+   "title": "A + B = 45° or 90°: (1 + tan A)(1 + tan B) results",
+   "lines": [
+    "If A + B = 45°, (1 + tan A)(1 + tan B) = 2 and (cot A − 1)(cot B − 1) = 2",
+    "Reason: tan(A + B) = 1 gives tan A + tan B = 1 − tan A tan B",
+    "If A + B = 90°, tan A × tan B = 1 and sin²A + sin²B = 1"
+   ],
+   "example": "(1 + tan 20°)(1 + tan 25°) = 2, since 20° + 25° = 45°",
+   "q": "What is the value of (1 + tan 5°)(1 + tan 40°)(1 + tan 10°)(1 + tan 35°)?",
+   "opts": [
+    "2",
+    "4",
+    "8",
+    "1"
+   ],
+   "ans": 1,
+   "why": "5° + 40° = 45° and 10° + 35° = 45°, so each pair gives 2: 2 × 2 = 4"
+  },
+  {
+   "title": "sin θ + cos θ = k: finding sin θ cos θ and powers",
+   "lines": [
+    "Square it: 1 + 2 sin θ cos θ = k², so sin θ cos θ = (k² − 1)/2",
+    "sin³θ + cos³θ = k(1 − sin θ cos θ); (sin θ − cos θ)² = 2 − k²",
+    "sin^4 θ + cos^4 θ = 1 − 2(sin θ cos θ)²"
+   ],
+   "example": "sin θ + cos θ = √2 → sin θ cos θ = (2 − 1)/2 = ½",
+   "q": "If sin θ + cos θ = 7/5, what is the value of sin θ cos θ?",
+   "opts": [
+    "24/25",
+    "6/25",
+    "12/25",
+    "7/10"
+   ],
+   "ans": 2,
+   "why": "Square: 1 + 2 sin θ cos θ = 49/25 → 2 sin θ cos θ = 24/25 → sin θ cos θ = 12/25"
+  }
+ ]
+}
