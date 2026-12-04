@@ -1,0 +1,99 @@
+{
+ "chapter_id": "reason.paper-folding",
+ "chapter": "Paper Folding and Cutting",
+ "sub": "Reasoning",
+ "practice": "ssc-cgl-paper-folding-embedded-figures-questions.html",
+ "notes": null,
+ "concepts": [
+  {
+   "title": "One fold and one punch: symmetry rule",
+   "lines": [
+    "One fold makes 2 layers, so each punch gives 2 holes when the sheet is opened.",
+    "The two holes are mirror images across the fold line, at equal distance from it.",
+    "A hole punched exactly on the fold line opens as one single hole."
+   ],
+   "example": "Fold left half onto right, punch near top-right → holes near top-left and top-right",
+   "q": "A square sheet is folded once along its vertical middle line. 3 holes are punched away from the fold. How many holes on opening?",
+   "opts": [
+    "3",
+    "6",
+    "9",
+    "12"
+   ],
+   "ans": 1,
+   "why": "One fold gives 2 layers, so 3 punches × 2 layers = 6 holes."
+  },
+  {
+   "title": "Two and three folds: unfolding step by step",
+   "lines": [
+    "Each fold doubles the layers: 2 folds → 4 layers, 3 folds → 8 layers.",
+    "Holes = punches × 2^n (n = number of folds), if no punch is on a fold line.",
+    "Unfold in reverse order of folding, mirroring the holes across each fold line."
+   ],
+   "example": "Fold top to bottom, then left to right, punch once → 4 holes, 1 in each quarter",
+   "q": "A sheet is folded in half 3 times, then 2 holes are punched away from fold lines. How many holes appear when opened?",
+   "opts": [
+    "6",
+    "8",
+    "12",
+    "16"
+   ],
+   "ans": 3,
+   "why": "3 folds give 2³ = 8 layers, so 2 punches × 8 = 16 holes."
+  },
+  {
+   "title": "Diagonal folds",
+   "lines": [
+    "On a diagonal fold, the hole mirrors across that diagonal, not across a middle line.",
+    "A square folded corner to corner becomes a 2-layer triangle; 1 punch gives 2 holes.",
+    "For the top-left to bottom-right diagonal: left edge ↔ top edge, bottom edge ↔ right edge."
+   ],
+   "example": "Fold along diagonal top-left to bottom-right; hole near bottom-left → also top-right",
+   "q": "A square is folded along the diagonal from top-left to bottom-right. A hole is punched near the middle of the left edge. Other hole?",
+   "opts": [
+    "Middle of the right edge",
+    "Middle of the bottom edge",
+    "Middle of the top edge",
+    "Near bottom-right corner"
+   ],
+   "ans": 2,
+   "why": "Across this diagonal the left edge mirrors onto the top edge, so the other hole is at the top edge middle."
+  },
+  {
+   "title": "Paper cutting: counting the holes after opening",
+   "lines": [
+    "A cut away from every fold: holes = cuts × number of layers (2^folds).",
+    "A cut on a fold line joins with its mirror half, so it opens as 1 bigger hole.",
+    "A cut at the corner where all fold lines meet gives just 1 hole at the centre."
+   ],
+   "example": "Fold a square in half twice; cut the corner where the folds meet → 1 hole at centre",
+   "q": "A square sheet is folded in half. A semicircle is cut on the fold and a small circle away from it. How many holes on opening?",
+   "opts": [
+    "3",
+    "2",
+    "4",
+    "6"
+   ],
+   "ans": 0,
+   "why": "Semicircle on the fold opens as 1 full circle; the circle away from it gives 2. Total = 1 + 2 = 3."
+  },
+  {
+   "title": "Transparent sheet folding along a dotted line",
+   "lines": [
+    "On a transparent sheet the folded part's design stays visible, flipped across the dotted line.",
+    "Final picture = the unmoved half + the mirror image of the folded half, overlapping.",
+    "Each mark keeps the same distance from the dotted line after flipping."
+   ],
+   "example": "Dot at top-left; fold left half onto right on the middle line → dot moves to top-right",
+   "q": "A transparent square has a dot at top-left and a cross at bottom-right. Fold left half onto right half. Where are they now?",
+   "opts": [
+    "Both on left; dot on top",
+    "Both on right; dot on top",
+    "Both on right; dot at bottom",
+    "Dot top-left; cross top-right"
+   ],
+   "ans": 1,
+   "why": "The dot flips from top-left to top-right; the cross is on the unmoved right half and stays at bottom-right."
+  }
+ ]
+}
