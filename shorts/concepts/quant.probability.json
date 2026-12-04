@@ -21,7 +21,24 @@
     "7/20"
    ],
    "ans": 1,
-   "why": "Multiples of 3: 3, 6, 9, 12, 15, 18 = 6. P = 6/20 = 3/10"
+   "why": "Multiples of 3: 3, 6, 9, 12, 15, 18 = 6. P = 6/20 = 3/10",
+   "tricks": [
+    {
+     "name": "Eliminate options outside 0 to 1",
+     "how": "A probability can never be negative or above 1. Strike out such options before solving.",
+     "eg": "Options 5/4, 3/7, −1/2, 9/8: only 3/7 can be a probability."
+    },
+    {
+     "name": "Memorise prime counts",
+     "how": "Primes from 1 to 10 = 4, to 20 = 8, to 50 = 15, to 100 = 25. Remember 1 is not prime.",
+     "eg": "Pick from 1 to 50: P(prime) = 15/50 = 3/10"
+    },
+    {
+     "name": "Count multiples by division",
+     "how": "Multiples of k from 1 to N = whole part of N ÷ k. For 'a or b', add both counts, then subtract multiples of the LCM.",
+     "eg": "1 to 100, multiple of 3 or 5: 33 + 20 − 6 = 47, so P = 47/100"
+    }
+   ]
   },
   {
    "title": "Coins: 1, 2 and 3 Tosses",
@@ -39,7 +56,24 @@
     "5/8"
    ],
    "ans": 2,
-   "why": "Exactly 2 heads: HHT, HTH, THH = 3 of 8 outcomes. P = 3/8"
+   "why": "Exactly 2 heads: HHT, HTH, THH = 3 of 8 outcomes. P = 3/8",
+   "tricks": [
+    {
+     "name": "Exactly r heads = nCr ÷ 2^n",
+     "how": "Skip listing outcomes. The number of ways to get exactly r heads in n tosses is nCr.",
+     "eg": "3 coins, exactly 2 heads: 3C2 = 3, so P = 3/8"
+    },
+    {
+     "name": "At least one head = 1 − 1/2^n",
+     "how": "Only one outcome (all tails) has no head. Subtract its probability from 1.",
+     "eg": "4 coins: P(at least 1 head) = 1 − 1/16 = 15/16"
+    },
+    {
+     "name": "Heads and tails are mirror images",
+     "how": "P(exactly r heads) = P(exactly r tails). With an odd number of coins, P(more heads than tails) = ½.",
+     "eg": "3 coins: P(more heads than tails) = 4/8 = ½ (HHH, HHT, HTH, THH)"
+    }
+   ]
   },
   {
    "title": "Dice: One and Two Dice Sums",
@@ -57,7 +91,19 @@
     "1/9"
    ],
    "ans": 3,
-   "why": "Sum 9: (3,6), (4,5), (5,4), (6,3) = 4 ways. P = 4/36 = 1/9"
+   "why": "Sum 9: (3,6), (4,5), (5,4), (6,3) = 4 ways. P = 4/36 = 1/9",
+   "tricks": [
+    {
+     "name": "Ways for a sum = 6 − gap from 7",
+     "how": "For two dice, the number of ways to get sum s is 6 minus the distance between s and 7.",
+     "eg": "Sum 9: 6 − 2 = 4 ways, so P = 4/36 = 1/9"
+    },
+    {
+     "name": "Doublets are 6 out of 36",
+     "how": "The same number on both dice happens 6 ways: (1,1) to (6,6). Different numbers = 1 − 1/6.",
+     "eg": "P(doublet) = 6/36 = 1/6; P(different numbers) = 5/6"
+    }
+   ]
   },
   {
    "title": "Cards: A 52-Card Deck",
@@ -75,7 +121,24 @@
     "1/26"
    ],
    "ans": 0,
-   "why": "Red face cards: J, Q, K of hearts and diamonds = 6. P = 6/52 = 3/26"
+   "why": "Red face cards: J, Q, K of hearts and diamonds = 6. P = 6/52 = 3/26",
+   "tricks": [
+    {
+     "name": "OR question: add, then subtract overlap",
+     "how": "For 'king or heart', the king of hearts is counted twice. Subtract it once.",
+     "eg": "P(king or heart) = (4 + 13 − 1)/52 = 16/52 = 4/13"
+    },
+    {
+     "name": "Ace is not a face card",
+     "how": "Face cards are J, Q, K only: 3 per suit, so 6 are red and 6 are black. Don't count aces.",
+     "eg": "P(red face card) = 6/52 = 3/26"
+    },
+    {
+     "name": "Two cards drawn: 52C2 = 1326",
+     "how": "Memorise 52C2 = 1326 as the total. Then favourable = (ways from the group)C2.",
+     "eg": "P(both aces) = 4C2/52C2 = 6/1326 = 1/221"
+    }
+   ]
   },
   {
    "title": "Balls from a Bag: With and Without Replacement",
@@ -93,7 +156,24 @@
     "2/5"
    ],
    "ans": 1,
-   "why": "With replacement total stays 10: 4/10 × 4/10 = 16/100 = 4/25"
+   "why": "With replacement total stays 10: 4/10 × 4/10 = 16/100 = 4/25",
+   "tricks": [
+    {
+     "name": "Drawn together = without replacement",
+     "how": "Drawing at once gives the same answer as drawing one by one without replacement. Use whichever is faster.",
+     "eg": "3 red, 2 blue: 3C2/5C2 = 3/10, same as 3/5 × 2/4"
+    },
+    {
+     "name": "One of each colour: double it",
+     "how": "For one red and one blue drawn one by one, find P(red then blue), then double it for the blue then red order.",
+     "eg": "3 red, 2 blue: 2 × (3/5 × 2/4) = 2 × 6/20 = 3/5"
+    },
+    {
+     "name": "With replacement: just square it",
+     "how": "The total never changes, so the chance of the same colour twice is the single chance squared.",
+     "eg": "3 red, 2 blue, with replacement: P(both red) = (3/5)² = 9/25"
+    }
+   ]
   },
   {
    "title": "Complementary Events and 'At Least One'",
@@ -111,7 +191,24 @@
     "1/6"
    ],
    "ans": 2,
-   "why": "P(no 6) = 5/6 × 5/6 = 25/36. So P(at least one 6) = 1 − 25/36 = 11/36"
+   "why": "P(no 6) = 5/6 × 5/6 = 25/36. So P(at least one 6) = 1 − 25/36 = 11/36",
+   "tricks": [
+    {
+     "name": "See 'at least one', use 1 − P(none)",
+     "how": "Find the chance that the event never happens on any trial, then subtract it from 1.",
+     "eg": "2 dice: P(at least one 6) = 1 − (5/6)² = 1 − 25/36 = 11/36"
+    },
+    {
+     "name": "Problem solved = 1 − both fail",
+     "how": "If A and B try independently, P(solved) = 1 − P(A fails) × P(B fails).",
+     "eg": "P(A) = 1/2, P(B) = 1/3: P(solved) = 1 − (1/2 × 2/3) = 2/3"
+    },
+    {
+     "name": "Odds a:b in favour → P = a/(a + b)",
+     "how": "Convert odds to a probability. The complement is b/(a + b), so P(E) + P(not E) = 1.",
+     "eg": "Odds in favour 3:5 → P(E) = 3/8, P(not E) = 5/8"
+    }
+   ]
   },
   {
    "title": "Permutation and Combination Basics for Counting",
@@ -129,7 +226,24 @@
     "5/14"
    ],
    "ans": 3,
-   "why": "5C2 ÷ 8C2 = 10 ÷ 28 = 5/14"
+   "why": "5C2 ÷ 8C2 = 10 ÷ 28 = 5/14",
+   "tricks": [
+    {
+     "name": "nCr = nC(n − r): pick the smaller r",
+     "how": "Choosing r items is the same as leaving out n − r. Always calculate with the smaller number.",
+     "eg": "10C8 = 10C2 = (10 × 9) ÷ 2 = 45"
+    },
+    {
+     "name": "nCr: r terms down ÷ r!",
+     "how": "Write r numbers counting down from n on top and r! below. No need for full factorials.",
+     "eg": "8C3 = (8 × 7 × 6) ÷ (3 × 2 × 1) = 56"
+    },
+    {
+     "name": "nPr = nCr × r!",
+     "how": "An arrangement is a selection followed by ordering. Find nCr, then multiply by r!.",
+     "eg": "5P2 = 5C2 × 2! = 10 × 2 = 20"
+    }
+   ]
   }
  ]
 }
