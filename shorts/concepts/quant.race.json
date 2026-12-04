@@ -1,0 +1,97 @@
+{
+ "chapter_id": "quant.race",
+ "chapter": "Races and Games",
+ "sub": "Maths",
+ "practice": "ssc-cgl-race-questions.html",
+ "notes": "race-notes.html",
+ "concepts": [
+  {
+   "title": "Head start in distance and in time",
+   "lines": [
+    "Start of x m: B begins x m ahead, so B runs only (L − x) m while A runs the full L m.",
+    "Start of t s: B starts t seconds earlier, so B runs t seconds longer than A."
+   ],
+   "example": "A gives B 20 m start in a 100 m race: A runs 100 m while B runs 80 m.",
+   "q": "A runs 1 km in 4 min and B in 5 min. If A gives B a start of 30 s, by how many metres does A win?",
+   "opts": [
+    "200 m",
+    "50 m",
+    "100 m",
+    "150 m"
+   ],
+   "ans": 2,
+   "why": "When A finishes at 4 min, B has run 4.5 min = 4.5/5 × 1000 = 900 m. A wins by 100 m."
+  },
+  {
+   "title": "A beats B by x metres or t seconds",
+   "lines": [
+    "A beats B by x m: when A finishes L m, B has run only (L − x) m.",
+    "A beats B by t s: B takes t seconds more than A to finish the race.",
+    "If A beats B by x m or t s, B covers x m in t s, so B's speed = x ÷ t."
+   ],
+   "example": "A beats B by 20 m or 4 s: B's speed = 20 ÷ 4 = 5 m/s.",
+   "q": "In a 200 m race, A beats B by 35 m or 7 s. What is A's time for the race?",
+   "opts": [
+    "33 s",
+    "40 s",
+    "35 s",
+    "28 s"
+   ],
+   "ans": 0,
+   "why": "B's speed = 35 ÷ 7 = 5 m/s, B's time = 200 ÷ 5 = 40 s, A's time = 40 − 7 = 33 s."
+  },
+  {
+   "title": "Dead heat condition",
+   "lines": [
+    "Dead heat: both runners reach the finish line at the same moment.",
+    "If A gives B a start of x m in an L m race and it is a dead heat, speed A : B = L : (L − x)."
+   ],
+   "example": "Speed A : B = 5 : 4 in a 100 m race; for a dead heat B needs a 20 m start.",
+   "q": "A runs 1¾ times as fast as B. In an 84 m race, what start should A give B for a dead heat?",
+   "opts": [
+    "48 m",
+    "21 m",
+    "42 m",
+    "36 m"
+   ],
+   "ans": 3,
+   "why": "Speed A : B = 7 : 4. B runs 84 × 4/7 = 48 m in A's time, so start = 84 − 48 = 36 m."
+  },
+  {
+   "title": "Three runners: A beats B, B beats C, so A beats C by",
+   "lines": [
+    "Write distance ratios: A : B = L : (L − x) and B : C = L : (L − y).",
+    "Find C's distance when A finishes: C = (L − x) × (L − y) ÷ L.",
+    "Same race length L: A beats C by x + y − (x × y ÷ L) metres."
+   ],
+   "example": "100 m: A beats B by 10 m, B beats C by 10 m → A beats C by 10 + 10 − 1 = 19 m.",
+   "q": "In a 1 km race, A beats B by 100 m and B beats C by 150 m. By how many metres does A beat C?",
+   "opts": [
+    "250 m",
+    "235 m",
+    "265 m",
+    "225 m"
+   ],
+   "ans": 1,
+   "why": "When A runs 1000 m, B runs 900 m and C runs 900 × 850/1000 = 765 m. So 1000 − 765 = 235 m."
+  },
+  {
+   "title": "Circular races and games of 100 points",
+   "lines": [
+    "Game of 100: A can give B 20 points means when A scores 100, B scores 80.",
+    "Circular track: two runners first meet after time = track length ÷ relative speed.",
+    "Both meet at the starting point first after the LCM of their times for one full round."
+   ],
+   "example": "A gives B 20 points, B gives C 25 points in 100: A : C = 100 : 60.",
+   "q": "In a game of 100 points, A can give B 20 points and C 28 points. How many points can B give C?",
+   "opts": [
+    "8 points",
+    "12 points",
+    "10 points",
+    "9 points"
+   ],
+   "ans": 2,
+   "why": "When A scores 100, B scores 80 and C 72. B : C = 80 : 72 = 100 : 90, so B gives C 10 points."
+  }
+ ]
+}
