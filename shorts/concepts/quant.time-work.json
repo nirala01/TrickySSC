@@ -21,7 +21,24 @@
     "6 days"
    ],
    "ans": 2,
-   "why": "LCM = 60. Efficiencies 6 + 5 + 4 = 15/day. Time = 60 ÷ 15 = 4 days"
+   "why": "LCM = 60. Efficiencies 6 + 5 + 4 = 15/day. Time = 60 ÷ 15 = 4 days",
+   "tricks": [
+    {
+     "name": "Take LCM as total work, never 1",
+     "how": "Total work = LCM of days; efficiency = LCM ÷ days. Whole numbers replace messy fractions.",
+     "eg": "A 12, B 18 days: work 36, A 3/day, B 2/day → 36 ÷ 5 = 7.2 days"
+    },
+    {
+     "name": "Together time < fastest one's time",
+     "how": "Working together is always faster than the fastest person alone. Strike out options above it.",
+     "eg": "A 10, B 15 days: together must be < 10, so 12 or 12.5 are wrong; answer 6"
+    },
+    {
+     "name": "Part done in x days → full time",
+     "how": "If a fraction f of the work takes x days, full work takes x ÷ f days. Convert first, then use LCM.",
+     "eg": "3/4 work in 12 days → full work = 12 ÷ 3/4 = 16 days"
+    }
+   ]
   },
   {
    "title": "Two People Together: ab/(a + b)",
@@ -38,7 +55,24 @@
     "8 days"
    ],
    "ans": 0,
-   "why": "12×18/(12+18) = 216/30 = 7.2 days"
+   "why": "12×18/(12+18) = 216/30 = 7.2 days",
+   "tricks": [
+    {
+     "name": "ab/(a+b) is for two people only",
+     "how": "For three people, apply ab/(a+b) twice: first two, then the result with the third.",
+     "eg": "A 6, B 12, C 4: A+B = 72/18 = 4; then 4×4/8 = 2 days together"
+    },
+    {
+     "name": "Equal times: together = time ÷ n",
+     "how": "If n people each take a days alone, together they take a/n days. No formula needed.",
+     "eg": "Both take 18 days alone → together 18 ÷ 2 = 9 days"
+    },
+    {
+     "name": "k times as fast, together T days",
+     "how": "If A is k times as fast as B and together take T days: B alone = (k+1)T, A alone = (k+1)T/k.",
+     "eg": "A twice as fast, together 12 days: B = 3×12 = 36, A = 36/2 = 18 days"
+    }
+   ]
   },
   {
    "title": "Together and One Alone: Finding the Other",
@@ -55,7 +89,24 @@
     "30 days"
    ],
    "ans": 3,
-   "why": "B = 15×10/(15−10) = 150/5 = 30 days"
+   "why": "B = 15×10/(15−10) = 150/5 = 30 days",
+   "tricks": [
+    {
+     "name": "Product ÷ difference",
+     "how": "B alone = aT/(a − T): multiply the two times, divide by their difference.",
+     "eg": "A+B 10, A 15 days → B = 150 ÷ 5 = 30 days"
+    },
+    {
+     "name": "LCM: subtract the known rate",
+     "how": "Work = LCM of T and a. B's rate = (A+B) rate − A's rate. Divide work by B's rate.",
+     "eg": "A+B 12, A 18: work 36, A+B 3, A 2 → B 1/day → 36 days"
+    },
+    {
+     "name": "Alone time is always more than T",
+     "how": "One person alone can never be faster than the pair. Reject any option ≤ the together time.",
+     "eg": "A+B take 8 days: an option of 6 or 8 days for B alone is impossible"
+    }
+   ]
   },
   {
    "title": "Three People in Pairs: A+B, B+C, C+A",
@@ -72,7 +123,24 @@
     "10 days"
    ],
    "ans": 1,
-   "why": "LCM 60: 6+4+5 = 15 = 2(A+B+C). So A+B+C = 7.5/day → 60 ÷ 7.5 = 8 days"
+   "why": "LCM 60: 6+4+5 = 15 = 2(A+B+C). So A+B+C = 7.5/day → 60 ÷ 7.5 = 8 days",
+   "tricks": [
+    {
+     "name": "Half the sum of pair rates",
+     "how": "LCM of pair times = work. Add the three pair rates and halve to get the A+B+C rate.",
+     "eg": "A+B 10, B+C 12, C+A 15: 6+5+4 = 15, half 7.5/day → 60 ÷ 7.5 = 8 days"
+    },
+    {
+     "name": "One alone = all three − opposite pair",
+     "how": "A's rate = (A+B+C) − (B+C). Subtract the pair that does not include that person.",
+     "eg": "Work 60, A+B+C 7.5/day, B+C 5/day → A = 2.5/day → 24 days"
+    },
+    {
+     "name": "Direct: 2 × LCM ÷ sum of pair rates",
+     "how": "All three together take 2 × LCM ÷ (sum of pair rates) days. One line answer.",
+     "eg": "A+B 12, B+C 15, C+A 20: 2 × 60 ÷ (5+4+3) = 10 days"
+    }
+   ]
   },
   {
    "title": "Efficiency Ratio and Time Ratio",
@@ -89,7 +157,24 @@
     "80 days"
    ],
    "ans": 2,
-   "why": "Efficiencies 3 : 1. Work = (3+1)×15 = 60 units. B alone = 60 ÷ 1 = 60 days"
+   "why": "Efficiencies 3 : 1. Work = (3+1)×15 = 60 units. B alone = 60 ÷ 1 = 60 days",
+   "tricks": [
+    {
+     "name": "Flip efficiency to get time",
+     "how": "Efficiency x:y means time y:x. Swap before using days; forgetting this is the top trap.",
+     "eg": "Efficiency 5:4, A takes 16 days → time 4:5 → B = 16 × 5/4 = 20 days"
+    },
+    {
+     "name": "r% more efficient → time × 100/(100+r)",
+     "how": "Efficiency A:B = (100+r):100, so A's time = B's time × 100/(100+r).",
+     "eg": "A 25% more efficient, B 20 days → A = 20 × 100/125 = 16 days"
+    },
+    {
+     "name": "Days difference gives unit value",
+     "how": "Time ratio p:q and the gap is d days → 1 unit = d ÷ (q − p). Multiply to get each time.",
+     "eg": "Efficiency 3:2 → time 2:3. A takes 10 days less → unit 10: A 20, B 30"
+    }
+   ]
   },
   {
    "title": "Work Left After Someone Leaves",
@@ -107,7 +192,24 @@
     "18 days"
    ],
    "ans": 0,
-   "why": "Work 60; A = 3, B = 2/day. 6 days: 30 done. Left 30 ÷ 2 = 15 days"
+   "why": "Work 60; A = 3, B = 2/day. 6 days: 30 done. Left 30 ÷ 2 = 15 days",
+   "tricks": [
+    {
+     "name": "Rest of work ÷ stayer's rate",
+     "how": "Work done = days × (A+B) rate. Leftover = total − done. Divide leftover only by the stayer's rate.",
+     "eg": "A 12, B 24, work 24: both 4 days do 12; B does rest 12 ÷ 1 = 12 days"
+    },
+    {
+     "name": "Leaves x days early: add missed work",
+     "how": "Pretend the leaver worked till the end: total days = (work + his rate × x) ÷ (A+B) rate.",
+     "eg": "A 10, B 15, B leaves 5 days before end: (30 + 2×5) ÷ 5 = 8 days"
+    },
+    {
+     "name": "Joins x days late: same add trick",
+     "how": "Latecomer missed x days: total days = (work + his rate × x) ÷ (A+B) rate.",
+     "eg": "A 10, B 15, B joins after 2 days: (30 + 2×2) ÷ 5 = 6.8 days"
+    }
+   ]
   },
   {
    "title": "Working on Alternate Days",
@@ -125,7 +227,24 @@
     "7 days"
    ],
    "ans": 3,
-   "why": "Work 18; A = 3, B = 2. 3 cycles (6 days) = 15. Day 7: A does last 3. Total 7 days"
+   "why": "Work 18; A = 3, B = 2. 3 cycles (6 days) = 15. Day 7: A does last 3. Total 7 days",
+   "tricks": [
+    {
+     "name": "2 days = 1 cycle, cycle work = A+B",
+     "how": "Divide total work by cycle work; each full cycle counts as 2 days.",
+     "eg": "A 6, B 12, work 12: cycle 2+1 = 3, 12 ÷ 3 = 4 cycles = 8 days"
+    },
+    {
+     "name": "Leftover goes to the next worker",
+     "how": "Take full cycles that leave some work, then the next person finishes it in a part day. Never just divide.",
+     "eg": "A 10, B 12, work 60, A 6, B 5: 55 in 10 days; A does 5 in 5/6 day → 10 5/6 days"
+    },
+    {
+     "name": "Check who starts",
+     "how": "If work is not an exact multiple of cycle work, the starter changes the answer. Recheck.",
+     "eg": "A 10, B 12, B starts: 55 in 10 days, B does last 5 in 1 day → 11 days"
+    }
+   ]
   },
   {
    "title": "Men, Days, Hours: M1D1H1/W1 = M2D2H2/W2",
@@ -142,7 +261,24 @@
     "6 days"
    ],
    "ans": 1,
-   "why": "15×12×8 = 20×D×9 → 1440 = 180D → D = 8 days"
+   "why": "15×12×8 = 20×D×9 → 1440 = 180D → D = 8 days",
+   "tricks": [
+    {
+     "name": "Cancel before you multiply",
+     "how": "Write M1D1H1/W1 = M2D2H2/W2, isolate the unknown, cancel common factors, then multiply.",
+     "eg": "10 men, 12 days, 8 h; 16 men, 6 h → D = 10×12×8 ÷ (16×6) = 10 days"
+    },
+    {
+     "name": "Convert women or boys into men first",
+     "how": "If 2 men = 3 women, change everyone into men units, then apply the formula.",
+     "eg": "2 men = 3 women: 4 men + 6 women = 4 + 4 = 8 men"
+    },
+    {
+     "name": "Work changes → scale W",
+     "how": "Put W1 and W2 in the formula. Same men and hours, double work needs double days.",
+     "eg": "8 men dig 20 m in 10 days; 50 m needs 10 × 50/20 = 25 days"
+    }
+   ]
   },
   {
    "title": "Men, women and children together",
@@ -160,7 +296,24 @@
     "2 days"
    ],
    "ans": 2,
-   "why": "2 men = 2/12 = 1/6, 4 women = 4/24 = 1/6; total 1/3 per day → 3 days"
+   "why": "2 men = 2/12 = 1/6, 4 women = 4/24 = 1/6; total 1/3 per day → 3 days",
+   "tricks": [
+    {
+     "name": "Same days? Equate groups for ratio",
+     "how": "If p men or q women finish in the same days, pM = qW, so efficiency man : woman = q : p.",
+     "eg": "12 men or 18 women in 14 days: 12M = 18W → eff M:W = 18:12 = 3:2"
+    },
+    {
+     "name": "Two mixed groups: equate total work",
+     "how": "Multiply each group by its days and equate the two. Solve to get the man : woman efficiency ratio.",
+     "eg": "(2M+3W)×10 = (3M+2W)×8 → 20M+30W = 24M+16W → 14W = 4M → M:W = 7:2"
+    },
+    {
+     "name": "Convert all, then use M1D1 = M2D2",
+     "how": "Turn every person into one unit, say women. Then persons × days stays constant for the same work.",
+     "eg": "1M = 2W, 8W take 15 days; 2M + 2W = 6W → 8×15 ÷ 6 = 20 days"
+    }
+   ]
   },
   {
    "title": "Work and wages: sharing by work done",
@@ -178,7 +331,19 @@
     "Rs 500"
    ],
    "ans": 0,
-   "why": "Total 36 units; A = 3, B = 2 per day. B's share = 2/5 × 1500 = Rs 600"
+   "why": "Total 36 units; A = 3, B = 2 per day. B's share = 2/5 × 1500 = Rs 600",
+   "tricks": [
+    {
+     "name": "Helper's share = leftover work",
+     "how": "Each known person's work = days ÷ own time. Helper's fraction = 1 − their sum. Multiply by the total wage.",
+     "eg": "A 6 days, B 8 days, A+B+C 3 days: C = 1 − 3/6 − 3/8 = 1/8 → 1/8 of Rs 3200 = Rs 400"
+    },
+    {
+     "name": "Times given? Flip them for shares",
+     "how": "Wage ratio is the inverse of the time ratio. Splitting wages in the time ratio itself is the classic trap.",
+     "eg": "Times 12 and 18 days → shares 18:12 = 3:2; Rs 1000 → A Rs 600, B Rs 400"
+    }
+   ]
   },
   {
    "title": "Negative work: one builds, one destroys",
@@ -196,7 +361,24 @@
     "24 days"
    ],
    "ans": 3,
-   "why": "Net work per day = 1/8 − 1/12 = 3/24 − 2/24 = 1/24 → 24 days"
+   "why": "Net work per day = 1/8 − 1/12 = 3/24 − 2/24 = 1/24 → 24 days",
+   "tricks": [
+    {
+     "name": "LCM units: + for filler, − for emptier",
+     "how": "Take the LCM of the times as total work. Filler rate is positive, emptier negative. Time = LCM ÷ net rate.",
+     "eg": "Fill 12 h, empty 20 h: LCM 60, rates +5 and −3, net 2 → 60 ÷ 2 = 30 h"
+    },
+    {
+     "name": "Two pipes: ab ÷ (b − a)",
+     "how": "Filler takes a hours and emptier takes b hours (b > a). Then time = a × b ÷ (b − a). No fractions needed.",
+     "eg": "Fill 12 h, empty 20 h → 12×20 ÷ (20 − 12) = 240 ÷ 8 = 30 h"
+    },
+    {
+     "name": "Last cycle trap: builder finishes first",
+     "how": "In alternate build and destroy cycles, check the final step. Once the builder finishes, the destroyer does not act.",
+     "eg": "Well 10 m, up 3 m, slips 2 m: 7 days → 7 m, day 8 climbs 3 m to 10 → 8 days, not 10"
+    }
+   ]
   },
   {
    "title": "A is x% more efficient than B",
@@ -214,7 +396,24 @@
     "10 days"
    ],
    "ans": 1,
-   "why": "Eff A:B = 3:2. Work = 2 × 30 = 60 units; together 60 ÷ 5 = 12 days"
+   "why": "Eff A:B = 3:2. Work = 2 × 30 = 60 units; together 60 ÷ 5 = 12 days",
+   "tricks": [
+    {
+     "name": "Write x% as a fraction, then flip",
+     "how": "Write x% as a/b. Efficiency A:B = (b+a):b and time A:B = b:(b+a).",
+     "eg": "A 20% more efficient: 1/5 → eff 6:5, time 5:6; B 30 days → A 30×5/6 = 25 days"
+    },
+    {
+     "name": "x% more efficient ≠ x% less time",
+     "how": "Time saved % = x ÷ (100 + x) × 100, which is always less than x. Do not just cut x% off B's time.",
+     "eg": "A 25% more efficient → A takes 25 ÷ 125 = 20% less time, not 25% less"
+    },
+    {
+     "name": "Together given? Use efficiency units",
+     "how": "Take the efficiencies as the ratio numbers. Total work = sum × days together. Divide by each efficiency.",
+     "eg": "A 50% more efficient, together 12 days: eff 3:2, work 5×12 = 60 → B 60÷2 = 30 days"
+    }
+   ]
   }
  ]
 }
