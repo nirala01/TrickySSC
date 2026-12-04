@@ -1,0 +1,203 @@
+{
+ "chapter_id": "reason.calendar-clock",
+ "chapter": "Calendar and Clock",
+ "sub": "Reasoning",
+ "practice": "ssc-cgl-calendar-clock-questions.html",
+ "notes": null,
+ "concepts": [
+  {
+   "title": "Odd days: ordinary year 1, leap year 2",
+   "lines": [
+    "Odd days = days left over after complete weeks (total days ÷ 7, remainder).",
+    "Ordinary year = 365 days = 52 weeks + 1 day → 1 odd day.",
+    "Leap year = 366 days = 52 weeks + 2 days → 2 odd days."
+   ],
+   "example": "1 Jan 2023 was Sunday, so 1 Jan 2024 was Monday (2023 has 1 odd day)",
+   "q": "If 15 August 2019 was Thursday, what day of the week was 15 August 2020?",
+   "opts": [
+    "Friday",
+    "Saturday",
+    "Sunday",
+    "Thursday"
+   ],
+   "ans": 1,
+   "why": "The gap includes 29 Feb 2020, so 366 days = 2 odd days → Thursday + 2 = Saturday"
+  },
+  {
+   "title": "Leap year rule and century years",
+   "lines": [
+    "A non-century year is a leap year if it is divisible by 4 (2024, 2028).",
+    "A century year is a leap year only if it is divisible by 400.",
+    "So 2000 is a leap year, but 1900 and 2100 are not."
+   ],
+   "example": "1600 and 2000 are leap years; 1700, 1800 and 1900 are not",
+   "q": "Which of the following century years is a leap year?",
+   "opts": [
+    "1800",
+    "1900",
+    "2100",
+    "2400"
+   ],
+   "ans": 3,
+   "why": "2400 ÷ 400 = 6 exactly; 1800, 1900 and 2100 are not divisible by 400"
+  },
+  {
+   "title": "Odd days in 100, 200, 300 and 400 years",
+   "lines": [
+    "100 years: 76 ordinary + 24 leap = 76×1 + 24×2 = 124 odd days; 124 ÷ 7 leaves 5 odd days",
+    "200 years → 10 ÷ 7 → 3 odd days; 300 years → 15 ÷ 7 → 1 odd day",
+    "400 years → 4×5 + 1 = 21 → 0 odd days, since the 400th year is leap. Same for 800, 1200"
+   ],
+   "example": "1700 years = 1600 + 100 → 0 + 5 = 5 odd days",
+   "q": "How many odd days are there in 1500 years?",
+   "opts": [
+    "0 odd days",
+    "1 odd day",
+    "3 odd days",
+    "5 odd days"
+   ],
+   "ans": 1,
+   "why": "1500 = 1200 + 300; 1200 years give 0 odd days, 300 years give 1 → total 1 odd day"
+  },
+  {
+   "title": "Day of the week for a given date",
+   "lines": [
+    "Add odd days: centuries + leftover years + days of the given year up to the date.",
+    "Total odd days ÷ 7, remainder gives the day: 0 Sun, 1 Mon, 2 Tue ... 6 Sat.",
+    "Month odd days: Jan 3, Feb 0 (leap 1), Mar 3, Apr 2, May 3, Jun 2, Jul 3, Aug 3."
+   ],
+   "example": "15 Aug 1947: 1900 yrs→1, 46 yrs→1, 227 days→3; total 5 → Friday",
+   "q": "What day of the week was 26 January 1950?",
+   "opts": [
+    "Monday",
+    "Wednesday",
+    "Thursday",
+    "Sunday"
+   ],
+   "ans": 2,
+   "why": "1900 yrs→1, 49 yrs→5 (12 leap), 26 days→5; total 11 → 4 odd days → Thursday"
+  },
+  {
+   "title": "Same calendar year: when does it repeat",
+   "lines": [
+    "Two years share a calendar if the odd days between them total 0 (mod 7) and both are the same type.",
+    "Leap year repeats after 28 years.",
+    "Ordinary year: leap+1 → after 6 years; leap+2 or leap+3 → after 11 years."
+   ],
+   "example": "2021 repeats in 2027, 2022 in 2033, 2024 in 2052",
+   "q": "The calendar of 2019 will next be the same as the calendar of which year?",
+   "opts": [
+    "2025",
+    "2030",
+    "2027",
+    "2024"
+   ],
+   "ans": 1,
+   "why": "2019 is leap+3, so it repeats after 11 years: odd days 2019–2029 total 14 → 0, and 2030 is ordinary"
+  },
+  {
+   "title": "Day after or before n days",
+   "lines": [
+    "Divide n by 7; the remainder is the number of odd days.",
+    "After n days: move forward by the remainder. Before n days: move backward."
+   ],
+   "example": "Today Monday; after 61 days: 61 = 8×7 + 5 → Monday + 5 = Saturday",
+   "q": "If today is Wednesday, what day of the week was it 100 days ago?",
+   "opts": [
+    "Monday",
+    "Friday",
+    "Tuesday",
+    "Sunday"
+   ],
+   "ans": 0,
+   "why": "100 = 14×7 + 2 → 2 odd days; go back 2 days from Wednesday → Monday"
+  },
+  {
+   "title": "Clock angle: | 30H − 5.5M |",
+   "lines": [
+    "Angle between hands θ = |30H − 5.5M|, where H = hour and M = minutes.",
+    "If θ > 180°, the smaller angle is 360° − θ."
+   ],
+   "example": "3:20 → |30×3 − 5.5×20| = |90 − 110| = 20°",
+   "q": "What is the smaller angle between the hour and minute hands of a clock at 10:10?",
+   "opts": [
+    "245°",
+    "125°",
+    "105°",
+    "115°"
+   ],
+   "ans": 3,
+   "why": "|30×10 − 5.5×10| = |300 − 55| = 245° > 180°, so angle = 360° − 245° = 115°"
+  },
+  {
+   "title": "Hands together, opposite, right angles: times per day",
+   "lines": [
+    "In 12 hours: hands coincide 11 times, are opposite 11 times, at right angles 22 times.",
+    "In a day (24 h): together 22, opposite 22, right angles 44, in a straight line 44."
+   ],
+   "example": "Hands do not meet between 11 and 12; they meet at 12:00, so only 11 times in 12 h",
+   "q": "How many times in a day are the hands of a clock at right angles?",
+   "opts": [
+    "48",
+    "24",
+    "44",
+    "22"
+   ],
+   "ans": 2,
+   "why": "Right angles occur 22 times in 12 hours, so 2 × 22 = 44 times in 24 hours"
+  },
+  {
+   "title": "Time when hands coincide between two hours",
+   "lines": [
+    "Between H and (H+1) o'clock, the hands coincide at (60H ÷ 11) minutes past H.",
+    "Reason: the minute hand gains 5.5° per minute on the hour hand and must cover 30H°.",
+    "The hands coincide 11 times in 12 hours, so once in every 65 5/11 minutes."
+   ],
+   "example": "Between 3 and 4: 60 × 3 ÷ 11 = 180/11 = 16 4/11 min past 3",
+   "q": "At what time between 4 and 5 o'clock will the hands of a clock coincide?",
+   "opts": [
+    "20 min past 4",
+    "21 3/11 min past 4",
+    "21 9/11 min past 4",
+    "22 2/11 min past 4"
+   ],
+   "ans": 2,
+   "why": "Time = 60H ÷ 11 = 60 × 4 ÷ 11 = 240/11 = 21 9/11 min past 4."
+  },
+  {
+   "title": "Mirror image and water image of a clock time",
+   "lines": [
+    "Mirror image: subtract the time from 11:60 (use 23:60 if time is between 11:00 and 12:59).",
+    "Water image: subtract the time from 18:30; if the answer is more than 12, remove 12."
+   ],
+   "example": "Mirror of 3:40: 11:60 − 3:40 = 8:20. Water image: 18:30 − 3:40 = 14:50 → 2:50",
+   "q": "A clock shows the time 4:25. What time will its mirror image show?",
+   "opts": [
+    "7:35",
+    "7:25",
+    "8:35",
+    "6:35"
+   ],
+   "ans": 0,
+   "why": "Mirror time = 11:60 − 4:25 = 7:35."
+  },
+  {
+   "title": "Clock gaining or losing time",
+   "lines": [
+    "If a clock gains (or loses) x min per hour, in t hours it is off by x × t minutes.",
+    "Shown time = true time + total gain, or true time − total loss.",
+    "For gain x min/hour: true time ÷ shown time = 60 ÷ (60 + x)."
+   ],
+   "example": "Gains 4 min per hour, set right at 6 am: at 12 noon (6 h) it shows 12:24 pm",
+   "q": "A clock loses 3 minutes every hour. It is set right at 9 am. What time will it show at 5 pm the same day?",
+   "opts": [
+    "5:24 pm",
+    "4:24 pm",
+    "4:57 pm",
+    "4:36 pm"
+   ],
+   "ans": 3,
+   "why": "9 am to 5 pm = 8 hours; loss = 3 × 8 = 24 min; clock shows 5:00 − 0:24 = 4:36 pm."
+  }
+ ]
+}
