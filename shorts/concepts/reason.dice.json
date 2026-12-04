@@ -21,7 +21,24 @@
     "9"
    ],
    "ans": 2,
-   "why": "The hidden faces are 6, 5 and 4 (opposite 1, 2 and 3), so 6 + 5 + 4 = 15."
+   "why": "The hidden faces are 6, 5 and 4 (opposite 1, 2 and 3), so 6 + 5 + 4 = 15.",
+   "tricks": [
+    {
+     "name": "Bottom = 7 − top",
+     "how": "On a standard dice, subtract the top number from 7 to get the bottom. No drawing needed.",
+     "eg": "Top 4 → bottom = 7 − 4 = 3; top 1 → bottom = 7 − 1 = 6."
+    },
+    {
+     "name": "Hidden total = 21 − visible",
+     "how": "Add the three visible faces and subtract from 21 to get the total of the three hidden faces.",
+     "eg": "Visible 1, 2, 3 → hidden total = 21 − 6 = 15 (6 + 5 + 4)."
+    },
+    {
+     "name": "7-pair seen together = ordinary dice",
+     "how": "If two faces that add to 7 appear in one view, they are adjacent, so the dice is not standard.",
+     "eg": "View shows 2, 5, 6 → 2 + 5 = 7 but they touch, so it is an ordinary dice."
+    }
+   ]
   },
   {
    "title": "Two positions of a dice: one common face",
@@ -39,7 +56,24 @@
     "A"
    ],
    "ans": 0,
-   "why": "A is on top in both views, so faces in matching places are opposite: B with D, C with E."
+   "why": "A is on top in both views, so faces in matching places are opposite: B with D, C with E.",
+   "tricks": [
+    {
+     "name": "Read clockwise from common face",
+     "how": "In each view, read the faces clockwise starting at the common face. Faces in matching positions are opposite.",
+     "eg": "(1, 2, 3) and (1, 5, 4) clockwise from 1 → 2 opposite 5, 3 opposite 4."
+    },
+    {
+     "name": "Elimination: face never seen with X",
+     "how": "List every face seen with X in both views. The only face never seen with X is its opposite.",
+     "eg": "1 is seen with 2, 3, 5 and 4 → 1 is opposite 6."
+    },
+    {
+     "name": "Visible neighbour can't be opposite",
+     "how": "Reject any option that pairs X with a face shown beside it in any view. Adjacent faces are never opposite.",
+     "eg": "3 and 1 appear in the same view → 1 cannot be opposite 3."
+    }
+   ]
   },
   {
    "title": "Two positions: two common faces",
@@ -57,7 +91,19 @@
     "6"
    ],
    "ans": 3,
-   "why": "4 and 2 are common to both views, so the uncommon faces 5 and 6 are opposite."
+   "why": "4 and 2 are common to both views, so the uncommon faces 5 and 6 are opposite.",
+   "tricks": [
+    {
+     "name": "Leftover faces are opposite",
+     "how": "Ignore positions. Spot the two shared faces; the two faces left over, one from each view, are opposite.",
+     "eg": "(2, 3, 4) and (2, 3, 6) → 2, 3 common, so 4 is opposite 6."
+    },
+    {
+     "name": "Missing faces are not a pair",
+     "how": "The two faces absent from both views are not opposite each other. Each lies opposite one of the common faces.",
+     "eg": "(A, B, C) and (A, B, F) → D and E are opposite A and B, not each other."
+    }
+   ]
   },
   {
    "title": "Open dice (net): which faces are opposite",
@@ -75,7 +121,24 @@
     "P"
    ],
    "ans": 1,
-   "why": "T and U sit above and below the same square Q, so they are opposite."
+   "why": "T and U sit above and below the same square Q, so they are opposite.",
+   "tricks": [
+    {
+     "name": "Skip one in a line",
+     "how": "In any straight line of faces, jump over one face. The face you land on is the opposite.",
+     "eg": "Row P, Q, R, S → P opposite R, Q opposite S."
+    },
+    {
+     "name": "Z-shape ends are opposite",
+     "how": "In a Z or staircase step of four faces, the two end faces of the Z are opposite.",
+     "eg": "Row 1: A B; row 2: C under B, D right of C → A opposite D."
+    },
+    {
+     "name": "Cross out touching faces",
+     "how": "Strike out every face sharing an edge with X in the net. Its opposite must be among the faces left.",
+     "eg": "1 touches 2 and 5 in the net → 1 can only be opposite 3, 4 or 6."
+    }
+   ]
   },
   {
    "title": "Folding a net into a cube: choosing the right cube",
@@ -93,7 +156,24 @@
     "3, 5, 1"
    ],
    "ans": 2,
-   "why": "Every other option has an opposite pair; only 1, 2, 3 has none, so they can meet at a corner."
+   "why": "Every other option has an opposite pair; only 1, 2, 3 has none, so they can meet at a corner.",
+   "tricks": [
+    {
+     "name": "Reject views showing an opposite pair",
+     "how": "Write the 3 opposite pairs first. Strike off any option showing both faces of one pair.",
+     "eg": "Pairs (1, 6), (2, 4), (3, 5): a view with 2, 3, 4 is wrong as 2, 4 are opposite."
+    },
+    {
+     "name": "One face from each pair",
+     "how": "A valid cube view must show exactly one face from each of the three opposite pairs.",
+     "eg": "Pairs (A, F), (B, D), (C, E): view A, D, E takes one from each → possible."
+    },
+    {
+     "name": "Corner order stays the same",
+     "how": "Three faces meeting at one corner of the net keep the same clockwise order on the cube. Reject reversed orders.",
+     "eg": "Net corner A, B, C clockwise → cube showing A, C, B clockwise is wrong."
+    }
+   ]
   }
  ]
 }
