@@ -20,7 +20,24 @@
     "(3,4)"
    ],
    "ans": 2,
-   "why": "x = (1×8 + 2×2)/3 = 4, y = (1×9 + 2×3)/3 = 5 → (4,5)"
+   "why": "x = (1×8 + 2×2)/3 = 4, y = (1×9 + 2×3)/3 = 5 → (4,5)",
+   "tricks": [
+    {
+     "name": "Spot Pythagorean triplets",
+     "how": "If the x and y differences form a triplet like 3,4 / 5,12 / 8,15 / 7,24, the distance is the hypotenuse",
+     "eg": "(2,3) to (7,15): differences 5 and 12 → distance = 13 directly"
+    },
+    {
+     "name": "Axis division ratio shortcut",
+     "how": "x axis divides the join of (x1,y1),(x2,y2) in ratio −y1 : y2; y axis divides it in −x1 : x2",
+     "eg": "(2,−3),(5,6): x axis ratio = 3 : 6 = 1 : 2, point = (3,0)"
+    },
+    {
+     "name": "Step along the difference",
+     "how": "For ratio m:n, move m/(m+n) of the x and y differences from the first point instead of using the full formula",
+     "eg": "(1,2) to (7,8) in 1:2: differences 6,6, move 1/3 → (1+2, 2+2) = (3,4)"
+    }
+   ]
   },
   {
    "title": "Mid-point and Centroid of a Triangle",
@@ -37,7 +54,24 @@
     "(2,3)"
    ],
    "ans": 0,
-   "why": "x = (1+3+5)/3 = 3, y = (2−4+8)/3 = 2 → (3,2)"
+   "why": "x = (1+3+5)/3 = 3, y = (2−4+8)/3 = 2 → (3,2)",
+   "tricks": [
+    {
+     "name": "Missing end = 2 × midpoint − known end",
+     "how": "If midpoint M and one end A are given, other end = (2Mx − Ax, 2My − Ay). No equations needed",
+     "eg": "M(4,6), A(2,4) → B = (8−2, 12−4) = (6,8)"
+    },
+    {
+     "name": "Centroid from side midpoints",
+     "how": "The triangle of side midpoints has the same centroid, so just average the three midpoints",
+     "eg": "Midpoints (1,2),(3,4),(5,0) → centroid = (9/3, 6/3) = (3,2)"
+    },
+    {
+     "name": "Fourth vertex of parallelogram",
+     "how": "Diagonals bisect each other, so for ABCD: D = A + C − B, done coordinate by coordinate",
+     "eg": "A(1,2),B(3,4),C(5,2) → D = (1+5−3, 2+2−4) = (3,0)"
+    }
+   ]
   },
   {
    "title": "Area of a Triangle from Coordinates",
@@ -54,7 +88,24 @@
     "10 sq units"
    ],
    "ans": 1,
-   "why": "½|1(1−5) + 4(5−1) + 4(1−1)| = ½|−4 + 16| = 6 sq units"
+   "why": "½|1(1−5) + 4(5−1) + 4(1−1)| = ½|−4 + 16| = 6 sq units",
+   "tricks": [
+    {
+     "name": "Vertex at origin shortcut",
+     "how": "If one vertex is (0,0), area = ½ |x1y2 − x2y1| using the other two points",
+     "eg": "(0,0),(4,1),(2,5): ½|4×5 − 2×1| = ½ × 18 = 9 sq units"
+    },
+    {
+     "name": "Shift a vertex to the origin",
+     "how": "Subtract the first vertex from the other two, then use ½|x1y2 − x2y1|. Smaller numbers, same area",
+     "eg": "(1,1),(5,2),(3,6) → (4,1),(2,5) → ½|20 − 2| = 9 sq units"
+    },
+    {
+     "name": "Collinear check by slopes",
+     "how": "Points are collinear if slope AB = slope BC; quicker than the full area formula",
+     "eg": "(1,2),(3,6),(4,8): slopes 4/2 = 2 and 2/1 = 2 → collinear"
+    }
+   ]
   },
   {
    "title": "Slope of a Line and Forms of Its Equation",
@@ -71,7 +122,24 @@
     "4x − y − 5 = 0"
    ],
    "ans": 3,
-   "why": "y − 3 = 4(x − 2) → y = 4x − 5 → 4x − y − 5 = 0"
+   "why": "y − 3 = 4(x − 2) → y = 4x − 5 → 4x − y − 5 = 0",
+   "tricks": [
+    {
+     "name": "Slope = −(x coeff) ÷ (y coeff)",
+     "how": "From ax + by + c = 0, read slope as −a/b directly; the sign of b is the common trap",
+     "eg": "3x − 4y + 7 = 0 → slope = −3/(−4) = 3/4"
+    },
+    {
+     "name": "Remember angle to slope values",
+     "how": "30° → 1/√3, 45° → 1, 60° → √3, 120° → −√3, 135° → −1; at 90° the line is vertical, slope undefined",
+     "eg": "Line at 60° with y intercept 2: y = √3x + 2"
+    },
+    {
+     "name": "Get c from one point",
+     "how": "With slope m known, c = y1 − m × x1 for any point (x1,y1) on the line, then write y = mx + c",
+     "eg": "Slope 3 through (1,2): c = 2 − 3 × 1 = −1 → y = 3x − 1"
+    }
+   ]
   },
   {
    "title": "Parallel and Perpendicular Lines Condition",
@@ -88,7 +156,24 @@
     "−9"
    ],
    "ans": 2,
-   "why": "The slopes are −2/3 and k/6. (−2/3)(k/6) = −1 → k = 9"
+   "why": "The slopes are −2/3 and k/6. (−2/3)(k/6) = −1 → k = 9",
+   "tricks": [
+    {
+     "name": "Parallel line: change only constant",
+     "how": "A line parallel to ax + by = c is ax + by = k; put the given point in to find k",
+     "eg": "Parallel to 2x + 3y = 5 through (2,1): k = 4 + 3 = 7 → 2x + 3y = 7"
+    },
+    {
+     "name": "Perpendicular: swap a, b and flip a sign",
+     "how": "A line perpendicular to ax + by = c is bx − ay = k; find k from the given point",
+     "eg": "Perpendicular to 2x + 3y = 5 through (2,1): 3x − 2y = 6 − 2 = 4"
+    },
+    {
+     "name": "Test with a1a2 + b1b2 = 0",
+     "how": "a1x + b1y = c1 and a2x + b2y = c2 are perpendicular if a1a2 + b1b2 = 0, parallel if a1/a2 = b1/b2",
+     "eg": "2x + 3y = 5, 3x − 2y = 4: 2×3 + 3×(−2) = 0 → perpendicular"
+    }
+   ]
   },
   {
    "title": "Intercepts and Area Made with the Axes",
@@ -105,7 +190,24 @@
     "50 sq units"
    ],
    "ans": 0,
-   "why": "x-intercept = 20/5 = 4, y-intercept = 20/2 = 10. Area = ½ × 4 × 10 = 20"
+   "why": "x-intercept = 20/5 = 4, y-intercept = 20/2 = 10. Area = ½ × 4 × 10 = 20",
+   "tricks": [
+    {
+     "name": "Intercepts = constant ÷ coefficient",
+     "how": "For ax + by = k, x intercept = k/a and y intercept = k/b; no need to rewrite in intercept form",
+     "eg": "5x + 2y = 20 → x intercept = 4, y intercept = 10"
+    },
+    {
+     "name": "Area = k² ÷ 2|ab|",
+     "how": "The line ax + by = k makes a triangle with the axes of area k²/(2|ab|)",
+     "eg": "3x + 4y = 12: area = 144 ÷ (2 × 12) = 6 sq units"
+    },
+    {
+     "name": "Bisected at (h,k) → intercepts 2h, 2k",
+     "how": "If the segment between the axes is bisected at (h,k), intercepts are 2h and 2k: x/2h + y/2k = 1",
+     "eg": "Bisected at (2,3) → x/4 + y/6 = 1 → 3x + 2y = 12"
+    }
+   ]
   },
   {
    "title": "Reflection of a Point in the Axes and in y = x",
@@ -122,7 +224,24 @@
     "(−7,4)"
    ],
    "ans": 1,
-   "why": "In y-axis: (4,−7) → (−4,−7). In y = x, swap the coordinates: (−7,−4)"
+   "why": "In y-axis: (4,−7) → (−4,−7). In y = x, swap the coordinates: (−7,−4)",
+   "tricks": [
+    {
+     "name": "Named axis keeps its coordinate",
+     "how": "In the x axis, x stays and y flips sign; in the y axis, y stays and x flips sign",
+     "eg": "(−4,7) in y axis → (4,7); in x axis → (−4,−7)"
+    },
+    {
+     "name": "Line y = −x: swap and flip both",
+     "how": "In y = −x, (x,y) → (−y,−x): swap the coordinates and change both signs",
+     "eg": "(3,−5) in y = −x → (5,−3)"
+    },
+    {
+     "name": "Mirror lines x = a and y = b",
+     "how": "In x = a: (x,y) → (2a − x, y). In y = b: (x,y) → (x, 2b − y)",
+     "eg": "(3,4) in x = 5 → (10 − 3, 4) = (7,4)"
+    }
+   ]
   },
   {
    "title": "Point of Intersection and Distance from a Line",
@@ -139,7 +258,24 @@
     "2 units"
    ],
    "ans": 3,
-   "why": "|3×2 + 4×3 − 8| ÷ √(3² + 4²) = 10 ÷ 5 = 2 units"
+   "why": "|3×2 + 4×3 − 8| ÷ √(3² + 4²) = 10 ÷ 5 = 2 units",
+   "tricks": [
+    {
+     "name": "Plug options, skip solving",
+     "how": "Substitute each option into both equations; the one satisfying both is the intersection point",
+     "eg": "x + 2y = 8, 3x − y = 3: (2,3) gives 8 and 3, both true → (2,3)"
+    },
+    {
+     "name": "Gap between parallel lines",
+     "how": "For ax + by + c1 = 0 and ax + by + c2 = 0, distance = |c1 − c2| ÷ √(a² + b²). Make a, b equal first",
+     "eg": "3x + 4y = 5 and 3x + 4y = 15: |15 − 5| ÷ 5 = 2 units"
+    },
+    {
+     "name": "Distance from origin = |c| ÷ √(a²+b²)",
+     "how": "Putting (0,0) in the formula leaves only c, so distance from origin = |c| ÷ √(a² + b²)",
+     "eg": "3x + 4y − 10 = 0: distance from origin = 10 ÷ 5 = 2 units"
+    }
+   ]
   }
  ]
 }
