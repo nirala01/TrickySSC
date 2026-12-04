@@ -21,7 +21,24 @@
     "Hexagon + its 3 long diagonals"
    ],
    "ans": 3,
-   "why": "Hexagon's 3 long diagonals make 6 equilateral triangles; others form only right or no triangles."
+   "why": "Hexagon's 3 long diagonals make 6 equilateral triangles; others form only right or no triangles.",
+   "tricks": [
+    {
+     "name": "Hunt X's rarest angle first",
+     "how": "Find X's rarest angle (like a 60° tip); scan options only for that angle and skip the rest.",
+     "eg": "X has a 60° tip; square with diagonals has only 45°, 90° → skip it"
+    },
+    {
+     "name": "Count X's lines, then trace",
+     "how": "Count X's lines and trace that many in the option, each in the same direction. A mismatch means reject.",
+     "eg": "X = Z of 3 lines with the slant going up right; option slants up left → reject"
+    },
+    {
+     "name": "No turning, no flipping",
+     "how": "Hold X exactly as drawn. A rotated or mirror copy in an option doesn't count, so check every slant's tilt.",
+     "eg": "X = L with its foot to the right; option has only a foot left L → not X"
+    }
+   ]
   },
   {
    "title": "Eliminating options with a missing edge",
@@ -39,7 +56,24 @@
     "Square + diagonals + rhombus"
    ],
    "ans": 1,
-   "why": "With one diagonal missing, an edge of X is absent, so reject; extra lines in others don't matter."
+   "why": "With one diagonal missing, an edge of X is absent, so reject; extra lines in others don't matter.",
+   "tricks": [
+    {
+     "name": "Make an edge checklist",
+     "how": "Count X's edges as outer sides + inner lines. Tick each one in the option; one unticked edge → reject.",
+     "eg": "X = square + 1 diagonal = 5 edges; option shows only 4 sides → reject"
+    },
+    {
+     "name": "Check inner lines first",
+     "how": "Outer sides appear almost everywhere. Check the diagonal or midline first; it eliminates options fastest.",
+     "eg": "X = triangle with median; 3 options lack the median → answer is the 4th"
+    },
+    {
+     "name": "Extra lines never reject",
+     "how": "Don't drop an option for having more lines. Ignore the extras mentally and check that X still fits.",
+     "eg": "X = rectangle; option has rectangle + both diagonals → contains X, keep it"
+    }
+   ]
   },
   {
    "title": "Figure completion: quarter-symmetry patterns",
@@ -57,7 +91,24 @@
     "Midpoint of right edge"
    ],
    "ans": 2,
-   "why": "Mirror across vertical line → top-right corner; then across horizontal line → bottom-right corner."
+   "why": "Mirror across vertical line → top-right corner; then across horizontal line → bottom-right corner.",
+   "tricks": [
+    {
+     "name": "Mirror the neighbour quarter",
+     "how": "Pick the quarter sharing an edge with the gap and flip it across that shared line to get the answer.",
+     "eg": "Bottom left arrow points down left → missing bottom right points down right"
+    },
+    {
+     "name": "Cross check with opposite quarter",
+     "how": "Turn the diagonally opposite quarter 180°. It must equal your answer; if not, recheck.",
+     "eg": "Top left arrow points up left; turned 180° → down right = bottom right answer"
+    },
+    {
+     "name": "Match shading and dots last",
+     "how": "Once the shape matches, compare shading and dot positions. Pick the option where these flip too.",
+     "eg": "Dot at top left corner of top left quarter → dot at bottom right of bottom right"
+    }
+   ]
   },
   {
    "title": "Pattern completion by rotation",
@@ -75,7 +126,24 @@
     "On horizontal centre line"
    ],
    "ans": 0,
-   "why": "A 90° clockwise turn moves the top edge to the right edge; a mirror would keep it on top."
+   "why": "A 90° clockwise turn moves the top edge to the right edge; a mirror would keep it on top.",
+   "tricks": [
+    {
+     "name": "Mirror fails? Test 90° turn",
+     "how": "If neighbours aren't mirror images, compare two of them to find the turn: 90° clockwise or anticlockwise.",
+     "eg": "Top left arrow up, top right arrow right → 90° clockwise each step"
+    },
+    {
+     "name": "Go round in order",
+     "how": "Move TL → TR → BR → BL and give each next quarter one more 90° turn in the direction you found.",
+     "eg": "Up → right → down, so the bottom left arrow points left"
+    },
+    {
+     "name": "Track one mark round the edges",
+     "how": "Follow a dot or shaded corner. A clockwise turn moves it top → right → bottom → left edge.",
+     "eg": "Dot on top edge, then right, then bottom → missing part has dot on left edge"
+    }
+   ]
   },
   {
    "title": "Forming a figure from given pieces",
@@ -93,7 +161,19 @@
     "Two 3 × 3 squares"
    ],
    "ans": 1,
-   "why": "Four 2 × 2 squares give area 16 and fit as a 2 by 2 grid; 1 × 8 strips are longer than 4."
+   "why": "Four 2 × 2 squares give area 16 and fit as a 2 by 2 grid; 1 × 8 strips are longer than 4.",
+   "tricks": [
+    {
+     "name": "Area check first",
+     "how": "Add the pieces' areas in unit squares. If the sum ≠ the final figure's area, reject that option at once.",
+     "eg": "Square 4 × 4 = 16; pieces 6 + 6 + 3 = 15 ≠ 16 → reject"
+    },
+    {
+     "name": "Place the biggest piece first",
+     "how": "Put the largest or oddest piece in a corner first. The other pieces must fill the gap left exactly.",
+     "eg": "6 × 4 rectangle: 4 × 4 square at left leaves a 2 × 4 gap → need a 2 × 4 piece"
+    }
+   ]
   }
  ]
 }
