@@ -1,0 +1,220 @@
+{
+ "chapter_id": "quant.time-work",
+ "chapter": "Time and Work",
+ "sub": "Maths",
+ "practice": "ssc-cgl-time-work-questions.html",
+ "notes": "time-work-notes.html",
+ "concepts": [
+  {
+   "title": "LCM Method: Total Work, Time and Efficiency",
+   "lines": [
+    "Take total work = LCM of the days each person needs to finish alone.",
+    "Efficiency (work per day) = Total work ÷ days taken alone.",
+    "Time together = Total work ÷ sum of efficiencies."
+   ],
+   "example": "A: 10 days, B: 15 days. Work = 30. A = 3/day, B = 2/day → 30 ÷ 5 = 6 days",
+   "q": "A, B and C can finish a work alone in 10, 12 and 15 days. In how many days can they finish it together?",
+   "opts": [
+    "5 days",
+    "3 days",
+    "4 days",
+    "6 days"
+   ],
+   "ans": 2,
+   "why": "LCM = 60. Efficiencies 6 + 5 + 4 = 15/day. Time = 60 ÷ 15 = 4 days"
+  },
+  {
+   "title": "Two People Together: ab/(a + b)",
+   "lines": [
+    "If A alone takes a days and B alone takes b days, together they take ab/(a + b) days.",
+    "Reason: one day's work = 1/a + 1/b = (a + b)/ab."
+   ],
+   "example": "A: 20 days, B: 30 days → 20×30/(20+30) = 600/50 = 12 days",
+   "q": "A can do a job in 12 days and B in 18 days. Working together, how many days will they take?",
+   "opts": [
+    "7.2 days",
+    "15 days",
+    "6 days",
+    "8 days"
+   ],
+   "ans": 0,
+   "why": "12×18/(12+18) = 216/30 = 7.2 days"
+  },
+  {
+   "title": "Together and One Alone: Finding the Other",
+   "lines": [
+    "If A + B take T days and A alone takes a days, B alone takes aT/(a − T) days.",
+    "Reason: B's 1 day work = 1/T − 1/a."
+   ],
+   "example": "A+B: 12 days, A: 20 days → B = 20×12/(20−12) = 240/8 = 30 days",
+   "q": "A and B together finish a work in 10 days. A alone can do it in 15 days. How long will B alone take?",
+   "opts": [
+    "25 days",
+    "20 days",
+    "5 days",
+    "30 days"
+   ],
+   "ans": 3,
+   "why": "B = 15×10/(15−10) = 150/5 = 30 days"
+  },
+  {
+   "title": "Three People in Pairs: A+B, B+C, C+A",
+   "lines": [
+    "Add the three pair rates: (A+B) + (B+C) + (C+A) = 2(A+B+C).",
+    "So A+B+C work per day = half the sum. Subtract a pair to get one person alone."
+   ],
+   "example": "A+B 12, B+C 15, C+A 20 days. LCM 60: 5+4+3 = 12 → A+B+C = 6/day → 10 days",
+   "q": "A+B can do a work in 10 days, B+C in 15 days and C+A in 12 days. How long will A, B and C together take?",
+   "opts": [
+    "6 days",
+    "8 days",
+    "4 days",
+    "10 days"
+   ],
+   "ans": 1,
+   "why": "LCM 60: 6+4+5 = 15 = 2(A+B+C). So A+B+C = 7.5/day → 60 ÷ 7.5 = 8 days"
+  },
+  {
+   "title": "Efficiency Ratio and Time Ratio",
+   "lines": [
+    "For the same work, efficiency and time are inversely proportional.",
+    "If efficiency ratio A:B = x:y, then time ratio A:B = y:x."
+   ],
+   "example": "A:B efficiency = 3:2 → time ratio = 2:3. If B takes 30 days, A takes 20 days",
+   "q": "A is thrice as efficient as B. Together they finish a work in 15 days. How long will B alone take?",
+   "opts": [
+    "45 days",
+    "20 days",
+    "60 days",
+    "80 days"
+   ],
+   "ans": 2,
+   "why": "Efficiencies 3 : 1. Work = (3+1)×15 = 60 units. B alone = 60 ÷ 1 = 60 days"
+  },
+  {
+   "title": "Work Left After Someone Leaves",
+   "lines": [
+    "Find work done together for the given days, using total work = LCM.",
+    "Remaining work = Total work − work done together.",
+    "Time for the rest = Remaining work ÷ efficiency of the one who stays."
+   ],
+   "example": "A 10, B 15 days. Work 30. Both work 3 days: 15 done. A finishes 15 ÷ 3 = 5 days",
+   "q": "A can do a work in 20 days, B in 30 days. They work together 6 days, then A leaves. How many more days will B take?",
+   "opts": [
+    "15 days",
+    "10 days",
+    "12 days",
+    "18 days"
+   ],
+   "ans": 0,
+   "why": "Work 60; A = 3, B = 2/day. 6 days: 30 done. Left 30 ÷ 2 = 15 days"
+  },
+  {
+   "title": "Working on Alternate Days",
+   "lines": [
+    "Treat 2 days as one cycle; work in a cycle = sum of both efficiencies.",
+    "Finish full cycles first, then check who works next for the remaining work.",
+    "Always note who starts: the answer can change if B starts first."
+   ],
+   "example": "A 10, B 15 days, A starts. Work 30, cycle = 5. 6 cycles = 12 days, work done",
+   "q": "A can do a work in 6 days and B in 9 days. They work on alternate days, A starting. In how many days is the work done?",
+   "opts": [
+    "7½ days",
+    "8 days",
+    "6 days",
+    "7 days"
+   ],
+   "ans": 3,
+   "why": "Work 18; A = 3, B = 2. 3 cycles (6 days) = 15. Day 7: A does last 3. Total 7 days"
+  },
+  {
+   "title": "Men, Days, Hours: M1D1H1/W1 = M2D2H2/W2",
+   "lines": [
+    "M = men, D = days, H = hours per day, W = work done. Use the same units on both sides.",
+    "More men → fewer days; more work → more men or days. Cross-multiply to solve."
+   ],
+   "example": "12 men finish a wall in 10 days; 20 men need 12×10/20 = 6 days for the same wall",
+   "q": "15 men working 8 hours a day finish a work in 12 days. In how many days will 20 men working 9 hours a day finish it?",
+   "opts": [
+    "9 days",
+    "8 days",
+    "10 days",
+    "6 days"
+   ],
+   "ans": 1,
+   "why": "15×12×8 = 20×D×9 → 1440 = 180D → D = 8 days"
+  },
+  {
+   "title": "Men, women and children together",
+   "lines": [
+    "Convert everyone to one common unit using efficiency, e.g. 1 man = 2 women.",
+    "Or find each person's 1-day work and add them to get the group's 1-day work.",
+    "Days needed = 1 ÷ (combined 1-day work), or total work ÷ combined efficiency."
+   ],
+   "example": "If 2 men = 3 women, then 4 men + 3 women = 6 women + 3 women = 9 women",
+   "q": "A man can finish a work in 12 days and a woman in 24 days. In how many days will 2 men and 4 women finish it?",
+   "opts": [
+    "4 days",
+    "6 days",
+    "3 days",
+    "2 days"
+   ],
+   "ans": 2,
+   "why": "2 men = 2/12 = 1/6, 4 women = 4/24 = 1/6; total 1/3 per day → 3 days"
+  },
+  {
+   "title": "Work and wages: sharing by work done",
+   "lines": [
+    "Wages are shared in the ratio of work done, not in the ratio of time taken.",
+    "If all work the same number of days, share ratio = efficiency ratio (inverse of time).",
+    "Anyone's share = (fraction of work he did) × total wage."
+   ],
+   "example": "A alone 10 days, B 15 days. Efficiency 3:2, so Rs 500 splits Rs 300 : Rs 200",
+   "q": "A can do a work in 12 days and B in 18 days. They finish it together and get Rs 1500. What is B's share?",
+   "opts": [
+    "Rs 600",
+    "Rs 900",
+    "Rs 750",
+    "Rs 500"
+   ],
+   "ans": 0,
+   "why": "Total 36 units; A = 3, B = 2 per day. B's share = 2/5 × 1500 = Rs 600"
+  },
+  {
+   "title": "Negative work: one builds, one destroys",
+   "lines": [
+    "The destroyer's work is subtracted: net 1-day work = builder's rate − destroyer's rate.",
+    "Same idea as pipes: net rate = filling rate − emptying rate.",
+    "Time taken = 1 ÷ net 1-day work (net rate must be positive)."
+   ],
+   "example": "Fill in 10 h, empty in 15 h: net = 1/10 − 1/15 = 1/30, so 30 hours",
+   "q": "A can build a wall in 8 days and B can destroy it in 12 days. Working together, in how many days is the wall built?",
+   "opts": [
+    "20 days",
+    "4.8 days",
+    "48 days",
+    "24 days"
+   ],
+   "ans": 3,
+   "why": "Net work per day = 1/8 − 1/12 = 3/24 − 2/24 = 1/24 → 24 days"
+  },
+  {
+   "title": "A is x% more efficient than B",
+   "lines": [
+    "If A is x% more efficient than B, efficiency A : B = (100 + x) : 100.",
+    "Time is the inverse: time A : B = 100 : (100 + x).",
+    "So A's time = B's time × 100/(100 + x)."
+   ],
+   "example": "A 25% more efficient: eff 5:4, time 4:5. If B takes 20 days, A takes 16 days",
+   "q": "A is 50% more efficient than B. B alone finishes a work in 30 days. How many days will A and B take together?",
+   "opts": [
+    "15 days",
+    "12 days",
+    "18 days",
+    "10 days"
+   ],
+   "ans": 1,
+   "why": "Eff A:B = 3:2. Work = 2 × 30 = 60 units; together 60 ÷ 5 = 12 days"
+  }
+ ]
+}
