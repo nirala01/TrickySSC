@@ -574,10 +574,11 @@ class Billing with WidgetsBindingObserver {
     try {
       await _attemptFor(productId, fresh: true); // TSSC-PAYTRACK-V1: a new tracker record for this tap
       final d = (await playProducts({productId}))[productId];
-      track('opened', productId, via: via, detail: 'Tapped Buy: ${passName(productId)}${d != null ? ' at ${d.price}' : ''}${via.isNotEmpty ? ' (from $via)' : ''}.');
+      final tapped = track('opened', productId, via: via, detail: 'Tapped Buy: ${passName(productId)}${d != null ? ' at ${d.price}' : ''}${via.isNotEmpty ? ' (from $via)' : ''}.');
       if (d == null) {
-        track('not-on-sale', productId, detail: 'Google Play did not list this pass (not on sale / Play unavailable on the phone).');
-        _tell(productId, 'This pass is not on sale in the app yet. Please try again after the next update.');
+        await tapped;
+        track('not-on-sale', productId, detail: 'Google Play did not list this pass for this Play account (not available in its country, product inactive, or Play not working on the phone).');
+        _tell(productId, 'Google Play could not load this pass right now. Please check your internet and try again in a few minutes.');
         return;
       }
       await _launch(d);

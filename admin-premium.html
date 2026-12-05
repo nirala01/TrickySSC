@@ -1982,7 +1982,7 @@ async function ptLoad() {
 
 /* status shown + what to do now + ready reply */
 function ptDerive(r) {
-  r.events = (r.events || []).slice().sort((a, b) => (a.phoneAt || a.at) - (b.phoneAt || b.at));
+  r.events = (r.events || []).map((e, i) => ({ ...e, _i: i })).sort((a, b) => ((a.phoneAt || a.at) - (b.phoneAt || b.at)) || (a._i - b._i));
   r.name = r.name || '';
   r.mobile = r.mobile || r.loginPhone || '';
   r.email = r.email || r.loginEmail || '';
@@ -1993,7 +1993,8 @@ function ptDerive(r) {
   if ((st === 'started' || st === 'at-google' || st === 'razorpay') && age > 30 * 60000) k = 'left';
   if (st === 'paid-not-opened' && steps.includes('server-other-login')) k = 'other-login';
   r.k = k;
-  r.att = ['paid-not-opened', 'other-login', 'refunded'].includes(k) || (k === 'pending' && age > 60 * 60000) || (k === 'checking');
+  r.review = isGoogleReview(r.loginEmail || r.email, {}) || /^[a-z]{6,}\.\d{5}@gmail\.com$/.test(String(r.loginEmail || r.email || '').toLowerCase());
+  r.att = !r.review && (['paid-not-opened', 'other-login', 'refunded'].includes(k) || (k === 'pending' && age > 60 * 60000) || (k === 'checking'));
   return r;
 }
 /* the same pass paid twice by the same student within 3 days */
@@ -2012,6 +2013,7 @@ const PT_CHIP = {
   left: ['… Left without a result', 's-grey'], started: ['… Started', 's-blue'], 'at-google': ['… At Google Play', 's-blue'], razorpay: ['… At Razorpay', 's-blue'],
 };
 function ptNow(r) {
+  if (r.review) return ['Google Play review account (Google checking the app) — not a student. No reply needed; just make sure every pass loads in Play for them.', ''];
   const n = (r.name || '').split(' ')[0] || 'there', pass = r.label || 'your pass', ord = r.orderId ? ` (Google order ${r.orderId})` : '';
   const T = {
     paid: ['Nothing to do — paid and the pass is open.',
@@ -2077,6 +2079,7 @@ function ptCard(r) {
       <div><span class="nm">${esc(r.name || r.email || r.mobile || r.uid || 'Unknown')}</span>
         ${google ? '<span class="pill p-google">Google</span>' : r.loginMethod === 'mobile' ? '<span class="pill p-phone">Mobile</span>' : ''}
         ${r.test ? '<span class="pill p-test">test card</span>' : ''}
+        ${r.review ? '<span class="pill p-test">Google review</span>' : ''}
         <div class="em">${esc(r.label || r.productId || '')}${r.priceText || r.price ? ' · ' + esc(r.priceText || ('₹' + r.price)) : ''}${r.gateway === 'razorpay' ? ' · Razorpay' : ''}</div></div>
       <div style="text-align:right"><span class="pill ${cls}">${chip}</span><div class="em" style="margin-top:.2rem">${r.lastAt ? esc(ptAgo(r.lastAt)) : ''}</div></div>
     </div>
