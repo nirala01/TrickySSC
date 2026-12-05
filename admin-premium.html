@@ -152,7 +152,7 @@ letter-spacing:.04em;color:#94A3B8;}}
   <div class="cards" id="stats"></div>
 
   <!-- TSSC-PAYTRACK-V1 — every step of every payment made in the Android app -->
-  <div class="card" id="ptCard">
+  <div class="card" id="ptCard" style="display:none"><!-- hidden for now (2026-12-05): set PT_SHOW = true in the script to show it again -->
     <div style="display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
       <div>
         <h1 style="font-size:1.15rem;">📲 App payments tracker</h1>
@@ -421,7 +421,7 @@ onAuthStateChanged(auth, async user => {
   await loadCatalog();                             /* TSSC-ADMINGRANT-V1 */
   sentStart(user.uid);                             /* TSSC-AUTOMAIL-V2: Mailed marks from the admin account */
   await load(false);
-  ptLoad();                                        /* TSSC-PAYTRACK-V1 */
+  if (PT_SHOW) ptLoad();                           /* TSSC-PAYTRACK-V1 */
 });
 
 /* ------------------------------------------------------------------ data */
@@ -1944,6 +1944,8 @@ $('csv').onclick = () => {
    status, and events [{ at, phoneAt, where, step, detail }]. */
 const PLAY_API = 'https://trickyssc-play.nirala01.workers.dev';
 let PT = [];
+const PT_SHOW = false;   /* the tracker card is hidden while nothing is sold in the app; true shows it again */
+if (PT_SHOW) document.getElementById('ptCard').style.display = '';
 const PT_OPEN = new Set();
 const PT_STEP = {
   opened: 'Tapped Buy', 'not-on-sale': 'Pass not on sale in Play', 'play-open': 'Google Play sheet opened', 'play-open-failed': 'Google Play sheet did not open',
@@ -2131,7 +2133,7 @@ $('ptLoad').onclick = ptLoad;
 $('ptDays').onchange = ptLoad;
 $('ptQ').oninput = ptRender;
 $('ptF').onchange = ptRender;
-setInterval(() => { if (document.visibilityState === 'visible' && auth.currentUser && PT_OPEN.size < 1) ptLoad(); }, 120000);
+setInterval(() => { if (PT_SHOW && document.visibilityState === 'visible' && auth.currentUser && PT_OPEN.size < 1) ptLoad(); }, 120000);
 </script>
 </body>
 </html>
