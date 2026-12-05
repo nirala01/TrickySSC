@@ -347,6 +347,11 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
   bool _enLoading = false;
   bool _noTwin = false; // TSSC-EXAMUI-V1: this English test has no Hindi version — the button is hidden
   final _scroll = ScrollController();
+  // TSSC-FITQ-V1: plain questions whose last 1–2 options fall below the screen are shrunk to fit.
+  final _listKey = GlobalKey();
+  final _optKeys = <String, GlobalKey>{};
+  double _fit = 1;
+  String _fitFor = '';
 
   Paper get p => widget.paper;
   Unit get unit => p.units[pr.unit];
@@ -1037,10 +1042,8 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
               : Column(children: [
                   if (p.sections.length > 1) _sectionStrip(),
                   Expanded(
-                    child: ListView(
-                      controller: _scroll,
-                      padding: const EdgeInsets.fromLTRB(14, 10, 14, 16),
-                      children: [
+                    child: _fitWrap(
+                        shown,
                         Container(
                           padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
                           decoration: softCard(radius: 24, glow: exam.c1),
@@ -1099,9 +1102,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                               Expanded(child: ReportLink('Report a problem', () => showReport(context, exam: widget.exam, paper: p, index: pr.current, target: 'question'))),
                             ]),
                           ]),
-                        ),
-                      ],
-                    ),
+                        )),
                   ),
                   Container(
                     decoration: BoxDecoration(
@@ -1302,6 +1303,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
     final txt = stripFigRef(shown.option(k));
     final img = _img(k, shown);
     return Padding(
+      key: _optKeys.putIfAbsent(k, () => GlobalKey()),
       padding: const EdgeInsets.only(bottom: 10),
       child: Material(
         color: Colors.transparent,
@@ -1335,6 +1337,65 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
         ),
       ),
     );
+  }
+
+  // TSSC-FITQ-V1 ─ fit plain questions to the screen
+  static final _longRx = RegExp(r'passage|cloze|comprehension|blank\s*(?:no\.?|number)?\s*\(?\d|गद्यांश|पद्यांश|अनुच्छेद', caseSensitive: false);
+
+  bool _plainQ(Question shown) {
+    if (shown.imageUrl.isNotEmpty || q.imageUrl.isNotEmpty) return false;
+    if (q.keys.any((k) => _img(k, shown).isNotEmpty)) return false;
+    final t = shown.text;
+    if (t.contains('<img') || t.contains('<table')) return false;
+    final plain = t.replaceAll(RegExp(r'<[^>]*>'), ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
+    if (plain.length > 700 || _longRx.hasMatch(plain)) return false;
+    return true;
+  }
+
+  Widget _fitWrap(Question shown, Widget card) {
+    final size = MediaQuery.sizeOf(context);
+    final key = '${pr.current}|$_showEn|$_locked|${size.width.round()}x${size.height.round()}|${_en != null}';
+    final plain = _plainQ(shown);
+    if (key != _fitFor) {
+      _fit = 1;
+      _fitFor = key;
+      if (plain) WidgetsBinding.instance.addPostFrameCallback((_) => _measureFit(key));
+    }
+    const pad = EdgeInsets.fromLTRB(14, 10, 14, 16);
+    if (plain && _fit < 1) {
+      return LayoutBuilder(builder: (context, bc) {
+        final w = bc.maxWidth;
+        return SizedBox.expand(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.topCenter,
+            child: SizedBox(width: w / _fit, child: Padding(padding: pad, child: card)),
+          ),
+        );
+      });
+    }
+    return ListView(key: _listKey, controller: _scroll, padding: pad, children: [card]);
+  }
+
+  void _measureFit(String key) {
+    if (!mounted || key != _fitFor || _fit != 1 || !_scroll.hasClients) return;
+    final pos = _scroll.position;
+    final view = pos.viewportDimension;
+    final extra = pos.maxScrollExtent;
+    if (extra <= 0.5 || view <= 0) return;
+    final ks = q.keys;
+    if (ks.length >= 3) {
+      // Fit only when everything up to the third-last option is already on screen,
+      // i.e. just the last one or two options are partly or fully hidden.
+      final listBox = _listKey.currentContext?.findRenderObject() as RenderBox?;
+      final optBox = _optKeys[ks[ks.length - 3]]?.currentContext?.findRenderObject() as RenderBox?;
+      if (listBox == null || optBox == null || !listBox.hasSize || !optBox.hasSize) return;
+      final bottom = optBox.localToGlobal(Offset(0, optBox.size.height)).dy - listBox.localToGlobal(Offset.zero).dy + pos.pixels;
+      if (bottom > view + 1) return;
+    }
+    final f = view / (view + extra);
+    if (f < 0.68) return; // too much to shrink — keep normal scrolling
+    setState(() => _fit = f);
   }
 
   Widget _letter(String k, bool sel, [Color? lock]) {
