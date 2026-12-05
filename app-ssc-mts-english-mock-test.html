@@ -3103,7 +3103,7 @@ async function openBuy(card) {
   const sel = document.getElementById('mbpCourse');
   sel.innerHTML = all.map(c =>
     '<option value="' + c.id + '">' + c.label + ' — ₹' + c.price +
-    (c.grants.length > 1 ? ' (' + c.grants.length + ' modules)' : '') + '</option>').join('');
+    ((c.grants.length > 1 && c.grants.indexOf('all-mocks') === -1) ? ' (' + c.grants.length + ' modules)' : '') + '</option>').join('');
   sel.value = lead.id;
   paintUpsell(upsell, lead, cat, upgraded);
 

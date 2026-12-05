@@ -109,6 +109,13 @@
       p.mrp = p.mrp ? Number(p.mrp) : null;
       p.durationDays = Number(p.durationDays) || 365;
       p.order = (p.order == null ? i + 1 : Number(p.order));
+      /* TSSC-ALLLABEL-V1 (2026-12-05) - the full pass says plainly what it unlocks, on every page:
+         the stored label listed only some courses ("CGL, CHSL, GD, MTS, NTPC + upcoming") and students
+         asked whether the others were included. Display only - ids, keys and prices are untouched. */
+      if (p.grants.indexOf('all-mocks') !== -1 && !isUpgrade(p)) {
+        var nm = String(p.label || '').split(/\s+[\u2014\u2013-]\s+/)[0] || 'All Mocks Pass';
+        p.label = nm + ' \u2014 unlocks all SSC & Railway mocks available';
+      }
       return p;
     });
     return cat;
