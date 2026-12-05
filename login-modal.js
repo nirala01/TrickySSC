@@ -637,3 +637,115 @@ function markAuth(user){
 onAuthStateChanged(auth, markAuth);
 
 window.tsscLogin = { open, require, close: () => close(false), user: () => auth.currentUser, logout, auth };
+
+/* ============================================================================
+   TSSC-INAPP-V1 (2026-12-05) — payment inside Telegram / Instagram / Facebook
+   in-app browsers. Their built-in browsers often cannot hand off to the UPI
+   app (PhonePe, GPay…), so Razorpay's window closes again and again and the
+   student sees "processing" forever (a student made 11 tries this way).
+   Every page that sells loads this file, so the guard lives here: when
+   Razorpay's window is about to open inside such a browser, we first offer
+   "Open in Chrome", with "Pay here anyway" still available. The TrickySSC
+   app's own WebView is NOT matched (its user agent has none of these names).
+   ========================================================================== */
+(function () {
+  const ua = navigator.userAgent || '';
+  function inAppName() {
+    if (window.TelegramWebviewProxy || window.TelegramWebview || /Telegram/i.test(ua)) return 'Telegram';
+    if (/Instagram/i.test(ua)) return 'Instagram';
+    if (/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua)) return 'Facebook';
+    if (/WhatsApp/i.test(ua)) return 'WhatsApp';
+    if (/\bLine\//i.test(ua)) return 'Line';
+    if (/Snapchat/i.test(ua)) return 'Snapchat';
+    return '';
+  }
+  const app = inAppName();
+  window.tsscInAppBrowser = app;
+  if (!app) return;
+
+  const isAndroid = /Android/i.test(ua);
+  const isIOS = /iPhone|iPad|iPod/i.test(ua);
+  let skip = false;                       // "Pay here anyway" chosen once
+
+  function chromeUrl() {
+    const u = location.href.replace(/^https?:\/\//, '');
+    return 'intent://' + u + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' +
+      encodeURIComponent(location.href) + ';end';
+  }
+
+  function showGuard(opts, realOpen) {
+    let box = document.getElementById('tsscInappBox');
+    if (box) box.remove();
+    box = document.createElement('div');
+    box.id = 'tsscInappBox';
+    box.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+    const howTo = isIOS
+      ? 'Tap <b>⋯</b> or the share icon, then <b>Open in Safari</b>.'
+      : 'Tap <b>⋮</b> (top right), then <b>Open in browser</b> / <b>Open in Chrome</b>.';
+    box.innerHTML =
+      '<div style="background:#fff;color:#1a1a1a;max-width:380px;width:100%;border-radius:16px;padding:20px 18px;box-shadow:0 10px 40px rgba(0,0,0,.3)">' +
+        '<div style="font-size:34px;line-height:1;margin-bottom:8px">⚠️</div>' +
+        '<div style="font-weight:700;font-size:18px;margin-bottom:6px">Open in ' + (isIOS ? 'Safari' : 'Chrome') + ' to pay</div>' +
+        '<div style="font-size:14px;line-height:1.5;color:#444;margin-bottom:6px">You are inside <b>' + app + '</b>’s browser. UPI apps (PhonePe, GPay, Paytm) often do not open from here, so the payment gets stuck.</div>' +
+        '<div style="font-size:14px;line-height:1.5;color:#444;margin-bottom:6px">' + app + ' ke browser me UPI payment atak jata hai — please ' + (isIOS ? 'Safari' : 'Chrome') + ' me kholo. No money has been taken.</div>' +
+        '<div style="font-size:13px;line-height:1.5;color:#666;margin-bottom:14px">' + howTo + ' Then sign in with the same number/Google account and buy again.</div>' +
+        (isAndroid ? '<button type="button" data-k="chrome" style="display:block;width:100%;padding:13px;border:0;border-radius:10px;background:#FF6B00;color:#fff;font-weight:700;font-size:15px;margin-bottom:8px">Open in Chrome</button>' : '') +
+        '<button type="button" data-k="copy" style="display:block;width:100%;padding:12px;border:1px solid #FF6B00;border-radius:10px;background:#fff;color:#FF6B00;font-weight:700;font-size:14px;margin-bottom:8px">Copy page link</button>' +
+        '<button type="button" data-k="here" style="display:block;width:100%;padding:10px;border:0;background:none;color:#777;font-size:13px;text-decoration:underline">Pay here anyway</button>' +
+        '<button type="button" data-k="close" style="display:block;width:100%;padding:8px;border:0;background:none;color:#999;font-size:13px">Cancel</button>' +
+      '</div>';
+    document.body.appendChild(box);
+
+    function dismiss(note) {
+      box.remove();
+      try { opts && opts.modal && typeof opts.modal.ondismiss === 'function' && opts.modal.ondismiss(); } catch (_) {}
+      try { window.tsscRecordFailure && window.tsscRecordFailure('inapp', note); } catch (_) {}
+    }
+    box.addEventListener('click', function (e) {
+      const k = e.target && e.target.getAttribute && e.target.getAttribute('data-k');
+      if (!k) return;
+      if (k === 'chrome') {
+        dismiss('In ' + app + ' browser — sent to Chrome');
+        location.href = chromeUrl();
+      } else if (k === 'copy') {
+        const done = function () { e.target.textContent = 'Link copied ✓ — paste it in ' + (isIOS ? 'Safari' : 'Chrome'); };
+        try {
+          navigator.clipboard.writeText(location.href).then(done, function () { prompt('Copy this link:', location.href); });
+        } catch (_) { prompt('Copy this link:', location.href); }
+      } else if (k === 'here') {
+        skip = true;
+        box.remove();
+        realOpen();
+      } else if (k === 'close') {
+        dismiss('In ' + app + ' browser — cancelled at Open-in-Chrome notice');
+      }
+    });
+  }
+
+  function wrap(R) {
+    if (!R || R.__tsscInapp) return R;
+    function W(opts) {
+      const inst = new R(opts);
+      const realOpen = inst.open.bind(inst);
+      inst.open = function () {
+        if (skip) return realOpen();
+        showGuard(opts, realOpen);
+        return inst;
+      };
+      return inst;
+    }
+    try { Object.setPrototypeOf(W, R); } catch (_) {}
+    W.prototype = R.prototype;
+    W.__tsscInapp = true;
+    return W;
+  }
+
+  let current = wrap(window.Razorpay);
+  try {
+    Object.defineProperty(window, 'Razorpay', {
+      configurable: true,
+      get: function () { return current; },
+      set: function (v) { current = wrap(v); }
+    });
+  } catch (_) {}
+})();
