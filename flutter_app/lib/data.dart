@@ -391,6 +391,12 @@ Map<String, Map<String, String>> examGroups = const {};
 /// TSSC-UCB-V1: catalog.json "payments" ({"ucb": true} = Razorpay next to Google Play in the app; "ucbTesters": [emails]).
 Map<String, dynamic> payments = const {};
 
+/// TSSC-WEBONLY-V1 (2026-12-05): catalog.json "purchaseMode". "play" = passes are sold inside the app (Plans tab,
+/// offers, prices, Google Play billing). Anything else ("web", or the key missing) = nothing is sold or priced in
+/// the app: no Plans tab, no offers, no prices, no buy buttons, and no word about where to buy; a locked mock shows
+/// a plain "locked" note. Changed from catalog.json, so no app update is needed to switch.
+bool sellInApp = false;
+
 /// Goes up each time [exams] is replaced, so open screens can rebuild.
 final ValueNotifier<int> catalogVersion = ValueNotifier(0);
 
@@ -443,6 +449,7 @@ class Catalog {
       }
       examGroups = g;
       payments = j['payments'] is Map ? Map<String, dynamic>.from(j['payments'] as Map) : const {};
+      sellInApp = j['purchaseMode'] == 'play'; // TSSC-WEBONLY-V1
       aicApplyCatalog(j); // All India Challenge series ("aic", "aicChsl"): on / off, first day, last round
       _v = v;
       exams = list;

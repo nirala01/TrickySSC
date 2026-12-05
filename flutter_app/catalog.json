@@ -1,11 +1,13 @@
 {
-  "v": 14,
+  "v": 15,
   "note": "The courses of the TrickySSC app. The app reads this file when it opens (trickyssc.com/flutter_app/catalog.json), so a course added here appears without an app update. Raise v with every change. The trickyssc-play Worker reads the same file.",
   "aic": {"on": true, "first": "2026-11-29T09:00:00+05:30", "lastRound": 8, "note": "SSC CGL Tier-2 All India Challenge Mock: on = show it; first = round 1 (Sunday 9 am IST), then every 7 days; lastRound 8 = Sun 17 Jan 2027 (0 = no end)."},
   "aicChsl": {"on": true, "first": "2026-11-28T09:00:00+05:30", "lastRound": 5, "note": "SSC CHSL Tier 1 All India Challenge Mock: every Saturday 9 am IST from first; lastRound 5 = 26 Dec 2026."},
   "mockYearsNote": "TSSC-MOCKYEARS-V2 - year tabs on the mock lists (app and website). Each exam: mockYears = [{y, from}] oldest first; from = first STORED mock number of that year's series (tier1 / tier2 / paper2 / paper3 give a different first number for that list). Every year is shown from Mock 1: with {\"y\": \"2028\", \"from\": 61} stored mock 61 (ssc-gd_tier1_mock61) is Mock 1 of 2028, and its first mocks are the free ones. The earlier mocks stay under their own year.",
   "openNote": "TSSC-OPENCAT-V1 (app 2.0.162+) - a course with its own pattern needs no app update. Per exam: papers = its own papers (tag, name, sub, qs, min, pos, neg, free, timing single|parts|sections, parts [{name, match, from, to, min, pos, neg}]); group = the card it sits behind on the course list; hide = Home cards it does not have (pyq, chapters, chapterPyq, subjects, ca). Top level: groups = each group card's words. Full guide: flutter_app/CATALOG.md. Give such a course minApp 2.0.162.",
   "groups": {"rrb": {"name": "RRB", "sub": "Railway", "title": "RRB exams"}},
+  "purchaseMode": "web",
+  "purchaseModeNote": "TSSC-WEBONLY-V1 (app 2.0.189+) - \"web\" = nothing is sold, priced or offered inside the app (no Plans tab, no offers, locked mocks say Locked); passes are bought on trickyssc.com and open in the app with the same login. \"play\" = passes are sold inside the app again (Plans tab, offers, Google Play billing). No app update needed to switch; raise v.",
   "payments": {"ucb": false, "ucbTesters": [], "note": "TSSC-UCB-V1 (app builds from 4 Dec 2026) - Razorpay inside the app next to Google Play (Google Play user choice billing, India). Turn on only after Google approves the enrolment: ucbTesters = emails that get it first (for testing), ucb = true for everyone. Sales are reported to Google by the trickyssc-play Worker every 15 minutes."},
   "exams": [
     {

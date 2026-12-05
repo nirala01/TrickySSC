@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'icons3d.dart';
 import 'soft.dart';
+import '../data.dart' show sellInApp;
 
 class SoftTag extends StatelessWidget {
   final String text;
@@ -371,7 +372,10 @@ class TestRow extends StatelessWidget {
             height: 38,
             alignment: Alignment.center,
             decoration: const BoxDecoration(),
-            child: const SoftPill('Unlock', colors: [Color(0xFF9F67F5), Color(0xFF6D28D9)], lead: Icons.workspace_premium_rounded),
+            // TSSC-WEBONLY-V1: "Locked" (no call to buy) while nothing is sold in the app
+            child: sellInApp
+                ? const SoftPill('Unlock', colors: [Color(0xFF9F67F5), Color(0xFF6D28D9)], lead: Icons.workspace_premium_rounded)
+                : const SoftPill('Locked', colors: [Color(0xFF94A3B8), Color(0xFF64748B)], lead: Icons.lock_outline_rounded),
           );
         default:
           final prog = state == RowState.progress;

@@ -209,7 +209,9 @@ class _AppShellState extends State<AppShell> {
     final upd = await AppUpdater.check().timeout(const Duration(seconds: 6), onTimeout: () => false);
     if (upd && mounted) await showUpdatePopup(context);
     if (!mounted) return;
-    if (owned.isEmpty) {
+    if (!sellInApp) {
+      // TSSC-WEBONLY-V1: nothing is sold in the app, so no pass offer on entering
+    } else if (owned.isEmpty) {
       await Billing.I.showFullAccessPopup(context, onExplore: () {
         if (mounted) setState(() => _tab = 1);
       });
@@ -227,7 +229,56 @@ class _AppShellState extends State<AppShell> {
       _say('Available by ${widget.exam.holdDay}. Your ${widget.exam.name} pass opens these mocks on ${widget.exam.holdDay}.');
       return;
     }
+    if (!sellInApp) return _showLocked(); // TSSC-WEBONLY-V1
     Billing.I.showBuySheet(context, widget.exam);
+  }
+
+  /// TSSC-WEBONLY-V1: a locked mock while nothing is sold in the app. It only says the mock is locked and lets a
+  /// student who already has access re-check it; no price, no link and no word about buying.
+  void _showLocked() {
+    final exam = widget.exam;
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
+      builder: (c) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(22, 20, 22, 18),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              const Icon(Icons.lock_outline_rounded, size: 26, color: Color(0xFF475569)),
+              const SizedBox(width: 10),
+              Expanded(child: Text('This mock is locked', style: baloo(21, color: exam.ink))),
+            ]),
+            const SizedBox(height: 10),
+            Text('Your account does not have access to it yet. Mocks 1 to ${exam.free} of ${exam.name} are open for everyone.',
+                style: const TextStyle(fontSize: 15, height: 1.45, color: Color(0xFF334155))),
+            const SizedBox(height: 8),
+            const Text('Already have access? Make sure you are signed in with the same account, then tap Refresh access.',
+                style: TextStyle(fontSize: 14, height: 1.45, color: Color(0xFF64748B))),
+            const SizedBox(height: 16),
+            Row(children: [
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () async {
+                    Navigator.of(c).pop();
+                    final o = await loadOwnedOrNull(widget.user.uid);
+                    if (!mounted) return;
+                    if (o != null) setState(() => _owned = o);
+                    _say(o == null
+                        ? 'Could not check right now. Please check your internet and try again.'
+                        : (o.contains(exam.pass) ? 'Access found. Your ${exam.name} mocks are open.' : 'No access to these mocks on this account yet.'));
+                  },
+                  child: const Text('Refresh access'),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(child: FilledButton(onPressed: () => Navigator.of(c).pop(), child: const Text('OK'))),
+            ]),
+          ]),
+        ),
+      ),
+    );
   }
 
   void _say(String t) {
@@ -437,7 +488,7 @@ class _AppShellState extends State<AppShell> {
           ),
         ),
         actions: [
-          if (_tab != 1)
+          if (_tab != 1 && sellInApp) // TSSC-WEBONLY-V1: no Plans while nothing is sold in the app
             Padding(
               padding: const EdgeInsets.only(right: 6),
               child: Center(
@@ -470,13 +521,13 @@ class _AppShellState extends State<AppShell> {
         ],
       ),
       body: IndexedStack(
-        index: _tab,
+        index: (!sellInApp && _tab == 1) ? 0 : _tab, // TSSC-WEBONLY-V1: the Plans tab is not shown
         children: [
           _HomeTab(
             user: widget.user,
             exam: exam,
             hasPass: _hasPass,
-            price: _owned.isNotEmpty ? null : _price, // paid students see only the Full Access upgrade
+            price: (_owned.isNotEmpty || !sellInApp) ? null : _price, // paid students see only the Full Access upgrade; web-only: no prices
             mocks: mocks,
             loaded: _mocks != null,
             attempted: _attempted,
@@ -536,7 +587,7 @@ class _AppShellState extends State<AppShell> {
             mocks: _mocks,
             failed: _mocksFailed,
             hasPass: _hasPass,
-            price: _owned.isNotEmpty ? null : _price, // paid students see only the Full Access upgrade
+            price: (_owned.isNotEmpty || !sellInApp) ? null : _price, // paid students see only the Full Access upgrade; web-only: no prices
             tier: _tier,
             year: _mockYear,
             onYear: (y) => setState(() => _mockYear = y),
@@ -568,11 +619,12 @@ class _AppShellState extends State<AppShell> {
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.white,
         indicatorColor: Color.lerp(Colors.white, exam.c1, 0.16),
-        selectedIndex: _tab,
-        onDestinationSelected: (i) => setState(() => _tab = i),
+        // TSSC-WEBONLY-V1: without the Plans tab the bar has one place less; _tab keeps its usual numbers
+        selectedIndex: sellInApp ? _tab : (_tab <= 1 ? 0 : _tab - 1),
+        onDestinationSelected: (i) => setState(() => _tab = sellInApp ? i : (i == 0 ? 0 : i + 1)),
         destinations: [
           const NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-          const NavigationDestination(icon: Icon(Icons.workspace_premium_outlined), selectedIcon: Icon(Icons.workspace_premium), label: 'Plans'),
+          if (sellInApp) const NavigationDestination(icon: Icon(Icons.workspace_premium_outlined), selectedIcon: Icon(Icons.workspace_premium), label: 'Plans'),
           const NavigationDestination(icon: Icon(Icons.track_changes_outlined), selectedIcon: Icon(Icons.track_changes), label: 'Mocks'),
           const NavigationDestination(icon: Icon(Icons.insights_outlined), selectedIcon: Icon(Icons.insights), label: 'Dashboard'),
           const NavigationDestination(icon: Icon(Icons.description_outlined), selectedIcon: Icon(Icons.description), label: 'PYQs'),
@@ -731,7 +783,7 @@ class _HomeTab extends StatelessWidget {
     final hasAic = (exam.id == 'ssc-cgl' && aicCgl.on) || (exam.id == 'ssc-chsl' && aicChsl.on);
     String num(int v) => loaded ? '$v' : '–';
     // "View details" on each card: what is inside, in plain words
-    final passLine = hasPass ? 'Your pass is active, so every one of them is open for you.' : 'Mocks 1 to ${exam.free} are free. The ${exam.name} pass opens all of them for 1 year.';
+    final passLine = hasPass ? 'Your pass is active, so every one of them is open for you.' : (sellInApp ? 'Mocks 1 to ${exam.free} are free. The ${exam.name} pass opens all of them for 1 year.' : 'Mocks 1 to ${exam.free} are free for everyone.');
     final subj = subjectChoices(exam).map((x) => x.$2).join(', ');
     // TSSC-LISTUI-V2: the exact number of mocks in each part, counted from the live list
     int tc(int t) => mocks.where((m) => m.tier == t).length;
@@ -781,7 +833,7 @@ class _HomeTab extends StatelessWidget {
       if (subj.isNotEmpty) 'Sections: $subj.',
       'Good for daily practice when you do not have time for a full mock.',
       'Your score is saved separately from the full mock.',
-      hasPass ? 'Your pass is active, so every section of every mock is open.' : 'Free for Mocks 1 to ${exam.free}; the pass opens the rest.',
+      hasPass ? 'Your pass is active, so every section of every mock is open.' : (sellInApp ? 'Free for Mocks 1 to ${exam.free}; the pass opens the rest.' : 'Free for Mocks 1 to ${exam.free}.'),
     ];
     final dCa = [
       'Daily current affairs, updated every day.',
@@ -816,6 +868,7 @@ class _HomeTab extends StatelessWidget {
       final scroll = bc.maxHeight < 354 + rows.length * 112;
       final top = <Widget>[
           const UpdateStrip(),
+          if (sellInApp || hasPass) // TSSC-WEBONLY-V1: no "Unlock" card while nothing is sold in the app
           _PassCard(
             exam: exam,
             hasPass: hasPass,
@@ -1110,7 +1163,7 @@ class _MocksTab extends StatelessWidget {
     for (final m in list) {
       if (!offered && !isOpen(m)) {
         offered = true;
-        rows.add(Padding(
+        if (sellInApp) rows.add(Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: _PassCard(
             exam: exam,
@@ -1438,8 +1491,11 @@ void _showHelp(BuildContext context, Exam exam) {
               label: const Text('Update the app'),
             ),
           ),
-          qa('I bought a pass on the website. Will it work here?', 'Yes. Sign in with the same Google account or phone number you used on trickyssc.com and your pass opens here too.'),
-          // TSSC-PAYFAQ-V1 (2026-12-02): Google Play payment FAQs
+          qa(sellInApp ? 'I bought a pass on the website. Will it work here?' : 'I already have a pass. Will it open here?',
+              sellInApp ? 'Yes. Sign in with the same Google account or phone number you used on trickyssc.com and your pass opens here too.'
+                  : 'Yes. Sign in with the same Google account or phone number as your pass and it opens here too.'),
+          // TSSC-PAYFAQ-V1 (2026-12-02): Google Play payment FAQs (TSSC-WEBONLY-V1: only while passes are sold in the app)
+          if (sellInApp) ...[
           const SizedBox(height: 6),
           Text('Payments (Google Play)', style: baloo(18, color: exam.ink)),
           const SizedBox(height: 8),
@@ -1497,6 +1553,7 @@ void _showHelp(BuildContext context, Exam exam) {
             'Write to contact@trickyssc.com with your GPA order number and the Gmail you paid from. We reply within 24 hours.',
           ),
           const SizedBox(height: 6),
+          ],
           qa('Still need help?', 'Write to contact@trickyssc.com. We reply within 24 hours. For a problem inside the app, use Report an issue on this screen.'),
         ]),
       ),

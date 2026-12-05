@@ -163,7 +163,7 @@ Future<void> showRatePopup(BuildContext context, {required Exam exam, required P
     rated = (await FirebaseFirestore.instance.collection('mock_ratings').doc(id).get()).exists;
   } catch (_) {}
   String? price;
-  if (!_offerShown) {
+  if (!_offerShown && sellInApp) { // TSSC-WEBONLY-V1: no pass offer while nothing is sold in the app
     final owned = await loadOwnedOrNull(u.uid);
     if (owned != null && owned.isEmpty) {
       try {
