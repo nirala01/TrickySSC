@@ -536,10 +536,29 @@ final Set<String> heldOwned = <String>{};
 /// The mock series this account owns (entitlement keys). Empty when nothing is owned or it cannot be read.
 /// Null when the entitlements could not be read (offline), so nothing is assumed about the student.
 Future<Set<String>?> loadOwnedOrNull(String uid) async {
-  final out = <String>{};
   try {
     final snap = await FirebaseFirestore.instance.collection('entitlements').doc(uid).get();
-    final d = snap.data() ?? <String, dynamic>{};
+    return ownedOf(snap.data());
+  } catch (_) {
+    return null;
+  }
+}
+
+/// TSSC-LIVEPASS-V1: the passes as they change, read live from the same record (entitlements/{uid}). A pass bought
+/// on the website, opened from the admin page or taken back shows in the app within a second or two.
+Stream<Set<String>> ownedLive(String uid) =>
+    FirebaseFirestore.instance
+        .collection('entitlements')
+        .doc(uid)
+        .snapshots()
+        .where((s) => s.exists || !s.metadata.isFromCache) // "no record" read from the phone's own copy says nothing
+        .map((s) => ownedOf(s.data()) ?? <String>{});
+
+/// The owned passes written in one entitlements record (null: it could not be understood).
+Set<String>? ownedOf(Map<String, dynamic>? data) {
+  final out = <String>{};
+  try {
+    final d = data ?? <String, dynamic>{};
     final mods = d['modules'];
     final m = mods is Map ? mods : const {};
     final all = _active(d['allAccess']) || _active(m['all-mocks']);

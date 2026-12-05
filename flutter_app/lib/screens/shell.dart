@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -121,6 +123,7 @@ class _AppShellState extends State<AppShell> {
     Billing.I.unlocked.removeListener(_onUnlocked);
     AppUpdater.available.removeListener(_onUpdate);
     _life?.dispose();
+    _ownedSub?.cancel();
     Billing.I
       ..onMessage = null
       ..onGranted = null;
@@ -170,6 +173,7 @@ class _AppShellState extends State<AppShell> {
     });
     _loadAtt();
     _loadResume();
+    _watchOwned(); // TSSC-LIVEPASS-V1
     // TSSC-INAPPUPDATE-V3: the update popup no longer waits for the account to load; it shows as soon as
     // Play says a newer version exists, and the check runs again each time the app comes back to the front
     AppUpdater.available.addListener(_onUpdate);
@@ -194,6 +198,40 @@ class _AppShellState extends State<AppShell> {
       _cOwned = o;
       if (mounted && (o.length != _owned.length || !o.containsAll(_owned))) setState(() => _owned = o);
     }).catchError((_) {});
+  }
+
+  // TSSC-LIVEPASS-V1 (2026-12-05): the passes are watched live. A pass bought on the website (or opened from the
+  // admin page) unlocks here by itself within a second or two; one taken back locks again. While nothing is sold
+  // in the app, a newly opened pass is announced with a small popup (never over a running test).
+  StreamSubscription<Set<String>>? _ownedSub;
+  void _watchOwned() {
+    _ownedSub = ownedLive(widget.user.uid).listen((o) {
+      if (!mounted) return;
+      final added = o.difference(_owned);
+      final first = !_ownedReady;
+      final same = o.length == _owned.length && added.isEmpty;
+      _cOwned = o;
+      _ownedAt = DateTime.now();
+      if (same && !first) return;
+      setState(() {
+        _owned = o;
+        _ownedReady = true;
+      });
+      if (first || added.isEmpty || sellInApp) return;
+      if (!(ModalRoute.of(context)?.isCurrent ?? false)) return; // a test or another screen is open: unlock silently
+      final names = [for (final e in exams) if (added.contains(e.pass)) e.name];
+      final what = o.length >= exams.length && names.length > 1 ? 'Full Access is' : 'Your ${names.join(', ')} pass is';
+      showDialog<void>(
+        context: context,
+        builder: (c) => AlertDialog(
+          icon: const Icon(Icons.lock_open_rounded, color: Color(0xFF16A34A), size: 44),
+          title: const Text('Pass opened', textAlign: TextAlign.center),
+          content: Text('$what now open. All the best!', textAlign: TextAlign.center, style: const TextStyle(fontSize: 15.5, height: 1.4)),
+          actionsAlignment: MainAxisAlignment.center,
+          actions: [FilledButton(onPressed: () => Navigator.pop(c), child: const Text('OK'))],
+        ),
+      );
+    }, onError: (_) {}); // the re-check on returning to the app and Refresh access still work
   }
 
   void _loadMocks() {
