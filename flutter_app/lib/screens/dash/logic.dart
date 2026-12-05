@@ -553,9 +553,11 @@ class Lost {
   final double pos, neg, recover;
   final Map<String, int> cnt;
   final int tagged;
-  Lost(this.c, this.w, this.k, this.total, this.pos, this.neg, this.cnt, this.tagged, this.recover);
+  /// TSSC-AUDIT-V2: wrong answers that carry negative marks (SSC MTS: Session II only; every wrong one elsewhere)
+  final int negW;
+  Lost(this.c, this.w, this.k, this.total, this.pos, this.neg, this.cnt, this.tagged, this.recover, [int? negW]) : negW = negW ?? w;
   double get wrongMiss => w * pos;
-  double get penalty => w * neg;
+  double get penalty => negW * neg;
   double get skipped => k * pos;
   int get attempted => c + w;
   double get acc => c + w == 0 ? 0 : c / (c + w);
@@ -572,8 +574,16 @@ Lost lostOf(Att a) {
     }
   }
   final tagged = cnt.values.fold(0, (x, y) => x + y);
-  final recover = tagged > 0 ? (cnt['calc']! + cnt['silly']!) * (pn.pos + pn.neg) + cnt['fact']! * pn.pos : (w * 0.4).round() * (pn.pos + pn.neg);
-  return Lost(c, w, k, inum(a['total']) == 0 ? 100 : inum(a['total']), pn.pos, pn.neg, cnt, tagged, recover);
+  // TSSC-AUDIT-V2: SSC MTS has no negative marking in Session I, so only the wrong answers of Session II cost marks
+  int? negW;
+  final ex = examById(s(a['exam']));
+  if (ex != null && ex.negS2 && ex.split > 0 && ownPaperOf(a) == null) {
+    final ans = answersOf(a);
+    if (ans.isNotEmpty) negW = ans.where((x) => x['r'] == 'w' && inum(x['q']) > ex.split).length;
+  }
+  final share = w == 0 ? 1.0 : (negW ?? w) / w; // part of the wrong answers that also lost negative marks
+  final recover = tagged > 0 ? (cnt['calc']! + cnt['silly']!) * (pn.pos + pn.neg * share) + cnt['fact']! * pn.pos : (w * 0.4).round() * (pn.pos + pn.neg * share);
+  return Lost(c, w, k, inum(a['total']) == 0 ? 100 : inum(a['total']), pn.pos, pn.neg, cnt, tagged, recover, negW);
 }
 
 class SubAcc {
@@ -718,7 +728,7 @@ bool aicLiveAtt(Att a) => a['aic'] is Map && (a['aic'] as Map)['live'] == true;
 Future<LbInfo> _aicRank(String key, String uid, Att? from) async {
   if (aicBoardClosed(key, AicClock.now)) return LbInfo(none: true);
   final live = from == null || aicLiveAtt(from);
-  final mk = '$key|${live ? 'live' : s(from!['id'])}';
+  final mk = '$uid|$key|${live ? 'live' : s(from!['id'])}'; // TSSC-AUDIT-V2: per student
   if (_lbMem[mk] != null) return _lbMem[mk]!;
   try {
     final col = FirebaseFirestore.instance.collection('leaderboards').doc(key).collection('scores');
@@ -795,11 +805,14 @@ Future<LbInfo> _aicRank(String key, String uid, Att? from) async {
 
 Future<LbInfo> fetchRank(String key, String uid, {Att? from, bool fresh = false}) async {
   if (aicRoundOf(key) > 0) return _aicRank(key, uid, from); // All India Challenge: live attempts only, never restored
-  if (!fresh && _lbMem[key] != null) return _lbMem[key]!;
+  // TSSC-AUDIT-V2: the saved rank is kept per student. It was kept per test only, so a second account on the
+  // same phone saw the first account's marks and rank for up to 6 hours.
+  final ck = '${uid}_$key';
+  if (!fresh && _lbMem[ck] != null) return _lbMem[ck]!;
   final prefs = await SharedPreferences.getInstance();
   if (!fresh) try {
-    final c = jsonDecode(prefs.getString('tssc_dp_lb2_$key') ?? 'null');
-    if (c is Map && DateTime.now().millisecondsSinceEpoch - inum(c['ts']) < 6 * 3600 * 1000) return _lbMem[key] = LbInfo.fromJson(c['v'] as Map);
+    final c = jsonDecode(prefs.getString('tssc_dp_lb3_$ck') ?? 'null');
+    if (c is Map && DateTime.now().millisecondsSinceEpoch - inum(c['ts']) < 6 * 3600 * 1000) return _lbMem[ck] = LbInfo.fromJson(c['v'] as Map);
   } catch (_) {}
   try {
     final col = FirebaseFirestore.instance.collection('leaderboards').doc(key).collection('scores');
@@ -871,8 +884,8 @@ Future<LbInfo> fetchRank(String key, String uid, {Att? from, bool fresh = false}
       topAcc: t['accuracy'] == null ? null : dnum(t['accuracy']), topTime: dnum(t['timeUsed']),
       topSubj: {for (final e in ((t['subjectMarks'] as Map?) ?? {}).entries) '${e.key}': dnum(e.value)}, subj: subj,
     );
-    _lbMem[key] = v;
-    await prefs.setString('tssc_dp_lb2_$key', jsonEncode({'ts': DateTime.now().millisecondsSinceEpoch, 'v': v.toJson()}));
+    _lbMem[ck] = v;
+    await prefs.setString('tssc_dp_lb3_$ck', jsonEncode({'ts': DateTime.now().millisecondsSinceEpoch, 'v': v.toJson()}));
     return v;
   } catch (_) {
     return LbInfo(err: true);

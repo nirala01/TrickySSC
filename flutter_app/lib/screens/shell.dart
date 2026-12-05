@@ -173,11 +173,27 @@ class _AppShellState extends State<AppShell> {
     // TSSC-INAPPUPDATE-V3: the update popup no longer waits for the account to load; it shows as soon as
     // Play says a newer version exists, and the check runs again each time the app comes back to the front
     AppUpdater.available.addListener(_onUpdate);
-    _life = AppLifecycleListener(onResume: () => AppUpdater.check());
+    _life = AppLifecycleListener(onResume: () {
+      AppUpdater.check();
+      _recheckOwned(); // TSSC-AUDIT-V2
+    });
     AppUpdater.check();
     loadPrice(widget.exam).then((p) {
       if (mounted) setState(() => _price = p);
     });
+  }
+
+  /// TSSC-AUDIT-V2: back in the app (for example after buying a pass on the website): read the passes again, so a
+  /// new pass opens by itself. At most once a minute; if it cannot be read, what is shown stays as it is.
+  DateTime _ownedAt = DateTime.now();
+  void _recheckOwned() {
+    if (DateTime.now().difference(_ownedAt).inSeconds < 60) return;
+    _ownedAt = DateTime.now();
+    loadOwnedOrNull(widget.user.uid).then((o) {
+      if (o == null) return;
+      _cOwned = o;
+      if (mounted && (o.length != _owned.length || !o.containsAll(_owned))) setState(() => _owned = o);
+    }).catchError((_) {});
   }
 
   void _loadMocks() {
@@ -264,7 +280,10 @@ class _AppShellState extends State<AppShell> {
                     Navigator.of(c).pop();
                     final o = await loadOwnedOrNull(widget.user.uid);
                     if (!mounted) return;
-                    if (o != null) setState(() => _owned = o);
+                    if (o != null) {
+                      _cOwned = o;
+                      setState(() => _owned = o);
+                    }
                     _say(o == null
                         ? 'Could not check right now. Please check your internet and try again.'
                         : (o.contains(exam.pass) ? 'Access found. Your ${exam.name} mocks are open.' : 'No access to these mocks on this account yet.'));
