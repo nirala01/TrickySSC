@@ -151,6 +151,11 @@ async function accessToken(sa) {
 // ---- Firebase ID token -> uid
 let jwks = { keys: [], at: 0 };
 async function verifyIdToken(idToken, projectId) {
+  const c = await verifyIdClaims(idToken, projectId);
+  return c ? c.sub : null;
+}
+// The whole checked token (sub = uid, email, email_verified). TSSC-PAYTRACK-V1 uses the email for admins.
+async function verifyIdClaims(idToken, projectId) {
   const [h, p, s] = String(idToken || '').split('.');
   if (!h || !p || !s) return null;
   const head = JSON.parse(new TextDecoder().decode(fromB64u(h)));
@@ -166,7 +171,7 @@ async function verifyIdToken(idToken, projectId) {
   if (!jwk) return null;
   const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
   const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, fromB64u(s), new TextEncoder().encode(h + '.' + p));
-  return ok ? body.sub : null;
+  return ok ? body : null;
 }
 
 // ---- Firestore (REST, as the service account)
@@ -329,8 +334,9 @@ async function grantUpgrade(pid, tok, uid, orderId) {
 // ---- One purchase: check it with Google Play, open the pass, write the order row, consume.
 // Used by /verify (the app, [uid] from the student's login) and by /rtdn (Google's own notification, [uid] null:
 // the buyer is then the account id the app attached to the purchase). Returns [reply, http status]. (2026-12-03)
-async function openPurchase(pid, tok, uid, productId, purchaseToken, amount) {
+async function openPurchaseCore(pid, tok, uid, productId, purchaseToken, amount, ctx) {
   const product = productOf(productId);
+  if (product) ctx.label = product.label;
   if (!product || purchaseToken.length < 20) return [{ ok: false, error: 'bad-request' }, 400];
 
   // 1. is the purchase real and paid?
@@ -342,11 +348,14 @@ async function openPurchase(pid, tok, uid, productId, purchaseToken, amount) {
     return [{ ok: false, error: 'not-found-at-google', status: gr.status }, 402];
   }
   const g = await gr.json();
+  ctx.orderId = g.orderId || '';
+  ctx.test = g.purchaseType === 0;
   if (g.purchaseState === 2) return [{ ok: false, error: 'pending' }, 202];   // e.g. cash / slow UPI: Play tells the app (and /rtdn) again when it is paid
   if (g.purchaseState !== 0) { console.log('play-check', productId, 'state', g.purchaseState); return [{ ok: false, error: 'not-paid' }, 402]; }
   if (uid && g.obfuscatedExternalAccountId && g.obfuscatedExternalAccountId !== uid) return [{ ok: false, error: 'other-account' }, 409];
   if (!uid) uid = g.obfuscatedExternalAccountId || '';
   if (!/^[A-Za-z0-9_-]{6,128}$/.test(uid)) return [{ ok: false, error: 'no-account' }, 409];
+  ctx.uid = uid;
 
   const hash = b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(purchaseToken)));
   const recPath = `play_purchases/${hash}`;
@@ -384,6 +393,7 @@ async function openPurchase(pid, tok, uid, productId, purchaseToken, amount) {
         const pay = await fsGet(pid, tok, payPath);
         if (pay && !((pay.fields || {}).amount || {}).doubleValue) await fsPatch(pid, tok, payPath, { amount: { doubleValue: amount } }, ['amount']);
       }
+      ctx.expMs = expMs;
       return [{ ok: true, key: product.key, expiresAt: expMs, repeat: true }, 200];
     }
   } else {
@@ -428,8 +438,160 @@ async function openPurchase(pid, tok, uid, productId, purchaseToken, amount) {
   }, ['uid', 'status', 'gateway', 'productId', 'courseId', 'productLabel', 'amount', 'paymentId', 'orderId', 'paidAt', 'createdAt',
       'name', 'email', 'mobile', 'place', 'grantedKeys', 'expiresAt', 'mode', 'platform']);
   await fsPatch(pid, tok, recPath, { status: str('granted') }, ['status']);
-  await fetch(api + ':consume', { method: 'POST', headers: { authorization: 'Bearer ' + tok } }).catch(() => {});
+  const cr = await fetch(api + ':consume', { method: 'POST', headers: { authorization: 'Bearer ' + tok } }).catch(() => null);
+  ctx.keys = keys; ctx.expMs = expMs; ctx.label = (web && web.label) || product.label; ctx.consumed = !!(cr && cr.ok);
   return [{ ok: true, key: product.key, expiresAt: expMs }, 200];
+}
+
+// ---- TSSC-PAYTRACK-V1 (2026-12-05): app payment tracker for admin-premium.html ---------------------------
+// One document per payment attempt: payTrack/{uid}_{attempt} (attempt = id made by the app at the Buy tap), or
+// play_{hash of the purchase token} when Google's notification comes first. Each step is appended to "events"
+// with where it happened: App, Google Play, Our server, Google notification. The status only moves forward
+// (a late "checking" from the app cannot hide "paid"). Written by this Worker with the service account, so no
+// Firestore rules change; admin-premium.html reads it through POST /admin-track (admins only).
+const TRACK_STATUS = {
+  opened: 'started', 'not-on-sale': 'failed', 'play-open': 'at-google', 'play-open-failed': 'failed',
+  cancelled: 'cancelled', error: 'failed', pending: 'pending', 'already-owned': 'checking', 'paid-at-google': 'checking',
+  'pass-opened': 'paid', 'not-opened': 'paid-not-opened', 'pending-cancelled': 'cancelled',
+  'razorpay-chosen': 'razorpay', 'razorpay-open': 'razorpay', 'razorpay-paid': 'paid', 'razorpay-not-confirmed': 'paid-not-opened',
+  'razorpay-failed': 'failed', 'razorpay-cancelled': 'cancelled',
+  'server-paid': 'paid', 'server-pending': 'pending', 'server-not-paid': 'failed', 'server-failed': 'paid-not-opened',
+  'server-other-login': 'paid-not-opened', 'server-auto-refund': 'auto-refund', refund: 'refunded',
+};
+const TRACK_RANK = { started: 1, 'at-google': 2, razorpay: 2, checking: 3, pending: 3, cancelled: 4, failed: 4, 'auto-refund': 5, 'paid-not-opened': 5, paid: 6, refunded: 7 };
+const ADMINS = ['nirala01@gmail.com', 'ashish@trickyssc.com'];
+const isAdminEmail = (e) => !!e && (ADMINS.includes(e) || /@trickyssc\.com$/.test(e));
+const tokenHash = async (t) => b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(t))));
+const okAttempt = (a) => /^[A-Za-z0-9_-]{6,40}$/.test(String(a || ''));
+// the tracker document of a purchase: the app's attempt, else the one already holding this purchase, else play_{hash}
+async function trackDocFor(pid, tok, uid, attempt, hash) {
+  if (uid && okAttempt(attempt)) return `${uid}_${attempt}`;
+  if (hash) {
+    const r = await fetch(`${fsBase(pid)}:runQuery`, {
+      method: 'POST', headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json' },
+      body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'payTrack' }], where: { fieldFilter: { field: { fieldPath: 'purchaseHash' }, op: 'EQUAL', value: { stringValue: hash } } }, limit: 1 } }),
+    }).catch(() => null);
+    const row = r && r.ok ? ((await r.json())[0] || {}).document : null;
+    if (row) return row.name.split('/').pop();
+    return 'play_' + hash;
+  }
+  return null;
+}
+// add one step. fields: Firestore-encoded fields to set (uid, productId, orderId, purchaseHash, ...)
+async function track(pid, tok, id, fields, ev) {
+  if (!id) return;
+  try {
+    const cur = ((await fsGet(pid, tok, `payTrack/${id}`)) || {}).fields || {};
+    const f = { ...fields, lastAt: ts(Date.now()) };
+    for (const k of Object.keys(f)) if (f[k] && f[k].stringValue === '') delete f[k];   // never blank out a known value
+    if (ev.step !== 'message') f.lastStep = str(ev.step);
+    const ns = TRACK_STATUS[ev.step], os = (cur.status || {}).stringValue || '';
+    if (ns && (TRACK_RANK[ns] || 0) >= (TRACK_RANK[os] || 0)) f.status = str(ns);
+    const uid = (f.uid || cur.uid || {}).stringValue || '';
+    if (uid && !(cur.email || cur.name)) {   // first step of this attempt: who is paying
+      const uf = ((await fsGet(pid, tok, `users/${uid}`)) || {}).fields || {};
+      const us = (k) => (uf[k] || {}).stringValue || '';
+      if (us('name')) f.name = str(us('name'));
+      if (us('email')) f.email = str(us('email'));
+      if (us('phone') || us('mobile')) f.mobile = str(us('phone') || us('mobile'));
+      if (us('loginMethod') || us('provider')) f.loginMethod = str(us('loginMethod') || us('provider'));
+    }
+    const name = `projects/${pid}/databases/(default)/documents/payTrack/${id}`;
+    const e = { mapValue: { fields: { at: ts(Date.now()), where: str(ev.where || ''), step: str(ev.step || ''), detail: str(String(ev.detail || '').slice(0, 600)), ...(ev.clientMs ? { phoneAt: ts(ev.clientMs) } : {}) } } };
+    const r = await fetch(`${fsBase(pid)}:commit`, {
+      method: 'POST', headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json' },
+      body: JSON.stringify({ writes: [{ update: { name, fields: f }, updateMask: { fieldPaths: Object.keys(f) },
+        updateTransforms: [{ fieldPath: 'events', appendMissingElements: { values: [e] } }, { fieldPath: 'startedMs', minimum: { integerValue: String(Date.now()) } }] }] }),
+    });
+    if (!r.ok) console.log('track-write', r.status, (await r.text()).slice(0, 200));
+  } catch (err) { console.log('track-error', String(err).slice(0, 200)); }
+}
+const fmtDay = (ms) => new Date(ms + 19800000).toISOString().slice(0, 10).split('-').reverse().join('-');   // IST date
+// openPurchaseCore + one tracker step saying what our server found
+async function openPurchase(pid, tok, uid, productId, purchaseToken, amount, where = 'Our server', attempt = '') {
+  const ctx = {};
+  const [out, status] = await openPurchaseCore(pid, tok, uid, productId, purchaseToken, amount, ctx);
+  try {
+    if (purchaseToken.length >= 20) {
+      const hash = await tokenHash(purchaseToken);
+      const id = await trackDocFor(pid, tok, uid || ctx.uid, attempt, hash);
+      const e = out.error || '', gs = out.status ? ' (Google said ' + out.status + ')' : '';
+      const [step, detail] = out.ok
+        ? ['server-paid', out.repeat ? 'Checked again: already paid and opened earlier.'
+          : `Google confirmed the payment${ctx.test ? ' (TEST card)' : ''}. Pass opened: ${(ctx.keys || []).join(', ')} until ${ctx.expMs ? fmtDay(ctx.expMs) : '—'}. Order saved in My orders.${ctx.consumed ? ' Purchase closed at Google (can buy again next year).' : ' Could not close the purchase at Google yet (retried on the next check).'}`]
+        : e === 'pending' ? ['server-pending', 'Google says the payment is still pending at the bank.']
+        : e === 'not-paid' ? ['server-not-paid', 'Google says this purchase is not paid.']
+        : e === 'not-found-at-google' ? ['server-failed', 'Google did not confirm this purchase' + gs + '.']
+        : e === 'other-account' || e === 'used' ? ['server-other-login', 'Paid from another TrickySSC login' + (e === 'used' ? ' (this payment already opened a pass for another account)' : '') + '.']
+        : e === 'already-full' || e === 'not-eligible' ? ['server-auto-refund', `Upgrade not valid for this account (${e}). Not used, so Google refunds it automatically within 3 days.`]
+        : e === 'busy' ? ['server-busy', 'Another check of this same payment was running; asked again.']
+        : ['server-failed', 'Could not open the pass: ' + e + '.'];
+      await track(pid, tok, id, {
+        uid: str(uid || ctx.uid || ''), productId: str(productId), label: str(ctx.label || ''), orderId: str(ctx.orderId || ''),
+        purchaseHash: str(hash), gateway: str('google-play'), ...(ctx.test ? { test: { booleanValue: true } } : {}),
+        ...(isFinite(amount) && amount > 0 ? { price: { doubleValue: amount } } : {}),
+      }, { where, step, detail });
+    }
+  } catch (err) { console.log('track-verify', String(err).slice(0, 200)); }
+  return [out, status];
+}
+// POST /track from the app: one step of a payment attempt
+async function trackFromApp(sa, pid, b) {
+  const uid = await verifyIdToken(b.idToken, pid);
+  if (!uid) return json({ ok: false, error: 'sign-in' }, 401);
+  const tok = await accessToken(sa);
+  const tokn = String(b.purchaseToken || '');
+  const hash = tokn.length >= 20 ? await tokenHash(tokn) : '';
+  const id = await trackDocFor(pid, tok, uid, b.attempt, hash);
+  if (!id) return json({ ok: false, error: 'no-attempt' }, 400);
+  const f = { uid: str(uid), appVersion: str(String(b.appVersion || '').slice(0, 30)), via: str(String(b.via || '').slice(0, 60)) };
+  if (/^[a-z0-9_]{3,60}$/.test(String(b.productId || ''))) f.productId = str(b.productId);
+  if (b.label) f.label = str(String(b.label).slice(0, 120));
+  if (b.priceText) f.priceText = str(String(b.priceText).slice(0, 30));
+  if (isFinite(Number(b.price)) && Number(b.price) > 0) f.price = { doubleValue: Number(b.price) };
+  if (hash) f.purchaseHash = str(hash);
+  if (/^GPA\.[0-9-]+$/.test(String(b.orderId || ''))) f.orderId = str(b.orderId);
+  if (b.gateway) f.gateway = str(b.gateway === 'razorpay' ? 'razorpay' : 'google-play');
+  if (b.loginEmail) f.loginEmail = str(String(b.loginEmail).slice(0, 120));
+  if (b.loginPhone) f.loginPhone = str(String(b.loginPhone).slice(0, 20));
+  if (b.loginMethod) f.loginMethod = str(String(b.loginMethod).slice(0, 20));
+  const step = /^[a-z-]{3,30}$/.test(String(b.step || '')) ? b.step : 'note';
+  const where = { app: 'App', play: 'Google Play', choice: 'Google choice screen', razorpay: 'Razorpay' }[b.where] || 'App';
+  const cms = Number(b.clientMs);
+  await track(pid, tok, id, f, { where, step, detail: String(b.detail || ''), clientMs: Math.abs(cms - Date.now()) < 86400000 ? cms : 0 });
+  return json({ ok: true });
+}
+// plain JSON of a Firestore value
+function plain(v) {
+  if (!v) return null;
+  if ('stringValue' in v) return v.stringValue;
+  if ('timestampValue' in v) return Date.parse(v.timestampValue);
+  if ('integerValue' in v) return Number(v.integerValue);
+  if ('doubleValue' in v) return v.doubleValue;
+  if ('booleanValue' in v) return v.booleanValue;
+  if ('arrayValue' in v) return (v.arrayValue.values || []).map(plain);
+  if ('mapValue' in v) { const o = {}; for (const [k, x] of Object.entries(v.mapValue.fields || {})) o[k] = plain(x); return o; }
+  return null;
+}
+// POST /admin-track { idToken, days } -> the latest attempts (admins only)
+async function adminTrack(sa, pid, b) {
+  const c = await verifyIdClaims(b.idToken, pid);
+  if (!c || !c.email_verified || !isAdminEmail(String(c.email || '').toLowerCase())) return json({ ok: false, error: 'admins only' }, 403);
+  const tok = await accessToken(sa);
+  const days = Math.min(Math.max(Number(b.days) || 30, 1), 400);
+  const r = await fetch(`${fsBase(pid)}:runQuery`, {
+    method: 'POST', headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json' },
+    body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'payTrack' }],
+      where: { fieldFilter: { field: { fieldPath: 'lastAt' }, op: 'GREATER_THAN_OR_EQUAL', value: ts(Date.now() - days * 86400000) } },
+      orderBy: [{ field: { fieldPath: 'lastAt' }, direction: 'DESCENDING' }], limit: 1000 } }),
+  });
+  if (!r.ok) return json({ ok: false, error: 'read ' + r.status }, 500);
+  const rows = (await r.json()).map((x) => (x || {}).document).filter(Boolean).map((d) => {
+    const o = plain({ mapValue: { fields: d.fields || {} } });
+    o.id = d.name.split('/').pop();
+    return o;
+  });
+  return json({ ok: true, rows });
 }
 
 // ---- POST /rtdn : Google Play's own notifications (Play Console -> Monetisation setup -> Real-time developer
@@ -446,10 +608,17 @@ async function rtdn(sa, pid, body) {
   const tok = await accessToken(sa);
   const one = n.oneTimeProductNotification;
   if (one && one.notificationType === 1) {
-    const [out, status] = await openPurchase(pid, tok, null, String(one.sku || ''), String(one.purchaseToken || ''), NaN);
+    const [out, status] = await openPurchase(pid, tok, null, String(one.sku || ''), String(one.purchaseToken || ''), NaN, 'Google notification');
     console.log('rtdn-purchase', one.sku, status, out.error || 'ok');
     // busy = the app is opening the same purchase right now; server errors: let Pub/Sub send it again
     return json(out, out.error === 'busy' || status >= 500 ? 503 : 200);
+  }
+  // TSSC-PAYTRACK-V1: a pending payment cancelled (the bank never confirmed it) — shown on the tracker only
+  if (one && one.notificationType === 2 && one.purchaseToken) {
+    const hash = await tokenHash(one.purchaseToken);
+    const id = await trackDocFor(pid, tok, null, '', hash);
+    if (id && !id.startsWith('play_')) await track(pid, tok, id, {}, { where: 'Google notification', step: 'pending-cancelled', detail: 'Google cancelled the pending payment (the bank did not confirm it). The student was not charged.' });
+    return json({ ok: true, tracked: 'cancelled' });
   }
   const v = n.voidedPurchaseNotification;
   if (v && v.purchaseToken) {
@@ -462,6 +631,13 @@ async function rtdn(sa, pid, body) {
       refundNote: str(v.refundType === 2 ? 'partial refund on Google Play' : 'refunded on Google Play'),
     }, ['refunded', 'refundedAt', 'refundNote']);
     console.log('rtdn-voided', v.orderId || '', st);
+    try {   // TSSC-PAYTRACK-V1
+      const pf = pay.fields || {};
+      const id = await trackDocFor(pid, tok, null, '', hash);
+      await track(pid, tok, id, { uid: str((pf.uid || {}).stringValue || ''), orderId: str(v.orderId || (pf.orderId || {}).stringValue || ''), purchaseHash: str(hash),
+        productId: str((pf.productId || {}).stringValue || ''), label: str((pf.productLabel || {}).stringValue || ''), gateway: str('google-play') },
+        { where: 'Google notification', step: 'refund', detail: (v.refundType === 2 ? 'Partial refund' : 'Refund') + ' / chargeback by Google Play' + (v.voidedReason != null ? ' (reason code ' + v.voidedReason + ')' : '') + '. Flagged on the orders table. The pass is still open: Revoke it or keep it.' });
+    } catch (err) { console.log('track-refund', String(err).slice(0, 200)); }
     return json({ ok: st === 200, flagged: st === 200 }, st === 200 ? 200 : 503);
   }
   return json({ ok: true, skipped: 'not-used' });   // test message, a cancelled pending payment, subscriptions
@@ -549,12 +725,14 @@ export default {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     if (req.method === 'GET') return json({ ok: true, service: 'trickyssc-play' });
-    if (req.method !== 'POST' || !['/verify', '/quote', '/upgrade-free', '/rtdn'].includes(url.pathname)) return json({ ok: false, error: 'not-found' }, 404);
+    if (req.method !== 'POST' || !['/verify', '/quote', '/upgrade-free', '/rtdn', '/track', '/admin-track'].includes(url.pathname)) return json({ ok: false, error: 'not-found' }, 404);
     try {
       if (!env.GOOGLE_SA_JSON) return json({ ok: false, error: 'not-configured' }, 500);
       const sa = JSON.parse(env.GOOGLE_SA_JSON);
       const pid = sa.project_id;
       const b = await req.json();
+      if (url.pathname === '/track') return trackFromApp(sa, pid, b);         // TSSC-PAYTRACK-V1
+      if (url.pathname === '/admin-track') return adminTrack(sa, pid, b);     // TSSC-PAYTRACK-V1
       await loadCatalog();
       if (url.pathname !== '/verify' && url.pathname !== '/rtdn') {
         const who = await verifyIdToken(b.idToken, pid);
@@ -580,7 +758,7 @@ export default {
       if (url.pathname === '/rtdn') return rtdn(sa, pid, b);
       const uid = await verifyIdToken(b.idToken, pid);
       if (!uid) return json({ ok: false, error: 'sign-in' }, 401);
-      const [out, status] = await openPurchase(pid, await accessToken(sa), uid, b.productId, String(b.purchaseToken || ''), Number(b.amount));
+      const [out, status] = await openPurchase(pid, await accessToken(sa), uid, b.productId, String(b.purchaseToken || ''), Number(b.amount), 'Our server', b.attempt);
       return json(out, status);
     } catch (e) {
       console.log('play-error', url.pathname, String((e && e.message) || e).slice(0, 200));

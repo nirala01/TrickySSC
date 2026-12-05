@@ -312,7 +312,7 @@ class _PlansTabState extends State<PlansTab> {
         'Valid ${(c?.days ?? 365) >= 365 ? '1 year' : '${c!.days} days'} from purchase',
         if (c != null && c.blurb.isNotEmpty) c.blurb,
       ],
-      onBuy: _paid ? null : () => Billing.I.buy(allMocksProduct, 'all-mocks'),
+      onBuy: _paid ? null : () => Billing.I.buy(allMocksProduct, 'all-mocks', via: 'Plans tab'),
     );
   }
 
@@ -344,7 +344,7 @@ class _PlansTabState extends State<PlansTab> {
         'Up to $paidLimit tests a day · valid ${(c.days ?? 365) >= 365 ? '1 year' : '${c.days} days'}',
         if (c.blurb.isNotEmpty) c.blurb,
       ],
-      onBuy: _paid ? null : () => Billing.I.buy(k, k),
+      onBuy: _paid ? null : () => Billing.I.buy(k, k, via: 'Plans tab (combo)'),
     );
   }
 
@@ -365,7 +365,7 @@ class _PlansTabState extends State<PlansTab> {
         'Up to $paidLimit tests a day · valid ${(c?.days ?? 365) >= 365 ? '1 year' : '${c!.days} days'}',
         if (c != null && c.blurb.isNotEmpty) c.blurb,
       ],
-      onBuy: _paid ? null : () => Billing.I.buy(productFor(e), e.pass),
+      onBuy: _paid ? null : () => Billing.I.buy(productFor(e), e.pass, via: 'Plans tab'),
     );
   }
 

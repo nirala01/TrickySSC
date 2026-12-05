@@ -96,6 +96,29 @@ tr{border:1px solid #E2E8F0;border-radius:10px;padding:.55rem;margin-bottom:.6re
 td{border:none;padding:.28rem;}
 td::before{content:attr(data-l);display:block;font-size:.64rem;text-transform:uppercase;
 letter-spacing:.04em;color:#94A3B8;}}
+
+/* TSSC-PAYTRACK-V1 — app payments tracker */
+.pt-alert{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;border-radius:10px;padding:.55rem .8rem;font-size:.83rem;margin:.6rem 0;font-weight:600;}
+.pt-alert.ok{background:#ECFDF5;border-color:#A7F3D0;color:#065F46;}
+.pt-item{border:1px solid #E8ECF2;border-radius:12px;padding:.75rem .85rem;margin-bottom:.6rem;background:#fff;}
+.pt-item.att{border-color:#FCA5A5;box-shadow:0 0 0 2px #FEE2E2;}
+.pt-head{display:flex;gap:.6rem;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;}
+.pt-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.25rem .9rem;margin-top:.45rem;font-size:.78rem;color:#475569;}
+.pt-meta b{display:block;font-size:.63rem;text-transform:uppercase;letter-spacing:.04em;color:#94A3B8;font-weight:700;}
+.pt-now{margin-top:.55rem;background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:10px;padding:.55rem .7rem;font-size:.82rem;line-height:1.5;}
+.pt-now .rp{margin-top:.35rem;background:#fff;border:1px solid #E2E8F0;border-radius:8px;padding:.45rem .6rem;white-space:pre-wrap;color:#334155;}
+.pt-btns{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.45rem;}
+.pt-tl{margin-top:.55rem;border-left:3px solid #E2E8F0;padding-left:.75rem;}
+.pt-ev{position:relative;padding:.25rem 0 .45rem;font-size:.8rem;line-height:1.45;}
+.pt-ev:before{content:'';position:absolute;left:-1.08rem;top:.55rem;width:.6rem;height:.6rem;border-radius:50%;background:#94A3B8;border:2px solid #fff;}
+.pt-ev.g:before{background:#16A34A;} .pt-ev.r:before{background:#DC2626;} .pt-ev.y:before{background:#D97706;}
+.pt-ev .tm{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:#64748B;}
+.pt-ev .wh{display:inline-block;font-size:.64rem;font-weight:800;border-radius:6px;padding:0 .35rem;margin:0 .3rem;background:#F1F5F9;color:#475569;}
+.pt-ev .wh.play{background:#DBEAFE;color:#1D4ED8;} .pt-ev .wh.srv{background:#EDE9FE;color:#5B21B6;} .pt-ev .wh.ntf{background:#FFEDD5;color:#C2410C;} .pt-ev .wh.rzp{background:#E0F2FE;color:#0369A1;}
+.pt-ev .dt{color:#475569;}
+.s-paid{background:#DCFCE7;color:#15803D;} .s-pending{background:#FEF3C7;color:#B45309;} .s-bad{background:#FEE2E2;color:#B91C1C;}
+.s-grey{background:#F1F5F9;color:#475569;} .s-blue{background:#DBEAFE;color:#1D4ED8;}
+.pt-more{background:none;border:none;color:#2563EB;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.78rem;padding:.3rem 0;cursor:pointer;}
 </style>
 </head>
 <body>
@@ -127,6 +150,38 @@ letter-spacing:.04em;color:#94A3B8;}}
   <div class="msg" id="msg"></div>
   <div class="msg" id="autoMsg"></div>   <!-- TSSC-AUTOMAIL-V1 -->
   <div class="cards" id="stats"></div>
+
+  <!-- TSSC-PAYTRACK-V1 — every step of every payment made in the Android app -->
+  <div class="card" id="ptCard">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+      <div>
+        <h1 style="font-size:1.15rem;">📲 App payments tracker</h1>
+        <div class="sub">Each payment attempt in the app, step by step: what happened, where (App, Google Play, our server,
+          Google's notification), and what to do now with a ready reply. Google does not share the Play Store Gmail —
+          a student's receipt carries the Google order number (GPA.…): search it here.</div>
+      </div>
+      <div style="display:flex;gap:.45rem;align-items:center;">
+        <select id="ptDays" class="btn" style="padding:.45rem .5rem;">
+          <option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option>
+          <option value="90">Last 90 days</option><option value="365">Last year</option>
+        </select>
+        <button class="btn" id="ptLoad">↻ Load</button>
+      </div>
+    </div>
+    <div id="ptAlert"></div>
+    <div class="tools" style="margin-top:.6rem;">
+      <input id="ptQ" placeholder="Search name, email, mobile, Google order no. (GPA.…), pass">
+      <select id="ptF">
+        <option value="att">Needs attention</option>
+        <option value="all" selected>All attempts</option>
+        <option value="paid">Paid</option>
+        <option value="pending">Pending at bank</option>
+        <option value="nopay">Failed / cancelled / left</option>
+        <option value="refunded">Refunded</option>
+      </select>
+    </div>
+    <div id="ptList"><div class="empty">Loading…</div></div>
+  </div>
 
   <div class="card">
     <div class="tools">
@@ -366,6 +421,7 @@ onAuthStateChanged(auth, async user => {
   await loadCatalog();                             /* TSSC-ADMINGRANT-V1 */
   sentStart(user.uid);                             /* TSSC-AUTOMAIL-V2: Mailed marks from the admin account */
   await load(false);
+  ptLoad();                                        /* TSSC-PAYTRACK-V1 */
 });
 
 /* ------------------------------------------------------------------ data */
@@ -1881,6 +1937,198 @@ $('csv').onclick = () => {
   a.click();
   URL.revokeObjectURL(a.href);
 };
+
+/* ============================================ TSSC-PAYTRACK-V1 (2026-12-05) — app payments tracker
+   Data: payTrack records kept by the trickyssc-play Worker (one per payment attempt in the Android app),
+   read through POST /admin-track (admins only). Each record: student, pass, price, Google order no.,
+   status, and events [{ at, phoneAt, where, step, detail }]. */
+const PLAY_API = 'https://trickyssc-play.nirala01.workers.dev';
+let PT = [];
+const PT_OPEN = new Set();
+const PT_STEP = {
+  opened: 'Tapped Buy', 'not-on-sale': 'Pass not on sale in Play', 'play-open': 'Google Play sheet opened', 'play-open-failed': 'Google Play sheet did not open',
+  cancelled: 'Cancelled', error: 'Google Play error', pending: 'Pending at bank', 'already-owned': 'Already paid earlier (re-checking)',
+  'paid-at-google': 'Paid at Google Play', 'pass-opened': 'Payment successful shown', 'not-opened': 'Paid, pass NOT opened',
+  'pending-cancelled': 'Pending payment cancelled', message: 'Message shown',
+  'razorpay-chosen': 'Chose Razorpay', 'razorpay-open': 'Razorpay', 'razorpay-paid': 'Paid with Razorpay', 'razorpay-not-confirmed': 'Razorpay paid, not confirmed yet',
+  'razorpay-failed': 'Razorpay failed', 'razorpay-cancelled': 'Razorpay cancelled',
+  'server-paid': 'Server: confirmed & opened', 'server-pending': 'Server: still pending', 'server-not-paid': 'Server: not paid',
+  'server-failed': 'Server: could not open', 'server-other-login': 'Server: other login', 'server-auto-refund': 'Server: upgrade not valid', 'server-busy': 'Server: busy, retried',
+  refund: 'REFUND / chargeback',
+};
+const PT_GOOD = ['pass-opened', 'server-paid', 'razorpay-paid', 'paid-at-google'];
+const PT_BAD = ['error', 'play-open-failed', 'not-opened', 'server-failed', 'server-other-login', 'refund', 'razorpay-failed', 'server-not-paid', 'not-on-sale', 'razorpay-not-confirmed', 'server-auto-refund'];
+const PT_WARN = ['pending', 'server-pending', 'cancelled', 'pending-cancelled', 'razorpay-cancelled', 'already-owned', 'server-busy'];
+const ptWhereCls = w => ({ 'Google Play': 'play', 'Google choice screen': 'play', 'Our server': 'srv', 'Google notification': 'ntf', Razorpay: 'rzp' }[w] || '');
+const ptTime = t => t ? new Date(t).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true, timeZone: IST }) : '—';
+const ptAgo = t => { const m = Math.round((Date.now() - t) / 60000); return m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
+
+async function ptLoad() {
+  const user = auth.currentUser;
+  if (!user) return;
+  $('ptList').innerHTML = '<div class="empty">Loading…</div>';
+  try {
+    const res = await fetch(PLAY_API + '/admin-track', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ idToken: await user.getIdToken(), days: Number($('ptDays').value) || 30 }) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) throw new Error(data.error || ('HTTP ' + res.status));
+    PT = (data.rows || []).map(ptDerive);
+    ptTwice();
+    ptRender();
+  } catch (e) {
+    $('ptList').innerHTML = '<div class="empty">Could not load the tracker: ' + esc(e.message || e) + '</div>';
+  }
+}
+
+/* status shown + what to do now + ready reply */
+function ptDerive(r) {
+  r.events = (r.events || []).slice().sort((a, b) => (a.phoneAt || a.at) - (b.phoneAt || b.at));
+  r.name = r.name || '';
+  r.mobile = r.mobile || r.loginPhone || '';
+  r.email = r.email || r.loginEmail || '';
+  const age = Date.now() - (r.lastAt || 0), st = r.status || 'started';
+  const steps = r.events.map(e => e.step);
+  let k = st;
+  if (st === 'checking' && age > 10 * 60000) k = 'paid-not-opened';
+  if ((st === 'started' || st === 'at-google' || st === 'razorpay') && age > 30 * 60000) k = 'left';
+  if (st === 'paid-not-opened' && steps.includes('server-other-login')) k = 'other-login';
+  r.k = k;
+  r.att = ['paid-not-opened', 'other-login', 'refunded'].includes(k) || (k === 'pending' && age > 60 * 60000) || (k === 'checking');
+  return r;
+}
+/* the same pass paid twice by the same student within 3 days */
+function ptTwice() {
+  const paid = PT.filter(r => r.k === 'paid').sort((a, b) => (a.startedMs || 0) - (b.startedMs || 0));
+  for (let i = 1; i < paid.length; i++) for (let j = 0; j < i; j++) {
+    const a = paid[j], b = paid[i];
+    if (a.uid === b.uid && a.productId === b.productId && a.orderId !== b.orderId && (b.startedMs - a.startedMs) < 3 * 86400000) { b.k = 'twice'; b.att = true; b.twiceOf = a.orderId; }
+  }
+}
+const PT_CHIP = {
+  paid: ['✅ Paid', 's-paid'], pending: ['⏳ Pending at bank', 's-pending'], checking: ['🔎 Checking…', 's-blue'],
+  'paid-not-opened': ['⚠ Paid, pass not opened', 's-bad'], 'other-login': ['⚠ Paid from another login', 's-bad'],
+  refunded: ['⚠ Refunded by Google', 's-bad'], twice: ['⚠ Paid twice', 's-bad'], 'auto-refund': ['↩ Upgrade auto-refund', 's-pending'],
+  failed: ['❌ Failed — not charged', 's-grey'], cancelled: ['↩ Cancelled — not charged', 's-grey'],
+  left: ['… Left without a result', 's-grey'], started: ['… Started', 's-blue'], 'at-google': ['… At Google Play', 's-blue'], razorpay: ['… At Razorpay', 's-blue'],
+};
+function ptNow(r) {
+  const n = (r.name || '').split(' ')[0] || 'there', pass = r.label || 'your pass', ord = r.orderId ? ` (Google order ${r.orderId})` : '';
+  const T = {
+    paid: ['Nothing to do — paid and the pass is open.',
+      `Hi ${n}, your payment for ${pass}${ord} is received and your pass is open — in the app and on trickyssc.com with the same login. All the best for your exam!`],
+    pending: ['The bank / UPI app has not confirmed yet. Google confirms or cancels it by itself; the pass opens automatically when confirmed. If cancelled, the student is not charged.',
+      `Hi ${n}, your payment for ${pass} is still pending at your bank / UPI app. Please don't pay again. As soon as Google Play confirms it, your pass opens by itself. If the bank doesn't confirm it, Google cancels it and no money is taken.`],
+    checking: ['Google said paid a few minutes ago; our server check is still running. Look again in a few minutes.', ''],
+    'paid-not-opened': [`Paid at Google but the pass did not open. In Play Console → Order management, search ${r.orderId || 'the order'}; if it says Charged, press <b>Open pass</b>.`,
+      `Hi ${n}, we can see your payment for ${pass}${ord}. Your pass is open now — please close and reopen the app once. Sorry for the trouble.`],
+    'other-login': ['This payment belongs to a different TrickySSC login on the same phone / Play account. Ask which login they used; or open the pass here if you are sure.',
+      `Hi ${n}, this payment was made while signed in with a different TrickySSC login. Please sign in with that login and the pass opens. Not sure which one? Reply with the Gmail on your Google Play receipt.`],
+    refunded: ['Google refunded this order. The pass is still open — press Revoke in the orders table (or keep it open).',
+      `Hi ${n}, Google Play has refunded your payment for ${pass}${ord}, so this pass will be closed. You can buy it again any time.`],
+    twice: [`Same pass paid twice (first order ${r.twiceOf || ''}). Refund this later order in Play Console → Order management → ${r.orderId || 'order'} → Refund.`,
+      `Hi ${n}, you paid twice for ${pass}. We are refunding the extra payment${ord}; Google Play returns it to you in 3-5 working days.`],
+    'auto-refund': ['An upgrade bought by an account it did not fit. It was not used; Google refunds it automatically within 3 days.',
+      `Hi ${n}, the upgrade you paid for did not match your account, so it was not used. Google Play refunds it automatically within 3 days. Reply here if you want help choosing the right pass.`],
+    failed: ['Payment did not go through — no money taken.',
+      `Hi ${n}, your payment for ${pass} did not go through, so no money was taken. You can try again from the Plans tab in the app. If something went wrong while paying, reply here and I'll help.`],
+    cancelled: ['Closed without paying — no money taken.',
+      `Hi ${n}, your payment for ${pass} was not completed, so you were not charged. If you faced any problem while paying, reply here and I'll help.`],
+    left: ['Opened the payment but no result came back (app closed / sheet left open). Usually not charged.',
+      `Hi ${n}, I noticed you tried to buy ${pass} but the payment was not completed. Need any help with it?`],
+  };
+  return T[r.k] || ['In progress.', ''];
+}
+const ptCourse = pid => pid === 'pass_all_mocks' ? 'p-all-mocks' : /^pass_/.test(pid || '') ? 'p-' + pid.slice(5).replace(/_/g, '-') + '-mocks' : '';
+
+function ptRender() {
+  const q = $('ptQ').value.trim().toLowerCase(), f = $('ptF').value;
+  const att = PT.filter(r => r.att);
+  $('ptAlert').innerHTML = !PT.length ? '' : att.length
+    ? `<div class="pt-alert">⚠ ${att.length} app payment${att.length > 1 ? 's need' : ' needs'} attention: ` +
+      att.slice(0, 6).map(r => esc((r.name || r.email || r.mobile || 'student') + ' — ' + PT_CHIP[r.k][0].replace(/^⚠ /, ''))).join(' · ') + (att.length > 6 ? ' …' : '') + '</div>'
+    : `<div class="pt-alert ok">✓ No app payment problems in this period (${PT.filter(r => r.k === 'paid').length} paid, ${PT.length} attempts).</div>`;
+  const list = PT.filter(r => {
+    if (f === 'att' && !r.att) return false;
+    if (f === 'paid' && r.k !== 'paid') return false;
+    if (f === 'pending' && r.k !== 'pending') return false;
+    if (f === 'nopay' && !['failed', 'cancelled', 'left'].includes(r.k)) return false;
+    if (f === 'refunded' && !['refunded', 'auto-refund'].includes(r.k)) return false;
+    if (!q) return true;
+    return [r.name, r.email, r.loginEmail, r.mobile, r.loginPhone, r.orderId, r.uid, r.label, r.productId].join(' ').toLowerCase().includes(q);
+  });
+  if (!list.length) { $('ptList').innerHTML = `<div class="empty">${PT.length ? 'Nothing matches.' : 'No app payment attempts yet in this period. Attempts appear here from the app version with the tracker.'}</div>`; return; }
+  $('ptList').innerHTML = list.slice(0, 300).map(ptCard).join('');
+}
+function ptCard(r) {
+  const [chip, cls] = PT_CHIP[r.k] || [r.k, 's-grey'];
+  const [now, reply] = ptNow(r);
+  const open = PT_OPEN.has(r.id) || (r.att && !PT_OPEN.has('x' + r.id));
+  const google = r.loginMethod === 'google';
+  const playMail = google && r.loginEmail ? esc(r.loginEmail) + ' <span class="em">(Google login — usually the same as Play Store)</span>'
+    : '<span class="em">Not shared by Google — the receipt has the order no.</span>';
+  const ev = r.events.map(e => {
+    const c = PT_GOOD.includes(e.step) ? 'g' : PT_BAD.includes(e.step) ? 'r' : PT_WARN.includes(e.step) ? 'y' : '';
+    return `<div class="pt-ev ${c}"><span class="tm">${esc(ptTime(e.phoneAt || e.at))}</span><span class="wh ${ptWhereCls(e.where)}">${esc(e.where || 'App')}</span>` +
+      `<b>${esc(PT_STEP[e.step] || e.step)}</b>${e.detail ? ' — <span class="dt">' + esc(e.detail) + '</span>' : ''}</div>`;
+  }).join('');
+  const canOpen = ['paid-not-opened', 'other-login', 'checking'].includes(r.k);
+  return `<div class="pt-item${r.att ? ' att' : ''}">
+    <div class="pt-head">
+      <div><span class="nm">${esc(r.name || r.email || r.mobile || r.uid || 'Unknown')}</span>
+        ${google ? '<span class="pill p-google">Google</span>' : r.loginMethod === 'mobile' ? '<span class="pill p-phone">Mobile</span>' : ''}
+        ${r.test ? '<span class="pill p-test">test card</span>' : ''}
+        <div class="em">${esc(r.label || r.productId || '')}${r.priceText || r.price ? ' · ' + esc(r.priceText || ('₹' + r.price)) : ''}${r.gateway === 'razorpay' ? ' · Razorpay' : ''}</div></div>
+      <div style="text-align:right"><span class="pill ${cls}">${chip}</span><div class="em" style="margin-top:.2rem">${r.lastAt ? esc(ptAgo(r.lastAt)) : ''}</div></div>
+    </div>
+    <div class="pt-meta">
+      <div><b>Login</b>${esc(r.loginEmail || r.email || '—')}${r.mobile ? '<br>' + esc(r.mobile) : ''}</div>
+      <div><b>Play receipt Gmail</b>${playMail}</div>
+      <div><b>Google order no.</b><span class="mono">${esc(r.orderId || '—')}</span></div>
+      <div><b>Started · from</b>${esc(ptTime(r.startedMs))}${r.via ? ' · ' + esc(r.via) : ''}</div>
+      <div><b>App version</b>${esc(r.appVersion || '—')}</div>
+    </div>
+    <div class="pt-now"><b>Now what:</b> ${now}${reply ? `<div class="rp">${esc(reply)}</div>` : ''}
+      <div class="pt-btns">
+        ${reply ? `<button class="act" data-pt="copy" data-id="${esc(r.id)}">Copy reply</button>` : ''}
+        ${reply && waNumber(r.mobile) ? `<button class="act" data-pt="wa" data-id="${esc(r.id)}">WhatsApp</button>` : ''}
+        ${reply && r.email ? `<button class="act" data-pt="ml" data-id="${esc(r.id)}">Email</button>` : ''}
+        ${r.orderId ? `<button class="act" data-pt="ord" data-id="${esc(r.id)}">Copy order no.</button>` : ''}
+        ${canOpen && r.uid ? `<button class="act" data-pt="grant" data-id="${esc(r.id)}">Open pass</button>` : ''}
+      </div></div>
+    <button class="pt-more" data-pt="tl" data-id="${esc(r.id)}">${open ? '▾ Hide' : '▸ Show'} all steps (${r.events.length})</button>
+    ${open ? `<div class="pt-tl">${ev || '<div class="em">No steps recorded.</div>'}</div>` : ''}
+  </div>`;
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest?.('[data-pt]');
+  if (!b) return;
+  const r = PT.find(x => x.id === b.getAttribute('data-id'));
+  if (!r) return;
+  const act = b.getAttribute('data-pt'), reply = ptNow(r)[1];
+  if (act === 'tl') {
+    const open = PT_OPEN.has(r.id) || (r.att && !PT_OPEN.has('x' + r.id));
+    if (open) { PT_OPEN.delete(r.id); PT_OPEN.add('x' + r.id); } else { PT_OPEN.add(r.id); PT_OPEN.delete('x' + r.id); }
+    ptRender(); return;
+  }
+  if (act === 'copy' || act === 'ord') {
+    const ok = await fuCopy(act === 'ord' ? r.orderId : reply);
+    const was = b.textContent; b.textContent = ok ? 'Copied ✓' : 'Copy failed'; setTimeout(() => { b.textContent = was; }, 1200); return;
+  }
+  if (act === 'grant') { openGrant({ uid: r.uid, email: r.email, courseId: ptCourse(r.productId) }); return; }
+  if (act === 'wa' || act === 'ml') {
+    /* the normal message dialog (your email mode), with this reply; not counted as a sales follow-up */
+    fcOpen(act, 'follow', { uid: r.uid, name: r.name, mobile: r.mobile, email: r.email, courseId: ptCourse(r.productId) });
+    FC.rec = { name: r.name };
+    $('fcTitle').textContent = 'Payment reply — ' + (act === 'wa' ? 'WhatsApp' : 'Email');
+    $('fcText').value = reply;
+    $('fcSubj').value = 'Your TrickySSC payment' + (r.orderId ? ' — ' + r.orderId : '');
+  }
+});
+$('ptLoad').onclick = ptLoad;
+$('ptDays').onchange = ptLoad;
+$('ptQ').oninput = ptRender;
+$('ptF').onchange = ptRender;
+setInterval(() => { if (document.visibilityState === 'visible' && auth.currentUser && PT_OPEN.size < 1) ptLoad(); }, 120000);
 </script>
 </body>
 </html>

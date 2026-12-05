@@ -145,6 +145,71 @@ class Billing with WidgetsBindingObserver {
     }, SetOptions(merge: true)).catchError((_) {});
   }
 
+  // ---- TSSC-PAYTRACK-V1 (2026-12-05): every step of an app payment, for the tracker on admin-premium.html.
+  // Sent to the trickyssc-play Worker (POST /track), which keeps one record per attempt (no Firestore rules
+  // change). An attempt starts at the Buy tap; its id is kept on the phone per pass, so a slow payment that
+  // finishes after the app was closed still lands on the same record.
+  final _attempts = <String, String>{};
+  Future<String> _attemptFor(String pid, {bool fresh = false}) async {
+    if (!fresh && _attempts[pid] != null) return _attempts[pid]!;
+    SharedPreferences? p;
+    try {
+      p = await SharedPreferences.getInstance();
+    } catch (_) {}
+    if (!fresh) {
+      final kept = p?.getString('pay_attempt.$pid');
+      if (kept != null && kept.isNotEmpty) return _attempts[pid] = kept;
+    }
+    final id = '${DateTime.now().millisecondsSinceEpoch}-${(DateTime.now().microsecond * 7919 % 100000).toString().padLeft(5, '0')}';
+    _attempts[pid] = id;
+    try {
+      await p?.setString('pay_attempt.$pid', id);
+    } catch (_) {}
+    return id;
+  }
+
+  /// One tracker step. [where]: app, play, choice, razorpay. Never throws, never blocks a payment for long.
+  Future<void> track(String step, String pid, {String detail = '', String where = 'app', String? token, bool fresh = false, String via = '', String gateway = 'google-play', String? orderId}) async {
+    try {
+      final u = FirebaseAuth.instance.currentUser;
+      if (u == null) return;
+      final attempt = pid.isEmpty ? '' : await _attemptFor(pid, fresh: fresh);
+      final google = u.providerData.any((x) => x.providerId == 'google.com');
+      await http
+          .post(Uri.parse('$playApi/track'),
+              headers: {'content-type': 'application/json'},
+              body: jsonEncode({
+                'idToken': await u.getIdToken(),
+                'attempt': attempt,
+                'step': step,
+                'clientMs': DateTime.now().millisecondsSinceEpoch,
+                'where': where,
+                'detail': detail,
+                'productId': pid,
+                'label': pid.isEmpty ? '' : passName(pid),
+                'price': _prices[pid],
+                'priceText': _priceText[pid] ?? '',
+                'purchaseToken': token ?? '',
+                'orderId': orderId ?? '',
+                'gateway': gateway,
+                'via': via,
+                'appVersion': appVersion,
+                'loginEmail': u.email ?? '',
+                'loginPhone': u.phoneNumber ?? '',
+                'loginMethod': google ? 'google' : (u.phoneNumber ?? '').isNotEmpty ? 'mobile' : 'email',
+              }))
+          .timeout(const Duration(seconds: 8));
+    } catch (_) {}
+  }
+
+  final _priceText = <String, String>{};
+
+  /// A message shown to the student during a payment, also written on the tracker (exact text).
+  void _tell(String pid, String msg) {
+    onMessage?.call(msg);
+    track('message', pid, detail: 'Shown to student: "$msg"');
+  }
+
   String _keyOf(String productId) {
     for (final e in exams) {
       if (productFor(e) == productId) return e.pass;
@@ -272,6 +337,7 @@ class Billing with WidgetsBindingObserver {
     onMessage?.call('Your pending payment was not completed by the bank, so Google Play cancelled it. You have not been charged.');
     for (final id in gone) {
       recordIntent('failed', _keyOf(id), {'failedAt': 'pending-cancelled', 'lastError': 'pending payment not completed'});
+      track('pending-cancelled', id, where: 'play', detail: 'The bank did not complete the pending payment; Google Play cancelled it. Shown: "Your pending payment was not completed by the bank, so Google Play cancelled it. You have not been charged."');
     }
   }
 
@@ -283,6 +349,8 @@ class Billing with WidgetsBindingObserver {
         _waitIds.add(p.productID);
         waiting.value = p.productID;
         recordIntent('google-play', _keyOf(p.productID), {'failedAt': '', 'lastError': 'payment pending in Google Play'});
+        track('pending', p.productID, where: 'play', token: p.verificationData.serverVerificationData,
+            detail: 'Payment started but not confirmed yet (UPI / net banking: the bank confirms later). Student sees the yellow "waiting for Google Play" card.');
         continue;
       }
       final wasWaiting = _waitIds.contains(p.productID);
@@ -294,18 +362,21 @@ class Billing with WidgetsBindingObserver {
         final owned = (p.error?.message ?? '').contains('itemAlreadyOwned');
         final pid = p.productID.isEmpty ? _lastProduct : p.productID;
         if (owned) {
-          onMessage?.call('You have already paid for this pass. You were not charged again. Opening it now…');
+          track('already-owned', pid, where: 'play', detail: 'Google Play: this Play account already owns this pass (an earlier payment not closed yet). Nothing new charged; re-checking the earlier payment.');
+          _tell(pid, 'You have already paid for this pass. You were not charged again. Opening it now…');
           recordIntent('google-play', _keyOf(pid), {'failedAt': '', 'lastError': 'already owned on Google Play, re-checking'});
           recheck();
           Future<void>.delayed(const Duration(seconds: 4), () => onGranted?.call());
         } else if (_waitIds.isNotEmpty) {
           // 2026-12-03: an error from Play while an earlier payment is still being confirmed (slow UPI / bank).
           // That payment may well succeed, so never say "not charged" here.
-          onMessage?.call('Your payment is still being confirmed by Google Play. Please do not pay again. Your pass opens by itself.');
+          track('error', pid, where: 'play', detail: 'Google Play error while an earlier payment is still pending: ${p.error?.code ?? ''} ${p.error?.message ?? ''}'.trim());
+          _tell(pid, 'Your payment is still being confirmed by Google Play. Please do not pay again. Your pass opens by itself.');
           recordIntent('google-play', _keyOf(pid), {'failedAt': '', 'lastError': 'error while a payment is pending: ${p.error?.message ?? ''}'});
           recheck();
         } else {
-          onMessage?.call('Payment did not go through. You have not been charged.');
+          track('error', pid, where: 'play', detail: 'Google Play error: ${p.error?.code ?? ''} ${p.error?.message ?? 'unknown'}'.trim());
+          _tell(pid, 'Payment did not go through. You have not been charged.');
           recordIntent('failed', _keyOf(pid), {'failedAt': 'google-play', 'lastError': p.error?.message ?? 'error'});
         }
       }
@@ -315,13 +386,19 @@ class Billing with WidgetsBindingObserver {
         final pid = p.productID;
         Future<void>.delayed(const Duration(milliseconds: 1500), () {
           if (Ucb.I.busy) return;
-          onMessage?.call(wasWaiting ? 'Your pending payment was cancelled. You have not been charged.' : 'Payment cancelled. You have not been charged.');
+          track('cancelled', pid, where: 'play', detail: wasWaiting ? 'The pending payment was cancelled.' : 'Student closed the Google Play sheet without paying.');
+          _tell(pid, wasWaiting ? 'Your pending payment was cancelled. You have not been charged.' : 'Payment cancelled. You have not been charged.');
           recordIntent('failed', _keyOf(pid), {'failedAt': 'dismissed', 'lastError': 'closed Google Play'});
         });
       }
       if (p.status == PurchaseStatus.purchased || p.status == PurchaseStatus.restored) {
         // fresh: paid just now, or a payment we were waiting on (it may come back as "restored")
         final fresh = p.status == PurchaseStatus.purchased || _waitIds.contains(p.productID);
+        if (fresh) {
+          await track('paid-at-google', p.productID, where: 'play', token: p.verificationData.serverVerificationData, orderId: p.purchaseID,
+              detail: p.status == PurchaseStatus.purchased ? 'Google Play says: paid. Order ${p.purchaseID ?? ''}. Student sees "please wait" while our server checks it.'
+                  : 'A payment we were waiting for is now paid at Google Play. Order ${p.purchaseID ?? ''}.');
+        }
         if (fresh) busy.value = true;
         bool ok;
         try {
@@ -333,6 +410,7 @@ class Billing with WidgetsBindingObserver {
         // 2026-12-03: Google Play has the payment but the bank has not confirmed it yet (the app re-checked
         // too early). Keep the "waiting" card; no error message. It is checked again on returning to the app.
         if (!ok && _lastError == 'pending') {
+          if (fresh) track('pending', p.productID, detail: 'Re-checked too early: the bank has not confirmed yet. Yellow waiting card stays; checked again when the student returns to the app.');
           _waitIds.add(p.productID);
           waiting.value ??= p.productID;
           continue;
@@ -341,6 +419,7 @@ class Billing with WidgetsBindingObserver {
           if (fresh) recordIntent('paid', _keyOf(p.productID), {'failedAt': '', 'lastError': ''});
           onGranted?.call();
           if (fresh) {
+            track('pass-opened', p.productID, detail: 'App shows "Payment successful — ${passName(p.productID)} unlocked".');
             await _markTold(p.purchaseID ?? '');
             unlocked.value = passName(p.productID);
           } else {
@@ -350,7 +429,8 @@ class Billing with WidgetsBindingObserver {
           }
         } else {
           recordIntent('failed', _keyOf(p.productID), {'failedAt': 'verify', 'lastError': _lastError.isEmpty ? 'paid on Google Play, pass not opened yet' : _lastError});
-          onMessage?.call(_lastError == 'already-full' || _lastError == 'not-eligible'
+          track('not-opened', p.productID, detail: 'Paid at Google Play but the pass did not open from the app${_lastError.isEmpty ? ' (no reply from our server: internet?)' : ': $_lastError'}.');
+          _tell(p.productID, _lastError == 'already-full' || _lastError == 'not-eligible'
               ? 'This upgrade does not match your account, so it was not used. Google Play refunds it automatically within 3 days.'
               : _lastError == 'other-account' || _lastError == 'used'
                   ? 'This payment was made from another TrickySSC login. Sign in with that login and the pass opens.'
@@ -392,6 +472,7 @@ class Billing with WidgetsBindingObserver {
                 'productId': p.productID,
                 'purchaseToken': p.verificationData.serverVerificationData,
                 'amount': _prices[p.productID],
+                'attempt': _attempts[p.productID] ?? '',
               }))
           .timeout(const Duration(seconds: 25));
       final j = jsonDecode(r.body);
@@ -415,6 +496,7 @@ class Billing with WidgetsBindingObserver {
       for (final d in res.productDetails) {
         out[d.id] = d;
         _prices[d.id] = d.rawPrice;
+        _priceText[d.id] = d.price;
       }
     } catch (_) {}
     return out;
@@ -482,17 +564,20 @@ class Billing with WidgetsBindingObserver {
 
   /// Paid students: their one offer.
   Future<void> upgrade(UpgradeQuote q) async {
-    if (q.product != null) await buy(q.product!, q.product!);
+    if (q.product != null) await buy(q.product!, q.product!, via: 'Full Access upgrade offer');
   }
 
   /// Opens Google Play for one pass (from the Plans tab).
-  Future<void> buy(String productId, String courseId) async {
+  Future<void> buy(String productId, String courseId, {String via = ''}) async {
     recordIntent('opened', courseId, {'via': 'plans'});
     opening.value = true; // "Opening Google Play…" from the tap, while the price is fetched
     try {
+      await _attemptFor(productId, fresh: true); // TSSC-PAYTRACK-V1: a new tracker record for this tap
       final d = (await playProducts({productId}))[productId];
+      track('opened', productId, via: via, detail: 'Tapped Buy: ${passName(productId)}${d != null ? ' at ${d.price}' : ''}${via.isNotEmpty ? ' (from $via)' : ''}.');
       if (d == null) {
-        onMessage?.call('This pass is not on sale in the app yet. Please try again after the next update.');
+        track('not-on-sale', productId, detail: 'Google Play did not list this pass (not on sale / Play unavailable on the phone).');
+        _tell(productId, 'This pass is not on sale in the app yet. Please try again after the next update.');
         return;
       }
       await _launch(d);
@@ -508,9 +593,12 @@ class Billing with WidgetsBindingObserver {
     _lastProduct = d.id;
     opening.value = true;
     try {
-      await _iap.buyConsumable(purchaseParam: PurchaseParam(productDetails: d, applicationUserName: u.uid), autoConsume: false);
-    } catch (_) {
-      onMessage?.call('Could not open Google Play. Please try again.');
+      final started = await _iap.buyConsumable(purchaseParam: PurchaseParam(productDetails: d, applicationUserName: u.uid), autoConsume: false);
+      track(started ? 'play-open' : 'play-open-failed', d.id, where: 'play',
+          detail: started ? 'Google Play payment sheet opened (${d.price}${Ucb.I.on ? ', with the Google Play / Razorpay choice' : ''}).' : 'Google Play refused to open the payment sheet.');
+    } catch (e) {
+      track('play-open-failed', d.id, where: 'play', detail: 'Google Play sheet could not open: ${'$e'.length > 200 ? '$e'.substring(0, 200) : e}');
+      _tell(d.id, 'Could not open Google Play. Please try again.');
     } finally {
       opening.value = false;
     }
@@ -570,7 +658,7 @@ class Billing with WidgetsBindingObserver {
             FilledButton(
               onPressed: () {
                 Navigator.pop(c);
-                buy(allMocksProduct, 'all-mocks');
+                buy(allMocksProduct, 'all-mocks', via: 'Full Access popup');
               },
               style: FilledButton.styleFrom(backgroundColor: const Color(0xFFD97706), minimumSize: const Size.fromHeight(52), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
               child: Text(price == null ? 'Get Full Access' : 'Get Full Access for $price', style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w900)),
@@ -713,6 +801,7 @@ class Billing with WidgetsBindingObserver {
         products = res.productDetails;
         for (final d in products) {
           _prices[d.id] = d.rawPrice;
+          _priceText[d.id] = d.price;
         }
       }
     } catch (_) {}
@@ -741,8 +830,11 @@ class Billing with WidgetsBindingObserver {
                   decoration: softCard(radius: 18, glow: best ? const Color(0xFFF59E0B) : exam.c1),
                   child: InkWell(
                     borderRadius: BorderRadius.circular(18),
-                    onTap: () {
+                    onTap: () async {
                       Navigator.pop(c);
+                      // TSSC-PAYTRACK-V1: a new tracker record for this tap
+                      await _attemptFor(d.id, fresh: true);
+                      track('opened', d.id, via: '${exam.name} buy sheet', detail: 'Tapped Buy: ${passName(d.id)} at ${d.price} (from the ${exam.name} buy sheet).');
                       _launch(d);
                     },
                     child: Padding(

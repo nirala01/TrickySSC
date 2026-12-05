@@ -297,7 +297,7 @@ Future<void> showRatePopup(BuildContext context, {required Exam exam, required P
                       ]),
                       const SizedBox(height: 10),
                       FilledButton(
-                        onPressed: busy ? null : () => closeWith(() => Billing.I.buy(allMocksProduct, 'all-mocks')),
+                        onPressed: busy ? null : () => closeWith(() => Billing.I.buy(allMocksProduct, 'all-mocks', via: 'after-test popup')),
                         style: FilledButton.styleFrom(backgroundColor: const Color(0xFFD97706), minimumSize: const Size.fromHeight(44), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
                         child: Text('Get Full Access for $priceText', style: const TextStyle(fontWeight: FontWeight.w900)),
                       ),

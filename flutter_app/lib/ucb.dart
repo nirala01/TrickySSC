@@ -89,6 +89,7 @@ class Ucb {
       if (prods.isNotEmpty) pid = '${(prods.first as dynamic).id}';
     } catch (_) {}
     final token = '${details.externalTransactionToken}';
+    Billing.I.track('razorpay-chosen', pid, where: 'choice', gateway: 'razorpay', detail: 'Student picked Razorpay on Google\'s choice screen.'); // TSSC-PAYTRACK-V1
     if (pid.isEmpty || token.isEmpty || token == 'null') {
       Billing.I.onMessage?.call('Could not start the Razorpay payment. Please try again.');
       return;
@@ -117,6 +118,7 @@ class Ucb {
       return;
     }
     Billing.I.recordIntent('razorpay-app', course);
+    Billing.I.track('razorpay-open', pid, where: 'razorpay', gateway: 'razorpay', detail: 'State: ${_title(state)}. Creating the Razorpay order.');
     Billing.I.step.value = 'Opening Razorpay…';
     Map<String, dynamic> order;
     try {
@@ -137,15 +139,18 @@ class Ucb {
           .timeout(const Duration(seconds: 20));
       order = Map<String, dynamic>.from(jsonDecode(r.body) as Map);
       if (r.statusCode != 200 || order['orderId'] == null) {
+        Billing.I.track('razorpay-failed', pid, where: 'razorpay', gateway: 'razorpay', detail: 'Our server could not create the Razorpay order: ${order['error'] ?? r.statusCode}. Student not charged.');
         say?.call('${order['error'] ?? 'Could not start the payment. Please try again.'}');
         return;
       }
     } catch (_) {
+      Billing.I.track('razorpay-failed', pid, where: 'razorpay', gateway: 'razorpay', detail: 'Could not reach our payment server (internet?). Student not charged.');
       say?.call('Could not reach the payment server. Please check your internet and try again. You have not been charged.');
       return;
     }
     Billing.I.step.value = null;
     _productId = pid;
+    Billing.I.track('razorpay-open', pid, where: 'razorpay', gateway: 'razorpay', detail: 'Razorpay checkout opened. Razorpay order ${order['orderId']}, ${order['amount'] is num ? '₹${(order['amount'] as num) / 100}' : ''}.');
     final rzp = _rzp ??= Razorpay();
     rzp.clear();
     rzp.on(Razorpay.EVENT_PAYMENT_SUCCESS, _onSuccess);
@@ -188,6 +193,9 @@ class Ucb {
     } catch (_) {}
     Billing.I.step.value = null;
     Billing.I.onGranted?.call();
+    Billing.I.track(ok ? 'razorpay-paid' : 'razorpay-not-confirmed', _productId, where: 'razorpay', gateway: 'razorpay',
+        detail: ok ? 'Razorpay payment ${r.paymentId} (order ${r.orderId}) confirmed by our server. Pass opened.'
+            : 'Razorpay took payment ${r.paymentId} (order ${r.orderId}) but our server check failed. Razorpay\'s webhook should open the pass within a minute.');
     if (ok) {
       Billing.I.recordIntent('paid', Billing.I.keyOf(_productId), {'failedAt': '', 'lastError': ''});
       Billing.I.unlocked.value = Billing.I.passName(_productId);
@@ -202,6 +210,8 @@ class Ucb {
   void _onError(PaymentFailureResponse r) {
     Billing.I.recordIntent('failed', Billing.I.keyOf(_productId), {'failedAt': 'razorpay-app', 'lastError': '${r.code} ${r.message ?? ''}'.trim()});
     final cancelled = r.code == Razorpay.PAYMENT_CANCELLED;
+    Billing.I.track(cancelled ? 'razorpay-cancelled' : 'razorpay-failed', _productId, where: 'razorpay', gateway: 'razorpay',
+        detail: cancelled ? 'Student closed Razorpay without paying.' : 'Razorpay error ${r.code}: ${r.message ?? ''}');
     Billing.I.onMessage?.call(cancelled
         ? 'Payment cancelled. You have not been charged.'
         : 'Payment not completed. If money was taken, Razorpay returns it within 5-7 days, or your pass opens by itself. Please try again.');
