@@ -176,7 +176,99 @@
     document.documentElement.style.overflow = 'hidden';
     document.body.appendChild(w);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', prompt); else prompt();
+  // ---- the small banner: a strip at the bottom that covers nothing important (the format Google asks for) ----
+  function banner() {
+    if (!/Android/i.test(navigator.userAgent || '') || inApp() || quietPage()) return;
+    try { if (Number(localStorage.getItem(KEY) || 0) > Date.now()) return; } catch (e) {}
+    if (document.getElementById('tsscGetAppBar') || document.getElementById('tsscGetAppFull')) return;
+    var st = document.createElement('style');
+    st.id = 'tsscGetAppBarCss';
+    st.textContent =
+      '#tsscGetAppBar{position:fixed;left:0;right:0;bottom:0;z-index:2147482998;overflow:hidden;border-radius:18px 18px 0 0;' +
+        'background:linear-gradient(110deg,#0B1220 0%,#16233B 55%,#1E3A5F 100%);box-shadow:0 -10px 30px rgba(2,6,23,.38);' +
+        'padding:13px 12px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;font-family:inherit;' +
+        'animation:tgaUp .5s cubic-bezier(.2,.9,.3,1.2) both}' +
+      '#tsscGetAppBar:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#F97316,#FBBF24,#F97316)}' +
+      '#tsscGetAppBar:after{content:"";position:absolute;top:0;bottom:0;width:70px;left:-90px;transform:skewX(-20deg);' +
+        'background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);animation:tgaShine 4.5s ease-in-out 1.2s infinite;pointer-events:none}' +
+      '#tsscGetAppBar .tga-ic{flex:0 0 46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#FB923C,#EA580C);display:flex;align-items:center;justify-content:center;' +
+        'box-shadow:0 4px 14px rgba(249,115,22,.45);animation:tgaHop 3s ease-in-out 1s infinite}' +
+      '#tsscGetAppBar .tga-t{flex:1;min-width:0}' +
+      '#tsscGetAppBar .tga-h{font-weight:800;font-size:.95rem;color:#fff;line-height:1.2;white-space:nowrap;display:flex;align-items:center;gap:6px}' +
+      '#tsscGetAppBar .tga-new{position:relative;font-size:.6rem;font-weight:900;letter-spacing:.06em;color:#0B1220;background:#FBBF24;border-radius:6px;padding:2px 6px;animation:tgaTwinkle 1.3s ease-in-out infinite}' +
+      '#tsscGetAppBar .tga-new:before,#tsscGetAppBar .tga-new:after{content:"\\2726";position:absolute;color:#FFF7C2;text-shadow:0 0 6px #FDE68A;pointer-events:none;animation:tgaStar 1.3s ease-in-out infinite}' +
+      '#tsscGetAppBar .tga-new:before{font-size:.7rem;top:-9px;right:-7px}' +
+      '#tsscGetAppBar .tga-new:after{font-size:.5rem;bottom:-6px;left:-5px;animation-delay:.65s}' +
+      '#tsscGetAppBar .tga-s{font-size:.76rem;color:#CBD5E1;line-height:1.3;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '#tsscGetAppBar .tga-go{position:relative;z-index:1;flex:0 0 auto;display:flex;align-items:center;gap:5px;padding:.66rem .9rem;border-radius:12px;border:0;' +
+        'background:linear-gradient(135deg,#FB923C,#EA580C);color:#fff;font-weight:900;font-size:.92rem;cursor:pointer;animation:tgaPulse 1.8s ease-out 1.5s infinite}' +
+      '#tsscGetAppBar .tga-x{position:relative;z-index:1;flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#CBD5E1;font-size:1.05rem;line-height:1;cursor:pointer}' +
+      '@keyframes tgaTwinkle{0%,100%{background:#FBBF24;box-shadow:0 0 0 rgba(253,224,71,0);transform:scale(1)}50%{background:#FEF08A;box-shadow:0 0 12px 3px rgba(253,224,71,.85);transform:scale(1.1)}}' +
+      '@keyframes tgaStar{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}' +
+      '@keyframes tgaUp{from{transform:translateY(110%)}to{transform:none}}' +
+      '@keyframes tgaShine{0%{left:-90px}45%,100%{left:110%}}' +
+      '@keyframes tgaHop{0%,80%,100%{transform:none}86%{transform:translateY(-5px)}92%{transform:none}96%{transform:translateY(-2px)}}' +
+      '@keyframes tgaPulse{0%{box-shadow:0 0 0 0 rgba(251,146,60,.65)}70%,100%{box-shadow:0 0 0 12px rgba(251,146,60,0)}}' +
+      '@media (prefers-reduced-motion:reduce){#tsscGetAppBar,#tsscGetAppBar:after,#tsscGetAppBar .tga-ic,#tsscGetAppBar .tga-go,#tsscGetAppBar .tga-new,#tsscGetAppBar .tga-new:before,#tsscGetAppBar .tga-new:after{animation:none}}';
+    document.head.appendChild(st);
+    var w = document.createElement('div');
+    w.id = 'tsscGetAppBar';
+    w.innerHTML =
+      '<div class="tga-ic">' + phoneIcon(27, '#fff') + '</div>' +
+      '<div class="tga-t"><div class="tga-h">TrickySSC App <span class="tga-new">NEW</span></div>' +
+      '<div class="tga-s">Faster mocks &middot; Free</div></div>' +
+      '<button type="button" class="tga-go" data-x="1">Download <span aria-hidden="true">&#8595;</span></button>' +
+      '<button type="button" class="tga-x" data-x="0" aria-label="Close">&times;</button>';
+    var st2 = document.createElement('style');
+    var timers = [];
+    function floats() { return document.querySelectorAll('.tgf,.ytf'); }
+    function tidy() {
+      st.remove(); st2.remove();
+      timers.forEach(clearTimeout);
+      [].forEach.call(floats(), function (f) { f.style.removeProperty('left'); f.style.removeProperty('right'); f.style.translate = ''; });
+    }
+    w.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('button[data-x]') : null;
+      if (!b) return;
+      w.remove(); tidy();
+      if (b.getAttribute('data-x') === '1') { snooze(7); show(URL_PLAY, 'banner'); } else snooze(1);
+    });
+    document.body.appendChild(w);
+    var h = w.offsetHeight;
+    // while the strip is up, the Telegram and YouTube buttons become two matching chips in one row just above it
+    st2.textContent = 'body{padding-bottom:' + (h + 56) + 'px!important}' +
+      '.tgf,.ytf{bottom:' + (h + 10) + 'px!important;top:auto!important;animation:none!important}' +
+      '.tgf-hop{animation:none!important}' +
+      '.tgf-a,.ytf-a{height:40px!important;box-sizing:border-box!important;padding:4px 14px 4px 4px!important;gap:8px!important;border-radius:999px!important;' +
+        'border:1.5px solid rgba(255,255,255,.9)!important;animation:none!important;box-shadow:0 6px 16px rgba(2,6,23,.28)!important}' +
+      '.tgf-a:after{display:none!important}' +
+      '.tgf-ic,.ytf-ic{flex:0 0 30px!important;width:30px!important;height:30px!important;box-shadow:none!important}' +
+      '.tgf-ic svg,.ytf-ic svg{width:17px!important;height:17px!important}' +
+      '.tgf-t,.ytf-t{font-size:14px!important;font-weight:800!important}' +
+      '.tgf-x,.ytf-x{display:none!important}' +
+      '.tgf.min .tgf-a,.ytf.min .ytf-a{padding:4px!important}';
+    document.head.appendChild(st2);
+    function row() {
+      if (!w.isConnected) return;
+      var x = 12;
+      ['.ytf', '.tgf'].forEach(function (sel) {
+        var f = document.querySelector(sel);
+        if (!f || !f.offsetWidth) return;
+        f.style.setProperty('right', 'auto', 'important');
+        f.style.setProperty('left', x + 'px', 'important');
+        x += f.offsetWidth + 8;
+        // same baseline for both chips, 10px above the strip
+        f.style.translate = '';
+        var a = f.querySelector('a') || f, d = Math.round((window.innerHeight - h - 10) - a.getBoundingClientRect().bottom);
+        if (d) f.style.translate = '0 ' + d + 'px';
+      });
+    }
+    [0, 500, 1200, 2500, 4000, 6000, 9000, 14000].forEach(function (ms) { timers.push(setTimeout(row, ms)); });
+    window.addEventListener('resize', row);
+  }
+  window.__tsscGetAppBanner = banner;
+  // the small banner is what visitors get; the full-screen card (prompt) is kept but not used
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', banner); else banner();
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addAppButton); else addAppButton();
   // preview only: ?appcard=paid shows the "Course unlocked" step of the buy popup without a payment
