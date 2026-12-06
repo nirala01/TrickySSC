@@ -9,6 +9,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'install_source.dart';
 import 'ui/soft.dart';
 
 /// Set by the build: --dart-define=APP_VERSION=2.0.<run>
@@ -158,6 +159,7 @@ class _ProfileGateState extends State<ProfileGate> with WidgetsBindingObserver {
       'appOpens': FieldValue.increment(1),
       'appDays': FieldValue.arrayUnion([DateTime.now().toUtc().add(const Duration(hours: 5, minutes: 30)).toIso8601String().substring(0, 10)]),
     }, SetOptions(merge: true)).catchError((_) {});
+    stampInstallSource(_ref, widget.user.uid); // TSSC-INSTALLSRC-V1
   }
 
   Future<void> _save() async {
