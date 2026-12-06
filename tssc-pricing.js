@@ -223,3 +223,15 @@
     product: product
   };
 })(window);
+
+/* TSSC-WEBONLY-V1: every page that sells a pass also loads the app notes (tssc-getapp.js): the note before
+   Google Play, and "Practise on the app" in the Course unlocked step. */
+(function () {
+  try {
+    if (window.__tsscGetApp || document.querySelector('script[src*="tssc-getapp.js"]')) return;
+    var s = document.createElement('script');
+    s.src = 'https://trickyssc.com/tssc-getapp.js';
+    s.defer = true;
+    document.head.appendChild(s);
+  } catch (e) {}
+})();
