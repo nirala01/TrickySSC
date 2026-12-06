@@ -627,6 +627,7 @@ def page(title, desc, canonical, body, index, subj=None, extra_head="", extra_js
 </div>
 {foot(index)}
 {ACCOUNT_JS}{TOGGLE_JS}{extra_js}
+<script src="/tssc-getapp.js" defer></script>
 </body>
 </html>
 """

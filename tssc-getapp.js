@@ -26,7 +26,7 @@
   // PREVIEW: while LIVE is false nothing here runs for visitors. To see it on your own phone open any page with
   // ?appcard=1 (e.g. trickyssc.com/?appcard=1); it then stays on in that browser until ?appcard=0.
   // ?appcard=paid on a mock page also opens the "Course unlocked" step. Set LIVE = true to publish for everyone.
-  var LIVE = false;
+  var LIVE = true;
   var pv = (location.search.match(/[?&]appcard=(\w+)/) || [])[1] || '';
   try {
     if (pv === '0') localStorage.removeItem('tssc_getapp_preview');
@@ -145,7 +145,8 @@
   function quietPage() {
     var p = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
     return /^(admin|batch-|upload|app\.html|app-|candidates|login|testcheck|solution-updater|reports-admin)/.test(p) ||
-      /^(test|mock-test|chapterwise-test|pyq-chapter-test|my-revision|test-analysis)/.test(p);
+      /^(test|mock-test|chapterwise-test|pyq-chapter-test|my-revision|test-analysis)/.test(p) ||
+      /(admin|uploader|cleaner|inspector|checker|translator|pipeline|-diag|^ai-|^loader|^offline)/.test(p);   // internal tools
   }
   function snooze(days) { try { localStorage.setItem(KEY, String(Date.now() + days * 864e5)); } catch (e) {} }
   function prompt() {

@@ -1612,6 +1612,7 @@ onAuthStateChanged(_auth, async user => {{
 }});
 </script>
 {MOCK_PROMO}
+<script src="/tssc-getapp.js" defer></script>
 </body>
 </html>
 """
@@ -1903,6 +1904,7 @@ def render_tier2_page(main_page, ordered):
 {nav}
 {body}
 {tail}
+<script src="/tssc-getapp.js" defer></script>
 </body>
 </html>
 """
