@@ -110,7 +110,7 @@ String testName(Att a) {
       final tn = own != null ? e!.tierOfTag(own.tag) : (const {'tier2': 2, 'paper2': 3, 'paper3': 4}[m.group(3)] ?? 1);
       final sn = int.parse(m.group(4)!);
       final yt = e == null || m.group(2) != null ? '' : mockYearTagAt(e, tn, sn);
-      return '$ex ${m.group(2) == null ? '' : '${m.group(2)} '}$yt$tier${own?.item ?? 'Mock'} ${e == null ? sn : mockNoAt(e, tn, sn)}$sub';
+      return '$ex ${m.group(2) == null ? '' : '${m.group(2)} '}$yt$tier${own == null ? '' : own.tabWord(sn)}${own?.item ?? 'Mock'} ${e == null ? sn : mockNoAt(e, tn, sn)}$sub';
     }
   }
   for (final id in ids) {

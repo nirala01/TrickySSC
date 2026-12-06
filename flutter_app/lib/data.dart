@@ -258,7 +258,24 @@ class PaperDef {
   /// a year's series. item = what one test of the list is called ("Mock", or "Set" for a card list).
   final bool card;
   final String item;
-  const PaperDef(this.tag, this.name, this.sub, this.timing, this.qs, this.min, this.free, this.pos, this.neg, this.parts, {this.soon = '', this.levels = const [], this.card = false, this.item = 'Mock'});
+  /// TSSC-CARDS-V2 (a card's list only): tabs = the list shown in parts, like the website page (Quant, Reasoning,
+  /// English, GK): [{"name": "Quant", "from": 1, "to": 100}, ...] by stored test number; every tab counts from 1.
+  /// read = a folder on trickyssc.com with the notes of the items ("Read here"): <read>/index.json =
+  /// {"items": [{"n": 1, "title": "Percentage shortcuts", "sub": "..."}]} and <read>/<n>.json = {"parts": [{"title", "html"}]}.
+  final List<(String, int, int)> tabs;
+  final String read;
+  const PaperDef(this.tag, this.name, this.sub, this.timing, this.qs, this.min, this.free, this.pos, this.neg, this.parts,
+      {this.soon = '', this.levels = const [], this.card = false, this.item = 'Mock', this.tabs = const [], this.read = ''});
+  (String, int, int)? tabOf(int n) {
+    for (final t in tabs) {
+      if (n >= t.$2 && n <= t.$3) return t;
+    }
+    return null;
+  }
+  /// First stored number of the tab a test is in (1 without tabs).
+  int tabStart(int n) => tabOf(n)?.$2 ?? 1;
+  /// "Quant " in a test name when the list has tabs.
+  String tabWord(int n) => tabs.length > 1 && tabOf(n) != null ? '${tabOf(n)!.$1} ' : '';
   /// The level label of mock [n] of this list ('' = none).
   String levelOf(int n) {
     for (final l in levels) {
@@ -286,6 +303,10 @@ class PaperDef {
         whole('free', -1), dec('pos', 1), dec('neg', 0), j['parts'] is List ? [for (final x in j['parts'] as List) if (x is Map && PartDef.fromJson(x) != null) PartDef.fromJson(x)!] : const [],
         soon: '${j['soon'] ?? ''}',
         card: card,
+        tabs: card && j['tabs'] is List
+            ? [for (final x in j['tabs'] as List) if (x is Map && '${x['name'] ?? ''}'.trim().isNotEmpty && x['from'] is num) ('${x['name']}'.trim(), (x['from'] as num).toInt(), x['to'] is num ? (x['to'] as num).toInt() : 1 << 30)]
+            : const [],
+        read: card && RegExp(r'^[a-z0-9][a-z0-9/_-]*$').hasMatch('${j['read'] ?? ''}') ? '${j['read']}' : '',
         item: '${j['item'] ?? ''}'.trim().isEmpty ? (card ? 'Set' : 'Mock') : '${j['item']}'.trim(),
         levels: j['levels'] is List
             ? ([for (final x in j['levels'] as List) if (x is Map && x['to'] is num && '${x['name'] ?? ''}'.isNotEmpty) ((x['to'] as num).toInt(), '${x['name']}')]..sort((a, b) => a.$1.compareTo(b.$1)))
@@ -357,7 +378,7 @@ String mockYearOf(Exam e, MockItem m) {
 
 /// First stored number of the series a mock is in (1 when the exam has no years set).
 int mockYearStart(Exam e, int tier, int n) {
-  if (e.isCardTier(tier)) return 1; // TSSC-CARDS-V1
+  if (e.isCardTier(tier)) return e.paper(tier)!.tabStart(n); // TSSC-CARDS-V1/V2: a card list counts from 1 in every tab
   var best = 1, found = false;
   for (final y in e.mockYears) {
     final f = y.start(tier, e);
@@ -761,6 +782,8 @@ String mockBase(Exam exam, MockItem m) => '${exam.id}_${exam.paper(m.tier)?.tag 
 String tierName(int t) => const {2: 'tier2', 3: 'paper2', 4: 'paper3'}[t] ?? 'tier1';
 /// TSSC-CARDS-V1: what one test of a list is called: "Mock", or a card list's own word ("Set").
 String itemWord(Exam e, int tier) => e.paper(tier)?.item ?? 'Mock';
+/// TSSC-CARDS-V2: "Quant " for a test of a card list that has tabs, else ''.
+String cardWord(Exam e, int tier, int n) => e.isCardTier(tier) ? e.paper(tier)!.tabWord(n) : '';
 String tierWord(int t, [Exam? e]) => e?.paper(t)?.word ?? const {2: 'Tier 2 ', 3: 'Statistics ', 4: 'AAO '}[t] ?? '';
 
 /// Mocks 1..n of a list are free: the exam's number, and Mock 1 only for Paper II / Paper III (as on the website).

@@ -19,6 +19,7 @@ import 'dash/pages.dart';
 import 'chapters.dart';
 import 'plans.dart';
 import 'subject_mocks.dart';
+import 'cards.dart';
 import 'current_affairs.dart';
 import 'report_issue.dart';
 import 'about.dart';
@@ -392,34 +393,23 @@ class _AppShellState extends State<AppShell> {
     }
     final tier = exam.tierOfTag(list.tag);
     Navigator.of(context).push(MaterialPageRoute(
-      builder: (_) => Scaffold(
-        appBar: AppBar(title: Text(c.title, style: const TextStyle(fontWeight: FontWeight.w800))),
-        body: SafeArea(
-          child: ValueListenableBuilder<int>(
-            valueListenable: _rev,
-            builder: (_, __, ___) => _MocksTab(
-              only: tier,
-              onSubject: (_) {},
-              exam: exam,
-              mocks: _mocks == null ? null : _cardMocks,
-              failed: _mocksFailed,
-              hasPass: _hasPass,
-              price: (_owned.isNotEmpty || !sellInApp) ? null : _price,
-              tier: tier,
-              year: '',
-              onYear: (_) {},
-              attempted: _attempted,
-              isOpen: _open,
-              resuming: _resuming,
-              onTier: (_) {},
-              onStart: _mockTap,
-              onRetake: _startMock,
-              last: _last,
-              onSoon: _soon,
-              onRetry: _loadMocks,
-            ),
-          ),
-        ),
+      builder: (_) => CardScreen(
+        exam: exam,
+        card: c,
+        list: list,
+        tier: tier,
+        rev: _rev,
+        mocks: () => _mocks == null ? null : _cardMocks.where((m) => m.tier == tier).toList(),
+        failed: () => _mocksFailed,
+        hasPass: () => _hasPass,
+        attempted: () => _attempted,
+        last: () => _last,
+        isOpen: _open,
+        resuming: _resuming,
+        onStart: _mockTap,
+        onRetake: _startMock,
+        onLocked: () => _soon('Buying a pass'),
+        onRetry: _loadMocks,
       ),
     ));
   }
@@ -427,7 +417,7 @@ class _AppShellState extends State<AppShell> {
   void _mockTap(MockItem m) {
     final exam = widget.exam;
     if (_open(m) && !_resuming(m) && isAttempted(_attempted, exam, m)) {
-      showDoneSheet(context, user: widget.user, exam: exam, a: _last[mockBase(exam, m)], title: '${exam.name} ${mockYearTag(exam, m)}${tierWord(m.tier, exam)}${itemWord(exam, m.tier)} ${mockNo(exam, m)}', onRetake: () => _startMock(m));
+      showDoneSheet(context, user: widget.user, exam: exam, a: _last[mockBase(exam, m)], title: '${exam.name} ${mockYearTag(exam, m)}${tierWord(m.tier, exam)}${cardWord(exam, m.tier, m.n)}${itemWord(exam, m.tier)} ${mockNo(exam, m)}', onRetake: () => _startMock(m));
     } else {
       _startMock(m);
     }
@@ -482,7 +472,7 @@ class _AppShellState extends State<AppShell> {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
                 child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Text('${exam.name} ${exam.isCardTier(m.tier) ? tierWord(m.tier, exam) : ''}${itemWord(exam, m.tier)} ${mockNo(exam, m)}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+                  Text('${exam.name} ${exam.isCardTier(m.tier) ? tierWord(m.tier, exam) : ''}${cardWord(exam, m.tier, m.n)}${itemWord(exam, m.tier)} ${mockNo(exam, m)}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
                   const SizedBox(height: 12),
                   if (both) ...[
                     const Text('Paper language', style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF475569))),
@@ -528,7 +518,7 @@ class _AppShellState extends State<AppShell> {
         lang: lang,
         partD: exam.partD ? partD : null,
         paid: _owned.isNotEmpty,
-        title: '${exam.name} ${mockYearTag(exam, m)}${exam.isCardTier(m.tier) ? tierWord(m.tier, exam) : ''}${itemWord(exam, m.tier)} ${mockNo(exam, m)}',
+        title: '${exam.name} ${mockYearTag(exam, m)}${exam.isCardTier(m.tier) ? tierWord(m.tier, exam) : ''}${cardWord(exam, m.tier, m.n)}${itemWord(exam, m.tier)} ${mockNo(exam, m)}',
       ),
     ));
     _afterTest();
@@ -1406,7 +1396,7 @@ class _MockRow extends StatelessWidget {
         if (!free) const SoftTag.premium(),
         if ((own?.levelOf(mockNo(exam, m)) ?? '').isNotEmpty) SoftTag(own!.levelOf(mockNo(exam, m)), const Color(0xFF3730A3), const Color(0xFFE0E7FF)), // TSSC-EXTRAPAPERS-V1
       ],
-      title: '${exam.name.replaceFirst('SSC ', '')} ${tierWord(m.tier, exam)}${itemWord(exam, m.tier)} ${mockNo(exam, m).toString().padLeft(2, '0')}',
+      title: '${exam.name.replaceFirst('SSC ', '')} ${tierWord(m.tier, exam)}${cardWord(exam, m.tier, m.n)}${itemWord(exam, m.tier)} ${mockNo(exam, m).toString().padLeft(2, '0')}',
       sub: '${own != null ? (own.sub.isNotEmpty ? own.sub : own.name) : m.tier == 3 ? 'Paper II · Statistics' : m.tier == 4 ? 'Paper III · Finance & Economics' : 'Mixed (All Subjects)'}${langs.isNotEmpty ? ' · $langs' : ''}',
       meta: meta,
       state: state,

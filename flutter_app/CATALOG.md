@@ -88,6 +88,20 @@ A new card on a course's Home screen, with no app update. Inside the course entr
 | `list` | the card's own list of tests, written like a paper (section 2). `item` = what one test is called (`Set`). `free` = how many are free (`9999` = all free; a smaller number = the rest open with the course's pass) |
 | `url` | instead of `list`: a page on trickyssc.com the card opens (`https://...`) |
 
+### Tabs and notes inside a card (inside `list`)
+
+| key | meaning |
+|---|---|
+| `tabs` | the list in parts, like the website page: `[{"name": "Quant", "from": 1, "to": 100}, {"name": "Reasoning", "from": 101, "to": 200}]`. `from` / `to` are stored test numbers; every tab shows its own Set 01, 02 ... and its own free ones |
+| `read` | a folder on trickyssc.com with notes, e.g. `"read": "app-cards/toptricks"`. Each item then has **Read here** beside **Attempt test** |
+
+Notes files (plain files in the repo, no app update):
+
+- `app-cards/toptricks/index.json` = `{"items": [{"n": 1, "title": "Percentage shortcuts", "sub": "10 tricks"}]}` - the items that have notes, with their names
+- `app-cards/toptricks/1.json` = `{"parts": [{"title": "Trick 1", "html": "<p>...</p>"}]}` - the notes of item 1 (same shape as the current affairs notes)
+
+An item may have notes only, a test only, or both. A locked item (beyond `free`, no pass) has both buttons locked.
+
 Tests of a card list: id `<exam id>_<tag>_mock<N>_<en or hi>`, `exam` = the exam id, `tier` = the tag, `seriesNum` = N.
 They are shown as "Top Questions Set 01", use the normal test screen, analysis and solutions, and have their own
 group on the dashboard. They never appear on the Mocks screen and are never part of a year's series.
@@ -97,5 +111,5 @@ tag and would count such a test as a Tier 1 mock.
 
 ## 5. What still needs an app update
 
-A kind of screen the app does not have (a card can only open a list of tests or a web page): typing / skill tests, written (descriptive) answers, audio questions.
+A kind of screen the app does not have (a card opens a list of tests, with optional tabs and notes, or a web page): typing / skill tests, written (descriptive) answers, audio questions.
 Chapter tests and Chapter PYQs are the SSC bank; a course of another kind should `hide` them.
