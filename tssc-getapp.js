@@ -225,7 +225,7 @@
     function tidy() {
       st.remove(); st2.remove();
       timers.forEach(clearTimeout);
-      [].forEach.call(floats(), function (f) { f.style.removeProperty('left'); f.style.removeProperty('right'); f.style.translate = ''; });
+      [].forEach.call(floats(), function (f) { f.style.removeProperty('left'); f.style.removeProperty('right'); f.style.translate = ''; var fa = f.querySelector('a'); if (fa) fa.style.minWidth = ''; });
     }
     w.addEventListener('click', function (e) {
       var b = e.target && e.target.closest ? e.target.closest('button[data-x]') : null;
@@ -236,7 +236,7 @@
     document.body.appendChild(w);
     var h = w.offsetHeight;
     // while the strip is up, the Telegram and YouTube buttons become two matching chips in one row just above it
-    st2.textContent = 'body{padding-bottom:' + (h + 56) + 'px!important}' +
+    st2.textContent = 'body{padding-bottom:' + (h + 12) + 'px!important}' +
       '.tgf,.ytf{bottom:' + (h + 10) + 'px!important;top:auto!important;animation:none!important}' +
       '.tgf-hop{animation:none!important}' +
       '.tgf-a,.ytf-a{height:40px!important;box-sizing:border-box!important;padding:4px 14px 4px 4px!important;gap:8px!important;border-radius:999px!important;' +
@@ -250,17 +250,24 @@
     document.head.appendChild(st2);
     function row() {
       if (!w.isConnected) return;
-      var x = 12;
-      ['.ytf', '.tgf'].forEach(function (sel) {
+      var list = [], wide = 0, y = window.innerHeight - h - 10;
+      ['.tgf', '.ytf'].forEach(function (sel) {          // Telegram at the bottom, YouTube stacked above it
         var f = document.querySelector(sel);
         if (!f || !f.offsetWidth) return;
+        var a = f.querySelector('a') || f;
+        a.style.minWidth = '';
+        list.push([f, a]);
+      });
+      list.forEach(function (p) { if (!p[0].classList.contains('min') && p[1].offsetWidth > wide) wide = p[1].offsetWidth; });
+      list.forEach(function (p) {
+        var f = p[0], a = p[1];
         f.style.setProperty('right', 'auto', 'important');
-        f.style.setProperty('left', x + 'px', 'important');
-        x += f.offsetWidth + 8;
-        // same baseline for both chips, 10px above the strip
+        f.style.setProperty('left', '12px', 'important');
+        if (!f.classList.contains('min')) a.style.minWidth = wide + 'px';   // same width, so the two line up
         f.style.translate = '';
-        var a = f.querySelector('a') || f, d = Math.round((window.innerHeight - h - 10) - a.getBoundingClientRect().bottom);
+        var d = Math.round(y - a.getBoundingClientRect().bottom);
         if (d) f.style.translate = '0 ' + d + 'px';
+        y -= a.offsetHeight + 8;
       });
     }
     [0, 500, 1200, 2500, 4000, 6000, 9000, 14000].forEach(function (ms) { timers.push(setTimeout(row, ms)); });
