@@ -9,6 +9,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'app_update.dart';
 import 'data.dart';
 import 'firebase_options.dart';
 import 'profile.dart';
@@ -52,7 +53,7 @@ class TrickyApp extends StatelessWidget {
         appBarTheme: const AppBarTheme(backgroundColor: Color(0xFFEEF2FF), surfaceTintColor: Color(0xFFEEF2FF), elevation: 0, scrolledUnderElevation: 0),
       ),
       builder: (context, child) => LargeScreen(child: BillingOverlay(child: child ?? const SizedBox.shrink())),
-      home: FbConfig.ready ? const AuthGate() : const _SetupMissing(),
+      home: FbConfig.ready ? const UpdateGate(child: AuthGate()) : const _SetupMissing(),
     );
   }
 }
@@ -341,4 +342,93 @@ class BrandSplash extends StatelessWidget {
           ),
         ),
       );
+}
+
+/// TSSC-MUSTUPDATE-V1: when catalog.json asks for a newer version than this build ("minVersion") and Google Play
+/// has one, the app shows only an "Update to continue" page. It replaces the home screen, so a test that is
+/// already open stays open. If Play cannot be asked or has nothing newer, the student is let in as usual.
+class UpdateGate extends StatefulWidget {
+  final Widget child;
+  const UpdateGate({super.key, required this.child});
+
+  @override
+  State<UpdateGate> createState() => _UpdateGateState();
+}
+
+class _UpdateGateState extends State<UpdateGate> with WidgetsBindingObserver {
+  bool _block = false, _asking = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    catalogVersion.addListener(_look);
+    _look();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    catalogVersion.removeListener(_look);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _look();
+  }
+
+  Future<void> _look() async {
+    if (!mustUpdate) {
+      if (_block && mounted) setState(() => _block = false);
+      return;
+    }
+    if (_block || _asking) return;
+    _asking = true;
+    var has = false;
+    try {
+      has = await AppUpdater.check().timeout(const Duration(seconds: 8), onTimeout: () => false);
+    } catch (_) {}
+    _asking = false;
+    if (mounted && has && mustUpdate) setState(() => _block = true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_block) return widget.child;
+    return Container(
+      decoration: softBg,
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: SafeArea(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(22),
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
+                decoration: softCard(radius: 22, glow: const Color(0xFFFF6B00)),
+                child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  Image.asset('assets/logo.png', width: 72, height: 72),
+                  const SizedBox(height: 14),
+                  Text('Update to continue', textAlign: TextAlign.center, style: baloo(24)),
+                  const SizedBox(height: 6),
+                  const Text('A new version of TrickySSC is ready. Please update the app to keep using it. Your tests, passes and progress stay safe.',
+                      textAlign: TextAlign.center, style: TextStyle(color: softMuted, fontWeight: FontWeight.w600, height: 1.4)),
+                  const SizedBox(height: 18),
+                  Builder(
+                    builder: (c) => FilledButton.icon(
+                      onPressed: () => AppUpdater.update(c),
+                      style: FilledButton.styleFrom(backgroundColor: const Color(0xFFFF6B00), minimumSize: const Size.fromHeight(52), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+                      icon: const Icon(Icons.system_update_rounded),
+                      label: const Text('Update now', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+                    ),
+                  ),
+                ]),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

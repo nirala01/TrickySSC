@@ -397,6 +397,10 @@ Map<String, dynamic> payments = const {};
 /// a plain "locked" note. Changed from catalog.json, so no app update is needed to switch.
 bool sellInApp = false;
 
+/// TSSC-MUSTUPDATE-V1: catalog.json "minVersion" ("2.0.210"; "" = off). True when this build is older: the app then
+/// shows a full-screen "Update to continue" page (main.dart), but only when Google Play has a newer version to give.
+bool mustUpdate = false;
+
 /// Goes up each time [exams] is replaced, so open screens can rebuild.
 final ValueNotifier<int> catalogVersion = ValueNotifier(0);
 
@@ -450,6 +454,7 @@ class Catalog {
       examGroups = g;
       payments = j['payments'] is Map ? Map<String, dynamic>.from(j['payments'] as Map) : const {};
       sellInApp = j['purchaseMode'] == 'play'; // TSSC-WEBONLY-V1
+      mustUpdate = _tooOld('${j['minVersion'] ?? ''}'); // TSSC-MUSTUPDATE-V1
       aicApplyCatalog(j); // All India Challenge series ("aic", "aicChsl"): on / off, first day, last round
       _v = v;
       exams = list;
