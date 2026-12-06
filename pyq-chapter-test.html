@@ -1127,6 +1127,13 @@ body.tssc-practice .dot.pr-right.current,body.tssc-practice .dot.pr-wrong.curren
 @keyframes cwlSpin{to{transform:rotate(360deg);}}
 @media(prefers-reduced-motion:reduce){#cwLoad .cwl-spin{animation-duration:2s;}}
 </style>
+<style id="tssc-popfit-css">
+/* TSSC-POPFIT-V1 (2026-12-06): popups never get cut off on small phones - the dark backdrop scrolls, and a card taller than the screen starts at the top instead of being centred off-screen. Short popups look exactly as before. */
+.report-modal-bg{overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+.report-modal-bg>.report-modal{margin-top:auto!important;margin-bottom:auto!important;flex-shrink:0;}
+#tsscQS{overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+#tsscQS>.tqs-box{margin-top:auto!important;margin-bottom:auto!important;flex-shrink:0;}
+</style>
 </head>
 <body>
 <nav>

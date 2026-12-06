@@ -746,6 +746,14 @@ margin:0 0 1rem;}
 <script>setTimeout(function(){var h=document.documentElement;if(!/tssc-auth-/.test(h.className))h.classList.add('tssc-auth-out');},3000);</script>
 <script src="/tssc-launch-price.js" async></script>   <!-- TSSC-DUSSEHRA-V1: offer popup till 22 Oct -->
 <script type="module" src="/login-modal.js"></script>
+<style id="tssc-popfit-css">
+/* TSSC-POPFIT-V1 (2026-12-06): popups never get cut off on small phones - the dark backdrop scrolls, and a card taller than the screen starts at the top instead of being centred off-screen. Short popups look exactly as before. */
+#mockBuyPop{overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+#mockBuyPop>.mbp-card{margin-top:auto!important;margin-bottom:auto!important;flex-shrink:0;}
+@media (max-width:480px){#mockBuyPop{padding:.6rem;}#mockBuyPop .mbp-head{padding:.95rem 1.1rem;}#mockBuyPop .mbp-h1{font-size:1.25rem;}#mockBuyPop .mbp-body{padding:.95rem 1.05rem 1.1rem;}#mockBuyPop ul{line-height:1.6;margin-bottom:.85rem;}#mockBuyPop .mbp-mock{margin-bottom:.75rem;}}
+#tsscKeepOpen{overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+#tsscKeepOpen>.ko-card{margin-top:auto!important;margin-bottom:auto!important;flex-shrink:0;}
+</style>
 </head>
 <body>
 

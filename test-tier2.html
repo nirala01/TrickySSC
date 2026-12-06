@@ -1051,6 +1051,13 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F0F4F8;min-height:10
 @media(max-width:640px){.cwo-grid{grid-template-columns:1fr;gap:14px;}.cwo{padding:16px 12px 14px;}.cwo-card.combo{order:-1;}.cwo-title{font-size:20px;}}
 @media(prefers-reduced-motion:reduce){.cwo-card.combo .cwo-go{animation:none;}}
 </style>
+<style id="tssc-popfit-css">
+/* TSSC-POPFIT-V1 (2026-12-06): popups never get cut off on small phones - the dark backdrop scrolls, and a card taller than the screen starts at the top instead of being centred off-screen. Short popups look exactly as before. */
+.report-modal-bg{overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+.report-modal-bg>.report-modal{margin-top:auto!important;margin-bottom:auto!important;flex-shrink:0;}
+#tsscQS{overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+#tsscQS>.tqs-box{margin-top:auto!important;margin-bottom:auto!important;flex-shrink:0;}
+</style>
 </head>
 <body>
 

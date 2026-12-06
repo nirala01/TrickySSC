@@ -93,6 +93,12 @@ body{font-family:'Hind',sans-serif;background:#F5F7FA;color:#1A202C;min-height:1
 .empty .big{font-size:3rem;margin-bottom:1rem;}
 .empty h3{font-family:'Baloo 2',cursive;font-size:1.3rem;color:#4A5568;margin-bottom:0.5rem;}
 </style>
+<style id="tssc-popfit-css">
+/* TSSC-POPFIT-V1 (2026-12-06): popups never get cut off on small phones - the dark backdrop scrolls, and a card taller than the screen starts at the top instead of being centred off-screen. Short popups look exactly as before. */
+.overlay{overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+.overlay>.instr-modal{margin-top:auto!important;margin-bottom:auto!important;flex-shrink:0;}
+@media (max-width:480px){.instr-modal{padding:1.4rem 1.15rem;}}
+</style>
 </head>
 <body>
 

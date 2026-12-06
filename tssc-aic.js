@@ -522,8 +522,8 @@ button.aicT-btn{cursor:pointer;font-family:'Rajdhani',sans-serif}
 .aicPast-btns a{display:inline-flex;align-items:center;min-height:38px;padding:7px 13px;border-radius:10px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.9rem;text-decoration:none;border:1.5px solid #DDD6FE;color:#5B21B6!important;background:#F5F3FF}
 .aicPast-btns a.go{background:linear-gradient(135deg,#FF6B00,#FF8C38);border-color:#FF6B00;color:#fff!important}
 .aicPast-empty{background:#fff;border:1px dashed #CBD5E1;border-radius:14px;padding:14px 16px;color:#64748B;font-size:.9rem}
-#aicPop{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.6);padding:16px}
-#aicPop .aicPop-box{position:relative;width:100%;max-width:430px}
+#aicPop{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.6);padding:16px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#aicPop .aicPop-box{position:relative;width:100%;max-width:430px;margin:auto 0;flex-shrink:0} /* TSSC-POPFIT-V1 */
 #aicPop .aicPop-x{position:absolute;top:8px;right:8px;z-index:3;width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;font-size:1.1rem;cursor:pointer;line-height:1}
 #aicPop .aicB-row{flex-direction:column;align-items:stretch}
 #aicPop .aicB-main{flex:0 0 auto}
