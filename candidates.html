@@ -401,6 +401,19 @@ body{font-family:'Noto Sans',sans-serif;background:var(--bg);color:var(--text);m
       <div class="stat-val" id="newWebYday">—</div>
       <div class="stat-sub" id="newWebYdaySub">—</div>
     </div>
+    <!-- TSSC-INSTALLSRC-V1: app downloads today, split by where the student found the app.
+         The app reads Google Play's install referrer on its first signed-in open and writes
+         appInstallSrc / appInstallAt to users/{uid}; website Play links carry utm_source=trickyssc.com. -->
+    <div class="stat-card clickable" tabindex="0" title="Installs from a Play Store link on trickyssc.com (counted when the student opens the app and signs in)" onclick="showDrill('download','website')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDrill('download','website');}">
+      <div class="stat-label">📥 App Downloads Today · from trickyssc.com</div>
+      <div class="stat-val orange" id="dlWebToday">—</div>
+      <div class="stat-sub" id="dlWebTodaySub">—</div>
+    </div>
+    <div class="stat-card clickable" tabindex="0" title="Installs found in the Play Store or anywhere else (counted when the student opens the app and signs in)" onclick="showDrill('download','other')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDrill('download','other');}">
+      <div class="stat-label">📥 App Downloads Today · Play Store &amp; others</div>
+      <div class="stat-val green" id="dlOtherToday">—</div>
+      <div class="stat-sub" id="dlOtherTodaySub">—</div>
+    </div>
     <!-- TSSC-COURSEMOCK-V1: mock tests today, course by course — candidates, of whom new / paid / free -->
     <div class="stat-card course-card">
       <div class="stat-head">
@@ -988,7 +1001,8 @@ window.loadStats = async () => {
     // by the range filter, so the ">= epoch" count = everyone who ever opened it.
     // TSSC-APPWEB-V1 — appSnap: everyone the app saw since the range start
     // (lastAppSeen is stamped on every app open / resume).
-    const [uCount, aCount, activeSnap, joinSnap, attSnap, dashSnap, dashEverCount, appSnap] = await Promise.all([
+    // TSSC-INSTALLSRC-V1 — dlSnap: installs Play dated since yesterday's 7 AM.
+    const [uCount, aCount, activeSnap, joinSnap, attSnap, dashSnap, dashEverCount, appSnap, dlSnap] = await Promise.all([
       getCountFromServer(usersCol),
       getCountFromServer(attCol),
       getDocs(query(usersCol, where('lastActive','>=', rangeStart))),
@@ -996,7 +1010,8 @@ window.loadStats = async () => {
       getDocs(query(attCol,   where('timestamp','>=', reportStart))),
       getDocs(query(usersCol, where('dashboardLastOpened','>=', rangeStart))),
       getCountFromServer(query(usersCol, where('dashboardLastOpened','>=', new Date(0)))),
-      getDocs(query(usersCol, where('lastAppSeen','>=', rangeStart))).catch(e => { console.warn('[stats] app query failed:', e.message); return { forEach(){} }; })
+      getDocs(query(usersCol, where('lastAppSeen','>=', rangeStart))).catch(e => { console.warn('[stats] app query failed:', e.message); return { forEach(){} }; }),
+      getDocs(query(usersCol, where('appInstallAt','>=', ydayStart))).catch(e => { console.warn('[stats] install query failed:', e.message); return { forEach(){} }; })
     ]);
 
     totalUsersCount    = uCount.data().count;
@@ -1117,8 +1132,31 @@ window.loadStats = async () => {
     // TSSC-COURSEMOCK-V1 — pass status of today's mock takers (30 docs per request).
     await loadMockEntitlements(todaysAttempts.filter(a => { const t = attemptType(a); return t === 'mock' || t === 'pyq'; }).map(a => a.uid));   // TSSC-COURSEPYQ-V1: PYQ takers too
 
+    // ── TSSC-INSTALLSRC-V1: app downloads today / yesterday, by source ──
+    // appInstallAt = Google Play's own install time (unchanged by updates), so a
+    // student who updates is not a new download. Phones on builds older than this
+    // feature, or apps not installed from Play, have no appInstallAt: they count
+    // under "Play Store & others" on the day the app was first used (appDays[0]).
+    // A download nobody opens and signs in to cannot be seen from here.
+    const dlSeen = new Map();
+    [appSnap, dlSnap].forEach(snap => snap.forEach(d => { const u = {id:d.id, ...d.data()}; cacheUser(u); dlSeen.set(u.uid || u.id, u); }));
+    const _dayDates = new Set([_istDate(reportStart), _istDate(new Date(reportEnd.getTime() - 1))]);
+    const dlToday = { website: [], other: [] }, dlYday = { website: 0, other: 0 };
+    dlSeen.forEach(u => {
+      const at = _td(u.appInstallAt);
+      const src = u.appInstallSrc === 'website' ? 'website' : 'other';
+      if(at){
+        if(inDay(at)) dlToday[src].push(u);
+        else if(inYday(at)) dlYday[src]++;
+      } else if(Array.isArray(u.appDays) && u.appDays.length && _dayDates.has(String(u.appDays[0])) && inDay(_td(u.lastAppOpen))){
+        dlToday.other.push(u);
+      }
+    });
+    const _byTime = (a, b) => ((_td(b.appInstallAt) || _td(b.lastAppOpen) || 0) - (_td(a.appInstallAt) || _td(a.lastAppOpen) || 0));
+    dlToday.website.sort(_byTime); dlToday.other.sort(_byTime);
+
     // Hand the same numbers to the drill-down panels.
-    todayCtx = { attempts: todaysAttempts, activeUsers: activeUsersToday, newUsers: newUsersTodayList, dashUsers: dashUsersToday, mobileUsers: mobileTodayList, reportStart, reportEnd };
+    todayCtx = { downloads: dlToday, attempts: todaysAttempts, activeUsers: activeUsersToday, newUsers: newUsersTodayList, dashUsers: dashUsersToday, mobileUsers: mobileTodayList, reportStart, reportEnd };
     if(document.getElementById('drillModal').classList.contains('open')) renderDrill();
 
     // "N new" = of the candidates counted on this card, how many signed up today.
@@ -1181,6 +1219,25 @@ window.loadStats = async () => {
     document.getElementById('newAppYday').textContent = appNewYday;
     document.getElementById('newWebYday').textContent = newUsersYesterday - appNewYday;
     document.getElementById('newAppYdaySub').textContent = document.getElementById('newWebYdaySub').textContent = '7 AM '+_dLabel(ydayStart)+' → 7 AM '+_dLabel(reportStart);
+    // TSSC-INSTALLSRC-V1
+    const dlNewLine = list => { const n = list.filter(u => isNew(u.uid || u.id)).length; return '<span class="nu">'+n+' new</span> · '+(list.length-n)+' existing'; };
+    const _medLabel = m => ({popup:'popup', 'app-page':'app page', 'after-purchase':'after purchase'}[m] || m || 'other link');
+    const _medCount = {};
+    dlToday.website.forEach(u => { const m = _medLabel(u.appInstallMedium); _medCount[m] = (_medCount[m]||0) + 1; });
+    const _medLine = Object.entries(_medCount).sort((a,b) => b[1]-a[1]).map(([m,n]) => m+' '+n).join(' · ');
+    const _ydayLbl = '<span style="opacity:0.7;">yesterday ';
+    document.getElementById('dlWebToday').textContent = dlToday.website.length;
+    document.getElementById('dlWebTodaySub').innerHTML = dlNewLine(dlToday.website)
+      + (_medLine ? '<br><span style="color:var(--orange);">'+esc(_medLine)+'</span>' : '')
+      + '<br>' + _ydayLbl + dlYday.website + '</span>';
+    const _play = dlToday.other.filter(u => u.appInstallAt && u.appInstallSrc === 'play').length;
+    const _unk  = dlToday.other.filter(u => !u.appInstallAt).length;
+    document.getElementById('dlOtherToday').textContent = dlToday.other.length;
+    document.getElementById('dlOtherTodaySub').innerHTML = dlNewLine(dlToday.other)
+      + '<br><span style="color:var(--green);">▶ '+_play+' Play Store</span> · '+(dlToday.other.length-_play-_unk)+' other'
+      + (_unk ? ' · '+_unk+' older app' : '')
+      + '<br>' + _ydayLbl + dlYday.other + '</span>';
+
     renderCourseCard();
     stamp.textContent = 'Updated: '+new Date().toLocaleTimeString('en-IN',{timeZone:IST_TZ})+' IST · report day 7 AM–7 AM IST'
       + (futureJoins ? ' · ⚠ '+futureJoins+' future-dated join'+(futureJoins===1?'':'s') : '');
@@ -1422,8 +1479,13 @@ window.filterTable = () => {
 const DRILL_TITLES = {
   active:'Active today', pyq:'PYQ tests today', mock:'Mock tests today',
   chapter:'Chapter tests today', pyqch:'Chapter-wise PYQ tests today', new:'New candidates today', dashboard:'Opened the dashboard today',
-  mobile:'Mobile (OTP) logins today'
+  mobile:'Mobile (OTP) logins today', download:'📥 App downloads today'
 };
+// TSSC-INSTALLSRC-V1 — today's downloads for the card that was opened.
+function drillDownloads(){
+  const d = todayCtx.downloads || { website: [], other: [] };
+  return drillSrc === 'website' ? d.website : drillSrc === 'other' ? d.other : d.website.concat(d.other);
+}
 
 // Today's sign-ups, narrowed to the app or the website when a split card was opened.
 function drillNewUsers(){
@@ -1462,6 +1524,12 @@ function drillAttempts(){
   if(drillKind === 'dashboard'){
     const seen = new Set();
     todayCtx.dashUsers.forEach(u => { seen.add(u.uid || u.id); });
+    return todayCtx.attempts.filter(a => seen.has(a.uid));
+  }
+  // Whatever today's new app installs went on to attempt.
+  if(drillKind === 'download'){
+    const seen = new Set();
+    drillDownloads().forEach(u => { seen.add(u.uid || u.id); });
     return todayCtx.attempts.filter(a => seen.has(a.uid));
   }
   // Whatever today's mobile-OTP sign-ins went on to attempt.
@@ -1533,6 +1601,7 @@ window.renderDrill = () => {
     : drillKind.startsWith('course:') ? (COURSE_BY_KEY[drillKind.slice(7)] || { label:'Other / untagged' }) : null;
   document.getElementById('drillTitle').textContent = _ck ? _ck.label + (_py ? ' ' + _py : '') + (_pq ? ' — PYQ tests today' : ' — mock tests today') + ({app:' (📲 app)', web:' (🌐 website)'}[courseVia[_pq ? 'pyq' : 'mock']] || '')
     : (drillKind === 'new' && drillSrc) ? (drillSrc === 'app' ? '📲 New app candidates today' : '🌐 New website candidates today')
+    : (drillKind === 'download' && drillSrc) ? (drillSrc === 'website' ? '📥 App downloads today — from trickyssc.com' : '📥 App downloads today — Play Store & others')
     : DRILL_TITLES[drillKind];
   document.getElementById('drillNote').textContent =
     'Report window: 7 AM ' + dayLabel(todayCtx.reportStart) + ' → 7 AM ' + dayLabel(todayCtx.reportEnd) + ' IST';
@@ -1557,6 +1626,7 @@ window.renderDrill = () => {
     if(drillKind === 'dashboard') todayCtx.dashUsers.forEach(u => { touch(u.uid || u.id).user = u; });
     // Mobile sign-ins who did nothing after logging in are the point of that card too.
     if(drillKind === 'mobile') todayCtx.mobileUsers.forEach(u => { touch(u.uid || u.id).user = u; });
+    if(drillKind === 'download') drillDownloads().forEach(u => { touch(u.uid || u.id).user = u; });   // TSSC-INSTALLSRC-V1
     atts.forEach(a => touch(a.uid).attempts.push(a));
 
     let rows = [...groups.values()];
@@ -1596,14 +1666,18 @@ window.renderDrill = () => {
       const dash = u && u.dashboardLastOpened && u.dashboardLastOpened.toDate
         ? 'dashboard ' + timeLabel(u.dashboardLastOpened) + (u.dashboardOpens ? ' (' + u.dashboardOpens + '× total)' : '')
         : null;
-      const joined = ((drillKind === 'new' || drillKind === 'mobile') && u && u.createdAt && u.createdAt.toDate) ? 'joined ' + timeLabel(u.createdAt) : null;
-      const meta = [u && u.phone ? esc(u.phone) : null, u && u.email ? esc(u.email) : null, joined, 'last active ' + last, dash]
+      const joined = ((drillKind === 'new' || drillKind === 'mobile' || drillKind === 'download') && u && u.createdAt && u.createdAt.toDate) ? 'joined ' + timeLabel(u.createdAt) : null;
+      const installed = (drillKind === 'download' && u)
+        ? (u.appInstallAt && u.appInstallAt.toDate ? 'installed ' + timeLabel(u.appInstallAt) + ' · ' + esc({website:'trickyssc.com' + (u.appInstallMedium ? ' (' + u.appInstallMedium + ')' : ''), play:'Play Store'}[u.appInstallSrc] || 'other: ' + (u.appInstallRef || '—')) : 'first opened ' + timeLabel(u.lastAppOpen) + ' · older app, source unknown')
+        : null;
+      const meta = [u && u.phone ? esc(u.phone) : null, u && u.email ? esc(u.email) : null, installed, joined, 'last active ' + last, dash]
         .filter(Boolean).join(' · ');
       const nameHtml = u
         ? `<div class="drill-name" onclick="openCandidate('${u.id}')">${esc(candidateName(u))}${newTag(u)}${_ck ? (hasCoursePass(g.uid, _ck) ? ' <span class="drill-tag paid">PAID</span>' : ' <span class="drill-tag free">FREE</span>') : ''}</div>`
         : `<div class="drill-name" style="cursor:default;color:var(--muted);">${esc(candidateName(null))}</div>`;
       const idleText = drillKind === 'dashboard' ? 'Opened the dashboard — no test attempted in this window'
                      : drillKind === 'mobile'    ? 'Mobile-OTP account seen today — no test attempted in this window'
+                     : drillKind === 'download'  ? 'Installed the app today — no test attempted yet'
                      : drillKind === 'new'       ? 'Joined today — has not attempted any test yet'
                      :                             'Signed in — no test attempted in this window';
       const items = g.attempts.length
@@ -1715,9 +1789,9 @@ window.exportDrill = () => {
 
   // For the new-users drill, the signups who took nothing are half the story —
   // put them in the sheet too, one row each with the test columns blank.
-  if(drillKind === 'new' || drillKind === 'mobile'){
+  if(drillKind === 'new' || drillKind === 'mobile' || drillKind === 'download'){
     const tested = new Set(drillAttempts().map(a => a.uid));
-    (drillKind === 'new' ? drillNewUsers() : todayCtx.mobileUsers).forEach(u => {
+    (drillKind === 'new' ? drillNewUsers() : drillKind === 'download' ? drillDownloads() : todayCtx.mobileUsers).forEach(u => {
       const uid = u.uid || u.id;
       if(tested.has(uid)) return;
       if(q){
@@ -1734,7 +1808,7 @@ window.exportDrill = () => {
   const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n');
   const a = document.createElement('a');
   a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
-  a.download = 'TrickySSC_' + drillKind.replace(':','-') + (drillKind === 'new' && drillSrc ? '-' + drillSrc : '') + '_today_' + new Date().toISOString().slice(0,10) + '.csv';
+  a.download = 'TrickySSC_' + drillKind.replace(':','-') + ((drillKind === 'new' || drillKind === 'download') && drillSrc ? '-' + drillSrc : '') + '_today_' + new Date().toISOString().slice(0,10) + '.csv';
   a.click();
 };
 
