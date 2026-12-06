@@ -19,7 +19,8 @@
   var CFG = { apiKey: 'AIzaSyC4kjEYEZ6Zit9su9V5xpUhMd7vLhE90zA', authDomain: 'trickyssc-17bb3.firebaseapp.com', projectId: 'trickyssc-17bb3',
     storageBucket: 'trickyssc-17bb3.firebasestorage.app', messagingSenderId: '450627057220', appId: '1:450627057220:web:366267bf437d94f20c6e11' };
   var FB = 'https://www.gstatic.com/firebasejs/10.7.1/';
-  var S5 = ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-mts-mocks', 'ssc-gd-mocks', 'rrb-ntpc-mocks'];
+  /* TSSC-SYNC-V2 (2026-12-06): every mock series - NTPC UG and Station Master holders were counted as free users */
+  var S5 = ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-mts-mocks', 'ssc-gd-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks'];
   var EXAMS = [
     { k: 'cgl', name: 'SSC CGL', ic: '🎯', key: 'ssc-cgl-mocks', page: '/app-ssc-cgl-mock-test.html', c: '#EA580C', c2: '#FDA047', s: 'rgba(255,107,0,.25)', addonIf: 'ssc-chsl-mocks' },
     { k: 'chsl', name: 'SSC CHSL', ic: '📋', key: 'ssc-chsl-mocks', page: '/app-ssc-chsl-mock-test.html', c: '#0369A1', c2: '#38BDF8', s: 'rgba(14,165,233,.25)', addonIf: 'ssc-cgl-mocks' },
@@ -80,7 +81,7 @@
   function plan(m, cat) {
     var P = window.TSSC_PRICING, held = 0, out = [], mine = myExam();
     S5.forEach(function (k) { if (m[k] === true) held++; });
-    if (held >= S5.length || held >= 3) return out;                                    // All Mocks Pass (or every series): nothing
+    if (held >= S5.length) return out;                                                 // All Mocks Pass (or every series): nothing
     function cheapest(key, single) {
       var ps = P.productsGranting(cat, key).filter(function (p) {
         var all = (p.grants || []).indexOf('all-mocks') >= 0; return Number(p.price) > 0 && (single ? (!all && p.grants.length === 1) : all); });
@@ -89,10 +90,13 @@
     function years(p) { var d = Number(p.durationDays) || 365; return d >= 365 ? Math.round(d / 365) + ' year' : d + ' days'; }
     var mineX = null; EXAMS.forEach(function (x) { if (x.k === mine) mineX = x; });
     var allP = cheapest('all-mocks', false), allHref = ((mineX || EXAMS[0]).page) + '?pass=all', allCard = null;
-    if (allP && held < 3) {
+    /* TSSC-SYNC-V2 - upgrade price from the live catalog, same rule as the mock pages: 1 held = p-upgrade-all-1, 2+ = p-upgrade-all-2 */
+    var upP = null; if (held > 0) { var live = function (i) { return (cat.products || []).filter(function (p) { return p.id === 'p-upgrade-all-' + i && p.live !== false; })[0] || null; };
+      upP = live(Math.min(held, 3)) || (held >= 3 ? live(2) : null); }
+    if (allP && (held === 0 || upP)) {
       allCard = held === 0
         ? { ic: '⭐', title: 'All Mocks Pass', sub: 'Every exam · valid ' + years(allP), price: R + allP.price, was: allP.mrp > allP.price ? R + allP.mrp : '', href: allHref }
-        : { ic: '⭐', title: 'All Mocks upgrade', sub: 'Every exam · pay only the difference', price: '+' + R + UPGRADE_DIFF[held - 1], was: R + allP.price, href: allHref };
+        : { ic: '⭐', title: 'All Mocks upgrade', sub: 'Every exam · pay only the difference', price: '+' + R + upP.price, was: R + allP.price, href: allHref };
       allCard.c = '#4338CA'; allCard.c2 = '#818CF8'; allCard.s = 'rgba(79,70,229,.25)';
     }
     if (held > 0) return allCard ? [allCard] : out;                      // TSSC-UPGRADEONLY-V1

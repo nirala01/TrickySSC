@@ -4257,7 +4257,7 @@ onAuthStateChanged(_aAuth, user => {
         <li>Do not press Back, close the tab, or switch apps while it is loading.</li>
       </ul>
       <div class="ko-safe">Payments are processed securely by Razorpay.
-        Access to all 100 RRB Station Master mocks is activated the moment you return.</div>
+        Everything in the plan you chose unlocks the moment you return.</div>
       <button class="ko-go" id="koGo">I understand &mdash; continue to payment &rarr;</button>
       <button class="ko-back" id="koBack">Cancel</button>
     </div>
@@ -4800,7 +4800,7 @@ async function openBuy(card) {
     ((c.grants.length > 1 && !P.isUpgrade(c) && c.grants.indexOf('all-mocks') === -1) ? ' (' + c.grants.length + ' modules)' : '') + '</option>').join('');
   sel.value = lead.id;
   paintUpsell(upsell, lead, cat, upgraded);
-  if (allUp) tsscPaintAllUp(lead, OWN);            /* TSSC-ALLUP-V1 */
+  if (allUp || /^p-upgrade-all-/.test(lead.id)) tsscPaintAllUp(lead, OWN);   /* TSSC-ALLUPBOX-V1 */            /* TSSC-ALLUP-V1 */
 
   PREFILL = prefill();
 }
@@ -5755,7 +5755,7 @@ function tsscPaintAllUp(lead, own) {
   const n = own.keys.size;
   box.innerHTML =
     '<span class="mbp-up-h">✅ You already hold ' + (n === 1 ? 'a TrickySSC mock pass' : n + ' TrickySSC mock passes') + '</span>' +
-    'So you pay only the difference: <b>₹' + lead.price + '</b> upgrades you to the <b>All Mocks Pass</b> — every SSC CGL, CHSL, GD, MTS, RRB NTPC and RRB Station Master mock, plus every new mock series added, for a full year.' +
+    'So you pay only the difference: <b>₹' + lead.price + '</b> upgrades you to the <b>All Mocks Pass</b> — every SSC CGL, CHSL, GD, MTS, RRB NTPC (Graduate and UG) and RRB Station Master mock, plus every new mock series added, for a full year.' +
     '<button type="button" class="mbp-up-go" id="mbpUpGo">Pay ₹' + lead.price + ' to upgrade &rarr;</button>' +
     '<span class="mbp-up-f">Everything you already bought stays as it is.</span>';
   box.hidden = false;
@@ -5806,6 +5806,27 @@ onAuthStateChanged(_auth, async user => {
     setTimeout(() => { try { openBuy(null); } catch (e) {} }, 700);
   }
 });
+</script>
+<script>/* TSSC-SUBSYNC-V1 (2026-12-06): the buy popup's header line names the plan actually chosen.
+   It was set once when the popup opened, so someone who picked the CGL + CHSL combo (Rs 79) still read
+   "SSC CHSL Mock Test Series" while paying. Now it follows the Course choice; Back restores the step-1 plan. */
+(function () {
+  var sel = document.getElementById('mbpCourse'), sub = document.getElementById('mbpSub');
+  if (!sel || !sub) return;
+  var base = sub.textContent, ours = null;
+  new MutationObserver(function () { if (!sub.textContent) ours = null; if (sub.textContent !== ours) base = sub.textContent; }).observe(sub, { childList: true, characterData: true, subtree: true });
+  function set(t) { ours = t; sub.textContent = t; }
+  function sync() {
+    var o = sel.options[sel.selectedIndex];
+    if (o && o.value) set(o.textContent.replace(/\s+\u2014\s+\u20b9\s*\d[\s\S]*$/, ''));
+  }
+  sel.addEventListener('change', sync);
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target : null; if (!t) return;
+    if (t.closest('#mbpNext, #mbpPay, #mbpUpGo, .mbp-up-go')) setTimeout(sync, 0);
+    else if (t.closest('#mockBuyPop [data-back]')) setTimeout(function () { set(base); }, 0);
+  }, true);
+})();
 </script>
 </body>
 </html>

@@ -400,6 +400,13 @@
   }
 
   function decide(st) {
+    /* TSSC-UPGRADEONLY-V2 (2026-12-06) - plan doc: a student who holds ANY mock series is offered only the
+       Full Access upgrade at the difference (buy popup + tssc-allpass.js strip). This popup's old per-exam
+       add-ons (GD for Rs 29 to CHSL holders, CGL/CHSL Rs 29) were still showing to combo holders. */
+    if (st.signedIn) {
+      var SER = window.TSSC_SERIES_ALL || ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks'];
+      for (var s = 0; s < SER.length; s++) if (st.m[SER[s]] === true) return;
+    }
     var fest  = Date.now() < FEST_END;
     var later = function (kind, opt) { setTimeout(function () { openPopup(kind, opt); }, POP_DELAY_MS); };
     /* TSSC-GDADDON-V1 — holds the CHSL mocks, not the GD mocks: offer GD for the

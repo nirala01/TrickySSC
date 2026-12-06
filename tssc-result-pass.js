@@ -23,12 +23,14 @@
   var SHOW_EVERY_DAYS = 1;                 // 1 = once a day. Raise it to show less often.
   var SEEN = 'tssc_rp_seen';
   var H = 'https://trickyssc.com/';
-  var S5 = ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-sm-mocks'];
+  /* TSSC-SYNC-V2 (2026-12-06): every mock series (NTPC UG was missing, so a UG holder was treated as a free user) */
+  var S5 = (window.TSSC_SERIES_ALL && window.TSSC_SERIES_ALL.length) ? window.TSSC_SERIES_ALL.slice() : ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks'];
   var R = '\u20B9';
 
   function seriesOf(exam) {
     var e = String(exam || '').toLowerCase();
     if (/rrb-sm|station/.test(e)) return 'rrb-sm-mocks';
+    if (/ntpc-ug|ntpcug/.test(e)) return 'rrb-ntpc-ug-mocks';
     if (/ntpc/.test(e)) return 'rrb-ntpc-mocks';
     if (/mts/.test(e))  return 'ssc-mts-mocks';
     if (/gd/.test(e))   return 'ssc-gd-mocks';
@@ -184,12 +186,12 @@
     var shown = 0, held = 0, i;
     for (i = 0; i < S5.length; i++) if (owns(S5[i])) held++;
     /* TSSC-UPGRADEONLY-V1 (2026-11-17) — a pass holder sees only the upgrade; 3 or more held: no popup */
-    if (owns('all-mocks') || held >= 3) return null;
+    if (owns('all-mocks') || held >= S5.length) return null;   /* TSSC-SYNC-V2: 3+ held get the 2-series upgrade, as on the mock pages */
 
     /* All Mocks Pass: Rs 99 with no pass; the difference for a holder of 1 or 2 series
        (Rs 49 / Rs 20, same as the home page popup); hidden for 3 or more. */
     var all = box.querySelector('.rp-all');
-    if (held >= 3) { all.hidden = true; }
+    if (held >= S5.length) { all.hidden = true; }
     else {
       if (held > 0) {
         var set = function (c, t) { var x = all.querySelector(c); if (x) x.textContent = t; };
@@ -197,7 +199,7 @@
         set('.rp-nm', 'Upgrade to All Mocks Pass');
         set('.rp-ct', 'You already hold ' + (held === 1 ? 'a mock pass' : held + ' mock passes') + ' \u2014 pay only the difference');
         set('.rp-up', 'Every SSC, RRB NTPC and Station Master mock + every new series, for 1 year');
-        set('.rp-was', R + '99'); set('.rp-now', '+' + R + [49, 20][held - 1]); set('.rp-sv', 'UPGRADE');
+        set('.rp-was', R + '99'); set('.rp-now', '+' + R + [49, 20][Math.min(held, 2) - 1]); set('.rp-sv', 'UPGRADE');
       }
       shown++;
     }
