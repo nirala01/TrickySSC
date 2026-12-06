@@ -180,7 +180,8 @@
   // ---- the small banner: a strip at the bottom that covers nothing important (the format Google asks for) ----
   function banner() {
     if (!/Android/i.test(navigator.userAgent || '') || inApp() || quietPage()) return;
-    try { if (Number(localStorage.getItem(KEY) || 0) > Date.now()) return; } catch (e) {}
+    // shown on every page, every time it is opened (like the Telegram and YouTube buttons): the x closes it for
+    // this page view only, and nothing is remembered
     if (document.getElementById('tsscGetAppBar') || document.getElementById('tsscGetAppFull')) return;
     var st = document.createElement('style');
     st.id = 'tsscGetAppBarCss';
@@ -232,7 +233,7 @@
       var b = e.target && e.target.closest ? e.target.closest('button[data-x]') : null;
       if (!b) return;
       w.remove(); tidy();
-      if (b.getAttribute('data-x') === '1') { snooze(7); show(URL_PLAY, 'banner'); } else snooze(1);
+      if (b.getAttribute('data-x') === '1') show(URL_PLAY, 'banner');
     });
     document.body.appendChild(w);
     var h = w.offsetHeight;
