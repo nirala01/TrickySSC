@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'ui/billing_overlay.dart';
 import 'ui/soft.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'data.dart';
@@ -180,18 +181,50 @@ class _AuthGateState extends State<AuthGate> {
       setState(() => _ready = true);
       return;
     }
-    _grace = Timer(const Duration(seconds: 4), () {
-      if (!mounted || _ready) return;
-      _noteLost();
-      setState(() => _ready = true);
-    });
+    // TSSC-STAYIN-V2: some phones do not give the saved login back after the app is closed (seen on a Samsung).
+    // A Google account is then signed in again silently, with no screen; only if that fails is the login shown.
+    _grace = Timer(const Duration(seconds: 12), _giveUp);
+    _silentGoogle();
   }
+
+  void _giveUp() {
+    if (!mounted || _ready) return;
+    _grace?.cancel();
+    _noteLost();
+    setState(() => _ready = true);
+  }
+
+  Future<void> _silentGoogle() async {
+    var how = 'none';
+    try {
+      final g = GoogleSignIn(serverClientId: FbConfig.webClientId.isEmpty ? null : FbConfig.webClientId);
+      final acct = await g.signInSilently();
+      if (acct != null && !_ready) {
+        final auth = await acct.authentication;
+        final cred = GoogleAuthProvider.credential(idToken: auth.idToken, accessToken: auth.accessToken);
+        await FirebaseAuth.instance.signInWithCredential(cred);
+        how = 'ok';
+      }
+    } catch (e) {
+      how = 'err';
+    }
+    _silent = how;
+    if (how == 'ok') {
+      await _noteLost(); // signed in again without a screen; still noted so the cause can be found
+      final u = FirebaseAuth.instance.currentUser;
+      if (u != null) await _remember(u);
+    } else {
+      _giveUp();
+    }
+  }
+
+  String _silent = '';
 
   Future<void> _noteLost() async {
     try {
       final sp = await SharedPreferences.getInstance();
       final d = DateTime.now().toUtc().add(const Duration(hours: 5, minutes: 30)).toIso8601String().substring(0, 16);
-      await sp.setString(authLostKey, '$d|v$appVersion|boot:${bootUid.isEmpty ? 0 : 1}|was:${(_lastUid ?? '').length > 6 ? _lastUid!.substring(0, 6) : _lastUid}');
+      await sp.setString(authLostKey, '$d|v$appVersion|boot:${bootUid.isEmpty ? 0 : 1}|was:${(_lastUid ?? '').length > 6 ? _lastUid!.substring(0, 6) : _lastUid}|silent:$_silent');
     } catch (_) {}
   }
 
