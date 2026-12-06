@@ -271,7 +271,7 @@ const FOREVER_MS = 8640000000000000;
 function liveTill(g) {
   if (!g || g.active !== true) return 0;
   const t = g.expiresAt ? Date.parse(g.expiresAt) : NaN;
-  return !g.expiresAt ? FOREVER_MS : (isFinite(t) && t > Date.now() ? t : 0);
+  return (!g.expiresAt || !isFinite(t)) ? FOREVER_MS : (t > Date.now() ? t : 0);   /* TSSC-SYNC-V3: an unreadable date counts as held, as on the pages */
 }
 async function upgradeAllowed(uid, product, token) {
   if (!/^p-upgrade-/.test(product.id)) return null;
@@ -279,6 +279,11 @@ async function upgradeAllowed(uid, product, token) {
   const series = (cat.products || [])
     .filter(x => /^p-/.test(x.id) && !/^p-upgrade-/.test(x.id) && x.id !== 'p-all-mocks' && (x.grants || []).length === 1 && x.id === 'p-' + x.grants[0])
     .map(x => x.grants[0]).filter(k => /-mocks$/.test(k) && k !== 'all-mocks');
+  /* TSSC-SYNC-V3 (2026-12-06) - the pages count passes from one fixed list (TSSC_SERIES_ALL in tssc-pricing.js).
+     Counting here only from catalog product ids missed any series whose single pass is not named p-<key>, so a
+     2-pass holder was shown the Rs 20 upgrade and then refused it. Same list here, plus whatever the catalog adds. */
+  ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks']
+    .forEach(k => { if (series.indexOf(k) === -1) series.push(k); });
   const ent = (await fsGet(`entitlements/${uid}`, token)) || {};
   const mods = ent.modules || {};
   if (liveTill(ent.allAccess) || liveTill(mods['all-mocks'])) return 'You already have Full Access to every course.';
