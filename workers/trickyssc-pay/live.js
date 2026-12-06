@@ -221,13 +221,16 @@ var FOREVER_MS = 864e13;
 function liveTill(g) {
   if (!g || g.active !== true) return 0;
   const t = g.expiresAt ? Date.parse(g.expiresAt) : NaN;
-  return !g.expiresAt ? FOREVER_MS : isFinite(t) && t > Date.now() ? t : 0;
+  return !g.expiresAt || !isFinite(t) ? FOREVER_MS : t > Date.now() ? t : 0;
 }
 __name(liveTill, "liveTill");
 async function upgradeAllowed(uid, product, token) {
   if (!/^p-upgrade-/.test(product.id)) return null;
   const cat = await fsGet("config/pricing", token) || {};
   const series = (cat.products || []).filter((x) => /^p-/.test(x.id) && !/^p-upgrade-/.test(x.id) && x.id !== "p-all-mocks" && (x.grants || []).length === 1 && x.id === "p-" + x.grants[0]).map((x) => x.grants[0]).filter((k) => /-mocks$/.test(k) && k !== "all-mocks");
+  ["ssc-cgl-mocks", "ssc-chsl-mocks", "ssc-gd-mocks", "ssc-mts-mocks", "rrb-ntpc-mocks", "rrb-ntpc-ug-mocks", "rrb-sm-mocks"].forEach((k) => {
+    if (series.indexOf(k) === -1) series.push(k);
+  });
   const ent = await fsGet(`entitlements/${uid}`, token) || {};
   const mods = ent.modules || {};
   if (liveTill(ent.allAccess) || liveTill(mods["all-mocks"])) return "You already have Full Access to every course.";
