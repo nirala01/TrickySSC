@@ -1,5 +1,5 @@
 {
-  "v": 20,
+  "v": 21,
   "note": "The courses of the TrickySSC app. The app reads this file when it opens (trickyssc.com/flutter_app/catalog.json), so a course added here appears without an app update. Raise v with every change. The trickyssc-play Worker reads the same file.",
   "aic": {"on": true, "first": "2026-11-29T09:00:00+05:30", "lastRound": 8, "note": "SSC CGL Tier-2 All India Challenge Mock: on = show it; first = round 1 (Sunday 9 am IST), then every 7 days; lastRound 8 = Sun 17 Jan 2027 (0 = no end)."},
   "aicChsl": {"on": true, "first": "2026-11-28T09:00:00+05:30", "lastRound": 5, "note": "SSC CHSL Tier 1 All India Challenge Mock: every Saturday 9 am IST from first; lastRound 5 = 26 Dec 2026."},
@@ -66,7 +66,7 @@
       "maths": true, "canonStats": true,
       "subjects": ["quant", "reasoning", "gk"],
       "subjMin": {"quant": 27, "reasoning": 27, "gk": 36},
-      "pyqPages": ["app-rrb-ntpc-pyq.html"]
+      "extraPapers": [{"tag": "cbt2", "name": "CBT 2", "sub": "CBT 2 · Mixed (All Subjects)", "qs": 120, "min": 90, "pos": 1, "neg": 0.3333333333333333, "free": 2, "timing": "single", "soon": "CBT 2 mocks open here in February 2027.", "levels": [{"to": 10, "name": "Exam level"}, {"to": 30, "name": "One notch above"}, {"to": 40, "name": "Topper level"}]}], "pyqPages": ["app-rrb-ntpc-pyq.html"]
     },
     {
       "mockYears": [{"y": "2026-27", "from": 1}],
@@ -77,7 +77,7 @@
       "maths": true, "partD": false, "canonStats": true,
       "subjects": ["quant", "reasoning", "gk"],
       "subjMin": {"quant": 27, "reasoning": 27, "gk": 36},
-      "pyqFs": true, "pyqPages": []
+      "pyqFs": true, "extraPapers": [{"tag": "cbt2", "name": "CBT 2", "sub": "CBT 2 · Mixed (All Subjects)", "qs": 120, "min": 90, "pos": 1, "neg": 0.3333333333333333, "free": 2, "timing": "single", "soon": "CBT 2 mocks are on the way."}], "pyqPages": []
     },
     {
       "mockYears": [{"y": "2026-27", "from": 1}],

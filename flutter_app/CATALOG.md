@@ -48,6 +48,13 @@ Each paper has its own mock list (a tab on the Mocks screen), marking and clock.
 | `timing` | `single` = one clock for the paper · `parts` = every part on its own clock, in order, no going back · `sections` = every subject on its own clock of `min` minutes |
 | `parts` | optional. Each: `name`, `match` (the questions' subject names) or `from` / `to` (question numbers), and its own `min`, `pos`, `neg` when they differ from the paper's |
 
+### A list beside the built-in one (`"extraPapers"`, app 2.0.204+)
+
+Same shape as `papers`, but the course keeps its own first list (Tier 1 / CBT 1). Used for RRB NTPC **CBT 2**:
+mock ids `rrb-ntpc_cbt2_mock<N>_<en or hi>`, `tier` = `cbt2`. The tab shows at once; while it has no mock it shows the
+paper's `"soon"` line. `"levels": [{"to": 10, "name": "Exam level"}, ...]` puts a label on mocks 1-10, and so on.
+Do NOT move such a course to `papers`: older apps would lose its Tier 1 dashboard.
+
 Year tabs for such a course: `"mockYears": [{"y": "2027", "from": 1}]`, or per paper `{"y": "2028", "maths": 41, "gat": 41}`.
 
 ## 3. Group cards (top level `"groups"`)

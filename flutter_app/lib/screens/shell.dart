@@ -887,6 +887,7 @@ class _HomeTab extends StatelessWidget {
       'Free for everyone.',
     ];
     final dSub = [
+      'These are not new mocks: each one is a section of a full mock.',
       'One section of a full mock on its own shorter timer.',
       if (subj.isNotEmpty) 'Sections: $subj.',
       'Good for daily practice when you do not have time for a full mock.',
@@ -909,7 +910,7 @@ class _HomeTab extends StatelessWidget {
           if (exam.shows('chapterPyq'))
             _Tile('folder', 'Chapter PYQs', 'Real questions', const Color(0xFF0B7A55), onChapterPyq, details: dChapPyq, glyph: Icons.menu_book_rounded, g1: const Color(0xFF19A974), g2: const Color(0xFF0B7A55), tag: const SoftTag('FREE', Color(0xFF0B5E3F), Color(0xFFC9F5DC))),
           if (exam.hasSubjectMocks && exam.shows('subjects'))
-            _Tile('puzzle', 'Subject mocks', 'Sectional', const Color(0xFFC21A55), onSubjects, details: dSub, glyph: Icons.dashboard_customize_outlined, g1: const Color(0xFFF0477B), g2: const Color(0xFFC21A55), tag: hasPass ? const SoftTag('PREMIUM', Color(0xFF6B4A00), Color(0xFFFDE68A)) : SoftTag('${exam.free} FREE', const Color(0xFF0B5E3F), const Color(0xFFC9F5DC))),
+            _Tile('puzzle', 'Subject mocks', 'Sectional · not new mocks', const Color(0xFFC21A55), onSubjects, details: dSub, glyph: Icons.dashboard_customize_outlined, g1: const Color(0xFFF0477B), g2: const Color(0xFFC21A55), tag: hasPass ? const SoftTag('PREMIUM', Color(0xFF6B4A00), Color(0xFFFDE68A)) : SoftTag('${exam.free} FREE', const Color(0xFF0B5E3F), const Color(0xFFC9F5DC))),
           if (exam.shows('ca'))
             _Tile('news', 'Current affairs', 'Daily · Topic-wise', const Color(0xFF4A22B3), onCa, details: dCa, glyph: Icons.emoji_events_outlined, g1: const Color(0xFF7C4DE8), g2: const Color(0xFF4A22B3), tag: const SoftTag('FREE', Color(0xFF0B5E3F), Color(0xFFC9F5DC))),
     ];
@@ -1133,7 +1134,8 @@ class _Tile extends StatelessWidget {
                     ]),
                     const Spacer(),
                     Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: baloo(18, color: Colors.white)),
-                    Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13.5, color: Colors.white, fontWeight: FontWeight.w700)),
+                    // a longer line ("Sectional · not new mocks") shrinks a little to stay on one line
+                    FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(sub, maxLines: 1, style: const TextStyle(fontSize: 13.5, color: Colors.white, fontWeight: FontWeight.w700))),
                     if (details != null)
                       InkWell(
                         borderRadius: BorderRadius.circular(8),
@@ -1207,7 +1209,8 @@ class _MocksTab extends StatelessWidget {
     if (all == null) return const Center(child: CircularProgressIndicator());
     // TSSC-OPENCAT-V1: the lists this exam has, in order (Tier 1, Tier 2, Paper II / III, then its catalog papers);
     // a tier with no list here (a course made only of catalog papers) falls back to the first one
-    final tiersHere = <int>{for (final m in all) m.tier}.toList()..sort();
+    // TSSC-EXTRAPAPERS-V1: a list added beside the built-in one (NTPC CBT 2) has its tab before its first mock is out
+    final tiersHere = <int>{for (final m in all) m.tier, if (exam.base && exam.papers.isNotEmpty) ...[1, for (var i = 0; i < exam.papers.length; i++) 11 + i]}.toList()..sort();
     final tier = tiersHere.isEmpty || tiersHere.contains(this.tier) || (exam.tier2 && this.tier <= 2) ? this.tier : tiersHere.first;
     final tierList = all.where((m) => m.tier == tier).toList();
     // TSSC-MOCKYEARS-V1: one year's series at a time (no "All years"); the newest opens first
@@ -1251,7 +1254,7 @@ class _MocksTab extends StatelessWidget {
         Builder(builder: (_) {
           int cnt(int t) => all.where((m) => m.tier == t).length;
           final tiers = [if (exam.tier2) ...[1, 2, if (cnt(3) > 0) 3, if (cnt(4) > 0) 4], for (final t in tiersHere) if (!exam.tier2 || t > 4) t];
-          const names = {1: 'Tier 1', 2: 'Tier 2', 3: 'Statistics (JSO)', 4: 'Finance (AAO)'};
+          final names = {1: exam.tier1Name, 2: 'Tier 2', 3: 'Statistics (JSO)', 4: 'Finance (AAO)'};
           const icons = {1: Icons.emoji_events_outlined, 2: Icons.layers_outlined, 3: Icons.bar_chart_rounded, 4: Icons.account_balance_outlined};
           return Padding(
             padding: EdgeInsets.only(bottom: tiers.length <= 2 ? 12 : 0),
@@ -1271,7 +1274,7 @@ class _MocksTab extends StatelessWidget {
     if (list.isEmpty) {
       return ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 14), children: [
         ...head,
-        const SizedBox(height: 260, child: _Placeholder(icon: Icons.hourglass_empty, title: 'Releasing soon', text: 'These mocks are on the way.')),
+        SizedBox(height: 260, child: _Placeholder(icon: Icons.hourglass_empty, title: 'Releasing soon', text: (exam.paper(tier)?.soon ?? '').isNotEmpty ? exam.paper(tier)!.soon : 'These mocks are on the way.')),
       ]);
     }
     return ListView.builder(
@@ -1335,6 +1338,7 @@ class _MockRow extends StatelessWidget {
       tags: [
         if (free) const SoftTag.free(),
         if (!free) const SoftTag.premium(),
+        if ((own?.levelOf(mockNo(exam, m)) ?? '').isNotEmpty) SoftTag(own!.levelOf(mockNo(exam, m)), const Color(0xFF3730A3), const Color(0xFFE0E7FF)), // TSSC-EXTRAPAPERS-V1
       ],
       title: '${exam.name.replaceFirst('SSC ', '')} ${tierWord(m.tier, exam)}Mock ${mockNo(exam, m).toString().padLeft(2, '0')}',
       sub: '${own != null ? (own.sub.isNotEmpty ? own.sub : own.name) : m.tier == 3 ? 'Paper II · Statistics' : m.tier == 4 ? 'Paper III · Finance & Economics' : 'Mixed (All Subjects)'}${langs.isNotEmpty ? ' · $langs' : ''}',

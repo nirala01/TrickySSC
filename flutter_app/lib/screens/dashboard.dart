@@ -54,7 +54,7 @@ class _DashboardTabState extends State<DashboardTab> {
     if (widget.exam.tier2 && _holds(widget.exam)) add('${widget.exam.id}|tier2');
     for (final e in exams) {
       if (!_holds(e)) continue;
-      if (e.papers.isEmpty) add('${e.id}|tier1');
+      if (e.base || e.papers.isEmpty) add('${e.id}|tier1');
       for (final p in e.papers) {
         add('${e.id}|${p.tag}');
       }

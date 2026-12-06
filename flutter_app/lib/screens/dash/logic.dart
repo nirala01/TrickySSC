@@ -38,7 +38,7 @@ PaperDef? ownPaperOf(Att a) {
 }
 
 /// The dashboard group a course opens on: its first catalog paper, else Tier 1.
-String firstGroup(Exam e) => e.papers.isEmpty ? '${e.id}|tier1' : '${e.id}|${e.papers.first.tag}';
+String firstGroup(Exam e) => e.base || e.papers.isEmpty ? '${e.id}|tier1' : '${e.id}|${e.papers.first.tag}';
 
 ({double pos, double neg}) posneg(Att a) {
   final e = s(a['exam']);

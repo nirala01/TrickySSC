@@ -54,12 +54,17 @@ class Exam {
   /// TSSC-OPENCAT-V1: the exam's own papers (catalog key "papers"), for a pattern this app has no built-in rule
   /// for: each paper has its own mock list, marking and clock. Empty = Tier 1 / Tier 2 as before.
   final List<PaperDef> papers;
+  /// TSSC-EXTRAPAPERS-V1: true = the course keeps its built-in list (Tier 1 / CBT 1) and [papers] only adds to it
+  /// (catalog key "extraPapers", e.g. NTPC CBT 2); false = the course is made only of catalog "papers".
+  final bool base;
   /// TSSC-OPENCAT-V1: courses with the same group (catalog key "group") sit behind one card on the course list.
   final String group;
   /// TSSC-OPENCAT-V1: Home cards this course does not have (catalog key "hide"): pyq, chapters, chapterPyq, subjects, ca.
   final List<String> hide;
   bool shows(String tile) => !hide.contains(tile);
   /// The paper a mock tier number stands for (tiers above 10 are the exam's own papers); null for Tier 1 / 2 / Paper II / III.
+  /// Tab name of the built-in first list: "CBT 1" for a course whose mock ids carry cbt1, else "Tier 1".
+  String get tier1Name => tierTag.startsWith('cbt') ? 'CBT 1' : 'Tier 1';
   PaperDef? paper(int tier) => tier > 10 && tier - 11 < papers.length ? papers[tier - 11] : null;
   /// The paper a mock / previous-year paper id belongs to: its tag is one part of the id (nda_maths_mock3_en).
   PaperDef? paperOfId(String id) {
@@ -123,6 +128,7 @@ class Exam {
       this.holdUntil = '',
       this.mockYears = const [],
       this.papers = const [],
+      this.base = true,
       this.group = '',
       this.hide = const []});
 
@@ -186,7 +192,13 @@ class Exam {
       play: str('play', b?.play ?? ''),
       holdUntil: str('holdUntil', b?.holdUntil ?? ''),
       mockYears: j['mockYears'] is List ? [for (final x in j['mockYears'] as List) if (x is Map && MockYear.fromJson(x) != null) MockYear.fromJson(x)!] : (b?.mockYears ?? const []),
-      papers: j['papers'] is List ? [for (final x in j['papers'] as List) if (x is Map && PaperDef.fromJson(x) != null) PaperDef.fromJson(x)!] : (b?.papers ?? const []),
+      // "papers" = the course's only lists (apps from 2.0.162); "extraPapers" = lists added beside the built-in one
+      // (apps from 2.0.204; older apps do not read the key, so they simply do not show these lists)
+      papers: [
+        ...(j['papers'] is List ? [for (final x in j['papers'] as List) if (x is Map && PaperDef.fromJson(x) != null) PaperDef.fromJson(x)!] : (b?.papers ?? const <PaperDef>[])),
+        if (j['extraPapers'] is List) for (final x in j['extraPapers'] as List) if (x is Map && PaperDef.fromJson(x) != null) PaperDef.fromJson(x)!,
+      ],
+      base: j['papers'] is List ? (j['papers'] as List).isEmpty : (b == null ? true : (b.base || b.papers.isEmpty)),
       group: str('group', b?.group ?? (id.startsWith('rrb-') ? 'rrb' : '')),
       hide: strs('hide', b?.hide ?? const []),
     );
@@ -226,7 +238,18 @@ class PaperDef {
   final int qs, min, free;
   final double pos, neg;
   final List<PartDef> parts;
-  const PaperDef(this.tag, this.name, this.sub, this.timing, this.qs, this.min, this.free, this.pos, this.neg, this.parts);
+  /// TSSC-EXTRAPAPERS-V1: "soon" = the line shown while the list has no mock yet; "levels" = a label for runs of
+  /// mocks, [{"to": 10, "name": "Exam level"}, {"to": 30, "name": "One notch above"}, {"to": 40, "name": "Topper level"}].
+  final String soon;
+  final List<(int, String)> levels;
+  const PaperDef(this.tag, this.name, this.sub, this.timing, this.qs, this.min, this.free, this.pos, this.neg, this.parts, {this.soon = '', this.levels = const []});
+  /// The level label of mock [n] of this list ('' = none).
+  String levelOf(int n) {
+    for (final l in levels) {
+      if (n <= l.$1) return l.$2;
+    }
+    return '';
+  }
   /// "Maths " in a test name.
   String get word => '$name ';
   String get meta => [if (qs > 0) '$qs Qs', if (totalMin > 0) '$totalMin min'].join(' · ');
@@ -244,7 +267,11 @@ class PaperDef {
     double dec(String k, double d) => j[k] is num ? (j[k] as num).toDouble() : d;
     final t = '${j['timing'] ?? 'single'}';
     return PaperDef(tag, '${j['name'] ?? tag}', '${j['sub'] ?? ''}', const ['single', 'parts', 'sections'].contains(t) ? t : 'single', whole('qs', 0), whole('min', 60),
-        whole('free', -1), dec('pos', 1), dec('neg', 0), j['parts'] is List ? [for (final x in j['parts'] as List) if (x is Map && PartDef.fromJson(x) != null) PartDef.fromJson(x)!] : const []);
+        whole('free', -1), dec('pos', 1), dec('neg', 0), j['parts'] is List ? [for (final x in j['parts'] as List) if (x is Map && PartDef.fromJson(x) != null) PartDef.fromJson(x)!] : const [],
+        soon: '${j['soon'] ?? ''}',
+        levels: j['levels'] is List
+            ? ([for (final x in j['levels'] as List) if (x is Map && x['to'] is num && '${x['name'] ?? ''}'.isNotEmpty) ((x['to'] as num).toInt(), '${x['name']}')]..sort((a, b) => a.$1.compareTo(b.$1)))
+            : const []);
   }
 }
 
