@@ -174,6 +174,48 @@ async function verifyIdClaims(idToken, projectId) {
   return ok ? body : null;
 }
 
+// ---- TSSC-STAYIN-V3: a saved login for the app. Some phones lose Firebase's own saved login when the app is
+// closed (seen on a Samsung). Google accounts come back silently; an OTP account (custom token) cannot, so the
+// app keeps a signed "keep" token from /keep and swaps it at /restore for a fresh Firebase custom token.
+// The keep token names one uid, lasts KEEP_DAYS and is signed with a key only this Worker can derive.
+const KEEP_DAYS = 180;
+const KEEP_SKIP = ['iss', 'aud', 'auth_time', 'user_id', 'sub', 'iat', 'exp', 'email', 'email_verified', 'phone_number', 'name', 'picture',
+  'firebase', 'acr', 'amr', 'at_hash', 'azp', 'cnf', 'c_hash', 'jti', 'nbf', 'nonce'];
+async function keepKey(sa) {
+  const raw = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('tssc-keep-v1|' + sa.private_key_id + '|' + sa.private_key));
+  return crypto.subtle.importKey('raw', raw, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
+}
+async function keepIssue(sa, pid, b) {
+  const c = await verifyIdClaims(b.idToken, pid);
+  if (!c) return json({ ok: false, error: 'sign-in' }, 401);
+  let extra = {};
+  for (const k of Object.keys(c)) if (!KEEP_SKIP.includes(k)) extra[k] = c[k];   // the account's own claims travel with it
+  if (JSON.stringify(extra).length > 700) extra = {};
+  const now = Math.floor(Date.now() / 1000);
+  const body = b64uText(JSON.stringify({ v: 1, uid: c.sub, iat: now, exp: now + KEEP_DAYS * 86400, c: extra }));
+  const sig = b64u(await crypto.subtle.sign('HMAC', await keepKey(sa), new TextEncoder().encode(body)));
+  return json({ ok: true, keep: body + '.' + sig });
+}
+async function keepRestore(sa, b) {
+  const [body, sig] = String(b.keep || '').split('.');
+  if (!body || !sig) return json({ ok: false, error: 'bad-keep' }, 400);
+  let good = false, k = null;
+  try {
+    good = await crypto.subtle.verify('HMAC', await keepKey(sa), fromB64u(sig), new TextEncoder().encode(body));
+    k = JSON.parse(new TextDecoder().decode(fromB64u(body)));
+  } catch (e) { good = false; }
+  const now = Math.floor(Date.now() / 1000);
+  if (!good || !k || k.v !== 1 || !k.uid || !(k.exp > now)) return json({ ok: false, error: 'bad-keep' }, 401);
+  const head = b64uText(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+  const pay = { iss: sa.client_email, sub: sa.client_email, aud: 'https://identitytoolkit.googleapis.com/google.identity.identitytoolkit.v1.IdentityToolkit', iat: now, exp: now + 3600, uid: String(k.uid) };
+  if (k.c && Object.keys(k.c).length) pay.claims = k.c;
+  const claim = b64uText(JSON.stringify(pay));
+  const pem = sa.private_key.replace(/-----[A-Z ]+-----/g, '').replace(/\s+/g, '');
+  const key = await crypto.subtle.importKey('pkcs8', Uint8Array.from(atob(pem), (ch) => ch.charCodeAt(0)), { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
+  const s = b64u(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(head + '.' + claim)));
+  return json({ ok: true, token: head + '.' + claim + '.' + s });
+}
+
 // ---- Firestore (REST, as the service account)
 const fsBase = (pid) => `https://firestore.googleapis.com/v1/projects/${pid}/databases/(default)/documents`;
 const ts = (ms) => ({ timestampValue: new Date(ms).toISOString() });
@@ -725,12 +767,14 @@ export default {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     if (req.method === 'GET') return json({ ok: true, service: 'trickyssc-play' });
-    if (req.method !== 'POST' || !['/verify', '/quote', '/upgrade-free', '/rtdn', '/track', '/admin-track'].includes(url.pathname)) return json({ ok: false, error: 'not-found' }, 404);
+    if (req.method !== 'POST' || !['/verify', '/quote', '/upgrade-free', '/rtdn', '/track', '/admin-track', '/keep', '/restore'].includes(url.pathname)) return json({ ok: false, error: 'not-found' }, 404);
     try {
       if (!env.GOOGLE_SA_JSON) return json({ ok: false, error: 'not-configured' }, 500);
       const sa = JSON.parse(env.GOOGLE_SA_JSON);
       const pid = sa.project_id;
       const b = await req.json();
+      if (url.pathname === '/keep') return keepIssue(sa, pid, b);             // TSSC-STAYIN-V3
+      if (url.pathname === '/restore') return keepRestore(sa, b);             // TSSC-STAYIN-V3
       if (url.pathname === '/track') return trackFromApp(sa, pid, b);         // TSSC-PAYTRACK-V1
       if (url.pathname === '/admin-track') return adminTrack(sa, pid, b);     // TSSC-PAYTRACK-V1
       await loadCatalog();

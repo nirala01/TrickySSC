@@ -30,6 +30,8 @@ String _method(User u) {
 
 /// TSSC-STAYIN-V1: last signed-in account on this phone, and a note when a login was lost.
 const lastUidKey = 'tssc_last_uid', authLostKey = 'tssc_auth_lost';
+/// TSSC-STAYIN-V3: the saved login from our own server ('uid|saved at, ms|token'), used when the phone loses Firebase's.
+const keepKey = 'tssc_keep';
 
 /// Called by every "Sign out" / "Use another account" button, so a chosen sign-out is not taken as a lost login.
 Future<void> forgetLogin() async {
@@ -37,6 +39,7 @@ Future<void> forgetLogin() async {
     final sp = await SharedPreferences.getInstance();
     await sp.remove(lastUidKey);
     await sp.remove(authLostKey);
+    await sp.remove(keepKey);
   } catch (_) {}
 }
 

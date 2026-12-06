@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -7,9 +8,11 @@ import 'ui/billing_overlay.dart';
 import 'ui/soft.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app_update.dart';
+import 'billing.dart' show playApi;
 import 'data.dart';
 import 'firebase_options.dart';
 import 'profile.dart';
@@ -161,7 +164,11 @@ class _AuthGateState extends State<AuthGate> {
           _user = u;
           _ready = true;
         });
-        if (was != u.uid || _lastUid != u.uid) _remember(u);
+        if (was != u.uid || _lastUid != u.uid) {
+          _keepAsked = false;
+          _remember(u);
+        }
+        _keepFresh(u); // TSSC-STAYIN-V3
         return;
       }
       _gotNull = true;
@@ -184,8 +191,66 @@ class _AuthGateState extends State<AuthGate> {
     }
     // TSSC-STAYIN-V2: some phones do not give the saved login back after the app is closed (seen on a Samsung).
     // A Google account is then signed in again silently, with no screen; only if that fails is the login shown.
-    _grace = Timer(const Duration(seconds: 12), _giveUp);
-    _silentGoogle();
+    // TSSC-STAYIN-V3: an OTP account has no silent Google way back, so the login saved from our own server is
+    // tried first (any account), then the silent Google sign-in.
+    _grace = Timer(const Duration(seconds: 18), _giveUp);
+    _restore();
+  }
+
+  Future<void> _restore() async {
+    if (await _keepSignIn()) {
+      _silent = 'keep';
+      await _noteLost();
+      final u = FirebaseAuth.instance.currentUser;
+      if (u != null) await _remember(u);
+      return;
+    }
+    await _silentGoogle();
+  }
+
+  /// Swap the saved login for a fresh sign-in. False when there is none, it is for another account, or it fails.
+  Future<bool> _keepSignIn() async {
+    try {
+      final sp = await SharedPreferences.getInstance();
+      final parts = (sp.getString(keepKey) ?? '').split('|');
+      if (parts.length != 3 || parts[0] != _lastUid || parts[2].isEmpty) return false;
+      final r = await http
+          .post(Uri.parse('$playApi/restore'), headers: const {'content-type': 'application/json'}, body: jsonEncode({'keep': parts[2]}))
+          .timeout(const Duration(seconds: 8));
+      if (r.statusCode != 200) return false;
+      final t = (jsonDecode(r.body) as Map)['token'];
+      if (t is! String || t.isEmpty || _ready) return false;
+      await FirebaseAuth.instance.signInWithCustomToken(t);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  bool _keepAsked = false;
+
+  /// Save (or renew, once a week) the login from our own server while the student is signed in.
+  Future<void> _keepFresh(User u) async {
+    if (_keepAsked) return;
+    _keepAsked = true;
+    try {
+      final sp = await SharedPreferences.getInstance();
+      final parts = (sp.getString(keepKey) ?? '').split('|');
+      final now = DateTime.now().millisecondsSinceEpoch;
+      if (parts.length == 3 && parts[0] == u.uid && now - (int.tryParse(parts[1]) ?? 0) < 7 * 86400000) return;
+      final idToken = await u.getIdToken();
+      final r = await http
+          .post(Uri.parse('$playApi/keep'), headers: const {'content-type': 'application/json'}, body: jsonEncode({'idToken': idToken}))
+          .timeout(const Duration(seconds: 15));
+      final k = r.statusCode == 200 ? (jsonDecode(r.body) as Map)['keep'] : null;
+      if (k is String && k.isNotEmpty && FirebaseAuth.instance.currentUser?.uid == u.uid) {
+        await sp.setString(keepKey, '${u.uid}|$now|$k');
+      } else {
+        _keepAsked = false;
+      }
+    } catch (_) {
+      _keepAsked = false;
+    }
   }
 
   void _giveUp() {
