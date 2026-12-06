@@ -64,7 +64,38 @@ Year tabs for such a course: `"mockYears": [{"y": "2027", "from": 1}]`, or per p
 ```
 A group card appears once two or more live courses share the group.
 
-## 4. What still needs an app update
+## 4. Extra Home cards (`"cards"`, app 2.0.210+) - TSSC-CARDS-V1
 
-A kind of screen the app does not have: typing / skill tests, written (descriptive) answers, audio questions.
+A new card on a course's Home screen, with no app update. Inside the course entry:
+
+```json
+"cards": [
+  {"key": "topq", "title": "Top Questions", "sub": "Most asked in the exam", "icon": "star",
+   "c1": "F59E0B", "c2": "B45309", "tag": "FREE",
+   "details": ["The questions asked again and again.", "Short sets of 25 questions."],
+   "list": {"tag": "topq", "name": "Top Questions", "item": "Set", "sub": "25 questions", "qs": 25, "min": 20,
+            "pos": 2, "neg": 0.5, "free": 9999, "timing": "single", "soon": "The first sets are on the way."}}
+]
+```
+
+| key | meaning |
+|---|---|
+| `title`, `sub` | the two lines on the card |
+| `icon` | star, fire, bolt, trophy, repeat, timer, bulb, book, target, chart, check, pencil, calendar, rocket, brain |
+| `c1`, `c2` | the card's two colours |
+| `tag` | small label: `FREE`, `NEW`, `PREMIUM` (left out = none) |
+| `details` | the lines under "View details" |
+| `list` | the card's own list of tests, written like a paper (section 2). `item` = what one test is called (`Set`). `free` = how many are free (`9999` = all free; a smaller number = the rest open with the course's pass) |
+| `url` | instead of `list`: a page on trickyssc.com the card opens (`https://...`) |
+
+Tests of a card list: id `<exam id>_<tag>_mock<N>_<en or hi>`, `exam` = the exam id, `tier` = the tag, `seriesNum` = N.
+They are shown as "Top Questions Set 01", use the normal test screen, analysis and solutions, and have their own
+group on the dashboard. They never appear on the Mocks screen and are never part of a year's series.
+
+Upload a card's tests only after app 2.0.210 is the minimum version (`minVersion`): an older app does not know the
+tag and would count such a test as a Tier 1 mock.
+
+## 5. What still needs an app update
+
+A kind of screen the app does not have (a card can only open a list of tests or a web page): typing / skill tests, written (descriptive) answers, audio questions.
 Chapter tests and Chapter PYQs are the SSC bank; a course of another kind should `hide` them.

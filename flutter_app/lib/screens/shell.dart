@@ -67,6 +67,14 @@ class _AppShellState extends State<AppShell> {
   Map<String, List<String>> _resume = {};
   int _version = 0;
   List<MockItem>? _mocks;
+  List<MockItem> _cardMocks = const []; // TSSC-CARDS-V1: the tests of the Home cards' own lists
+  final _rev = ValueNotifier<int>(0); // TSSC-CARDS-V1: a card's list screen redraws when this screen's data changes
+
+  @override
+  void setState(VoidCallback fn) {
+    super.setState(fn);
+    _rev.value++;
+  }
   bool _mocksFailed = false;
   int? _price;
   // until the name and the passes are loaded, a "please wait" screen covers the app, so a paid student on a
@@ -237,7 +245,12 @@ class _AppShellState extends State<AppShell> {
   void _loadMocks() {
     setState(() => _mocksFailed = false);
     loadMocks(widget.exam).then((list) {
-      if (mounted) setState(() => _mocks = list);
+      if (mounted) {
+        setState(() {
+          _mocks = [for (final m in list) if (!widget.exam.isCardTier(m.tier)) m];
+          _cardMocks = [for (final m in list) if (widget.exam.isCardTier(m.tier)) m];
+        });
+      }
     }).catchError((_) {
       if (mounted) setState(() => _mocksFailed = true);
     });
@@ -369,10 +382,52 @@ class _AppShellState extends State<AppShell> {
         }
       });
 
+  /// TSSC-CARDS-V1: a Home card from catalog.json: its own list of tests, or a page on trickyssc.com.
+  void _openCard(CardDef c) {
+    final exam = widget.exam;
+    final list = c.list;
+    if (list == null) {
+      launchUrl(Uri.parse(c.url), mode: LaunchMode.externalApplication).catchError((_) => false);
+      return;
+    }
+    final tier = exam.tierOfTag(list.tag);
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => Scaffold(
+        appBar: AppBar(title: Text(c.title, style: const TextStyle(fontWeight: FontWeight.w800))),
+        body: SafeArea(
+          child: ValueListenableBuilder<int>(
+            valueListenable: _rev,
+            builder: (_, __, ___) => _MocksTab(
+              only: tier,
+              onSubject: (_) {},
+              exam: exam,
+              mocks: _mocks == null ? null : _cardMocks,
+              failed: _mocksFailed,
+              hasPass: _hasPass,
+              price: (_owned.isNotEmpty || !sellInApp) ? null : _price,
+              tier: tier,
+              year: '',
+              onYear: (_) {},
+              attempted: _attempted,
+              isOpen: _open,
+              resuming: _resuming,
+              onTier: (_) {},
+              onStart: _mockTap,
+              onRetake: _startMock,
+              last: _last,
+              onSoon: _soon,
+              onRetry: _loadMocks,
+            ),
+          ),
+        ),
+      ),
+    ));
+  }
+
   void _mockTap(MockItem m) {
     final exam = widget.exam;
     if (_open(m) && !_resuming(m) && isAttempted(_attempted, exam, m)) {
-      showDoneSheet(context, user: widget.user, exam: exam, a: _last[mockBase(exam, m)], title: '${exam.name} ${mockYearTag(exam, m)}${tierWord(m.tier, exam)}Mock ${mockNo(exam, m)}', onRetake: () => _startMock(m));
+      showDoneSheet(context, user: widget.user, exam: exam, a: _last[mockBase(exam, m)], title: '${exam.name} ${mockYearTag(exam, m)}${tierWord(m.tier, exam)}${itemWord(exam, m.tier)} ${mockNo(exam, m)}', onRetake: () => _startMock(m));
     } else {
       _startMock(m);
     }
@@ -427,7 +482,7 @@ class _AppShellState extends State<AppShell> {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
                 child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Text('${exam.name} Mock ${mockNo(exam, m)}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+                  Text('${exam.name} ${exam.isCardTier(m.tier) ? tierWord(m.tier, exam) : ''}${itemWord(exam, m.tier)} ${mockNo(exam, m)}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
                   const SizedBox(height: 12),
                   if (both) ...[
                     const Text('Paper language', style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF475569))),
@@ -473,7 +528,7 @@ class _AppShellState extends State<AppShell> {
         lang: lang,
         partD: exam.partD ? partD : null,
         paid: _owned.isNotEmpty,
-        title: '${exam.name} ${mockYearTag(exam, m)}Mock ${mockNo(exam, m)}',
+        title: '${exam.name} ${mockYearTag(exam, m)}${exam.isCardTier(m.tier) ? tierWord(m.tier, exam) : ''}${itemWord(exam, m.tier)} ${mockNo(exam, m)}',
       ),
     ));
     _afterTest();
@@ -613,6 +668,7 @@ class _AppShellState extends State<AppShell> {
             onChapters: () => Navigator.of(context).push(MaterialPageRoute(
               builder: (_) => ChapterSubjectsScreen(user: widget.user, exam: exam, paid: _owned.isNotEmpty, attempted: _attempted, onReturn: _afterTest),
             )),
+            onCard: _openCard,
             onStart: _startMock,
             onSoon: _soon,
           ),
@@ -794,6 +850,7 @@ class _HomeTab extends StatelessWidget {
   final VoidCallback onChapterPyq;
   final VoidCallback onSubjects;
   final VoidCallback onCa;
+  final void Function(CardDef) onCard; // TSSC-CARDS-V1
   final void Function(MockItem) onStart;
   final void Function(String) onSoon;
   const _HomeTab({
@@ -813,6 +870,7 @@ class _HomeTab extends StatelessWidget {
     required this.onChapterPyq,
     required this.onSubjects,
     required this.onCa,
+    required this.onCard,
     required this.onStart,
     required this.onSoon,
   });
@@ -852,9 +910,9 @@ class _HomeTab extends StatelessWidget {
       if (tc(4) > 0) '${tc(4)} Finance (AAO)',
       // TSSC-OPENCAT-V1: the course's own papers from catalog.json
       for (var i = 0; i < exam.papers.length; i++)
-        if (tc(11 + i) > 0) '${tc(11 + i)} ${exam.papers[i].name}',
+        if (!exam.papers[i].card && tc(11 + i) > 0) '${tc(11 + i)} ${exam.papers[i].name}',
     ];
-    final split = loaded && (exam.tier2 || exam.papers.length > 1) && tierParts.length > 1;
+    final split = loaded && (exam.tier2 || exam.papers.where((p) => !p.card).length > 1) && tierParts.length > 1;
     final mocksSub = !split ? exam.mocks : (exam.tier2 ? '${tc(1)} Tier 1 + ${tc(2)} Tier 2' : tierParts.take(2).join(' + '));
     final dMocks = [
       if (split) '$live mocks in all: ${tierParts.join(' + ')}.' else '${exam.mocks}, full length, on the latest ${exam.name} pattern.',
@@ -913,6 +971,10 @@ class _HomeTab extends StatelessWidget {
             _Tile('puzzle', 'Subject mocks', 'Sectional · not new mocks', const Color(0xFFC21A55), onSubjects, details: dSub, glyph: Icons.dashboard_customize_outlined, g1: const Color(0xFFF0477B), g2: const Color(0xFFC21A55), tag: hasPass ? const SoftTag('PREMIUM', Color(0xFF6B4A00), Color(0xFFFDE68A)) : SoftTag('${exam.free} FREE', const Color(0xFF0B5E3F), const Color(0xFFC9F5DC))),
           if (exam.shows('ca'))
             _Tile('news', 'Current affairs', 'Daily · Topic-wise', const Color(0xFF4A22B3), onCa, details: dCa, glyph: Icons.emoji_events_outlined, g1: const Color(0xFF7C4DE8), g2: const Color(0xFF4A22B3), tag: const SoftTag('FREE', Color(0xFF0B5E3F), Color(0xFFC9F5DC))),
+          // TSSC-CARDS-V1: extra cards from catalog.json
+          for (final c in exam.cards)
+            _Tile('star', c.title, c.sub, c.c2, () => onCard(c), details: c.details.isEmpty ? null : c.details, glyph: cardGlyph(c.icon), g1: c.c1, g2: c.c2,
+                tag: c.tag.isEmpty ? null : (c.tag.toUpperCase() == 'PREMIUM' ? SoftTag(c.tag.toUpperCase(), const Color(0xFF6B4A00), const Color(0xFFFDE68A)) : SoftTag(c.tag.toUpperCase(), const Color(0xFF0B5E3F), const Color(0xFFC9F5DC)))),
     ];
     return LayoutBuilder(builder: (context, bc) {
       final cols = bc.maxWidth >= 840 ? 3 : 2;
@@ -1177,9 +1239,11 @@ class _MocksTab extends StatelessWidget {
   final Map<String, Map<String, dynamic>> last;
   final Widget? top2; // shown on top of the Tier 2 list (SSC CGL: the All India Challenge entry)
   final Widget? top1; // shown on top of the Tier 1 list (SSC CHSL: the All India Challenge entry)
+  final int only; // TSSC-CARDS-V1: a Home card's list: just this one list, no tabs (0 = the Mocks screen)
   const _MocksTab({
     this.top2,
     this.top1,
+    this.only = 0,
     required this.onSubject,
     required this.last,
     required this.onRetake,
@@ -1210,8 +1274,10 @@ class _MocksTab extends StatelessWidget {
     // TSSC-OPENCAT-V1: the lists this exam has, in order (Tier 1, Tier 2, Paper II / III, then its catalog papers);
     // a tier with no list here (a course made only of catalog papers) falls back to the first one
     // TSSC-EXTRAPAPERS-V1: a list added beside the built-in one (NTPC CBT 2) has its tab before its first mock is out
-    final tiersHere = <int>{for (final m in all) m.tier, if (exam.base && exam.papers.isNotEmpty) ...[1, for (var i = 0; i < exam.papers.length; i++) 11 + i]}.toList()..sort();
-    final tier = tiersHere.isEmpty || tiersHere.contains(this.tier) || (exam.tier2 && this.tier <= 2) ? this.tier : tiersHere.first;
+    final tiersHere = only > 0
+        ? <int>[only]
+        : (<int>{for (final m in all) m.tier, if (exam.base && exam.hasTabPapers) ...[1, for (var i = 0; i < exam.papers.length; i++) if (!exam.papers[i].card) 11 + i]}.toList()..sort());
+    final tier = only > 0 ? only : (tiersHere.isEmpty || tiersHere.contains(this.tier) || (exam.tier2 && this.tier <= 2) ? this.tier : tiersHere.first);
     final tierList = all.where((m) => m.tier == tier).toList();
     // TSSC-MOCKYEARS-V1: one year's series at a time (no "All years"); the newest opens first
     final years = mockYearsIn(exam, tierList);
@@ -1230,7 +1296,7 @@ class _MocksTab extends StatelessWidget {
             exam: exam,
             hasPass: false,
             price: price,
-            title: 'Unlock all ${exam.mocks}',
+            title: only > 0 ? 'Unlock with the ${exam.name} pass' : 'Unlock all ${exam.mocks}',
             sub: 'One payment · valid 1 year',
             onTap: () => onSoon('Buying a pass'),
           ),
@@ -1250,7 +1316,7 @@ class _MocksTab extends StatelessWidget {
       ),
       const SizedBox(height: 12),
       // TSSC-LISTUI-V2: big tier buttons with the number of mocks in each
-      if (exam.tier2 || tiersHere.length > 1)
+      if (only == 0 && (exam.tier2 || tiersHere.length > 1))
         Builder(builder: (_) {
           int cnt(int t) => all.where((m) => m.tier == t).length;
           final tiers = [if (exam.tier2) ...[1, 2, if (cnt(3) > 0) 3, if (cnt(4) > 0) 4], for (final t in tiersHere) if (!exam.tier2 || t > 4) t];
@@ -1266,15 +1332,15 @@ class _MocksTab extends StatelessWidget {
             ),
           );
         }),
-      if (tier == 2 && top2 != null) top2!,
-      if (tier != 2 && top1 != null) top1!,
+      if (only == 0 && tier == 2 && top2 != null) top2!,
+      if (only == 0 && tier != 2 && top1 != null) top1!,
       // 2026-12-02: the Mocks tab lists full mocks only; subject (section) mocks open from the Home tile
       if (years.isNotEmpty) MockYearChips(exam: exam, mocks: tierList, years: years, picked: yr, onPick: onYear),
     ];
     if (list.isEmpty) {
       return ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 14), children: [
         ...head,
-        SizedBox(height: 260, child: _Placeholder(icon: Icons.hourglass_empty, title: 'Releasing soon', text: (exam.paper(tier)?.soon ?? '').isNotEmpty ? exam.paper(tier)!.soon : 'These mocks are on the way.')),
+        SizedBox(height: 260, child: _Placeholder(icon: Icons.hourglass_empty, title: 'Releasing soon', text: (exam.paper(tier)?.soon ?? '').isNotEmpty ? exam.paper(tier)!.soon : (only > 0 ? 'These are on the way.' : 'These mocks are on the way.'))),
       ]);
     }
     return ListView.builder(
@@ -1340,7 +1406,7 @@ class _MockRow extends StatelessWidget {
         if (!free) const SoftTag.premium(),
         if ((own?.levelOf(mockNo(exam, m)) ?? '').isNotEmpty) SoftTag(own!.levelOf(mockNo(exam, m)), const Color(0xFF3730A3), const Color(0xFFE0E7FF)), // TSSC-EXTRAPAPERS-V1
       ],
-      title: '${exam.name.replaceFirst('SSC ', '')} ${tierWord(m.tier, exam)}Mock ${mockNo(exam, m).toString().padLeft(2, '0')}',
+      title: '${exam.name.replaceFirst('SSC ', '')} ${tierWord(m.tier, exam)}${itemWord(exam, m.tier)} ${mockNo(exam, m).toString().padLeft(2, '0')}',
       sub: '${own != null ? (own.sub.isNotEmpty ? own.sub : own.name) : m.tier == 3 ? 'Paper II · Statistics' : m.tier == 4 ? 'Paper III · Finance & Economics' : 'Mixed (All Subjects)'}${langs.isNotEmpty ? ' · $langs' : ''}',
       meta: meta,
       state: state,
@@ -1686,3 +1752,22 @@ class NameCard extends StatelessWidget {
     );
   }
 }
+
+/// TSSC-CARDS-V1: the icon of a catalog card, by name ("icon" in catalog.json). Unknown names show a star.
+IconData cardGlyph(String name) => const {
+      'star': Icons.star_rounded,
+      'fire': Icons.local_fire_department_rounded,
+      'bolt': Icons.bolt_rounded,
+      'trophy': Icons.emoji_events_rounded,
+      'repeat': Icons.repeat_rounded,
+      'timer': Icons.timer_outlined,
+      'bulb': Icons.lightbulb_outline_rounded,
+      'book': Icons.menu_book_rounded,
+      'target': Icons.track_changes_rounded,
+      'chart': Icons.insights_rounded,
+      'check': Icons.task_alt_rounded,
+      'pencil': Icons.edit_note_rounded,
+      'calendar': Icons.calendar_month_rounded,
+      'rocket': Icons.rocket_launch_rounded,
+      'brain': Icons.psychology_alt_outlined,
+    }[name] ?? Icons.star_rounded;

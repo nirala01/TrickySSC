@@ -62,6 +62,13 @@ class Exam {
   /// TSSC-OPENCAT-V1: Home cards this course does not have (catalog key "hide"): pyq, chapters, chapterPyq, subjects, ca.
   final List<String> hide;
   bool shows(String tile) => !hide.contains(tile);
+  /// TSSC-CARDS-V1: extra Home cards from catalog.json (catalog key "cards"). A card's own list is one of [papers]
+  /// (marked card), so tests, marking, analysis and the dashboard work as for any paper.
+  final List<CardDef> cards;
+  /// True for the tier number of a card's list.
+  bool isCardTier(int tier) => paper(tier)?.card ?? false;
+  /// The papers that are tabs on the Mocks screen (a card's list is not one).
+  bool get hasTabPapers => papers.any((p) => !p.card);
   /// The paper a mock tier number stands for (tiers above 10 are the exam's own papers); null for Tier 1 / 2 / Paper II / III.
   /// Tab name of the built-in first list: "CBT 1" for a course whose mock ids carry cbt1, else "Tier 1".
   String get tier1Name => tierTag.startsWith('cbt') ? 'CBT 1' : 'Tier 1';
@@ -130,7 +137,8 @@ class Exam {
       this.papers = const [],
       this.base = true,
       this.group = '',
-      this.hide = const []});
+      this.hide = const [],
+      this.cards = const []});
 
   /// One exam of catalog.json. Anything the file leaves out comes from [base] (the same exam built into this app) or the usual default.
   static Exam? fromJson(Map j, Exam? base) {
@@ -154,6 +162,8 @@ class Exam {
           if (e.value is List && (e.value as List).length == 2) '${e.key}': [for (final x in e.value as List) x is num ? x.toInt() : 0]
       };
     }
+    // TSSC-CARDS-V1: Home cards; a card's list is added after the course's papers, so their tier numbers stay as they were
+    final cards = j['cards'] is List ? [for (final x in j['cards'] as List) if (x is Map && CardDef.fromJson(x) != null) CardDef.fromJson(x)!] : (b?.cards ?? const <CardDef>[]);
     var subjMin = b?.subjMin ?? const <String, int>{};
     if (j['subjMin'] is Map) subjMin = {for (final e in (j['subjMin'] as Map).entries) if (e.value is num) '${e.key}': (e.value as num).toInt()};
     return Exam(
@@ -197,10 +207,12 @@ class Exam {
       papers: [
         ...(j['papers'] is List ? [for (final x in j['papers'] as List) if (x is Map && PaperDef.fromJson(x) != null) PaperDef.fromJson(x)!] : (b?.papers ?? const <PaperDef>[])),
         if (j['extraPapers'] is List) for (final x in j['extraPapers'] as List) if (x is Map && PaperDef.fromJson(x) != null) PaperDef.fromJson(x)!,
+        if (j['cards'] is List) for (final c in cards) if (c.list != null) c.list!,
       ],
       base: j['papers'] is List ? (j['papers'] as List).isEmpty : (b == null ? true : (b.base || b.papers.isEmpty)),
       group: str('group', b?.group ?? (id.startsWith('rrb-') ? 'rrb' : '')),
       hide: strs('hide', b?.hide ?? const []),
+      cards: cards,
     );
   }
 }
@@ -242,7 +254,11 @@ class PaperDef {
   /// mocks, [{"to": 10, "name": "Exam level"}, {"to": 30, "name": "One notch above"}, {"to": 40, "name": "Topper level"}].
   final String soon;
   final List<(int, String)> levels;
-  const PaperDef(this.tag, this.name, this.sub, this.timing, this.qs, this.min, this.free, this.pos, this.neg, this.parts, {this.soon = '', this.levels = const []});
+  /// TSSC-CARDS-V1: card = the list of a Home card (catalog "cards"): never a tab on the Mocks screen and never in
+  /// a year's series. item = what one test of the list is called ("Mock", or "Set" for a card list).
+  final bool card;
+  final String item;
+  const PaperDef(this.tag, this.name, this.sub, this.timing, this.qs, this.min, this.free, this.pos, this.neg, this.parts, {this.soon = '', this.levels = const [], this.card = false, this.item = 'Mock'});
   /// The level label of mock [n] of this list ('' = none).
   String levelOf(int n) {
     for (final l in levels) {
@@ -260,7 +276,7 @@ class PaperDef {
     }
     return null;
   }
-  static PaperDef? fromJson(Map j) {
+  static PaperDef? fromJson(Map j, {bool card = false}) {
     final tag = '${j['tag'] ?? ''}'.trim();
     if (tag.isEmpty || !RegExp(r'^[a-z0-9]+$').hasMatch(tag)) return null;
     int whole(String k, int d) => j[k] is num ? (j[k] as num).toInt() : d;
@@ -269,9 +285,39 @@ class PaperDef {
     return PaperDef(tag, '${j['name'] ?? tag}', '${j['sub'] ?? ''}', const ['single', 'parts', 'sections'].contains(t) ? t : 'single', whole('qs', 0), whole('min', 60),
         whole('free', -1), dec('pos', 1), dec('neg', 0), j['parts'] is List ? [for (final x in j['parts'] as List) if (x is Map && PartDef.fromJson(x) != null) PartDef.fromJson(x)!] : const [],
         soon: '${j['soon'] ?? ''}',
+        card: card,
+        item: '${j['item'] ?? ''}'.trim().isEmpty ? (card ? 'Set' : 'Mock') : '${j['item']}'.trim(),
         levels: j['levels'] is List
             ? ([for (final x in j['levels'] as List) if (x is Map && x['to'] is num && '${x['name'] ?? ''}'.isNotEmpty) ((x['to'] as num).toInt(), '${x['name']}')]..sort((a, b) => a.$1.compareTo(b.$1)))
             : const []);
+  }
+}
+
+/// TSSC-CARDS-V1: a Home card written in catalog.json (an exam's "cards"), so a new card needs no app update:
+/// {"key": "topq", "title": "Top Questions", "sub": "Most asked in the exam", "icon": "star", "c1": "F59E0B",
+///  "c2": "B45309", "tag": "FREE", "details": ["...", "..."],
+///  "list": {"tag": "topq", "name": "Top Questions", "item": "Set", "sub": "25 questions", "qs": 25, "min": 20,
+///           "pos": 2, "neg": 0.5, "free": 9999, "timing": "single", "soon": "The first sets are on the way."}}
+/// "list" = a list of tests of its own, written like a paper: test ids <exam id>_<tag>_mock<N>_<en|hi>, the
+/// test's "tier" field = the tag. Without "list" the card opens "url" (a page on trickyssc.com) instead.
+class CardDef {
+  final String key, title, sub, icon, tag, url;
+  final Color c1, c2;
+  final List<String> details;
+  final PaperDef? list;
+  const CardDef(this.key, this.title, this.sub, this.icon, this.tag, this.url, this.c1, this.c2, this.details, this.list);
+  static CardDef? fromJson(Map j) {
+    final title = '${j['title'] ?? ''}'.trim();
+    final list = j['list'] is Map ? PaperDef.fromJson(j['list'] as Map, card: true) : null;
+    final url = '${j['url'] ?? ''}'.trim();
+    if (title.isEmpty || (list == null && !url.startsWith('https://'))) return null;
+    Color col(String k, Color d) {
+      final v = int.tryParse('${j[k] ?? ''}'.replaceFirst('#', ''), radix: 16);
+      return v == null ? d : Color(0xFF000000 | v);
+    }
+
+    return CardDef('${j['key'] ?? list?.tag ?? title}', title, '${j['sub'] ?? ''}', '${j['icon'] ?? 'star'}', '${j['tag'] ?? ''}'.trim(), url, col('c1', const Color(0xFFF59E0B)), col('c2', const Color(0xFFB45309)),
+        j['details'] is List ? [for (final x in j['details'] as List) '$x'] : const [], list);
   }
 }
 
@@ -296,6 +342,7 @@ class MockYear {
 
 /// The year tab a mock sits under ('' when the exam has no years set).
 String mockYearOf(Exam e, MockItem m) {
+  if (e.isCardTier(m.tier)) return ''; // TSSC-CARDS-V1
   var best = '', bestFrom = -1;
   for (final y in e.mockYears) {
     final f = y.start(m.tier, e);
@@ -310,6 +357,7 @@ String mockYearOf(Exam e, MockItem m) {
 
 /// First stored number of the series a mock is in (1 when the exam has no years set).
 int mockYearStart(Exam e, int tier, int n) {
+  if (e.isCardTier(tier)) return 1; // TSSC-CARDS-V1
   var best = 1, found = false;
   for (final y in e.mockYears) {
     final f = y.start(tier, e);
@@ -326,7 +374,7 @@ int mockNoAt(Exam e, int tier, int n) => n - mockYearStart(e, tier, n) + 1;
 int mockNo(Exam e, MockItem m) => mockNoAt(e, m.tier, m.n);
 
 /// "2028 " in a full test name once the exam has more than one year's series (Mock 1 exists in each); else ''.
-String mockYearTagAt(Exam e, int tier, int n) => e.mockYears.length > 1 ? '${mockYearOf(e, MockItem(n, tier))} ' : '';
+String mockYearTagAt(Exam e, int tier, int n) => e.mockYears.length > 1 && !e.isCardTier(tier) ? '${mockYearOf(e, MockItem(n, tier))} ' : '';
 String mockYearTag(Exam e, MockItem m) => mockYearTagAt(e, m.tier, m.n);
 
 /// The first mocks of every year's series are free.
@@ -711,6 +759,8 @@ String mockBase(Exam exam, MockItem m) => '${exam.id}_${exam.paper(m.tier)?.tag 
 
 /// Mock tiers: 1 = Tier 1, 2 = Tier 2, 3 = Tier II Paper II (Statistics), 4 = Tier II Paper III (Finance & Economics).
 String tierName(int t) => const {2: 'tier2', 3: 'paper2', 4: 'paper3'}[t] ?? 'tier1';
+/// TSSC-CARDS-V1: what one test of a list is called: "Mock", or a card list's own word ("Set").
+String itemWord(Exam e, int tier) => e.paper(tier)?.item ?? 'Mock';
 String tierWord(int t, [Exam? e]) => e?.paper(t)?.word ?? const {2: 'Tier 2 ', 3: 'Statistics ', 4: 'AAO '}[t] ?? '';
 
 /// Mocks 1..n of a list are free: the exam's number, and Mock 1 only for Paper II / Paper III (as on the website).
