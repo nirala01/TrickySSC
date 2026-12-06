@@ -481,6 +481,11 @@ margin:0 0 1rem;}
 #tsscKeepOpen{overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
 #tsscKeepOpen>.ko-card{margin-top:auto!important;margin-bottom:auto!important;flex-shrink:0;}
 </style>
+<style id="tssc-navfit-css">/* TSSC-NAVFIT-V1 (2026-12-06): the mobile menu never squeezes the Courses list - every course shows; the menu scrolls if taller than the phone */
+.tssc-mobile-menu>*,.mobile-menu>*{flex-shrink:0!important;}
+.tssc-mobile-menu,.mobile-menu{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+@media (min-width:1101px) and (max-width:1340px){nav.tssc-nav{padding:0 1rem!important;}nav .nav-links>li>a{padding-left:.48rem!important;padding-right:.48rem!important;letter-spacing:.2px!important;font-size:.84rem!important;}}
+</style>
 
 <!-- TSSC-APPPAGES-V1: app-only copy, built by build_app_pages.py from ssc-cgl-mock-test.html. Do not edit by hand. -->
 <meta name="robots" content="noindex">
@@ -620,11 +625,6 @@ nav.topbar+div>div{padding-top:10px!important;}
 .mock-card .mc-paid-tag span::after{display:none!important;}
 .mock-card.live .mc-free-tag i,.mock-card .mc-paid-tag i{font-size:.6rem!important;animation:none!important;margin-right:2px;}
 @media(max-width:345px){.mc-top{flex-basis:66px;}.mock-card.live .mc-free-tag,.mock-card .mc-paid-tag{width:66px!important;}.mc-attempt{min-width:84px;font-size:.74rem!important;}.mc-stat{font-size:.68rem!important;}.mc-stat b{font-size:.88rem!important;}}
-</style>
-<style id="tssc-navfit-css">/* TSSC-NAVFIT-V1 (2026-12-06): the mobile menu never squeezes the Courses list - every course shows; the menu scrolls if taller than the phone */
-.tssc-mobile-menu>*,.mobile-menu>*{flex-shrink:0!important;}
-.tssc-mobile-menu,.mobile-menu{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
-@media (min-width:1101px) and (max-width:1340px){nav.tssc-nav{padding:0 1rem!important;}nav .nav-links>li>a{padding-left:.48rem!important;padding-right:.48rem!important;letter-spacing:.2px!important;font-size:.84rem!important;}}
 </style>
 </head>
 <body>
@@ -5897,13 +5897,21 @@ async function allPassIntent() {
   setTimeout(() => { try { openBuy(null); } catch (e) {} }, 700);
 }
 
+/* TSSC-BUYINTENT-V1 (2026-12-06) - arriving from the Plans & Passes page (?buy=1): open the
+   buy popup once at step 1, no combo spotlight. Someone who already owns this series sees nothing. */
+function buyIntent() {
+  if (OWNED || window.__tsscBuyOpened || !/[?&]buy=1(&|$)/.test(location.search)) return;
+  window.__tsscBuyOpened = true;
+  setTimeout(() => { try { openBuy(null); } catch (e) {} }, 700);
+}
+
 onAuthStateChanged(_auth, async user => {
-  if (!user) { OWNED = false; entSettle(); clearHint(); applyEntitlement(); allPassIntent(); return; }
+  if (!user) { OWNED = false; entSettle(); clearHint(); applyEntitlement(); allPassIntent(); buyIntent(); return; }
   OWNED = await loadEntitlement(user.uid);
   entSettle();                                    /* TSSC-ENTFAST-V1 */
   applyEntitlement();
   resumePending();
-  allPassIntent();                                /* TSSC-ALLPASS-V1 */
+  allPassIntent(); buyIntent();                                /* TSSC-ALLPASS-V1 */
   /* TSSC-UPGRADE-V2 — arriving from the upgrade popup (?upgrade=1): open the
      buy popup once; it leads with the Rs 29 upgrade if this buyer qualifies. */
   if (!OWNED && /[?&]upgrade=1(&|$)/.test(location.search) && !window.__tsscUpgOpened) {
