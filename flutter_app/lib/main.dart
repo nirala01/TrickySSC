@@ -159,10 +159,12 @@ class _AuthGateState extends State<AuthGate> {
       if (!mounted) return;
       if (u != null) {
         _grace?.cancel();
+        _retry?.cancel();
         final was = _user?.uid;
         setState(() {
           _user = u;
           _ready = true;
+          _offline = false;
         });
         if (was != u.uid || _lastUid != u.uid) {
           _keepAsked = false;
@@ -198,32 +200,66 @@ class _AuthGateState extends State<AuthGate> {
   }
 
   Future<void> _restore() async {
-    if (await _keepSignIn()) {
+    final k = await _keepSignIn();
+    if (k == 1) {
       _silent = 'keep';
       await _noteLost();
       final u = FirebaseAuth.instance.currentUser;
       if (u != null) await _remember(u);
       return;
     }
+    if (k == -2) {
+      // TSSC-STAYIN-V4: no internet. The student is still signed in on this phone, so the login screen is not
+      // shown; the app waits and tries again by itself until the internet is back.
+      _grace?.cancel();
+      if (!mounted || _ready) return;
+      setState(() => _offline = true);
+      _retry?.cancel();
+      _retry = Timer(const Duration(seconds: 4), () {
+        if (mounted && !_ready) _restore();
+      });
+      return;
+    }
+    if (_offline && mounted) setState(() => _offline = false);
+    if (!(_grace?.isActive ?? false)) _grace = Timer(const Duration(seconds: 12), _giveUp);
     await _silentGoogle();
   }
 
-  /// Swap the saved login for a fresh sign-in. False when there is none, it is for another account, or it fails.
-  Future<bool> _keepSignIn() async {
+  bool _offline = false;
+  Timer? _retry;
+
+  /// Swap the saved login for a fresh sign-in.
+  /// 1 = signed in, 0 = no saved login for this account, -1 = the server refused it, -2 = could not reach the server.
+  Future<int> _keepSignIn() async {
+    String token;
     try {
       final sp = await SharedPreferences.getInstance();
       final parts = (sp.getString(keepKey) ?? '').split('|');
-      if (parts.length != 3 || parts[0] != _lastUid || parts[2].isEmpty) return false;
-      final r = await http
-          .post(Uri.parse('$playApi/restore'), headers: const {'content-type': 'application/json'}, body: jsonEncode({'keep': parts[2]}))
-          .timeout(const Duration(seconds: 8));
-      if (r.statusCode != 200) return false;
+      if (parts.length != 3 || parts[0] != _lastUid || parts[2].isEmpty) return 0;
+      final http.Response r;
+      try {
+        r = await http
+            .post(Uri.parse('$playApi/restore'), headers: const {'content-type': 'application/json'}, body: jsonEncode({'keep': parts[2]}))
+            .timeout(const Duration(seconds: 8));
+      } catch (_) {
+        return -2;
+      }
+      if (r.statusCode == 400 || r.statusCode == 401) return -1;
+      if (r.statusCode != 200) return -2;
       final t = (jsonDecode(r.body) as Map)['token'];
-      if (t is! String || t.isEmpty || _ready) return false;
-      await FirebaseAuth.instance.signInWithCustomToken(t);
-      return true;
+      if (t is! String || t.isEmpty) return -1;
+      token = t;
     } catch (_) {
-      return false;
+      return -1;
+    }
+    if (_ready) return 0;
+    try {
+      await FirebaseAuth.instance.signInWithCustomToken(token);
+      return 1;
+    } on FirebaseAuthException catch (e) {
+      return e.code == 'network-request-failed' ? -2 : -1;
+    } catch (_) {
+      return -2;
     }
   }
 
@@ -312,16 +348,65 @@ class _AuthGateState extends State<AuthGate> {
   @override
   void dispose() {
     _grace?.cancel();
+    _retry?.cancel();
     _sub?.cancel();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    if (!_ready && _offline) {
+      return _WaitNet(
+        onRetry: () {
+          _retry?.cancel();
+          _restore();
+        },
+        onLogin: () {
+          _retry?.cancel();
+          setState(() => _offline = false);
+          _giveUp();
+        },
+      );
+    }
     if (!_ready) return const BrandSplash();
     final user = _user;
     if (user == null) return const LoginScreen();
     return ProfileGate(key: ValueKey(user.uid), user: user, child: ExamGate(user: user));
+  }
+}
+
+/// TSSC-STAYIN-V4: shown instead of the login screen when a signed-in phone has no internet at start.
+class _WaitNet extends StatelessWidget {
+  final VoidCallback onRetry, onLogin;
+  const _WaitNet({required this.onRetry, required this.onLogin});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(28),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.wifi_off_rounded, size: 56, color: saffron),
+                const SizedBox(height: 16),
+                const Text('No internet', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+                const SizedBox(height: 8),
+                const Text('You are still signed in. Turn on the internet and the app will open by itself.',
+                    textAlign: TextAlign.center, style: TextStyle(fontSize: 15, height: 1.4, color: Color(0xFF475569))),
+                const SizedBox(height: 20),
+                const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5)),
+                const SizedBox(height: 20),
+                FilledButton(onPressed: onRetry, child: const Text('Try again')),
+                TextButton(onPressed: onLogin, child: const Text('Log in with another account')),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 

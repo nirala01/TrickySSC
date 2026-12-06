@@ -177,8 +177,8 @@ async function verifyIdClaims(idToken, projectId) {
 // ---- TSSC-STAYIN-V3: a saved login for the app. Some phones lose Firebase's own saved login when the app is
 // closed (seen on a Samsung). Google accounts come back silently; an OTP account (custom token) cannot, so the
 // app keeps a signed "keep" token from /keep and swaps it at /restore for a fresh Firebase custom token.
-// The keep token names one uid, lasts KEEP_DAYS and is signed with a key only this Worker can derive.
-const KEEP_DAYS = 180;
+// The keep token names one uid, lasts KEEP_DAYS (ten years) and is signed with a key only this Worker can derive.
+const KEEP_DAYS = 3650; // in effect until the student signs out (the app renews it every week it is used)
 const KEEP_SKIP = ['iss', 'aud', 'auth_time', 'user_id', 'sub', 'iat', 'exp', 'email', 'email_verified', 'phone_number', 'name', 'picture',
   'firebase', 'acr', 'amr', 'at_hash', 'azp', 'cnf', 'c_hash', 'jti', 'nbf', 'nonce'];
 async function keepKey(sa) {
