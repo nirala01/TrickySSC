@@ -1,9 +1,12 @@
+import 'dart:async';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'ui/billing_overlay.dart';
 import 'ui/soft.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'data.dart';
 import 'firebase_options.dart';
@@ -25,6 +28,7 @@ Future<void> main() async {
         storageBucket: FbConfig.storageBucket,
       ),
     );
+    bootUid = FirebaseAuth.instance.currentUser?.uid ?? ''; // TSSC-STAYIN-V1
   }
   await Catalog.init();
   runApp(const TrickyApp());
@@ -114,23 +118,111 @@ class _SetupMissing extends StatelessWidget {
   }
 }
 
+/// TSSC-STAYIN-V1: the account Firebase restored at start ('' = none).
+String bootUid = '';
 /// Sign in first, then choose an exam, then the app.
-class AuthGate extends StatelessWidget {
+/// TSSC-STAYIN-V1: the student stays signed in. The account Firebase restored is used at once; if the first
+/// answer is "no account" on a phone that was signed in before, the splash waits a few seconds for the account
+/// to come back before the login screen is shown. A login that was lost anyway is noted on the account
+/// (users/{uid}.appAuthLost) so the cause can be found.
+class AuthGate extends StatefulWidget {
   const AuthGate({super.key});
 
   @override
+  State<AuthGate> createState() => _AuthGateState();
+}
+
+class _AuthGateState extends State<AuthGate> {
+  User? _user = FirebaseAuth.instance.currentUser;
+  bool _ready = FirebaseAuth.instance.currentUser != null;
+  String? _lastUid; // null until read
+  bool _gotNull = false;
+  Timer? _grace;
+  StreamSubscription<User?>? _sub;
+
+  @override
+  void initState() {
+    super.initState();
+    SharedPreferences.getInstance().then((sp) {
+      _lastUid = sp.getString(lastUidKey) ?? '';
+      if (_gotNull && !_ready) _decideNull();
+    }).catchError((_) {
+      _lastUid = '';
+      if (_gotNull && !_ready) _decideNull();
+    });
+    _sub = FirebaseAuth.instance.authStateChanges().listen((u) {
+      if (!mounted) return;
+      if (u != null) {
+        _grace?.cancel();
+        final was = _user?.uid;
+        setState(() {
+          _user = u;
+          _ready = true;
+        });
+        if (was != u.uid || _lastUid != u.uid) _remember(u);
+        return;
+      }
+      _gotNull = true;
+      if (_ready && _user == null) return;
+      if (_ready) {
+        // signed out while the app was open
+        setState(() => _user = null);
+        return;
+      }
+      if (_lastUid != null) _decideNull();
+    });
+  }
+
+  /// First answer is "no account". Wait a little if this phone was signed in before.
+  void _decideNull() {
+    if (_ready || _grace != null) return;
+    if ((_lastUid ?? '').isEmpty) {
+      setState(() => _ready = true);
+      return;
+    }
+    _grace = Timer(const Duration(seconds: 4), () {
+      if (!mounted || _ready) return;
+      _noteLost();
+      setState(() => _ready = true);
+    });
+  }
+
+  Future<void> _noteLost() async {
+    try {
+      final sp = await SharedPreferences.getInstance();
+      final d = DateTime.now().toUtc().add(const Duration(hours: 5, minutes: 30)).toIso8601String().substring(0, 16);
+      await sp.setString(authLostKey, '$d|v$appVersion|boot:${bootUid.isEmpty ? 0 : 1}|was:${(_lastUid ?? '').length > 6 ? _lastUid!.substring(0, 6) : _lastUid}');
+    } catch (_) {}
+  }
+
+  Future<void> _remember(User u) async {
+    try {
+      final sp = await SharedPreferences.getInstance();
+      _lastUid = u.uid;
+      await sp.setString(lastUidKey, u.uid);
+      final lost = sp.getString(authLostKey) ?? '';
+      if (lost.isNotEmpty) {
+        await sp.remove(authLostKey);
+        await FirebaseFirestore.instance.collection('users').doc(u.uid).set({
+          'appAuthLost': FieldValue.arrayUnion([lost]),
+        }, SetOptions(merge: true));
+      }
+    } catch (_) {}
+  }
+
+  @override
+  void dispose() {
+    _grace?.cancel();
+    _sub?.cancel();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return StreamBuilder<User?>(
-      stream: FirebaseAuth.instance.authStateChanges(),
-      builder: (context, snap) {
-        if (snap.connectionState == ConnectionState.waiting) {
-          return const BrandSplash();
-        }
-        final user = snap.data;
-        if (user == null) return const LoginScreen();
-        return ProfileGate(key: ValueKey(user.uid), user: user, child: ExamGate(user: user));
-      },
-    );
+    if (!_ready) return const BrandSplash();
+    final user = _user;
+    if (user == null) return const LoginScreen();
+    return ProfileGate(key: ValueKey(user.uid), user: user, child: ExamGate(user: user));
   }
 }
 

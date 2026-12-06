@@ -27,6 +27,19 @@ String _method(User u) {
   return u.email != null && u.email!.isNotEmpty ? 'google' : 'phone';
 }
 
+/// TSSC-STAYIN-V1: last signed-in account on this phone, and a note when a login was lost.
+const lastUidKey = 'tssc_last_uid', authLostKey = 'tssc_auth_lost';
+
+/// Called by every "Sign out" / "Use another account" button, so a chosen sign-out is not taken as a lost login.
+Future<void> forgetLogin() async {
+  try {
+    final sp = await SharedPreferences.getInstance();
+    await sp.remove(lastUidKey);
+    await sp.remove(authLostKey);
+  } catch (_) {}
+}
+
+
 class ProfileGate extends StatefulWidget {
   final User user;
   final Widget child;
@@ -215,7 +228,10 @@ class _ProfileGateState extends State<ProfileGate> with WidgetsBindingObserver {
                     style: FilledButton.styleFrom(backgroundColor: const Color(0xFFFF6B00), minimumSize: const Size.fromHeight(52), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                     child: Text(_busy ? 'Saving…' : 'Start learning →', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
                   ),
-                  TextButton(onPressed: _busy ? null : () => FirebaseAuth.instance.signOut(), child: const Text('Use another account')),
+                  TextButton(onPressed: _busy ? null : () async {
+                    await forgetLogin();
+                    await FirebaseAuth.instance.signOut();
+                  }, child: const Text('Use another account')),
                 ]),
               ),
             ),

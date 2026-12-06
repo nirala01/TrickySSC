@@ -25,7 +25,7 @@ import 'about.dart';
 import 'aic_screens.dart';
 import '../aic.dart';
 import '../app_update.dart';
-import '../profile.dart' show appVersion;
+import '../profile.dart' show appVersion, forgetLogin;
 import '../ui/icons3d.dart';
 import '../ui/soft.dart';
 import '../ui/soft_list.dart';
@@ -353,6 +353,7 @@ class _AppShellState extends State<AppShell> {
   }
 
   Future<void> _signOut() async {
+    await forgetLogin(); // TSSC-STAYIN-V1
     try {
       await GoogleSignIn().signOut();
     } catch (_) {}
