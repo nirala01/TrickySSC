@@ -1198,6 +1198,7 @@ def render(ordered):
     page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="/tssc-dark.js"></script><!-- TSSC-DARK-V1: dark mode (Off by default) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{html.escape(page_title)}</title>
@@ -1874,6 +1875,7 @@ def render_tier2_page(main_page, ordered):
     page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="/tssc-dark.js"></script><!-- TSSC-DARK-V1: dark mode (Off by default) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{html.escape(title)}</title>
