@@ -1,0 +1,59 @@
+# TSSC-TOPQ-V1 — Top Questions for last moment revision.
+# Picks, chapter by chapter, the previous year questions (SSC + Railway, from pyq-chapters/all) that
+# students get wrong or avoid most, with every question type of the chapter covered, and publishes
+# top-questions/ (lists for the website player and the app), top-questions.html,
+# top-questions-<subject>.html and their sitemap block.
+#
+# Runs every Monday at 03:10 IST, after a change to the script or types.json, and whenever you press "Run workflow" (do that after tagging
+# question types on admin-top-questions.html). Each run reads every PYQ question once (about
+# 45,000 reads) plus the qstats and question_reports collections.
+# Needs the secret FIREBASE_SERVICE_ACCOUNT (already set for the other jobs).
+
+name: Build Top Questions
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build_top_questions.py'
+      - 'top-questions/types.json'
+  schedule:
+    - cron: '40 21 * * 0'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-top-questions
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install
+        run: pip install --quiet google-cloud-firestore google-auth
+      - name: Build Top Questions
+        run: python scripts/build_top_questions.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A top-questions sitemap.xml
+          python - <<'PY' | xargs -r git add -A --
+          import json,os
+          p='top-questions/pages.json'
+          print('\n'.join(f for f in (json.load(open(p)) if os.path.exists(p) else []) if os.path.exists(f)))
+          PY
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -m "chore: rebuild Top Questions"
+          git pull --rebase origin main || true
+          git push

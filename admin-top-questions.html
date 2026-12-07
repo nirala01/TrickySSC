@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Top Questions — TrickySSC admin</title>
+<style>
+  :root{--bg:#0f172a;--panel:#fff;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--accent:#ea580c;
+        --ok:#16a34a;--ok-bg:#f0fdf4;--warn:#d97706;--warn-bg:#fffbeb;--bad:#dc2626;--bad-bg:#fef2f2;--chip:#f1f5f9}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",Arial,sans-serif;color:var(--ink);background:#f8fafc}
+  header{background:var(--bg);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+  header h1{font-size:16px;margin:0;font-weight:600}
+  header .spacer{flex:1}
+  header .who{font-size:12px;color:#cbd5e1}
+  main{max-width:1200px;margin:0 auto;padding:18px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+  .panel h2{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:0 0 12px}
+  .step{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:700;margin-right:8px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+  label.f{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+  input[type=text],input[type=password],input[type=number],select{padding:8px 10px;border:1px solid var(--line);border-radius:7px;font:inherit;background:#fff;min-width:150px}
+  input[type=number]{min-width:90px;width:100px}
+  button{padding:8px 14px;border:1px solid transparent;border-radius:7px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+  button.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  button.sm{padding:4px 9px;font-size:12px;font-weight:500}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button.danger{background:var(--bad)}
+  a.btn{display:inline-block;padding:8px 14px;border-radius:7px;background:#111827;color:#fff;text-decoration:none;font-weight:600}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+  .chip{display:inline-block;background:var(--chip);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;margin:2px 4px 2px 0}
+  .chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.warn{background:var(--warn-bg);color:var(--warn)} .chip.bad{background:var(--bad-bg);color:var(--bad)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);background:#f8fafc}
+  .st{font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;white-space:nowrap}
+  .st.todo{background:var(--chip);color:var(--muted)} .st.run{background:#dbeafe;color:#1d4ed8}
+  .st.done{background:var(--ok-bg);color:var(--ok)} .st.part{background:var(--warn-bg);color:var(--warn)} .st.fail{background:var(--bad-bg);color:var(--bad)}
+  .barwrap{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0}
+  .bar{height:100%;width:0;background:var(--accent);transition:width .3s}
+  .log{font:12px/1.5 ui-monospace,Consolas,monospace;background:#0b1220;color:#cbd5e1;border-radius:8px;padding:10px;max-height:220px;overflow:auto;white-space:pre-wrap}
+  .log .e{color:#fca5a5} .log .w{color:#fcd34d} .log .o{color:#86efac}
+  .note{background:var(--warn-bg);border:1px solid #fde68a;color:#92400e;border-radius:8px;padding:10px 12px;font-size:12.5px;margin-bottom:14px}
+  .types{font-size:12px;color:var(--muted)}
+  .sub{font-size:12px;color:var(--muted)}
+  details.rep{border-top:1px solid var(--line)} details.rep summary{cursor:pointer;padding:6px 0}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .tabs button{background:#fff;color:var(--ink);border-color:var(--line)} .tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>⭐ Top Questions · question types &amp; gap report</h1>
+  <span class="who" id="who">not signed in</span>
+  <div class="spacer"></div>
+  <span class="who" id="usage"></span>
+  <button class="ghost" id="signIn">Sign in</button>
+</header>
+<main>
+  <div class="note">
+    <b>How Top Questions work.</b> Every chapter is split into its question types (<code>top-questions/types.json</code>).
+    This page tags each chapter-wise PYQ with one type using Claude — it writes <b>only</b> <code>qType</code>, <code>qTypeConf</code> and
+    <code>qTypeAt</code> on the question (and its Hindi twin); question, options, answer and solution are never touched.
+    The GitHub Action <b>Build Top Questions</b> then picks the questions (every type covered, most-mistaken first) from students' results
+    and publishes <a href="/top-questions.html" target="_blank">top-questions.html</a> and the app lists. It runs by itself every Monday morning;
+    press <i>Run workflow</i> below after tagging to publish at once.
+  </div>
+
+  <div class="panel">
+    <h2><span class="step">1</span>Claude API key &amp; model</h2>
+    <div class="row">
+      <div style="flex:1;min-width:260px"><label class="f">API key (the same one as the Question Enricher). Kept only in this browser.</label>
+        <input type="password" id="apiKey" placeholder="sk-ant-..." style="width:100%"></div>
+      <div><label class="f">Model</label>
+        <select id="model">
+          <option value="claude-haiku-5-5">Haiku 5.5 (cheapest)</option>
+          <option value="claude-sonnet-5-5">Sonnet 5.5 (about 20× the cost)</option>
+        </select></div>
+      <div><label class="f">Chapters at a time</label>
+        <select id="parallel"><option>1</option><option selected>2</option><option>3</option></select></div>
+      <div><label class="f">Stop this run at ($)</label>
+        <input type="number" id="cap" min="1" step="1" value="10"></div>
+      <button class="ghost" id="testKey">Test key</button><span class="hint" id="keyMsg"></span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2><span class="step">2</span>Tag question types</h2>
+    <div class="tabs" id="subjTabs"></div>
+    <div class="row">
+      <button class="ghost sm" id="selAll">Select all</button><button class="ghost sm" id="selNone">Select none</button>
+      <label style="font-size:13px"><input type="checkbox" id="retag"> Tag again the questions already tagged</label>
+      <label style="font-size:13px"><input type="checkbox" id="dry"> Dry run (don't write to Firebase)</label>
+    </div>
+    <div style="overflow:auto;margin-top:10px">
+      <table><thead><tr><th></th><th>Chapter</th><th>PYQs</th><th>Types</th><th>Tagged (last build)</th><th>Status</th><th>Result</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="7" style="color:var(--muted);text-align:center;padding:24px">Loading chapters…</td></tr></tbody></table>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button id="start" disabled>Tag selected chapters</button>
+      <button class="danger" id="stop" disabled>Stop</button>
+      <span class="hint" id="runMsg"></span>
+    </div>
+    <div class="barwrap"><div class="bar" id="bar"></div></div>
+  </div>
+
+  <div class="panel">
+    <h2><span class="step">3</span>Publish</h2>
+    <div class="row">
+      <a class="btn" href="https://github.com/nirala01/TrickySSC/actions/workflows/build-top-questions.yml" target="_blank" rel="noopener">Open “Build Top Questions” → Run workflow</a>
+      <span class="hint">Takes about 3 minutes. It reads the tags, every student's results and the open reports, then rebuilds the lists and pages.</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2><span class="step">4</span>Gap report (from the last build)</h2>
+    <div id="repHead" class="hint">Loading…</div>
+    <div class="tabs" id="repTabs" style="margin-top:10px"></div>
+    <div style="overflow:auto"><table><thead><tr><th>Chapter</th><th>PYQs</th><th>Students' data</th><th>Picked</th><th>Groups</th><th>Gaps</th><th>Left out</th></tr></thead>
+      <tbody id="repRows"></tbody></table></div>
+  </div>
+
+  <div class="panel"><h2>Log</h2><div class="log" id="log"></div></div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+"use strict";
+/* TSSC-TOPQ-V1 — question-type tagging for Top Questions + the gap report of scripts/build_top_questions.py */
+const firebaseConfig = { apiKey: "AIzaSyC4kjEYEZ6Zit9su9V5xpUhMd7vLhE90zA", authDomain: "trickyssc-17bb3.firebaseapp.com", projectId: "trickyssc-17bb3",
+  storageBucket: "trickyssc-17bb3.firebasestorage.app", messagingSenderId: "450627057220", appId: "1:450627057220:web:366267bf437d94f20c6e11" };
+const ADMIN_EMAILS = ['nirala01@gmail.com', 'ashish@trickyssc.com'];
+const PRICE = { 'claude-haiku-5-5': [0.10, 0.50], 'claude-sonnet-5-5': [2, 10] };
+const SUBJ = [['quant', 'Quant'], ['reasoning', 'Reasoning'], ['english', 'English'], ['ga', 'GK'], ['hindi', 'Hindi'], ['computer', 'Computer']];
+const CHUNK = 40;
+const GNAME = { mist: '😵 Most Mistaken', tough: '🔥 Toughest', time: '⏱️ Time-taking', cover: '🧩 Every type' };
+
+const stripLang = id => String(id || '').replace(/([_\-])(hi|en|hindi|english)$/i, '');
+const langOf = q => /^h/i.test(String(q.language || q.lang || 'en')) ? 'hi' : 'en';
+const plain = (s, n) => String(s == null ? '' : s).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+function optText(q) { const o = q.options || {}; return ['A', 'B', 'C', 'D'].map(k => { const v = o[k] || q['option_' + k] || ''; return v ? `(${k}) ${plain(v, 80)}` : ''; }).filter(Boolean).join(' '); }
+const cost = (m, i, o) => { const p = PRICE[m] || PRICE['claude-haiku-5-5']; return (i * p[0] + o * p[1]) / 1e6; };
+/* tolerant: a JSON array of {"i":N,"t":K}, or every such object it can find in a cut-off answer */
+function parseTypes(text) {
+  const t = String(text || '').replace(/```[a-z]*/gi, '').trim(); const out = {};
+  const put = (i, k) => { i = Number(i); k = Number(k); if (i > 0 && k >= 0 && !isNaN(k)) out[i] = k; };
+  let arr = null;
+  try { arr = JSON.parse(t); } catch (e) { const m = t.match(/\[[\s\S]*\]/); if (m) { try { arr = JSON.parse(m[0]); } catch (e2) { arr = null; } } }
+  if (Array.isArray(arr)) arr.forEach(x => { if (x) put(x.i, x.t); });
+  else { const re = /\{\s*"i"\s*:\s*(\d+)\s*,\s*"t"\s*:\s*(\d+)/g; let m; while ((m = re.exec(t))) put(m[1], m[2]); }
+  return Object.keys(out).length ? out : null;
+}
+const SYSTEM = `You sort previous year questions of Indian government recruitment exams (SSC CGL, CHSL, GD, MTS; RRB NTPC) into question types for TrickySSC.
+You get one chapter, its numbered list of question types, and numbered questions of that chapter. Give each question the ONE type that fits it best — the type of problem it asks the candidate to solve, not just words it mentions.
+If no type fits, use the type called "Other". If the question is unreadable or clearly belongs to a different chapter, answer 0.
+Output ONLY a compact JSON array on one line, no prose, no code fences: [{"i":1,"t":3},{"i":2,"t":1}] — "i" is the question's # number, "t" the type number (0 = cannot tell). One object per question, in order.`;
+
+if (typeof document !== 'undefined') {
+const $ = id => document.getElementById(id);
+let db, auth, user = null, TYPES = {}, PCOUNT = {}, REPORT = null, subj = 'quant', jobs = {}, running = false, stopFlag = false;
+const USAGE = { calls: 0, input: 0, output: 0, usd: 0 };
+const store = { get: k => { try { return localStorage.getItem('tssc_topq_' + k) || ''; } catch (e) { return ''; } }, set: (k, v) => { try { localStorage.setItem('tssc_topq_' + k, v); } catch (e) {} } };
+let savedKey = store.get('key'); if (!savedKey) { try { savedKey = localStorage.getItem('tssc_enrich_key') || localStorage.getItem('tssc_pyqtag_key') || ''; } catch (e) {} }
+$('apiKey').value = savedKey; $('apiKey').oninput = () => store.set('key', $('apiKey').value.trim());
+if (store.get('model') && PRICE[store.get('model')]) $('model').value = store.get('model'); $('model').onchange = () => store.set('model', $('model').value);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function log(msg, cls) { const d = document.createElement('div'); d.className = cls || ''; d.textContent = new Date().toLocaleTimeString() + '  ' + msg; $('log').prepend(d); }
+function showUsage() { $('usage').textContent = USAGE.calls ? `${USAGE.calls} calls · about $${USAGE.usd.toFixed(2)}` : ''; }
+
+firebase.initializeApp(firebaseConfig); db = firebase.firestore(); auth = firebase.auth();
+const FV = firebase.firestore.FieldValue;
+auth.onAuthStateChanged(u => {
+  user = (u && (ADMIN_EMAILS.includes(u.email) || /@trickyssc\.com$/.test(u.email || ''))) ? u : null;
+  if (u && !user) { log('This account is not an admin: ' + u.email, 'e'); auth.signOut(); }
+  $('who').textContent = user ? 'signed in — ' + user.email : 'not signed in';
+  $('signIn').textContent = user ? 'Sign out' : 'Sign in'; setButtons();
+});
+$('signIn').onclick = async () => { if (user) return auth.signOut(); try { await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); } catch (e) { log('Sign-in failed: ' + e.message, 'e'); } };
+
+async function claude(system, text, maxTokens) {
+  const key = $('apiKey').value.trim(); if (!key) throw new Error('No API key'); const model = $('model').value;
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    const res = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model, max_tokens: maxTokens, system, messages: [{ role: 'user', content: text }] }) });
+    if (res.status === 429 || res.status === 529 || res.status >= 500) { const w = Math.min(60000, 3000 * 2 ** attempt); log(`API ${res.status} — waiting ${w / 1000}s`, 'w'); await sleep(w); continue; }
+    if (!res.ok) { let m = await res.text(); try { m = JSON.parse(m).error.message; } catch (e) {} throw new Error(res.status + ': ' + m); }
+    const j = await res.json(), u = j.usage || {}; const inp = (u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0), out = u.output_tokens || 0;
+    USAGE.calls++; USAGE.input += inp; USAGE.output += out; USAGE.usd += cost(model, inp, out); showUsage();
+    return (j.content || []).map(c => c.text || '').join('');
+  }
+  throw new Error('API kept failing');
+}
+$('testKey').onclick = async () => { $('keyMsg').textContent = 'Checking…'; try { const r = await claude('Reply with the single word OK.', 'ping', 10); $('keyMsg').textContent = 'Key works ✓ (' + r.trim() + ')'; } catch (e) { $('keyMsg').textContent = e.message; } };
+
+/* ───── chapters ───── */
+async function boot() {
+  try {
+    const [t, ix] = await Promise.all([fetch('/top-questions/types.json', { cache: 'no-store' }).then(r => r.json()), fetch('/pyq-chapters/index.json', { cache: 'no-store' }).then(r => r.json())]);
+    TYPES = t.chapters || {};
+    Object.entries(ix.subjects || {}).forEach(([s, l]) => l.forEach(c => PCOUNT[c.id] = { n: c.count, name: c.name, subject: s }));
+  } catch (e) { log('Could not read types.json / pyq-chapters/index.json: ' + e.message, 'e'); }
+  try { REPORT = await fetch('/top-questions/report.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null); } catch (e) { REPORT = null; }
+  $('subjTabs').innerHTML = SUBJ.map(([k, l]) => `<button data-s="${k}">${l}</button>`).join('');
+  $('subjTabs').querySelectorAll('button').forEach(b => b.onclick = () => { subj = b.dataset.s; render(); });
+  $('repTabs').innerHTML = $('subjTabs').innerHTML;
+  $('repTabs').querySelectorAll('button').forEach(b => b.onclick = () => { renderReport(b.dataset.s); });
+  render(); renderReport('quant');
+}
+const repOf = cid => REPORT && (REPORT.chapters || []).find(c => c.id === cid);
+function chaptersOf(s) { return Object.entries(PCOUNT).filter(([id, c]) => c.subject === s && c.n >= 15).sort((a, b) => b[1].n - a[1].n).map(([id, c]) => ({ id, ...c })); }
+function render() {
+  $('subjTabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.s === subj));
+  const list = chaptersOf(subj);
+  $('rows').innerHTML = list.map(c => { const j = jobs[c.id] || {}; const r = repOf(c.id); const tl = TYPES[c.id] || [];
+    return `<tr><td><input type="checkbox" data-c="${c.id}" ${j.sel ? 'checked' : ''} ${tl.length ? '' : 'disabled'}></td>
+      <td><b>${esc(c.name)}</b><div class="types">${tl.length ? esc(tl.map(t => t[1]).join(' · ')) : 'one type only (not in types.json)'}</div></td>
+      <td>${c.n}</td><td>${tl.length || 1}</td>
+      <td>${r ? Math.round((r.typedShare || 0) * 100) + '%' : '–'}</td>
+      <td><span class="st ${j.status || 'todo'}">${{ todo: 'Waiting', run: 'Working…', done: 'Done', part: 'Check', fail: 'Failed' }[j.status || 'todo']}</span></td>
+      <td class="sub">${esc(j.note || '')}</td></tr>`; }).join('') || '<tr><td colspan="7">No chapters.</td></tr>';
+  $('rows').querySelectorAll('[data-c]').forEach(cb => cb.onchange = () => { (jobs[cb.dataset.c] = jobs[cb.dataset.c] || {}).sel = cb.checked; setButtons(); });
+  setButtons();
+}
+$('selAll').onclick = () => { chaptersOf(subj).forEach(c => { if ((TYPES[c.id] || []).length) (jobs[c.id] = jobs[c.id] || {}).sel = true; }); render(); };
+$('selNone').onclick = () => { chaptersOf(subj).forEach(c => { if (jobs[c.id]) jobs[c.id].sel = false; }); render(); };
+function setButtons() { const any = Object.values(jobs).some(j => j.sel); $('start').disabled = running || !any || !user; $('stop').disabled = !running; }
+
+/* ───── tagging one chapter ───── */
+async function tagChapter(cid) {
+  const j = jobs[cid]; j.status = 'run'; j.note = ''; render();
+  const tl = TYPES[cid] || []; const retag = $('retag').checked, dry = $('dry').checked;
+  let snap; try { snap = await db.collection('questions').where('chapterId', '==', cid).where('type', '==', 'pyq').get(); }
+  catch (e) { snap = await db.collection('questions').where('chapterId', '==', cid).get(); }   // no index for the pair: filter here
+  const all = []; snap.forEach(d => { const q = { id: d.id, ...d.data() }; if (q.type === 'pyq') all.push(q); });
+  const groups = {};   // one item per question: EN doc first, the Hindi twin with it
+  all.forEach(q => { const k = stripLang(q.paperId) + '|' + q.qNum; (groups[k] = groups[k] || []).push(q); });
+  const items = Object.values(groups).map(g => { g.sort((a, b) => (langOf(a) === 'en' ? 0 : 1) - (langOf(b) === 'en' ? 0 : 1)); return { base: g[0], all: g }; });
+  const todo = items.filter(it => retag || !String(it.base.qType || '').startsWith(cid + ':') && it.base.qTypeConf == null);
+  j.note = `${items.length} questions, ${todo.length} to tag`; render();
+  const list = tl.map((t, i) => `${i + 1}. ${t[1]}`).join('\n');
+  const head = `Chapter: ${PCOUNT[cid] ? PCOUNT[cid].name : cid}\nQuestion types:\n${list}\n\nQuestions:\n`;
+  let done = 0, unsure = 0; const count = {};
+  for (let k = 0; k < todo.length && !stopFlag; k += CHUNK) {
+    if (USAGE.usd >= (Number($('cap').value) || 0)) { stopFlag = true; log(`Stopped at the $${$('cap').value} limit`, 'w'); break; }
+    let part = todo.slice(k, k + CHUNK);
+    for (let tryNo = 1; tryNo <= 3 && part.length && !stopFlag; tryNo++) {
+      const txt = await claude(SYSTEM, head + part.map((it, i) => `#${i + 1} ${plain(it.base.text, 500)} ${optText(it.base)}`).join('\n') + '\n\nReturn the JSON array now.', 2500);
+      const got = parseTypes(txt) || {}; const miss = []; const writes = [];
+      part.forEach((it, i) => { const t = got[i + 1];
+        if (t == null) { miss.push(it); return; }
+        const ok = t >= 1 && t <= tl.length; const slug = ok ? tl[t - 1][0] : '';
+        if (ok) { count[slug] = (count[slug] || 0) + 1; done++; } else unsure++;
+        const data = { qType: ok ? cid + ':' + slug : '', qTypeConf: ok ? 0.9 : 0, qTypeAt: FV.serverTimestamp() };
+        it.all.forEach(q => writes.push([q.id, data])); });
+      if (!dry) for (let i = 0; i < writes.length; i += 400) { const b = db.batch(); writes.slice(i, i + 400).forEach(([id, d]) => b.update(db.collection('questions').doc(id), d)); await b.commit(); }
+      part = miss; if (miss.length && tryNo < 3) log(`${cid}: ${miss.length} came back without a type — asking again`, 'w');
+    }
+    j.note = `${done + unsure} of ${todo.length} tagged${unsure ? ' · ' + unsure + ' unsure' : ''}${dry ? ' (dry run)' : ''}`; render();
+  }
+  j.status = stopFlag ? 'part' : (done + unsure >= todo.length ? 'done' : 'part');
+  const top = Object.entries(count).sort((a, b) => b[1] - a[1]).map(([s, n]) => `${(tl.find(t => t[0] === s) || [s, s])[1]} ${n}`).join(' · ');
+  log(`${cid}: ${done} tagged, ${unsure} unsure${top ? ' — ' + top : ''}`, 'o');
+  const emptyTypes = tl.filter(t => t[0] !== 'other' && !count[t[0]]).map(t => t[1]);
+  if (todo.length > 30 && emptyTypes.length) log(`${cid}: no question of these types in this run: ${emptyTypes.join(', ')}`, 'w');
+}
+$('start').onclick = async () => {
+  if (!user) return; running = true; stopFlag = false; setButtons();
+  const queue = Object.keys(jobs).filter(k => jobs[k].sel); let fin = 0; const par = Number($('parallel').value) || 1;
+  $('runMsg').textContent = `${queue.length} chapters`;
+  async function worker() { while (queue.length && !stopFlag) { const cid = queue.shift();
+      try { await tagChapter(cid); } catch (e) { jobs[cid].status = 'fail'; jobs[cid].note = e.message; log(cid + ': ' + e.message, 'e'); if (/No API key|401|403/.test(e.message)) stopFlag = true; }
+      fin++; $('bar').style.width = Math.round(fin * 100 / (fin + queue.length)) + '%'; render(); } }
+  await Promise.all(Array.from({ length: par }, worker));
+  running = false; setButtons(); $('runMsg').textContent = stopFlag ? 'Stopped.' : 'Finished — now run “Build Top Questions” (step 3) to publish.';
+};
+$('stop').onclick = () => { stopFlag = true; $('runMsg').textContent = 'Stopping after the current call…'; };
+
+/* ───── gap report ───── */
+function renderReport(s) {
+  $('repTabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.s === s));
+  if (!REPORT) { $('repHead').textContent = 'No build yet — run “Build Top Questions” once.'; return; }
+  const c = REPORT.counts || {};
+  $('repHead').innerHTML = `Built <b>${esc(REPORT.built)}</b> · ${c.questions || 0} questions in ${c.chapters || 0} chapters, ${c.tests || 0} tests · students' results from ${c.statsDocs || 0} tests · ${c.openReports || 0} open reports · ${c.chaptersTyped || 0} chapters tagged by type`;
+  const rows = (REPORT.chapters || []).filter(r => r.subject === s).sort((a, b) => b.pool - a.pool);
+  const nameOf = (r, id) => { const t = (TYPES[r.id] || []).find(x => x[0] === id); return t ? t[1] : id; };
+  $('repRows').innerHTML = rows.map(r => {
+    const gaps = [...(r.missingTypes || []).map(t => `<span class="chip bad" title="no PYQ of this type is tagged">${esc(nameOf(r, t))}: none</span>`),
+                  ...(r.gaps || []).filter(t => !(r.missingTypes || []).includes(t)).map(t => `<span class="chip warn" title="fewer than the minimum picked">${esc(nameOf(r, t))}: few</span>`)].join('');
+    const ex = r.excluded || {}; const gr = Object.entries(r.groups || {}).filter(([g, n]) => n).map(([g, n]) => `<span class="chip">${GNAME[g] || g} ${n}</span>`).join('');
+    const types = (r.types || []).map(t => `<tr><td>${esc(t.name)}</td><td>${t.pool}</td><td>${t.withData}</td><td>${t.hot}</td><td><b>${t.picked}</b></td></tr>`).join('');
+    return `<tr><td><b>${esc(r.name)}</b>${r.note ? `<div class="sub">${esc(r.note)}</div>` : ''}${r.typed ? '' : '<div class="sub">⚠ types not tagged yet — picked as one type</div>'}
+      <details class="rep"><summary class="sub">types</summary><table><thead><tr><th>Type</th><th>PYQs</th><th>With data</th><th>Hot</th><th>Picked</th></tr></thead><tbody>${types}</tbody></table></details></td>
+      <td>${r.pool}</td><td>${r.withData || 0}</td><td><b>${r.selected || 0}</b> / ${r.target || 0}</td><td>${gr}</td><td>${gaps || '<span class="chip ok">every type in</span>'}</td>
+      <td class="sub">${ex.reported ? ex.reported + ' reported · ' : ''}${ex.figure ? ex.figure + ' no figure · ' : ''}${ex.duplicate ? ex.duplicate + ' duplicate' : ''}</td></tr>`; }).join('') || '<tr><td colspan="7">Nothing for this subject.</td></tr>';
+}
+boot();
+}
+</script>
+</body>
+</html>
