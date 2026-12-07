@@ -334,7 +334,7 @@ class _CutoffPageState extends State<CutoffPage> {
                 left: 0,
                 right: 0,
                 top: 14,
-                child: Container(height: 14, decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), gradient: LinearGradient(colors: [bgc(const Color(0xFFFECACA)), bgc(const Color(0xFFFDE68A)), bgc(const Color(0xFFBBF7D0))]))),
+                child: Container(height: 14, decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), gradient: LinearGradient(colors: [Color(0xFFFECACA), Color(0xFFFDE68A), Color(0xFFBBF7D0)]))),
               ),
               Positioned(left: at(cut) - 1.5, top: 6, child: Container(width: 3, height: 30, color: bgc(softInk))),
               Positioned(

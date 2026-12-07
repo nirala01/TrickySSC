@@ -605,7 +605,7 @@ class _AppShellState extends State<AppShell> {
                       width: 38,
                       height: 38,
                       decoration: BoxDecoration(
-                        gradient: LinearGradient(colors: [bgc(const Color(0xFFFDE68A)), Color(0xFFF59E0B)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+                        gradient: const LinearGradient(colors: [Color(0xFFFDE68A), Color(0xFFF59E0B)], begin: Alignment.topLeft, end: Alignment.bottomRight),
                         borderRadius: BorderRadius.circular(14),
                         boxShadow: const [BoxShadow(color: Color(0x40F59E0B), blurRadius: 10, offset: Offset(0, 4))],
                       ),
@@ -614,6 +614,13 @@ class _AppShellState extends State<AppShell> {
                   ),
                 ),
               ),
+            ),
+          // TSSC-DARK-V2: dark mode On / Off in one tap, right on Home
+          if (_tab == 0)
+            IconButton(
+              tooltip: AppTheme.dark ? 'Dark mode off' : 'Dark mode on',
+              icon: Icon(AppTheme.dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded, color: Colors.white, size: 24),
+              onPressed: AppTheme.toggle,
             ),
           if (_tab == 0)
             Padding(

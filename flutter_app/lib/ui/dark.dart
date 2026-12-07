@@ -1,5 +1,6 @@
 // TSSC-DARK-V1 (2026-12-07): dark mode for the app (a student asked for it, for less strain on the eyes).
-// Me tab -> Dark mode: Same as phone (default) / On / Off, saved on the phone.
+// Me tab -> Dark mode: Off (default) / On / Same as phone, saved on the phone. TSSC-DARK-V2: the moon / sun
+// button on the Home header switches it On / Off in one tap.
 // The screens keep their light colours in the code; in dark mode the light backgrounds, dark text and pale
 // borders are swapped for dark ones on the fly (bgc / fgc / lnc). Bright accents (saffron, green, red, the exam
 // colours) and white text on coloured tiles stay as they are.
@@ -16,14 +17,14 @@ const dLine = Color(0xFF2E3650);
 
 class AppTheme {
   static const _key = 'tsscThemeMode';
-  static final mode = ValueNotifier<ThemeMode>(ThemeMode.system);
+  static final mode = ValueNotifier<ThemeMode>(ThemeMode.light); // TSSC-DARK-V2: Off unless the student turns it on
   static bool dark = false;
 
   static Future<void> init() async {
     try {
       final sp = await SharedPreferences.getInstance();
       final v = sp.getString(_key);
-      mode.value = v == 'dark' ? ThemeMode.dark : (v == 'light' ? ThemeMode.light : ThemeMode.system);
+      mode.value = v == 'dark' ? ThemeMode.dark : (v == 'system' ? ThemeMode.system : ThemeMode.light);
     } catch (_) {}
     resolve();
   }
@@ -46,6 +47,9 @@ class AppTheme {
     } catch (_) {}
   }
 
+  /// Home header button: On <-> Off in one tap.
+  static Future<void> toggle() => set(dark ? ThemeMode.light : ThemeMode.dark);
+
   static String label(ThemeMode m) => m == ThemeMode.dark ? 'On' : (m == ThemeMode.light ? 'Off' : 'Same as phone');
 
   /// The Me tab choice: Same as phone / On / Off.
@@ -61,7 +65,7 @@ class AppTheme {
               padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
               child: Text('Dark mode', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
             ),
-            for (final m in const [ThemeMode.system, ThemeMode.dark, ThemeMode.light])
+            for (final m in const [ThemeMode.light, ThemeMode.dark, ThemeMode.system])
               ListTile(
                 leading: Icon(m == ThemeMode.dark ? Icons.dark_mode_rounded : (m == ThemeMode.light ? Icons.light_mode_rounded : Icons.brightness_auto_rounded)),
                 title: Text(label(m), style: const TextStyle(fontWeight: FontWeight.w700)),
