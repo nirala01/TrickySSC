@@ -784,7 +784,8 @@ class _QuestionsPageState extends State<QuestionsPage> {
     final ans = answersOf(a)..sort((p, q) => inum(p['q']).compareTo(inum(q['q'])));
     final shown = ans.where((q) => _filter == 'all' || (_filter == 'wrong' ? q['r'] == 'w' : _filter == 'skip' ? q['r'] == 'k' : q['r'] == 'c')).toList();
     int estimate(Map q) {
-      final d = s(q['d']);
+      final d0 = s(q['d']).toLowerCase(); // TSSC-DIFFNORM-V1
+      final d = RegExp(r'^(mod|med)').hasMatch(d0) ? 'moderate' : RegExp(r'^(difficult|tough)').hasMatch(d0) ? 'hard' : d0;
       final base = d == 'easy' ? 76 : d == 'hard' ? 34 : d == 'moderate' ? 56 : 42 + (seed01('$key|${q['q']}') * 38).round();
       final jit = ((seed01('$key|${q['q']}j') - .5) * 14).round();
       return (base + jit).clamp(12, 94);

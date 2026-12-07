@@ -3967,7 +3967,7 @@ window.doLogout=()=>{
   }
   /* identical to dashboard.html's estimate (same FNV seed on "<qstats key>|<qNum>"), so both screens agree */
   function seed(q){var x=2166136261,str=QSkey+'|'+q;for(var i=0;i<str.length;i++){x^=str.charCodeAt(i);x=Math.imul(x,16777619)>>>0;}x^=x>>>13;x=Math.imul(x,0x5bd1e995)>>>0;x^=x>>>15;return ((x>>>0)%10007)/10007;}
-  function estimate(q,d){var base=d==='easy'?76:d==='hard'?34:d==='moderate'?56:(42+Math.round(seed(q)*38));var jit=Math.round((seed(q+'j')-0.5)*14);return Math.max(12,Math.min(94,base+jit));}
+  function estimate(q,d){d=/^(mod|med)/.test(d)?'moderate':/^(difficult|tough)/.test(d)?'hard':d;var base=d==='easy'?76:d==='hard'?34:d==='moderate'?56:(42+Math.round(seed(q)*38));var jit=Math.round((seed(q+'j')-0.5)*14);return Math.max(12,Math.min(94,base+jit));}
   var RNAME={c:'correct',w:'wrong',k:'skip'};
   /* TSSC-RVPAGER-V4 — realistic estimates until real data takes over:
      · "% correct": the dashboard's estimate until 20 students have taken the paper, then real.

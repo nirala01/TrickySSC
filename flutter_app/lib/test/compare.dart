@@ -83,6 +83,9 @@ class Compare {
   }
 
   int _estimate(String q, String d) {
+    // TSSC-DIFFNORM-V1: 'medium' (older mock CSVs) counts as moderate, 'difficult' / 'tough' as hard
+    d = d.toLowerCase();
+    d = RegExp(r'^(mod|med)').hasMatch(d) ? 'moderate' : RegExp(r'^(difficult|tough)').hasMatch(d) ? 'hard' : d;
     final base = d == 'easy' ? 76 : d == 'hard' ? 34 : d == 'moderate' ? 56 : (42 + (seed(q) * 38).round());
     final jit = ((seed('${q}j') - 0.5) * 14).round();
     return (base + jit).clamp(12, 94);
