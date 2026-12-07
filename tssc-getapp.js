@@ -130,6 +130,11 @@
     b.style.cssText = 'width:100%;margin-top:.6rem;background:#fff;color:#15803D;border:2px solid #16A34A;border-radius:11px;padding:.72rem;font-family:inherit;font-weight:800;font-size:1rem;cursor:pointer';
     b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); b.disabled = true; go(URL_PLAY, 'after-purchase'); }); // paid already: straight to Google Play
     goBtn.parentNode.insertBefore(b, goBtn.nextSibling);
+    // TSSC-APPBTN-AFTERPAY-V1: the same card shows "Opening secure payment…" / "Confirming your payment…" with
+    // "Start practising" hidden — show this button only when "Start practising" shows (Course unlocked)
+    function sync() { b.hidden = goBtn.hidden; b.style.display = goBtn.hidden ? 'none' : ''; }
+    sync();
+    if (window.MutationObserver) new MutationObserver(sync).observe(goBtn, { attributes: true, attributeFilter: ['hidden', 'style'] });
   }
 
   // ---- 1. the get-the-app screen: Android phones and tablets, outside the app ----
