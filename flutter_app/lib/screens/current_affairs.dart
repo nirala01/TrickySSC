@@ -134,8 +134,25 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
     _load();
   }
 
+  CaBooster? _booster;
+
   Future<void> _load() async {
-    await Future.wait([_loadLatest(), _loadTopics()]);
+    await Future.wait([_loadLatest(), _loadTopics(), _loadBooster()]);
+  }
+
+  // TSSC-BOOSTER-V1: railway courses read ca-topics/rrb-booster.json, SSC courses ssc-booster.json; no file = no card
+  Future<void> _loadBooster() async {
+    final rail = widget.exam.group == 'rrb' || widget.exam.id.startsWith('rrb-');
+    final b = CaBooster.from(await _topicJson(rail ? 'rrb-booster' : 'ssc-booster'), rail);
+    if (mounted) setState(() => _booster = b);
+  }
+
+  void _openBooster() {
+    final b = _booster;
+    if (b == null) return;
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => CaBoosterScreen(user: widget.user, exam: widget.exam, booster: b, paid: widget.paid, attempted: widget.attempted, onReturn: widget.onReturn),
+    ));
   }
 
   Future<void> _loadLatest() async {
@@ -195,6 +212,7 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
             onRefresh: _load,
             child: ListView(padding: EdgeInsets.fromLTRB(14, 10, 14, 18 + MediaQuery.of(context).padding.bottom), children: [
               _dailyCard(),
+              if (_booster != null) ...[const SizedBox(height: 12), _boosterCard(_booster!)],
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 20, 4, 2),
                 child: Text('Topic-wise current affairs', style: baloo(21)),
@@ -259,6 +277,55 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
     );
   }
 
+  Widget _boosterCard(CaBooster b) {
+    const c = Color(0xFFB45309);
+    final ready = b.sections.where((s) => s.$2).length;
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(22),
+        gradient: const LinearGradient(colors: [Color(0xFFB45309), Color(0xFFF59E0B)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+        boxShadow: [BoxShadow(color: c.withValues(alpha: .28), blurRadius: 20, offset: const Offset(0, 9))],
+      ),
+      padding: const EdgeInsets.all(16),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          const Icon(Icons.rocket_launch, color: Colors.white, size: 20),
+          const SizedBox(width: 6),
+          Expanded(child: Text(b.title, style: baloo(20, color: Colors.white))),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+            decoration: BoxDecoration(color: const Color(0x33FFFFFF), borderRadius: BorderRadius.circular(20)),
+            child: const Text('FREE', style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900)),
+          ),
+        ]),
+        const SizedBox(height: 4),
+        Text(b.sub, style: const TextStyle(color: Color(0xF2FFFFFF), fontSize: 14, fontWeight: FontWeight.w600)),
+        const SizedBox(height: 2),
+        Text('${b.period} · $ready of ${b.sections.length} sections live', style: const TextStyle(color: Color(0xDDFFFFFF), fontSize: 13, fontWeight: FontWeight.w600)),
+        const SizedBox(height: 12),
+        Row(children: [
+          Expanded(
+            child: FilledButton.icon(
+              onPressed: _openBooster,
+              style: FilledButton.styleFrom(backgroundColor: bgc(Colors.white), foregroundColor: fgc(c), minimumSize: const Size.fromHeight(44)),
+              icon: const Icon(Icons.bolt, size: 18),
+              label: const Text('Open booster', style: TextStyle(fontWeight: FontWeight.w800)),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: OutlinedButton.icon(
+              onPressed: () => showBoosterDiff(context, b),
+              style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: BorderSide(color: lnc(Colors.white), width: 1.4), minimumSize: const Size.fromHeight(44)),
+              icon: const Icon(Icons.compare_arrows, size: 18),
+              label: const Text('How it differs', style: TextStyle(fontWeight: FontWeight.w800)),
+            ),
+          ),
+        ]),
+      ]),
+    );
+  }
+
   Widget _topicCard(int i, CaTopic t) {
     final c = _topicColors[i % _topicColors.length];
     return Container(
@@ -303,6 +370,230 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
           ),
         ]),
       ]),
+    );
+  }
+}
+
+// ======================================================================= Rank Booster (TSSC-BOOSTER-V1)
+//
+//   trickyssc.com/ca-topics/rrb-booster.json  (railway courses)   ssc-booster.json (SSC courses)
+//     {title, sub, period, months: ['2026-01', ...], about, tip, diff: [{k, old, new}], sections: [{id, name, ready}]}
+//   each section is a normal topic: notes in ca-topics/<id>.json, questions with chapterId = <id> (see loadCaPool)
+
+class CaBooster {
+  final String title, sub, period, about, tip;
+  final List<String> window;
+  final List<(String, String, String)> diff; // row, compilation, booster
+  final List<(CaTopic, bool)> sections; // topic, live
+  const CaBooster(this.title, this.sub, this.period, this.about, this.tip, this.window, this.diff, this.sections);
+
+  static CaBooster? from(Map<String, dynamic>? m, bool rail) {
+    if (m == null) return null;
+    final secs = <(CaTopic, bool)>[
+      for (final s in (m['sections'] as List? ?? const []))
+        if (s is Map && '${s['id'] ?? ''}'.isNotEmpty) (CaTopic('${s['id']}', '${s['name'] ?? s['id']}'), s['ready'] != false),
+    ];
+    if (secs.isEmpty) return null;
+    final win = [for (final x in (m['months'] as List? ?? const [])) caMonthKey(x)].where((x) => x.isNotEmpty).toList()..sort();
+    var p = '${m['period'] ?? ''}';
+    if (p.isEmpty && win.isNotEmpty) p = '${caMonthLabel(win.first, short: true)} to ${caMonthLabel(win.last, short: true)}';
+    return CaBooster(
+      '${m['title'] ?? (rail ? 'Railway Rank Booster' : 'SSC Rank Booster')}',
+      '${m['sub'] ?? 'Deeper current affairs · FREE'}',
+      p,
+      '${m['about'] ?? ''}',
+      '${m['tip'] ?? ''}',
+      win,
+      [
+        for (final d in (m['diff'] as List? ?? const []))
+          if (d is Map) ('${d['k'] ?? ''}', '${d['old'] ?? ''}', '${d['new'] ?? ''}'),
+      ],
+      secs,
+    );
+  }
+}
+
+Widget _boosterDiffTable(CaBooster b) {
+  Widget cell(String t, {bool head = false, Color? color}) => Padding(
+        padding: const EdgeInsets.fromLTRB(8, 7, 8, 7),
+        child: Text(t, style: TextStyle(fontSize: head ? 13 : 13.5, height: 1.3, fontWeight: head ? FontWeight.w900 : FontWeight.w600, color: fgc(color ?? const Color(0xFF1E293B)))),
+      );
+  return Table(
+    columnWidths: const {0: FlexColumnWidth(0.8), 1: FlexColumnWidth(1), 2: FlexColumnWidth(1.25)},
+    border: TableBorder.all(color: lnc(const Color(0xFFE2E8F0)), borderRadius: BorderRadius.circular(10)),
+    defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+    children: [
+      TableRow(decoration: BoxDecoration(color: bgc(const Color(0xFFFEF3C7))), children: [
+        cell('', head: true),
+        cell('Jan–Oct compilation', head: true, color: const Color(0xFF475569)),
+        cell('Rank Booster', head: true, color: const Color(0xFF92400E)),
+      ]),
+      for (final r in b.diff)
+        TableRow(children: [cell(r.$1, head: true), cell(r.$2, color: const Color(0xFF475569)), cell(r.$3, color: const Color(0xFF92400E))]),
+    ],
+  );
+}
+
+void showBoosterDiff(BuildContext context, CaBooster b) => showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: bgc(Colors.white),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      builder: (c) => SafeArea(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.of(c).size.height * .85),
+          child: ListView(shrinkWrap: true, padding: const EdgeInsets.fromLTRB(16, 16, 16, 12), children: [
+            Text('How the Booster differs', style: baloo(20)),
+            if (b.about.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              Text(b.about, style: TextStyle(fontSize: 14, height: 1.4, color: fgc(const Color(0xFF475569)), fontWeight: FontWeight.w600)),
+            ],
+            const SizedBox(height: 12),
+            _boosterDiffTable(b),
+            if (b.tip.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Icon(Icons.lightbulb, size: 18, color: fgc(const Color(0xFFB45309))),
+                const SizedBox(width: 6),
+                Expanded(child: Text(b.tip, style: TextStyle(fontSize: 14, height: 1.35, color: fgc(const Color(0xFF92400E)), fontWeight: FontWeight.w700))),
+              ]),
+            ],
+            const SizedBox(height: 12),
+            FilledButton(
+              onPressed: () => Navigator.pop(c),
+              style: FilledButton.styleFrom(backgroundColor: bgc(const Color(0xFFB45309)), minimumSize: const Size.fromHeight(46)),
+              child: const Text('Got it', style: TextStyle(fontWeight: FontWeight.w800)),
+            ),
+          ]),
+        ),
+      ),
+    );
+
+class CaBoosterScreen extends StatelessWidget {
+  final User user;
+  final Exam exam;
+  final CaBooster booster;
+  final bool paid;
+  final Set<String> attempted;
+  final VoidCallback onReturn;
+  const CaBoosterScreen({super.key, required this.user, required this.exam, required this.booster, required this.paid, required this.attempted, required this.onReturn});
+
+  static const _colors = [Color(0xFF7C3AED), Color(0xFF0369A1), Color(0xFF047857), Color(0xFFEA580C), Color(0xFFBE185D), Color(0xFF4F46E5)];
+
+  IconData _icon(CaTopic t) {
+    final k = '${t.id} ${t.name}'.toLowerCase();
+    if (k.contains('space')) return Icons.rocket_launch;
+    if (k.contains('defence') || k.contains('defense')) return Icons.military_tech;
+    if (k.contains('rail')) return Icons.train;
+    if (k.contains('scheme')) return Icons.volunteer_activism;
+    if (k.contains('organi')) return Icons.account_balance;
+    return _topicIcon(t);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final b = booster;
+    return examTheme(
+      context,
+      exam,
+      Scaffold(
+        appBar: softAppBar(b.title),
+        body: Container(
+          decoration: softBg,
+          child: ListView(padding: EdgeInsets.fromLTRB(14, 10, 14, 18 + MediaQuery.of(context).padding.bottom), children: [
+            Container(
+              padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+              decoration: softCard(glow: const Color(0xFFB45309)),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(children: [
+                  Icon(Icons.compare_arrows, size: 20, color: fgc(const Color(0xFFB45309))),
+                  const SizedBox(width: 6),
+                  Expanded(child: Text('How it differs from the Jan–Oct compilation', style: baloo(17, height: 1.2))),
+                ]),
+                if (b.about.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Text(b.about, style: TextStyle(fontSize: 13.5, height: 1.4, color: fgc(softMuted), fontWeight: FontWeight.w600)),
+                ],
+                const SizedBox(height: 10),
+                _boosterDiffTable(b),
+                if (b.tip.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  Text(b.tip, style: TextStyle(fontSize: 13.5, height: 1.35, color: fgc(const Color(0xFF92400E)), fontWeight: FontWeight.w800)),
+                ],
+              ]),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 18, 4, 2),
+              child: Text('Sections', style: baloo(21)),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
+              child: Row(children: [
+                Icon(Icons.date_range, size: 16, color: fgc(softMuted)),
+                const SizedBox(width: 5),
+                Text('${b.period} · FREE', style: TextStyle(fontSize: 14.5, color: fgc(softMuted), fontWeight: FontWeight.w700)),
+              ]),
+            ),
+            for (var i = 0; i < b.sections.length; i++) _section(context, i, b.sections[i].$1, b.sections[i].$2),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  Widget _section(BuildContext context, int i, CaTopic t, bool live) {
+    final c = _colors[i % _colors.length];
+    void read() => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CaTopicNotesScreen(exam: exam, topic: t, period: booster.period)));
+    void test() => Navigator.of(context).push(MaterialPageRoute(
+          builder: (_) => CaTopicTestsScreen(user: user, exam: exam, topic: t, period: booster.period, window: booster.window, paid: paid, attempted: attempted, onReturn: onReturn),
+        ));
+    return Opacity(
+      opacity: live ? 1.0 : 0.6,
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
+        decoration: softCard(glow: c),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Container(
+              width: 46,
+              height: 46,
+              decoration: BoxDecoration(color: c.withValues(alpha: .12), borderRadius: BorderRadius.circular(14)),
+              child: Icon(_icon(t), color: fgc(c), size: 25),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(t.name, style: baloo(18, height: 1.2)),
+                const SizedBox(height: 2),
+                Text(live ? '${booster.period} · notes + tests' : 'Coming soon', style: TextStyle(fontSize: 13, color: fgc(live ? softMuted : const Color(0xFFB45309)), fontWeight: FontWeight.w700)),
+              ]),
+            ),
+          ]),
+          if (live) ...[
+            const SizedBox(height: 12),
+            Row(children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: read,
+                  style: OutlinedButton.styleFrom(foregroundColor: fgc(c), side: BorderSide(color: lnc(c), width: 1.4), minimumSize: const Size.fromHeight(42)),
+                  icon: const Icon(Icons.menu_book, size: 18),
+                  label: const Text('Read here', style: TextStyle(fontWeight: FontWeight.w800)),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: test,
+                  style: FilledButton.styleFrom(backgroundColor: bgc(c), foregroundColor: Colors.white, minimumSize: const Size.fromHeight(42)),
+                  icon: const Icon(Icons.quiz, size: 18),
+                  label: const Text('Attempt test', style: TextStyle(fontWeight: FontWeight.w800)),
+                ),
+              ),
+            ]),
+          ],
+        ]),
+      ),
     );
   }
 }
