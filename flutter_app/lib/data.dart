@@ -327,19 +327,24 @@ class CardDef {
   final Color c1, c2;
   final List<String> details;
   final PaperDef? list;
-  const CardDef(this.key, this.title, this.sub, this.icon, this.tag, this.url, this.c1, this.c2, this.details, this.list);
+  /// TSSC-TOPQ-V1 (app 2.0.217+): one of the app's own screens to open — "topq" = Top Questions.
+  /// An older app does not know it and opens [url] instead, so such a card also gives a url.
+  final String open;
+  const CardDef(this.key, this.title, this.sub, this.icon, this.tag, this.url, this.c1, this.c2, this.details, this.list, [this.open = '']);
+  static const knownScreens = {'topq'};
   static CardDef? fromJson(Map j) {
     final title = '${j['title'] ?? ''}'.trim();
     final list = j['list'] is Map ? PaperDef.fromJson(j['list'] as Map, card: true) : null;
     final url = '${j['url'] ?? ''}'.trim();
-    if (title.isEmpty || (list == null && !url.startsWith('https://'))) return null;
+    final open = knownScreens.contains('${j['open'] ?? ''}'.trim()) ? '${j['open']}'.trim() : '';
+    if (title.isEmpty || (list == null && open.isEmpty && !url.startsWith('https://'))) return null;
     Color col(String k, Color d) {
       final v = int.tryParse('${j[k] ?? ''}'.replaceFirst('#', ''), radix: 16);
       return v == null ? d : Color(0xFF000000 | v);
     }
 
     return CardDef('${j['key'] ?? list?.tag ?? title}', title, '${j['sub'] ?? ''}', '${j['icon'] ?? 'star'}', '${j['tag'] ?? ''}'.trim(), url, col('c1', const Color(0xFFF59E0B)), col('c2', const Color(0xFFB45309)),
-        j['details'] is List ? [for (final x in j['details'] as List) '$x'] : const [], list);
+        j['details'] is List ? [for (final x in j['details'] as List) '$x'] : const [], list, open);
   }
 }
 

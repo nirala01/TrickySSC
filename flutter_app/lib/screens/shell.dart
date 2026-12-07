@@ -388,6 +388,13 @@ class _AppShellState extends State<AppShell> {
   void _openCard(CardDef c) {
     final exam = widget.exam;
     final list = c.list;
+    if (c.open == 'topq') {
+      // TSSC-TOPQ-V1: Top Questions — the Chapter PYQs screens on the /top-questions/ lists
+      Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => ChapterPyqScreen(user: widget.user, exam: exam, paid: _owned.isNotEmpty, attempted: _attempted, onReturn: _afterTest, top: true),
+      ));
+      return;
+    }
     if (list == null) {
       launchUrl(Uri.parse(c.url), mode: LaunchMode.externalApplication).catchError((_) => false);
       return;

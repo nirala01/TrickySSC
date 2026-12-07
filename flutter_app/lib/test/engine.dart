@@ -242,10 +242,12 @@ class ChapterInfo {
   // on the first tap when they were not loaded with the test (chapter-wise PYQ tests).
   final Map<int, Question> hi;
   final Future<Map<int, Question>> Function()? hiLoader;
-  ChapterInfo(this.chapterId, this.chapterName, this.subject, this.level, this.testNum, this.lang, this.en, {this.pyq = false, this.hi = const {}, this.hiLoader});
+  final bool top; // TSSC-TOPQ-V1: a Top Questions test (website: pyq-chapter-test.html?tier=top) — keys cwp_ssc_top_…
+  ChapterInfo(this.chapterId, this.chapterName, this.subject, this.level, this.testNum, this.lang, this.en, {this.pyq = false, this.hi = const {}, this.hiLoader, this.top = false});
   String get _key => chapterId.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '');
-  String get lbKey => pyq ? 'cwp_ssc_all_${_key}_T$testNum' : cwLbKey(chapterId, level, testNum);
-  String get lbName => pyq ? '$chapterName · SSC PYQ · Test $testNum' : '$chapterName · Level $level · Test $testNum';
+  String get pyqTier => top ? 'top' : 'all';
+  String get lbKey => pyq ? 'cwp_ssc_${pyqTier}_${_key}_T$testNum' : cwLbKey(chapterId, level, testNum);
+  String get lbName => pyq ? '$chapterName · ${top ? 'Top Questions' : 'SSC PYQ'} · Test $testNum' : '$chapterName · Level $level · Test $testNum';
 }
 
 /// One question of a chapter-wise PYQ test: its EN / HI document ids and the paper it came from.
@@ -255,7 +257,7 @@ class PyqRef {
   PyqRef(this.en, this.hi, this.paper, this.q);
 }
 
-Future<Paper> loadChapterPyqTest({required String chapterId, required String chapterName, required String subject, required int testNum, required List<PyqRef> refs, required String lang}) async {
+Future<Paper> loadChapterPyqTest({required String chapterId, required String chapterName, required String subject, required int testNum, required List<PyqRef> refs, required String lang, bool top = false}) async {
   final col = FirebaseFirestore.instance.collection('questions');
   Future<Map<String, dynamic>?> get(String id) async {
     if (id.isEmpty) return null;
@@ -280,13 +282,14 @@ Future<Paper> loadChapterPyqTest({required String chapterId, required String cha
   if (qs.isEmpty) throw 'This test could not be loaded just now.';
   final info = ChapterInfo(chapterId, chapterName, subject, 1, testNum, useLang, {for (final q in en) q.qNumOr(0): q},
       pyq: true,
+      top: top,
       hi: {for (final q in hi) q.qNumOr(0): q},
       hiLoader: () async {
         final docs = await Future.wait([for (final r in refs) get(r.hi)]);
         return {for (var k = 0; k < refs.length; k++) if (docs[k] != null) k + 1: make(docs[k]!, k)};
       });
   final rules = Rules('${info.lbKey}_$useLang');
-  final p = Paper(rules, qs, [Section(chapterName, 0, qs.length - 1)], [Unit(chapterName, 0, qs.length - 1, 15 * 60)], '$chapterName · PYQ Test $testNum', '');
+  final p = Paper(rules, qs, [Section(chapterName, 0, qs.length - 1)], [Unit(chapterName, 0, qs.length - 1, 15 * 60)], '$chapterName · ${top ? 'Top Questions' : 'PYQ'} Test $testNum', '');
   p.chapter = info;
   return p;
 }
@@ -931,17 +934,17 @@ Future<void> saveResult(User u, Exam exam, Paper p, Progress pr, Result r) async
   final ch = p.chapter;
   final attemptId = ch != null
       ? (ch.pyq
-          ? 'cwp_${u.uid}_ssc_all_${ch.chapterId.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '')}_T${ch.testNum}_${ch.lang}'
+          ? 'cwp_${u.uid}_ssc_${ch.pyqTier}_${ch.chapterId.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '')}_T${ch.testNum}_${ch.lang}'
           : 'cw_${u.uid}_${ch.chapterId.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '')}_L${ch.level}_T${ch.testNum}_${ch.lang}')
       : '${u.uid}_${exam.id}_${year.isEmpty ? 'na' : year}_${DateTime.now().millisecondsSinceEpoch}';
   final payload = ch != null
       ? <String, dynamic>{
           'uid': u.uid,
           'type': ch.pyq ? 'pyq-chapter' : 'chapterwise',
-          if (ch.pyq) 'src': 'pyq',
-          if (ch.pyq) 'tier': 'all',
+          if (ch.pyq) 'src': ch.top ? 'top' : 'pyq',
+          if (ch.pyq) 'tier': ch.pyqTier,
           'exam': ch.pyq ? 'ssc' : 'ssc-cgl',
-          'examName': ch.pyq ? '${ch.chapterName} (PYQ)' : ch.chapterName,
+          'examName': ch.pyq ? '${ch.chapterName} (${ch.top ? 'Top Questions' : 'PYQ'})' : ch.chapterName,
           'subject': ch.subject,
           'chapter': ch.chapterId,
           'chapterId': ch.chapterId,

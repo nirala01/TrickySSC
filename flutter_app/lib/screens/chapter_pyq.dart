@@ -1,5 +1,7 @@
 // Chapter-wise PYQs: previous-year questions of SSC CGL, CHSL, GD, MTS and RRB NTPC grouped by chapter.
 // Reads the lists the website's nightly "Build chapter-wise PYQ tests" Action publishes in /pyq-chapters/.
+// TSSC-TOPQ-V1: the same screens with top: true show Top Questions (last moment revision) — the lists the
+// weekly "Build Top Questions" Action publishes in /top-questions/, each chapter's tests in groups.
 import 'dart:convert';
 
 import 'package:firebase_auth/firebase_auth.dart';
@@ -15,7 +17,16 @@ import '../ui/nav.dart';
 import '../ui/soft.dart';
 import '../ui/soft_list.dart';
 
-const _base = 'https://trickyssc.com/pyq-chapters/';
+const _pyqBase = 'https://trickyssc.com/pyq-chapters/';
+const _topBase = 'https://trickyssc.com/top-questions/';
+String _base(bool top) => top ? _topBase : _pyqBase;
+const _groupName = {'mist': '😵 Most Mistaken', 'tough': '🔥 Toughest', 'time': '⏱️ Time-taking', 'cover': '🧩 Every Type Covered'};
+const _groupLine = {
+  'mist': 'Most students who tried these got them wrong.',
+  'tough': 'Most students left these, and most who tried got them wrong.',
+  'time': 'Solvable, but slow — practise for speed.',
+  'cover': 'The other question types of this chapter, so none is missed.',
+};
 
 const _subjects = [
   ('quant', 'Quantitative Aptitude', 'pencil'),
@@ -38,9 +49,9 @@ class _Ch {
   _Ch(this.id, this.name, this.subject, this.count, this.tests, this.hi, this.exams);
 }
 
-Future<Map<String, List<_Ch>>> _loadIndex({bool force = false}) async {
+Future<Map<String, List<_Ch>>> _loadIndex({bool force = false, bool top = false}) async {
   final prefs = await SharedPreferences.getInstance();
-  const key = 'tssc_pyqch_index';
+  final key = top ? 'tssc_topq_index' : 'tssc_pyqch_index';
   String? body;
   if (!force) {
     try {
@@ -49,7 +60,7 @@ Future<Map<String, List<_Ch>>> _loadIndex({bool force = false}) async {
     } catch (_) {}
   }
   if (body == null) {
-    final r = await http.get(Uri.parse('${_base}index.json?t=${DateTime.now().millisecondsSinceEpoch ~/ 600000}'));
+    final r = await http.get(Uri.parse('${_base(top)}index.json?t=${DateTime.now().millisecondsSinceEpoch ~/ 600000}'));
     if (r.statusCode != 200) throw 'http';
     body = utf8.decode(r.bodyBytes);
     await prefs.setString(key, jsonEncode({'at': DateTime.now().millisecondsSinceEpoch, 'b': body}));
@@ -74,7 +85,8 @@ class ChapterPyqScreen extends StatefulWidget {
   final bool paid;
   final Set<String> attempted;
   final VoidCallback onReturn;
-  const ChapterPyqScreen({super.key, required this.user, required this.exam, required this.paid, required this.attempted, required this.onReturn});
+  final bool top;
+  const ChapterPyqScreen({super.key, required this.user, required this.exam, required this.paid, required this.attempted, required this.onReturn, this.top = false});
 
   @override
   State<ChapterPyqScreen> createState() => _ChapterPyqScreenState();
@@ -93,7 +105,7 @@ class _ChapterPyqScreenState extends State<ChapterPyqScreen> {
   Future<void> _load({bool force = false}) async {
     setState(() => _failed = false);
     try {
-      final i = await _loadIndex(force: force);
+      final i = await _loadIndex(force: force, top: widget.top);
       if (mounted) setState(() => _idx = i);
     } catch (_) {
       if (mounted) setState(() => _failed = true);
@@ -108,7 +120,7 @@ class _ChapterPyqScreenState extends State<ChapterPyqScreen> {
       context,
       exam,
       Scaffold(
-        appBar: softAppBar('Chapter PYQs', sub: 'Previous Year Questions by Chapter'),
+        appBar: widget.top ? softAppBar('Top Questions', sub: 'Last moment revision · SSC & Railway PYQs') : softAppBar('Chapter PYQs', sub: 'Previous Year Questions by Chapter'),
         body: _failed
             ? Center(
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -133,7 +145,9 @@ class _ChapterPyqScreenState extends State<ChapterPyqScreen> {
                           icon: 'folder',
                           title: '$tests tests · $qs questions',
                           progress: 1,
-                          sub: 'Real questions from CGL, CHSL, GD, MTS and NTPC, chapter by chapter',
+                          sub: widget.top
+                              ? 'The PYQs students get wrong most — every question type of each chapter covered'
+                              : 'Real questions from CGL, CHSL, GD, MTS and NTPC, chapter by chapter',
                           accent: exam.c1,
                         );
                       }),
@@ -150,7 +164,7 @@ class _ChapterPyqScreenState extends State<ChapterPyqScreen> {
                               tone: si,
                               line: SubjectCounts(list.length, tests),
                               onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                                builder: (_) => _ChaptersScreen(user: widget.user, exam: exam, title: s.$2, chapters: list, paid: widget.paid, attempted: widget.attempted, onReturn: widget.onReturn),
+                                builder: (_) => _ChaptersScreen(user: widget.user, exam: exam, title: s.$2, chapters: list, paid: widget.paid, attempted: widget.attempted, onReturn: widget.onReturn, top: widget.top),
                               )),
                             );
                           }),
@@ -171,7 +185,8 @@ class _ChaptersScreen extends StatelessWidget {
   final bool paid;
   final Set<String> attempted;
   final VoidCallback onReturn;
-  const _ChaptersScreen({required this.user, required this.exam, required this.title, required this.chapters, required this.paid, required this.attempted, required this.onReturn});
+  final bool top;
+  const _ChaptersScreen({required this.user, required this.exam, required this.title, required this.chapters, required this.paid, required this.attempted, required this.onReturn, this.top = false});
 
   @override
   Widget build(BuildContext context) {
@@ -186,20 +201,20 @@ class _ChaptersScreen extends StatelessWidget {
             for (final (k, e) in (c.exams.entries.toList()..sort((a, b) => b.value.compareTo(a.value))).take(3).indexed)
               SoftTag('${_examShort[e.key] ?? e.key} ${e.value}', _tagFg[k % 3], _tagBg[k % 3]),
           ],
-          meta: '${c.count} questions${c.hi ? ' · EN, हिंदी' : ''}',
+          meta: '${c.count} ${top ? 'top questions' : 'questions'}${c.hi ? ' · EN, हिंदी' : ''}',
           action: c.tests > 0 ? 'Open' : null,
           accent: exam.c1,
           onTap: c.tests == 0
               ? () {}
               : () => Navigator.of(context).push(MaterialPageRoute(
-                    builder: (_) => _TestsScreen(user: user, exam: exam, ch: c, paid: paid, attempted: attempted, onReturn: onReturn),
+                    builder: (_) => _TestsScreen(user: user, exam: exam, ch: c, paid: paid, attempted: attempted, onReturn: onReturn, top: top),
                   )),
         );
     return examTheme(
       context,
       exam,
       Scaffold(
-        appBar: softAppBar(title, sub: 'Chapter-wise PYQs'),
+        appBar: softAppBar(title, sub: top ? 'Top Questions' : 'Chapter-wise PYQs'),
         body: ListView(padding: EdgeInsets.fromLTRB(16, 12, 16, 16 + MediaQuery.of(context).padding.bottom), children: [
           for (var i = 0; i < live.length; i++) row(live[i], i),
           if (soon.isNotEmpty) ...[
@@ -221,7 +236,8 @@ class _TestsScreen extends StatefulWidget {
   final bool paid;
   final Set<String> attempted;
   final VoidCallback onReturn;
-  const _TestsScreen({required this.user, required this.exam, required this.ch, required this.paid, required this.attempted, required this.onReturn});
+  final bool top;
+  const _TestsScreen({required this.user, required this.exam, required this.ch, required this.paid, required this.attempted, required this.onReturn, this.top = false});
 
   @override
   State<_TestsScreen> createState() => _TestsScreenState();
@@ -229,6 +245,7 @@ class _TestsScreen extends StatefulWidget {
 
 class _TestsScreenState extends State<_TestsScreen> {
   List<(int, List<PyqRef>)>? _sets;
+  Map<int, String> _group = {}; // TSSC-TOPQ-V1: test number -> group (Top Questions only)
   bool _failed = false;
   late Set<String> _attempted = widget.attempted;
   Map<String, List<String>> _paused = {};
@@ -246,20 +263,26 @@ class _TestsScreenState extends State<_TestsScreen> {
   Future<void> _load() async {
     setState(() => _failed = false);
     try {
-      final r = await http.get(Uri.parse('${_base}all/${Uri.encodeComponent(widget.ch.id)}.json?t=${DateTime.now().millisecondsSinceEpoch ~/ 600000}'));
+      final r = await http.get(Uri.parse('${_base(widget.top)}all/${Uri.encodeComponent(widget.ch.id)}.json?t=${DateTime.now().millisecondsSinceEpoch ~/ 600000}'));
       if (r.statusCode != 200) throw 'http';
       final j = jsonDecode(utf8.decode(r.bodyBytes)) as Map;
       final sets = <(int, List<PyqRef>)>[
         for (final s in (j['sets'] as List? ?? const []))
           ((s['n'] as num).toInt(), [for (final x in (s['qs'] as List)) PyqRef('${x['en'] ?? ''}', '${x['hi'] ?? ''}', '${x['p'] ?? ''}', (x['q'] as num? ?? 0).toInt())]),
       ];
-      if (mounted) setState(() => _sets = sets);
+      final group = <int, String>{for (final s in (j['sets'] as List? ?? const [])) (s['n'] as num).toInt(): '${s['g'] ?? ''}'};
+      if (mounted) {
+        setState(() {
+          _sets = sets;
+          _group = group;
+        });
+      }
     } catch (_) {
       if (mounted) setState(() => _failed = true);
     }
   }
 
-  String _key(int n) => 'cwp_ssc_all_${widget.ch.id.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '')}_T$n';
+  String _key(int n) => 'cwp_ssc_${widget.top ? 'top' : 'all'}_${widget.ch.id.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '')}_T$n';
 
   Future<void> _open(int n, List<PyqRef> refs) async {
     final exam = widget.exam, ch = widget.ch;
@@ -304,8 +327,8 @@ class _TestsScreenState extends State<_TestsScreen> {
         mockId: '${_key(n)}_$lang',
         lang: lang,
         paid: widget.paid,
-        title: '${ch.name} · PYQ Test $n',
-        loader: () => loadChapterPyqTest(chapterId: ch.id, chapterName: ch.name, subject: ch.subject, testNum: n, refs: refs, lang: lang),
+        title: '${ch.name} · ${widget.top ? 'Top Questions' : 'PYQ'} Test $n',
+        loader: () => loadChapterPyqTest(chapterId: ch.id, chapterName: ch.name, subject: ch.subject, testNum: n, refs: refs, lang: lang, top: widget.top),
       ),
     ));
     widget.onReturn();
@@ -338,12 +361,20 @@ class _TestsScreenState extends State<_TestsScreen> {
                       icon: 'folder',
                       title: '$done of ${sets.length} done',
                       progress: sets.isEmpty ? 0 : done / sets.length,
-                      sub: '${ch.count} real exam questions · oldest papers first',
+                      sub: widget.top ? '${ch.count} top questions · every question type covered' : '${ch.count} real exam questions · oldest papers first',
                       accent: exam.c1,
                     ),
                     const SizedBox(height: 12),
                     if (sets.isEmpty) const Padding(padding: EdgeInsets.all(30), child: Center(child: Text('No tests in this chapter yet.'))),
-                    for (final (si, s) in sets.indexed)
+                    for (final (si, s) in sets.indexed) ...[
+                      if (widget.top && _group[s.$1] != null && (si == 0 || _group[sets[si - 1].$1] != _group[s.$1]))
+                        Padding(
+                          padding: EdgeInsets.fromLTRB(4, si == 0 ? 0 : 10, 4, 8),
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            Text(_groupName[_group[s.$1]] ?? 'Top Questions', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: fgc(const Color(0xFF1A202C)))),
+                            if (_groupLine[_group[s.$1]] != null) Text(_groupLine[_group[s.$1]]!, style: TextStyle(fontSize: 12.5, color: fgc(softMuted))),
+                          ]),
+                        ),
                       Builder(builder: (_) {
                         final isDone = _attempted.contains(_key(s.$1));
                         final first = s.$2.isEmpty ? '' : s.$2.first.paper.split('·').first.trim();
@@ -361,6 +392,7 @@ class _TestsScreenState extends State<_TestsScreen> {
                           onTap: () => _open(s.$1, s.$2),
                         );
                       }),
+                    ],
                   ]),
       ),
     );

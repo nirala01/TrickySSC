@@ -87,6 +87,7 @@ A new card on a course's Home screen, with no app update. Inside the course entr
 | `details` | the lines under "View details" |
 | `list` | the card's own list of tests, written like a paper (section 2). `item` = what one test is called (`Set`). `free` = how many are free (`9999` = all free; a smaller number = the rest open with the course's pass) |
 | `url` | instead of `list`: a page on trickyssc.com the card opens (`https://...`) |
+| `open` | instead of `list` (app builds after 2.0.216): one of the app's own screens. `"topq"` = Top Questions (chapter-wise, groups, from trickyssc.com/top-questions/). Give a `url` too: an older app opens that page instead |
 
 ### Tabs and notes inside a card (inside `list`)
 
