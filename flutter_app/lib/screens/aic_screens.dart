@@ -162,7 +162,7 @@ class _AicSubmitScreenState extends State<AicSubmitScreen> {
       canPop: !_saving && !_failed,
       child: Scaffold(
         backgroundColor: bgc(const Color(0xFFEEF2FF)),
-        appBar: AppBar(automaticallyImplyLeading: false, title: Text('${_se.short} Challenge Mock $_n', style: const TextStyle(fontWeight: FontWeight.w800))),
+        appBar: AppBar(automaticallyImplyLeading: false, actions: const [DarkToggle()], title: Text('${_se.short} Challenge Mock $_n', style: const TextStyle(fontWeight: FontWeight.w800))),
         body: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),

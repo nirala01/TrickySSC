@@ -615,13 +615,8 @@ class _AppShellState extends State<AppShell> {
                 ),
               ),
             ),
-          // TSSC-DARK-V2: dark mode On / Off in one tap, right on Home
-          if (_tab == 0)
-            IconButton(
-              tooltip: AppTheme.dark ? 'Dark mode off' : 'Dark mode on',
-              icon: Icon(AppTheme.dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded, color: Colors.white, size: 24),
-              onPressed: AppTheme.toggle,
-            ),
+          // TSSC-DARK-V3: dark mode On / Off in one tap, on every tab
+          DarkToggle(color: _tab == 0 ? Colors.white : null),
           if (_tab == 0)
             Padding(
               padding: const EdgeInsets.only(right: 12),

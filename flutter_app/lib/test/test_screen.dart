@@ -1018,6 +1018,8 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                 _sbtn(_paused ? Icons.play_arrow_rounded : Icons.pause_rounded, _togglePause, _paused ? 'Resume' : 'Pause'),
                 const SizedBox(width: 6),
               ],
+              _sbtn(AppTheme.dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded, () => AppTheme.toggle(), AppTheme.dark ? 'Dark mode off' : 'Dark mode on'), // TSSC-DARK-V3
+              const SizedBox(width: 6),
               _sbtn(Icons.home_rounded, () async {
                 if (await _confirmLeave() && context.mounted) goHome(context);
               }, 'Home'),

@@ -1,6 +1,6 @@
 // TSSC-DARK-V1 (2026-12-07): dark mode for the app (a student asked for it, for less strain on the eyes).
-// Me tab -> Dark mode: Off (default) / On / Same as phone, saved on the phone. TSSC-DARK-V2: the moon / sun
-// button on the Home header switches it On / Off in one tap.
+// Me tab -> Dark mode: Off (default) / On / Same as phone, saved on the phone. TSSC-DARK-V3: the moon / sun
+// button in the header of every screen (DarkToggle) switches it On / Off in one tap.
 // The screens keep their light colours in the code; in dark mode the light backgrounds, dark text and pale
 // borders are swapped for dark ones on the fly (bgc / fgc / lnc). Bright accents (saffron, green, red, the exam
 // colours) and white text on coloured tiles stay as they are.
@@ -79,6 +79,20 @@ class AppTheme {
     );
     if (picked != null) await set(picked);
   }
+}
+
+/// TSSC-DARK-V3: the moon / sun button in the header of every screen (dark mode On / Off in one tap).
+class DarkToggle extends StatelessWidget {
+  final Color? color;
+  const DarkToggle({super.key, this.color});
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+        tooltip: AppTheme.dark ? 'Dark mode off' : 'Dark mode on',
+        visualDensity: VisualDensity.compact,
+        icon: Icon(AppTheme.dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded, color: color),
+        onPressed: AppTheme.toggle,
+      );
 }
 
 final _bgCache = <int, Color>{}, _fgCache = <int, Color>{}, _lnCache = <int, Color>{};

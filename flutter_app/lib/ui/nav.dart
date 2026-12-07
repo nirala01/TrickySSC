@@ -1,5 +1,6 @@
 // Back + Home on every screen.
 import 'package:flutter/material.dart';
+import 'dark.dart';
 import 'package:flutter/services.dart';
 
 import 'soft.dart';
@@ -17,14 +18,17 @@ class HomeButton extends StatelessWidget {
   const HomeButton({super.key, this.confirm});
 
   @override
-  Widget build(BuildContext context) => IconButton(
-        tooltip: 'Home',
-        icon: const Icon(Icons.home_rounded),
-        onPressed: () async {
-          if (confirm != null && !await confirm!()) return;
-          if (context.mounted) goHome(context);
-        },
-      );
+  Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
+        const DarkToggle(), // TSSC-DARK-V3: dark mode switch next to Home on every inner screen
+        IconButton(
+          tooltip: 'Home',
+          icon: const Icon(Icons.home_rounded),
+          onPressed: () async {
+            if (confirm != null && !await confirm!()) return;
+            if (context.mounted) goHome(context);
+          },
+        ),
+      ]);
 }
 
 /// TSSC-LISTUI-V3: the violet-to-blue header of every inner screen - white title with a yellow

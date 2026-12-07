@@ -66,7 +66,7 @@ class AboutPage extends StatelessWidget {
       decoration: softBg,
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: AppBar(title: const Text('Disclaimer & official sources'), backgroundColor: Colors.transparent, elevation: 0),
+        appBar: AppBar(title: const Text('Disclaimer & official sources'), backgroundColor: Colors.transparent, elevation: 0, actions: const [DarkToggle()]),
         body: ListView(
           padding: EdgeInsets.fromLTRB(16, 8, 16, 24 + MediaQuery.of(context).padding.bottom),
           children: [
