@@ -2820,9 +2820,13 @@ function recordIntent(stage, extra) {
   }, extra || {});
   /* TSSC-TRIES-V1 (2026-12-07) — count Razorpay opens PER ORDER (opens.{orderId}),
      so the admin page shows real payment tries, not every checkout step ever. */
-  if (body.orderId) { body.lastOrderId = body.orderId; body.opens = { [body.orderId]: increment(1) }; delete body.orderId; }
+  const oid = body.orderId; delete body.orderId;
   setDoc(doc(_db, 'checkoutIntents', user.uid), body, { merge: true })
     .catch(e => console.warn('[intent] not recorded:', e.message));
+  /* TSSC-TRIES-V2 (2026-12-07) — the per-order count goes in its OWN write, so if it is
+     refused the stage breadcrumb above still lands (V1 put both in one write). */
+  if (oid) setDoc(doc(_db, 'checkoutIntents', user.uid), { lastOrderId: oid, opens: { [oid]: increment(1) } }, { merge: true })
+    .catch(e => console.warn('[intent] count not recorded:', e.message));
 }
 window.tsscRecordIntent = recordIntent;
 /* TSSC-INTENT-V2 (2026-09-04) — remember WHY a try failed so the admin page

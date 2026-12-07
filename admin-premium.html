@@ -704,7 +704,7 @@ function whyUnpaid(r, paidUids) {
            others.map(esc).join(', ') + '</b></div>';
   }
   const what = i.stage === 'failed'
-    ? (WHY_WHERE[i.failedAt] || i.failedAt || 'failed') + (i.lastError ? ' — ' + i.lastError : '')
+    ? (WHY_WHERE[i.failedAt] || i.failedAt || 'failed') + (i.lastError && i.lastError !== WHY_WHERE[i.failedAt] ? ' — ' + i.lastError : '')   /* TSSC-TRIES-V2: no doubled text */
     : (WHY_STAGE[i.stage] || i.stage || '');
   /* TSSC-TRIES-V1 (2026-12-07) — "clicks" counted every checkout step for the
      student's whole history (58 "tries" for 2 real attempts). Now: Razorpay opens
