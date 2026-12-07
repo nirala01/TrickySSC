@@ -5,7 +5,8 @@
 
    - Loaded by one <script src="/tssc-dark.js"></script> at the top of <head> on every student page (not admin
      or uploader pages). The PYQ page builders add it too.
-   - Off by default. The 🌙 / ☀️ tab on the right edge of every page switches it On / Off in one tap; the choice
+   - Off by default. The round 🌙 / ☀️ button beside the menu lines (right edge where a page has no menu button)
+     switches it On / Off in one tap; the choice
      is saved in this browser (localStorage tssc_theme). ?theme=dark / light / system in a link sets it too.
    - How: the pages keep their light colours. In dark mode every stylesheet and inline style is read once and
      light backgrounds, dark text and pale borders are swapped for dark ones (same rules as the app). Bright
@@ -110,12 +111,18 @@
   }
   function toFg(c) {
     var h = rgb2hsl(c[0], c[1], c[2]);
-    if (h[2] >= 0.5) return null;
+    if (h[2] >= 0.5) {
+      // strong blues and violets are "light" by number but still too dark to read on the dark cards
+      var f = function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+      if (h[2] > 0.62 || 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]) >= 0.16) return null;
+      return hsl2rgb(h[0], h[1] * 0.9, 0.74).concat(c[3]);
+    }
     return hsl2rgb(h[0], h[1] < 0.25 ? h[1] : h[1] * 0.85, 0.93 - h[2] * 0.55).concat(c[3]);
   }
   function toLine(c) {
     if (c[3] < 0.5) return null;
     var h = rgb2hsl(c[0], c[1], c[2]);
+    if (h[2] < 0.3) return toFg(c); // a dark outline would vanish on the dark page
     if (h[2] < 0.7) return null;
     if (h[1] < 0.12 || h[2] > 0.985) return LINE.concat(c[3]);
     return hsl2rgb(h[0], Math.min(1, h[1] * 0.35), 0.22 + (1 - h[2]) * 0.3).concat(c[3]);
@@ -170,15 +177,32 @@
   var done = [];   // [style, prop, old, priority, new]
   var SHORT = ['background', 'border', 'border-top', 'border-right', 'border-bottom', 'border-left', 'border-color', 'outline'];
   var ROLES = ['bg', 'fg', 'line'];
+  // what was already changed, so a rule read a second time is never changed twice
+  var mine = typeof WeakMap === 'function' ? new WeakMap() : null;
   function put(st, p, nv, old, pr) {
     st.setProperty(p, nv, pr);
-    done.push([st, p, old, pr, st.getPropertyValue(p)]);
+    var now = st.getPropertyValue(p);
+    done.push([st, p, old, pr, now]);
+    if (mine) { var m = mine.get(st); if (!m) { m = {}; mine.set(st, m); } m[p] = now; }
+  }
+  function isMine(st, p, v) {
+    var m = mine && mine.get(st);
+    return !!m && m[p] === v;
   }
   function doStyle(st) {
     var props = [], i, j;
     for (i = 0; i < st.length; i++) props.push(st[i]);
+    var THIN = /^(0?\.\d+|[1-4](\.\d+)?)px$/;
+    var thin = THIN.test(st.getPropertyValue('height')) || THIN.test(st.getPropertyValue('width'));
+    // dark text on the rule's own bright badge / button colour (amber, orange...) stays dark: that colour is kept
+    var own = (st.getPropertyValue('background-color') || st.getPropertyValue('background') || '').match(TOKEN), keepFg = false;
+    if (own && st.getPropertyValue('background').indexOf('gradient') < 0) {
+      var oc = parse(own[0]), ol = oc && rgb2hsl(oc[0], oc[1], oc[2])[2];
+      keepFg = !!oc && oc[3] > 0.5 && ol >= 0.45 && ol < 0.74;
+    }
     for (j = 0; j < props.length; j++) {
       var p = props[j], old = st.getPropertyValue(p), pr = st.getPropertyPriority(p), nv;
+      if (isMine(st, p, old)) continue;
       if (p.slice(0, 2) === '--') {
         if (/^--td[bfl]-/.test(p)) continue;
         for (i = 0; i < 3; i++) {
@@ -188,15 +212,20 @@
         continue;
       }
       var role = roleOf(p);
-      if (!role) continue;
+      if (!role || (role === 'fg' && keepFg)) continue;
+      if (role === 'bg' && thin) {
+        // a bar 1-4px thick drawn with a dark background is really a line (the three menu lines): make it light
+        nv = mapValue(old, 'fg');
+        if (nv !== null && nv !== old) { put(st, p, nv, old, pr); continue; }
+      }
       nv = mapValue(old, role);
       if (nv !== null && nv !== old) put(st, p, nv, old, pr);
     }
     // a shorthand written with var() has no readable longhands, so it is done as a whole
     for (j = 0; j < SHORT.length; j++) {
       var sv = st.getPropertyValue(SHORT[j]);
-      if (!sv || sv.indexOf('var(--') < 0) continue;
-      nv = mapValue(sv, SHORT[j] === 'background' ? 'bg' : 'line');
+      if (!sv || sv.indexOf('var(--') < 0 || isMine(st, SHORT[j], sv)) continue;
+      nv = mapValue(sv, SHORT[j] === 'background' ? (thin ? 'fg' : 'bg') : 'line');
       if (nv !== null && nv !== sv) put(st, SHORT[j], nv, sv, st.getPropertyPriority(SHORT[j]));
     }
   }
@@ -226,14 +255,28 @@
       return;
     }
     if (el.hasAttribute && el.hasAttribute('style')) doInline(el);
+    if (el.namespaceURI === 'http://www.w3.org/2000/svg' && (el.hasAttribute('fill') || el.hasAttribute('stroke'))) doSvgAttr(el);
     if (el.firstElementChild) {
-      var l = el.querySelectorAll('[style],style,link[rel~="stylesheet"]');
+      var l = el.querySelectorAll('[style],style,link[rel~="stylesheet"],svg [fill],svg [stroke],svg[fill],svg[stroke]');
       for (var i = 0; i < l.length; i++) doEl(l[i]);
     }
   }
+  // <path fill="#1A202C"> : a colour given as an attribute, not as CSS
+  function doSvgAttr(el) {
+    if (el.__tdSvg || !el.style) return;
+    el.__tdSvg = 1;
+    var a = ['fill', 'stroke'];
+    for (var i = 0; i < 2; i++) {
+      var v = el.getAttribute(a[i]);
+      if (!v || v === 'none' || v === 'currentColor' || el.style.getPropertyValue(a[i])) continue;
+      var nv = mapValue(v, 'fg');
+      if (nv !== null) { el.style.setProperty(a[i], nv); done.push([el.style, a[i], '', '', el.style.getPropertyValue(a[i])]); svgDone.push(el); }
+    }
+  }
+  var svgDone = [];
   function doInline(el) {
     var st = el.style;
-    if (!st || !st.length) return;
+    if (!st || !st.length || el.__tdKeep) return;
     if (lastInline && lastInline.get(el) === st.cssText) return;
     doStyle(st);
     if (lastInline) lastInline.set(el, st.cssText);
@@ -242,6 +285,8 @@
     for (var i = 0; i < document.styleSheets.length; i++) doSheet(document.styleSheets[i]);
     var l = document.querySelectorAll('[style]');
     for (var j = 0; j < l.length; j++) doInline(l[j]);
+    l = document.querySelectorAll('svg [fill],svg [stroke],svg[fill],svg[stroke]');
+    for (j = 0; j < l.length; j++) doSvgAttr(l[j]);
     if (window.Chart && window.Chart.defaults) {
       try { window.Chart.defaults.color = '#CBD5E1'; window.Chart.defaults.borderColor = 'rgba(148,163,184,.18)'; } catch (e) {}
     }
@@ -269,9 +314,11 @@
     'html.tssc-dark img[src*="/figs/"],html.tssc-dark img[src*="ibb.co"],html.tssc-dark img[src*="imgbb"],html.tssc-dark img[src*="googleusercontent"],html.tssc-dark .q-fig img,html.tssc-dark .fig img{background-color:#fff;border-radius:6px;padding:3px}' +
     'html.tssc-dark input,html.tssc-dark textarea,html.tssc-dark select{color-scheme:dark}' +
     'html.tssc-dark ::placeholder{color:#7C8AA5}' +
-    '#tsscDarkBtn{position:fixed;right:0;top:38%;z-index:2147482000;width:30px;height:36px;border-radius:12px 0 0 12px;opacity:.78;border:1px solid rgba(100,116,139,.35);border-right:0;' +
-    'background:rgba(255,255,255,.94);box-shadow:-2px 4px 12px rgba(15,23,42,.18);font-size:16px;line-height:34px;text-align:center;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}' +
-    'html.tssc-dark #tsscDarkBtn{background:rgba(35,42,64,.96);border-color:rgba(148,163,184,.3);box-shadow:-2px 4px 12px rgba(0,0,0,.45)}' +
+    '#tsscDarkBtn{position:fixed;right:0;top:38%;z-index:2147482000;box-sizing:border-box;width:38px;height:38px;border-radius:50%;border:2px solid #fff;margin:0;padding:0;' +
+    'background:#1E1B4B;color:#fff;box-shadow:0 3px 10px rgba(30,27,75,.35);font-size:19px;line-height:34px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;display:block;user-select:none}' +
+    '#tsscDarkBtn.edge{right:6px}' +
+    '#tsscDarkBtn.nav{position:absolute;right:auto;z-index:5}' +
+    'html.tssc-dark #tsscDarkBtn{background:#0E1322;border-color:#FBBF24;box-shadow:0 0 0 3px rgba(251,191,36,.25)}' +
     '@media print{#tsscDarkBtn{display:none}}';
   (document.head || document.documentElement).appendChild(base);
 
@@ -292,6 +339,9 @@
       try { if (d[0].getPropertyValue(d[1]) === d[4]) { if (d[2] === '') d[0].removeProperty(d[1]); else d[0].setProperty(d[1], d[2], d[3]); } } catch (e) {}
     }
     done = [];
+    mine = typeof WeakMap === 'function' ? new WeakMap() : null;
+    for (var n = 0; n < svgDone.length; n++) svgDone[n].__tdSvg = 0;
+    svgDone = [];
     seen = typeof WeakSet === 'function' ? new WeakSet() : null;
     lastInline = typeof WeakMap === 'function' ? new WeakMap() : null;
     for (var k in cache) cache[k] = {};
@@ -300,6 +350,7 @@
     if (wantDark()) enable(); else disable();
     var b = document.getElementById('tsscDarkBtn');
     if (b) b.textContent = active ? '☀️' : '🌙';
+    setTimeout(menuLines, 60);
   }
 
   if (wantDark()) {
@@ -321,16 +372,60 @@
     try { localStorage.setItem(KEY, p); } catch (e) {}
     apply();
   }
+  // Where it sits: just left of the page's menu button (the three lines) when one is showing; on pages
+  // without one (test screens, wide screens) it is a round button on the right edge.
+  var MENU = '.nav-toggle,.hamburger,.burger,.menu-btn,[class*="hamburger"],[class*="burger"],[class*="nav-toggle"],[class*="menu-toggle"]';
+  var btn = null;
+  // The three menu lines: whatever way a page colours them, they must show on the dark header.
+  function menuLines() {
+    if (!active) return;
+    var l = document.querySelectorAll(MENU);
+    for (var i = 0; i < l.length; i++) {
+      var kids = l[i].querySelectorAll('span,i,div,b');
+      for (var j = 0; j < kids.length; j++) {
+        var k = kids[j], r = k.getBoundingClientRect();
+        if (!r.width || r.height > 4 || k.childElementCount) continue;
+        var c = parse(getComputedStyle(k).backgroundColor);
+        if (c && c[3] > 0.5 && rgb2hsl(c[0], c[1], c[2])[2] < 0.45) {
+          var old = k.style.getPropertyValue('background-color'), pr = k.style.getPropertyPriority('background-color');
+          k.__tdKeep = 1;
+          k.style.setProperty('background-color', '#E2E8F0', 'important');
+          done.push([k.style, 'background-color', old, pr, k.style.getPropertyValue('background-color')]);
+        }
+      }
+    }
+  }
+  function place() {
+    menuLines();
+    if (!btn) return;
+    var ham = null, l = document.querySelectorAll(MENU);
+    for (var i = 0; i < l.length; i++) {
+      var r = l[i].getBoundingClientRect();
+      if (l[i] !== btn && r.width > 8 && r.height > 4 && r.width < 90 && l[i].offsetParent && r.left > 60) { ham = l[i]; break; }
+    }
+    if (!ham) {
+      if (btn.parentNode !== document.body || btn.className !== 'edge') { btn.className = 'edge'; btn.style.left = btn.style.top = ''; document.body.appendChild(btn); }
+      return;
+    }
+    if (btn.nextSibling !== ham || btn.className !== 'nav') { btn.className = 'nav'; ham.parentNode.insertBefore(btn, ham); }
+    btn.style.left = (ham.offsetLeft - 46) + 'px';
+    btn.style.top = (ham.offsetTop + (ham.offsetHeight - 38) / 2) + 'px';
+  }
   function addButton() {
-    if (document.getElementById('tsscDarkBtn') || window.self !== window.top || !document.body) return;
-    var b = document.createElement('button');
-    b.id = 'tsscDarkBtn';
-    b.type = 'button';
-    b.setAttribute('aria-label', 'Dark mode on / off');
-    b.title = 'Dark mode on / off';
-    b.textContent = active ? '☀️' : '🌙';
-    b.addEventListener('click', function () { setPref(active ? 'light' : 'dark'); });
-    document.body.appendChild(b);
+    if (btn || window.self !== window.top || !document.body) return;
+    btn = document.createElement('tssc-dark-btn'); // its own tag, so no page style for buttons or spans touches it
+    btn.id = 'tsscDarkBtn';
+    btn.setAttribute('role', 'button');
+    btn.setAttribute('tabindex', '0');
+    btn.setAttribute('aria-label', 'Dark mode on / off');
+    btn.title = 'Dark mode on / off';
+    btn.textContent = active ? '☀️' : '🌙';
+    btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); setPref(active ? 'light' : 'dark'); });
+    btn.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPref(active ? 'light' : 'dark'); } });
+    place();
+    window.addEventListener('resize', place);
+    window.addEventListener('load', place);
+    setTimeout(place, 1500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addButton); else addButton();
 
