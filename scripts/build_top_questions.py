@@ -8,14 +8,15 @@ Pool      every chapter-wise PYQ question (pyq-chapters/all/<chapter>.json) — 
           and RRB NTPC, NTPC UG, Section Controller, all exams together, the same as the chapter-wise PYQ pages.
 Data      qstats/{test} — what every student did on every question (attempted, correct, seconds), summed over
           the full paper, the subject-wise test and the chapter-wise PYQ test the question sits in.
-Picks     per chapter, about 15% of its questions (25 to 150):
+Picks     per chapter, at most 15% of its questions (up to 150):
             * every question type of the chapter (top-questions/types.json, tagged on admin-top-questions.html)
               gets at least 2–3 questions and at most ~35% of the chapter;
             * inside each type the questions students get wrong or avoid come first.
 Groups    Most Mistaken  — most students who tried it got it wrong
           Toughest       — many students skipped it (more than the questions around it) and most who tried got it wrong
           Time-taking    — many skipped it or spent long on it, but most who tried got it right
-          Every Type Covered — the question types with too little data, filled with hard / recent questions
+          Every Type Covered — each question type's minimum 2–3 questions where the type has no hard ones yet
+                           (the chapter is NOT filled up to its size with easy questions)
 Cautions  a skip only counts when it is above the skips of the questions next to it (end-of-section time-outs
           don't count); questions with an open student report or a missing figure are left out; near-duplicate
           questions are kept once; a question counts only after 20 students have seen it.
@@ -51,12 +52,13 @@ TYPE_CONF = 0.6
 TYPED_SHARE = 0.6                                   # a chapter's types are used once 60% of its questions are tagged
 DUP_JACCARD = 0.8
 SMALL_GROUP = 10
+MIN_TEST = 10                                       # a chapter with too little data still gets one test of this size
 
 GROUPS = [   # key, name, icon, line
     ("mist",  "Most Mistaken",      "😵", "Most students who tried these got them wrong."),
     ("tough", "Toughest",           "🔥", "Most students left these, and most who tried got them wrong."),
     ("time",  "Time-taking",        "⏱️", "Solvable, but students skip them or spend long on them — practise for speed."),
-    ("cover", "Every Type Covered", "🧩", "The question types of this chapter that the lists above don't reach yet, so no type is missed."),
+    ("cover", "Every Type Covered", "🧩", "A few questions of each remaining question type of this chapter, so no type is missed."),
 ]
 GNAME = {g[0]: g[1] for g in GROUPS}
 GICON = {g[0]: g[2] for g in GROUPS}
@@ -307,11 +309,13 @@ def choose(cid, items, docs, by_base, by_cw, types, bad_paper, bad_ids):
         if len(picked) >= T: break
         if count.get(c["type"], 0) >= cap: continue
         if ok(c): take(c)
-    # 3. fill up round the types
-    while len(picked) < T:
+    # 3. no filling up to the chapter's size (2026-12-07): only the hard ones, plus each type's minimum —
+    #    except a chapter with almost no students' data, which is filled to one small test (MIN_TEST)
+    fill_to = min(T, MIN_TEST) if len(picked) < MIN_TEST else len(picked)
+    while len(picked) < fill_to:
         moved = False
         for t, lst in by_type.items():
-            if len(picked) >= T: break
+            if len(picked) >= fill_to: break
             if count.get(t, 0) >= cap: continue
             for c in lst:
                 if c.get("in") or c.get("dup"): continue
@@ -527,8 +531,8 @@ def totals(chs):
 
 def how_html():
     return f"""<section id="how"><h2>How the Top Questions are picked</h2>
-<p>Every question here is a real previous year question of an SSC or Railway exam on TrickySSC. Each week we look at what TrickySSC students did on every one of them — in the full papers, the subject-wise tests and the chapter-wise PYQ tests — and pick about one in seven questions of each chapter:</p>
-<p><b>Every question type of the chapter is in.</b> Each chapter is split into its question types (for Percentage: successive change, elections, price and consumption and so on), and every type gets its own questions, so nothing that SSC or RRB asks is left out. No type can take over a chapter.</p>
+<p>Every question here is a real previous year question of an SSC or Railway exam on TrickySSC. Each week we look at what TrickySSC students did on every one of them — in the full papers, the subject-wise tests and the chapter-wise PYQ tests — and keep only the ones that matter:</p>
+<p><b>Every question type of the chapter is in.</b> Each chapter is split into its question types (for Percentage: successive change, elections, price and consumption and so on), and every type gets at least two or three questions, so nothing that SSC or RRB asks is left out. No type can take over a chapter.</p>
 <p><b>Inside each type, the questions students get wrong or avoid come first.</b> A skip counts only when a question was skipped more than the questions around it, so questions at the end of a section that students simply ran out of time for don't count. Questions with an open error report or a missing figure are left out, and near-identical questions appear once.</p>
 {group_key()}
 <p>The lists are refreshed every week as more students attempt. Tests use +2 / −0.5 marking with an optional 15-minute timer, and every question has a full solution with the exam, date and shift it was asked in.</p></section>"""
@@ -591,7 +595,7 @@ def gen_hub(index):
     return page(title, desc, HUB, body, index, extra_head=head)
 
 FAQ = [("What are Top Questions?", "Real previous year questions of SSC and Railway exams that TrickySSC students get wrong or leave most often, picked chapter by chapter so that every question type of each chapter is covered. They are made for revision when there is no time to solve every PYQ."),
-       ("How are they different from chapter-wise PYQs?", "Chapter-wise PYQs hold every previous year question of a chapter. Top Questions hold about one in seven of them — the ones that matter most for marks — split into Most Mistaken, Toughest, Time-taking and Every Type Covered."),
+       ("How are they different from chapter-wise PYQs?", "Chapter-wise PYQs hold every previous year question of a chapter. Top Questions hold only the ones students get wrong, skip or take long on, plus a few of every question type — split into Most Mistaken, Toughest, Time-taking and Every Type Covered."),
        ("Which exams are the questions from?", "SSC CGL, CHSL, GD, MTS and RRB NTPC (Graduate and UG) and RRB Section Controller previous year papers on TrickySSC. The exam, date and shift are shown under every question."),
        ("Do the tests change?", "The lists are refreshed every week from new student attempts, so a test can change a little between weeks. Your past attempts and their solutions stay saved."),
        ("Are they free?", "Yes, every Top Questions test is free. Sign in with a free TrickySSC account so your attempts and solutions are saved.")]
