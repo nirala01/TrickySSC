@@ -8,7 +8,8 @@
 # Download it from the run's page, under "Artifacts": trickyssc-flutter-apk (install on a phone)
 # and trickyssc-flutter-aab (upload to Google Play Console).
 # With the PLAY_SERVICE_ACCOUNT_JSON secret set, every build also goes to Play internal testing by itself;
-# "Run workflow" with the closed box ticked sends it to closed testing too (flutter_app/tool/play_upload.py).
+# "Run workflow" with the closed box ticked sends it to closed testing too, and with the production box ticked
+# to production as well (flutter_app/tool/play_upload.py).
 
 name: Build Flutter app
 
@@ -22,6 +23,10 @@ on:
     inputs:
       closed:
         description: 'Also send this build to closed testing (testers; Google reviews it)'
+        type: boolean
+        default: false
+      production:
+        description: 'Also send this build to production (full rollout; Google reviews it first)'
         type: boolean
         default: false
 
@@ -138,7 +143,7 @@ jobs:
       - name: Upload to Google Play (internal testing; closed testing when asked)
         env:
           PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          TRACKS: ${{ (github.event_name == 'workflow_dispatch' && inputs.closed) && 'internal,alpha' || 'internal' }}
+          TRACKS: ${{ format('internal{0}{1}', (github.event_name == 'workflow_dispatch' && inputs.closed) && ',alpha' || '', (github.event_name == 'workflow_dispatch' && inputs.production) && ',production' || '') }}
           NOTES: ${{ github.event.head_commit.message }}
         run: |
           if [ -z "${PLAY_JSON:-}" ]; then echo "::notice::PLAY_SERVICE_ACCOUNT_JSON is not set, so the Play upload is skipped."; exit 0; fi
