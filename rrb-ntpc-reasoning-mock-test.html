@@ -1185,7 +1185,7 @@ letter-spacing:.04em;color:#FDE68A;text-shadow:0 1px 4px rgba(0,0,0,.5);margin-t
     <p class="mlb-sub">All 60 RRB NTPC Reasoning tests in one place. Each card opens in English or Hindi as soon as its mock is released. Mock 51&ndash;60 are challenge papers.</p>
     <div class="mock-explain" id="explain-tier1"><div class="me-col me-practice"><div class="me-h"><span class="me-ico">&#127919;</span>Mock 1&ndash;50 &middot; Practice</div><p>Mock 1&ndash;20 are pitched at the easier real shifts and Mock 21&ndash;50 at the March 2026 Graduate shifts, spread across every General Intelligence &amp; Reasoning topic so nothing is left untouched.</p></div><div class="me-col me-chal"><div class="me-h"><span class="me-ico">&#128293;</span>Mock 51&ndash;60 &middot; Challenge</div><p>Set at the level of the hardest real NTPC shift, never above it. Same question types, harder versions &mdash; if you can hold your score here, the real exam will feel calm.</p></div></div>
 
-    <div class="price-note"><span class="pn-tag">&#127915;</span><span class="pn-txt"><b>RRB NTPC Premium pass &mdash; one payment for the whole series.</b><br>Mock 1, Mock 2 and Mock 3 are free with a TrickySSC account. The pass unlocks all 60 full-length mocks and every subject-wise test (sections of the same mocks) &mdash; nothing more to pay as new mocks release. <span lang="hi">&#2350;&#2377;&#2325; 1&ndash;3 &#2347;&#2381;&#2352;&#2368;; &#2346;&#2370;&#2352;&#2368; &#2360;&#2368;&#2352;&#2368;&#2332;&#2364; (60 &#2350;&#2377;&#2325;) &#2319;&#2325; &#2346;&#2366;&#2360; &#2350;&#2375;&#2306;&#2404;</span></span></div>
+    <div class="price-note"><span class="pn-tag">&#127915;</span><span class="pn-txt"><b>RRB NTPC Premium pass &mdash; one payment for the whole series.</b><br><b class="pn-cbt">100 mocks: 60 CBT 1 + 40 CBT 2</b> (CBT 2 mocks available in February 2027). Mock 1, Mock 2 and Mock 3 are free with a TrickySSC account. The pass unlocks all 100 full-length mocks and every subject-wise test (sections of the same mocks) &mdash; nothing more to pay as new mocks release. <span lang="hi">&#2350;&#2377;&#2325; 1&ndash;3 &#2347;&#2381;&#2352;&#2368;; &#2346;&#2370;&#2352;&#2368; &#2360;&#2368;&#2352;&#2368;&#2332;&#2364; (100 &#2350;&#2377;&#2325;) &#8212; CBT 1 &#2325;&#2375; 60 + CBT 2 &#2325;&#2375; 40 (CBT 2 &#2347;&#2364;&#2352;&#2357;&#2352;&#2368; 2027 &#2360;&#2375;) &#8212; &#2319;&#2325; &#2346;&#2366;&#2360; &#2350;&#2375;&#2306;&#2404;</span></span></div>
 
     <div class="search-row">
       <input type="text" id="mockSearch" placeholder="&#128269; Jump to mock number (e.g. 12)" aria-label="Jump to mock number" oninput="filterMocks()">
@@ -3481,6 +3481,7 @@ async function openBuy(card) {
   const upsell = combos.filter(c => c.grants.indexOf(upKey) !== -1).sort((a, b) => a.price - b.price)[0] || null;
   document.getElementById('mbpPerks').innerHTML =
     (lead.blurb ? '<li>' + lead.blurb + '</li>' : '') +
+    ((typeof allPass !== 'undefined' && allPass) ? '' : '<li><b>100 mocks: 60 CBT 1 + 40 CBT 2</b> \u2014 CBT 2 mocks available in February 2027</li>') +   /* TSSC-NTPCCBT2-V1 */
     '<li>One payment — not per test</li>' +
     '<li>Access for ' + (lead.durationDays || 365) + ' days</li>' +
     combos.filter(c => c !== upsell).map(c =>
@@ -3557,7 +3558,7 @@ function paintUpsell(up, lead, cat, upgraded) {
     const reg = (window.TSSC_PRICING && window.TSSC_PRICING.bestFor) ? window.TSSC_PRICING.bestFor(cat, CFG.module) : null;
     box.innerHTML =
       '<span class="mbp-up-h">\u2705 You already hold a TrickySSC mock series</span>' +
-      'So you get all <b>60 RRB NTPC mocks</b> + every subject-wise test (sections of the same mocks) for just <b>\u20b9' + lead.price + '</b>' +
+      'So you get all <b>100 RRB NTPC mocks</b> (60 CBT 1 + 40 CBT 2, CBT 2 from Feb 2027) + every subject-wise test (sections of the same mocks) for just <b>\u20b9' + lead.price + '</b>' +
       (reg && reg.price > lead.price ? ' instead of <s>\u20b9' + reg.price + '</s>' : '') + ', for a full year.' +
       '<button type="button" class="mbp-up-go" id="mbpUpGo">Pay \u20b9' + lead.price + ' for RRB NTPC &rarr;</button>' +
       '<span class="mbp-up-f">Special price for TrickySSC students.</span>';
@@ -3578,7 +3579,7 @@ function paintUpsell(up, lead, cat, upgraded) {
   const apart = other ? lead.price + other.price : 0;
   box.innerHTML =
     '<span class="mbp-up-h">🚆 Applying for RRB Station Master too?</span>' +
-    '<b>₹' + up.price + '</b> gets you all <b>60 RRB NTPC mocks</b> <b>and</b> the ' +
+    '<b>₹' + up.price + '</b> gets you all <b>100 RRB NTPC mocks</b> (60 CBT 1 + 40 CBT 2) <b>and</b> the ' +
     '<b>' + up.label + '</b> for a year, in one payment' +
     (apart > up.price ? ', instead of <s>₹' + apart + '</s> for the two separately.' : '.') +
     '<button type="button" class="mbp-up-go" id="mbpUpGo">Choose the ₹' + up.price +
@@ -4080,7 +4081,7 @@ function tsscPaintLockOverlays() {
     o.className = 'mc-lockover';
     o.innerHTML = '<div class="lo-ico">\u{1F512}</div>'
                 + '<div class="lo-txt">Unlock with RRB NTPC pass</div>'
-                + '<div class="lo-sub">Tap to get all 60 NTPC mocks</div>'
+                + '<div class="lo-sub">Tap to get all 100 NTPC mocks</div>'
                 + '<div class="lo-soon">&#128197; Releasing soon</div>';   /* TSSC-GD-SOON-V1 */
     card.appendChild(o);
   });

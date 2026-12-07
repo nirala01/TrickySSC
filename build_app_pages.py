@@ -449,6 +449,9 @@ def pass_summary(note):
     count = int(total.group(1)) if total else (sum(tiers) if tiers else (int(whole.group(1)) if whole else 0))
     if count:
         parts.append('%d mocks' % count)
+    cbt = re.search(r'(\d+)\s+CBT\s*1\s*\+\s*(\d+)\s+CBT\s*2', text)   # TSSC-NTPCCBT2-V1: NTPC Graduate / UG
+    if cbt:
+        parts.append('%s CBT 1 + %s CBT 2' % cbt.groups())
     if re.search(r'Tier\s+II\b', text):
         parts.append('Tier I + Tier II')
     free = re.search(r'Mock\s+1\s*[\u2013-]\s*(\d+)', text)

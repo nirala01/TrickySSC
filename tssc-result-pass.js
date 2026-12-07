@@ -148,11 +148,11 @@
       '<a class="rp-cb rp-rail" data-rp-grants="rrb-ntpc-mocks rrb-sm-mocks" href="' + H + 'rrb-station-master-mock-test.html?combo=1">' +
         '<span class="rp-who"><span class="rp-tag">NEW \u00B7 RAILWAY COMBO</span>' +
           '<span class="rp-nm">RRB NTPC + Station Master</span>' +
-          '<span class="rp-ct">160 mocks \u00B7 60 NTPC + 100 Station Master</span></span>' +
+          '<span class="rp-ct">200 mocks \u00B7 100 NTPC + 100 Station Master</span></span>' +
         '<span class="rp-pr"><span class="rp-was">' + R + '98</span><span class="rp-now">' + R + '79</span><span class="rp-sv">SAVE ' + R + '19</span></span>' +
       '</a>' +
       '<div class="rp-sgs rp-rails">' +
-        single('ntpc', 'rrb-ntpc-mocks', '', 'rrb-ntpc-mock-test.html', 'RRB NTPC', '60 mocks \u00B7 Graduate') +
+        single('ntpc', 'rrb-ntpc-mocks', '', 'rrb-ntpc-mock-test.html', 'RRB NTPC', '100 mocks \u00B7 60 CBT 1 + 40 CBT 2')   /* TSSC-NTPCCBT2-V1: CBT 2 from Feb 2027 */ +
         single('sm', 'rrb-sm-mocks', '', 'rrb-station-master-mock-test.html', 'Station Master', '100 mocks \u00B7 new pattern') +
       '</div>' +
       '<div class="rp-lbl" data-rp-lbl="combo">COMBO OFFERS \u00B7 2 EXAMS</div>' +
