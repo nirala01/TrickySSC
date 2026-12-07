@@ -11,7 +11,7 @@
    - How: the pages keep their light colours. In dark mode every stylesheet and inline style is read once and
      light backgrounds, dark text and pale borders are swapped for dark ones (same rules as the app). Bright
      accents, white text on coloured cards and dark headers stay. Figures sit on a white card.
-   - In preview until LIVE = true below (see PREVIEW). Switch off for everyone: set ON = false.
+   - Live for everyone (LIVE = true below). Switch off for everyone: set ON = false.
    ========================================================================== */
 (function () {
   'use strict';
@@ -22,7 +22,7 @@
   // PREVIEW: while LIVE is false nothing here runs for visitors (no switch, no dark mode). To see it on your own
   // phone open any page with ?darkpreview=1 (e.g. trickyssc.com/?darkpreview=1); it then stays on in that browser
   // until ?darkpreview=0. Set LIVE = true to publish for everyone.
-  var LIVE = false;
+  var LIVE = true; // live for everyone since 2026-12-07
   try {
     var pv = (location.search.match(/[?&]darkpreview=(\w+)/) || [])[1] || '';
     if (pv === '0') localStorage.removeItem('tssc_dark_preview');
