@@ -366,7 +366,7 @@ class TestRow extends StatelessWidget {
             height: 38,
             alignment: Alignment.center,
             decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(999), border: Border.all(color: lnc(_blue2), width: 2)),
-            child: FittedBox(fit: BoxFit.scaleDown, child: Row(mainAxisSize: MainAxisSize.min, children: [Icon(Icons.replay_rounded, size: 16, color: fgc(_blue2)), const SizedBox(width: 3), Text('Re-attempt', style: ts.copyWith(color: _blue2))])),
+            child: FittedBox(fit: BoxFit.scaleDown, child: Row(mainAxisSize: MainAxisSize.min, children: [Icon(Icons.replay_rounded, size: 16, color: fgc(_blue2)), const SizedBox(width: 3), Text('Re-attempt', style: ts.copyWith(color: fgc(_blue2)))])),
           );
         case RowState.locked:
           return Container(

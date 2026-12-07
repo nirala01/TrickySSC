@@ -244,6 +244,7 @@ class Rich extends StatelessWidget {
       customStylesBuilder: (e) {
         if (e.localName == 'th') return {'background-color': AppTheme.dark ? '#232A40' : '#F1F5F9', 'font-weight': 'bold'};
         if (e.localName == 'table') return {'border-collapse': 'collapse'};
+        if (e.localName == 'a' && AppTheme.dark) return {'color': '#93C5FD'};
         if (e.localName == 'mark' && AppTheme.dark) return {'background-color': '#5C4A12', 'color': '#FDE68A'};
         return null;
       },
@@ -400,8 +401,8 @@ class _FigureState extends State<Figure> {
               onTap: () => openFigure(context, widget.url),
               child: Container(
                 padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(color: const Color(0xCCFFFFFF), borderRadius: BorderRadius.circular(8), border: Border.all(color: lnc(const Color(0xFFE2E8F0)))),
-                child: Icon(Icons.zoom_out_map, size: 16, color: fgc(const Color(0xFF475569))),
+                decoration: BoxDecoration(color: const Color(0xCCFFFFFF), borderRadius: BorderRadius.circular(8), border: Border.all(color: const Color(0xFFE2E8F0))),
+                child: const Icon(Icons.zoom_out_map, size: 16, color: Color(0xFF475569)), // on the figure's white card, so it stays dark
               ),
             ),
           ),

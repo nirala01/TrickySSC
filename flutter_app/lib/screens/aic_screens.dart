@@ -1050,8 +1050,8 @@ class _ScheduleCard extends StatelessWidget {
       onPressed: onTap,
       style: FilledButton.styleFrom(
         backgroundColor: bgc(c),
-        disabledBackgroundColor: const Color(0xFFE2E8F0),
-        disabledForegroundColor: const Color(0xFF64748B),
+        disabledBackgroundColor: bgc(const Color(0xFFE2E8F0)),
+        disabledForegroundColor: fgc(const Color(0xFF64748B)),
         minimumSize: const Size.fromHeight(44),
         padding: const EdgeInsets.symmetric(horizontal: 8),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),

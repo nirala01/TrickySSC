@@ -44,6 +44,7 @@ Map<String, String>? _caStyles(dynamic e) {
   if (e.localName == 'td' || e.localName == 'th') return {'padding': '5px', 'border': '1px solid ${cssLn('#E2E8F0')}'};
   if (e.localName == 'table') return {'border-collapse': 'collapse'};
   if (e.localName == 'li') return {'margin': '0 0 4px 0'};
+  if (e.localName == 'a' && AppTheme.dark) return {'color': '#93C5FD'};
   return null;
 }
 

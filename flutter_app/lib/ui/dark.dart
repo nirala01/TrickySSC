@@ -142,7 +142,12 @@ Color _toBg(Color c) {
 
 Color _toFg(Color c) {
   final h = HSLColor.fromColor(c);
-  if (h.lightness >= 0.5) return c;
+  if (h.lightness >= 0.5) {
+    // TSSC-DARK-V5: strong blues, indigos and violets (exam colours, links) are "light" by number but too dark to
+    // read on the dark cards, so they are lifted as well
+    if (h.lightness > 0.62 || c.computeLuminance() >= 0.16) return c;
+    return HSLColor.fromAHSL(c.a, h.hue, (h.saturation * 0.9).clamp(0.0, 1.0), 0.74).toColor();
+  }
   final l = 0.93 - h.lightness * 0.55;
   final s = h.saturation < 0.25 ? h.saturation : h.saturation * 0.85;
   return HSLColor.fromAHSL(c.a, h.hue, s.clamp(0.0, 1.0), l.clamp(0.0, 1.0)).toColor();

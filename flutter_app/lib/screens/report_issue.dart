@@ -153,7 +153,7 @@ class _ReportIssuePageState extends State<ReportIssuePage> {
               label: Text(k.$2),
               selected: _kind == k.$1,
               onSelected: _sending ? null : (_) => setState(() => _kind = k.$1),
-              selectedColor: Color.lerp(Colors.white, exam.c1, .2),
+              selectedColor: bgc(Color.lerp(Colors.white, exam.c1, .2)),
               backgroundColor: bgc(Colors.white),
               labelStyle: TextStyle(fontWeight: FontWeight.w700, color: fgc(_kind == k.$1 ? exam.ink : softInk), fontSize: 13.5),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: BorderSide(color: lnc(_kind == k.$1 ? exam.c1 : const Color(0xFFE2E8F0)))),
