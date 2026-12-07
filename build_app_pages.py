@@ -786,6 +786,12 @@ def build(src_name, tab):
     with open(os.path.join(ROOT, src_name), encoding='utf-8') as fh:
         doc = fh.read()
     log = []
+    # TSSC-SECTNOTE-CARDS (2026-12-07): the website's note above the section-wise mock cards
+    # stays off the app copies; the app already shows its own section-mock note.
+    doc, n = re.subn(r'<!-- TSSC-SECTNOTE-CARDS -->(?:<style>/\* TSSC-SECTNOTE-CARDS.*?</style>)?'
+                     r'<div class="tssc-snc">.*?</span></div>\n  ', '', doc, flags=re.S)
+    if n:
+        log.append('sectnote-cards x%d' % n)
     title = short_title(doc)
     js = scripts_text(doc)
 
