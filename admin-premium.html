@@ -232,7 +232,7 @@ letter-spacing:.04em;color:#94A3B8;}}
     <table>
       <thead><tr>
         <th>Candidate</th><th>Course</th><th>Got as far as</th>
-        <th>Tries</th><th>Last seen</th><th>Actions</th>
+        <th title="checkout steps taken, all-time">Steps</th><th>Last seen</th><th>Actions</th>
       </tr></thead>
       <tbody id="intentRows"></tbody>
     </table>
@@ -706,7 +706,15 @@ function whyUnpaid(r, paidUids) {
   const what = i.stage === 'failed'
     ? (WHY_WHERE[i.failedAt] || i.failedAt || 'failed') + (i.lastError ? ' — ' + i.lastError : '')
     : (WHY_STAGE[i.stage] || i.stage || '');
-  const tries = i.clicks ? ' · ' + i.clicks + ' tries' : '';
+  /* TSSC-TRIES-V1 (2026-12-07) — "clicks" counted every checkout step for the
+     student's whole history (58 "tries" for 2 real attempts). Now: Razorpay opens
+     for THIS order only, and the stage line only on the order it belongs to. */
+  if (i.lastOrderId && i.lastOrderId !== r.orderId) {
+    const n0 = i.opens && i.opens[r.orderId];
+    return n0 ? `<div class="em" style="margin-top:.25rem;color:#B91C1C">Razorpay opened ${n0} time${n0 > 1 ? 's' : ''} · not paid</div>` : '';
+  }
+  const n = i.opens && i.opens[r.orderId];
+  const tries = n ? ' · opened ' + n + ' time' + (n > 1 ? 's' : '') : '';
   return `<div class="em" style="margin-top:.25rem;color:#B91C1C">${esc(what)}${esc(tries)}</div>`;
 }
 
@@ -907,7 +915,7 @@ function renderIntents() {
     </td>
     <td data-l="Course">${esc(i.courseId) || '—'}</td>
     <td data-l="Got as far as">${stageCell(i)}${buildCell(i)}</td>
-    <td data-l="Tries" class="mono">${i.clicks}</td>
+    <td data-l="Steps" class="mono">${i.clicks}</td>
     <td data-l="Last seen">${fmt(i.lastAt)}</td>
     <td data-l="Actions">${actionCell(i.uid, i.courseId)}${
       (i.stage !== 'paid' && fuWants(i) && !(i.review || isGoogleReview(i.email, {}))) ? followCell('intent', i.uid, i) : ''}</td>   <!-- TSSC-FOLLOWUP-V2 -->

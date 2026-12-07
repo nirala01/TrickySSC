@@ -3326,6 +3326,9 @@ function recordIntent(stage, extra) {
     clicks:   increment(1),
     lastAt:   serverTimestamp()
   }, extra || {});
+  /* TSSC-TRIES-V1 (2026-12-07) — count Razorpay opens PER ORDER (opens.{orderId}),
+     so the admin page shows real payment tries, not every checkout step ever. */
+  if (body.orderId) { body.lastOrderId = body.orderId; body.opens = { [body.orderId]: increment(1) }; delete body.orderId; }
   setDoc(doc(_db, 'checkoutIntents', user.uid), body, { merge: true })
     .catch(e => console.warn('[intent] not recorded:', e.message));
 }
@@ -3838,7 +3841,7 @@ window.tsscStartCheckout = async function (order) {
            ' Nothing has been charged.');
       done();
     });
-    if (window.tsscRecordIntent) window.tsscRecordIntent('razorpay');   /* TSSC-INTENT-V2: window opened */
+    if (window.tsscRecordIntent) window.tsscRecordIntent('razorpay', { orderId: data.orderId });   /* TSSC-INTENT-V2: window opened */
     rzp.open();
   });
 };
