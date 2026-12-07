@@ -239,11 +239,12 @@ class Rich extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return HtmlWidget(
-      html,
+      darkHtml(html), // TSSC-DARK-V4: colours written inside a question / solution follow dark mode
       textStyle: TextStyle(fontSize: size, color: fgc(color), height: 1.45, fontWeight: weight),
       customStylesBuilder: (e) {
         if (e.localName == 'th') return {'background-color': AppTheme.dark ? '#232A40' : '#F1F5F9', 'font-weight': 'bold'};
         if (e.localName == 'table') return {'border-collapse': 'collapse'};
+        if (e.localName == 'mark' && AppTheme.dark) return {'background-color': '#5C4A12', 'color': '#FDE68A'};
         return null;
       },
       customWidgetBuilder: (e) {

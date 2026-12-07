@@ -35,6 +35,7 @@ class AppTheme {
     final d = m == ThemeMode.dark || (m == ThemeMode.system && SchedulerBinding.instance.platformDispatcher.platformBrightness == Brightness.dark);
     final changed = d != dark;
     dark = d;
+    if (changed) _htmlCache.clear();
     SystemChrome.setSystemUIOverlayStyle(d ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark);
     return changed;
   }
@@ -154,6 +155,74 @@ Color _toLine(Color c) {
   if (h.saturation < 0.12 || h.lightness > 0.985) return dLine.withValues(alpha: c.a);
   final l = 0.22 + (1 - h.lightness) * 0.3;
   return HSLColor.fromAHSL(c.a, h.hue, (h.saturation * 0.35).clamp(0.0, 1.0), l.clamp(0.0, 1.0)).toColor();
+}
+
+// ---- TSSC-DARK-V4: colours inside HTML (notes, current affairs, question / solution text) --------------------
+// HTML keeps its colours as text ("#FEF3C7"), which bgc / fgc never see, so a cream note box stayed cream while its
+// words turned pale. cssBg / cssFg / cssLn convert one colour; darkHtml converts the style="" colours of a whole
+// piece of HTML. In light mode all four give back what they were given.
+
+Color? _cssColor(String t) {
+  final s = t.trim().toLowerCase();
+  if (s == 'white') return const Color(0xFFFFFFFF);
+  if (s == 'black') return const Color(0xFF000000);
+  if (s.startsWith('#')) {
+    var h = s.substring(1);
+    if (h.length == 3) h = h.split('').map((c) => '$c$c').join();
+    if (h.length != 6) return null;
+    final v = int.tryParse(h, radix: 16);
+    return v == null ? null : Color(0xFF000000 | v);
+  }
+  final m = RegExp(r'^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)').firstMatch(s);
+  if (m == null) return null;
+  return Color.fromARGB(255, int.parse(m[1]!).clamp(0, 255), int.parse(m[2]!).clamp(0, 255), int.parse(m[3]!).clamp(0, 255));
+}
+
+String _cssHex(Color c) => '#${(c.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
+
+String _cssMap(String t, Color Function(Color) f) {
+  if (!AppTheme.dark) return t;
+  final c = _cssColor(t);
+  return c == null ? t : _cssHex(f(c));
+}
+
+/// A background colour written for HTML, e.g. cssBg('#FEF3C7').
+String cssBg(String c) => _cssMap(c, (x) => bgc(x));
+
+/// A text colour written for HTML.
+String cssFg(String c) => _cssMap(c, (x) => fgc(x));
+
+/// A border colour written for HTML.
+String cssLn(String c) => _cssMap(c, (x) => lnc(x));
+
+final _htmlCache = <String, String>{};
+final _styleAttr = RegExp(r'''style\s*=\s*("([^"]*)"|'([^']*)')''', caseSensitive: false);
+final _colorTok = RegExp(r'#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b|rgba?\([^)]*\)|\bwhite\b|\bblack\b', caseSensitive: false);
+final _legacyAttr = RegExp(r'''\b(bgcolor|color)\s*=\s*["']?(#[0-9a-fA-F]{3,6}|white|black)["']?''', caseSensitive: false);
+
+/// HTML with the colours in its style="" (and old color= / bgcolor=) switched for dark mode.
+String darkHtml(String html) {
+  if (!AppTheme.dark || (!html.contains('style') && !html.contains('color'))) return html;
+  final hit = _htmlCache[html];
+  if (hit != null) return hit;
+  var out = html.replaceAllMapped(_styleAttr, (m) {
+    final q = m[2] != null ? '"' : "'";
+    final body = (m[2] ?? m[3] ?? '').split(';').map((d) {
+      final i = d.indexOf(':');
+      if (i < 0) return d;
+      final prop = d.substring(0, i).trim().toLowerCase();
+      final f = prop == 'color'
+          ? cssFg
+          : (prop.startsWith('background') ? cssBg : (prop.startsWith('border') || prop.startsWith('outline') ? cssLn : null));
+      if (f == null) return d;
+      return d.substring(0, i + 1) + d.substring(i + 1).replaceAllMapped(_colorTok, (t) => f(t[0]!));
+    }).join(';');
+    return 'style=$q$body$q';
+  });
+  out = out.replaceAllMapped(_legacyAttr, (m) => '${m[1]}="${m[1]!.toLowerCase() == 'color' ? cssFg(m[2]!) : cssBg(m[2]!)}"');
+  if (_htmlCache.length > 400) _htmlCache.clear();
+  _htmlCache[html] = out;
+  return out;
 }
 
 /// Marks every widget for a rebuild (keeps the screen and its state), so a new mode shows at once.

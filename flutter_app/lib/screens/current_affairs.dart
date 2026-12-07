@@ -36,11 +36,12 @@ Future<List<(String, DateTime)>> _loadDays() async {
 }
 
 Map<String, String>? _caStyles(dynamic e) {
-  if (e.localName == 'h2') return {'color': '#0F172A', 'font-size': '17px', 'margin': '12px 0 4px 0'};
-  if (e.localName == 'h3') return {'color': '#0E7490', 'font-size': '16px', 'margin': '10px 0 4px 0'};
-  if (e.localName == 'h4') return {'color': '#92400E', 'font-size': '15px', 'margin': '6px 0 4px 0'};
-  if (e.classes.contains('slip')) return {'background-color': '#FEF3C7', 'padding': '10px', 'margin': '10px 0 0 0', 'border-radius': '10px'};
-  if (e.localName == 'td' || e.localName == 'th') return {'padding': '5px', 'border': '1px solid #E2E8F0'};
+  if (e.localName == 'h2') return {'color': cssFg('#0F172A'), 'font-size': '17px', 'margin': '12px 0 4px 0'};
+  if (e.localName == 'h3') return {'color': cssFg('#0E7490'), 'font-size': '16px', 'margin': '10px 0 4px 0'};
+  if (e.localName == 'h4') return {'color': cssFg('#92400E'), 'font-size': '15px', 'margin': '6px 0 4px 0'};
+  // TSSC-DARK-V4: the note box and its words change together in dark mode
+  if (e.classes.contains('slip')) return {'background-color': cssBg('#FEF3C7'), 'color': cssFg('#1E293B'), 'padding': '10px', 'margin': '10px 0 0 0', 'border-radius': '10px'};
+  if (e.localName == 'td' || e.localName == 'th') return {'padding': '5px', 'border': '1px solid ${cssLn('#E2E8F0')}'};
   if (e.localName == 'table') return {'border-collapse': 'collapse'};
   if (e.localName == 'li') return {'margin': '0 0 4px 0'};
   return null;
@@ -547,7 +548,7 @@ class _CaTopicNotesScreenState extends State<CaTopicNotesScreen> {
                             Text(p.$1, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: fgc(exam.ink), height: 1.25)),
                             const SizedBox(height: 4),
                           ],
-                          HtmlWidget(p.$2, textStyle: TextStyle(fontSize: 15, height: 1.45, color: fgc(const Color(0xFF1E293B))), customStylesBuilder: _caStyles),
+                          HtmlWidget(darkHtml(p.$2), textStyle: TextStyle(fontSize: 15, height: 1.45, color: fgc(const Color(0xFF1E293B))), customStylesBuilder: _caStyles),
                         ]),
                       ),
                   ]),
@@ -851,7 +852,7 @@ class _CaDayScreenState extends State<CaDayScreen> {
           Text(s.title, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: fgc(widget.exam.ink), height: 1.25)),
           const SizedBox(height: 4),
           HtmlWidget(
-            s.body,
+            darkHtml(s.body),
             textStyle: TextStyle(fontSize: 15, height: 1.45, color: fgc(const Color(0xFF1E293B))),
             customStylesBuilder: _caStyles,
           ),

@@ -573,7 +573,7 @@ class SubjectTiles extends StatelessWidget {
                       width: w,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(18),
-                        gradient: LinearGradient(colors: on ? const [_blue1, _blue2] : [Colors.white, lk.$3], begin: Alignment.topLeft, end: Alignment.bottomRight),
+                        gradient: LinearGradient(colors: on ? const [_blue1, _blue2] : [bgc(Colors.white), bgc(lk.$3)], begin: Alignment.topLeft, end: Alignment.bottomRight),
                         border: Border.all(color: lnc(on ? const Color(0xFF93C5FD) : Colors.white), width: 1.5),
                         boxShadow: [BoxShadow(color: (on ? _blue2 : lk.$2).withValues(alpha: on ? .30 : .12), blurRadius: 12, offset: const Offset(0, 5))],
                       ),
