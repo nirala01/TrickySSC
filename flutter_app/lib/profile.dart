@@ -7,6 +7,7 @@ import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'ui/dark.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'install_source.dart';
@@ -212,7 +213,7 @@ class _ProfileGateState extends State<ProfileGate> with WidgetsBindingObserver {
                   const SizedBox(height: 12),
                   Text('One last step', textAlign: TextAlign.center, style: baloo(24)),
                   const SizedBox(height: 4),
-                  const Text('Your name appears on leaderboards and your dashboard.', textAlign: TextAlign.center, style: TextStyle(color: softMuted, fontWeight: FontWeight.w600)),
+                  Text('Your name appears on leaderboards and your dashboard.', textAlign: TextAlign.center, style: TextStyle(color: fgc(softMuted), fontWeight: FontWeight.w600)),
                   const SizedBox(height: 16),
                   TextField(
                     controller: _name,
@@ -222,7 +223,7 @@ class _ProfileGateState extends State<ProfileGate> with WidgetsBindingObserver {
                     decoration: InputDecoration(
                       labelText: 'Full name',
                       filled: true,
-                      fillColor: Colors.white,
+                      fillColor: bgc(Colors.white),
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
                     ),
                   ),

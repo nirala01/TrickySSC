@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../ui/dark.dart';
 import 'package:flutter/services.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -101,7 +102,7 @@ class _AppShellState extends State<AppShell> {
     showDialog<void>(
       context: context,
       builder: (c) => AlertDialog(
-        icon: const Icon(Icons.check_circle_rounded, color: Color(0xFF16A34A), size: 48),
+        icon: Icon(Icons.check_circle_rounded, color: fgc(const Color(0xFF16A34A)), size: 48),
         title: const Text('Payment successful', textAlign: TextAlign.center),
         content: Text('Your $name is unlocked. All the best!', textAlign: TextAlign.center, style: const TextStyle(fontSize: 15.5, height: 1.4)),
         actionsAlignment: MainAxisAlignment.center,
@@ -233,7 +234,7 @@ class _AppShellState extends State<AppShell> {
       showDialog<void>(
         context: context,
         builder: (c) => AlertDialog(
-          icon: const Icon(Icons.lock_open_rounded, color: Color(0xFF16A34A), size: 44),
+          icon: Icon(Icons.lock_open_rounded, color: fgc(const Color(0xFF16A34A)), size: 44),
           title: const Text('Pass opened', textAlign: TextAlign.center),
           content: Text('$what now open. All the best!', textAlign: TextAlign.center, style: const TextStyle(fontSize: 15.5, height: 1.4)),
           actionsAlignment: MainAxisAlignment.center,
@@ -307,23 +308,23 @@ class _AppShellState extends State<AppShell> {
     final exam = widget.exam;
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: bgc(Colors.white),
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
       builder: (c) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(22, 20, 22, 18),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              const Icon(Icons.lock_outline_rounded, size: 26, color: Color(0xFF475569)),
+              Icon(Icons.lock_outline_rounded, size: 26, color: fgc(const Color(0xFF475569))),
               const SizedBox(width: 10),
-              Expanded(child: Text('This mock is locked', style: baloo(21, color: exam.ink))),
+              Expanded(child: Text('This mock is locked', style: baloo(21, color: fgc(exam.ink)))),
             ]),
             const SizedBox(height: 10),
             Text('Your account does not have access to it yet. Mocks 1 to ${exam.free} of ${exam.name} are open for everyone.',
-                style: const TextStyle(fontSize: 15, height: 1.45, color: Color(0xFF334155))),
+                style: TextStyle(fontSize: 15, height: 1.45, color: fgc(const Color(0xFF334155)))),
             const SizedBox(height: 8),
-            const Text('Already have access? Make sure you are signed in with the same account, then tap Refresh access.',
-                style: TextStyle(fontSize: 14, height: 1.45, color: Color(0xFF64748B))),
+            Text('Already have access? Make sure you are signed in with the same account, then tap Refresh access.',
+                style: TextStyle(fontSize: 14, height: 1.45, color: fgc(const Color(0xFF64748B)))),
             const SizedBox(height: 16),
             Row(children: [
               Expanded(
@@ -447,14 +448,14 @@ class _AppShellState extends State<AppShell> {
     } else if (both || exam.partD) {
       final picked = await showModalBottomSheet<List<String>>(
         context: context,
-        backgroundColor: Colors.white,
+        backgroundColor: bgc(Colors.white),
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
         builder: (c) {
           var l = lang, d = partD;
           return StatefulBuilder(builder: (c, set) {
             Widget opt(String label, bool on, VoidCallback tap) => Expanded(
                   child: Material(
-                    color: on ? Color.lerp(Colors.white, exam.c2, 0.3) : const Color(0xFFF1F5F9),
+                    color: bgc(on ? Color.lerp(Colors.white, exam.c2, 0.3) : const Color(0xFFF1F5F9)),
                     borderRadius: BorderRadius.circular(12),
                     child: InkWell(
                       borderRadius: BorderRadius.circular(12),
@@ -462,8 +463,8 @@ class _AppShellState extends State<AppShell> {
                       child: Container(
                         height: 48,
                         alignment: Alignment.center,
-                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), border: Border.all(color: on ? exam.c1 : Colors.transparent, width: 2)),
-                        child: Text(label, style: TextStyle(fontWeight: FontWeight.w800, color: on ? exam.c1 : const Color(0xFF334155))),
+                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), border: Border.all(color: lnc(on ? exam.c1 : Colors.transparent), width: 2)),
+                        child: Text(label, style: TextStyle(fontWeight: FontWeight.w800, color: fgc(on ? exam.c1 : const Color(0xFF334155)))),
                       ),
                     ),
                   ),
@@ -475,7 +476,7 @@ class _AppShellState extends State<AppShell> {
                   Text('${exam.name} ${exam.isCardTier(m.tier) ? tierWord(m.tier, exam) : ''}${cardWord(exam, m.tier, m.n)}${itemWord(exam, m.tier)} ${mockNo(exam, m)}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
                   const SizedBox(height: 12),
                   if (both) ...[
-                    const Text('Paper language', style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF475569))),
+                    Text('Paper language', style: TextStyle(fontWeight: FontWeight.w700, color: fgc(const Color(0xFF475569)))),
                     const SizedBox(height: 6),
                     Row(children: [
                       opt('English', l == 'en', () => set(() { if (d == l) d = 'en'; l = 'en'; })),
@@ -485,7 +486,7 @@ class _AppShellState extends State<AppShell> {
                     const SizedBox(height: 12),
                   ],
                   if (exam.partD && both) ...[
-                    const Text('Part D (Q61–80)', style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF475569))),
+                    Text('Part D (Q61–80)', style: TextStyle(fontWeight: FontWeight.w700, color: fgc(const Color(0xFF475569)))),
                     const SizedBox(height: 6),
                     Row(children: [
                       opt('English', d == 'en', () => set(() => d = 'en')),
@@ -496,7 +497,7 @@ class _AppShellState extends State<AppShell> {
                   ],
                   FilledButton(
                     onPressed: () => Navigator.pop(c, [l, d]),
-                    style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size.fromHeight(50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+                    style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                     child: const Text('Continue', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
                   ),
                 ]),
@@ -558,7 +559,7 @@ class _AppShellState extends State<AppShell> {
         scrolledUnderElevation: 0,
         automaticallyImplyLeading: false,
         // TSSC-HOME-TILES-V1: purple header on the Home tab
-        foregroundColor: _tab == 0 ? Colors.white : null,
+        foregroundColor: fgc(_tab == 0 ? Colors.white : null),
         iconTheme: _tab == 0 ? const IconThemeData(color: Colors.white) : null,
         systemOverlayStyle: _tab == 0 ? SystemUiOverlayStyle.light : null,
         flexibleSpace: _tab == 0
@@ -586,7 +587,7 @@ class _AppShellState extends State<AppShell> {
               const SizedBox(width: 8),
               Flexible(child: Text(exam.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: _tab == 0 ? baloo(21, color: Colors.white) : baloo(24))),
               const SizedBox(width: 2),
-              Icon(Icons.expand_more, size: 24, color: _tab == 0 ? Colors.white : exam.c1),
+              Icon(Icons.expand_more, size: 24, color: fgc(_tab == 0 ? Colors.white : exam.c1)),
             ]),
           ),
         ),
@@ -604,7 +605,7 @@ class _AppShellState extends State<AppShell> {
                       width: 38,
                       height: 38,
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(colors: [Color(0xFFFDE68A), Color(0xFFF59E0B)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+                        gradient: LinearGradient(colors: [bgc(const Color(0xFFFDE68A)), Color(0xFFF59E0B)], begin: Alignment.topLeft, end: Alignment.bottomRight),
                         borderRadius: BorderRadius.circular(14),
                         boxShadow: const [BoxShadow(color: Color(0x40F59E0B), blurRadius: 10, offset: Offset(0, 4))],
                       ),
@@ -720,9 +721,9 @@ class _AppShellState extends State<AppShell> {
       ),
       bottomNavigationBar: NavigationBar(
         height: 64,
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
-        indicatorColor: Color.lerp(Colors.white, exam.c1, 0.16),
+        backgroundColor: bgc(Colors.white),
+        surfaceTintColor: bgc(Colors.white),
+        indicatorColor: bgc(Color.lerp(Colors.white, exam.c1, 0.16)),
         // TSSC-WEBONLY-V1: without the Plans tab the bar has one place less; _tab keeps its usual numbers
         selectedIndex: sellInApp ? _tab : (_tab <= 1 ? 0 : _tab - 1),
         onDestinationSelected: (i) => setState(() => _tab = sellInApp ? i : (i == 0 ? 0 : i + 1)),
@@ -756,16 +757,16 @@ class _AppShellState extends State<AppShell> {
   /// A "please wait" layer over the whole screen. [opaque]: nothing behind it shows.
   Widget _wait(String text, {bool opaque = false}) => Positioned.fill(
         child: Material(
-          color: opaque ? softBgMid : Colors.black.withValues(alpha: .45),
+          color: bgc(opaque ? softBgMid : Colors.black.withValues(alpha: .45)),
           child: Center(
             child: Container(
               margin: const EdgeInsets.all(32),
               padding: const EdgeInsets.fromLTRB(22, 24, 22, 22),
-              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
+              decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(20)),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 SizedBox(width: 34, height: 34, child: CircularProgressIndicator(strokeWidth: 3.2, color: widget.exam.c1)),
                 const SizedBox(height: 16),
-                Text(text, textAlign: TextAlign.center, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: softInk, height: 1.4)),
+                Text(text, textAlign: TextAlign.center, style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: fgc(softInk), height: 1.4)),
               ]),
             ),
           ),
@@ -806,14 +807,14 @@ class _PassCard extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: plain ? baloo(19) : baloo(20, color: Colors.white)),
                   const SizedBox(height: 2),
-                  Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: plain ? softMuted : const Color(0xEEFFFFFF), fontSize: 14, fontWeight: FontWeight.w600)),
+                  Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: fgc(plain ? softMuted : const Color(0xEEFFFFFF)), fontSize: 14, fontWeight: FontWeight.w600)),
                 ]),
               ),
               const SizedBox(width: 8),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-                decoration: BoxDecoration(color: !plain ? Colors.white : (hasPass ? const Color(0xFFDDF5EA) : const Color(0xFF6D28D9)), borderRadius: BorderRadius.circular(plain ? 999 : 14)),
-                child: Text(hasPass ? '✓ Active' : (price == null ? 'Unlock' : 'Unlock ₹$price'), style: TextStyle(color: !plain ? exam.c1 : (hasPass ? const Color(0xFF0B6B49) : Colors.white), fontWeight: FontWeight.w900, fontSize: 14.5)),
+                decoration: BoxDecoration(color: bgc(!plain ? Colors.white : (hasPass ? const Color(0xFFDDF5EA) : const Color(0xFF6D28D9))), borderRadius: BorderRadius.circular(plain ? 999 : 14)),
+                child: Text(hasPass ? '✓ Active' : (price == null ? 'Unlock' : 'Unlock ₹$price'), style: TextStyle(color: fgc(!plain ? exam.c1 : (hasPass ? const Color(0xFF0B6B49) : Colors.white)), fontWeight: FontWeight.w900, fontSize: 14.5)),
               ),
             ]),
           ),
@@ -1018,7 +1019,7 @@ class _HomeTab extends StatelessWidget {
                               : resumeNext ? 'Resume Mock ${mockNo(exam, next)}' : 'Start ${tierWord(next.tier, exam)}Mock ${mockNo(exam, next)}${isFreeMock(exam, next) ? ' · free' : ''}',
                           style: baloo(19),
                         ),
-                        Text(next != null && next.tier == 1 ? exam.meta : 'Full-length papers with solutions', style: const TextStyle(fontSize: 14, color: softMuted, fontWeight: FontWeight.w600)),
+                        Text(next != null && next.tier == 1 ? exam.meta : 'Full-length papers with solutions', style: TextStyle(fontSize: 14, color: fgc(softMuted), fontWeight: FontWeight.w600)),
                       ]),
                     ),
                     Container(
@@ -1081,8 +1082,8 @@ class _Stat extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
         decoration: softCard(radius: 18),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(value, style: baloo(25, color: color ?? exam.c1)),
-          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13.5, color: softMuted, fontWeight: FontWeight.w700)),
+          Text(value, style: baloo(25, color: fgc(color ?? exam.c1))),
+          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13.5, color: fgc(softMuted), fontWeight: FontWeight.w700)),
         ]),
       )),
     );
@@ -1105,13 +1106,13 @@ class _Tile extends StatelessWidget {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.white,
+      backgroundColor: bgc(Colors.white),
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
       builder: (c) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: const Color(0xFFE2E8F0), borderRadius: BorderRadius.circular(4)))),
+            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: bgc(const Color(0xFFE2E8F0)), borderRadius: BorderRadius.circular(4)))),
             const SizedBox(height: 14),
             Row(children: [
               Container(width: 48, height: 48, alignment: Alignment.center, decoration: BoxDecoration(borderRadius: BorderRadius.circular(14), gradient: LinearGradient(colors: [g1, g2], begin: Alignment.topLeft, end: Alignment.bottomRight)), child: Icon(glyph, color: Colors.white, size: 28)),
@@ -1124,16 +1125,16 @@ class _Tile extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(bottom: 9),
                 child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Padding(padding: const EdgeInsets.only(top: 2), child: Icon(Icons.check_circle_rounded, size: 18, color: accent)),
+                  Padding(padding: const EdgeInsets.only(top: 2), child: Icon(Icons.check_circle_rounded, size: 18, color: fgc(accent))),
                   const SizedBox(width: 10),
-                  Expanded(child: Text(l, style: const TextStyle(fontSize: 15, height: 1.4, color: softInk))),
+                  Expanded(child: Text(l, style: TextStyle(fontSize: 15, height: 1.4, color: fgc(softInk)))),
                 ]),
               ),
             const SizedBox(height: 8),
             SizedBox(
               width: double.infinity,
               child: FilledButton(
-                style: FilledButton.styleFrom(backgroundColor: accent, padding: const EdgeInsets.symmetric(vertical: 14), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+                style: FilledButton.styleFrom(backgroundColor: bgc(accent), padding: const EdgeInsets.symmetric(vertical: 14), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                 onPressed: () {
                   Navigator.pop(c);
                   onTap();
@@ -1351,14 +1352,14 @@ class _Chip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: on ? exam.c1 : Colors.white,
+      color: bgc(on ? exam.c1 : Colors.white),
       borderRadius: BorderRadius.circular(20),
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: Text(text, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: on ? Colors.white : const Color(0xFF334155))),
+          child: Text(text, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: fgc(on ? Colors.white : const Color(0xFF334155)))),
         ),
       ),
     );
@@ -1421,8 +1422,8 @@ class _Tag extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(8)),
-      child: Text(text, style: TextStyle(color: fg, fontSize: 12, fontWeight: FontWeight.w800)),
+      decoration: BoxDecoration(color: bgc(bg), borderRadius: BorderRadius.circular(8)),
+      child: Text(text, style: TextStyle(color: fgc(fg), fontSize: 12, fontWeight: FontWeight.w800)),
     );
   }
 }
@@ -1458,11 +1459,11 @@ class _MeTab extends StatelessWidget {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(title, style: baloo(17, color: color ?? softInk)),
-                        if (sub.isNotEmpty) Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, color: softMuted, fontWeight: FontWeight.w600)),
+                        Text(title, style: baloo(17, color: fgc(color ?? softInk))),
+                        if (sub.isNotEmpty) Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, color: fgc(softMuted), fontWeight: FontWeight.w600)),
                       ]),
                     ),
-                    Icon(Icons.chevron_right_rounded, color: color ?? exam.c1),
+                    Icon(Icons.chevron_right_rounded, color: fgc(color ?? exam.c1)),
                   ]),
                 ),
               ),
@@ -1480,7 +1481,7 @@ class _MeTab extends StatelessWidget {
             Row(children: [
               CircleAvatar(
                 radius: 30,
-                backgroundColor: exam.c1,
+                backgroundColor: bgc(exam.c1),
                 backgroundImage: u?.photoURL != null ? NetworkImage(u!.photoURL!) : null,
                 child: u?.photoURL == null ? Text(name.isEmpty ? 'S' : name[0].toUpperCase(), style: baloo(26, color: Colors.white)) : null,
               ),
@@ -1488,7 +1489,7 @@ class _MeTab extends StatelessWidget {
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: baloo(21)),
-                  Text(u?.email ?? u?.phoneNumber ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: softMuted, fontWeight: FontWeight.w600)),
+                  Text(u?.email ?? u?.phoneNumber ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: fgc(softMuted), fontWeight: FontWeight.w600)),
                 ]),
               ),
             ]),
@@ -1501,6 +1502,12 @@ class _MeTab extends StatelessWidget {
         ),
         row(const Text('📈', style: TextStyle(fontSize: 22)), 'My dashboard', 'Scores, ranks, cut-off gap and weak areas', onDashboard),
         row(Icon3D(exam.icon3d, size: 34), 'My exam', '${exam.name} · tap to change', onChangeExam),
+        // TSSC-DARK-V1: Dark mode - Same as phone / On / Off
+        ValueListenableBuilder<ThemeMode>(
+          valueListenable: AppTheme.mode,
+          builder: (_, m, __) => row(const Text('🌙', style: TextStyle(fontSize: 22)), 'Dark mode', '${AppTheme.label(m)} · easier on the eyes at night',
+              () => AppTheme.choose(context)),
+        ),
         if (u != null)
           row(const Text('🧾', style: TextStyle(fontSize: 22)), 'My orders', 'Your plan, purchases and payment IDs',
               () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => OrdersPage(x: DashCtx(u, exam, const [], '', 'GEN'))))),
@@ -1519,7 +1526,7 @@ class _MeTab extends StatelessWidget {
         ValueListenableBuilder<int?>(
           valueListenable: AppUpdater.available,
           builder: (_, v, __) => row(
-            Badge(isLabelVisible: v != null, child: const Icon(Icons.system_update_rounded, color: Color(0xFF16A34A), size: 26)),
+            Badge(isLabelVisible: v != null, child: Icon(Icons.system_update_rounded, color: fgc(const Color(0xFF16A34A)), size: 26)),
             v != null ? 'Update available' : 'App updates',
             v != null ? 'Tap to install the new version' : 'Version $appVersion · tap to check',
             () => v != null ? AppUpdater.update(context) : AppUpdater.checkNow(context),
@@ -1534,10 +1541,10 @@ class _MeTab extends StatelessWidget {
         row(const Text('🔒', style: TextStyle(fontSize: 22)), 'Privacy policy and terms', 'How your data is used', () => openSocial(context, 'https://trickyssc.com/privacy-policy.html')),
         row(const Icon(Icons.logout_rounded, color: Color(0xFFDC2626)), 'Sign out', '', onSignOut, color: const Color(0xFFDC2626)),
         if (u != null) row(const Icon(Icons.person_remove_outlined, color: Color(0xFF94A3B8)), 'Delete my account', 'Remove your account and data', () => _deleteAccount(context, u), color: const Color(0xFF64748B)),
-        const Padding(
+        Padding(
           padding: EdgeInsets.fromLTRB(6, 10, 6, 0),
           child: Text('TrickySSC is a private practice app, not affiliated with SSC, RRB or any government body. Official information: ssc.gov.in, rrbapply.gov.in.',
-              textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: softMuted, height: 1.35)),
+              textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: fgc(softMuted), height: 1.35)),
         ),
       ],
     );
@@ -1577,24 +1584,24 @@ void _showHelp(BuildContext context, Exam exam) {
   Widget qa(String q, String ans, {Widget? action}) => Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-        decoration: BoxDecoration(color: const Color(0xFFF8FAFC), borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFE2E8F0))),
+        decoration: BoxDecoration(color: bgc(const Color(0xFFF8FAFC)), borderRadius: BorderRadius.circular(14), border: Border.all(color: lnc(const Color(0xFFE2E8F0)))),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(q, style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800, color: exam.ink)),
+          Text(q, style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800, color: fgc(exam.ink))),
           const SizedBox(height: 4),
-          Text(ans, style: const TextStyle(fontSize: 14, height: 1.4, color: Color(0xFF334155), fontWeight: FontWeight.w600)),
+          Text(ans, style: TextStyle(fontSize: 14, height: 1.4, color: fgc(const Color(0xFF334155)), fontWeight: FontWeight.w600)),
           if (action != null) ...[const SizedBox(height: 8), action],
         ]),
       );
   showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: Colors.white,
+    backgroundColor: bgc(Colors.white),
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
     builder: (c) => SafeArea(
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: MediaQuery.of(c).size.height * .85),
         child: ListView(shrinkWrap: true, padding: const EdgeInsets.fromLTRB(16, 16, 16, 16), children: [
-          Text('Help', style: baloo(22, color: exam.ink)),
+          Text('Help', style: baloo(22, color: fgc(exam.ink))),
           const SizedBox(height: 10),
           qa(
             'My course is not showing in the app',
@@ -1615,7 +1622,7 @@ void _showHelp(BuildContext context, Exam exam) {
           // TSSC-PAYFAQ-V1 (2026-12-02): Google Play payment FAQs (TSSC-WEBONLY-V1: only while passes are sold in the app)
           if (sellInApp) ...[
           const SizedBox(height: 6),
-          Text('Payments (Google Play)', style: baloo(18, color: exam.ink)),
+          Text('Payments (Google Play)', style: baloo(18, color: fgc(exam.ink))),
           const SizedBox(height: 8),
           qa(
             'Where can I see my payment details?',
@@ -1697,7 +1704,7 @@ class _Placeholder extends StatelessWidget {
           const SizedBox(height: 12),
           Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
           const SizedBox(height: 4),
-          Text(text, textAlign: TextAlign.center, style: const TextStyle(color: Color(0xFF64748B))),
+          Text(text, textAlign: TextAlign.center, style: TextStyle(color: fgc(const Color(0xFF64748B)))),
           if (action != null) ...[const SizedBox(height: 14), FilledButton(onPressed: onAction, child: Text(action!))],
         ]),
       ),
@@ -1722,7 +1729,7 @@ class NameCard extends StatelessWidget {
         constraints: const BoxConstraints(maxWidth: 118),
         padding: const EdgeInsets.fromLTRB(4, 4, 11, 4),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: bgc(Colors.white),
           borderRadius: BorderRadius.circular(999),
           border: Border.all(color: color.withValues(alpha: .25)),
           boxShadow: [BoxShadow(color: color.withValues(alpha: .16), blurRadius: 10, offset: const Offset(0, 4))],
@@ -1736,7 +1743,7 @@ class NameCard extends StatelessWidget {
             child: Text(n[0].toUpperCase(), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 14)),
           ),
           const SizedBox(width: 6),
-          Flexible(child: Text(n, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: color))),
+          Flexible(child: Text(n, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: fgc(color)))),
         ]),
       ),
     );

@@ -3,6 +3,7 @@
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
+import '../ui/dark.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
 import '../billing.dart';
@@ -106,10 +107,10 @@ class _PlansTabState extends State<PlansTab> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
         children: [
-          Text('Explore plans', style: baloo(26, color: exam.ink)),
+          Text('Explore plans', style: baloo(26, color: fgc(exam.ink))),
           const SizedBox(height: 4),
-          const Text('One payment · valid 1 year · Hindi & English · same login on the app and trickyssc.com',
-              style: TextStyle(fontSize: 13.5, color: softMuted, fontWeight: FontWeight.w600, height: 1.35)),
+          Text('One payment · valid 1 year · Hindi & English · same login on the app and trickyssc.com',
+              style: TextStyle(fontSize: 13.5, color: fgc(softMuted), fontWeight: FontWeight.w600, height: 1.35)),
           // TSSC-SECTNOTE-V2: say it before any pass is bought, blinking
           if (!_all) const SectNote(margin: EdgeInsets.only(top: 12)),
           const SizedBox(height: 14),
@@ -126,10 +127,10 @@ class _PlansTabState extends State<PlansTab> {
           if (mine.isEmpty) _free(),
           if (mine.isEmpty) _compare(),
           const SizedBox(height: 12),
-          const Text(
+          Text(
             'Payments are handled by Google Play. A pass bought here also works on trickyssc.com with the same login, and a pass bought on the website works here.',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 12, color: softMuted, height: 1.4),
+            style: TextStyle(fontSize: 12, color: fgc(softMuted), height: 1.4),
           ),
           if (!_loaded) const Padding(padding: EdgeInsets.only(top: 14), child: Center(child: CircularProgressIndicator(strokeWidth: 2.5))),
         ],
@@ -140,24 +141,24 @@ class _PlansTabState extends State<PlansTab> {
   Widget _yours(List<Exam> mine) => Container(
         margin: const EdgeInsets.only(bottom: 14),
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-        decoration: BoxDecoration(color: const Color(0xFFECFDF5), borderRadius: BorderRadius.circular(18), border: Border.all(color: const Color(0xFFA7F3D0))),
+        decoration: BoxDecoration(color: bgc(const Color(0xFFECFDF5)), borderRadius: BorderRadius.circular(18), border: Border.all(color: lnc(const Color(0xFFA7F3D0)))),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            const Icon(Icons.verified_rounded, color: Color(0xFF059669), size: 20),
+            Icon(Icons.verified_rounded, color: fgc(const Color(0xFF059669)), size: 20),
             const SizedBox(width: 6),
-            Text(_all ? 'You have full access' : 'Your passes', style: baloo(17, color: const Color(0xFF065F46))),
+            Text(_all ? 'You have full access' : 'Your passes', style: baloo(17, color: fgc(const Color(0xFF065F46)))),
           ]),
           const SizedBox(height: 8),
           Wrap(spacing: 6, runSpacing: 6, children: [
             for (final e in mine)
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(999), border: Border.all(color: const Color(0xFFA7F3D0))),
-                child: Text('${e.icon} ${e.name} · Active', style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: Color(0xFF065F46))),
+                decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(999), border: Border.all(color: lnc(const Color(0xFFA7F3D0)))),
+                child: Text('${e.icon} ${e.name} · Active', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: fgc(const Color(0xFF065F46)))),
               ),
           ]),
           const SizedBox(height: 6),
-          Text('Up to $paidLimit tests a day on your account.', style: const TextStyle(fontSize: 12.5, color: Color(0xFF047857), fontWeight: FontWeight.w600)),
+          Text('Up to $paidLimit tests a day on your account.', style: TextStyle(fontSize: 12.5, color: fgc(const Color(0xFF047857)), fontWeight: FontWeight.w600)),
         ]),
       );
 
@@ -209,12 +210,12 @@ class _PlansTabState extends State<PlansTab> {
         Text('Get Full Access', textAlign: TextAlign.center, style: baloo(23)),
         const SizedBox(height: 4),
         Text('Every exam: ${exams.map((e) => e.name.replaceFirst('SSC ', '').replaceFirst('RRB ', '')).join(', ')} · all mocks and subject mocks',
-            textAlign: TextAlign.center, style: const TextStyle(fontSize: 13.5, color: softMuted, fontWeight: FontWeight.w600)),
+            textAlign: TextAlign.center, style: TextStyle(fontSize: 13.5, color: fgc(softMuted), fontWeight: FontWeight.w600)),
         const SizedBox(height: 10),
         Container(
           padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(color: const Color(0xFFFFFBEB), borderRadius: BorderRadius.circular(12), border: Border.all(color: const Color(0xFFFDE68A))),
-          child: Text(q.validity, style: const TextStyle(fontSize: 13, color: Color(0xFF92400E), fontWeight: FontWeight.w700, height: 1.35)),
+          decoration: BoxDecoration(color: bgc(const Color(0xFFFFFBEB)), borderRadius: BorderRadius.circular(12), border: Border.all(color: lnc(const Color(0xFFFDE68A)))),
+          child: Text(q.validity, style: TextStyle(fontSize: 13, color: fgc(const Color(0xFF92400E)), fontWeight: FontWeight.w700, height: 1.35)),
         ),
         const SizedBox(height: 12),
         FilledButton(
@@ -250,8 +251,8 @@ class _PlansTabState extends State<PlansTab> {
             child: Container(
               margin: const EdgeInsets.only(bottom: 6),
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-              decoration: BoxDecoration(color: const Color(0xFFFEF3C7), borderRadius: BorderRadius.circular(999)),
-              child: Text(badge, style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w900, color: Color(0xFF92400E))),
+              decoration: BoxDecoration(color: bgc(const Color(0xFFFEF3C7)), borderRadius: BorderRadius.circular(999)),
+              child: Text(badge, style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w900, color: fgc(const Color(0xFF92400E)))),
             ),
           ),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -259,15 +260,15 @@ class _PlansTabState extends State<PlansTab> {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(title, style: baloo(19)),
-              Text(sub, style: const TextStyle(fontSize: 13, color: softMuted, fontWeight: FontWeight.w600)),
+              Text(sub, style: TextStyle(fontSize: 13, color: fgc(softMuted), fontWeight: FontWeight.w600)),
             ]),
           ),
           if (price != null)
             Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-              Text(price, style: baloo(22, color: c1)),
+              Text(price, style: baloo(22, color: fgc(c1))),
               if (off > 0)
-                Text('₹$mrp', style: const TextStyle(fontSize: 12.5, color: softMuted, decoration: TextDecoration.lineThrough, fontWeight: FontWeight.w600)),
-              if (off > 0) Text('$off% off', style: const TextStyle(fontSize: 11.5, color: Color(0xFF16A34A), fontWeight: FontWeight.w900)),
+                Text('₹$mrp', style: TextStyle(fontSize: 12.5, color: fgc(softMuted), decoration: TextDecoration.lineThrough, fontWeight: FontWeight.w600)),
+              if (off > 0) Text('$off% off', style: TextStyle(fontSize: 11.5, color: fgc(const Color(0xFF16A34A)), fontWeight: FontWeight.w900)),
             ]),
         ]),
         const SizedBox(height: 8),
@@ -275,16 +276,16 @@ class _PlansTabState extends State<PlansTab> {
           Padding(
             padding: const EdgeInsets.only(bottom: 4),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Icon(Icons.check_circle_rounded, size: 17, color: c1),
+              Icon(Icons.check_circle_rounded, size: 17, color: fgc(c1)),
               const SizedBox(width: 6),
-              Expanded(child: Text(t, style: const TextStyle(fontSize: 13.5, color: softInk, fontWeight: FontWeight.w600, height: 1.3))),
+              Expanded(child: Text(t, style: TextStyle(fontSize: 13.5, color: fgc(softInk), fontWeight: FontWeight.w600, height: 1.3))),
             ]),
           ),
         if (onBuy != null) ...[
           const SizedBox(height: 6),
           FilledButton(
             onPressed: onBuy,
-            style: FilledButton.styleFrom(backgroundColor: c1, minimumSize: const Size.fromHeight(46), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13))),
+            style: FilledButton.styleFrom(backgroundColor: bgc(c1), minimumSize: const Size.fromHeight(46), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13))),
             child: Text(price == null ? 'Buy' : 'Buy for $price', style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800)),
           ),
         ],
@@ -385,7 +386,7 @@ class _PlansTabState extends State<PlansTab> {
 
   Widget _compare() {
     Widget row(String a, String b, String c, {bool head = false}) {
-      final st = TextStyle(fontSize: 12.5, fontWeight: head ? FontWeight.w900 : FontWeight.w600, color: head ? softInk : softMuted);
+      final st = TextStyle(fontSize: 12.5, fontWeight: head ? FontWeight.w900 : FontWeight.w600, color: fgc(head ? softInk : softMuted));
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 5),
         child: Row(children: [

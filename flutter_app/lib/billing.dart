@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'ui/dark.dart';
 import 'package:http/http.dart' as http;
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -621,33 +622,33 @@ class Billing with WidgetsBindingObserver {
     Widget point(String t) => Padding(
           padding: const EdgeInsets.only(bottom: 5),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Icon(Icons.check_circle_rounded, size: 18, color: Color(0xFFD97706)),
+            Icon(Icons.check_circle_rounded, size: 18, color: fgc(const Color(0xFFD97706))),
             const SizedBox(width: 7),
-            Expanded(child: Text(t, style: const TextStyle(fontSize: 14, color: softInk, fontWeight: FontWeight.w600, height: 1.3))),
+            Expanded(child: Text(t, style: TextStyle(fontSize: 14, color: fgc(softInk), fontWeight: FontWeight.w600, height: 1.3))),
           ]),
         );
     await showDialog<void>(
       context: context,
       builder: (c) => Dialog(
-        backgroundColor: Colors.white,
+        backgroundColor: bgc(Colors.white),
         insetPadding: const EdgeInsets.symmetric(horizontal: 22, vertical: 24),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(18, 8, 18, 14),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Align(alignment: Alignment.centerRight, child: IconButton(onPressed: () => Navigator.pop(c), icon: const Icon(Icons.close, color: softMuted))),
+            Align(alignment: Alignment.centerRight, child: IconButton(onPressed: () => Navigator.pop(c), icon: Icon(Icons.close, color: fgc(softMuted)))),
             if (top != null) top(c),
             const Text('👑', textAlign: TextAlign.center, style: TextStyle(fontSize: 38)),
             Text('Full Access', textAlign: TextAlign.center, style: baloo(26)),
             if (price != null)
               Row(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
-                Text(price, style: baloo(34, color: const Color(0xFFD97706))),
+                Text(price, style: baloo(34, color: fgc(const Color(0xFFD97706)))),
                 if (mrp != null && cat != null && mrp > cat)
                   Padding(
                     padding: const EdgeInsets.only(left: 8, bottom: 9),
-                    child: Text('₹$mrp', style: const TextStyle(fontSize: 15, color: softMuted, decoration: TextDecoration.lineThrough, fontWeight: FontWeight.w700)),
+                    child: Text('₹$mrp', style: TextStyle(fontSize: 15, color: fgc(softMuted), decoration: TextDecoration.lineThrough, fontWeight: FontWeight.w700)),
                   ),
-                const Padding(padding: EdgeInsets.only(left: 6, bottom: 9), child: Text('for 1 year', style: TextStyle(fontSize: 13.5, color: softMuted, fontWeight: FontWeight.w700))),
+                Padding(padding: EdgeInsets.only(left: 6, bottom: 9), child: Text('for 1 year', style: TextStyle(fontSize: 13.5, color: fgc(softMuted), fontWeight: FontWeight.w700))),
               ]),
             const SizedBox(height: 10),
             point('Every mock of ${exams.map((e) => e.name.replaceFirst('SSC ', '').replaceFirst('RRB ', '')).join(', ')}'),
@@ -685,7 +686,7 @@ class Billing with WidgetsBindingObserver {
     final price = play[q.product]?.price ?? '₹${q.price}';
     await showModalBottomSheet<void>(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: bgc(Colors.white),
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
       builder: (c) => SafeArea(
         child: Padding(
@@ -696,12 +697,12 @@ class Billing with WidgetsBindingObserver {
             Text('Get Full Access', textAlign: TextAlign.center, style: baloo(23)),
             const SizedBox(height: 4),
             Text('Every exam: ${exams.map((e) => e.short).join(', ')} · all mocks${exams.any((e) => e.subjects.isNotEmpty) ? ' and subject mocks' : ''}',
-                textAlign: TextAlign.center, style: const TextStyle(fontSize: 13.5, color: softMuted, fontWeight: FontWeight.w600)),
+                textAlign: TextAlign.center, style: TextStyle(fontSize: 13.5, color: fgc(softMuted), fontWeight: FontWeight.w600)),
             const SizedBox(height: 10),
             Container(
               padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(color: const Color(0xFFFFFBEB), borderRadius: BorderRadius.circular(12), border: Border.all(color: const Color(0xFFFDE68A))),
-              child: Text(q.validity, style: const TextStyle(fontSize: 13, color: Color(0xFF92400E), fontWeight: FontWeight.w700, height: 1.35)),
+              decoration: BoxDecoration(color: bgc(const Color(0xFFFFFBEB)), borderRadius: BorderRadius.circular(12), border: Border.all(color: lnc(const Color(0xFFFDE68A)))),
+              child: Text(q.validity, style: TextStyle(fontSize: 13, color: fgc(const Color(0xFF92400E)), fontWeight: FontWeight.w700, height: 1.35)),
             ),
             // TSSC-SECTNOTE-V2
             if (exams.any((e) => e.hasSubjectMocks)) const SectNote(margin: EdgeInsets.only(top: 10)),
@@ -716,7 +717,7 @@ class Billing with WidgetsBindingObserver {
             ),
             const SizedBox(height: 6),
             Text(payNote,
-                textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: softMuted)),
+                textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: fgc(softMuted))),
           ]),
         ),
       ),
@@ -741,14 +742,14 @@ class Billing with WidgetsBindingObserver {
         canPop: false,
         child: Center(
           child: Material(
-            color: Colors.white,
+            color: bgc(Colors.white),
             borderRadius: BorderRadius.circular(16),
-            child: const Padding(
+            child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 24, vertical: 18),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.6, color: Color(0xFF6D28D9))),
                 SizedBox(width: 14),
-                Text('Loading plans…', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF1E293B))),
+                Text('Loading plans…', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: fgc(const Color(0xFF1E293B)))),
               ]),
             ),
           ),
@@ -819,7 +820,7 @@ class Billing with WidgetsBindingObserver {
     recordIntent('opened', exam.pass);
     await showModalBottomSheet<void>(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: bgc(Colors.white),
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
       builder: (c) {
@@ -847,11 +848,11 @@ class Billing with WidgetsBindingObserver {
                               Container(
                                 margin: const EdgeInsets.only(bottom: 4),
                                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                                decoration: BoxDecoration(color: const Color(0xFFFEF3C7), borderRadius: BorderRadius.circular(999)),
-                                child: const Text('BEST VALUE', style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w900, color: Color(0xFF92400E))),
+                                decoration: BoxDecoration(color: bgc(const Color(0xFFFEF3C7)), borderRadius: BorderRadius.circular(999)),
+                                child: Text('BEST VALUE', style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w900, color: fgc(const Color(0xFF92400E)))),
                               ),
                             Text(title, style: baloo(17.5)),
-                            Text(sub, style: const TextStyle(fontSize: 13, color: softMuted, fontWeight: FontWeight.w600)),
+                            Text(sub, style: TextStyle(fontSize: 13, color: fgc(softMuted), fontWeight: FontWeight.w600)),
                           ]),
                         ),
                         const SizedBox(width: 10),
@@ -874,16 +875,16 @@ class Billing with WidgetsBindingObserver {
             padding: const EdgeInsets.fromLTRB(16, 18, 16, 12),
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Text('Unlock ${exam.name} mocks', style: baloo(21)),
-              const Text('One payment · valid 1 year · Hindi & English · works on the website too', style: TextStyle(fontSize: 13.5, color: softMuted, fontWeight: FontWeight.w600)),
+              Text('One payment · valid 1 year · Hindi & English · works on the website too', style: TextStyle(fontSize: 13.5, color: fgc(softMuted), fontWeight: FontWeight.w600)),
               // TSSC-SECTNOTE-V2: top of the sheet, blinking
               if (exam.hasSubjectMocks) const SectNote(margin: EdgeInsets.only(top: 10)),
               if (exam.held)
                 Container(
                   margin: const EdgeInsets.only(top: 10),
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-                  decoration: BoxDecoration(color: const Color(0xFFFEF3C7), borderRadius: BorderRadius.circular(12)),
+                  decoration: BoxDecoration(color: bgc(const Color(0xFFFEF3C7)), borderRadius: BorderRadius.circular(12)),
                   child: Text('📅 ${exam.name} mocks open on ${exam.holdDay}. Full Access opens the mocks already uploaded today.',
-                      style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: Color(0xFF92400E))),
+                      style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: fgc(const Color(0xFF92400E)))),
                 ),
               const SizedBox(height: 14),
               if (all != null) option(all, 'Full Access · All Mocks Pass', 'Every exam: ${exams.map((e) => e.short).join(', ')}', best: true),
@@ -895,10 +896,10 @@ class Billing with WidgetsBindingObserver {
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   child: Text(
                     available ? 'Passes are not on sale in this version of the app yet. Please update the app from the Play Store.' : 'Google Play is not available on this phone right now. Please try again later.',
-                    style: const TextStyle(fontSize: 15, color: softInk, fontWeight: FontWeight.w600),
+                    style: TextStyle(fontSize: 15, color: fgc(softInk), fontWeight: FontWeight.w600),
                   ),
                 ),
-              Text(payNote, textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: softMuted)),
+              Text(payNote, textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: fgc(softMuted))),
             ]),
           ),
         );

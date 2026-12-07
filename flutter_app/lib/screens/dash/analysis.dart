@@ -4,6 +4,7 @@
 // Opened by tapping an attempt (Dashboard > My recent attempts) or "View Result" on a test list.
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../../ui/dark.dart';
 
 import '../../data.dart';
 import '../../test/engine.dart' show subjectMockMinutes;
@@ -186,7 +187,7 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
             onTap: canSol ? () => _solutions(q: inum(q['q'])) : null,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              child: Text('Q${q['q']}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color.lerp(c, Colors.black, .2))),
+              child: Text('Q${q['q']}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: fgc(Color.lerp(c, Colors.black, .2)))),
             ),
           ),
         );
@@ -196,8 +197,8 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
             padding: const EdgeInsets.symmetric(vertical: 10),
             decoration: softCard(radius: 16, glow: c),
             child: Column(children: [
-              Text(val, style: baloo(21, color: c)),
-              Text(lab, style: const TextStyle(fontSize: 12.5, color: softMuted, fontWeight: FontWeight.w700)),
+              Text(val, style: baloo(21, color: fgc(c))),
+              Text(lab, style: TextStyle(fontSize: 12.5, color: fgc(softMuted), fontWeight: FontWeight.w700)),
             ]),
           ),
         );
@@ -229,11 +230,11 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
               onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => LeaderboardScreen(exam: exam, base: key, title: testName(a), uid: x.user.uid))),
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+                decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(16)),
                 child: Column(children: [
-                  if (isAicAtt(a)) Text(aicLiveAtt(a) ? 'AIR' : 'Would be', style: TextStyle(fontSize: 11.5, color: exam.c1, fontWeight: FontWeight.w800)),
-                  Text('#${v.rank}', style: baloo(24, color: exam.c1)),
-                  Text('of ${isAicAtt(a) && !aicLiveAtt(a) ? v.total + 1 : v.total}', style: const TextStyle(fontSize: 12, color: Color(0xFF64748B), fontWeight: FontWeight.w700)),
+                  if (isAicAtt(a)) Text(aicLiveAtt(a) ? 'AIR' : 'Would be', style: TextStyle(fontSize: 11.5, color: fgc(exam.c1), fontWeight: FontWeight.w800)),
+                  Text('#${v.rank}', style: baloo(24, color: fgc(exam.c1))),
+                  Text('of ${isAicAtt(a) && !aicLiveAtt(a) ? v.total + 1 : v.total}', style: TextStyle(fontSize: 12, color: fgc(const Color(0xFF64748B)), fontWeight: FontWeight.w700)),
                 ]),
               ),
             )
@@ -266,7 +267,7 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
           padding: const EdgeInsets.only(bottom: 8),
           child: FilledButton.icon(
             onPressed: _solutions,
-            style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size.fromHeight(50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+            style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
             icon: const Icon(Icons.menu_book),
             label: const Text('View solutions', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
           ),
@@ -287,8 +288,8 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
         PCard(title: 'Subject-wise', children: [
           Row(children: [
             const Expanded(child: SizedBox()),
-            const SizedBox(width: 34, child: Text('✓', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w800, color: cGood))),
-            const SizedBox(width: 34, child: Text('✕', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w800, color: cBad))),
+            SizedBox(width: 34, child: Text('✓', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w800, color: fgc(cGood)))),
+            SizedBox(width: 34, child: Text('✕', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w800, color: fgc(cBad)))),
             const SizedBox(width: 52, child: Text('Marks', textAlign: TextAlign.right, style: TextStyle(fontWeight: FontWeight.w800))),
             if (ok && v.subj.isNotEmpty) const SizedBox(width: 50, child: Text('Rank', textAlign: TextAlign.right, style: TextStyle(fontWeight: FontWeight.w800))),
           ]),
@@ -298,7 +299,7 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Row(children: [
-                  Expanded(child: Text('${e.key}', style: const TextStyle(fontWeight: FontWeight.w700, color: softInk))),
+                  Expanded(child: Text('${e.key}', style: TextStyle(fontWeight: FontWeight.w700, color: fgc(softInk)))),
                   SizedBox(width: 34, child: Text('${inum((e.value as Map)['correct'])}', textAlign: TextAlign.center)),
                   SizedBox(width: 34, child: Text('${inum((e.value as Map)['wrong'])}', textAlign: TextAlign.center)),
                   SizedBox(
@@ -306,7 +307,7 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
                       child: Text(sm.containsKey(e.key) ? n1(dnum(sm[e.key])) : n1(inum((e.value as Map)['correct']) * pn.pos - inum((e.value as Map)['wrong']) * pn.neg),
                           textAlign: TextAlign.right, style: const TextStyle(fontWeight: FontWeight.w800))),
                   if (ok && v.subj.isNotEmpty)
-                    SizedBox(width: 50, child: Text(v.subj['${e.key}'] == null ? '—' : '#${v.subj['${e.key}']!.ahead + 1}', textAlign: TextAlign.right, style: TextStyle(fontWeight: FontWeight.w800, color: exam.c1))),
+                    SizedBox(width: 50, child: Text(v.subj['${e.key}'] == null ? '—' : '#${v.subj['${e.key}']!.ahead + 1}', textAlign: TextAlign.right, style: TextStyle(fontWeight: FontWeight.w800, color: fgc(exam.c1)))),
                 ]),
               ),
         ]),
@@ -354,7 +355,7 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
               ],
               cellColor: (r, col) => col == 3 ? (m - c.cut[cats[r]]! >= 0 ? cGood : cBad) : null,
             ),
-            const Note('Cut-offs are normalised scores published by the board; your marks here are raw.', color: softMuted),
+            Note('Cut-offs are normalised scores published by the board; your marks here are raw.', color: softMuted),
           ]);
         }),
 
@@ -374,16 +375,16 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
           ),
           const Note('Perfect: correct within the time. Overtime: took longer than the time. Wasted: wrong and answered very fast (a guess). Confused: spent the time, then skipped.'),
           const SizedBox(height: 12),
-          const Text('Quality of time spent', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: softInk)),
+          Text('Quality of time spent', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: fgc(softInk))),
           const SizedBox(height: 8),
           ClipRRect(
             borderRadius: BorderRadius.circular(7),
             child: SizedBox(
               height: 14,
               child: Row(children: [
-                if (tC > 0) Expanded(flex: (tC * 1000 / tAll).round().clamp(1, 1000), child: Container(color: cGood)),
-                if (tW > 0) Expanded(flex: (tW * 1000 / tAll).round().clamp(1, 1000), child: Container(color: cBad)),
-                if (tK > 0) Expanded(flex: (tK * 1000 / tAll).round().clamp(1, 1000), child: Container(color: const Color(0xFFCBD5E1))),
+                if (tC > 0) Expanded(flex: (tC * 1000 / tAll).round().clamp(1, 1000), child: Container(color: bgc(cGood))),
+                if (tW > 0) Expanded(flex: (tW * 1000 / tAll).round().clamp(1, 1000), child: Container(color: bgc(cBad))),
+                if (tK > 0) Expanded(flex: (tK * 1000 / tAll).round().clamp(1, 1000), child: Container(color: bgc(const Color(0xFFCBD5E1)))),
               ]),
             ),
           ),
@@ -436,12 +437,12 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
             for (final e in bySub.entries) KV('${e.key} · per question', '${(e.value[0] / e.value[1]).round()} s', color: e.value[0] / e.value[1] > avgT * 1.3 ? cWarn : null),
           if (slow.isNotEmpty) ...[
             const SizedBox(height: 4),
-            const Text('Slowest questions', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF334155))),
+            Text('Slowest questions', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: fgc(const Color(0xFF334155)))),
             const SizedBox(height: 6),
             Wrap(spacing: 8, runSpacing: 8, children: [
               for (final q in slow)
                 Material(
-                  color: const Color(0xFFF1F5F9),
+                  color: bgc(const Color(0xFFF1F5F9)),
                   borderRadius: BorderRadius.circular(10),
                   child: InkWell(
                     borderRadius: BorderRadius.circular(10),
@@ -449,7 +450,7 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
                       child: Text('Q${q['q']} · ${fmtSec(dnum(q['t']))} ${q['r'] == 'c' ? '✓' : q['r'] == 'w' ? '✕' : '–'}',
-                          style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: q['r'] == 'c' ? cGood : (q['r'] == 'w' ? cBad : softMuted))),
+                          style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: fgc(q['r'] == 'c' ? cGood : (q['r'] == 'w' ? cBad : softMuted)))),
                     ),
                   ),
                 ),
@@ -466,11 +467,11 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
           for (final k in painKeys.take(12)) ...[
             Padding(
               padding: const EdgeInsets.only(top: 6, bottom: 6),
-              child: Text('$k (${pain[k]!.length})', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF334155))),
+              child: Text('$k (${pain[k]!.length})', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: fgc(const Color(0xFF334155)))),
             ),
             Wrap(spacing: 8, runSpacing: 8, children: [for (final q in pain[k]!) chipQ(q, q['r'] == 'w' ? cBad : cWarn)]),
           ],
-          const Note('Red: wrong answer. Orange: right, but over the time.', color: softMuted),
+          Note('Red: wrong answer. Orange: right, but over the time.', color: softMuted),
         ]),
 
       // ================================================= all questions
@@ -486,7 +487,7 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
                     })),
             ]),
           ),
-          if (rowsQ.isEmpty) const Padding(padding: EdgeInsets.all(8), child: Text('No questions here.', style: TextStyle(color: softMuted, fontWeight: FontWeight.w600))),
+          if (rowsQ.isEmpty) Padding(padding: EdgeInsets.all(8), child: Text('No questions here.', style: TextStyle(color: fgc(softMuted), fontWeight: FontWeight.w600))),
           for (final q in rowsQ.take(_qShow))
             Builder(builder: (_) {
               final r = s(q['r']);
@@ -499,25 +500,25 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
                 onTap: canSol ? () => _solutions(q: inum(q['q'])) : null,
                 child: Container(
                   padding: const EdgeInsets.symmetric(vertical: 8),
-                  decoration: const BoxDecoration(border: Border(top: BorderSide(color: Color(0xFFEEF2FF)))),
+                  decoration: BoxDecoration(border: Border(top: BorderSide(color: lnc(const Color(0xFFEEF2FF))))),
                   child: Row(children: [
-                    Container(width: 4, height: 34, margin: const EdgeInsets.only(right: 8), decoration: BoxDecoration(color: r == 'c' ? cGood : (r == 'w' ? cBad : const Color(0xFFCBD5E1)), borderRadius: BorderRadius.circular(2))),
-                    SizedBox(width: 40, child: Text('Q${q['q']}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: softInk))),
+                    Container(width: 4, height: 34, margin: const EdgeInsets.only(right: 8), decoration: BoxDecoration(color: bgc(r == 'c' ? cGood : (r == 'w' ? cBad : const Color(0xFFCBD5E1))), borderRadius: BorderRadius.circular(2))),
+                    SizedBox(width: 40, child: Text('Q${q['q']}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: fgc(softInk)))),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(rawCh.isEmpty ? (subOf(q).isEmpty ? '—' : subOf(q)) : chapterLabel(rawCh), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: Color(0xFF334155))),
-                        Text('${d.isEmpty ? '' : '${d == 'hard' ? 'Tough' : d[0].toUpperCase() + d.substring(1)} · '}${dnum(q['t']) > 0 ? fmtSec(dnum(q['t'])) : 'no time'}', style: const TextStyle(fontSize: 12.5, color: softMuted, fontWeight: FontWeight.w600)),
+                        Text(rawCh.isEmpty ? (subOf(q).isEmpty ? '—' : subOf(q)) : chapterLabel(rawCh), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: fgc(const Color(0xFF334155)))),
+                        Text('${d.isEmpty ? '' : '${d == 'hard' ? 'Tough' : d[0].toUpperCase() + d.substring(1)} · '}${dnum(q['t']) > 0 ? fmtSec(dnum(q['t'])) : 'no time'}', style: TextStyle(fontSize: 12.5, color: fgc(softMuted), fontWeight: FontWeight.w600)),
                       ]),
                     ),
                     const SizedBox(width: 8),
-                    Text(lab, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: col)),
+                    Text(lab, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: fgc(col))),
                     if (canSol) const Icon(Icons.chevron_right_rounded, size: 18, color: Color(0xFF94A3B8)),
                   ]),
                 ),
               );
             }),
           if (rowsQ.length > _qShow)
-            TextButton(onPressed: () => setState(() => _qShow += 100), child: Text('Show all ${rowsQ.length} questions', style: TextStyle(fontWeight: FontWeight.w800, color: exam.c1))),
+            TextButton(onPressed: () => setState(() => _qShow += 100), child: Text('Show all ${rowsQ.length} questions', style: TextStyle(fontWeight: FontWeight.w800, color: fgc(exam.c1)))),
         ]),
 
       if (ans.isEmpty) emptyNote('Detailed analysis is available for tests taken after the dashboard update.'),
@@ -568,7 +569,7 @@ Widget tbl(List<String> head, List<List<String>> rows, {List<Color?>? colors, bo
             style: TextStyle(
               fontSize: h ? 12 : 13.5,
               fontWeight: h || bold || i > 0 ? FontWeight.w800 : FontWeight.w700,
-              color: c ?? (h ? softMuted : (i == 0 ? const Color(0xFF334155) : softInk)),
+              color: fgc(c ?? (h ? softMuted : (i == 0 ? const Color(0xFF334155) : softInk))),
             )),
       );
   Color? col(int i) => i > 0 && colors != null && i - 1 < colors.length ? colors[i - 1] : null;
@@ -659,7 +660,7 @@ class _ChapterAnalysisState extends State<ChapterAnalysis> {
     final tests = widget.list.where((a) => answersOf(a).isNotEmpty).length;
     Widget num(String t, {bool h = false, Color? c}) => Expanded(
           flex: 4,
-          child: Text(t, maxLines: 1, textAlign: TextAlign.right, style: TextStyle(fontSize: h ? 12 : 13.5, fontWeight: FontWeight.w800, color: c ?? (h ? softMuted : softInk))),
+          child: Text(t, maxLines: 1, textAlign: TextAlign.right, style: TextStyle(fontSize: h ? 12 : 13.5, fontWeight: FontWeight.w800, color: fgc(c ?? (h ? softMuted : softInk)))),
         );
     return PCard(title: 'Chapter analysis', sub: widget.list.length > 1 ? '$tests test${tests == 1 ? '' : 's'} analysed · weakest first' : 'Weakest first', children: [
       if (subs.length > 1)
@@ -674,7 +675,7 @@ class _ChapterAnalysisState extends State<ChapterAnalysis> {
           ]),
         ),
       Row(children: [
-        Expanded(flex: 10, child: Text('${shortSub(_sub)} chapter', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: softMuted))),
+        Expanded(flex: 10, child: Text('${shortSub(_sub)} chapter', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: fgc(softMuted)))),
         num('Qs', h: true),
         num('Correct', h: true),
         num('Accuracy', h: true),
@@ -687,7 +688,7 @@ class _ChapterAnalysisState extends State<ChapterAnalysis> {
             Expanded(
               flex: 10,
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(c.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: Color(0xFF334155))),
+                Text(c.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: fgc(const Color(0xFF334155)))),
                 // a weak chapter, or one not attempted yet: straight to its chapter tests
                 if (c.id != null && (c.n == 0 || c.acc < .7))
                   Padding(
@@ -697,7 +698,7 @@ class _ChapterAnalysisState extends State<ChapterAnalysis> {
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(color: exam.c1.withValues(alpha: .1), borderRadius: BorderRadius.circular(20), border: Border.all(color: exam.c1.withValues(alpha: .35))),
-                        child: Text(_opening == c.id ? 'Opening…' : 'Practice ›', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: exam.c1)),
+                        child: Text(_opening == c.id ? 'Opening…' : 'Practice ›', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: fgc(exam.c1))),
                       ),
                     ),
                   ),
@@ -709,7 +710,7 @@ class _ChapterAnalysisState extends State<ChapterAnalysis> {
           ]),
         ),
       if (rows.length > shown.length)
-        TextButton(onPressed: () => setState(() => _all = true), child: Text('Show all ${rows.length} chapters', style: TextStyle(fontWeight: FontWeight.w800, color: exam.c1))),
+        TextButton(onPressed: () => setState(() => _all = true), child: Text('Show all ${rows.length} chapters', style: TextStyle(fontWeight: FontWeight.w800, color: fgc(exam.c1)))),
     ]);
   }
 }

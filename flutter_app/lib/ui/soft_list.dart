@@ -1,5 +1,6 @@
 // Theme A · Soft 3D — list pieces shared by Mocks, PYQs, Subject mocks and Chapter tests.
 import 'package:flutter/material.dart';
+import 'dark.dart';
 
 import 'icons3d.dart';
 import 'soft.dart';
@@ -17,8 +18,8 @@ class SoftTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
-        child: Text(text, style: TextStyle(color: fg, fontSize: 11.5, fontWeight: FontWeight.w800)),
+        decoration: BoxDecoration(color: bgc(bg), borderRadius: BorderRadius.circular(999)),
+        child: Text(text, style: TextStyle(color: fgc(fg), fontSize: 11.5, fontWeight: FontWeight.w800)),
       );
 }
 
@@ -37,7 +38,7 @@ class SoftChip extends StatelessWidget {
           color: Colors.transparent,
           child: Ink(
             decoration: BoxDecoration(
-              color: on ? accent : Colors.white,
+              color: bgc(on ? accent : Colors.white),
               borderRadius: BorderRadius.circular(999),
               boxShadow: [BoxShadow(color: (on ? accent : const Color(0xFF6366F1)).withValues(alpha: on ? .30 : .08), blurRadius: 12, offset: const Offset(0, 5))],
             ),
@@ -47,8 +48,8 @@ class SoftChip extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 9),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  if (icon != null) ...[Icon(icon, size: 16, color: on ? Colors.white : softInk), const SizedBox(width: 5)],
-                  Text(text, style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800, color: on ? Colors.white : (icon != null ? softInk : accent))),
+                  if (icon != null) ...[Icon(icon, size: 16, color: fgc(on ? Colors.white : softInk)), const SizedBox(width: 5)],
+                  Text(text, style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800, color: fgc(on ? Colors.white : (icon != null ? softInk : accent)))),
                 ]),
               ),
             ),
@@ -81,8 +82,8 @@ class SoftSummary extends StatelessWidget {
                 if (pct)
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                    decoration: BoxDecoration(color: const Color(0xFFEDE9FE), borderRadius: BorderRadius.circular(999)),
-                    child: Text('${(progress.clamp(0.0, 1.0) * 100).round()}%', style: baloo(14.5, color: const Color(0xFF4C1D95))),
+                    decoration: BoxDecoration(color: bgc(const Color(0xFFEDE9FE)), borderRadius: BorderRadius.circular(999)),
+                    child: Text('${(progress.clamp(0.0, 1.0) * 100).round()}%', style: baloo(14.5, color: fgc(const Color(0xFF4C1D95)))),
                   ),
               ]),
               const SizedBox(height: 6),
@@ -91,7 +92,7 @@ class SoftSummary extends StatelessWidget {
                 child: SizedBox(
                   height: 8,
                   child: Stack(children: [
-                    Container(color: Color.lerp(Colors.white, accent, .15)),
+                    Container(color: bgc(Color.lerp(Colors.white, accent, .15))),
                     FractionallySizedBox(
                       widthFactor: progress.clamp(0.0, 1.0),
                       child: Container(decoration: BoxDecoration(gradient: LinearGradient(colors: [Color.lerp(accent, Colors.white, .3)!, accent]))),
@@ -100,7 +101,7 @@ class SoftSummary extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 5),
-              Text(sub, style: const TextStyle(fontSize: 13, color: softMuted, fontWeight: FontWeight.w700)),
+              Text(sub, style: TextStyle(fontSize: 13, color: fgc(softMuted), fontWeight: FontWeight.w700)),
             ]),
           ),
         ]),
@@ -115,7 +116,7 @@ const _blue1 = Color(0xFF2F7BEA), _blue2 = Color(0xFF1552C4);
 /// A white (or tinted) card with a colour edge on its left.
 BoxDecoration softEdgeCard(Color edge, {double radius = 20, Color? tint}) => BoxDecoration(
       borderRadius: BorderRadius.circular(radius),
-      gradient: LinearGradient(colors: [edge, edge, Colors.white, tint ?? Colors.white], stops: const [0, .016, .016, 1]),
+      gradient: LinearGradient(colors: [edge, edge, bgc(Colors.white), bgc(tint ?? Colors.white)], stops: const [0, .016, .016, 1]),
       boxShadow: [BoxShadow(color: edge.withValues(alpha: .14), blurRadius: 18, offset: const Offset(0, 8))],
     );
 
@@ -201,7 +202,7 @@ class SoftRow extends StatelessWidget {
                       width: 40,
                       height: 40,
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(shape: BoxShape.circle, color: Color.lerp(Colors.white, c, .12)),
+                      decoration: BoxDecoration(shape: BoxShape.circle, color: bgc(Color.lerp(Colors.white, c, .12))),
                       child: Text(emoji!, style: const TextStyle(fontSize: 21)),
                     ),
                   ],
@@ -214,9 +215,9 @@ class SoftRow extends StatelessWidget {
                       if (meta.isNotEmpty) ...[
                         if (tags.isNotEmpty) const SizedBox(height: 4),
                         Row(children: [
-                          const Icon(Icons.help_outline_rounded, size: 15, color: softMuted),
+                          Icon(Icons.help_outline_rounded, size: 15, color: fgc(softMuted)),
                           const SizedBox(width: 4),
-                          Flexible(child: Text(meta, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12.5, color: Color(0xFF475569), fontWeight: FontWeight.w700))),
+                          Flexible(child: Text(meta, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: fgc(const Color(0xFF475569)), fontWeight: FontWeight.w700))),
                         ]),
                       ],
                     ]),
@@ -244,10 +245,10 @@ class SubjectCounts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget part(IconData ic, int n, String word) => Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(ic, size: 16, color: softInk),
+          Icon(ic, size: 16, color: fgc(softInk)),
           const SizedBox(width: 4),
-          Text('$n', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: Color(0xFF4C1D95))),
-          Text(' $word${n == 1 ? '' : 's'}', style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: Color(0xFF334155))),
+          Text('$n', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: fgc(const Color(0xFF4C1D95)))),
+          Text(' $word${n == 1 ? '' : 's'}', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: fgc(const Color(0xFF334155)))),
         ]);
     return FittedBox(
       fit: BoxFit.scaleDown,
@@ -299,7 +300,7 @@ class SubjectCard extends StatelessWidget {
                   width: 60,
                   height: 60,
                   alignment: Alignment.center,
-                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18), boxShadow: [BoxShadow(color: t.$1.withValues(alpha: .16), blurRadius: 10, offset: const Offset(0, 4))]),
+                  decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(18), boxShadow: [BoxShadow(color: t.$1.withValues(alpha: .16), blurRadius: 10, offset: const Offset(0, 4))]),
                   child: Icon3D(icon3d, size: 44),
                 ),
                 const SizedBox(width: 14),
@@ -317,7 +318,7 @@ class SubjectCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: const LinearGradient(colors: [Color(0xFF8B5CF6), Color(0xFF5B21B6)], begin: Alignment.topCenter, end: Alignment.bottomCenter),
-                    border: Border.all(color: Colors.white, width: 2),
+                    border: Border.all(color: lnc(Colors.white), width: 2),
                     boxShadow: const [BoxShadow(color: Color(0x405B21B6), blurRadius: 8, offset: Offset(0, 3))],
                   ),
                   child: const Icon(Icons.chevron_right_rounded, color: Colors.white, size: 22),
@@ -364,8 +365,8 @@ class TestRow extends StatelessWidget {
           return Container(
             height: 38,
             alignment: Alignment.center,
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(999), border: Border.all(color: _blue2, width: 2)),
-            child: FittedBox(fit: BoxFit.scaleDown, child: Row(mainAxisSize: MainAxisSize.min, children: [const Icon(Icons.replay_rounded, size: 16, color: _blue2), const SizedBox(width: 3), Text('Re-attempt', style: ts.copyWith(color: _blue2))])),
+            decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(999), border: Border.all(color: lnc(_blue2), width: 2)),
+            child: FittedBox(fit: BoxFit.scaleDown, child: Row(mainAxisSize: MainAxisSize.min, children: [Icon(Icons.replay_rounded, size: 16, color: fgc(_blue2)), const SizedBox(width: 3), Text('Re-attempt', style: ts.copyWith(color: _blue2))])),
           );
         case RowState.locked:
           return Container(
@@ -413,7 +414,7 @@ class TestRow extends StatelessWidget {
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(15),
-                      gradient: const LinearGradient(colors: [Color(0xFFF5F3FF), Color(0xFFEDE9FE)], begin: Alignment.topCenter, end: Alignment.bottomCenter),
+                      gradient: LinearGradient(colors: [bgc(const Color(0xFFF5F3FF)), bgc(const Color(0xFFEDE9FE))], begin: Alignment.topCenter, end: Alignment.bottomCenter),
                     ),
                     child: const Icon(Icons.assignment_outlined, color: Color(0xFF7C3AED), size: 26),
                   ),
@@ -422,22 +423,22 @@ class TestRow extends StatelessWidget {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                       if (tags.isNotEmpty) Padding(padding: const EdgeInsets.only(bottom: 3), child: Wrap(spacing: 4, runSpacing: 3, children: tags)),
                       Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: baloo(16.5)),
-                      if (sub.isNotEmpty) Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12.5, color: softMuted, fontWeight: FontWeight.w700)),
+                      if (sub.isNotEmpty) Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: fgc(softMuted), fontWeight: FontWeight.w700)),
                       if (meta.isNotEmpty)
                         Padding(
                           padding: const EdgeInsets.only(top: 4),
                           child: Row(children: [
                             for (var i = 0; i < meta.length; i++) ...[
                               if (i > 0) const Padding(padding: EdgeInsets.symmetric(horizontal: 6), child: Text('|', style: TextStyle(color: Color(0xFFCBD5E1)))),
-                              Icon(meta[i].$1, size: 15, color: softMuted),
+                              Icon(meta[i].$1, size: 15, color: fgc(softMuted)),
                               const SizedBox(width: 3),
-                              Flexible(child: Text(meta[i].$2, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12.5, color: Color(0xFF475569), fontWeight: FontWeight.w700))),
+                              Flexible(child: Text(meta[i].$2, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: fgc(const Color(0xFF475569)), fontWeight: FontWeight.w700))),
                             ],
                           ]),
                         ),
                     ]),
                   ),
-                  const VerticalDivider(width: 16, thickness: 1, color: Color(0xFFE2E8F0)),
+                  VerticalDivider(width: 16, thickness: 1, color: lnc(const Color(0xFFE2E8F0))),
                   SizedBox(
                     width: 108,
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -446,18 +447,18 @@ class TestRow extends StatelessWidget {
                           fit: BoxFit.scaleDown,
                           child: Container(
                             padding: const EdgeInsets.fromLTRB(5, 3, 8, 3),
-                            decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
+                            decoration: BoxDecoration(color: bgc(bg), borderRadius: BorderRadius.circular(999)),
                             child: Row(mainAxisSize: MainAxisSize.min, children: [
-                              Icon(icon, size: 15, color: fg),
+                              Icon(icon, size: 15, color: fgc(fg)),
                               const SizedBox(width: 3),
-                              Text(label, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: fg)),
+                              Text(label, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: fgc(fg))),
                             ]),
                           ),
                         ),
                       ),
                       const SizedBox(height: 7),
                       onAction == null ? button() : GestureDetector(onTap: onAction, child: button()),
-                      if (score != null) Padding(padding: const EdgeInsets.only(top: 4), child: Text('Score $score', textAlign: TextAlign.center, style: const TextStyle(fontSize: 11.5, color: softMuted, fontWeight: FontWeight.w800))),
+                      if (score != null) Padding(padding: const EdgeInsets.only(top: 4), child: Text('Score $score', textAlign: TextAlign.center, style: TextStyle(fontSize: 11.5, color: fgc(softMuted), fontWeight: FontWeight.w800))),
                     ]),
                   ),
                 ]),
@@ -494,7 +495,7 @@ class SoftTabs extends StatelessWidget {
         height: 48,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          color: on ? null : Colors.white,
+          color: bgc(on ? null : Colors.white),
           gradient: on ? LinearGradient(colors: [Color.lerp(accent, Colors.white, .22)!, accent], begin: Alignment.topCenter, end: Alignment.bottomCenter) : null,
           boxShadow: [BoxShadow(color: (on ? accent : const Color(0xFF6366F1)).withValues(alpha: on ? .30 : .10), blurRadius: 12, offset: const Offset(0, 5))],
         ),
@@ -506,9 +507,9 @@ class SoftTabs extends StatelessWidget {
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Icon(items[i].$2, size: 21, color: on ? Colors.white : const Color(0xFF6D28D9)),
+                Icon(items[i].$2, size: 21, color: fgc(on ? Colors.white : const Color(0xFF6D28D9))),
                 const SizedBox(width: 8),
-                Text(items[i].$1, style: baloo(17, color: on ? Colors.white : softInk)),
+                Text(items[i].$1, style: baloo(17, color: fgc(on ? Colors.white : softInk))),
               ]),
             ),
           ),
@@ -573,7 +574,7 @@ class SubjectTiles extends StatelessWidget {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(18),
                         gradient: LinearGradient(colors: on ? const [_blue1, _blue2] : [Colors.white, lk.$3], begin: Alignment.topLeft, end: Alignment.bottomRight),
-                        border: Border.all(color: on ? const Color(0xFF93C5FD) : Colors.white, width: 1.5),
+                        border: Border.all(color: lnc(on ? const Color(0xFF93C5FD) : Colors.white), width: 1.5),
                         boxShadow: [BoxShadow(color: (on ? _blue2 : lk.$2).withValues(alpha: on ? .30 : .12), blurRadius: 12, offset: const Offset(0, 5))],
                       ),
                       child: InkWell(
@@ -582,9 +583,9 @@ class SubjectTiles extends StatelessWidget {
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 4),
                           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                            Icon(lk.$1, size: 28, color: on ? Colors.white : lk.$2),
+                            Icon(lk.$1, size: 28, color: fgc(on ? Colors.white : lk.$2)),
                             const SizedBox(height: 4),
-                            FittedBox(fit: BoxFit.scaleDown, child: Text(_short(it.$2), maxLines: 1, style: baloo(14.5, color: on ? Colors.white : softInk))),
+                            FittedBox(fit: BoxFit.scaleDown, child: Text(_short(it.$2), maxLines: 1, style: baloo(14.5, color: fgc(on ? Colors.white : softInk)))),
                           ]),
                         ),
                       ),

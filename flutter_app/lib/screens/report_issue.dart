@@ -8,6 +8,7 @@ import 'dart:io' show Platform;
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../ui/dark.dart';
 
 import '../data.dart';
 import '../profile.dart' show appVersion;
@@ -121,12 +122,12 @@ class _ReportIssuePageState extends State<ReportIssuePage> {
     await showDialog<void>(
       context: context,
       builder: (c) => AlertDialog(
-        backgroundColor: Colors.white,
+        backgroundColor: bgc(Colors.white),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text('Thank you! 🙏', style: baloo(22)),
         content: Text(
           email.isEmpty ? 'We got your report and will look into it soon.' : 'We got your report. We will email you at $email once it is fixed.',
-          style: const TextStyle(fontSize: 15, height: 1.35, color: softInk),
+          style: TextStyle(fontSize: 15, height: 1.35, color: fgc(softInk)),
         ),
         actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('OK'))],
       ),
@@ -139,10 +140,10 @@ class _ReportIssuePageState extends State<ReportIssuePage> {
     InputDecoration box(String hint) => InputDecoration(
           hintText: hint,
           filled: true,
-          fillColor: const Color(0xFFF8FAFC),
+          fillColor: bgc(const Color(0xFFF8FAFC)),
           contentPadding: const EdgeInsets.all(12),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
-          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: lnc(const Color(0xFFE2E8F0)))),
+          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: lnc(const Color(0xFFE2E8F0)))),
         );
     return DashPage(exam: exam, title: 'Report an issue', children: [
       PCard(title: 'What is the problem about?', children: [
@@ -153,9 +154,9 @@ class _ReportIssuePageState extends State<ReportIssuePage> {
               selected: _kind == k.$1,
               onSelected: _sending ? null : (_) => setState(() => _kind = k.$1),
               selectedColor: Color.lerp(Colors.white, exam.c1, .2),
-              backgroundColor: Colors.white,
-              labelStyle: TextStyle(fontWeight: FontWeight.w700, color: _kind == k.$1 ? exam.ink : softInk, fontSize: 13.5),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: BorderSide(color: _kind == k.$1 ? exam.c1 : const Color(0xFFE2E8F0))),
+              backgroundColor: bgc(Colors.white),
+              labelStyle: TextStyle(fontWeight: FontWeight.w700, color: fgc(_kind == k.$1 ? exam.ink : softInk), fontSize: 13.5),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: BorderSide(color: lnc(_kind == k.$1 ? exam.c1 : const Color(0xFFE2E8F0)))),
               showCheckmark: false,
             ),
         ]),
@@ -163,18 +164,18 @@ class _ReportIssuePageState extends State<ReportIssuePage> {
       PCard(title: 'Tell us what happened', sub: 'Which screen or test, what you tapped and what went wrong.', children: [
         TextField(controller: _text, minLines: 4, maxLines: 8, maxLength: 800, enabled: !_sending, decoration: box('Example: CGL Mock 12 does not open after I tap Start.')),
         const SizedBox(height: 6),
-        const Text('Email for our reply', style: TextStyle(fontWeight: FontWeight.w800, color: softInk)),
+        Text('Email for our reply', style: TextStyle(fontWeight: FontWeight.w800, color: fgc(softInk))),
         const SizedBox(height: 6),
         TextField(controller: _email, enabled: !_sending, keyboardType: TextInputType.emailAddress, decoration: box('you@gmail.com')),
         if (_err.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 10), child: Text(_err, style: const TextStyle(color: Color(0xFFDC2626), fontWeight: FontWeight.w700))),
         const SizedBox(height: 12),
         FilledButton(
           onPressed: _sending ? null : _send,
-          style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size.fromHeight(50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+          style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
           child: Text(_sending ? 'Sending…' : 'Send report', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
         ),
         const SizedBox(height: 6),
-        Text('App version $appVersion and your Android version are sent with the report.', textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: softMuted)),
+        Text('App version $appVersion and your Android version are sent with the report.', textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: fgc(softMuted))),
       ]),
     ]);
   }

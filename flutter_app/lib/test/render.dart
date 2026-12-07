@@ -2,6 +2,7 @@
 // formatQText / renderContent: [IMG]…[/IMG] figures, [BR] line breaks, **bold**,
 // *italic*, pipe tables, and LaTeX between \( \) or \[ \].
 import 'package:flutter/material.dart';
+import '../ui/dark.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 
@@ -180,7 +181,7 @@ class SolutionBody extends StatelessWidget {
         margin: const EdgeInsets.only(top: 2, bottom: 8),
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: const Color(0xFFFFFBEB),
+          color: bgc(const Color(0xFFFFFBEB)),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: const Color(0xFFFCD34D)),
         ),
@@ -188,12 +189,12 @@ class SolutionBody extends StatelessWidget {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: const BoxDecoration(gradient: LinearGradient(colors: [Color(0xFFFDE68A), Color(0xFFFEF3C7)])),
+            decoration: BoxDecoration(gradient: LinearGradient(colors: [bgc(const Color(0xFFFDE68A)), bgc(const Color(0xFFFEF3C7))])),
             child: Row(children: [
-              const Icon(Icons.bolt, size: 16, color: amber),
+              Icon(Icons.bolt, size: 16, color: fgc(amber)),
               const SizedBox(width: 5),
               Text((m[1] ?? 'Short trick').trim().toUpperCase(),
-                  style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: amber, letterSpacing: 0.7)),
+                  style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: fgc(amber), letterSpacing: 0.7)),
             ]),
           ),
           Padding(
@@ -202,7 +203,7 @@ class SolutionBody extends StatelessWidget {
               for (var i = 0; i < rows.length; i++)
                 Container(
                   padding: const EdgeInsets.symmetric(vertical: 5),
-                  decoration: i == 0 ? null : const BoxDecoration(border: Border(top: BorderSide(color: Color(0xFFFDE68A)))),
+                  decoration: i == 0 ? null : BoxDecoration(border: Border(top: BorderSide(color: lnc(const Color(0xFFFDE68A))))),
                   child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Container(
                       width: 20,
@@ -239,9 +240,9 @@ class Rich extends StatelessWidget {
   Widget build(BuildContext context) {
     return HtmlWidget(
       html,
-      textStyle: TextStyle(fontSize: size, color: color, height: 1.45, fontWeight: weight),
+      textStyle: TextStyle(fontSize: size, color: fgc(color), height: 1.45, fontWeight: weight),
       customStylesBuilder: (e) {
-        if (e.localName == 'th') return {'background-color': '#F1F5F9', 'font-weight': 'bold'};
+        if (e.localName == 'th') return {'background-color': AppTheme.dark ? '#232A40' : '#F1F5F9', 'font-weight': 'bold'};
         if (e.localName == 'table') return {'border-collapse': 'collapse'};
         return null;
       },
@@ -251,8 +252,8 @@ class Rich extends StatelessWidget {
           final w = Math.tex(
             e.text,
             mathStyle: display ? MathStyle.display : MathStyle.text,
-            textStyle: TextStyle(fontSize: size, color: color),
-            onErrorFallback: (err) => Text(e.text, style: TextStyle(fontSize: size, color: color)),
+            textStyle: TextStyle(fontSize: size, color: fgc(color)),
+            onErrorFallback: (err) => Text(e.text, style: TextStyle(fontSize: size, color: fgc(color))),
           );
           // TSSC-FITMATH-V1: a wide formula shrinks to fit the screen width instead of running off
           // the right edge (website: fitMath).
@@ -312,7 +313,7 @@ class _FigureViewer extends StatelessWidget {
                 maxScale: 6,
                 child: Center(
                   child: Container(
-                    color: Colors.white,
+                    color: bgc(Colors.white),
                     child: Image.network(src, fit: BoxFit.contain, width: double.infinity),
                   ),
                 ),
@@ -322,16 +323,16 @@ class _FigureViewer extends StatelessWidget {
               top: 8,
               right: 8,
               child: IconButton.filled(
-                style: IconButton.styleFrom(backgroundColor: Colors.white24),
+                style: IconButton.styleFrom(backgroundColor: bgc(Colors.white24)),
                 onPressed: () => Navigator.of(context).pop(),
                 icon: const Icon(Icons.close, color: Colors.white),
               ),
             ),
-            const Positioned(
+            Positioned(
               bottom: 12,
               left: 0,
               right: 0,
-              child: Text('Pinch to zoom', textAlign: TextAlign.center, style: TextStyle(color: Colors.white70, fontSize: 12)),
+              child: Text('Pinch to zoom', textAlign: TextAlign.center, style: TextStyle(color: fgc(Colors.white70), fontSize: 12)),
             ),
           ]),
         ),
@@ -344,11 +345,11 @@ class _FigureState extends State<Figure> {
   Widget _loader() => Container(
         height: 90,
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: const Color(0xFFF8FAFC), borderRadius: BorderRadius.circular(10)),
-        child: const Row(mainAxisSize: MainAxisSize.min, children: [
+        decoration: BoxDecoration(color: bgc(const Color(0xFFF8FAFC)), borderRadius: BorderRadius.circular(10)),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
           SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.5)),
           SizedBox(width: 10),
-          Text('Loading figure…', style: TextStyle(color: Color(0xFF64748B), fontSize: 13)),
+          Text('Loading figure…', style: TextStyle(color: fgc(const Color(0xFF64748B)), fontSize: 13)),
         ]),
       );
 
@@ -374,8 +375,8 @@ class _FigureState extends State<Figure> {
         child: Container(
           height: 64,
           alignment: Alignment.center,
-          decoration: BoxDecoration(color: const Color(0xFFF1F5F9), borderRadius: BorderRadius.circular(10)),
-          child: const Text('Figure could not load · Tap to retry', style: TextStyle(color: Color(0xFF475569), fontSize: 13)),
+          decoration: BoxDecoration(color: bgc(const Color(0xFFF1F5F9)), borderRadius: BorderRadius.circular(10)),
+          child: Text('Figure could not load · Tap to retry', style: TextStyle(color: fgc(const Color(0xFF475569)), fontSize: 13)),
         ),
       ),
     );
@@ -386,7 +387,10 @@ class _FigureState extends State<Figure> {
         child: Stack(alignment: Alignment.center, children: [
           GestureDetector(
             onTap: widget.tapZoom ? () { if (ok) openFigure(context, widget.url); } : null,
-            child: img,
+            // TSSC-DARK-V1: figures are drawn for a white page, so in dark mode they sit on a white card
+            child: AppTheme.dark
+                ? Container(padding: const EdgeInsets.all(6), decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(10)), child: img)
+                : img,
           ),
           Positioned(
             right: 0,
@@ -395,8 +399,8 @@ class _FigureState extends State<Figure> {
               onTap: () => openFigure(context, widget.url),
               child: Container(
                 padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(color: const Color(0xCCFFFFFF), borderRadius: BorderRadius.circular(8), border: Border.all(color: const Color(0xFFE2E8F0))),
-                child: const Icon(Icons.zoom_out_map, size: 16, color: Color(0xFF475569)),
+                decoration: BoxDecoration(color: const Color(0xCCFFFFFF), borderRadius: BorderRadius.circular(8), border: Border.all(color: lnc(const Color(0xFFE2E8F0)))),
+                child: Icon(Icons.zoom_out_map, size: 16, color: fgc(const Color(0xFF475569))),
               ),
             ),
           ),

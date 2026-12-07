@@ -2,6 +2,7 @@
 // "Practice as mock" and the result of that practice. The data rules are in lib/revision.dart.
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../ui/dark.dart';
 
 import '../data.dart';
 import '../revision.dart';
@@ -126,7 +127,7 @@ class _RevisionPageState extends State<RevisionPage> {
   void _pickChapter(List<String> chapters, Map<String, int> count) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: bgc(Colors.white),
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (c) => SafeArea(
@@ -137,8 +138,8 @@ class _RevisionPageState extends State<RevisionPage> {
             for (final ch in ['', ...chapters])
               ListTile(
                 dense: true,
-                title: Text(ch.isEmpty ? 'All chapters' : ch, style: TextStyle(fontWeight: FontWeight.w800, color: ch == _chap ? widget.exam.c1 : softInk)),
-                trailing: Text(ch.isEmpty ? '' : '${count[ch]}', style: const TextStyle(fontWeight: FontWeight.w700, color: softMuted)),
+                title: Text(ch.isEmpty ? 'All chapters' : ch, style: TextStyle(fontWeight: FontWeight.w800, color: fgc(ch == _chap ? widget.exam.c1 : softInk))),
+                trailing: Text(ch.isEmpty ? '' : '${count[ch]}', style: TextStyle(fontWeight: FontWeight.w700, color: fgc(softMuted))),
                 onTap: () {
                   Navigator.pop(c);
                   setState(() {
@@ -192,7 +193,7 @@ class _RevisionPageState extends State<RevisionPage> {
 
       Widget tab(String k, int n) => Expanded(
             child: Material(
-              color: _tab == k ? exam.c1 : Colors.transparent,
+              color: bgc(_tab == k ? exam.c1 : Colors.transparent),
               borderRadius: BorderRadius.circular(12),
               child: InkWell(
                 borderRadius: BorderRadius.circular(12),
@@ -203,8 +204,8 @@ class _RevisionPageState extends State<RevisionPage> {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 7),
                   child: Column(children: [
-                    Text('$n', style: baloo(18, color: _tab == k ? Colors.white : softInk)),
-                    Text(_tabName[k]!, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: _tab == k ? Colors.white : softMuted)),
+                    Text('$n', style: baloo(18, color: fgc(_tab == k ? Colors.white : softInk))),
+                    Text(_tabName[k]!, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: fgc(_tab == k ? Colors.white : softMuted))),
                   ]),
                 ),
               ),
@@ -230,15 +231,15 @@ class _RevisionPageState extends State<RevisionPage> {
                   child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(t, maxLines: 3, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14.5, height: 1.35, fontWeight: FontWeight.w600, color: softInk)),
+                        Text(t, maxLines: 3, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14.5, height: 1.35, fontWeight: FontWeight.w600, color: fgc(softInk))),
                         const SizedBox(height: 4),
-                        Text('${i.chapter.isEmpty ? i.subject : i.chapter} · ${i.test} · Q${i.q}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, color: softMuted, fontWeight: FontWeight.w600)),
+                        Text('${i.chapter.isEmpty ? i.subject : i.chapter} · ${i.test} · Q${i.q}', maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: fgc(softMuted), fontWeight: FontWeight.w600)),
                       ]),
                     ),
                     IconButton(
                       tooltip: saved ? 'Remove from Saved' : 'Save this question',
                       onPressed: () => _toggle(i),
-                      icon: Icon(saved ? Icons.bookmark : Icons.bookmark_border, color: saved ? exam.c1 : softMuted),
+                      icon: Icon(saved ? Icons.bookmark : Icons.bookmark_border, color: fgc(saved ? exam.c1 : softMuted)),
                     ),
                   ]),
                 ),
@@ -288,8 +289,8 @@ class _RevisionPageState extends State<RevisionPage> {
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(14, 11, 10, 11),
                       child: Row(children: [
-                        Expanded(child: Text(_chap.isEmpty ? 'All ${_subj.isEmpty ? '' : '$_subj '}chapters' : _chap, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800, color: softInk))),
-                        Icon(Icons.expand_more_rounded, color: exam.c1),
+                        Expanded(child: Text(_chap.isEmpty ? 'All ${_subj.isEmpty ? '' : '$_subj '}chapters' : _chap, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800, color: fgc(softInk)))),
+                        Icon(Icons.expand_more_rounded, color: fgc(exam.c1)),
                       ]),
                     ),
                   ),
@@ -306,7 +307,7 @@ class _RevisionPageState extends State<RevisionPage> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(10, 36, 10, 0),
                   child: Column(children: [
-                    Icon(_tab == 's' ? Icons.bookmark_border : Icons.task_alt, size: 52, color: exam.c1),
+                    Icon(_tab == 's' ? Icons.bookmark_border : Icons.task_alt, size: 52, color: fgc(exam.c1)),
                     const SizedBox(height: 10),
                     Text(_tab == 's' ? 'No saved questions yet' : 'Nothing to revise here', textAlign: TextAlign.center, style: baloo(20)),
                     const SizedBox(height: 6),
@@ -315,14 +316,14 @@ class _RevisionPageState extends State<RevisionPage> {
                           ? 'Open the solutions of any mock or previous-year paper and tap Save on a question. It will be kept here.'
                           : 'Questions you get wrong or skip in mocks and previous-year papers are listed here by themselves.',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 14.5, color: softMuted, fontWeight: FontWeight.w600),
+                      style: TextStyle(fontSize: 14.5, color: fgc(softMuted), fontWeight: FontWeight.w600),
                     ),
                   ]),
                 ),
               for (final i in rows) row(i),
               if (list.length > rows.length)
-                Center(child: TextButton(onPressed: () => setState(() => _show += 10), child: Text('Show more (${list.length - rows.length} left)', style: TextStyle(fontWeight: FontWeight.w800, color: exam.c1)))),
-              if (rows.isNotEmpty) const Padding(padding: EdgeInsets.only(top: 4), child: Text('Tap a question to open its solution', textAlign: TextAlign.center, style: TextStyle(fontSize: 12.5, color: softMuted, fontWeight: FontWeight.w600))),
+                Center(child: TextButton(onPressed: () => setState(() => _show += 10), child: Text('Show more (${list.length - rows.length} left)', style: TextStyle(fontWeight: FontWeight.w800, color: fgc(exam.c1))))),
+              if (rows.isNotEmpty) Padding(padding: EdgeInsets.only(top: 4), child: Text('Tap a question to open its solution', textAlign: TextAlign.center, style: TextStyle(fontSize: 12.5, color: fgc(softMuted), fontWeight: FontWeight.w600))),
             ]),
           ),
         ),
@@ -333,7 +334,7 @@ class _RevisionPageState extends State<RevisionPage> {
               padding: const EdgeInsets.fromLTRB(14, 4, 14, 12),
               child: FilledButton.icon(
                 onPressed: () => _practice(d),
-                style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size.fromHeight(54), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
+                style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(54), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
                 icon: const Icon(Icons.timer_outlined),
                 label: Text('Practice as a mock', style: baloo(17, color: Colors.white)),
               ),
@@ -455,16 +456,16 @@ class _RevSetupPageState extends State<RevSetupPage> {
           child: Padding(
             padding: const EdgeInsets.only(right: 8),
             child: Material(
-              color: on ? exam.c1 : Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: BorderSide(color: on ? exam.c1 : const Color(0xFFC7D2FE))),
+              color: bgc(on ? exam.c1 : Colors.white),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: BorderSide(color: lnc(on ? exam.c1 : const Color(0xFFC7D2FE)))),
               child: InkWell(
                 borderRadius: BorderRadius.circular(12),
                 onTap: tap,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 4),
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
-                    Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: on ? Colors.white : softInk)),
-                    if (sub.isNotEmpty) Text(sub, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: on ? Colors.white : softMuted)),
+                    Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: fgc(on ? Colors.white : softInk))),
+                    if (sub.isNotEmpty) Text(sub, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: fgc(on ? Colors.white : softMuted))),
                   ]),
                 ),
               ),
@@ -492,8 +493,8 @@ class _RevSetupPageState extends State<RevSetupPage> {
                       activeColor: exam.c1,
                       value: _from.contains(t),
                       onChanged: _of(t).isEmpty ? null : (v) => setState(() => v == true ? _from.add(t) : _from.remove(t)),
-                      title: Text(_tabName[t]!, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: softInk)),
-                      secondary: Text('${_of(t).length} question${_of(t).length == 1 ? '' : 's'}', style: const TextStyle(fontSize: 13.5, color: softMuted, fontWeight: FontWeight.w600)),
+                      title: Text(_tabName[t]!, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: fgc(softInk))),
+                      secondary: Text('${_of(t).length} question${_of(t).length == 1 ? '' : 's'}', style: TextStyle(fontSize: 13.5, color: fgc(softMuted), fontWeight: FontWeight.w600)),
                     ),
                 ]),
                 card('Number of questions', [
@@ -503,7 +504,7 @@ class _RevSetupPageState extends State<RevSetupPage> {
                     pick('All ${pool.length}', '', _count == 0 || _count >= pool.length, () => setState(() => _count = 0)),
                   ]),
                   const SizedBox(height: 6),
-                  const Text('Questions are mixed from the lists you ticked, oldest mistakes first.', style: TextStyle(fontSize: 12.5, color: softMuted, fontWeight: FontWeight.w600)),
+                  Text('Questions are mixed from the lists you ticked, oldest mistakes first.', style: TextStyle(fontSize: 12.5, color: fgc(softMuted), fontWeight: FontWeight.w600)),
                 ]),
                 card('Timer', [
                   Row(children: [
@@ -512,13 +513,13 @@ class _RevSetupPageState extends State<RevSetupPage> {
                     pick('No timer', 'Open', _timer == 'none', () => setState(() => _timer = 'none')),
                   ]),
                   const SizedBox(height: 6),
-                  const Text('Exam pace gives each question the time it gets in the real exam.', style: TextStyle(fontSize: 12.5, color: softMuted, fontWeight: FontWeight.w600)),
+                  Text('Exam pace gives each question the time it gets in the real exam.', style: TextStyle(fontSize: 12.5, color: fgc(softMuted), fontWeight: FontWeight.w600)),
                 ]),
                 Container(
                   padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-                  decoration: BoxDecoration(color: const Color(0xFFFEF3C7), borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFD97706))),
+                  decoration: BoxDecoration(color: bgc(const Color(0xFFFEF3C7)), borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFD97706))),
                   child: Text('Marking as in the exam: ${rules.markingLine()}. This practice does not change your rank or dashboard scores.',
-                      style: const TextStyle(fontSize: 13.5, height: 1.4, color: Color(0xFF78350F), fontWeight: FontWeight.w700)),
+                      style: TextStyle(fontSize: 13.5, height: 1.4, color: fgc(const Color(0xFF78350F)), fontWeight: FontWeight.w700)),
                 ),
               ]),
             ),
@@ -528,7 +529,7 @@ class _RevSetupPageState extends State<RevSetupPage> {
                 padding: const EdgeInsets.fromLTRB(14, 4, 14, 12),
                 child: FilledButton(
                   onPressed: take.isEmpty ? null : () => _start(take, pool.length),
-                  style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size.fromHeight(54), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
+                  style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(54), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
                   child: Text(take.isEmpty ? 'Tick at least one list' : 'Start · ${take.length} question${take.length == 1 ? '' : 's'}${_timer == 'none' ? '' : ' · ${_mins(_secs(take))}'}', style: baloo(17, color: Colors.white)),
                 ),
               ),
@@ -593,18 +594,18 @@ class _RevResultScreenState extends State<RevResultScreen> {
           child: Container(
             margin: const EdgeInsets.only(right: 8),
             padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
-            decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(12)),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(v, style: baloo(20, color: fg)), Text(l, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: fg))]),
+            decoration: BoxDecoration(color: bgc(bg), borderRadius: BorderRadius.circular(12)),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(v, style: baloo(20, color: fgc(fg))), Text(l, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: fgc(fg)))]),
           ),
         );
 
     Widget line(IconData icon, Color c, String bold, String rest) => Padding(
           padding: const EdgeInsets.only(top: 10),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Icon(icon, size: 22, color: c),
+            Icon(icon, size: 22, color: fgc(c)),
             const SizedBox(width: 10),
             Expanded(
-              child: Text.rich(TextSpan(children: [TextSpan(text: '$bold ', style: const TextStyle(fontWeight: FontWeight.w800)), TextSpan(text: rest)]), style: const TextStyle(fontSize: 14.5, height: 1.4, color: softInk)),
+              child: Text.rich(TextSpan(children: [TextSpan(text: '$bold ', style: const TextStyle(fontWeight: FontWeight.w800)), TextSpan(text: rest)]), style: TextStyle(fontSize: 14.5, height: 1.4, color: fgc(softInk))),
             ),
           ]),
         );
@@ -625,11 +626,11 @@ class _RevResultScreenState extends State<RevResultScreen> {
                   decoration: softCard(radius: 20),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                     Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                      Text(_n(r.marks), style: baloo(44, color: exam.c1, height: 1)),
+                      Text(_n(r.marks), style: baloo(44, color: fgc(exam.c1), height: 1)),
                       const SizedBox(width: 8),
-                      Padding(padding: const EdgeInsets.only(bottom: 4), child: Text('out of ${_n(r.maxMarks)}', style: const TextStyle(fontSize: 16, color: softMuted, fontWeight: FontWeight.w700))),
+                      Padding(padding: const EdgeInsets.only(bottom: 4), child: Text('out of ${_n(r.maxMarks)}', style: TextStyle(fontSize: 16, color: fgc(softMuted), fontWeight: FontWeight.w700))),
                       const Spacer(),
-                      Padding(padding: const EdgeInsets.only(bottom: 4), child: Text(total > 0 ? '${t(used)} of ${total ~/ 60} m' : t(used), style: const TextStyle(fontSize: 13.5, color: softMuted, fontWeight: FontWeight.w700))),
+                      Padding(padding: const EdgeInsets.only(bottom: 4), child: Text(total > 0 ? '${t(used)} of ${total ~/ 60} m' : t(used), style: TextStyle(fontSize: 13.5, color: fgc(softMuted), fontWeight: FontWeight.w700))),
                     ]),
                     const SizedBox(height: 12),
                     Row(children: [
@@ -649,7 +650,7 @@ class _RevResultScreenState extends State<RevResultScreen> {
                       Padding(
                         padding: const EdgeInsets.only(top: 10),
                         child: Row(children: [
-                          const Expanded(child: Text('Your lists could not be updated. Check your internet.', style: TextStyle(fontSize: 14, color: Color(0xFFB91C1C), fontWeight: FontWeight.w700))),
+                          Expanded(child: Text('Your lists could not be updated. Check your internet.', style: TextStyle(fontSize: 14, color: fgc(const Color(0xFFB91C1C)), fontWeight: FontWeight.w700))),
                           TextButton(onPressed: _write, child: const Text('Try again')),
                         ]),
                       )
@@ -668,7 +669,7 @@ class _RevResultScreenState extends State<RevResultScreen> {
                   child: Row(children: [
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        const Text('Left to revise', style: TextStyle(fontSize: 12.5, color: softMuted, fontWeight: FontWeight.w700)),
+                        Text('Left to revise', style: TextStyle(fontSize: 12.5, color: fgc(softMuted), fontWeight: FontWeight.w700)),
                         Text('$leftAll of $pool', style: baloo(20)),
                       ]),
                     ),
@@ -676,7 +677,7 @@ class _RevResultScreenState extends State<RevResultScreen> {
                       flex: 2,
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(999),
-                        child: LinearProgressIndicator(value: pool == 0 ? 0 : (pool - leftAll) / pool, minHeight: 10, backgroundColor: const Color(0xFFE0E7FF), color: exam.c1),
+                        child: LinearProgressIndicator(value: pool == 0 ? 0 : (pool - leftAll) / pool, minHeight: 10, backgroundColor: bgc(const Color(0xFFE0E7FF)), color: exam.c1),
                       ),
                     ),
                   ]),
@@ -690,7 +691,7 @@ class _RevResultScreenState extends State<RevResultScreen> {
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                   FilledButton(
                     onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => SolutionsScreen(exam: exam, paper: p, progress: pr))),
-                    style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size.fromHeight(52), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
+                    style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(52), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
                     child: Text('View solutions', style: baloo(17, color: Colors.white)),
                   ),
                   const SizedBox(height: 8),
@@ -702,8 +703,8 @@ class _RevResultScreenState extends State<RevResultScreen> {
                             _retryKeys = List.of(_left);
                             Navigator.of(context).pop();
                           },
-                          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48), side: BorderSide(color: exam.c1, width: 1.5), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
-                          child: Text('Retry the ${_left.length} left', style: TextStyle(fontWeight: FontWeight.w800, color: exam.c1)),
+                          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48), side: BorderSide(color: lnc(exam.c1), width: 1.5), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+                          child: Text('Retry the ${_left.length} left', style: TextStyle(fontWeight: FontWeight.w800, color: fgc(exam.c1))),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -711,8 +712,8 @@ class _RevResultScreenState extends State<RevResultScreen> {
                     Expanded(
                       child: OutlinedButton(
                         onPressed: () => Navigator.of(context).pop(),
-                        style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48), side: BorderSide(color: exam.c1, width: 1.5), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
-                        child: Text('My Revision', style: TextStyle(fontWeight: FontWeight.w800, color: exam.c1)),
+                        style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48), side: BorderSide(color: lnc(exam.c1), width: 1.5), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+                        child: Text('My Revision', style: TextStyle(fontWeight: FontWeight.w800, color: fgc(exam.c1))),
                       ),
                     ),
                   ]),

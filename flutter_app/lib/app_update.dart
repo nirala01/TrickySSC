@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'ui/dark.dart';
 import 'package:in_app_update/in_app_update.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -103,30 +104,30 @@ Future<void> showUpdatePopup(BuildContext context) async {
   await showDialog<void>(
     context: context,
     builder: (c) => Dialog(
-      backgroundColor: Colors.white,
+      backgroundColor: bgc(Colors.white),
       insetPadding: const EdgeInsets.symmetric(horizontal: 22, vertical: 24),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(18, 8, 18, 14),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Align(alignment: Alignment.centerRight, child: IconButton(onPressed: () => Navigator.pop(c), icon: const Icon(Icons.close, color: Color(0xFF64748B)))),
+          Align(alignment: Alignment.centerRight, child: IconButton(onPressed: () => Navigator.pop(c), icon: Icon(Icons.close, color: fgc(const Color(0xFF64748B))))),
           Center(
             child: Container(
               width: 72,
               height: 72,
               alignment: Alignment.center,
-              decoration: BoxDecoration(color: const Color(0xFFDCFCE7), borderRadius: BorderRadius.circular(22)),
-              child: const Icon(Icons.system_update_rounded, size: 40, color: Color(0xFF16A34A)),
+              decoration: BoxDecoration(color: bgc(const Color(0xFFDCFCE7)), borderRadius: BorderRadius.circular(22)),
+              child: Icon(Icons.system_update_rounded, size: 40, color: fgc(const Color(0xFF16A34A))),
             ),
           ),
           const SizedBox(height: 12),
-          const Text('New version available', textAlign: TextAlign.center, style: TextStyle(fontSize: 23, fontWeight: FontWeight.w900, color: Color(0xFF1E1B4B))),
+          Text('New version available', textAlign: TextAlign.center, style: TextStyle(fontSize: 23, fontWeight: FontWeight.w900, color: fgc(const Color(0xFF1E1B4B)))),
           const SizedBox(height: 4),
           Text(v > 0 ? 'Version 2.0.$v · you have $appVersion' : 'You have $appVersion',
-              textAlign: TextAlign.center, style: const TextStyle(fontSize: 13.5, color: Color(0xFF64748B), fontWeight: FontWeight.w700)),
+              textAlign: TextAlign.center, style: TextStyle(fontSize: 13.5, color: fgc(const Color(0xFF64748B)), fontWeight: FontWeight.w700)),
           const SizedBox(height: 12),
-          const Text('Update now to get the latest features and fixes. It takes less than a minute and your tests, scores and pass stay as they are.',
-              textAlign: TextAlign.center, style: TextStyle(fontSize: 14.5, height: 1.4, color: Color(0xFF334155), fontWeight: FontWeight.w600)),
+          Text('Update now to get the latest features and fixes. It takes less than a minute and your tests, scores and pass stay as they are.',
+              textAlign: TextAlign.center, style: TextStyle(fontSize: 14.5, height: 1.4, color: fgc(const Color(0xFF334155)), fontWeight: FontWeight.w600)),
           const SizedBox(height: 16),
           FilledButton(
             onPressed: () {
@@ -137,7 +138,7 @@ Future<void> showUpdatePopup(BuildContext context) async {
             child: const Text('Update now', style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w900)),
           ),
           const SizedBox(height: 4),
-          TextButton(onPressed: () => Navigator.pop(c), child: const Text('Later', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF64748B)))),
+          TextButton(onPressed: () => Navigator.pop(c), child: Text('Later', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: fgc(const Color(0xFF64748B))))),
         ]),
       ),
     ),
@@ -158,7 +159,7 @@ class UpdateStrip extends StatelessWidget {
             : Padding(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Material(
-                  color: const Color(0xFFDCFCE7),
+                  color: bgc(const Color(0xFFDCFCE7)),
                   borderRadius: BorderRadius.circular(14),
                   child: InkWell(
                     borderRadius: BorderRadius.circular(14),
@@ -166,10 +167,10 @@ class UpdateStrip extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
                       child: Row(children: [
-                        const Icon(Icons.system_update_rounded, color: Color(0xFF15803D), size: 22),
+                        Icon(Icons.system_update_rounded, color: fgc(const Color(0xFF15803D)), size: 22),
                         const SizedBox(width: 10),
-                        const Expanded(
-                          child: Text('New version available', style: TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF14532D), fontSize: 14.5)),
+                        Expanded(
+                          child: Text('New version available', style: TextStyle(fontWeight: FontWeight.w800, color: fgc(const Color(0xFF14532D)), fontSize: 14.5)),
                         ),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),

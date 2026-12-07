@@ -3,6 +3,7 @@
 // using the same seed so the app and the website show the same numbers.
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import '../ui/dark.dart';
 
 import 'engine.dart';
 
@@ -295,37 +296,37 @@ class CompareStrip extends StatelessWidget {
             Expanded(
               child: Container(
                 height: k ? 7 : 10,
-                decoration: BoxDecoration(color: const Color(0xFFF1F5F9), borderRadius: BorderRadius.circular(6)),
+                decoration: BoxDecoration(color: bgc(const Color(0xFFF1F5F9)), borderRadius: BorderRadius.circular(6)),
                 alignment: Alignment.centerLeft,
                 child: FractionallySizedBox(
                   widthFactor: t > 0 ? (t / mx).clamp(0.04, 1.0) : 0,
-                  child: Container(decoration: BoxDecoration(color: _c[res], borderRadius: BorderRadius.circular(6))),
+                  child: Container(decoration: BoxDecoration(color: bgc(_c[res]), borderRadius: BorderRadius.circular(6))),
                 ),
               ),
             ),
-            SizedBox(width: k ? 52 : 58, child: Text(fmtT(t), textAlign: TextAlign.right, style: TextStyle(fontSize: k ? 11.5 : 12.5, color: const Color(0xFF475569)))),
+            SizedBox(width: k ? 52 : 58, child: Text(fmtT(t), textAlign: TextAlign.right, style: TextStyle(fontSize: k ? 11.5 : 12.5, color: fgc(const Color(0xFF475569))))),
             SizedBox(
               width: k ? 18 : 22,
-              child: mark == null ? null : Text(_ic[mark]!, textAlign: TextAlign.right, style: TextStyle(fontSize: k ? 12.5 : null, fontWeight: FontWeight.w900, color: mark == 'skip' ? const Color(0xFF94A3B8) : _c[mark])),
+              child: mark == null ? null : Text(_ic[mark]!, textAlign: TextAlign.right, style: TextStyle(fontSize: k ? 12.5 : null, fontWeight: FontWeight.w900, color: fgc(mark == 'skip' ? const Color(0xFF94A3B8) : _c[mark]))),
             ),
           ]),
         );
     return Container(
       margin: EdgeInsets.only(top: k ? 6 : 8, bottom: 2),
       padding: k ? const EdgeInsets.fromLTRB(9, 5, 9, 5) : const EdgeInsets.fromLTRB(10, 8, 10, 8),
-      decoration: BoxDecoration(color: k ? const Color(0xFFFFFBEB) : const Color(0xFFF8FAFC), borderRadius: BorderRadius.circular(12), border: Border.all(color: k ? const Color(0xFFFDE68A) : const Color(0xFFE2E8F0))),
+      decoration: BoxDecoration(color: bgc(k ? const Color(0xFFFFFBEB) : const Color(0xFFF8FAFC)), borderRadius: BorderRadius.circular(12), border: Border.all(color: lnc(k ? const Color(0xFFFDE68A) : const Color(0xFFE2E8F0)))),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Expanded(child: Text(k ? '👑 You vs Topper' : 'How you compare', style: TextStyle(fontSize: k ? 12.5 : 14, fontWeight: FontWeight.w800, color: k ? const Color(0xFF92400E) : null))),
+          Expanded(child: Text(k ? '👑 You vs Topper' : 'How you compare', style: TextStyle(fontSize: k ? 12.5 : 14, fontWeight: FontWeight.w800, color: fgc(k ? const Color(0xFF92400E) : null)))),
           Text('${r.pc}%', style: TextStyle(fontSize: k ? 12.5 : 14, fontWeight: FontWeight.w900, color: const Color(0xFF2563EB))),
-          Text(' got it right', style: TextStyle(fontSize: k ? 11.5 : 12.5, color: const Color(0xFF64748B))),
+          Text(' got it right', style: TextStyle(fontSize: k ? 11.5 : 12.5, color: fgc(const Color(0xFF64748B)))),
         ]),
         SizedBox(height: k ? 2 : 4),
         bar('Topper', '👑', r.topR, r.topT, r.topR),
         bar('You', '🙋', r.youR, r.youT, r.youR),
         bar('Average', '👥', 'avg', r.avgT, null),
         SizedBox(height: k ? 2 : 4),
-        Text(r.tip, style: TextStyle(fontSize: k ? 12 : 13, color: const Color(0xFF334155), fontWeight: FontWeight.w600)),
+        Text(r.tip, style: TextStyle(fontSize: k ? 12 : 13, color: fgc(const Color(0xFF334155)), fontWeight: FontWeight.w600)),
       ]),
     );
   }

@@ -5,6 +5,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'ui/dark.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -94,13 +95,13 @@ class AppRating {
               Container(
                 width: 52,
                 height: 52,
-                decoration: const BoxDecoration(color: Color(0xFFEDE9FE), shape: BoxShape.circle),
+                decoration: BoxDecoration(color: bgc(const Color(0xFFEDE9FE)), shape: BoxShape.circle),
                 child: const Icon(Icons.star_rounded, color: Color(0xFF6D28D9), size: 30),
               ),
               const SizedBox(height: 10),
               const Text('Enjoying TrickySSC?', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
               const SizedBox(height: 4),
-              const Text('Rate the app. Both are optional.', style: TextStyle(fontSize: 13, color: Color(0xFF64748B))),
+              Text('Rate the app. Both are optional.', style: TextStyle(fontSize: 13, color: fgc(const Color(0xFF64748B)))),
               const SizedBox(height: 12),
               Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 for (int i = 1; i <= 5; i++)
@@ -109,7 +110,7 @@ class AppRating {
                     onTap: busy ? null : () => setS(() => stars = i),
                     child: Padding(
                       padding: const EdgeInsets.all(4),
-                      child: Icon(i <= stars ? Icons.star_rounded : Icons.star_outline_rounded, size: 36, color: i <= stars ? const Color(0xFFF59E0B) : const Color(0xFF94A3B8)),
+                      child: Icon(i <= stars ? Icons.star_rounded : Icons.star_outline_rounded, size: 36, color: fgc(i <= stars ? const Color(0xFFF59E0B) : const Color(0xFF94A3B8))),
                     ),
                   ),
               ]),
@@ -128,10 +129,10 @@ class AppRating {
                   hintStyle: const TextStyle(fontSize: 13.5, color: Color(0xFF94A3B8)),
                   counterText: '',
                   filled: true,
-                  fillColor: const Color(0xFFF8FAFC),
+                  fillColor: bgc(const Color(0xFFF8FAFC)),
                   contentPadding: const EdgeInsets.all(12),
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
-                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: lnc(const Color(0xFFE2E8F0)))),
+                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: lnc(const Color(0xFFE2E8F0)))),
                 ),
               ),
               if (err.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text(err, textAlign: TextAlign.center, style: const TextStyle(fontSize: 12.5, color: Color(0xFFDC2626)))),
@@ -146,7 +147,7 @@ class AppRating {
               ),
               TextButton(
                 onPressed: busy ? null : () => Navigator.of(c).pop(),
-                child: const Text('Not now', style: TextStyle(color: Color(0xFF64748B), fontWeight: FontWeight.w700)),
+                child: Text('Not now', style: TextStyle(color: fgc(const Color(0xFF64748B)), fontWeight: FontWeight.w700)),
               ),
             ]),
           ),

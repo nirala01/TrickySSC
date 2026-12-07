@@ -1,6 +1,7 @@
 // Dashboard hub — the website dashboard's sections as a list; each opens its own page (lib/screens/dash/pages.dart).
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../ui/dark.dart';
 
 import '../data.dart';
 import '../ui/soft.dart';
@@ -85,7 +86,7 @@ class _DashboardTabState extends State<DashboardTab> {
     final gs = _groups;
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: bgc(Colors.white),
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (c) => SafeArea(
@@ -97,9 +98,9 @@ class _DashboardTabState extends State<DashboardTab> {
               Builder(builder: (_) {
                 final n = (_raw ?? const <Att>[]).where((a) => !isChapter(a) && _gkey(a) == g).length;
                 return ListTile(
-                  title: Text(_label(g), style: TextStyle(fontWeight: FontWeight.w800, color: g == _grp ? _exam.c1 : softInk)),
+                  title: Text(_label(g), style: TextStyle(fontWeight: FontWeight.w800, color: fgc(g == _grp ? _exam.c1 : softInk))),
                   subtitle: Text(n == 0 ? 'No tests yet' : '$n test${n == 1 ? '' : 's'} taken'),
-                  trailing: g == _grp ? Icon(Icons.check_circle, color: _exam.c1) : null,
+                  trailing: g == _grp ? Icon(Icons.check_circle, color: fgc(_exam.c1)) : null,
                   onTap: () {
                     Navigator.pop(c);
                     setState(() => _grp = g);
@@ -180,16 +181,16 @@ class _DashboardTabState extends State<DashboardTab> {
     final picker = Material(
       color: Colors.transparent,
       child: Ink(
-        decoration: BoxDecoration(color: Color.lerp(Colors.white, exam.c2, .18), borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: bgc(Color.lerp(Colors.white, exam.c2, .18)), borderRadius: BorderRadius.circular(16)),
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
           onTap: _pickExam,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
             child: Row(children: [
-              const Text('Exam  ', style: TextStyle(color: softMuted, fontWeight: FontWeight.w700)),
-              Expanded(child: Text(_label(_grp), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800, color: exam.ink))),
-              Icon(Icons.expand_more_rounded, color: exam.c1),
+              Text('Exam  ', style: TextStyle(color: fgc(softMuted), fontWeight: FontWeight.w700)),
+              Expanded(child: Text(_label(_grp), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800, color: fgc(exam.ink)))),
+              Icon(Icons.expand_more_rounded, color: fgc(exam.c1)),
             ]),
           ),
         ),
@@ -204,14 +205,14 @@ class _DashboardTabState extends State<DashboardTab> {
           const SizedBox(height: 10),
           const AicHeldNote(),
           const SizedBox(height: 40),
-          Icon(Icons.insights, size: 56, color: exam.c1),
+          Icon(Icons.insights, size: 56, color: fgc(exam.c1)),
           const SizedBox(height: 10),
           Text('No ${_label(_grp)} tests yet', textAlign: TextAlign.center, style: baloo(21)),
           const SizedBox(height: 6),
-          const Text('Attempt any test — PYQ, mock, subject-wise or chapter — to see your overall performance here.',
-              textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: softMuted, fontWeight: FontWeight.w600)),
+          Text('Attempt any test — PYQ, mock, subject-wise or chapter — to see your overall performance here.',
+              textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: fgc(softMuted), fontWeight: FontWeight.w600)),
           const SizedBox(height: 16),
-          Center(child: FilledButton(onPressed: widget.onMocks, style: FilledButton.styleFrom(backgroundColor: exam.c1), child: const Text('Go to mocks'))),
+          Center(child: FilledButton(onPressed: widget.onMocks, style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1)), child: const Text('Go to mocks'))),
         ]),
       );
     }
@@ -242,10 +243,10 @@ class _DashboardTabState extends State<DashboardTab> {
             padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
             decoration: softCard(radius: 18),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(v, style: baloo(26, color: exam.c1)),
-              Text(l, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13.5, color: softInk, fontWeight: FontWeight.w800)),
+              Text(v, style: baloo(26, color: fgc(exam.c1))),
+              Text(l, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13.5, color: fgc(softInk), fontWeight: FontWeight.w800)),
               const SizedBox(height: 2),
-              extra ?? Text(d, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, color: softMuted, fontWeight: FontWeight.w600)),
+              extra ?? Text(d, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: fgc(softMuted), fontWeight: FontWeight.w600)),
             ]),
           ),
         );
@@ -267,10 +268,10 @@ class _DashboardTabState extends State<DashboardTab> {
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(title, style: baloo(17.5)),
-                        Text(teaser, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13.5, color: tc ?? exam.c1, fontWeight: FontWeight.w800)),
+                        Text(teaser, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13.5, color: fgc(tc ?? exam.c1), fontWeight: FontWeight.w800)),
                       ]),
                     ),
-                    Icon(Icons.chevron_right_rounded, color: exam.c1),
+                    Icon(Icons.chevron_right_rounded, color: fgc(exam.c1)),
                   ]),
                 ),
               ),
@@ -320,7 +321,7 @@ class _DashboardTabState extends State<DashboardTab> {
           stat('$streak', 'Day streak', '',
               extra: Row(children: [
                 for (final on in dots)
-                  Container(margin: const EdgeInsets.only(right: 4, top: 3), width: 12, height: 12, decoration: BoxDecoration(shape: BoxShape.circle, color: on ? const Color(0xFFF59E0B) : const Color(0xFFE2E8F0))),
+                  Container(margin: const EdgeInsets.only(right: 4, top: 3), width: 12, height: 12, decoration: BoxDecoration(shape: BoxShape.circle, color: bgc(on ? const Color(0xFFF59E0B) : const Color(0xFFE2E8F0)))),
               ])),
         ]),
         const SizedBox(height: 12),

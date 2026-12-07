@@ -2,6 +2,7 @@
 // One widget so the Subject Mocks list, the Plans screen and the purchase sheets all say the
 // same thing the same way: a red box whose border pulses and whose PLEASE NOTE tag blinks.
 import 'package:flutter/material.dart';
+import 'dark.dart';
 
 class SectNote extends StatefulWidget {
   const SectNote({super.key, this.margin = EdgeInsets.zero, this.text = _same});
@@ -41,9 +42,9 @@ class _SectNoteState extends State<SectNote> with SingleTickerProviderStateMixin
           margin: widget.margin,
           padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
           decoration: BoxDecoration(
-            color: const Color(0xFFFEF2F2),
+            color: bgc(const Color(0xFFFEF2F2)),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Color.lerp(red, const Color(0xFFF59E0B), t)!, width: 2),
+            border: Border.all(color: lnc(Color.lerp(red, const Color(0xFFF59E0B), t)!), width: 2),
             boxShadow: [BoxShadow(color: red.withValues(alpha: .35 * (1 - t)), blurRadius: 4 + 8 * t, spreadRadius: 3 * t)],
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
@@ -51,7 +52,7 @@ class _SectNoteState extends State<SectNote> with SingleTickerProviderStateMixin
               opacity: 1 - .8 * t,
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(color: red, borderRadius: BorderRadius.circular(6)),
+                decoration: BoxDecoration(color: bgc(red), borderRadius: BorderRadius.circular(6)),
                 child: const Text('⚠ PLEASE NOTE', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w900, color: Colors.white, letterSpacing: .5)),
               ),
             ),
@@ -60,7 +61,7 @@ class _SectNoteState extends State<SectNote> with SingleTickerProviderStateMixin
           ]),
         );
       },
-      child: Text(widget.text, style: const TextStyle(fontSize: 13.5, height: 1.35, fontWeight: FontWeight.w700, color: Color(0xFF7F1D1D))),
+      child: Text(widget.text, style: TextStyle(fontSize: 13.5, height: 1.35, fontWeight: FontWeight.w700, color: fgc(const Color(0xFF7F1D1D)))),
     );
   }
 }
@@ -78,7 +79,7 @@ class SectMini extends StatelessWidget {
         margin: margin,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          gradient: const LinearGradient(colors: [Color(0xFFFFF7ED), Color(0xFFFEF3C7)]),
+          gradient: LinearGradient(colors: [bgc(const Color(0xFFFFF7ED)), bgc(const Color(0xFFFEF3C7))]),
           borderRadius: BorderRadius.circular(999),
           border: Border.all(color: const Color(0xFFF59E0B), width: 1.2),
         ),
@@ -86,11 +87,11 @@ class SectMini extends StatelessWidget {
           fit: BoxFit.scaleDown,
           alignment: Alignment.centerLeft,
           child: Row(mainAxisSize: MainAxisSize.min, children: [
-            const Icon(Icons.content_cut_rounded, size: 16, color: Color(0xFFB45309)),
+            Icon(Icons.content_cut_rounded, size: 16, color: fgc(const Color(0xFFB45309))),
             const SizedBox(width: 6),
-            Text.rich(TextSpan(style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF7C2D12)), children: [
+            Text.rich(TextSpan(style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: fgc(const Color(0xFF7C2D12))), children: [
               TextSpan(text: full ? 'Sectional mocks = ' : 'Same full mock, '),
-              TextSpan(text: full ? 'these same full mocks' : 'sliced by section', style: const TextStyle(fontWeight: FontWeight.w900, color: Color(0xFFC2410C))),
+              TextSpan(text: full ? 'these same full mocks' : 'sliced by section', style: TextStyle(fontWeight: FontWeight.w900, color: fgc(const Color(0xFFC2410C)))),
               TextSpan(text: full ? ', split subject-wise' : ' · not new questions'),
             ])),
           ]),

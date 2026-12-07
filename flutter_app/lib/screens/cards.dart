@@ -12,6 +12,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import '../ui/dark.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:http/http.dart' as http;
 
@@ -111,7 +112,7 @@ class _CardScreenState extends State<CardScreen> {
       context,
       widget.exam,
       Scaffold(
-        backgroundColor: const Color(0xFFEEF2FF),
+        backgroundColor: bgc(const Color(0xFFEEF2FF)),
         appBar: softAppBar(widget.card.title),
         body: SafeArea(child: ListenableBuilder(listenable: widget.rev, builder: (context, _) => _body(context))),
       ),
@@ -122,11 +123,11 @@ class _CardScreenState extends State<CardScreen> {
         child: Padding(
           padding: const EdgeInsets.all(28),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Icon(icon, size: 46, color: widget.exam.c1),
+            Icon(icon, size: 46, color: fgc(widget.exam.c1)),
             const SizedBox(height: 12),
-            Text(title, textAlign: TextAlign.center, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: softInk)),
+            Text(title, textAlign: TextAlign.center, style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: fgc(softInk))),
             const SizedBox(height: 6),
-            Text(text, textAlign: TextAlign.center, style: const TextStyle(fontSize: 15, height: 1.4, color: Color(0xFF475569))),
+            Text(text, textAlign: TextAlign.center, style: TextStyle(fontSize: 15, height: 1.4, color: fgc(const Color(0xFF475569)))),
             if (action != null) ...[const SizedBox(height: 12), FilledButton(onPressed: onAction, child: Text(action))],
           ]),
         ),
@@ -243,17 +244,17 @@ class _CardScreenState extends State<CardScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18), boxShadow: const [BoxShadow(color: Color(0x12000000), blurRadius: 10, offset: Offset(0, 3))]),
+      decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(18), boxShadow: const [BoxShadow(color: Color(0x12000000), blurRadius: 10, offset: Offset(0, 3))]),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           ...tags,
           if (isDone) ...[const SizedBox(width: 6), const SoftTag.done()],
           const Spacer(),
-          if (isDone && a != null) Text('${n1(marksOf(a))} / ${n1(maxOf(a))}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: exam.ink)),
+          if (isDone && a != null) Text('${n1(marksOf(a))} / ${n1(maxOf(a))}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: fgc(exam.ink))),
         ]),
         const SizedBox(height: 8),
-        Text(title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: softInk, height: 1.25)),
-        if (sub.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 3), child: Text(sub, style: const TextStyle(fontSize: 13.5, color: Color(0xFF64748B), fontWeight: FontWeight.w600))),
+        Text(title, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: fgc(softInk), height: 1.25)),
+        if (sub.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 3), child: Text(sub, style: TextStyle(fontSize: 13.5, color: fgc(const Color(0xFF64748B)), fontWeight: FontWeight.w600))),
         const SizedBox(height: 10),
         Row(children: [
           if (note != null)
@@ -262,7 +263,7 @@ class _CardScreenState extends State<CardScreen> {
                 onPressed: read,
                 icon: Icon(open ? Icons.menu_book_rounded : Icons.lock_outline_rounded, size: 18),
                 label: const Text('Read here', style: TextStyle(fontWeight: FontWeight.w800)),
-                style: OutlinedButton.styleFrom(foregroundColor: exam.c1, side: BorderSide(color: exam.c1, width: 1.5), padding: const EdgeInsets.symmetric(vertical: 11), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+                style: OutlinedButton.styleFrom(foregroundColor: fgc(exam.c1), side: BorderSide(color: lnc(exam.c1), width: 1.5), padding: const EdgeInsets.symmetric(vertical: 11), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
               ),
             ),
           if (note != null && m != null) const SizedBox(width: 8),
@@ -278,7 +279,7 @@ class _CardScreenState extends State<CardScreen> {
                 },
                 icon: Icon(!open ? Icons.lock_outline_rounded : (isDone && !resume ? Icons.replay_rounded : Icons.play_arrow_rounded), size: 18),
                 label: Text(!open ? 'Locked' : (resume ? 'Resume test' : (isDone ? 'Retake test' : 'Attempt test')), style: const TextStyle(fontWeight: FontWeight.w800)),
-                style: FilledButton.styleFrom(backgroundColor: open ? exam.c1 : const Color(0xFF94A3B8), padding: const EdgeInsets.symmetric(vertical: 11), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+                style: FilledButton.styleFrom(backgroundColor: bgc(open ? exam.c1 : const Color(0xFF94A3B8)), padding: const EdgeInsets.symmetric(vertical: 11), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
               ),
             ),
         ]),
@@ -350,7 +351,7 @@ class _CardNotesScreenState extends State<CardNotesScreen> {
       context,
       exam,
       Scaffold(
-        backgroundColor: const Color(0xFFEEF2FF),
+        backgroundColor: bgc(const Color(0xFFEEF2FF)),
         appBar: softAppBar(widget.title),
         body: _failed
             ? Center(
@@ -363,21 +364,21 @@ class _CardNotesScreenState extends State<CardNotesScreen> {
                 ? const Center(child: CircularProgressIndicator())
                 : ListView(padding: EdgeInsets.fromLTRB(12, 10, 12, 16 + MediaQuery.of(context).padding.bottom), children: [
                     if (parts.isEmpty)
-                      const Padding(
+                      Padding(
                         padding: EdgeInsets.all(36),
-                        child: Center(child: Text('These notes are being added. Please check again soon.', textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: Color(0xFF475569)))),
+                        child: Center(child: Text('These notes are being added. Please check again soon.', textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: fgc(const Color(0xFF475569))))),
                       ),
                     for (final p in parts)
                       Container(
                         margin: const EdgeInsets.only(bottom: 10),
                         padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
-                        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), border: Border(left: BorderSide(color: exam.c1, width: 4))),
+                        decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(16), border: Border(left: BorderSide(color: lnc(exam.c1), width: 4))),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           if (p.$1.isNotEmpty) ...[
-                            Text(p.$1, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: exam.ink, height: 1.25)),
+                            Text(p.$1, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: fgc(exam.ink), height: 1.25)),
                             const SizedBox(height: 4),
                           ],
-                          HtmlWidget(p.$2, textStyle: const TextStyle(fontSize: 15, height: 1.45, color: Color(0xFF1E293B)), customStylesBuilder: _noteStyles),
+                          HtmlWidget(p.$2, textStyle: TextStyle(fontSize: 15, height: 1.45, color: fgc(const Color(0xFF1E293B))), customStylesBuilder: _noteStyles),
                         ]),
                       ),
                   ]),

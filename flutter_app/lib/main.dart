@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'ui/dark.dart';
 import 'ui/billing_overlay.dart';
 import 'ui/soft.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -36,11 +37,64 @@ Future<void> main() async {
     bootUid = FirebaseAuth.instance.currentUser?.uid ?? ''; // TSSC-STAYIN-V1
   }
   await Catalog.init();
+  await AppTheme.init(); // TSSC-DARK-V1
   runApp(const TrickyApp());
 }
 
-class TrickyApp extends StatelessWidget {
+class TrickyApp extends StatefulWidget {
   const TrickyApp({super.key});
+
+  @override
+  State<TrickyApp> createState() => _TrickyAppState();
+}
+
+/// TSSC-DARK-V1: light and dark themes; a change of mode (Me tab, or the phone's own setting while
+/// "Same as phone" is chosen) redraws every screen at once, keeping where the student is.
+class _TrickyAppState extends State<TrickyApp> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    AppTheme.mode.addListener(_modeChanged);
+  }
+
+  @override
+  void dispose() {
+    AppTheme.mode.removeListener(_modeChanged);
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangePlatformBrightness() => _modeChanged();
+
+  void _modeChanged() {
+    if (!AppTheme.resolve() || !mounted) return;
+    setState(() {});
+    rebuildAll(context);
+  }
+
+  static ThemeData _light() => ThemeData(
+        useMaterial3: true,
+        textTheme: GoogleFonts.nunitoTextTheme(),
+        colorScheme: ColorScheme.fromSeed(seedColor: saffron, primary: saffron),
+        scaffoldBackgroundColor: const Color(0xFFEEF2FF),
+        appBarTheme: const AppBarTheme(backgroundColor: Color(0xFFEEF2FF), surfaceTintColor: Color(0xFFEEF2FF), elevation: 0, scrolledUnderElevation: 0),
+      );
+
+  static ThemeData _dark() => ThemeData(
+        useMaterial3: true,
+        brightness: Brightness.dark,
+        textTheme: GoogleFonts.nunitoTextTheme(ThemeData(brightness: Brightness.dark).textTheme),
+        colorScheme: ColorScheme.fromSeed(seedColor: saffron, primary: saffron, brightness: Brightness.dark, surface: dSurface),
+        scaffoldBackgroundColor: dBg,
+        canvasColor: dSurface,
+        cardColor: dSurface,
+        dividerColor: dLine,
+        appBarTheme: const AppBarTheme(backgroundColor: dBg, surfaceTintColor: dBg, elevation: 0, scrolledUnderElevation: 0),
+        dialogTheme: const DialogThemeData(backgroundColor: dSurface, surfaceTintColor: Colors.transparent),
+        bottomSheetTheme: const BottomSheetThemeData(backgroundColor: dSurface, surfaceTintColor: Colors.transparent),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -48,13 +102,9 @@ class TrickyApp extends StatelessWidget {
       navigatorKey: appNavigator, // TSSC-UCB-V1
       title: 'TrickySSC',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        textTheme: GoogleFonts.nunitoTextTheme(),
-        colorScheme: ColorScheme.fromSeed(seedColor: saffron, primary: saffron),
-        scaffoldBackgroundColor: const Color(0xFFEEF2FF),
-        appBarTheme: const AppBarTheme(backgroundColor: Color(0xFFEEF2FF), surfaceTintColor: Color(0xFFEEF2FF), elevation: 0, scrolledUnderElevation: 0),
-      ),
+      theme: _light(),
+      darkTheme: _dark(),
+      themeMode: AppTheme.dark ? ThemeMode.dark : ThemeMode.light,
       builder: (context, child) => LargeScreen(child: BillingOverlay(child: child ?? const SizedBox.shrink())),
       home: FbConfig.ready ? const UpdateGate(child: AuthGate()) : const _SetupMissing(),
     );
@@ -390,12 +440,12 @@ class _WaitNet extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.wifi_off_rounded, size: 56, color: saffron),
+                Icon(Icons.wifi_off_rounded, size: 56, color: fgc(saffron)),
                 const SizedBox(height: 16),
                 const Text('No internet', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 8),
-                const Text('You are still signed in. Turn on the internet and the app will open by itself.',
-                    textAlign: TextAlign.center, style: TextStyle(fontSize: 15, height: 1.4, color: Color(0xFF475569))),
+                Text('You are still signed in. Turn on the internet and the app will open by itself.',
+                    textAlign: TextAlign.center, style: TextStyle(fontSize: 15, height: 1.4, color: fgc(const Color(0xFF475569)))),
                 const SizedBox(height: 20),
                 const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5)),
                 const SizedBox(height: 20),
@@ -485,7 +535,7 @@ class BrandSplash extends StatelessWidget {
                 TextSpan(text: 'SSC', style: baloo(34, color: const Color(0xFFFF6B00))),
               ])),
               const SizedBox(height: 2),
-              const Text('Mocks · PYQs · Chapter tests', style: TextStyle(color: softMuted, fontWeight: FontWeight.w700)),
+              Text('Mocks · PYQs · Chapter tests', style: TextStyle(color: fgc(softMuted), fontWeight: FontWeight.w700)),
               const SizedBox(height: 26),
               const SizedBox(width: 26, height: 26, child: CircularProgressIndicator(strokeWidth: 3, color: Color(0xFFFF6B00))),
             ]),
@@ -562,8 +612,8 @@ class _UpdateGateState extends State<UpdateGate> with WidgetsBindingObserver {
                   const SizedBox(height: 14),
                   Text('Update to continue', textAlign: TextAlign.center, style: baloo(24)),
                   const SizedBox(height: 6),
-                  const Text('A new version of TrickySSC is ready. Please update the app to keep using it. Your tests, passes and progress stay safe.',
-                      textAlign: TextAlign.center, style: TextStyle(color: softMuted, fontWeight: FontWeight.w600, height: 1.4)),
+                  Text('A new version of TrickySSC is ready. Please update the app to keep using it. Your tests, passes and progress stay safe.',
+                      textAlign: TextAlign.center, style: TextStyle(color: fgc(softMuted), fontWeight: FontWeight.w600, height: 1.4)),
                   const SizedBox(height: 18),
                   Builder(
                     builder: (c) => FilledButton.icon(

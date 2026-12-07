@@ -5,6 +5,7 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../ui/dark.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../aic.dart';
@@ -33,7 +34,7 @@ Future<void> startAic(BuildContext context, User user, Exam exam, AicSeries se, 
   if (!context.mounted) return;
   lang ??= await showModalBottomSheet<String>(
     context: context,
-    backgroundColor: Colors.white,
+    backgroundColor: bgc(Colors.white),
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
     builder: (c) => SafeArea(
       child: Padding(
@@ -41,13 +42,13 @@ Future<void> startAic(BuildContext context, User user, Exam exam, AicSeries se, 
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Text('${se.short} Challenge Mock $n${live ? '' : ' · Free mock'}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
           const SizedBox(height: 4),
-          const Text('Choose the paper language', style: TextStyle(fontWeight: FontWeight.w600, color: Color(0xFF475569))),
+          Text('Choose the paper language', style: TextStyle(fontWeight: FontWeight.w600, color: fgc(const Color(0xFF475569)))),
           const SizedBox(height: 12),
           Row(children: [
             Expanded(
               child: FilledButton(
                 onPressed: () => Navigator.pop(c, 'en'),
-                style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size.fromHeight(50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+                style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                 child: const Text('English', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
               ),
             ),
@@ -55,7 +56,7 @@ Future<void> startAic(BuildContext context, User user, Exam exam, AicSeries se, 
             Expanded(
               child: FilledButton(
                 onPressed: () => Navigator.pop(c, 'hi'),
-                style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size.fromHeight(50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+                style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                 child: const Text('हिंदी', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
               ),
             ),
@@ -160,18 +161,18 @@ class _AicSubmitScreenState extends State<AicSubmitScreen> {
     return PopScope(
       canPop: !_saving && !_failed,
       child: Scaffold(
-        backgroundColor: const Color(0xFFEEF2FF),
+        backgroundColor: bgc(const Color(0xFFEEF2FF)),
         appBar: AppBar(automaticallyImplyLeading: false, title: Text('${_se.short} Challenge Mock $_n', style: const TextStyle(fontWeight: FontWeight.w800))),
         body: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
             child: _saving
-                ? const Column(mainAxisSize: MainAxisSize.min, children: [
+                ? Column(mainAxisSize: MainAxisSize.min, children: [
                     CircularProgressIndicator(),
                     SizedBox(height: 14),
                     Text('Submitting your test…', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                     SizedBox(height: 6),
-                    Text('Keep the app open.', style: TextStyle(color: Color(0xFF64748B))),
+                    Text('Keep the app open.', style: TextStyle(color: fgc(const Color(0xFF64748B)))),
                   ])
                 : _failed
                     ? Column(mainAxisSize: MainAxisSize.min, children: [
@@ -179,27 +180,27 @@ class _AicSubmitScreenState extends State<AicSubmitScreen> {
                         const SizedBox(height: 12),
                         const Text('Your test could not be submitted yet.', textAlign: TextAlign.center, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
                         const SizedBox(height: 6),
-                        const Text('Your answers are safe on this phone. Check your internet and try again.', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFF475569))),
+                        Text('Your answers are safe on this phone. Check your internet and try again.', textAlign: TextAlign.center, style: TextStyle(color: fgc(const Color(0xFF475569)))),
                         const SizedBox(height: 16),
                         FilledButton(
                           onPressed: _save,
-                          style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size(200, 50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+                          style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size(200, 50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                           child: const Text('Try again', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
                         ),
                       ])
                     : Column(mainAxisSize: MainAxisSize.min, children: [
-                        const Icon(Icons.check_circle_rounded, size: 72, color: Color(0xFF16A34A)),
+                        Icon(Icons.check_circle_rounded, size: 72, color: fgc(const Color(0xFF16A34A))),
                         const SizedBox(height: 14),
                         Text('Your test has been submitted successfully.', textAlign: TextAlign.center, style: baloo(22)),
                         const SizedBox(height: 10),
                         Text('Result, All India rank and solutions on ${aicWhen(_se.resultAt(_n))}.',
-                            textAlign: TextAlign.center, style: const TextStyle(fontSize: 16, height: 1.4, fontWeight: FontWeight.w600, color: Color(0xFF334155))),
+                            textAlign: TextAlign.center, style: TextStyle(fontSize: 16, height: 1.4, fontWeight: FontWeight.w600, color: fgc(const Color(0xFF334155)))),
                         const SizedBox(height: 18),
                         AicFeedback(user: widget.user, exam: exam, paper: widget.paper, attemptId: widget.result.attemptId),
                         const SizedBox(height: 16),
                         FilledButton(
                           onPressed: () => Navigator.of(context).pop(),
-                          style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size(200, 50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+                          style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size(200, 50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                           child: const Text('Done', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
                         ),
                       ]),
@@ -295,7 +296,7 @@ class _AicFeedbackState extends State<AicFeedback> {
 
   Widget _q(String t) => Padding(
         padding: const EdgeInsets.only(top: 12, bottom: 4),
-        child: Text(t, textAlign: TextAlign.center, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: Color(0xFF64748B))),
+        child: Text(t, textAlign: TextAlign.center, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: fgc(const Color(0xFF64748B)))),
       );
 
   Widget _chip(String label, bool on, VoidCallback tap) => ChoiceChip(
@@ -312,10 +313,10 @@ class _AicFeedbackState extends State<AicFeedback> {
         hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
         isDense: true,
         filled: true,
-        fillColor: const Color(0xFFF8FAFC),
+        fillColor: bgc(const Color(0xFFF8FAFC)),
         contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
-        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: Color(0xFFE2E8F0))),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide(color: lnc(const Color(0xFFE2E8F0)))),
+        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide(color: lnc(const Color(0xFFE2E8F0)))),
       );
 
   @override
@@ -323,11 +324,11 @@ class _AicFeedbackState extends State<AicFeedback> {
     return Container(
       constraints: const BoxConstraints(maxWidth: 420),
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), border: Border.all(color: const Color(0xFFE2E8F0))),
+      decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(16), border: Border.all(color: lnc(const Color(0xFFE2E8F0)))),
       child: _done
-          ? const Padding(
+          ? Padding(
               padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text('✓ Thanks for your feedback!', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF16A34A))),
+              child: Text('✓ Thanks for your feedback!', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w800, color: fgc(const Color(0xFF16A34A)))),
             )
           : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               const Text('Help us improve the next Challenge Mock', textAlign: TextAlign.center, style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w900)),
@@ -340,7 +341,7 @@ class _AicFeedbackState extends State<AicFeedback> {
                     radius: 22,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                      child: Icon(i <= _stars ? Icons.star_rounded : Icons.star_outline_rounded, size: 34, color: i <= _stars ? const Color(0xFFF59E0B) : const Color(0xFF94A3B8)),
+                      child: Icon(i <= _stars ? Icons.star_rounded : Icons.star_outline_rounded, size: 34, color: fgc(i <= _stars ? const Color(0xFFF59E0B) : const Color(0xFF94A3B8))),
                     ),
                   ),
               ]),
@@ -373,7 +374,7 @@ class _AicFeedbackState extends State<AicFeedback> {
               const SizedBox(height: 10),
               FilledButton(
                 onPressed: _stars < 1 || _busy ? null : _send,
-                style: FilledButton.styleFrom(backgroundColor: widget.exam.c1, minimumSize: const Size(160, 44), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+                style: FilledButton.styleFrom(backgroundColor: bgc(widget.exam.c1), minimumSize: const Size(160, 44), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
                 child: Text(_busy ? 'Sending…' : (_stars < 1 ? 'Tap the stars to rate' : 'Submit feedback'), style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800)),
               ),
             ]),
@@ -562,12 +563,12 @@ class _AicStatusCardState extends State<AicStatusCard> with WidgetsBindingObserv
           child: solid
               ? FilledButton(
                   onPressed: tap,
-                  style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: exam.c1, padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+                  style: FilledButton.styleFrom(backgroundColor: bgc(Colors.white), foregroundColor: fgc(exam.c1), padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
                   child: Text(label, style: const TextStyle(fontWeight: FontWeight.w800)),
                 )
               : OutlinedButton(
                   onPressed: tap,
-                  style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: Colors.white70), padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+                  style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: BorderSide(color: lnc(Colors.white70)), padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
                   child: Text(label, style: const TextStyle(fontWeight: FontWeight.w800)),
                 ),
         );
@@ -638,7 +639,7 @@ class _AicStatusCardState extends State<AicStatusCard> with WidgetsBindingObserv
                 Expanded(
                   child: Text('${se.name.toUpperCase()} · ALL INDIA CHALLENGE', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Color(0xFFFDE68A), fontSize: 11.5, letterSpacing: .4, fontWeight: FontWeight.w800)),
                 ),
-                if (widget.onOpen != null && !widget.inPopup) const Icon(Icons.chevron_right_rounded, color: Colors.white70),
+                if (widget.onOpen != null && !widget.inPopup) Icon(Icons.chevron_right_rounded, color: fgc(Colors.white70)),
               ]),
               if (AicClock.synced && v.resultsRound > 0) ...[
                 const SizedBox(height: 8),
@@ -646,10 +647,10 @@ class _AicStatusCardState extends State<AicStatusCard> with WidgetsBindingObserv
                   onTap: widget.onOpen == null ? null : _open,
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    decoration: BoxDecoration(color: const Color(0xFFFDE68A), borderRadius: BorderRadius.circular(12)),
+                    decoration: BoxDecoration(color: bgc(const Color(0xFFFDE68A)), borderRadius: BorderRadius.circular(12)),
                     child: Row(children: [
-                      Expanded(child: Text('Challenge Mock ${v.resultsRound} results are out', style: const TextStyle(color: Color(0xFF312E81), fontWeight: FontWeight.w800))),
-                      if (widget.onOpen != null) const Text('View ›', style: TextStyle(color: Color(0xFF312E81), fontWeight: FontWeight.w800)),
+                      Expanded(child: Text('Challenge Mock ${v.resultsRound} results are out', style: TextStyle(color: fgc(const Color(0xFF312E81)), fontWeight: FontWeight.w800))),
+                      if (widget.onOpen != null) Text('View ›', style: TextStyle(color: fgc(const Color(0xFF312E81)), fontWeight: FontWeight.w800)),
                     ]),
                   ),
                 ),
@@ -764,7 +765,7 @@ class _AicPopupState extends State<_AicPopup> {
   Widget build(BuildContext context) {
     final shown = widget.shown;
     return Dialog(
-      backgroundColor: Colors.white,
+      backgroundColor: bgc(Colors.white),
       insetPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 24),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       child: SingleChildScrollView(
@@ -773,11 +774,11 @@ class _AicPopupState extends State<_AicPopup> {
           Row(children: [
             const SizedBox(width: 6),
             Expanded(child: Text(shown.length > 1 ? '🏆 All India Challenges' : '🏆 All India Challenge', style: baloo(20))),
-            IconButton(onPressed: () => Navigator.pop(context), icon: const Icon(Icons.close, color: softMuted)),
+            IconButton(onPressed: () => Navigator.pop(context), icon: Icon(Icons.close, color: fgc(softMuted))),
           ]),
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(6, 0, 6, 8),
-            child: Text('Free mock, All India rank and full analysis. Register once for each.', style: TextStyle(fontSize: 13, height: 1.35, color: softMuted, fontWeight: FontWeight.w600)),
+            child: Text('Free mock, All India rank and full analysis. Register once for each.', style: TextStyle(fontSize: 13, height: 1.35, color: fgc(softMuted), fontWeight: FontWeight.w600)),
           ),
           for (final se in shown)
             AicStatusCard(
@@ -798,9 +799,9 @@ class _AicPopupState extends State<_AicPopup> {
               style: FilledButton.styleFrom(backgroundColor: const Color(0xFF16A34A), minimumSize: const Size.fromHeight(50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
               child: Text(_busy ? 'Registering…' : 'Register for both', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
             ),
-          const Padding(
+          Padding(
             padding: EdgeInsets.only(top: 6),
-            child: Text('Tap a card for how it works and past results.', textAlign: TextAlign.center, style: TextStyle(fontSize: 12.5, color: softMuted, fontWeight: FontWeight.w600)),
+            child: Text('Tap a card for how it works and past results.', textAlign: TextAlign.center, style: TextStyle(fontSize: 12.5, color: fgc(softMuted), fontWeight: FontWeight.w600)),
           ),
         ]),
       ),
@@ -835,10 +836,10 @@ class AicEntryCard extends StatelessWidget {
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(aicAppLive ? 'All India Challenge Mock' : 'Challenge Mock Papers', style: baloo(17.5)),
-                    Text(aicAppLive ? 'Every ${series.day} · free · All India rank' : 'Challenge papers · free · with solutions', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13.5, color: exam.c1, fontWeight: FontWeight.w800)),
+                    Text(aicAppLive ? 'Every ${series.day} · free · All India rank' : 'Challenge papers · free · with solutions', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13.5, color: fgc(exam.c1), fontWeight: FontWeight.w800)),
                   ]),
                 ),
-                Icon(Icons.chevron_right_rounded, color: exam.c1),
+                Icon(Icons.chevron_right_rounded, color: fgc(exam.c1)),
               ]),
             ),
           ),
@@ -960,9 +961,9 @@ class _ChallengeScreenState extends State<ChallengeScreen> {
     Widget how(String t) => Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Padding(padding: const EdgeInsets.only(top: 2), child: Icon(Icons.check_circle_rounded, size: 18, color: exam.c1)),
+            Padding(padding: const EdgeInsets.only(top: 2), child: Icon(Icons.check_circle_rounded, size: 18, color: fgc(exam.c1))),
             const SizedBox(width: 8),
-            Expanded(child: Text(t, style: const TextStyle(fontSize: 14, height: 1.4, color: softInk, fontWeight: FontWeight.w600))),
+            Expanded(child: Text(t, style: TextStyle(fontSize: 14, height: 1.4, color: fgc(softInk), fontWeight: FontWeight.w600))),
           ]),
         );
     return DashPage(exam: exam, title: '${se.short} Challenge', onRefresh: _load, children: [
@@ -1041,14 +1042,14 @@ class _ScheduleCard extends StatelessWidget {
       return Container(
         height: 44,
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: const Color(0xFFDDF5EA), borderRadius: BorderRadius.circular(12)),
-        child: Text(text, style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF0B6B49))),
+        decoration: BoxDecoration(color: bgc(const Color(0xFFDDF5EA)), borderRadius: BorderRadius.circular(12)),
+        child: Text(text, style: TextStyle(fontWeight: FontWeight.w800, color: fgc(const Color(0xFF0B6B49)))),
       );
     }
     return FilledButton(
       onPressed: onTap,
       style: FilledButton.styleFrom(
-        backgroundColor: c,
+        backgroundColor: bgc(c),
         disabledBackgroundColor: const Color(0xFFE2E8F0),
         disabledForegroundColor: const Color(0xFF64748B),
         minimumSize: const Size.fromHeight(44),
@@ -1062,10 +1063,10 @@ class _ScheduleCard extends StatelessWidget {
   Widget _line(IconData ic, String label, String value) => Padding(
         padding: const EdgeInsets.only(bottom: 5),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(ic, size: 16, color: softMuted),
+          Icon(ic, size: 16, color: fgc(softMuted)),
           const SizedBox(width: 6),
-          SizedBox(width: 118, child: Text(label, style: const TextStyle(fontSize: 13, color: softMuted, fontWeight: FontWeight.w700))),
-          Expanded(child: Text(value, style: const TextStyle(fontSize: 13.5, color: softInk, fontWeight: FontWeight.w700))),
+          SizedBox(width: 118, child: Text(label, style: TextStyle(fontSize: 13, color: fgc(softMuted), fontWeight: FontWeight.w700))),
+          Expanded(child: Text(value, style: TextStyle(fontSize: 13.5, color: fgc(softInk), fontWeight: FontWeight.w700))),
         ]),
       );
 
@@ -1084,8 +1085,8 @@ class _ScheduleCard extends StatelessWidget {
           if (liveDone)
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-              decoration: BoxDecoration(color: const Color(0xFFDDF5EA), borderRadius: BorderRadius.circular(20)),
-              child: const Text('✓ Taken live', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Color(0xFF0B6B49))),
+              decoration: BoxDecoration(color: bgc(const Color(0xFFDDF5EA)), borderRadius: BorderRadius.circular(20)),
+              child: Text('✓ Taken live', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: fgc(const Color(0xFF0B6B49)))),
             ),
         ]),
         const SizedBox(height: 8),
@@ -1101,7 +1102,7 @@ class _ScheduleCard extends StatelessWidget {
         if (!open)
           Padding(
             padding: const EdgeInsets.only(top: 4),
-            child: Text('Opens ${aicWhen(res)}', textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: softMuted, fontWeight: FontWeight.w600)),
+            child: Text('Opens ${aicWhen(res)}', textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: fgc(softMuted), fontWeight: FontWeight.w600)),
           ),
         if (open && a != null) ...[
           const SizedBox(height: 8),
@@ -1182,8 +1183,8 @@ class _ScheduleCard extends StatelessWidget {
           if (live)
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-              decoration: BoxDecoration(color: const Color(0xFFFEE2E2), borderRadius: BorderRadius.circular(20)),
-              child: const Text('● Live now', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Color(0xFFB91C1C))),
+              decoration: BoxDecoration(color: bgc(const Color(0xFFFEE2E2)), borderRadius: BorderRadius.circular(20)),
+              child: Text('● Live now', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: fgc(const Color(0xFFB91C1C)))),
             ),
         ]),
         const SizedBox(height: 8),
@@ -1196,7 +1197,7 @@ class _ScheduleCard extends StatelessWidget {
         if (note != null)
           Padding(
             padding: const EdgeInsets.only(top: 4),
-            child: Text(note, textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: softMuted, fontWeight: FontWeight.w600)),
+            child: Text(note, textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: fgc(softMuted), fontWeight: FontWeight.w600)),
           ),
         const SizedBox(height: 8),
         rank,
@@ -1205,7 +1206,7 @@ class _ScheduleCard extends StatelessWidget {
         if (perfNote != null)
           Padding(
             padding: const EdgeInsets.only(top: 4),
-            child: Text(perfNote, textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: softMuted, fontWeight: FontWeight.w600)),
+            child: Text(perfNote, textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: fgc(softMuted), fontWeight: FontWeight.w600)),
           ),
       ]),
     );
@@ -1251,8 +1252,8 @@ class AicHomeCard extends StatelessWidget {
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(color: const Color(0xFFC9F5DC), borderRadius: BorderRadius.circular(999)),
-                child: const Text('FREE', style: TextStyle(color: Color(0xFF0B5E3F), fontSize: 11.5, fontWeight: FontWeight.w800)),
+                decoration: BoxDecoration(color: bgc(const Color(0xFFC9F5DC)), borderRadius: BorderRadius.circular(999)),
+                child: Text('FREE', style: TextStyle(color: fgc(const Color(0xFF0B5E3F)), fontSize: 11.5, fontWeight: FontWeight.w800)),
               ),
               const Icon(Icons.chevron_right_rounded, color: Colors.white),
             ]),
@@ -1328,7 +1329,7 @@ class _RoundCardState extends State<_RoundCard> {
         if (top == null && !_loading && !_failed)
           Align(
             alignment: Alignment.centerLeft,
-            child: TextButton(onPressed: _load, child: Text('Show top 10', style: TextStyle(fontWeight: FontWeight.w800, color: exam.c1))),
+            child: TextButton(onPressed: _load, child: Text('Show top 10', style: TextStyle(fontWeight: FontWeight.w800, color: fgc(exam.c1)))),
           ),
         if (top != null && top.isEmpty) emptyNote('No live attempts on this round.'),
         if (top != null && top.isNotEmpty) ...[
@@ -1336,12 +1337,12 @@ class _RoundCardState extends State<_RoundCard> {
             Container(
               margin: const EdgeInsets.only(bottom: 4),
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-              decoration: BoxDecoration(color: top[i].uid == widget.user.uid ? exam.c1.withValues(alpha: .1) : const Color(0xFFF8FAFC), borderRadius: BorderRadius.circular(10)),
+              decoration: BoxDecoration(color: bgc(top[i].uid == widget.user.uid ? exam.c1.withValues(alpha: .1) : const Color(0xFFF8FAFC)), borderRadius: BorderRadius.circular(10)),
               child: Row(children: [
-                SizedBox(width: 30, child: Text('#${i + 1}', style: TextStyle(fontWeight: FontWeight.w800, color: exam.c1))),
-                Expanded(child: Text(top[i].uid == widget.user.uid ? '${top[i].name} (you)' : top[i].name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, color: softInk))),
-                if (_time(top[i].timeUsed).isNotEmpty) Text('${_time(top[i].timeUsed)}  ', style: const TextStyle(fontSize: 12, color: softMuted, fontWeight: FontWeight.w600)),
-                Text(n1(top[i].marks), style: const TextStyle(fontWeight: FontWeight.w800, color: softInk)),
+                SizedBox(width: 30, child: Text('#${i + 1}', style: TextStyle(fontWeight: FontWeight.w800, color: fgc(exam.c1)))),
+                Expanded(child: Text(top[i].uid == widget.user.uid ? '${top[i].name} (you)' : top[i].name, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w700, color: fgc(softInk)))),
+                if (_time(top[i].timeUsed).isNotEmpty) Text('${_time(top[i].timeUsed)}  ', style: TextStyle(fontSize: 12, color: fgc(softMuted), fontWeight: FontWeight.w600)),
+                Text(n1(top[i].marks), style: TextStyle(fontWeight: FontWeight.w800, color: fgc(softInk))),
               ]),
             ),
         ],
@@ -1353,7 +1354,7 @@ class _RoundCardState extends State<_RoundCard> {
                 onPressed: () => Navigator.of(context).push(MaterialPageRoute(
                   builder: (_) => TestAnalysisPage(x: DashCtx(widget.user, exam, [a], scopeOf(a), 'GEN'), a: a),
                 )),
-                style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size.fromHeight(46), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+                style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(46), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
                 child: const Text('My result', style: TextStyle(fontWeight: FontWeight.w800)),
               ),
             ),
@@ -1365,7 +1366,7 @@ class _RoundCardState extends State<_RoundCard> {
                 await startAic(context, widget.user, exam, se, n, live: false);
                 widget.onReturn();
               },
-              style: OutlinedButton.styleFrom(foregroundColor: exam.c1, minimumSize: const Size.fromHeight(46), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+              style: OutlinedButton.styleFrom(foregroundColor: fgc(exam.c1), minimumSize: const Size.fromHeight(46), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
               child: Text(a != null && !aicLiveAtt(a) ? 'Attempt again' : 'Attempt as free mock', style: const TextStyle(fontWeight: FontWeight.w800)),
             ),
           ),

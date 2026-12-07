@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../ui/dark.dart';
 import '../ui/nav.dart';
 
 import '../aic.dart';
@@ -165,7 +166,7 @@ class _TestFlowState extends State<TestFlow> {
     final exam = widget.exam;
     final p = _paper;
     return Scaffold(
-      backgroundColor: const Color(0xFFEEF2FF),
+      backgroundColor: bgc(const Color(0xFFEEF2FF)),
       appBar: AppBar(actions: const [HomeButton()], title: Text(widget.title, style: const TextStyle(fontWeight: FontWeight.w800))),
       body: _error != null
           ? Center(
@@ -192,17 +193,17 @@ class _TestFlowState extends State<TestFlow> {
     Widget fact(String v, String l) => Expanded(
           child: Container(
             padding: const EdgeInsets.symmetric(vertical: 10),
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
+            decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(12)),
             child: Column(children: [
-              Text(v, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: exam.c1)),
-              Text(l, style: const TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+              Text(v, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: fgc(exam.c1))),
+              Text(l, style: TextStyle(fontSize: 12, color: fgc(const Color(0xFF64748B)))),
             ]),
           ),
         );
     Widget line(IconData i, String t) => Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Icon(i, size: 20, color: exam.c1),
+            Icon(i, size: 20, color: fgc(exam.c1)),
             const SizedBox(width: 10),
             Expanded(child: Text(t, style: const TextStyle(fontSize: 14.5, height: 1.4))),
           ]),
@@ -214,8 +215,8 @@ class _TestFlowState extends State<TestFlow> {
           if (_stale) ...[
             Container(
               padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(color: const Color(0xFFDBEAFE), borderRadius: BorderRadius.circular(14)),
-              child: const Text('You had paused this mock under the old timing. It now starts fresh on the new 2026 timing.', style: TextStyle(fontSize: 14, height: 1.35, color: Color(0xFF1E3A8A), fontWeight: FontWeight.w700)),
+              decoration: BoxDecoration(color: bgc(const Color(0xFFDBEAFE)), borderRadius: BorderRadius.circular(14)),
+              child: Text('You had paused this mock under the old timing. It now starts fresh on the new 2026 timing.', style: TextStyle(fontSize: 14, height: 1.35, color: fgc(const Color(0xFF1E3A8A)), fontWeight: FontWeight.w700)),
             ),
             const SizedBox(height: 12),
           ],
@@ -229,7 +230,7 @@ class _TestFlowState extends State<TestFlow> {
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)),
+            decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(14)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Text('Before you start', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
               const SizedBox(height: 10),
@@ -249,12 +250,12 @@ class _TestFlowState extends State<TestFlow> {
             const SizedBox(height: 12),
             Container(
               padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)),
+              decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(14)),
               child: Row(children: [
                 for (final t in const [(true, 'Timed · 15 min'), (false, 'Untimed practice')])
                   Expanded(
                     child: Material(
-                      color: _timed == t.$1 ? exam.c1 : Colors.transparent,
+                      color: bgc(_timed == t.$1 ? exam.c1 : Colors.transparent),
                       borderRadius: BorderRadius.circular(10),
                       child: InkWell(
                         borderRadius: BorderRadius.circular(10),
@@ -262,7 +263,7 @@ class _TestFlowState extends State<TestFlow> {
                         child: Container(
                           height: 44,
                           alignment: Alignment.center,
-                          child: Text(t.$2, style: TextStyle(fontWeight: FontWeight.w800, color: _timed == t.$1 ? Colors.white : const Color(0xFF334155))),
+                          child: Text(t.$2, style: TextStyle(fontWeight: FontWeight.w800, color: fgc(_timed == t.$1 ? Colors.white : const Color(0xFF334155)))),
                         ),
                       ),
                     ),
@@ -273,7 +274,7 @@ class _TestFlowState extends State<TestFlow> {
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)),
+            decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(14)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(p.units.length > 1 ? (p.rules.aicParts ? 'Parts' : (p.rules.mts ? 'Sessions' : 'Sections')) : 'Paper', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
               const SizedBox(height: 8),
@@ -282,7 +283,7 @@ class _TestFlowState extends State<TestFlow> {
                   padding: const EdgeInsets.only(bottom: 6),
                   child: Row(children: [
                     Expanded(child: Text(u.label, style: const TextStyle(fontWeight: FontWeight.w600))),
-                    Text('Q${u.from + 1}–${u.to + 1} · ${(u.seconds > 0 ? u.seconds : p.rules.unitSeconds) ~/ 60} min', style: const TextStyle(color: Color(0xFF64748B))),
+                    Text('Q${u.from + 1}–${u.to + 1} · ${(u.seconds > 0 ? u.seconds : p.rules.unitSeconds) ~/ 60} min', style: TextStyle(color: fgc(const Color(0xFF64748B)))),
                   ]),
                 ),
             ]),
@@ -307,7 +308,7 @@ class _TestFlowState extends State<TestFlow> {
             Expanded(
               child: FilledButton(
                 onPressed: _starting ? null : () => _begin(_saved != null),
-                style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size.fromHeight(52), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+                style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(52), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                 child: _starting
                     ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white))
                     : Text(_saved != null ? 'Resume test' : 'I am ready to begin', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
@@ -490,17 +491,17 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
       child: Padding(
         padding: const EdgeInsets.only(top: 10),
         child: Material(
-          color: on ? c : Colors.white,
-          shape: const StadiumBorder(side: BorderSide(color: c, width: 1.5)),
+          color: bgc(on ? c : Colors.white),
+          shape: StadiumBorder(side: BorderSide(color: lnc(c), width: 1.5)),
           child: InkWell(
             customBorder: const StadiumBorder(),
             onTap: _saveBusy ? null : _toggleSave,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Icon(on ? Icons.bookmark : Icons.bookmark_border, size: 18, color: on ? Colors.white : c),
+                Icon(on ? Icons.bookmark : Icons.bookmark_border, size: 18, color: fgc(on ? Colors.white : c)),
                 const SizedBox(width: 5),
-                Text(on ? 'Saved' : 'Save for revision', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: on ? Colors.white : c)),
+                Text(on ? 'Saved' : 'Save for revision', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: fgc(on ? Colors.white : c))),
               ]),
             ),
           ),
@@ -520,9 +521,9 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
   Widget _solPanel(String title, IconData icon, Color c, String html, [String img = '']) => Container(
         margin: const EdgeInsets.only(top: 8),
         padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
-        decoration: BoxDecoration(color: Color.lerp(Colors.white, c, 0.06), borderRadius: BorderRadius.circular(10), border: Border(left: BorderSide(color: c, width: 3))),
+        decoration: BoxDecoration(color: bgc(Color.lerp(Colors.white, c, 0.06)), borderRadius: BorderRadius.circular(10), border: Border(left: BorderSide(color: lnc(c), width: 3))),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [Icon(icon, size: 16, color: c), const SizedBox(width: 5), Text(title, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: c))]),
+          Row(children: [Icon(icon, size: 16, color: fgc(c)), const SizedBox(width: 5), Text(title, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: fgc(c)))]),
           const SizedBox(height: 4),
           if (html.isNotEmpty) SolutionBody(html, size: 14.5),
           if (img.isNotEmpty) Figure(img),
@@ -538,18 +539,18 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
           onPressed: _viewSolution,
           style: OutlinedButton.styleFrom(
             minimumSize: const Size.fromHeight(48),
-            foregroundColor: const Color(0xFF047857),
-            backgroundColor: const Color(0xFFECFDF5),
+            foregroundColor: fgc(const Color(0xFF047857)),
+            backgroundColor: bgc(const Color(0xFFECFDF5)),
             side: const BorderSide(color: Color(0xFF10B981), width: 1.5),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
           ),
           icon: const Icon(Icons.lightbulb_outline, size: 20),
           label: const Text('View Solution', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 15.5)),
         ),
-        const Padding(
+        Padding(
           padding: EdgeInsets.only(top: 5, bottom: 2),
           child: Text('Check your answer and read the solution. After this the answer cannot be changed.',
-              textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: softMuted, fontWeight: FontWeight.w600)),
+              textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: fgc(softMuted), fontWeight: FontWeight.w600)),
         ),
       ];
     }
@@ -562,18 +563,18 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
     return [
       Container(
         padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-        decoration: BoxDecoration(color: Color.lerp(Colors.white, c, 0.08), borderRadius: BorderRadius.circular(12), border: Border.all(color: Color.lerp(Colors.white, c, 0.45)!)),
+        decoration: BoxDecoration(color: bgc(Color.lerp(Colors.white, c, 0.08)), borderRadius: BorderRadius.circular(12), border: Border.all(color: lnc(Color.lerp(Colors.white, c, 0.45)!))),
         child: Row(children: [
-          Icon(st == 'right' ? Icons.check_circle : (st == 'wrong' ? Icons.cancel : Icons.info_outline), color: c, size: 20),
+          Icon(st == 'right' ? Icons.check_circle : (st == 'wrong' ? Icons.cancel : Icons.info_outline), color: fgc(c), size: 20),
           const SizedBox(width: 8),
-          Expanded(child: Text(msg, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: c))),
+          Expanded(child: Text(msg, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: fgc(c)))),
         ]),
       ),
       if (q.explanation.isNotEmpty || q.solutionImage.isNotEmpty) _solPanel('Solution', Icons.lightbulb_outline, const Color(0xFF2563EB), q.explanation, q.solutionImage),
       if (q.trick.isNotEmpty) _solPanel('Quick trick', Icons.bolt, const Color(0xFFD97706), q.trick),
       if (q.concept.isNotEmpty) _solPanel('Concept', Icons.psychology_outlined, const Color(0xFF7C3AED), q.concept),
       if (q.explanation.isEmpty && q.solutionImage.isEmpty && q.trick.isEmpty && q.concept.isEmpty)
-        const Padding(padding: EdgeInsets.only(top: 8), child: Text('A written solution is not available for this question.', style: TextStyle(fontSize: 13, color: softMuted, fontWeight: FontWeight.w600))),
+        Padding(padding: EdgeInsets.only(top: 8), child: Text('A written solution is not available for this question.', style: TextStyle(fontSize: 13, color: fgc(softMuted), fontWeight: FontWeight.w600))),
       if (st != 'right' && '${q.raw['id'] ?? ''}'.isNotEmpty) _saveRow(), // TSSC-PRACSAVE-V1
       const SizedBox(height: 4),
     ];
@@ -790,9 +791,9 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
     return Container(
       margin: const EdgeInsets.only(top: 4, bottom: 8),
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-      decoration: BoxDecoration(color: const Color(0xFFEFF6FF), borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFBFDBFE))),
+      decoration: BoxDecoration(color: bgc(const Color(0xFFEFF6FF)), borderRadius: BorderRadius.circular(14), border: Border.all(color: lnc(const Color(0xFFBFDBFE)))),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        const Text('हिंदी संस्करण', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Color(0xFF1D4ED8))),
+        Text('हिंदी संस्करण', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: fgc(const Color(0xFF1D4ED8)))),
         const SizedBox(height: 6),
         Rich(questionHtml(h.text), size: 15.5, weight: FontWeight.w600),
         const SizedBox(height: 6),
@@ -801,7 +802,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
             Padding(
               padding: const EdgeInsets.only(top: 4),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('$k)  ', style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF1D4ED8))),
+                Text('$k)  ', style: TextStyle(fontWeight: FontWeight.w800, color: fgc(const Color(0xFF1D4ED8)))),
                 Expanded(child: Rich(h.option(k), size: 15)),
               ]),
             ),
@@ -831,7 +832,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.white,
+      backgroundColor: bgc(Colors.white),
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (c) => StatefulBuilder(builder: (c, set) {
         final secs = p.sections.where((s) => s.from >= unit.from && s.to <= unit.to).toList();
@@ -839,19 +840,19 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
         // TSSC-EXAMUI-V1: five statuses, each with a live count
         Widget legend(Color col, String t, int n, {Color? edge, bool dot = false}) => Row(mainAxisSize: MainAxisSize.min, children: [
               Stack(clipBehavior: Clip.none, children: [
-                Container(width: 14, height: 14, decoration: BoxDecoration(color: col, borderRadius: BorderRadius.circular(4), border: edge == null ? null : Border.all(color: edge, width: 1.5))),
-                if (dot) const Positioned(right: -3, top: -3, child: CircleAvatar(radius: 3.5, backgroundColor: _answered)),
+                Container(width: 14, height: 14, decoration: BoxDecoration(color: bgc(col), borderRadius: BorderRadius.circular(4), border: edge == null ? null : Border.all(color: lnc(edge), width: 1.5))),
+                if (dot) Positioned(right: -3, top: -3, child: CircleAvatar(radius: 3.5, backgroundColor: bgc(_answered))),
               ]),
               const SizedBox(width: 6),
               Text(t, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600)),
               const SizedBox(width: 4),
-              Text('$n', style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w900, color: Color(0xFF0F172A))),
+              Text('$n', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w900, color: fgc(const Color(0xFF0F172A)))),
             ]);
         Widget attRow(String l, int a, int t, {bool bold = false}) => Padding(
               padding: const EdgeInsets.symmetric(vertical: 2),
               child: Row(children: [
-                Expanded(child: Text(l, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, fontWeight: bold ? FontWeight.w800 : FontWeight.w600, color: bold ? const Color(0xFF0F172A) : const Color(0xFF64748B)))),
-                Text('$a / $t', style: TextStyle(fontSize: 12.5, fontWeight: bold ? FontWeight.w800 : FontWeight.w600, color: bold ? const Color(0xFF0F172A) : const Color(0xFF64748B))),
+                Expanded(child: Text(l, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, fontWeight: bold ? FontWeight.w800 : FontWeight.w600, color: fgc(bold ? const Color(0xFF0F172A) : const Color(0xFF64748B))))),
+                Text('$a / $t', style: TextStyle(fontSize: 12.5, fontWeight: bold ? FontWeight.w800 : FontWeight.w600, color: fgc(bold ? const Color(0xFF0F172A) : const Color(0xFF64748B)))),
               ]),
             );
         int att(int from, int to) => [for (var i = from; i <= to; i++) if (pr.answers[i] != null) i].length;
@@ -861,7 +862,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
               child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: const Color(0xFFCBD5E1), borderRadius: BorderRadius.circular(4)))),
+                Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: bgc(const Color(0xFFCBD5E1)), borderRadius: BorderRadius.circular(4)))),
                 const SizedBox(height: 10),
                 Text(unit.label, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 8),
@@ -885,11 +886,11 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                   Container(
                     margin: const EdgeInsets.only(top: 10),
                     padding: const EdgeInsets.fromLTRB(10, 7, 10, 7),
-                    decoration: BoxDecoration(color: const Color(0xFFF8FAFC), borderRadius: BorderRadius.circular(8), border: Border.all(color: const Color(0xFFE2E8F0))),
+                    decoration: BoxDecoration(color: bgc(const Color(0xFFF8FAFC)), borderRadius: BorderRadius.circular(8), border: Border.all(color: lnc(const Color(0xFFE2E8F0)))),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                      const Text('Attempted', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
+                      Text('Attempted', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: fgc(const Color(0xFF0F172A)))),
                       for (final s in p.sections) attRow(s.label, att(s.from, s.to), s.to - s.from + 1),
-                      const Divider(height: 8, color: Color(0xFFE2E8F0)),
+                      Divider(height: 8, color: lnc(const Color(0xFFE2E8F0))),
                       attRow('Total', att(0, p.questions.length - 1), p.questions.length, bold: true),
                     ]),
                   ),
@@ -898,7 +899,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                   child: SingleChildScrollView(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       for (final s in secs) ...[
-                        if (secs.length > 1) Padding(padding: const EdgeInsets.only(top: 6, bottom: 6), child: Text(s.label, style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF475569)))),
+                        if (secs.length > 1) Padding(padding: const EdgeInsets.only(top: 6, bottom: 6), child: Text(s.label, style: TextStyle(fontWeight: FontWeight.w800, color: fgc(const Color(0xFF475569))))),
                         Wrap(spacing: 8, runSpacing: 8, children: [
                           for (var i = s.from; i <= s.to; i++)
                             InkWell(
@@ -912,16 +913,16 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                                 height: 44,
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(
-                                  color: _stateColor(i),
+                                  color: bgc(_stateColor(i)),
                                   borderRadius: BorderRadius.circular(10),
                                   border: i == pr.current
-                                      ? Border.all(color: const Color(0xFF0F172A), width: 2.5)
-                                      : (_stateColor(i) == _notAnswered ? Border.all(color: _notAnsweredEdge, width: 1.5) : null),
+                                      ? Border.all(color: fgc(const Color(0xFF0F172A)), width: 2.5)
+                                      : (_stateColor(i) == _notAnswered ? Border.all(color: lnc(_notAnsweredEdge), width: 1.5) : null),
                                 ),
                                 child: Stack(clipBehavior: Clip.none, children: [
-                                  Text('${i + 1}', style: TextStyle(fontWeight: FontWeight.w800, color: _stateColor(i) == const Color(0xFFE2E8F0) || _stateColor(i) == _notAnswered ? const Color(0xFF334155) : Colors.white)),
+                                  Text('${i + 1}', style: TextStyle(fontWeight: FontWeight.w800, color: fgc(_stateColor(i) == const Color(0xFFE2E8F0) || _stateColor(i) == _notAnswered ? const Color(0xFF334155) : Colors.white))),
                                   if (pr.marked.contains(i) && pr.answers[i] != null)
-                                    const Positioned(right: -10, top: -10, child: CircleAvatar(radius: 6, backgroundColor: _answered)),
+                                    Positioned(right: -10, top: -10, child: CircleAvatar(radius: 6, backgroundColor: bgc(_answered))),
                                 ]),
                               ),
                             ),
@@ -936,7 +937,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                     Navigator.pop(c);
                     _confirmSubmitUnit();
                   },
-                  style: FilledButton.styleFrom(backgroundColor: widget.exam.c1, minimumSize: const Size.fromHeight(50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+                  style: FilledButton.styleFrom(backgroundColor: bgc(widget.exam.c1), minimumSize: const Size.fromHeight(50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                   child: Text(_practice ? 'Finish practice' : (_lastUnit ? 'Submit test' : 'Submit ${unit.label}'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
                 ),
               ]),
@@ -980,7 +981,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(widget.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: baloo(17.5)),
-                  Text(_subtitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: exam.c1, fontWeight: FontWeight.w800)),
+                  Text(_subtitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: fgc(exam.c1), fontWeight: FontWeight.w800)),
                 ]),
               ),
             ]),
@@ -989,27 +990,27 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                 Container(
                   height: 40,
                   padding: const EdgeInsets.symmetric(horizontal: 10),
-                  decoration: BoxDecoration(color: const Color(0xFFECFDF5), borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFF6EE7B7), width: 1.5)),
+                  decoration: BoxDecoration(color: bgc(const Color(0xFFECFDF5)), borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFF6EE7B7), width: 1.5)),
                   child: Row(children: [
-                    const Text('Practice', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13, color: Color(0xFF065F46))),
+                    Text('Practice', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13, color: fgc(const Color(0xFF065F46)))),
                     const SizedBox(width: 7),
-                    const Icon(Icons.check, size: 15, color: _okC),
-                    Text('${_seenCount('right')}', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14, color: _okC)),
+                    Icon(Icons.check, size: 15, color: fgc(_okC)),
+                    Text('${_seenCount('right')}', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 14, color: fgc(_okC))),
                     const SizedBox(width: 6),
-                    const Icon(Icons.close, size: 15, color: _badC),
-                    Text('${_seenCount('wrong')}', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14, color: _badC)),
+                    Icon(Icons.close, size: 15, color: fgc(_badC)),
+                    Text('${_seenCount('wrong')}', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 14, color: fgc(_badC))),
                   ]),
                 )
               else
               Container(
                 height: 40,
                 padding: const EdgeInsets.symmetric(horizontal: 10),
-                decoration: softCard(radius: 14).copyWith(color: low ? const Color(0xFFFEE2E2) : Colors.white),
+                decoration: softCard(radius: 14).copyWith(color: bgc(low ? const Color(0xFFFEE2E2) : Colors.white)),
                 child: Row(children: [
-                  Icon(Icons.timer_outlined, size: 18, color: low ? const Color(0xFFDC2626) : exam.c1),
+                  Icon(Icons.timer_outlined, size: 18, color: fgc(low ? const Color(0xFFDC2626) : exam.c1)),
                   const SizedBox(width: 4),
                   Text(pr.untimed ? 'Untimed' : _clock(left),
-                      style: TextStyle(fontWeight: FontWeight.w900, fontSize: 15, fontFeatures: const [FontFeature.tabularFigures()], color: low ? const Color(0xFFDC2626) : softInk)),
+                      style: TextStyle(fontWeight: FontWeight.w900, fontSize: 15, fontFeatures: const [FontFeature.tabularFigures()], color: fgc(low ? const Color(0xFFDC2626) : softInk))),
                 ]),
               ),
               const SizedBox(width: 6),
@@ -1030,12 +1031,12 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                     padding: const EdgeInsets.all(24),
                     decoration: softCard(radius: 24),
                     child: Column(mainAxisSize: MainAxisSize.min, children: [
-                      Icon(Icons.pause_circle_filled_rounded, size: 64, color: exam.c1),
+                      Icon(Icons.pause_circle_filled_rounded, size: 64, color: fgc(exam.c1)),
                       const SizedBox(height: 10),
                       Text('Test paused', style: baloo(22)),
-                      Text(pr.untimed ? 'Untimed practice' : '${_clock(left)} left in ${unit.label}', style: const TextStyle(color: softMuted, fontWeight: FontWeight.w600)),
+                      Text(pr.untimed ? 'Untimed practice' : '${_clock(left)} left in ${unit.label}', style: TextStyle(color: fgc(softMuted), fontWeight: FontWeight.w600)),
                       const SizedBox(height: 14),
-                      FilledButton.icon(onPressed: _togglePause, style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size(160, 48)), icon: const Icon(Icons.play_arrow_rounded), label: const Text('Resume', style: TextStyle(fontWeight: FontWeight.w800))),
+                      FilledButton.icon(onPressed: _togglePause, style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size(160, 48)), icon: const Icon(Icons.play_arrow_rounded), label: const Text('Resume', style: TextStyle(fontWeight: FontWeight.w800))),
                     ]),
                   ),
                 )
@@ -1056,7 +1057,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                                 Flexible(
                                   child: TextButton(
                                     onPressed: _enLoading ? null : _toggleEnglish,
-                                    style: TextButton.styleFrom(visualDensity: VisualDensity.compact, foregroundColor: exam.c1, padding: const EdgeInsets.symmetric(horizontal: 8)),
+                                    style: TextButton.styleFrom(visualDensity: VisualDensity.compact, foregroundColor: fgc(exam.c1), padding: const EdgeInsets.symmetric(horizontal: 8)),
                                     child: _enLoading
                                         ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
                                         : FittedBox(
@@ -1073,13 +1074,13 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                             if ('${q.raw['_month'] ?? ''}'.isNotEmpty)
                               Padding(
                                 padding: const EdgeInsets.only(top: 6),
-                                child: Text('🗓 ${q.raw['_month']}', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: widget.exam.c1)),
+                                child: Text('🗓 ${q.raw['_month']}', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: fgc(widget.exam.c1))),
                               ),
                             if ('${q.raw['_src'] ?? ''}'.isNotEmpty)
                               Padding(
                                 padding: const EdgeInsets.only(top: 6),
                                 child: Text('📌 Asked in ${q.raw['_src']}${q.raw['_srcQ'] != null ? ' · Q${q.raw['_srcQ']}' : ''}',
-                                    style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: widget.exam.c1)),
+                                    style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: fgc(widget.exam.c1))),
                               ),
                             const SizedBox(height: 8),
                             Rich(questionHtml(shown.text), size: 16.5, weight: FontWeight.w600),
@@ -1095,7 +1096,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                               if (pr.answers[pr.current] != null && !_locked)
                                 TextButton.icon(
                                   onPressed: _clear,
-                                  style: TextButton.styleFrom(foregroundColor: softMuted, visualDensity: VisualDensity.compact),
+                                  style: TextButton.styleFrom(foregroundColor: fgc(softMuted), visualDensity: VisualDensity.compact),
                                   icon: const Icon(Icons.backspace_outlined, size: 16),
                                   label: const Text('Clear', style: TextStyle(fontWeight: FontWeight.w700)),
                                 ),
@@ -1106,7 +1107,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                   ),
                   Container(
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: bgc(Colors.white),
                       borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
                       boxShadow: [BoxShadow(color: const Color(0xFF6366F1).withValues(alpha: .10), blurRadius: 24, offset: const Offset(0, -8))],
                     ),
@@ -1124,8 +1125,8 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                               style: OutlinedButton.styleFrom(
                                 minimumSize: const Size.fromHeight(48),
                                 padding: const EdgeInsets.symmetric(horizontal: 6),
-                                foregroundColor: _markedC,
-                                side: const BorderSide(color: Color(0xFFA78BFA), width: 2),
+                                foregroundColor: fgc(_markedC),
+                                side: BorderSide(color: lnc(const Color(0xFFA78BFA)), width: 2),
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
                               ),
                               child: FittedBox(fit: BoxFit.scaleDown, child: Text(pr.marked.contains(pr.current) ? 'Unmark' : 'Mark & next', maxLines: 1, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14.5))),
@@ -1187,7 +1188,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
             child: InkWell(
               borderRadius: BorderRadius.circular(14),
               onTap: onTap,
-              child: SizedBox(width: 40, height: 40, child: Icon(icon, color: widget.exam.c1, size: 24)),
+              child: SizedBox(width: 40, height: 40, child: Icon(icon, color: fgc(widget.exam.c1), size: 24)),
             ),
           ),
         ),
@@ -1196,20 +1197,20 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
   Widget _square(IconData icon, VoidCallback? onTap, String tip) => Tooltip(
         message: tip,
         child: Material(
-          color: Color.lerp(Colors.white, widget.exam.c1, onTap == null ? .05 : .12),
+          color: bgc(Color.lerp(Colors.white, widget.exam.c1, onTap == null ? .05 : .12)),
           borderRadius: BorderRadius.circular(15),
           child: InkWell(
             borderRadius: BorderRadius.circular(15),
             onTap: onTap,
-            child: SizedBox(width: 48, height: 48, child: Icon(icon, color: onTap == null ? const Color(0xFFCBD5E1) : widget.exam.c1, size: 24)),
+            child: SizedBox(width: 48, height: 48, child: Icon(icon, color: fgc(onTap == null ? const Color(0xFFCBD5E1) : widget.exam.c1), size: 24)),
           ),
         ),
       );
 
   Widget _pill(String t, Color fg, Color bg) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
-        child: Text(t, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w900, color: fg)),
+        decoration: BoxDecoration(color: bgc(bg), borderRadius: BorderRadius.circular(999)),
+        child: Text(t, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w900, color: fgc(fg))),
       );
 
   Widget _sectionStrip() {
@@ -1234,13 +1235,13 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                       height: 6,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(6),
-                        color: bar,
+                        color: bgc(bar),
                         gradient: on ? LinearGradient(colors: [Color.lerp(c1, Colors.white, .3)!, c1]) : null,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(s.label, maxLines: 1, overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: on ? c1 : (inUnit ? softMuted : const Color(0xFFA5A8C8)))),
+                        style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: fgc(on ? c1 : (inUnit ? softMuted : const Color(0xFFA5A8C8))))),
                   ]),
                 ),
               ),
@@ -1264,14 +1265,14 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
       final sel = !_locked && pr.answers[pr.current] == k;
       return Expanded(
         child: Material(
-          color: lc != null ? Color.lerp(Colors.white, lc, 0.12) : (sel ? Color.lerp(Colors.white, exam.c1, 0.10) : const Color(0xFFF8FAFF)),
+          color: bgc(lc != null ? Color.lerp(Colors.white, lc, 0.12) : (sel ? Color.lerp(Colors.white, exam.c1, 0.10) : const Color(0xFFF8FAFF))),
           borderRadius: BorderRadius.circular(18),
           child: InkWell(
             borderRadius: BorderRadius.circular(18),
             onTap: () => _pick(k),
             child: Container(
               padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
-              decoration: BoxDecoration(borderRadius: BorderRadius.circular(18), border: Border.all(color: lc ?? (sel ? exam.c1 : Colors.transparent), width: 2)),
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(18), border: Border.all(color: lnc(lc ?? (sel ? exam.c1 : Colors.transparent)), width: 2)),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 _letter(k, sel, lc),
                 SizedBox(height: 124, child: Center(child: Figure(_img(k, shown), maxHeight: 112, tapZoom: false))),
@@ -1310,9 +1311,9 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
         child: Ink(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
-            color: lc != null ? Color.lerp(Colors.white, lc, 0.10) : (sel ? null : const Color(0xFFF8FAFF)),
-            gradient: sel ? LinearGradient(colors: [Color.lerp(Colors.white, c1, .06)!, Color.lerp(Colors.white, c1, .14)!], begin: Alignment.topCenter, end: Alignment.bottomCenter) : null,
-            border: Border.all(color: lc ?? (sel ? c1 : Colors.transparent), width: 2),
+            color: bgc(lc != null ? Color.lerp(Colors.white, lc, 0.10) : (sel ? null : const Color(0xFFF8FAFF))),
+            gradient: sel ? LinearGradient(colors: [bgc(Color.lerp(Colors.white, c1, .06)!), bgc(Color.lerp(Colors.white, c1, .14)!)], begin: Alignment.topCenter, end: Alignment.bottomCenter) : null,
+            border: Border.all(color: lnc(lc ?? (sel ? c1 : Colors.transparent)), width: 2),
           ),
           child: InkWell(
             borderRadius: BorderRadius.circular(18),
@@ -1404,7 +1405,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
         width: 34,
         height: 34,
         alignment: Alignment.center,
-        decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: lock),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: bgc(lock)),
         child: Text(k, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15, color: Colors.white)),
       );
     }
@@ -1415,11 +1416,11 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
-        color: sel ? null : Colors.white,
+        color: bgc(sel ? null : Colors.white),
         gradient: sel ? LinearGradient(colors: [Color.lerp(c1, Colors.white, .25)!, c1], begin: Alignment.topCenter, end: Alignment.bottomCenter) : null,
         boxShadow: [BoxShadow(color: (sel ? c1 : const Color(0xFF6366F1)).withValues(alpha: sel ? .35 : .12), blurRadius: sel ? 10 : 6, offset: const Offset(0, 3))],
       ),
-      child: Text(k, style: TextStyle(fontWeight: FontWeight.w900, fontSize: 15, color: sel ? Colors.white : c1)),
+      child: Text(k, style: TextStyle(fontWeight: FontWeight.w900, fontSize: 15, color: fgc(sel ? Colors.white : c1))),
     );
   }
 }

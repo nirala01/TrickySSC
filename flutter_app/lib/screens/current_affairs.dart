@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../ui/dark.dart';
 import '../ui/nav.dart';
 import '../test/engine.dart';
 import '../test/test_screen.dart';
@@ -199,9 +200,9 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
                 child: Row(children: [
-                  const Icon(Icons.date_range, size: 16, color: softMuted),
+                  Icon(Icons.date_range, size: 16, color: fgc(softMuted)),
                   const SizedBox(width: 5),
-                  Text(_period, style: const TextStyle(fontSize: 14.5, color: softMuted, fontWeight: FontWeight.w700)),
+                  Text(_period, style: TextStyle(fontSize: 14.5, color: fgc(softMuted), fontWeight: FontWeight.w700)),
                 ]),
               ),
               for (var i = 0; i < _topics.length; i++) _topicCard(i, _topics[i]),
@@ -237,7 +238,7 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
           Expanded(
             child: FilledButton.icon(
               onPressed: _today,
-              style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: const Color(0xFF0E7490), minimumSize: const Size.fromHeight(44)),
+              style: FilledButton.styleFrom(backgroundColor: bgc(Colors.white), foregroundColor: fgc(const Color(0xFF0E7490)), minimumSize: const Size.fromHeight(44)),
               icon: const Icon(Icons.menu_book, size: 18),
               label: const Text('Read today', style: TextStyle(fontWeight: FontWeight.w800)),
             ),
@@ -246,7 +247,7 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
           Expanded(
             child: OutlinedButton.icon(
               onPressed: _daily,
-              style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: Colors.white, width: 1.4), minimumSize: const Size.fromHeight(44)),
+              style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: BorderSide(color: lnc(Colors.white), width: 1.4), minimumSize: const Size.fromHeight(44)),
               icon: const Icon(Icons.calendar_month, size: 18),
               label: const Text('All days', style: TextStyle(fontWeight: FontWeight.w800)),
             ),
@@ -268,14 +269,14 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
             width: 46,
             height: 46,
             decoration: BoxDecoration(color: c.withValues(alpha: .12), borderRadius: BorderRadius.circular(14)),
-            child: Icon(_topicIcon(t), color: c, size: 25),
+            child: Icon(_topicIcon(t), color: fgc(c), size: 25),
           ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(t.name, style: baloo(18, height: 1.2)),
               const SizedBox(height: 2),
-              Text(_period, style: const TextStyle(fontSize: 13, color: softMuted, fontWeight: FontWeight.w600)),
+              Text(_period, style: TextStyle(fontSize: 13, color: fgc(softMuted), fontWeight: FontWeight.w600)),
             ]),
           ),
         ]),
@@ -284,7 +285,7 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
           Expanded(
             child: OutlinedButton.icon(
               onPressed: () => _read(t),
-              style: OutlinedButton.styleFrom(foregroundColor: c, side: BorderSide(color: c, width: 1.4), minimumSize: const Size.fromHeight(42)),
+              style: OutlinedButton.styleFrom(foregroundColor: fgc(c), side: BorderSide(color: lnc(c), width: 1.4), minimumSize: const Size.fromHeight(42)),
               icon: const Icon(Icons.menu_book, size: 18),
               label: const Text('Read here', style: TextStyle(fontWeight: FontWeight.w800)),
             ),
@@ -293,7 +294,7 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
           Expanded(
             child: FilledButton.icon(
               onPressed: () => _test(t),
-              style: FilledButton.styleFrom(backgroundColor: c, foregroundColor: Colors.white, minimumSize: const Size.fromHeight(42)),
+              style: FilledButton.styleFrom(backgroundColor: bgc(c), foregroundColor: Colors.white, minimumSize: const Size.fromHeight(42)),
               icon: const Icon(Icons.quiz, size: 18),
               label: const Text('Attempt test', style: TextStyle(fontWeight: FontWeight.w800)),
             ),
@@ -356,13 +357,13 @@ class _CaTopicTestsScreenState extends State<CaTopicTestsScreen> {
     } else if (t.en.isNotEmpty && t.hi.isNotEmpty) {
       final picked = await showModalBottomSheet<String>(
         context: context,
-        backgroundColor: Colors.white,
+        backgroundColor: bgc(Colors.white),
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
         builder: (c) => SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text('${widget.topic.name} · Test ${t.num}', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: exam.ink)),
+              Text('${widget.topic.name} · Test ${t.num}', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: fgc(exam.ink))),
               const SizedBox(height: 12),
               Row(children: [
                 for (final l in const [('en', 'English'), ('hi', 'हिंदी')]) ...[
@@ -370,7 +371,7 @@ class _CaTopicTestsScreenState extends State<CaTopicTestsScreen> {
                   Expanded(
                     child: FilledButton(
                       onPressed: () => Navigator.pop(c, l.$1),
-                      style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size.fromHeight(50)),
+                      style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(50)),
                       child: Text(l.$2, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                     ),
                   ),
@@ -431,12 +432,12 @@ class _CaTopicTestsScreenState extends State<CaTopicTestsScreen> {
                         Padding(
                           padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
                           child: Text('Current affairs tests · ${widget.period}\nNewest questions first · 25 questions · 15 min or untimed · FREE',
-                              style: const TextStyle(fontSize: 13.5, height: 1.45, color: softMuted, fontWeight: FontWeight.w700)),
+                              style: TextStyle(fontSize: 13.5, height: 1.45, color: fgc(softMuted), fontWeight: FontWeight.w700)),
                         ),
                         if (pool.tests.isEmpty)
-                          const Padding(
+                          Padding(
                             padding: EdgeInsets.all(36),
-                            child: Center(child: Text('Tests for this topic are being added. Please check again soon.', textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: softMuted))),
+                            child: Center(child: Text('Tests for this topic are being added. Please check again soon.', textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: fgc(softMuted)))),
                           ),
                         for (final t in pool.tests)
                           Builder(builder: (_) {
@@ -515,7 +516,7 @@ class _CaTopicNotesScreenState extends State<CaTopicNotesScreen> {
       context,
       exam,
       Scaffold(
-        backgroundColor: const Color(0xFFEEF2FF),
+        backgroundColor: bgc(const Color(0xFFEEF2FF)),
         appBar: softAppBar(widget.topic.name),
         body: _failed
             ? Center(
@@ -529,24 +530,24 @@ class _CaTopicNotesScreenState extends State<CaTopicNotesScreen> {
                 : ListView(padding: EdgeInsets.fromLTRB(12, 10, 12, 16 + MediaQuery.of(context).padding.bottom), children: [
                     Padding(
                       padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
-                      child: Text('Current affairs · ${widget.period}', style: const TextStyle(fontSize: 14, color: Color(0xFF475569), fontWeight: FontWeight.w700)),
+                      child: Text('Current affairs · ${widget.period}', style: TextStyle(fontSize: 14, color: fgc(const Color(0xFF475569)), fontWeight: FontWeight.w700)),
                     ),
                     if (parts.isEmpty)
-                      const Padding(
+                      Padding(
                         padding: EdgeInsets.all(36),
-                        child: Center(child: Text('Notes for this topic are being added. Please check again soon.', textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: Color(0xFF475569)))),
+                        child: Center(child: Text('Notes for this topic are being added. Please check again soon.', textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: fgc(const Color(0xFF475569))))),
                       ),
                     for (final p in parts)
                       Container(
                         margin: const EdgeInsets.only(bottom: 10),
                         padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
-                        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), border: const Border(left: BorderSide(color: Color(0xFF0E7490), width: 4))),
+                        decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(16), border: const Border(left: BorderSide(color: Color(0xFF0E7490), width: 4))),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           if (p.$1.isNotEmpty) ...[
-                            Text(p.$1, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: exam.ink, height: 1.25)),
+                            Text(p.$1, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: fgc(exam.ink), height: 1.25)),
                             const SizedBox(height: 4),
                           ],
-                          HtmlWidget(p.$2, textStyle: const TextStyle(fontSize: 15, height: 1.45, color: Color(0xFF1E293B)), customStylesBuilder: _caStyles),
+                          HtmlWidget(p.$2, textStyle: TextStyle(fontSize: 15, height: 1.45, color: fgc(const Color(0xFF1E293B))), customStylesBuilder: _caStyles),
                         ]),
                       ),
                   ]),
@@ -597,7 +598,7 @@ class _CaDailyScreenState extends State<CaDailyScreen> {
       context,
       exam,
       Scaffold(
-        backgroundColor: const Color(0xFFEEF2FF),
+        backgroundColor: bgc(const Color(0xFFEEF2FF)),
         appBar: softAppBar('Daily current affairs'),
         body: _failed
             ? Center(
@@ -615,7 +616,7 @@ class _CaDailyScreenState extends State<CaDailyScreen> {
                       for (final g in groups.entries) ...[
                         Padding(
                           padding: const EdgeInsets.fromLTRB(4, 14, 4, 8),
-                          child: Text(g.key, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: exam.ink)),
+                          child: Text(g.key, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: fgc(exam.ink))),
                         ),
                         for (final d in g.value) _row(d),
                       ],
@@ -649,7 +650,7 @@ class _CaDailyScreenState extends State<CaDailyScreen> {
                     const Text('Exam-ready news + 8 practice MCQs', style: TextStyle(color: Color(0xEEFFFFFF), fontSize: 13.5)),
                   ]),
                 ),
-                const CircleAvatar(radius: 20, backgroundColor: Colors.white, child: Icon(Icons.arrow_forward, color: Color(0xFF0E7490))),
+                CircleAvatar(radius: 20, backgroundColor: bgc(Colors.white), child: Icon(Icons.arrow_forward, color: fgc(const Color(0xFF0E7490)))),
               ]),
             ),
           ),
@@ -659,7 +660,7 @@ class _CaDailyScreenState extends State<CaDailyScreen> {
   Widget _row((String, DateTime) d) => Padding(
         padding: const EdgeInsets.only(bottom: 8),
         child: Material(
-          color: Colors.white,
+          color: bgc(Colors.white),
           borderRadius: BorderRadius.circular(14),
           child: InkWell(
             borderRadius: BorderRadius.circular(14),
@@ -670,20 +671,20 @@ class _CaDailyScreenState extends State<CaDailyScreen> {
                 Container(
                   width: 48,
                   height: 48,
-                  decoration: BoxDecoration(color: const Color(0xFFCFFAFE), borderRadius: BorderRadius.circular(12)),
+                  decoration: BoxDecoration(color: bgc(const Color(0xFFCFFAFE)), borderRadius: BorderRadius.circular(12)),
                   child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Text('${d.$2.day}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Color(0xFF0E7490), height: 1)),
-                    Text(_months[d.$2.month - 1].substring(0, 3), style: const TextStyle(fontSize: 12, color: Color(0xFF0E7490), fontWeight: FontWeight.w700)),
+                    Text('${d.$2.day}', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: fgc(const Color(0xFF0E7490)), height: 1)),
+                    Text(_months[d.$2.month - 1].substring(0, 3), style: TextStyle(fontSize: 12, color: fgc(const Color(0xFF0E7490)), fontWeight: FontWeight.w700)),
                   ]),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(_weekdays[d.$2.weekday - 1], style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
-                    const Text('Daily current affairs · quiz', style: TextStyle(fontSize: 13.5, color: Color(0xFF64748B))),
+                    Text('Daily current affairs · quiz', style: TextStyle(fontSize: 13.5, color: fgc(const Color(0xFF64748B)))),
                   ]),
                 ),
-                const Icon(Icons.chevron_right, color: Color(0xFF0E7490)),
+                Icon(Icons.chevron_right, color: fgc(const Color(0xFF0E7490))),
               ]),
             ),
           ),
@@ -779,7 +780,7 @@ class _CaDayScreenState extends State<CaDayScreen> {
       context,
       exam,
       Scaffold(
-        backgroundColor: const Color(0xFFEEF2FF),
+        backgroundColor: bgc(const Color(0xFFEEF2FF)),
         appBar: softAppBar('${d.day} ${_months[d.month - 1]} ${d.year}'),
         body: _failed
             ? Center(
@@ -795,7 +796,7 @@ class _CaDayScreenState extends State<CaDayScreen> {
                       Padding(
                         padding: const EdgeInsets.only(bottom: 10),
                         child: Row(children: [
-                          Expanded(child: Text('${stories.length} topics · ${_quiz.length} MCQs', style: const TextStyle(fontSize: 14, color: Color(0xFF475569), fontWeight: FontWeight.w600))),
+                          Expanded(child: Text('${stories.length} topics · ${_quiz.length} MCQs', style: TextStyle(fontSize: 14, color: fgc(const Color(0xFF475569)), fontWeight: FontWeight.w600))),
                           TextButton.icon(
                             onPressed: () => Scrollable.ensureVisible(_quizKey.currentContext!, duration: const Duration(milliseconds: 400)),
                             icon: const Icon(Icons.quiz_outlined, size: 18),
@@ -836,22 +837,22 @@ class _CaDayScreenState extends State<CaDayScreen> {
   Widget _story(_Story s) => Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), border: const Border(left: BorderSide(color: Color(0xFF0E7490), width: 4))),
+        decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(16), border: const Border(left: BorderSide(color: Color(0xFF0E7490), width: 4))),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Wrap(spacing: 6, runSpacing: 4, children: [
             for (final t in s.tags.take(2))
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(color: const Color(0xFFCFFAFE), borderRadius: BorderRadius.circular(6)),
-                child: Text(t, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Color(0xFF0E7490))),
+                decoration: BoxDecoration(color: bgc(const Color(0xFFCFFAFE)), borderRadius: BorderRadius.circular(6)),
+                child: Text(t, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: fgc(const Color(0xFF0E7490)))),
               ),
           ]),
           const SizedBox(height: 6),
-          Text(s.title, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: widget.exam.ink, height: 1.25)),
+          Text(s.title, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: fgc(widget.exam.ink), height: 1.25)),
           const SizedBox(height: 4),
           HtmlWidget(
             s.body,
-            textStyle: const TextStyle(fontSize: 15, height: 1.45, color: Color(0xFF1E293B)),
+            textStyle: TextStyle(fontSize: 15, height: 1.45, color: fgc(const Color(0xFF1E293B))),
             customStylesBuilder: _caStyles,
           ),
         ]),
@@ -863,7 +864,7 @@ class _CaDayScreenState extends State<CaDayScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(16)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('Q${i + 1}. ${m.q}', style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, height: 1.35)),
         const SizedBox(height: 8),
@@ -871,7 +872,7 @@ class _CaDayScreenState extends State<CaDayScreen> {
           Padding(
             padding: const EdgeInsets.only(bottom: 6),
             child: Material(
-              color: p == null ? const Color(0xFFF8FAFC) : (k == m.a ? const Color(0xFFDCFCE7) : (k == p ? const Color(0xFFFEE2E2) : const Color(0xFFF8FAFC))),
+              color: bgc(p == null ? const Color(0xFFF8FAFC) : (k == m.a ? const Color(0xFFDCFCE7) : (k == p ? const Color(0xFFFEE2E2) : const Color(0xFFF8FAFC)))),
               borderRadius: BorderRadius.circular(10),
               child: InkWell(
                 borderRadius: BorderRadius.circular(10),
@@ -880,12 +881,12 @@ class _CaDayScreenState extends State<CaDayScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: p == null ? const Color(0xFFE2E8F0) : (k == m.a ? const Color(0xFF16A34A) : (k == p ? const Color(0xFFDC2626) : const Color(0xFFE2E8F0)))),
+                    border: Border.all(color: lnc(p == null ? const Color(0xFFE2E8F0) : (k == m.a ? const Color(0xFF16A34A) : (k == p ? const Color(0xFFDC2626) : const Color(0xFFE2E8F0))))),
                   ),
                   child: Row(children: [
                     Text('${String.fromCharCode(65 + k)}  ', style: const TextStyle(fontWeight: FontWeight.w800)),
                     Expanded(child: Text(m.o[k], style: const TextStyle(fontSize: 14.5))),
-                    if (p != null && k == m.a) const Icon(Icons.check_circle, color: Color(0xFF16A34A), size: 18),
+                    if (p != null && k == m.a) Icon(Icons.check_circle, color: fgc(const Color(0xFF16A34A)), size: 18),
                     if (p != null && k == p && k != m.a) const Icon(Icons.cancel, color: Color(0xFFDC2626), size: 18),
                   ]),
                 ),
@@ -896,8 +897,8 @@ class _CaDayScreenState extends State<CaDayScreen> {
           Container(
             margin: const EdgeInsets.only(top: 4),
             padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(color: const Color(0xFFEFF6FF), borderRadius: BorderRadius.circular(10)),
-            child: Text(m.e, style: const TextStyle(fontSize: 13.5, color: Color(0xFF1E3A8A))),
+            decoration: BoxDecoration(color: bgc(const Color(0xFFEFF6FF)), borderRadius: BorderRadius.circular(10)),
+            child: Text(m.e, style: TextStyle(fontSize: 13.5, color: fgc(const Color(0xFF1E3A8A)))),
           ),
       ]),
     );

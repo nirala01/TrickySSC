@@ -1,6 +1,7 @@
 // TSSC-SOCIAL-V1 (2026-12-02): Telegram and YouTube links, the same channels the website shows
 // (a strip on Home, two rows in the Me tab).
 import 'package:flutter/material.dart';
+import 'dark.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 const telegramUrl = 'https://t.me/trickyssc';
@@ -23,7 +24,7 @@ class TelegramMark extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         width: size,
         height: size,
-        decoration: const BoxDecoration(color: telegramBlue, shape: BoxShape.circle),
+        decoration: BoxDecoration(color: bgc(telegramBlue), shape: BoxShape.circle),
         alignment: Alignment.center,
         child: Icon(Icons.telegram, color: Colors.white, size: size * .82),
       );
@@ -37,7 +38,7 @@ class YoutubeMark extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         width: size * 1.3,
         height: size * .92,
-        decoration: BoxDecoration(color: youtubeRed, borderRadius: BorderRadius.circular(size * .26)),
+        decoration: BoxDecoration(color: bgc(youtubeRed), borderRadius: BorderRadius.circular(size * .26)),
         alignment: Alignment.center,
         child: Icon(Icons.play_arrow_rounded, color: Colors.white, size: size * .75),
       );
@@ -64,7 +65,7 @@ class SocialStrip extends StatelessWidget {
                 Container(
                   width: 30,
                   height: 30,
-                  decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+                  decoration: BoxDecoration(color: bgc(Colors.white), shape: BoxShape.circle),
                   alignment: Alignment.center,
                   child: mark,
                 ),
@@ -81,8 +82,8 @@ class SocialStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(children: [
-        _pill(context, 'Telegram', const Color(0xFF1288D0), const Color(0xFF0B6CAB), const Icon(Icons.telegram, color: telegramBlue, size: 26), telegramUrl),
+        _pill(context, 'Telegram', const Color(0xFF1288D0), const Color(0xFF0B6CAB), Icon(Icons.telegram, color: fgc(telegramBlue), size: 26), telegramUrl),
         const SizedBox(width: 8),
-        _pill(context, 'YouTube', const Color(0xFFFF0000), const Color(0xFFCC0000), const Icon(Icons.play_arrow_rounded, color: youtubeRed, size: 24), youtubeUrl),
+        _pill(context, 'YouTube', const Color(0xFFFF0000), const Color(0xFFCC0000), Icon(Icons.play_arrow_rounded, color: fgc(youtubeRed), size: 24), youtubeUrl),
       ]);
 }

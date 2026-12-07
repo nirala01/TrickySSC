@@ -2,6 +2,7 @@ import '../aic.dart';
 import '../aic_io.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import '../ui/dark.dart';
 import '../ui/nav.dart';
 
 import '../data.dart';
@@ -95,7 +96,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
       context,
       exam,
       Scaffold(
-        backgroundColor: const Color(0xFFEEF2FF),
+        backgroundColor: bgc(const Color(0xFFEEF2FF)),
         appBar: softAppBar('Leaderboard'),
         body: _failed
             ? Center(
@@ -131,10 +132,10 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                             if (_me != null)
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)),
+                                decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(14)),
                                 child: Column(children: [
-                                  Text('#${_me!.rank}', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: exam.c1)),
-                                  const Text('Your rank', style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+                                  Text('#${_me!.rank}', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: fgc(exam.c1))),
+                                  Text('Your rank', style: TextStyle(fontSize: 12, color: fgc(const Color(0xFF64748B)))),
                                 ]),
                               ),
                           ]),
@@ -161,28 +162,28 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
             Text(medal, style: const TextStyle(fontSize: 28)),
             CircleAvatar(
               radius: 22,
-              backgroundColor: c,
+              backgroundColor: bgc(c),
               child: Text(r.name[0].toUpperCase(), style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
             ),
             const SizedBox(height: 4),
             Text(r.uid == widget.uid ? 'You' : r.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
-            Text(_n(r.marks), style: TextStyle(fontWeight: FontWeight.w900, fontSize: 16, color: exam.c1)),
+            Text(_n(r.marks), style: TextStyle(fontWeight: FontWeight.w900, fontSize: 16, color: fgc(exam.c1))),
             const SizedBox(height: 4),
             Container(
               height: h,
               decoration: BoxDecoration(
-                color: Color.lerp(Colors.white, c, 0.35),
+                color: bgc(Color.lerp(Colors.white, c, 0.35)),
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
               ),
               alignment: Alignment.center,
-              child: Text('${r.rank}', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Color.lerp(c, Colors.black, 0.3))),
+              child: Text('${r.rank}', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: fgc(Color.lerp(c, Colors.black, 0.3)))),
             ),
           ]),
         );
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(16)),
       child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
         spot(rows[1], 56, '🥈', const Color(0xFF94A3B8)),
         const SizedBox(width: 8),
@@ -200,26 +201,26 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
       margin: const EdgeInsets.only(bottom: 6),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: me ? Color.lerp(Colors.white, exam.c2, 0.25) : Colors.white,
+        color: bgc(me ? Color.lerp(Colors.white, exam.c2, 0.25) : Colors.white),
         borderRadius: BorderRadius.circular(12),
-        border: me ? Border.all(color: exam.c1, width: 1.5) : null,
+        border: me ? Border.all(color: lnc(exam.c1), width: 1.5) : null,
       ),
       child: Row(children: [
-        SizedBox(width: 40, child: Text('#${r.rank}', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 15, color: exam.c1))),
+        SizedBox(width: 40, child: Text('#${r.rank}', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 15, color: fgc(exam.c1)))),
         CircleAvatar(
           radius: 16,
-          backgroundColor: Color.lerp(Colors.white, exam.c2, 0.4),
-          child: Text(r.name[0].toUpperCase(), style: TextStyle(fontWeight: FontWeight.w800, color: exam.ink)),
+          backgroundColor: bgc(Color.lerp(Colors.white, exam.c2, 0.4)),
+          child: Text(r.name[0].toUpperCase(), style: TextStyle(fontWeight: FontWeight.w800, color: fgc(exam.ink))),
         ),
         const SizedBox(width: 10),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(me ? '${r.name} (You)' : r.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
-            if (r.timeUsed > 0) Text(_t(r.timeUsed), style: const TextStyle(fontSize: 12.5, color: Color(0xFF64748B))),
+            if (r.timeUsed > 0) Text(_t(r.timeUsed), style: TextStyle(fontSize: 12.5, color: fgc(const Color(0xFF64748B)))),
           ]),
         ),
-        Text(_n(r.marks), style: TextStyle(fontWeight: FontWeight.w900, fontSize: 16, color: exam.ink)),
-        if (r.maxMarks > 0) Text(' / ${_n(r.maxMarks)}', style: const TextStyle(fontSize: 12.5, color: Color(0xFF64748B))),
+        Text(_n(r.marks), style: TextStyle(fontWeight: FontWeight.w900, fontSize: 16, color: fgc(exam.ink))),
+        if (r.maxMarks > 0) Text(' / ${_n(r.maxMarks)}', style: TextStyle(fontSize: 12.5, color: fgc(const Color(0xFF64748B)))),
       ]),
     );
   }

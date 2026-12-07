@@ -1,5 +1,6 @@
 // Small shared widgets for the dashboard pages (Soft 3D look).
 import 'package:flutter/material.dart';
+import '../../ui/dark.dart';
 
 import '../../data.dart';
 import '../../ui/nav.dart';
@@ -60,7 +61,7 @@ class PCard extends StatelessWidget {
               Expanded(child: Text(title!, style: baloo(18))),
               if (trailing != null) trailing!,
             ]),
-          if (sub != null) Padding(padding: const EdgeInsets.only(top: 2), child: Text(sub!, style: const TextStyle(fontSize: 13, color: softMuted, fontWeight: FontWeight.w600))),
+          if (sub != null) Padding(padding: const EdgeInsets.only(top: 2), child: Text(sub!, style: TextStyle(fontSize: 13, color: fgc(softMuted), fontWeight: FontWeight.w600))),
           if (title != null) const SizedBox(height: 10),
           ...children,
         ]),
@@ -77,9 +78,9 @@ class KV extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.symmetric(vertical: 5),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(child: Text(label, style: const TextStyle(fontSize: 14.5, color: Color(0xFF475569), fontWeight: FontWeight.w600))),
+          Expanded(child: Text(label, style: TextStyle(fontSize: 14.5, color: fgc(const Color(0xFF475569)), fontWeight: FontWeight.w600))),
           const SizedBox(width: 10),
-          Flexible(child: Text(value, textAlign: TextAlign.right, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: color ?? softInk))),
+          Flexible(child: Text(value, textAlign: TextAlign.right, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: fgc(color ?? softInk)))),
         ]),
       );
 }
@@ -96,14 +97,14 @@ class Bar extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 6),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
-            Expanded(child: Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Color(0xFF334155)))),
+            Expanded(child: Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: fgc(const Color(0xFF334155))))),
             const SizedBox(width: 8),
-            Text(value, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: color)),
+            Text(value, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: fgc(color))),
           ]),
           const SizedBox(height: 4),
           ClipRRect(
             borderRadius: BorderRadius.circular(6),
-            child: LinearProgressIndicator(value: frac.clamp(0.0, 1.0), minHeight: 8, color: color, backgroundColor: const Color(0xFFEEF2FF)),
+            child: LinearProgressIndicator(value: frac.clamp(0.0, 1.0), minHeight: 8, color: color, backgroundColor: bgc(const Color(0xFFEEF2FF))),
           ),
         ]),
       );
@@ -118,8 +119,8 @@ class Note extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         margin: const EdgeInsets.only(top: 10),
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(color: (color ?? cBlue).withValues(alpha: .07), borderRadius: BorderRadius.circular(12)),
-        child: Text(text, style: TextStyle(fontSize: 13.5, height: 1.35, color: Color.lerp(color ?? cBlue, Colors.black, .35), fontWeight: FontWeight.w600)),
+        decoration: BoxDecoration(color: bgc((color ?? cBlue).withValues(alpha: .07)), borderRadius: BorderRadius.circular(12)),
+        child: Text(text, style: TextStyle(fontSize: 13.5, height: 1.35, color: fgc(Color.lerp(color ?? cBlue, Colors.black, .35)), fontWeight: FontWeight.w600)),
       );
 }
 
@@ -133,9 +134,9 @@ class Big extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(bottom: 6),
         child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-          Text(value, style: baloo(40, color: color, height: 1)),
+          Text(value, style: baloo(40, color: fgc(color), height: 1)),
           const SizedBox(width: 10),
-          Expanded(child: Padding(padding: const EdgeInsets.only(bottom: 6), child: Text(label, style: const TextStyle(fontSize: 14.5, color: softMuted, fontWeight: FontWeight.w700)))),
+          Expanded(child: Padding(padding: const EdgeInsets.only(bottom: 6), child: Text(label, style: TextStyle(fontSize: 14.5, color: fgc(softMuted), fontWeight: FontWeight.w700)))),
         ]),
       );
 }

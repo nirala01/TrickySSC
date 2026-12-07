@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../ui/dark.dart';
 
 import '../billing.dart';
 import '../data.dart';
@@ -22,7 +23,7 @@ Future<void> showReport(BuildContext context, {required Exam exam, required Pape
   await showModalBottomSheet(
     context: context,
     isScrollControlled: true,
-    backgroundColor: Colors.white,
+    backgroundColor: bgc(Colors.white),
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
     builder: (c) => StatefulBuilder(builder: (c, set) {
       Future<void> send() async {
@@ -64,16 +65,16 @@ Future<void> showReport(BuildContext context, {required Exam exam, required Pape
         child: SafeArea(
           child: done
               ? Column(mainAxisSize: MainAxisSize.min, children: [
-                  const Icon(Icons.check_circle, color: Color(0xFF16A34A), size: 48),
+                  Icon(Icons.check_circle, color: fgc(const Color(0xFF16A34A)), size: 48),
                   const SizedBox(height: 8),
                   Text(target == 'solution' ? 'Thanks! This solution has been sent to our team for review.' : 'Thanks! This question has been sent to our team for review.',
                       textAlign: TextAlign.center, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 12),
-                  FilledButton(onPressed: () => Navigator.pop(c), style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size.fromHeight(46)), child: const Text('Close')),
+                  FilledButton(onPressed: () => Navigator.pop(c), style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(46)), child: const Text('Close')),
                 ])
               : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Text(target == 'solution' ? 'Report a problem in the solution' : 'Report a problem', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: exam.ink)),
-                  Text('${target == 'solution' ? 'Solution of ' : ''}Question ${index + 1}${q.subjectRaw.isNotEmpty ? ' · ${q.subjectRaw}' : ''}', style: const TextStyle(color: Color(0xFF64748B))),
+                  Text(target == 'solution' ? 'Report a problem in the solution' : 'Report a problem', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: fgc(exam.ink))),
+                  Text('${target == 'solution' ? 'Solution of ' : ''}Question ${index + 1}${q.subjectRaw.isNotEmpty ? ' · ${q.subjectRaw}' : ''}', style: TextStyle(color: fgc(const Color(0xFF64748B)))),
                   const SizedBox(height: 12),
                   Wrap(spacing: 8, runSpacing: 8, children: [
                     for (final r in _reasons[target]!)
@@ -100,7 +101,7 @@ Future<void> showReport(BuildContext context, {required Exam exam, required Pape
                     Expanded(
                       child: FilledButton(
                         onPressed: busy ? null : send,
-                        style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size.fromHeight(46)),
+                        style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(46)),
                         child: Text(busy ? 'Sending…' : 'Submit report'),
                       ),
                     ),
@@ -235,7 +236,7 @@ Future<void> showRatePopup(BuildContext context, {required Exam exam, required P
       }
 
       return Dialog(
-        backgroundColor: Colors.white,
+        backgroundColor: bgc(Colors.white),
         insetPadding: const EdgeInsets.symmetric(horizontal: 36, vertical: 24),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         child: ConstrainedBox(
@@ -243,12 +244,12 @@ Future<void> showRatePopup(BuildContext context, {required Exam exam, required P
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
             child: done
-                ? const Padding(
+                ? Padding(
                     padding: EdgeInsets.symmetric(vertical: 14),
                     child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Icon(Icons.favorite, color: Color(0xFFE11D48), size: 18),
+                      Icon(Icons.favorite, color: fgc(const Color(0xFFE11D48)), size: 18),
                       SizedBox(width: 6),
-                      Text('Thanks for rating this test!', style: TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF16A34A))),
+                      Text('Thanks for rating this test!', style: TextStyle(fontWeight: FontWeight.w800, color: fgc(const Color(0xFF16A34A)))),
                     ]),
                   )
                 : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -262,7 +263,7 @@ Future<void> showRatePopup(BuildContext context, {required Exam exam, required P
                             radius: 22,
                             child: Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                              child: Icon(i <= stars ? Icons.star_rounded : Icons.star_outline_rounded, size: 32, color: i <= stars ? const Color(0xFFF59E0B) : const Color(0xFF94A3B8)),
+                              child: Icon(i <= stars ? Icons.star_rounded : Icons.star_outline_rounded, size: 32, color: fgc(i <= stars ? const Color(0xFFF59E0B) : const Color(0xFF94A3B8))),
                             ),
                           ),
                       ]),
@@ -282,18 +283,18 @@ Future<void> showRatePopup(BuildContext context, {required Exam exam, required P
                       const SizedBox(height: 10),
                     ],
                     if (offer) ...[
-                      if (!rated) const Divider(height: 1, color: Color(0xFFE2E8F0)),
+                      if (!rated) Divider(height: 1, color: lnc(const Color(0xFFE2E8F0))),
                       const SizedBox(height: 10),
                       Row(children: [
                         const Text('👑', style: TextStyle(fontSize: 22)),
                         const SizedBox(width: 8),
-                        const Expanded(
+                        Expanded(
                           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                             Text('Full Access', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
-                            Text('Every mock of every exam · 1 year', style: TextStyle(fontSize: 12, color: Color(0xFF64748B), fontWeight: FontWeight.w700)),
+                            Text('Every mock of every exam · 1 year', style: TextStyle(fontSize: 12, color: fgc(const Color(0xFF64748B)), fontWeight: FontWeight.w700)),
                           ]),
                         ),
-                        Text(priceText, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFFD97706))),
+                        Text(priceText, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: fgc(const Color(0xFFD97706)))),
                       ]),
                       const SizedBox(height: 10),
                       FilledButton(
@@ -308,12 +309,12 @@ Future<void> showRatePopup(BuildContext context, {required Exam exam, required P
                     ] else ...[
                       FilledButton(
                         onPressed: stars < 1 || busy ? null : () => closeWith(null),
-                        style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size.fromHeight(42), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+                        style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(42), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
                         child: Text(busy ? 'Sending…' : 'Submit rating', style: const TextStyle(fontWeight: FontWeight.w800)),
                       ),
                       TextButton(
                         onPressed: busy ? null : () => Navigator.pop(c),
-                        child: const Text('Skip', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: Color(0xFF64748B))),
+                        child: Text('Skip', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: fgc(const Color(0xFF64748B)))),
                       ),
                     ],
                   ]),

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../ui/dark.dart';
 
 import '../profile.dart';
 import '../ui/soft.dart';
@@ -154,26 +155,26 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               Text.rich(TextSpan(children: [
                 TextSpan(text: 'Tricky', style: baloo(38)),
-                TextSpan(text: 'SSC', style: baloo(38, color: saffron)),
+                TextSpan(text: 'SSC', style: baloo(38, color: fgc(saffron))),
               ])),
               const SizedBox(height: 6),
-              const Text('Mock tests and previous year papers for SSC and Railway exams.',
-                  style: TextStyle(fontSize: 15, color: Color(0xFF475569), height: 1.35)),
+              Text('Mock tests and previous year papers for SSC and Railway exams.',
+                  style: TextStyle(fontSize: 15, color: fgc(const Color(0xFF475569)), height: 1.35)),
               const SizedBox(height: 18),
               Container(
                 padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFFF7ED),
+                  color: bgc(const Color(0xFFFFF7ED)),
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: const Color(0xFFFED7AA)),
+                  border: Border.all(color: lnc(const Color(0xFFFED7AA))),
                 ),
-                child: const Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Icon(Icons.info_outline, size: 18, color: Color(0xFFC2410C)),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Icon(Icons.info_outline, size: 18, color: fgc(const Color(0xFFC2410C))),
                   SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       'Already a TrickySSC user? Sign in the same way you do on trickyssc.com (same mobile number or same Google account) to see all your passes and saved tests.',
-                      style: TextStyle(fontSize: 13, color: Color(0xFF7C2D12), height: 1.35, fontWeight: FontWeight.w600),
+                      style: TextStyle(fontSize: 13, color: fgc(const Color(0xFF7C2D12)), height: 1.35, fontWeight: FontWeight.w600),
                     ),
                   ),
                 ]),
@@ -188,9 +189,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   keyboardType: TextInputType.phone,
                   maxLength: 10,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     filled: true,
-                    fillColor: Colors.white,
+                    fillColor: bgc(Colors.white),
                     prefixText: '+91  ',
                     hintText: '10-digit mobile number',
                     counterText: '',
@@ -239,7 +240,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 Padding(
                   padding: const EdgeInsets.only(top: 10),
                   child: Text(_msg,
-                      style: TextStyle(color: _msgOk ? const Color(0xFF047857) : const Color(0xFFB91C1C), fontSize: 14, height: 1.35)),
+                      style: TextStyle(color: fgc(_msgOk ? const Color(0xFF047857) : const Color(0xFFB91C1C)), fontSize: 14, height: 1.35)),
                 ),
               const SizedBox(height: 22),
               const Row(children: [

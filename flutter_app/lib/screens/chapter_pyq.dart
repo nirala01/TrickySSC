@@ -4,6 +4,7 @@ import 'dart:convert';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../ui/dark.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -202,7 +203,7 @@ class _ChaptersScreen extends StatelessWidget {
         body: ListView(padding: EdgeInsets.fromLTRB(16, 12, 16, 16 + MediaQuery.of(context).padding.bottom), children: [
           for (var i = 0; i < live.length; i++) row(live[i], i),
           if (soon.isNotEmpty) ...[
-            const Padding(padding: EdgeInsets.fromLTRB(4, 8, 4, 8), child: Text('Collecting questions', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: softMuted))),
+            Padding(padding: EdgeInsets.fromLTRB(4, 8, 4, 8), child: Text('Collecting questions', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: fgc(softMuted)))),
             for (var i = 0; i < soon.length; i++) row(soon[i], i),
           ],
         ]),
@@ -269,7 +270,7 @@ class _TestsScreenState extends State<_TestsScreen> {
     } else if (ch.hi && refs.any((r) => r.hi.isNotEmpty)) {
       final picked = await showModalBottomSheet<String>(
         context: context,
-        backgroundColor: Colors.white,
+        backgroundColor: bgc(Colors.white),
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
         builder: (c) => SafeArea(
           child: Padding(
@@ -282,7 +283,7 @@ class _TestsScreenState extends State<_TestsScreen> {
                   Expanded(
                     child: FilledButton(
                       onPressed: () => Navigator.pop(c, l.$1),
-                      style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size.fromHeight(50)),
+                      style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(50)),
                       child: Text(l.$2, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                     ),
                   ),

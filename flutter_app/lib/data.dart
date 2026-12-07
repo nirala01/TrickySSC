@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'ui/dark.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:http/http.dart' as http;
 
@@ -846,7 +847,8 @@ Future<int?> loadPrice(Exam exam) async {
 /// Text in this exam's deep colour instead of plain black.
 Widget examTheme(BuildContext context, Exam exam, Widget child) {
   final t = Theme.of(context);
-  return Theme(data: t.copyWith(textTheme: t.textTheme.apply(bodyColor: exam.ink, displayColor: exam.ink)), child: child);
+  final ink = fgc(exam.ink); // TSSC-DARK-V1
+  return Theme(data: t.copyWith(textTheme: t.textTheme.apply(bodyColor: ink, displayColor: ink)), child: child);
 }
 
 /// Every attempt of this user (website and app), newest first; each map has 'id'.

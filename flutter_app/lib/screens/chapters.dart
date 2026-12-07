@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../ui/dark.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -249,7 +250,7 @@ class _SubjectCountState extends State<_SubjectCount> {
   @override
   Widget build(BuildContext context) {
     if (_tests == 0) {
-      return _failed ? const SoftTag.free() : const Text('Counting tests…', style: TextStyle(fontSize: 13, color: softMuted, fontWeight: FontWeight.w700));
+      return _failed ? const SoftTag.free() : Text('Counting tests…', style: TextStyle(fontSize: 13, color: fgc(softMuted), fontWeight: FontWeight.w700));
     }
     return SubjectCounts(_ch, _tests);
   }
@@ -316,7 +317,7 @@ class _SubjectChaptersScreenState extends State<SubjectChaptersScreen> {
         if (_n == null) const Padding(padding: EdgeInsets.only(bottom: 10), child: LinearProgressIndicator()),
         for (final (i, c) in (_n == null ? chs : live).indexed) _row(c, n[c.id], i),
         if (soon.isNotEmpty) ...[
-          const Padding(padding: EdgeInsets.fromLTRB(4, 8, 4, 8), child: Text('Coming soon', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: softMuted))),
+          Padding(padding: EdgeInsets.fromLTRB(4, 8, 4, 8), child: Text('Coming soon', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: fgc(softMuted)))),
           for (final (i, c) in soon.indexed) _row(c, 0, i),
         ],
       ],
@@ -417,19 +418,19 @@ class _ChapterTestsScreenState extends State<ChapterTestsScreen> {
     } else if (langs.length > 1) {
       final picked = await showModalBottomSheet<String>(
         context: context,
-        backgroundColor: Colors.white,
+        backgroundColor: bgc(Colors.white),
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
         builder: (c) => SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text('${widget.chapter.name} · Test $tn', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: exam.ink)),
+              Text('${widget.chapter.name} · Test $tn', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: fgc(exam.ink))),
               const SizedBox(height: 12),
               Row(children: [
                 Expanded(
                   child: FilledButton(
                     onPressed: () => Navigator.pop(c, 'en'),
-                    style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size.fromHeight(50)),
+                    style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(50)),
                     child: const Text('English', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                   ),
                 ),
@@ -437,7 +438,7 @@ class _ChapterTestsScreenState extends State<ChapterTestsScreen> {
                 Expanded(
                   child: FilledButton(
                     onPressed: () => Navigator.pop(c, 'hi'),
-                    style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size.fromHeight(50)),
+                    style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(50)),
                     child: const Text('हिंदी', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                   ),
                 ),
@@ -504,7 +505,7 @@ class _ChapterTestsScreenState extends State<ChapterTestsScreen> {
                 SoftTag('LEVEL ${lv.$1}', Colors.white, lv.$1 == 1 ? const Color(0xFF059669) : const Color(0xFFDC2626)),
                 const SizedBox(width: 8),
                 Expanded(child: Text(lv.$2, style: baloo(17))),
-                Text('${by[lv.$1]!.length} tests', style: const TextStyle(fontSize: 13, color: softMuted, fontWeight: FontWeight.w700)),
+                Text('${by[lv.$1]!.length} tests', style: TextStyle(fontSize: 13, color: fgc(softMuted), fontWeight: FontWeight.w700)),
               ]),
             ),
             GridView.count(
@@ -530,14 +531,14 @@ class _ChapterTestsScreenState extends State<ChapterTestsScreen> {
                           child: Padding(
                             padding: const EdgeInsets.all(8),
                             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                              Text('Test $tn', style: baloo(19, color: exam.c1)),
+                              Text('Test $tn', style: baloo(19, color: fgc(exam.c1))),
                               const SizedBox(height: 4),
                               isDone ? const SoftTag.done() : const SoftTag.free(),
                               const SizedBox(height: 4),
                               Text(isPaused ? 'Resume ›' : (isDone ? 'Re-attempt ›' : 'Start ›'),
-                                  style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w900, color: isPaused ? const Color(0xFFD97706) : exam.c1)),
+                                  style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w900, color: fgc(isPaused ? const Color(0xFFD97706) : exam.c1))),
                               const SizedBox(height: 2),
-                              Text(langs.length > 1 ? 'EN · हिंदी' : (langs.contains('hi') ? 'हिंदी' : 'English'), style: const TextStyle(fontSize: 12, color: softMuted, fontWeight: FontWeight.w700)),
+                              Text(langs.length > 1 ? 'EN · हिंदी' : (langs.contains('hi') ? 'हिंदी' : 'English'), style: TextStyle(fontSize: 12, color: fgc(softMuted), fontWeight: FontWeight.w700)),
                             ]),
                           ),
                         ),

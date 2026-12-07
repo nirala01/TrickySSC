@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../ui/dark.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -219,14 +220,14 @@ class _PyqTabState extends State<PyqTab> {
     } else if (both) {
       final picked = await showModalBottomSheet<List<String>>(
         context: context,
-        backgroundColor: Colors.white,
+        backgroundColor: bgc(Colors.white),
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
         builder: (c) {
           var l = lang, d = partD;
           return StatefulBuilder(builder: (c, set) {
             Widget opt(String label, bool on, VoidCallback tap) => Expanded(
                   child: Material(
-                    color: on ? Color.lerp(Colors.white, exam.c2, 0.3) : const Color(0xFFF1F5F9),
+                    color: bgc(on ? Color.lerp(Colors.white, exam.c2, 0.3) : const Color(0xFFF1F5F9)),
                     borderRadius: BorderRadius.circular(12),
                     child: InkWell(
                       borderRadius: BorderRadius.circular(12),
@@ -234,8 +235,8 @@ class _PyqTabState extends State<PyqTab> {
                       child: Container(
                         height: 48,
                         alignment: Alignment.center,
-                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), border: Border.all(color: on ? exam.c1 : Colors.transparent, width: 2)),
-                        child: Text(label, style: TextStyle(fontWeight: FontWeight.w800, color: on ? exam.c1 : const Color(0xFF334155))),
+                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), border: Border.all(color: lnc(on ? exam.c1 : Colors.transparent), width: 2)),
+                        child: Text(label, style: TextStyle(fontWeight: FontWeight.w800, color: fgc(on ? exam.c1 : const Color(0xFF334155)))),
                       ),
                     ),
                   ),
@@ -244,9 +245,9 @@ class _PyqTabState extends State<PyqTab> {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
                 child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Text(sub.isEmpty ? p.title : '${p.title} · $_subLabel', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: exam.ink)),
+                  Text(sub.isEmpty ? p.title : '${p.title} · $_subLabel', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: fgc(exam.ink))),
                   const SizedBox(height: 12),
-                  const Text('Paper language', style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF475569))),
+                  Text('Paper language', style: TextStyle(fontWeight: FontWeight.w700, color: fgc(const Color(0xFF475569)))),
                   const SizedBox(height: 6),
                   Row(children: [
                     opt('English', l == 'en', () => set(() {
@@ -261,7 +262,7 @@ class _PyqTabState extends State<PyqTab> {
                   ]),
                   if (exam.partD && sub.isEmpty) ...[
                     const SizedBox(height: 12),
-                    const Text('Part D (Q61–80)', style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF475569))),
+                    Text('Part D (Q61–80)', style: TextStyle(fontWeight: FontWeight.w700, color: fgc(const Color(0xFF475569)))),
                     const SizedBox(height: 6),
                     Row(children: [
                       opt('English', d == 'en', () => set(() => d = 'en')),
@@ -272,7 +273,7 @@ class _PyqTabState extends State<PyqTab> {
                   const SizedBox(height: 14),
                   FilledButton(
                     onPressed: () => Navigator.pop(c, [l, d]),
-                    style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size.fromHeight(50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+                    style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                     child: const Text('Continue', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
                   ),
                 ]),
@@ -393,11 +394,11 @@ class _PyqTabState extends State<PyqTab> {
         child: Padding(
           padding: const EdgeInsets.all(28),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Icon(icon, size: 46, color: widget.exam.c1),
+            Icon(icon, size: 46, color: fgc(widget.exam.c1)),
             const SizedBox(height: 10),
-            Text(title, textAlign: TextAlign.center, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: widget.exam.ink)),
+            Text(title, textAlign: TextAlign.center, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: fgc(widget.exam.ink))),
             const SizedBox(height: 6),
-            Text(text, textAlign: TextAlign.center, style: const TextStyle(fontSize: 15, color: Color(0xFF64748B))),
+            Text(text, textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: fgc(const Color(0xFF64748B)))),
           ]),
         ),
       );

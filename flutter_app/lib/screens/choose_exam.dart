@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../ui/dark.dart';
 
 import '../data.dart';
 import '../ui/icons3d.dart';
@@ -82,9 +83,9 @@ class _GroupScreen extends StatelessWidget {
                 const SizedBox(width: 4),
                 Text(title, style: baloo(26)),
               ]),
-              const Padding(
+              Padding(
                 padding: EdgeInsets.fromLTRB(8, 0, 8, 14),
-                child: Text('Choose your course', style: TextStyle(color: softMuted, fontSize: 15, fontWeight: FontWeight.w600)),
+                child: Text('Choose your course', style: TextStyle(color: fgc(softMuted), fontSize: 15, fontWeight: FontWeight.w600)),
               ),
               for (final e in list)
                 Padding(
@@ -122,7 +123,7 @@ class _HeroCard extends StatelessWidget {
             Row(children: [
               Container(
                 padding: const EdgeInsets.all(3),
-                decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white, boxShadow: [BoxShadow(color: const Color(0xFFFF6B00).withValues(alpha: .45), blurRadius: 14, offset: const Offset(0, 5))]),
+                decoration: BoxDecoration(shape: BoxShape.circle, color: bgc(Colors.white), boxShadow: [BoxShadow(color: const Color(0xFFFF6B00).withValues(alpha: .45), blurRadius: 14, offset: const Offset(0, 5))]),
                 child: Image.asset('assets/logo.png', width: 42, height: 42),
               ),
               const SizedBox(width: 10),
@@ -169,10 +170,10 @@ class _ExamCard extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(name, style: baloo(21)),
                   const SizedBox(height: 2),
-                  Text(sub, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: softMuted, fontSize: 14.5, fontWeight: FontWeight.w600)),
+                  Text(sub, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: fgc(softMuted), fontSize: 14.5, fontWeight: FontWeight.w600)),
                 ]),
               ),
-              Icon(Icons.chevron_right, color: c1, size: 26),
+              Icon(Icons.chevron_right, color: fgc(c1), size: 26),
             ]),
           ),
         ),

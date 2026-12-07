@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../../ui/dark.dart';
 import 'package:flutter/rendering.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -56,7 +57,7 @@ void showDoneSheet(BuildContext context, {required User user, required Exam exam
   // no saved attempt found: just offer a retake
   showModalBottomSheet(
     context: context,
-    backgroundColor: Colors.white,
+    backgroundColor: bgc(Colors.white),
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
     builder: (c) => SafeArea(
       child: Padding(
@@ -121,7 +122,7 @@ class _AttemptsPageState extends State<AttemptsPage> {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 3),
                     child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
-                      Text(n1(marksOf(a)), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: exam.ink)),
+                      Text(n1(marksOf(a)), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: fgc(exam.ink))),
                       const SizedBox(height: 2),
                       Container(
                         height: 6 + 96 * (marksOf(a) / maxOf(a)).clamp(0.0, 1.0),
@@ -136,7 +137,7 @@ class _AttemptsPageState extends State<AttemptsPage> {
       if (list.isEmpty) emptyNote('No tests here yet.'),
       for (final a in list.take(_show)) _row(a),
       if (list.length > _show)
-        TextButton(onPressed: () => setState(() => _show += 50), child: Text('Show more (${list.length - _show} left)', style: TextStyle(fontWeight: FontWeight.w800, color: exam.c1))),
+        TextButton(onPressed: () => setState(() => _show += 50), child: Text('Show more (${list.length - _show} left)', style: TextStyle(fontWeight: FontWeight.w800, color: fgc(exam.c1)))),
     ]);
   }
 
@@ -168,23 +169,23 @@ class _AttemptsPageState extends State<AttemptsPage> {
                 alignment: Alignment.center,
                 decoration: softWell(),
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  Text(n1(marksOf(a)), style: baloo(18, color: exam.c1)),
-                  Text('/${n1(maxOf(a))}', style: const TextStyle(fontSize: 11, color: softMuted, fontWeight: FontWeight.w700)),
+                  Text(n1(marksOf(a)), style: baloo(18, color: fgc(exam.c1))),
+                  Text('/${n1(maxOf(a))}', style: TextStyle(fontSize: 11, color: fgc(softMuted), fontWeight: FontWeight.w700)),
                 ]),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(testName(a), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: softInk)),
+                  Text(testName(a), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: fgc(softInk))),
                   const SizedBox(height: 3),
                   Wrap(spacing: 6, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
                     tag,
-                    Text('✓${inum(a['correct'])}  ✕${inum(a['wrong'])}  · ${shortDate(tsOf(a))}', style: const TextStyle(fontSize: 12.5, color: softMuted, fontWeight: FontWeight.w700)),
+                    Text('✓${inum(a['correct'])}  ✕${inum(a['wrong'])}  · ${shortDate(tsOf(a))}', style: TextStyle(fontSize: 12.5, color: fgc(softMuted), fontWeight: FontWeight.w700)),
                   ]),
                   if (sm.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.only(top: 3),
-                      child: Text([for (final e in sm.entries) '${e.key} ${n1(e.value)}'].join(' · '), style: const TextStyle(fontSize: 12.5, color: Color(0xFF475569), fontWeight: FontWeight.w600)),
+                      child: Text([for (final e in sm.entries) '${e.key} ${n1(e.value)}'].join(' · '), style: TextStyle(fontSize: 12.5, color: fgc(const Color(0xFF475569)), fontWeight: FontWeight.w600)),
                     ),
                   if (key.isNotEmpty)
                     GestureDetector(
@@ -201,7 +202,7 @@ class _AttemptsPageState extends State<AttemptsPage> {
                           r != null
                               ? (r.ok ? 'Rank #${r.rank} of ${r.total}' : 'Not ranked')
                               : (_ranks.containsKey(key) ? 'Loading rank…' : 'Show rank'),
-                          style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: exam.c1, decoration: r == null && !_ranks.containsKey(key) ? TextDecoration.underline : null),
+                          style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: fgc(exam.c1), decoration: r == null && !_ranks.containsKey(key) ? TextDecoration.underline : null),
                         ),
                       ),
                     ),
@@ -270,7 +271,7 @@ class _RankPageState extends State<RankPage> {
       if (k.isNotEmpty)
         FilledButton.icon(
           onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => LeaderboardScreen(exam: exam, base: k, title: testName(a), uid: x.user.uid))),
-          style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size.fromHeight(52), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
+          style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(52), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
           icon: const Icon(Icons.emoji_events_outlined),
           label: const Text('Full leaderboard', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
         ),
@@ -333,25 +334,25 @@ class _CutoffPageState extends State<CutoffPage> {
                 left: 0,
                 right: 0,
                 top: 14,
-                child: Container(height: 14, decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), gradient: const LinearGradient(colors: [Color(0xFFFECACA), Color(0xFFFDE68A), Color(0xFFBBF7D0)]))),
+                child: Container(height: 14, decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), gradient: LinearGradient(colors: [bgc(const Color(0xFFFECACA)), bgc(const Color(0xFFFDE68A)), bgc(const Color(0xFFBBF7D0))]))),
               ),
-              Positioned(left: at(cut) - 1.5, top: 6, child: Container(width: 3, height: 30, color: softInk)),
+              Positioned(left: at(cut) - 1.5, top: 6, child: Container(width: 3, height: 30, color: bgc(softInk))),
               Positioned(
                 left: at(m) - 9,
                 top: 12,
-                child: Container(width: 18, height: 18, decoration: BoxDecoration(shape: BoxShape.circle, color: exam.c1, border: Border.all(color: Colors.white, width: 3))),
+                child: Container(width: 18, height: 18, decoration: BoxDecoration(shape: BoxShape.circle, color: bgc(exam.c1), border: Border.all(color: lnc(Colors.white), width: 3))),
               ),
             ]),
           );
         }),
         Row(children: [
-          const Text('0', style: TextStyle(color: softMuted, fontWeight: FontWeight.w700)),
+          Text('0', style: TextStyle(color: fgc(softMuted), fontWeight: FontWeight.w700)),
           const Spacer(),
-          Text('You ${n1(m)}', style: TextStyle(color: exam.c1, fontWeight: FontWeight.w800)),
+          Text('You ${n1(m)}', style: TextStyle(color: fgc(exam.c1), fontWeight: FontWeight.w800)),
           const Spacer(),
-          Text('$_cat cut-off ${n1(cut)}', style: const TextStyle(color: softInk, fontWeight: FontWeight.w800)),
+          Text('$_cat cut-off ${n1(cut)}', style: TextStyle(color: fgc(softInk), fontWeight: FontWeight.w800)),
           const Spacer(),
-          Text(n1(mx), style: const TextStyle(color: softMuted, fontWeight: FontWeight.w700)),
+          Text(n1(mx), style: TextStyle(color: fgc(softMuted), fontWeight: FontWeight.w700)),
         ]),
         const SizedBox(height: 8),
         KV('Gap to $_cat', gap >= 0 ? '+${n1(gap)} · cleared' : '−${n1(-gap)} marks (≈$qs questions)', color: gap >= 0 ? cGood : cBad),
@@ -495,14 +496,14 @@ class ChaptersPage extends StatelessWidget {
         emptyNote('Chapter analysis covers tests taken after the dashboard update.')
       else ...[
         PCard(title: 'Weakest chapters', sub: '$withData test${withData == 1 ? '' : 's'} analysed', children: [
-          if (weak.isEmpty) const Text('Nothing below 70% yet — nice.', style: TextStyle(color: softMuted, fontWeight: FontWeight.w600)),
+          if (weak.isEmpty) Text('Nothing below 70% yet — nice.', style: TextStyle(color: fgc(softMuted), fontWeight: FontWeight.w600)),
           for (final c in weak) row(c),
           if (top != null)
             Note('Highest score opportunity: ${top.name} — appeared ${top.n} times in your tests, you get ${(top.acc * 100).round()}% right. '
                 'Fixing it alone is worth ~${n1(top.n / (withData == 0 ? 1 : withData) * (1 - top.acc) * posneg(sc.first).pos)} marks per paper.', color: cWarn),
         ]),
         PCard(title: 'Strongest chapters', children: [
-          if (strong.isEmpty) const Text('No chapter with a correct answer yet.', style: TextStyle(color: softMuted, fontWeight: FontWeight.w600)),
+          if (strong.isEmpty) Text('No chapter with a correct answer yet.', style: TextStyle(color: fgc(softMuted), fontWeight: FontWeight.w600)),
           for (final c in strong) row(c),
         ]),
       ],
@@ -583,8 +584,8 @@ class ReadinessPage extends StatelessWidget {
             width: 110,
             height: 110,
             child: Stack(alignment: Alignment.center, children: [
-              SizedBox(width: 110, height: 110, child: CircularProgressIndicator(value: score / 100, strokeWidth: 11, color: exam.c1, backgroundColor: const Color(0xFFEEF2FF), strokeCap: StrokeCap.round)),
-              Column(mainAxisSize: MainAxisSize.min, children: [Text('$score', style: baloo(32, color: exam.c1)), const Text('/ 100', style: TextStyle(color: softMuted, fontWeight: FontWeight.w700))]),
+              SizedBox(width: 110, height: 110, child: CircularProgressIndicator(value: score / 100, strokeWidth: 11, color: exam.c1, backgroundColor: bgc(const Color(0xFFEEF2FF)), strokeCap: StrokeCap.round)),
+              Column(mainAxisSize: MainAxisSize.min, children: [Text('$score', style: baloo(32, color: fgc(exam.c1))), Text('/ 100', style: TextStyle(color: fgc(softMuted), fontWeight: FontWeight.w700))]),
             ]),
           ),
           const SizedBox(width: 16),
@@ -595,7 +596,7 @@ class ReadinessPage extends StatelessWidget {
                   final r = lab(lv[l]![1] == 0 ? 0 : lv[l]![0] / lv[l]![1]);
                   return KV('Level $l', r.$1, color: r.$2);
                 }),
-                if (!lv.containsKey(2) && last.first['type'] != 'pyq-chapter') const KV('Level 2', 'not attempted', color: softMuted),
+                if (!lv.containsKey(2) && last.first['type'] != 'pyq-chapter') KV('Level 2', 'not attempted', color: softMuted),
               ] else
                 for (final x in subj) Builder(builder: (_) {
                   final r = lab(x.acc);
@@ -642,9 +643,9 @@ class _TopperPageState extends State<TopperPage> {
     Widget row(String l, String me, String tp, bool behind) => Padding(
           padding: const EdgeInsets.symmetric(vertical: 6),
           child: Row(children: [
-            Expanded(child: Text(l, style: const TextStyle(fontSize: 14.5, color: Color(0xFF475569), fontWeight: FontWeight.w600))),
-            SizedBox(width: 70, child: Text(me, textAlign: TextAlign.right, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: softInk))),
-            SizedBox(width: 70, child: Text(tp, textAlign: TextAlign.right, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: behind ? cWarn : cGood))),
+            Expanded(child: Text(l, style: TextStyle(fontSize: 14.5, color: fgc(const Color(0xFF475569)), fontWeight: FontWeight.w600))),
+            SizedBox(width: 70, child: Text(me, textAlign: TextAlign.right, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: fgc(softInk)))),
+            SizedBox(width: 70, child: Text(tp, textAlign: TextAlign.right, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: fgc(behind ? cWarn : cGood)))),
           ]),
         );
     final c = inum(a['correct']), w = inum(a['wrong']);
@@ -833,10 +834,10 @@ class _QuestionsPageState extends State<QuestionsPage> {
       rows.add(Container(
         margin: const EdgeInsets.only(bottom: 8),
         clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)),
+        decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(14)),
         child: IntrinsicHeight(
           child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Container(width: 5, color: r == 'c' ? cGood : (r == 'w' ? cBad : const Color(0xFFCBD5E1))),
+            Container(width: 5, color: bgc(r == 'c' ? cGood : (r == 'w' ? cBad : const Color(0xFFCBD5E1)))),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
@@ -846,16 +847,16 @@ class _QuestionsPageState extends State<QuestionsPage> {
             const SizedBox(width: 8),
             if (lvl != null) SoftTag(lvl.$1, lvl.$2, lvl.$2.withValues(alpha: .12)),
             const Spacer(),
-            if (pc != null) Text('${qs != null && dnum((((qs['q'] as Map?) ?? {})['q${q['q']}'] as Map?)?['a']) < 20 ? '~' : ''}$pc% got it right', style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: softMuted)),
+            if (pc != null) Text('${qs != null && dnum((((qs['q'] as Map?) ?? {})['q${q['q']}'] as Map?)?['a']) < 20 ? '~' : ''}$pc% got it right', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: fgc(softMuted))),
           ]),
           const SizedBox(height: 4),
-          Text(txt, maxLines: 3, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14, color: Color(0xFF334155), height: 1.3)),
+          Text(txt, maxLines: 3, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14, color: fgc(const Color(0xFF334155)), height: 1.3)),
           const SizedBox(height: 6),
           Wrap(spacing: 14, runSpacing: 4, children: [
-            Text('Correct $corr', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: cGood)),
-            Text(r == 'k' ? 'Skipped' : 'You ${s(q['a'])}', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: r == 'c' ? cGood : (r == 'w' ? cBad : softMuted))),
-            Text('Your time ${my > 0 ? fmtSec(my) : '—'}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF475569))),
-            if (avgT != null) Text('Avg ${tn < 20 ? '~' : ''}${fmtSec(avgT)}', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: tc ?? softMuted)),
+            Text('Correct $corr', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: fgc(cGood))),
+            Text(r == 'k' ? 'Skipped' : 'You ${s(q['a'])}', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: fgc(r == 'c' ? cGood : (r == 'w' ? cBad : softMuted)))),
+            Text('Your time ${my > 0 ? fmtSec(my) : '—'}', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: fgc(const Color(0xFF475569)))),
+            if (avgT != null) Text('Avg ${tn < 20 ? '~' : ''}${fmtSec(avgT)}', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: fgc(tc ?? softMuted))),
           ]),
         ]),
               ),
@@ -889,7 +890,7 @@ class _QuestionsPageState extends State<QuestionsPage> {
           padding: const EdgeInsets.only(bottom: 10),
           child: FilledButton.icon(
             onPressed: () => openAttemptSolutions(context, exam, a),
-            style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size.fromHeight(48), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+            style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(48), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
             icon: const Icon(Icons.menu_book),
             label: const Text('Open full solutions', style: TextStyle(fontWeight: FontWeight.w800)),
           ),
@@ -970,7 +971,7 @@ class _ReportCardPageState extends State<ReportCardPage> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Container(height: 6, margin: const EdgeInsets.only(bottom: 14), decoration: BoxDecoration(gradient: LinearGradient(colors: [exam.c1, exam.c2]))),
             Text('TrickySSC report card', style: baloo(24, color: Colors.white)),
-            Text('${widget.name} · ${now.day} ${mo[now.month - 1]} ${now.year}', style: TextStyle(color: exam.c2, fontWeight: FontWeight.w800)),
+            Text('${widget.name} · ${now.day} ${mo[now.month - 1]} ${now.year}', style: TextStyle(color: fgc(exam.c2), fontWeight: FontWeight.w800)),
             const SizedBox(height: 12),
             Text(testName(a), style: w.copyWith(fontSize: 15.5)),
             const SizedBox(height: 10),
@@ -989,7 +990,7 @@ class _ReportCardPageState extends State<ReportCardPage> {
                 final gap = meritMarks(a) - c.cut[x.cat]!;
                 return Padding(
                   padding: const EdgeInsets.only(top: 6),
-                  child: Text('${gap >= 0 ? 'Above' : 'Below'} ${x.cat} cut-off (${n1(c.cut[x.cat]!)}) by ${n1(gap.abs())} marks', style: TextStyle(color: gap >= 0 ? const Color(0xFF86EFAC) : const Color(0xFFFCA5A5), fontWeight: FontWeight.w800)),
+                  child: Text('${gap >= 0 ? 'Above' : 'Below'} ${x.cat} cut-off (${n1(c.cut[x.cat]!)}) by ${n1(gap.abs())} marks', style: TextStyle(color: fgc(gap >= 0 ? const Color(0xFF86EFAC) : const Color(0xFFFCA5A5)), fontWeight: FontWeight.w800)),
                 );
               }),
             const SizedBox(height: 12),
@@ -1000,7 +1001,7 @@ class _ReportCardPageState extends State<ReportCardPage> {
                     Text(col.$1, style: w),
                     const SizedBox(height: 4),
                     if (col.$2.isEmpty) const Text('— none in this test', style: g),
-                    for (final i in col.$2) Text('${i.name.length > 20 ? i.name.substring(0, 20) : i.name}  ${(i.acc * 100).round()}%', style: TextStyle(color: col.$3, fontWeight: FontWeight.w700, fontSize: 13)),
+                    for (final i in col.$2) Text('${i.name.length > 20 ? i.name.substring(0, 20) : i.name}  ${(i.acc * 100).round()}%', style: TextStyle(color: fgc(col.$3), fontWeight: FontWeight.w700, fontSize: 13)),
                   ]),
                 ),
             ]),
@@ -1013,7 +1014,7 @@ class _ReportCardPageState extends State<ReportCardPage> {
                   padding: const EdgeInsets.only(bottom: 6),
                   child: Stack(children: [
                     Container(height: 24, decoration: BoxDecoration(color: const Color(0xFF1E293B), borderRadius: BorderRadius.circular(6))),
-                    FractionallySizedBox(widthFactor: x.acc.clamp(0.02, 1.0), child: Container(height: 24, decoration: BoxDecoration(color: x.acc >= .7 ? const Color(0xFF00A86B) : (x.acc >= .5 ? cWarn : cBad), borderRadius: BorderRadius.circular(6)))),
+                    FractionallySizedBox(widthFactor: x.acc.clamp(0.02, 1.0), child: Container(height: 24, decoration: BoxDecoration(color: bgc(x.acc >= .7 ? const Color(0xFF00A86B) : (x.acc >= .5 ? cWarn : cBad)), borderRadius: BorderRadius.circular(6)))),
                     Positioned(left: 8, top: 3, child: Text('${x.name}  ${(x.acc * 100).round()}%', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 13))),
                   ]),
                 ),
@@ -1026,7 +1027,7 @@ class _ReportCardPageState extends State<ReportCardPage> {
       const SizedBox(height: 14),
       FilledButton.icon(
         onPressed: _busy ? null : _share,
-        style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size.fromHeight(52), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
+        style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(52), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
         icon: const Icon(Icons.share_rounded),
         label: const Text('Share report card', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
       ),
@@ -1065,7 +1066,7 @@ class _ProfilePageState extends State<ProfilePage> {
         Row(children: [
           CircleAvatar(
             radius: 30,
-            backgroundColor: exam.c1,
+            backgroundColor: bgc(exam.c1),
             backgroundImage: u.photoURL != null ? NetworkImage(u.photoURL!) : null,
             child: u.photoURL == null ? Text(name.isEmpty ? 'S' : name[0].toUpperCase(), style: baloo(26, color: Colors.white)) : null,
           ),
@@ -1073,7 +1074,7 @@ class _ProfilePageState extends State<ProfilePage> {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(name, style: baloo(21)),
-              Text(u.email ?? u.phoneNumber ?? '', style: const TextStyle(color: softMuted, fontWeight: FontWeight.w600)),
+              Text(u.email ?? u.phoneNumber ?? '', style: TextStyle(color: fgc(softMuted), fontWeight: FontWeight.w600)),
             ]),
           ),
         ]),
@@ -1169,9 +1170,9 @@ class _OrdersPageState extends State<OrdersPage> {
         if (plans == null)
           const Padding(padding: EdgeInsets.all(12), child: Center(child: CircularProgressIndicator()))
         else if (plans.where((p) => p.$3).isEmpty) ...[
-          const Align(alignment: Alignment.centerLeft, child: SoftTag('FREE PLAN', softMuted, Color(0xFFF1F5F9))),
+          Align(alignment: Alignment.centerLeft, child: SoftTag('FREE PLAN', softMuted, Color(0xFFF1F5F9))),
           const SizedBox(height: 6),
-          const Text('No active purchase on this account.', style: TextStyle(color: softMuted, fontWeight: FontWeight.w600)),
+          Text('No active purchase on this account.', style: TextStyle(color: fgc(softMuted), fontWeight: FontWeight.w600)),
         ] else
           const Align(alignment: Alignment.centerLeft, child: SoftTag.premium()),
         if (plans != null)
@@ -1183,7 +1184,7 @@ class _OrdersPageState extends State<OrdersPage> {
         emptyNote('No purchases yet.')
       else
         for (final p in pays)
-          PCard(title: s(p['productLabel']).isNotEmpty ? s(p['productLabel']) : planName(s(p['courseId'] ?? p['productId'])), trailing: Text('₹${rupees(p['amount'])}', style: baloo(20, color: exam.c1)), children: [
+          PCard(title: s(p['productLabel']).isNotEmpty ? s(p['productLabel']) : planName(s(p['courseId'] ?? p['productId'])), trailing: Text('₹${rupees(p['amount'])}', style: baloo(20, color: fgc(exam.c1))), children: [
             Align(alignment: Alignment.centerLeft, child: p['status'] == 'paid' ? (p['refunded'] == true ? const SoftTag('REFUNDED', Color(0xFFB91C1C), Color(0xFFFEE2E2)) /* TSSC-SYNC-V1 */ : const SoftTag('PAID', cGood, Color(0xFFDCFCE7))) : const SoftTag('NOT COMPLETED', cWarn, Color(0xFFFEF3C7))),
             const SizedBox(height: 6),
             KV(p['status'] == 'paid' ? 'Paid on' : 'Tried on', _longDate(_ms(p['paidAt']) == 0 ? _ms(p['createdAt']) : _ms(p['paidAt']))),

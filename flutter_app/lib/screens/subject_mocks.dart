@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../ui/dark.dart';
 import '../ui/nav.dart';
 
 import '../data.dart';
@@ -138,20 +139,20 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
     } else if (m.en && m.hi) {
       final picked = await showModalBottomSheet<String>(
         context: context,
-        backgroundColor: Colors.white,
+        backgroundColor: bgc(Colors.white),
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
         builder: (c) => SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text('${tierWord(m.tier, exam)}Mock ${mockNo(exam, m)} · ${_label()}', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: exam.ink)),
+              Text('${tierWord(m.tier, exam)}Mock ${mockNo(exam, m)} · ${_label()}', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: fgc(exam.ink))),
               const SizedBox(height: 12),
               Row(children: [
                 for (final l in const [('en', 'English'), ('hi', 'हिंदी')]) ...[
                   Expanded(
                     child: FilledButton(
                       onPressed: () => Navigator.pop(c, l.$1),
-                      style: FilledButton.styleFrom(backgroundColor: exam.c1, minimumSize: const Size.fromHeight(50)),
+                      style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(50)),
                       child: Text(l.$2, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                     ),
                   ),
@@ -251,7 +252,7 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
       context,
       exam,
       Scaffold(
-        backgroundColor: softBgTop,
+        backgroundColor: bgc(softBgTop),
         appBar: softAppBar('Subject Mocks'),
         body: list,
       ),
