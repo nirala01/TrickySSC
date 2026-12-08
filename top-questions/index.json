@@ -1,13 +1,13 @@
 {
- "built": "2026-12-07",
+ "built": "2026-12-08",
  "counts": {
   "chapters": 116,
-  "questions": 4889,
-  "tests": 277,
-  "statsDocs": 4267,
-  "openReports": 35,
-  "chaptersWithData": 105,
-  "chaptersTyped": 35
+  "questions": 4793,
+  "tests": 274,
+  "statsDocs": 4358,
+  "openReports": 54,
+  "chaptersWithData": 106,
+  "chaptersTyped": 109
  },
  "groups": [
   {
@@ -55,7 +55,7 @@
      "2023"
     ],
     "pool": 25,
-    "types": 1,
+    "types": 3,
     "groups": {
      "cover": 12
     },
@@ -86,7 +86,7 @@
      "2023"
     ],
     "pool": 25,
-    "types": 1,
+    "types": 3,
     "groups": {
      "cover": 10
     },
@@ -119,7 +119,7 @@
      "2025"
     ],
     "pool": 24,
-    "types": 1,
+    "types": 3,
     "groups": {
      "cover": 10
     },
@@ -151,7 +151,7 @@
      "2024"
     ],
     "pool": 25,
-    "types": 1,
+    "types": 4,
     "groups": {
      "cover": 10
     },
@@ -174,8 +174,8 @@
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 4,
-     "ssc-chsl": 6
+     "ssc-cgl": 5,
+     "ssc-chsl": 5
     },
     "years": [
      "2022",
@@ -184,7 +184,7 @@
      "2025"
     ],
     "pool": 23,
-    "types": 1,
+    "types": 4,
     "groups": {
      "cover": 10
     },
@@ -216,7 +216,7 @@
      "2025"
     ],
     "pool": 15,
-    "types": 1,
+    "types": 3,
     "groups": {
      "cover": 10
     },
@@ -248,7 +248,7 @@
      "2025"
     ],
     "pool": 21,
-    "types": 1,
+    "types": 2,
     "groups": {
      "cover": 10
     },
@@ -264,48 +264,6 @@
   ],
   "english": [
    {
-    "id": "eng.error-spotting",
-    "name": "Spot the Error",
-    "subject": "english",
-    "count": 105,
-    "tests": 5,
-    "waiting": 0,
-    "hi": false,
-    "en": true,
-    "exams": {
-     "ssc-cgl": 65,
-     "ssc-chsl": 40
-    },
-    "years": [
-     "2022",
-     "2023",
-     "2024",
-     "2025",
-     "2026"
-    ],
-    "pool": 700,
-    "types": 1,
-    "groups": {
-     "mist": 105
-    },
-    "gtests": {
-     "mist": [
-      1,
-      2,
-      3,
-      4,
-      5
-     ]
-    },
-    "sizes": {
-     "1": 21,
-     "2": 21,
-     "3": 21,
-     "4": 21,
-     "5": 21
-    }
-   },
-   {
     "id": "eng.fill-blanks",
     "name": "Fill in the Blanks",
     "subject": "english",
@@ -315,8 +273,8 @@
     "hi": false,
     "en": true,
     "exams": {
-     "ssc-cgl": 70,
-     "ssc-chsl": 28
+     "ssc-cgl": 69,
+     "ssc-chsl": 29
     },
     "years": [
      "2022",
@@ -325,7 +283,7 @@
      "2026"
     ],
     "pool": 650,
-    "types": 1,
+    "types": 7,
     "groups": {
      "mist": 98
     },
@@ -348,14 +306,15 @@
     "id": "eng.sentence-improvement",
     "name": "Sentence Improvement",
     "subject": "english",
-    "count": 88,
+    "count": 90,
     "tests": 5,
     "waiting": 0,
     "hi": false,
     "en": true,
     "exams": {
-     "ssc-cgl": 46,
-     "ssc-chsl": 42
+     "ssc-cgl": 48,
+     "ssc-chsl": 41,
+     "ssc-gd": 1
     },
     "years": [
      "2022",
@@ -365,9 +324,9 @@
      "2026"
     ],
     "pool": 750,
-    "types": 1,
+    "types": 9,
     "groups": {
-     "mist": 77,
+     "mist": 79,
      "time": 11
     },
     "gtests": {
@@ -385,21 +344,61 @@
      "1": 20,
      "2": 20,
      "3": 20,
-     "4": 17,
+     "4": 19,
      "5": 11
+    }
+   },
+   {
+    "id": "eng.error-spotting",
+    "name": "Spot the Error",
+    "subject": "english",
+    "count": 87,
+    "tests": 4,
+    "waiting": 0,
+    "hi": false,
+    "en": true,
+    "exams": {
+     "ssc-cgl": 45,
+     "ssc-chsl": 42
+    },
+    "years": [
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "pool": 700,
+    "types": 11,
+    "groups": {
+     "mist": 87
+    },
+    "gtests": {
+     "mist": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "sizes": {
+     "1": 22,
+     "2": 22,
+     "3": 22,
+     "4": 21
     }
    },
    {
     "id": "eng.one-word",
     "name": "One Word Substitution",
     "subject": "english",
-    "count": 80,
+    "count": 79,
     "tests": 4,
     "waiting": 0,
     "hi": false,
     "en": true,
     "exams": {
-     "ssc-cgl": 50,
+     "ssc-cgl": 49,
      "ssc-chsl": 30
     },
     "years": [
@@ -410,9 +409,9 @@
      "2026"
     ],
     "pool": 550,
-    "types": 1,
+    "types": 5,
     "groups": {
-     "mist": 80
+     "mist": 79
     },
     "gtests": {
      "mist": [
@@ -426,144 +425,22 @@
      "1": 20,
      "2": 20,
      "3": 20,
-     "4": 20
-    }
-   },
-   {
-    "id": "eng.para-jumbles",
-    "name": "Sentence Rearrangement / Para Jumbles",
-    "subject": "english",
-    "count": 75,
-    "tests": 3,
-    "waiting": 0,
-    "hi": false,
-    "en": true,
-    "exams": {
-     "ssc-cgl": 59,
-     "ssc-chsl": 16
-    },
-    "years": [
-     "2022",
-     "2024",
-     "2025",
-     "2026"
-    ],
-    "pool": 625,
-    "types": 1,
-    "groups": {
-     "mist": 75
-    },
-    "gtests": {
-     "mist": [
-      1,
-      2,
-      3
-     ]
-    },
-    "sizes": {
-     "1": 25,
-     "2": 25,
-     "3": 25
-    }
-   },
-   {
-    "id": "eng.idioms-phrases",
-    "name": "Idioms & Phrases",
-    "subject": "english",
-    "count": 73,
-    "tests": 4,
-    "waiting": 0,
-    "hi": false,
-    "en": true,
-    "exams": {
-     "ssc-cgl": 36,
-     "ssc-chsl": 37
-    },
-    "years": [
-     "2022",
-     "2023",
-     "2024",
-     "2025",
-     "2026"
-    ],
-    "pool": 750,
-    "types": 1,
-    "groups": {
-     "mist": 63,
-     "time": 10
-    },
-    "gtests": {
-     "mist": [
-      1,
-      2,
-      3
-     ],
-     "time": [
-      4
-     ]
-    },
-    "sizes": {
-     "1": 21,
-     "2": 21,
-     "3": 21,
-     "4": 10
-    }
-   },
-   {
-    "id": "eng.reading-comprehension",
-    "name": "Reading Comprehension",
-    "subject": "english",
-    "count": 70,
-    "tests": 4,
-    "waiting": 0,
-    "hi": false,
-    "en": true,
-    "exams": {
-     "ssc-cgl": 48,
-     "ssc-chsl": 19,
-     "rrb-sm": 3
-    },
-    "years": [
-     "2022",
-     "2024",
-     "2025",
-     "2026"
-    ],
-    "pool": 850,
-    "types": 1,
-    "groups": {
-     "mist": 42,
-     "time": 28
-    },
-    "gtests": {
-     "mist": [
-      1,
-      2
-     ],
-     "time": [
-      3,
-      4
-     ]
-    },
-    "sizes": {
-     "1": 21,
-     "2": 21,
-     "3": 14,
-     "4": 14
+     "4": 19
     }
    },
    {
     "id": "eng.active-passive",
     "name": "Active & Passive Voice",
     "subject": "english",
-    "count": 67,
+    "count": 69,
     "tests": 3,
     "waiting": 0,
     "hi": false,
     "en": true,
     "exams": {
      "ssc-cgl": 43,
-     "ssc-chsl": 24
+     "ssc-chsl": 25,
+     "ssc-mts": 1
     },
     "years": [
      "2022",
@@ -573,10 +450,10 @@
      "2026"
     ],
     "pool": 600,
-    "types": 1,
+    "types": 6,
     "groups": {
      "mist": 50,
-     "time": 17
+     "time": 19
     },
     "gtests": {
      "mist": [
@@ -590,21 +467,59 @@
     "sizes": {
      "1": 25,
      "2": 25,
-     "3": 17
+     "3": 19
+    }
+   },
+   {
+    "id": "eng.idioms-phrases",
+    "name": "Idioms & Phrases",
+    "subject": "english",
+    "count": 69,
+    "tests": 3,
+    "waiting": 0,
+    "hi": false,
+    "en": true,
+    "exams": {
+     "ssc-cgl": 37,
+     "ssc-chsl": 32
+    },
+    "years": [
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "pool": 750,
+    "types": 4,
+    "groups": {
+     "mist": 69
+    },
+    "gtests": {
+     "mist": [
+      1,
+      2,
+      3
+     ]
+    },
+    "sizes": {
+     "1": 23,
+     "2": 23,
+     "3": 23
     }
    },
    {
     "id": "eng.synonyms",
     "name": "Synonyms",
     "subject": "english",
-    "count": 67,
+    "count": 68,
     "tests": 4,
     "waiting": 0,
     "hi": false,
     "en": true,
     "exams": {
-     "ssc-cgl": 24,
-     "ssc-chsl": 43
+     "ssc-cgl": 23,
+     "ssc-chsl": 45
     },
     "years": [
      "2022",
@@ -614,10 +529,10 @@
      "2026"
     ],
     "pool": 650,
-    "types": 1,
+    "types": 3,
     "groups": {
      "mist": 32,
-     "tough": 11,
+     "tough": 12,
      "time": 24
     },
     "gtests": {
@@ -635,22 +550,22 @@
     "sizes": {
      "1": 16,
      "2": 16,
-     "3": 11,
+     "3": 12,
      "4": 24
     }
    },
    {
-    "id": "eng.antonyms",
-    "name": "Antonyms",
+    "id": "eng.para-jumbles",
+    "name": "Sentence Rearrangement / Para Jumbles",
     "subject": "english",
-    "count": 62,
+    "count": 63,
     "tests": 3,
     "waiting": 0,
     "hi": false,
     "en": true,
     "exams": {
-     "ssc-cgl": 18,
-     "ssc-chsl": 44
+     "ssc-cgl": 48,
+     "ssc-chsl": 15
     },
     "years": [
      "2022",
@@ -658,11 +573,95 @@
      "2025",
      "2026"
     ],
-    "pool": 800,
-    "types": 1,
+    "pool": 625,
+    "types": 4,
     "groups": {
-     "mist": 41,
-     "time": 21
+     "mist": 63
+    },
+    "gtests": {
+     "mist": [
+      1,
+      2,
+      3
+     ]
+    },
+    "sizes": {
+     "1": 21,
+     "2": 21,
+     "3": 21
+    }
+   },
+   {
+    "id": "eng.antonyms",
+    "name": "Antonyms",
+    "subject": "english",
+    "count": 62,
+    "tests": 4,
+    "waiting": 0,
+    "hi": false,
+    "en": true,
+    "exams": {
+     "ssc-cgl": 22,
+     "ssc-chsl": 40
+    },
+    "years": [
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "pool": 800,
+    "types": 3,
+    "groups": {
+     "mist": 34,
+     "tough": 10,
+     "time": 18
+    },
+    "gtests": {
+     "mist": [
+      1,
+      2
+     ],
+     "tough": [
+      3
+     ],
+     "time": [
+      4
+     ]
+    },
+    "sizes": {
+     "1": 17,
+     "2": 17,
+     "3": 10,
+     "4": 18
+    }
+   },
+   {
+    "id": "eng.reading-comprehension",
+    "name": "Reading Comprehension",
+    "subject": "english",
+    "count": 62,
+    "tests": 4,
+    "waiting": 0,
+    "hi": false,
+    "en": true,
+    "exams": {
+     "ssc-cgl": 46,
+     "ssc-chsl": 13,
+     "rrb-sm": 3
+    },
+    "years": [
+     "2022",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "pool": 850,
+    "types": 6,
+    "groups": {
+     "mist": 35,
+     "time": 27
     },
     "gtests": {
      "mist": [
@@ -670,27 +669,30 @@
       2
      ],
      "time": [
-      3
+      3,
+      4
      ]
     },
     "sizes": {
-     "1": 21,
-     "2": 20,
-     "3": 21
+     "1": 18,
+     "2": 17,
+     "3": 14,
+     "4": 13
     }
    },
    {
     "id": "eng.spelling",
     "name": "Spelling Correction",
     "subject": "english",
-    "count": 60,
+    "count": 61,
     "tests": 3,
     "waiting": 0,
     "hi": false,
     "en": true,
     "exams": {
-     "ssc-cgl": 36,
-     "ssc-chsl": 24
+     "ssc-cgl": 35,
+     "ssc-chsl": 25,
+     "ssc-gd": 1
     },
     "years": [
      "2022",
@@ -700,9 +702,9 @@
      "2026"
     ],
     "pool": 850,
-    "types": 1,
+    "types": 4,
     "groups": {
-     "mist": 45,
+     "mist": 46,
      "time": 15
     },
     "gtests": {
@@ -716,7 +718,7 @@
     },
     "sizes": {
      "1": 23,
-     "2": 22,
+     "2": 23,
      "3": 15
     }
    },
@@ -741,10 +743,10 @@
      "2026"
     ],
     "pool": 1300,
-    "types": 1,
+    "types": 4,
     "groups": {
-     "mist": 36,
-     "tough": 11
+     "mist": 37,
+     "tough": 10
     },
     "gtests": {
      "mist": [
@@ -756,9 +758,9 @@
      ]
     },
     "sizes": {
-     "1": 18,
+     "1": 19,
      "2": 18,
-     "3": 11
+     "3": 10
     }
    },
    {
@@ -780,7 +782,7 @@
      "2026"
     ],
     "pool": 300,
-    "types": 1,
+    "types": 5,
     "groups": {
      "mist": 45
     },
@@ -799,14 +801,15 @@
     "id": "eng.homonyms",
     "name": "Homonyms",
     "subject": "english",
-    "count": 34,
+    "count": 26,
     "tests": 2,
     "waiting": 0,
     "hi": false,
     "en": true,
     "exams": {
-     "ssc-cgl": 24,
-     "ssc-chsl": 10
+     "ssc-cgl": 17,
+     "ssc-chsl": 8,
+     "ssc-mts": 1
     },
     "years": [
      "2023",
@@ -815,9 +818,9 @@
      "2026"
     ],
     "pool": 225,
-    "types": 1,
+    "types": 3,
     "groups": {
-     "mist": 34
+     "mist": 26
     },
     "gtests": {
      "mist": [
@@ -826,8 +829,8 @@
      ]
     },
     "sizes": {
-     "1": 17,
-     "2": 17
+     "1": 13,
+     "2": 13
     }
    }
   ],
@@ -842,8 +845,8 @@
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 35,
-     "ssc-chsl": 100,
+     "ssc-cgl": 36,
+     "ssc-chsl": 99,
      "ssc-gd": 3,
      "rrb-ntpc": 6,
      "rrb-ntpc-ug": 6
@@ -855,10 +858,10 @@
      "2026"
     ],
     "pool": 1200,
-    "types": 1,
+    "types": 9,
     "groups": {
-     "mist": 94,
-     "tough": 56
+     "mist": 88,
+     "tough": 62
     },
     "gtests": {
      "mist": [
@@ -874,13 +877,13 @@
      ]
     },
     "sizes": {
-     "1": 24,
-     "2": 24,
-     "3": 24,
+     "1": 22,
+     "2": 22,
+     "3": 22,
      "4": 22,
-     "5": 19,
-     "6": 19,
-     "7": 18
+     "5": 21,
+     "6": 21,
+     "7": 20
     }
    },
    {
@@ -893,9 +896,9 @@
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 70,
-     "ssc-chsl": 73,
-     "ssc-gd": 4,
+     "ssc-cgl": 72,
+     "ssc-chsl": 72,
+     "ssc-gd": 3,
      "rrb-ntpc": 1,
      "rrb-ntpc-ug": 2
     },
@@ -907,10 +910,10 @@
      "2026"
     ],
     "pool": 1225,
-    "types": 1,
+    "types": 8,
     "groups": {
-     "mist": 114,
-     "tough": 36
+     "mist": 115,
+     "tough": 35
     },
     "gtests": {
      "mist": [
@@ -930,9 +933,9 @@
      "2": 23,
      "3": 23,
      "4": 23,
-     "5": 22,
+     "5": 23,
      "6": 18,
-     "7": 18
+     "7": 17
     }
    },
    {
@@ -945,11 +948,11 @@
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 98,
-     "ssc-chsl": 41,
+     "ssc-cgl": 92,
+     "ssc-chsl": 49,
      "ssc-gd": 3,
      "rrb-ntpc": 4,
-     "rrb-ntpc-ug": 4
+     "rrb-ntpc-ug": 2
     },
     "years": [
      "2022",
@@ -959,10 +962,10 @@
      "2026"
     ],
     "pool": 1225,
-    "types": 1,
+    "types": 10,
     "groups": {
-     "mist": 126,
-     "tough": 24
+     "mist": 127,
+     "tough": 23
     },
     "gtests": {
      "mist": [
@@ -978,13 +981,13 @@
      ]
     },
     "sizes": {
-     "1": 21,
-     "2": 21,
-     "3": 21,
-     "4": 21,
-     "5": 21,
-     "6": 21,
-     "7": 24
+     "1": 22,
+     "2": 22,
+     "3": 22,
+     "4": 22,
+     "5": 22,
+     "6": 17,
+     "7": 23
     }
    },
    {
@@ -997,8 +1000,8 @@
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 81,
-     "ssc-chsl": 50,
+     "ssc-cgl": 86,
+     "ssc-chsl": 45,
      "ssc-gd": 4
     },
     "years": [
@@ -1008,39 +1011,92 @@
      "2026"
     ],
     "pool": 900,
-    "types": 1,
+    "types": 5,
     "groups": {
-     "mist": 102,
-     "tough": 33
+     "mist": 90,
+     "tough": 33,
+     "time": 12
     },
     "gtests": {
      "mist": [
       1,
       2,
       3,
-      4,
-      5
+      4
      ],
      "tough": [
-      6,
+      5,
+      6
+     ],
+     "time": [
       7
      ]
     },
     "sizes": {
-     "1": 21,
-     "2": 21,
-     "3": 21,
+     "1": 23,
+     "2": 23,
+     "3": 23,
      "4": 21,
+     "5": 17,
+     "6": 16,
+     "7": 12
+    }
+   },
+   {
+    "id": "ga.geography-india",
+    "name": "Geography: India",
+    "subject": "ga",
+    "count": 128,
+    "tests": 6,
+    "waiting": 0,
+    "hi": true,
+    "en": true,
+    "exams": {
+     "ssc-cgl": 89,
+     "ssc-chsl": 39
+    },
+    "years": [
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "pool": 925,
+    "types": 9,
+    "groups": {
+     "mist": 94,
+     "tough": 18,
+     "time": 16
+    },
+    "gtests": {
+     "mist": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "tough": [
+      5
+     ],
+     "time": [
+      6
+     ]
+    },
+    "sizes": {
+     "1": 24,
+     "2": 24,
+     "3": 24,
+     "4": 22,
      "5": 18,
-     "6": 17,
-     "7": 16
+     "6": 16
     }
    },
    {
     "id": "ga.art-culture",
     "name": "Art & Culture",
     "subject": "ga",
-    "count": 128,
+    "count": 127,
     "tests": 7,
     "waiting": 0,
     "hi": true,
@@ -1048,8 +1104,7 @@
     "exams": {
      "ssc-cgl": 82,
      "ssc-chsl": 43,
-     "ssc-gd": 2,
-     "rrb-ntpc": 1
+     "ssc-gd": 2
     },
     "years": [
      "2022",
@@ -1058,9 +1113,9 @@
      "2026"
     ],
     "pool": 1025,
-    "types": 1,
+    "types": 7,
     "groups": {
-     "mist": 104,
+     "mist": 103,
      "tough": 12,
      "time": 12
     },
@@ -1084,73 +1139,23 @@
      "2": 21,
      "3": 21,
      "4": 21,
-     "5": 20,
+     "5": 19,
      "6": 12,
      "7": 12
-    }
-   },
-   {
-    "id": "ga.geography-india",
-    "name": "Geography: India",
-    "subject": "ga",
-    "count": 121,
-    "tests": 6,
-    "waiting": 0,
-    "hi": true,
-    "en": true,
-    "exams": {
-     "ssc-cgl": 82,
-     "ssc-chsl": 39
-    },
-    "years": [
-     "2022",
-     "2023",
-     "2024",
-     "2025",
-     "2026"
-    ],
-    "pool": 925,
-    "types": 1,
-    "groups": {
-     "mist": 90,
-     "tough": 15,
-     "time": 16
-    },
-    "gtests": {
-     "mist": [
-      1,
-      2,
-      3,
-      4
-     ],
-     "tough": [
-      5
-     ],
-     "time": [
-      6
-     ]
-    },
-    "sizes": {
-     "1": 23,
-     "2": 23,
-     "3": 23,
-     "4": 21,
-     "5": 15,
-     "6": 16
     }
    },
    {
     "id": "ga.history-modern",
     "name": "History: Modern India & Freedom Struggle",
     "subject": "ga",
-    "count": 95,
+    "count": 96,
     "tests": 5,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
      "ssc-cgl": 64,
-     "ssc-chsl": 24,
+     "ssc-chsl": 25,
      "ssc-gd": 2,
      "rrb-ntpc": 3,
      "rrb-ntpc-ug": 2
@@ -1163,11 +1168,11 @@
      "2026"
     ],
     "pool": 675,
-    "types": 1,
+    "types": 9,
     "groups": {
-     "mist": 66,
+     "mist": 68,
      "tough": 12,
-     "time": 17
+     "time": 16
     },
     "gtests": {
      "mist": [
@@ -1183,11 +1188,11 @@
      ]
     },
     "sizes": {
-     "1": 22,
-     "2": 22,
+     "1": 23,
+     "2": 23,
      "3": 22,
      "4": 12,
-     "5": 17
+     "5": 16
     }
    },
    {
@@ -1213,7 +1218,7 @@
      "2026"
     ],
     "pool": 450,
-    "types": 1,
+    "types": 7,
     "groups": {
      "mist": 68
     },
@@ -1234,13 +1239,13 @@
     "id": "ga.biology",
     "name": "Science: Biology",
     "subject": "ga",
-    "count": 61,
+    "count": 62,
     "tests": 3,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 35,
+     "ssc-cgl": 36,
      "ssc-chsl": 24,
      "ssc-gd": 1,
      "rrb-ntpc": 1
@@ -1252,9 +1257,9 @@
      "2026"
     ],
     "pool": 500,
-    "types": 1,
+    "types": 8,
     "groups": {
-     "mist": 61
+     "mist": 62
     },
     "gtests": {
      "mist": [
@@ -1266,7 +1271,7 @@
     "sizes": {
      "1": 21,
      "2": 21,
-     "3": 19
+     "3": 20
     }
    },
    {
@@ -1290,7 +1295,7 @@
      "2026"
     ],
     "pool": 400,
-    "types": 1,
+    "types": 3,
     "groups": {
      "mist": 60
     },
@@ -1329,21 +1334,24 @@
      "2026"
     ],
     "pool": 375,
-    "types": 1,
+    "types": 9,
     "groups": {
-     "mist": 56
+     "mist": 46,
+     "tough": 10
     },
     "gtests": {
      "mist": [
       1,
-      2,
+      2
+     ],
+     "tough": [
       3
      ]
     },
     "sizes": {
-     "1": 19,
-     "2": 19,
-     "3": 18
+     "1": 23,
+     "2": 23,
+     "3": 10
     }
    },
    {
@@ -1356,9 +1364,10 @@
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 24,
+     "ssc-cgl": 23,
      "ssc-chsl": 24,
-     "ssc-gd": 1
+     "ssc-gd": 1,
+     "rrb-ntpc-ug": 1
     },
     "years": [
      "2022",
@@ -1367,7 +1376,7 @@
      "2026"
     ],
     "pool": 325,
-    "types": 1,
+    "types": 6,
     "groups": {
      "mist": 49
     },
@@ -1386,14 +1395,14 @@
     "id": "ga.geography-world",
     "name": "Geography: World & Physical",
     "subject": "ga",
-    "count": 43,
+    "count": 45,
     "tests": 2,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
      "ssc-cgl": 33,
-     "ssc-chsl": 8,
+     "ssc-chsl": 10,
      "ssc-gd": 1,
      "rrb-ntpc": 1
     },
@@ -1404,9 +1413,9 @@
      "2026"
     ],
     "pool": 350,
-    "types": 1,
+    "types": 6,
     "groups": {
-     "mist": 43
+     "mist": 45
     },
     "gtests": {
      "mist": [
@@ -1415,61 +1424,22 @@
      ]
     },
     "sizes": {
-     "1": 22,
-     "2": 21
-    }
-   },
-   {
-    "id": "ga.static-books-authors",
-    "name": "Static: Books & Authors",
-    "subject": "ga",
-    "count": 34,
-    "tests": 2,
-    "waiting": 0,
-    "hi": true,
-    "en": true,
-    "exams": {
-     "ssc-cgl": 16,
-     "ssc-chsl": 17,
-     "rrb-ntpc-ug": 1
-    },
-    "years": [
-     "2022",
-     "2024",
-     "2025",
-     "2026"
-    ],
-    "pool": 225,
-    "types": 1,
-    "groups": {
-     "mist": 22,
-     "tough": 12
-    },
-    "gtests": {
-     "mist": [
-      1
-     ],
-     "tough": [
-      2
-     ]
-    },
-    "sizes": {
-     "1": 22,
-     "2": 12
+     "1": 23,
+     "2": 22
     }
    },
    {
     "id": "ga.static-misc",
     "name": "Static GK: Misc (Dances, Festivals, Symbols, Superlatives)",
     "subject": "ga",
-    "count": 30,
+    "count": 29,
     "tests": 2,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
      "ssc-cgl": 19,
-     "ssc-chsl": 10,
+     "ssc-chsl": 9,
      "ssc-gd": 1
     },
     "years": [
@@ -1479,9 +1449,9 @@
      "2026"
     ],
     "pool": 200,
-    "types": 1,
+    "types": 4,
     "groups": {
-     "mist": 30
+     "mist": 29
     },
     "gtests": {
      "mist": [
@@ -1491,21 +1461,21 @@
     },
     "sizes": {
      "1": 15,
-     "2": 15
+     "2": 14
     }
    },
    {
     "id": "ga.static-awards",
     "name": "Static: Awards & Honours",
     "subject": "ga",
-    "count": 28,
+    "count": 29,
     "tests": 2,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 15,
-     "ssc-chsl": 10,
+     "ssc-cgl": 17,
+     "ssc-chsl": 9,
      "ssc-gd": 2,
      "rrb-ntpc-ug": 1
     },
@@ -1515,9 +1485,9 @@
      "2026"
     ],
     "pool": 275,
-    "types": 1,
+    "types": 5,
     "groups": {
-     "mist": 18,
+     "mist": 19,
      "tough": 10
     },
     "gtests": {
@@ -1529,7 +1499,7 @@
      ]
     },
     "sizes": {
-     "1": 18,
+     "1": 19,
      "2": 10
     }
    },
@@ -1554,7 +1524,7 @@
      "2026"
     ],
     "pool": 125,
-    "types": 1,
+    "types": 3,
     "groups": {
      "mist": 25
     },
@@ -1571,16 +1541,15 @@
     "id": "ga.chemistry",
     "name": "Science: Chemistry",
     "subject": "ga",
-    "count": 23,
+    "count": 25,
     "tests": 1,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 14,
+     "ssc-cgl": 17,
      "ssc-chsl": 5,
-     "ssc-gd": 3,
-     "rrb-ntpc-ug": 1
+     "ssc-gd": 3
     },
     "years": [
      "2022",
@@ -1589,9 +1558,9 @@
      "2026"
     ],
     "pool": 350,
-    "types": 1,
+    "types": 7,
     "groups": {
-     "mist": 23
+     "mist": 25
     },
     "gtests": {
      "mist": [
@@ -1599,41 +1568,75 @@
      ]
     },
     "sizes": {
-     "1": 23
+     "1": 25
+    }
+   },
+   {
+    "id": "ga.static-books-authors",
+    "name": "Static: Books & Authors",
+    "subject": "ga",
+    "count": 19,
+    "tests": 1,
+    "waiting": 0,
+    "hi": true,
+    "en": true,
+    "exams": {
+     "ssc-cgl": 11,
+     "ssc-chsl": 7,
+     "rrb-ntpc-ug": 1
+    },
+    "years": [
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "pool": 225,
+    "types": 4,
+    "groups": {
+     "tough": 19
+    },
+    "gtests": {
+     "tough": [
+      1
+     ]
+    },
+    "sizes": {
+     "1": 19
     }
    },
    {
     "id": "ga.computer",
     "name": "Computer & Technology",
     "subject": "ga",
-    "count": 21,
+    "count": 14,
     "tests": 1,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 7,
+     "ssc-cgl": 1,
      "ssc-chsl": 8,
      "rrb-ntpc": 3,
-     "rrb-ntpc-ug": 3
+     "rrb-ntpc-ug": 2
     },
     "years": [
      "2022",
      "2024",
+     "2025",
      "2026"
     ],
     "pool": 275,
-    "types": 1,
+    "types": 5,
     "groups": {
-     "mist": 21
+     "cover": 14
     },
     "gtests": {
-     "mist": [
+     "cover": [
       1
      ]
     },
     "sizes": {
-     "1": 21
+     "1": 14
     }
    },
    {
@@ -1675,6 +1678,36 @@
   ],
   "hindi": [
    {
+    "id": "hindi.gadyansh",
+    "name": "अपठित गद्यांश (Reading Comprehension)",
+    "subject": "hindi",
+    "count": 12,
+    "tests": 1,
+    "waiting": 0,
+    "hi": true,
+    "en": false,
+    "exams": {
+     "ssc-gd": 12
+    },
+    "years": [
+     "2025",
+     "2026"
+    ],
+    "pool": 375,
+    "types": 4,
+    "groups": {
+     "cover": 12
+    },
+    "gtests": {
+     "cover": [
+      1
+     ]
+    },
+    "sizes": {
+     "1": 12
+    }
+   },
+   {
     "id": "hindi.anekarthi-shabd",
     "name": "अनेकार्थी एवं समश्रुत भिन्नार्थक शब्द (Homonyms)",
     "subject": "hindi",
@@ -1705,35 +1738,6 @@
     }
    },
    {
-    "id": "hindi.gadyansh",
-    "name": "अपठित गद्यांश (Reading Comprehension)",
-    "subject": "hindi",
-    "count": 10,
-    "tests": 1,
-    "waiting": 0,
-    "hi": true,
-    "en": false,
-    "exams": {
-     "ssc-gd": 10
-    },
-    "years": [
-     "2026"
-    ],
-    "pool": 375,
-    "types": 1,
-    "groups": {
-     "cover": 10
-    },
-    "gtests": {
-     "cover": [
-      1
-     ]
-    },
-    "sizes": {
-     "1": 10
-    }
-   },
-   {
     "id": "hindi.shabd-bhed",
     "name": "तत्सम-तद्भव, देशज-विदेशज शब्द (Word Origin)",
     "subject": "hindi",
@@ -1746,10 +1750,11 @@
      "ssc-gd": 10
     },
     "years": [
+     "2024",
      "2025"
     ],
     "pool": 50,
-    "types": 1,
+    "types": 3,
     "groups": {
      "cover": 10
     },
@@ -1804,10 +1809,11 @@
      "ssc-gd": 10
     },
     "years": [
+     "2024",
      "2025"
     ],
     "pool": 75,
-    "types": 1,
+    "types": 2,
     "groups": {
      "cover": 10
     },
@@ -1866,7 +1872,7 @@
      "2026"
     ],
     "pool": 125,
-    "types": 1,
+    "types": 3,
     "groups": {
      "cover": 10
     },
@@ -1895,7 +1901,7 @@
      "2026"
     ],
     "pool": 200,
-    "types": 1,
+    "types": 4,
     "groups": {
      "cover": 10
     },
@@ -1921,8 +1927,7 @@
      "ssc-gd": 10
     },
     "years": [
-     "2025",
-     "2026"
+     "2025"
     ],
     "pool": 100,
     "types": 1,
@@ -1951,10 +1956,12 @@
      "ssc-gd": 10
     },
     "years": [
+     "2024",
+     "2025",
      "2026"
     ],
     "pool": 125,
-    "types": 1,
+    "types": 3,
     "groups": {
      "cover": 10
     },
@@ -1980,10 +1987,11 @@
      "ssc-gd": 10
     },
     "years": [
+     "2025",
      "2026"
     ],
     "pool": 75,
-    "types": 1,
+    "types": 4,
     "groups": {
      "cover": 10
     },
@@ -2003,15 +2011,15 @@
     "name": "Mensuration (2D & 3D)",
     "subject": "quant",
     "count": 150,
-    "tests": 7,
+    "tests": 8,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 96,
-     "ssc-chsl": 52,
+     "ssc-cgl": 98,
+     "ssc-chsl": 49,
      "rrb-ntpc-ug": 1,
-     "rrb-sm": 1
+     "rrb-sm": 2
     },
     "years": [
      "2022",
@@ -2023,33 +2031,35 @@
     "pool": 1175,
     "types": 12,
     "groups": {
-     "mist": 48,
+     "mist": 51,
      "tough": 52,
-     "time": 50
+     "time": 47
     },
     "gtests": {
      "mist": [
       1,
-      2
+      2,
+      3
      ],
      "tough": [
-      3,
       4,
-      5
+      5,
+      6
      ],
      "time": [
-      6,
-      7
+      7,
+      8
      ]
     },
     "sizes": {
-     "1": 24,
-     "2": 24,
-     "3": 18,
+     "1": 17,
+     "2": 17,
+     "3": 17,
      "4": 18,
-     "5": 16,
-     "6": 25,
-     "7": 25
+     "5": 18,
+     "6": 16,
+     "7": 24,
+     "8": 23
     }
    },
    {
@@ -2077,9 +2087,9 @@
     "pool": 925,
     "types": 11,
     "groups": {
-     "mist": 59,
-     "tough": 46,
-     "time": 34
+     "mist": 60,
+     "tough": 47,
+     "time": 32
     },
     "gtests": {
      "mist": [
@@ -2099,25 +2109,25 @@
     "sizes": {
      "1": 20,
      "2": 20,
-     "3": 19,
-     "4": 23,
+     "3": 20,
+     "4": 24,
      "5": 23,
-     "6": 17,
-     "7": 17
+     "6": 16,
+     "7": 16
     }
    },
    {
     "id": "quant.trigonometry",
     "name": "Trigonometry",
     "subject": "quant",
-    "count": 92,
+    "count": 98,
     "tests": 5,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 52,
-     "ssc-chsl": 40
+     "ssc-cgl": 53,
+     "ssc-chsl": 45
     },
     "years": [
      "2022",
@@ -2128,9 +2138,9 @@
     "pool": 650,
     "types": 8,
     "groups": {
-     "mist": 18,
-     "tough": 23,
-     "time": 51
+     "mist": 19,
+     "tough": 20,
+     "time": 59
     },
     "gtests": {
      "mist": [
@@ -2146,26 +2156,26 @@
      ]
     },
     "sizes": {
-     "1": 18,
-     "2": 23,
-     "3": 17,
-     "4": 17,
-     "5": 17
+     "1": 19,
+     "2": 20,
+     "3": 20,
+     "4": 20,
+     "5": 19
     }
    },
    {
     "id": "quant.data-interpretation",
     "name": "Data Interpretation",
     "subject": "quant",
-    "count": 88,
-    "tests": 4,
+    "count": 89,
+    "tests": 5,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
      "ssc-cgl": 51,
      "ssc-chsl": 33,
-     "rrb-sm": 4
+     "rrb-sm": 5
     },
     "years": [
      "2022",
@@ -2175,27 +2185,29 @@
     "pool": 650,
     "types": 6,
     "groups": {
-     "mist": 24,
+     "mist": 26,
      "tough": 39,
-     "time": 25
+     "time": 24
     },
     "gtests": {
      "mist": [
-      1
+      1,
+      2
      ],
      "tough": [
-      2,
-      3
+      3,
+      4
      ],
      "time": [
-      4
+      5
      ]
     },
     "sizes": {
-     "1": 24,
-     "2": 20,
-     "3": 19,
-     "4": 25
+     "1": 13,
+     "2": 13,
+     "3": 20,
+     "4": 19,
+     "5": 24
     }
    },
    {
@@ -2208,8 +2220,8 @@
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 45,
-     "ssc-chsl": 37,
+     "ssc-cgl": 47,
+     "ssc-chsl": 35,
      "ssc-gd": 3,
      "rrb-ntpc": 1
     },
@@ -2223,9 +2235,9 @@
     "pool": 575,
     "types": 10,
     "groups": {
-     "mist": 15,
+     "mist": 13,
      "tough": 23,
-     "time": 48
+     "time": 50
     },
     "gtests": {
      "mist": [
@@ -2240,10 +2252,10 @@
      ]
     },
     "sizes": {
-     "1": 15,
+     "1": 13,
      "2": 23,
-     "3": 24,
-     "4": 24
+     "3": 25,
+     "4": 25
     }
    },
    {
@@ -2256,8 +2268,8 @@
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 46,
-     "ssc-chsl": 35,
+     "ssc-cgl": 45,
+     "ssc-chsl": 36,
      "ssc-gd": 2,
      "rrb-ntpc": 1,
      "rrb-sm": 2
@@ -2299,13 +2311,13 @@
     "id": "quant.ratio-proportion",
     "name": "Ratio & Proportion",
     "subject": "quant",
-    "count": 70,
+    "count": 72,
     "tests": 4,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 46,
+     "ssc-cgl": 48,
      "ssc-chsl": 18,
      "ssc-gd": 1,
      "rrb-ntpc": 1,
@@ -2324,7 +2336,7 @@
     "groups": {
      "mist": 11,
      "tough": 20,
-     "time": 39
+     "time": 41
     },
     "gtests": {
      "mist": [
@@ -2341,8 +2353,8 @@
     "sizes": {
      "1": 11,
      "2": 20,
-     "3": 20,
-     "4": 19
+     "3": 21,
+     "4": 20
     }
    },
    {
@@ -2355,8 +2367,8 @@
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 39,
-     "ssc-chsl": 23,
+     "ssc-cgl": 40,
+     "ssc-chsl": 22,
      "ssc-gd": 2,
      "rrb-ntpc-ug": 1,
      "rrb-sm": 3
@@ -2371,9 +2383,9 @@
     "pool": 575,
     "types": 9,
     "groups": {
-     "mist": 16,
-     "tough": 21,
-     "time": 31
+     "mist": 13,
+     "tough": 22,
+     "time": 33
     },
     "gtests": {
      "mist": [
@@ -2388,23 +2400,23 @@
      ]
     },
     "sizes": {
-     "1": 16,
-     "2": 21,
-     "3": 16,
-     "4": 15
+     "1": 13,
+     "2": 22,
+     "3": 17,
+     "4": 16
     }
    },
    {
     "id": "quant.average",
     "name": "Average",
     "subject": "quant",
-    "count": 65,
+    "count": 64,
     "tests": 4,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 26,
+     "ssc-cgl": 25,
      "ssc-chsl": 35,
      "ssc-gd": 1,
      "rrb-ntpc": 1,
@@ -2423,7 +2435,7 @@
     "groups": {
      "mist": 15,
      "tough": 10,
-     "time": 40
+     "time": 39
     },
     "gtests": {
      "mist": [
@@ -2441,23 +2453,65 @@
      "1": 15,
      "2": 10,
      "3": 20,
-     "4": 20
+     "4": 19
+    }
+   },
+   {
+    "id": "quant.algebra",
+    "name": "Algebraic Expression & Identities",
+    "subject": "quant",
+    "count": 57,
+    "tests": 3,
+    "waiting": 0,
+    "hi": true,
+    "en": true,
+    "exams": {
+     "ssc-cgl": 31,
+     "ssc-chsl": 24,
+     "rrb-ntpc": 1,
+     "rrb-sm": 1
+    },
+    "years": [
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "pool": 450,
+    "types": 8,
+    "groups": {
+     "mist": 21,
+     "time": 36
+    },
+    "gtests": {
+     "mist": [
+      1
+     ],
+     "time": [
+      2,
+      3
+     ]
+    },
+    "sizes": {
+     "1": 21,
+     "2": 18,
+     "3": 18
     }
    },
    {
     "id": "quant.time-work",
     "name": "Time & Work",
     "subject": "quant",
-    "count": 60,
+    "count": 57,
     "tests": 4,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 41,
-     "ssc-chsl": 14,
+     "ssc-cgl": 40,
+     "ssc-chsl": 13,
      "ssc-gd": 3,
-     "rrb-ntpc": 1,
      "rrb-sm": 1
     },
     "years": [
@@ -2470,9 +2524,9 @@
     "pool": 525,
     "types": 7,
     "groups": {
-     "mist": 14,
+     "mist": 12,
      "tough": 18,
-     "time": 28
+     "time": 27
     },
     "gtests": {
      "mist": [
@@ -2487,53 +2541,10 @@
      ]
     },
     "sizes": {
-     "1": 14,
+     "1": 12,
      "2": 18,
      "3": 14,
-     "4": 14
-    }
-   },
-   {
-    "id": "quant.algebra",
-    "name": "Algebraic Expression & Identities",
-    "subject": "quant",
-    "count": 57,
-    "tests": 3,
-    "waiting": 0,
-    "hi": true,
-    "en": true,
-    "exams": {
-     "ssc-cgl": 30,
-     "ssc-chsl": 25,
-     "rrb-ntpc": 1,
-     "rrb-sm": 1
-    },
-    "years": [
-     "2022",
-     "2023",
-     "2024",
-     "2025",
-     "2026"
-    ],
-    "pool": 450,
-    "types": 8,
-    "groups": {
-     "mist": 22,
-     "time": 35
-    },
-    "gtests": {
-     "mist": [
-      1
-     ],
-     "time": [
-      2,
-      3
-     ]
-    },
-    "sizes": {
-     "1": 22,
-     "2": 18,
-     "3": 17
+     "4": 13
     }
    },
    {
@@ -2583,7 +2594,7 @@
     "name": "Discount",
     "subject": "quant",
     "count": 49,
-    "tests": 3,
+    "tests": 4,
     "waiting": 0,
     "hi": true,
     "en": true,
@@ -2603,8 +2614,8 @@
     "pool": 525,
     "types": 7,
     "groups": {
-     "tough": 14,
-     "time": 25,
+     "tough": 13,
+     "time": 26,
      "cover": 10
     },
     "gtests": {
@@ -2612,33 +2623,36 @@
       1
      ],
      "time": [
-      2
+      2,
+      3
      ],
      "cover": [
-      3
+      4
      ]
     },
     "sizes": {
-     "1": 14,
-     "2": 25,
-     "3": 10
+     "1": 13,
+     "2": 13,
+     "3": 13,
+     "4": 10
     }
    },
    {
     "id": "quant.simplification",
     "name": "Power, Indices & Surds",
     "subject": "quant",
-    "count": 44,
+    "count": 45,
     "tests": 3,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
      "ssc-cgl": 26,
-     "ssc-chsl": 12,
+     "ssc-chsl": 11,
      "ssc-gd": 2,
      "ssc-mts": 1,
      "rrb-ntpc": 1,
+     "rrb-ntpc-ug": 2,
      "rrb-sm": 2
     },
     "years": [
@@ -2651,7 +2665,7 @@
     "pool": 500,
     "types": 7,
     "groups": {
-     "mist": 30,
+     "mist": 31,
      "time": 14
     },
     "gtests": {
@@ -2664,7 +2678,7 @@
      ]
     },
     "sizes": {
-     "1": 15,
+     "1": 16,
      "2": 15,
      "3": 14
     }
@@ -2679,10 +2693,9 @@
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 17,
-     "ssc-chsl": 18,
-     "ssc-gd": 2,
-     "rrb-ntpc": 1
+     "ssc-cgl": 16,
+     "ssc-chsl": 20,
+     "ssc-gd": 2
     },
     "years": [
      "2022",
@@ -2694,8 +2707,8 @@
     "pool": 250,
     "types": 7,
     "groups": {
-     "tough": 10,
-     "time": 28
+     "tough": 11,
+     "time": 27
     },
     "gtests": {
      "tough": [
@@ -2707,9 +2720,9 @@
      ]
     },
     "sizes": {
-     "1": 10,
+     "1": 11,
      "2": 14,
-     "3": 14
+     "3": 13
     }
    },
    {
@@ -2763,12 +2776,12 @@
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 13,
-     "ssc-chsl": 4,
+     "ssc-cgl": 12,
+     "ssc-chsl": 6,
      "ssc-gd": 6,
      "ssc-mts": 1,
      "rrb-ntpc": 1,
-     "rrb-ntpc-ug": 2,
+     "rrb-ntpc-ug": 1,
      "rrb-sm": 1
     },
     "years": [
@@ -2781,20 +2794,17 @@
     "pool": 300,
     "types": 7,
     "groups": {
-     "mist": 18,
-     "time": 10
+     "mist": 28
     },
     "gtests": {
      "mist": [
-      1
-     ],
-     "time": [
+      1,
       2
      ]
     },
     "sizes": {
-     "1": 18,
-     "2": 10
+     "1": 14,
+     "2": 14
     }
    },
    {
@@ -2822,38 +2832,39 @@
     "pool": 125,
     "types": 7,
     "groups": {
-     "time": 11,
-     "cover": 14
+     "mist": 14,
+     "time": 11
     },
     "gtests": {
-     "time": [
+     "mist": [
       1
      ],
-     "cover": [
+     "time": [
       2
      ]
     },
     "sizes": {
-     "1": 11,
-     "2": 14
+     "1": 14,
+     "2": 11
     }
    },
    {
     "id": "quant.partnership",
     "name": "Partnership",
     "subject": "quant",
-    "count": 23,
+    "count": 24,
     "tests": 2,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
      "ssc-cgl": 15,
-     "ssc-chsl": 7,
+     "ssc-chsl": 8,
      "rrb-ntpc": 1
     },
     "years": [
      "2022",
+     "2023",
      "2024",
      "2025",
      "2026"
@@ -2861,7 +2872,7 @@
     "pool": 150,
     "types": 5,
     "groups": {
-     "time": 13,
+     "time": 14,
      "cover": 10
     },
     "gtests": {
@@ -2873,7 +2884,7 @@
      ]
     },
     "sizes": {
-     "1": 13,
+     "1": 14,
      "2": 10
     }
    },
@@ -2986,13 +2997,13 @@
     "id": "quant.height-distance",
     "name": "Height & Distance",
     "subject": "quant",
-    "count": 18,
+    "count": 19,
     "tests": 1,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 13,
+     "ssc-cgl": 14,
      "ssc-chsl": 3,
      "rrb-ntpc": 1,
      "rrb-ntpc-ug": 1
@@ -3006,7 +3017,7 @@
     "pool": 100,
     "types": 5,
     "groups": {
-     "cover": 18
+     "cover": 19
     },
     "gtests": {
      "cover": [
@@ -3014,20 +3025,20 @@
      ]
     },
     "sizes": {
-     "1": 18
+     "1": 19
     }
    },
    {
     "id": "quant.algebraic-formula",
     "name": "Algebraic Formula",
     "subject": "quant",
-    "count": 17,
+    "count": 18,
     "tests": 1,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 13,
+     "ssc-cgl": 14,
      "ssc-chsl": 2,
      "rrb-ntpc": 2
     },
@@ -3041,7 +3052,7 @@
     "pool": 175,
     "types": 6,
     "groups": {
-     "cover": 17
+     "cover": 18
     },
     "gtests": {
      "cover": [
@@ -3049,7 +3060,7 @@
      ]
     },
     "sizes": {
-     "1": 17
+     "1": 18
     }
    },
    {
@@ -3399,9 +3410,9 @@
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 5,
-     "ssc-chsl": 3,
-     "rrb-ntpc": 2
+     "ssc-cgl": 7,
+     "ssc-chsl": 2,
+     "rrb-ntpc": 1
     },
     "years": [
      "2022",
@@ -3429,16 +3440,16 @@
     "id": "reason.series",
     "name": "Number & Letter Series",
     "subject": "reasoning",
-    "count": 141,
-    "tests": 7,
+    "count": 109,
+    "tests": 5,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 72,
-     "ssc-chsl": 63,
-     "ssc-gd": 2,
-     "rrb-ntpc-ug": 2,
+     "ssc-cgl": 62,
+     "ssc-chsl": 43,
+     "ssc-gd": 1,
+     "rrb-ntpc-ug": 1,
      "rrb-sm": 2
     },
     "years": [
@@ -3449,11 +3460,11 @@
      "2026"
     ],
     "pool": 1875,
-    "types": 1,
+    "types": 6,
     "groups": {
-     "mist": 21,
-     "tough": 19,
-     "time": 101
+     "mist": 20,
+     "tough": 15,
+     "time": 74
     },
     "gtests": {
      "mist": [
@@ -3465,33 +3476,29 @@
      "time": [
       3,
       4,
-      5,
-      6,
-      7
+      5
      ]
     },
     "sizes": {
-     "1": 21,
-     "2": 19,
-     "3": 21,
-     "4": 21,
-     "5": 21,
-     "6": 21,
-     "7": 17
+     "1": 20,
+     "2": 15,
+     "3": 25,
+     "4": 25,
+     "5": 24
     }
    },
    {
     "id": "reason.coding-decoding",
     "name": "Letter & Number Coding",
     "subject": "reasoning",
-    "count": 78,
+    "count": 82,
     "tests": 4,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 48,
-     "ssc-chsl": 29,
+     "ssc-cgl": 50,
+     "ssc-chsl": 31,
      "rrb-ntpc-ug": 1
     },
     "years": [
@@ -3504,8 +3511,8 @@
     "pool": 975,
     "types": 1,
     "groups": {
-     "tough": 11,
-     "time": 67
+     "tough": 12,
+     "time": 70
     },
     "gtests": {
      "tough": [
@@ -3518,24 +3525,24 @@
      ]
     },
     "sizes": {
-     "1": 11,
-     "2": 23,
-     "3": 23,
-     "4": 21
+     "1": 12,
+     "2": 24,
+     "3": 24,
+     "4": 22
     }
    },
    {
     "id": "reason.mathematical-operations",
     "name": "Mathematical Operations (BODMAS / Symbols)",
     "subject": "reasoning",
-    "count": 72,
+    "count": 74,
     "tests": 4,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
      "ssc-cgl": 37,
-     "ssc-chsl": 31,
+     "ssc-chsl": 33,
      "ssc-gd": 2,
      "rrb-ntpc": 1,
      "rrb-ntpc-ug": 1
@@ -3547,10 +3554,10 @@
      "2026"
     ],
     "pool": 825,
-    "types": 1,
+    "types": 5,
     "groups": {
      "mist": 19,
-     "time": 53
+     "time": 55
     },
     "gtests": {
      "mist": [
@@ -3564,8 +3571,8 @@
     },
     "sizes": {
      "1": 19,
-     "2": 18,
-     "3": 18,
+     "2": 19,
+     "3": 19,
      "4": 17
     }
    },
@@ -3573,13 +3580,13 @@
     "id": "reason.statement-conclusion",
     "name": "Statement & Conclusion / Inference",
     "subject": "reasoning",
-    "count": 64,
+    "count": 61,
     "tests": 3,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 57,
+     "ssc-cgl": 54,
      "ssc-chsl": 7
     },
     "years": [
@@ -3590,9 +3597,9 @@
      "2026"
     ],
     "pool": 425,
-    "types": 1,
+    "types": 5,
     "groups": {
-     "mist": 64
+     "mist": 61
     },
     "gtests": {
      "mist": [
@@ -3602,23 +3609,23 @@
      ]
     },
     "sizes": {
-     "1": 22,
-     "2": 22,
-     "3": 20
+     "1": 21,
+     "2": 21,
+     "3": 19
     }
    },
    {
     "id": "reason.syllogism",
     "name": "Syllogism",
     "subject": "reasoning",
-    "count": 54,
-    "tests": 3,
+    "count": 50,
+    "tests": 2,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 35,
-     "ssc-chsl": 16,
+     "ssc-cgl": 33,
+     "ssc-chsl": 14,
      "ssc-gd": 1,
      "rrb-ntpc": 1,
      "rrb-ntpc-ug": 1
@@ -3631,37 +3638,35 @@
      "2026"
     ],
     "pool": 450,
-    "types": 1,
+    "types": 4,
     "groups": {
-     "mist": 54
+     "mist": 50
     },
     "gtests": {
      "mist": [
       1,
-      2,
-      3
+      2
      ]
     },
     "sizes": {
-     "1": 18,
-     "2": 18,
-     "3": 18
+     "1": 25,
+     "2": 25
     }
    },
    {
     "id": "reason.blood-relation",
     "name": "Family Relations",
     "subject": "reasoning",
-    "count": 37,
+    "count": 39,
     "tests": 2,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 29,
+     "ssc-cgl": 30,
      "ssc-chsl": 6,
      "rrb-ntpc": 1,
-     "rrb-ntpc-ug": 1
+     "rrb-ntpc-ug": 2
     },
     "years": [
      "2022",
@@ -3670,10 +3675,10 @@
      "2026"
     ],
     "pool": 450,
-    "types": 1,
+    "types": 5,
     "groups": {
      "mist": 15,
-     "time": 22
+     "time": 24
     },
     "gtests": {
      "mist": [
@@ -3685,21 +3690,96 @@
     },
     "sizes": {
      "1": 15,
-     "2": 22
+     "2": 24
+    }
+   },
+   {
+    "id": "reason.word-formation",
+    "name": "Alphabet & Dictionary Order",
+    "subject": "reasoning",
+    "count": 33,
+    "tests": 2,
+    "waiting": 0,
+    "hi": true,
+    "en": true,
+    "exams": {
+     "ssc-cgl": 22,
+     "ssc-chsl": 10,
+     "ssc-gd": 1
+    },
+    "years": [
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "pool": 375,
+    "types": 5,
+    "groups": {
+     "mist": 19,
+     "time": 14
+    },
+    "gtests": {
+     "mist": [
+      1
+     ],
+     "time": [
+      2
+     ]
+    },
+    "sizes": {
+     "1": 19,
+     "2": 14
+    }
+   },
+   {
+    "id": "reason.figure-series",
+    "name": "Figure Series, Classification, Analogy & Counting",
+    "subject": "reasoning",
+    "count": 31,
+    "tests": 2,
+    "waiting": 0,
+    "hi": true,
+    "en": true,
+    "exams": {
+     "ssc-cgl": 18,
+     "ssc-chsl": 13
+    },
+    "years": [
+     "2022",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "pool": 650,
+    "types": 5,
+    "groups": {
+     "mist": 31
+    },
+    "gtests": {
+     "mist": [
+      1,
+      2
+     ]
+    },
+    "sizes": {
+     "1": 16,
+     "2": 15
     }
    },
    {
     "id": "reason.analogy-number",
     "name": "Number Analogy",
     "subject": "reasoning",
-    "count": 32,
+    "count": 31,
     "tests": 2,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
      "ssc-cgl": 19,
-     "ssc-chsl": 13
+     "ssc-chsl": 12
     },
     "years": [
      "2022",
@@ -3712,7 +3792,7 @@
     "types": 1,
     "groups": {
      "tough": 18,
-     "time": 14
+     "time": 13
     },
     "gtests": {
      "tough": [
@@ -3724,147 +3804,7 @@
     },
     "sizes": {
      "1": 18,
-     "2": 14
-    }
-   },
-   {
-    "id": "reason.word-formation",
-    "name": "Alphabet & Dictionary Order",
-    "subject": "reasoning",
-    "count": 30,
-    "tests": 2,
-    "waiting": 0,
-    "hi": true,
-    "en": true,
-    "exams": {
-     "ssc-cgl": 20,
-     "ssc-chsl": 9,
-     "ssc-gd": 1
-    },
-    "years": [
-     "2022",
-     "2023",
-     "2024",
-     "2025",
-     "2026"
-    ],
-    "pool": 375,
-    "types": 1,
-    "groups": {
-     "mist": 17,
-     "time": 13
-    },
-    "gtests": {
-     "mist": [
-      1
-     ],
-     "time": [
-      2
-     ]
-    },
-    "sizes": {
-     "1": 17,
      "2": 13
-    }
-   },
-   {
-    "id": "reason.figure-series",
-    "name": "Figure Series, Classification, Analogy & Counting",
-    "subject": "reasoning",
-    "count": 30,
-    "tests": 2,
-    "waiting": 0,
-    "hi": true,
-    "en": true,
-    "exams": {
-     "ssc-cgl": 17,
-     "ssc-chsl": 13
-    },
-    "years": [
-     "2022",
-     "2024",
-     "2025",
-     "2026"
-    ],
-    "pool": 650,
-    "types": 1,
-    "groups": {
-     "mist": 30
-    },
-    "gtests": {
-     "mist": [
-      1,
-      2
-     ]
-    },
-    "sizes": {
-     "1": 15,
-     "2": 15
-    }
-   },
-   {
-    "id": "reason.calendar-clock",
-    "name": "Calendar & Clock",
-    "subject": "reasoning",
-    "count": 26,
-    "tests": 2,
-    "waiting": 0,
-    "hi": true,
-    "en": true,
-    "exams": {
-     "ssc-cgl": 1,
-     "ssc-chsl": 25
-    },
-    "years": [
-     "2023",
-     "2024",
-     "2025"
-    ],
-    "pool": 175,
-    "types": 1,
-    "groups": {
-     "mist": 26
-    },
-    "gtests": {
-     "mist": [
-      1,
-      2
-     ]
-    },
-    "sizes": {
-     "1": 13,
-     "2": 13
-    }
-   },
-   {
-    "id": "reason.missing-number",
-    "name": "Missing Number (Matrix)",
-    "subject": "reasoning",
-    "count": 25,
-    "tests": 1,
-    "waiting": 0,
-    "hi": true,
-    "en": true,
-    "exams": {
-     "ssc-cgl": 21,
-     "ssc-chsl": 4
-    },
-    "years": [
-     "2025",
-     "2026"
-    ],
-    "pool": 75,
-    "types": 1,
-    "groups": {
-     "time": 25
-    },
-    "gtests": {
-     "time": [
-      1
-     ]
-    },
-    "sizes": {
-     "1": 25
     }
    },
    {
@@ -3877,9 +3817,9 @@
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 11,
-     "ssc-chsl": 8,
-     "ssc-gd": 4,
+     "ssc-cgl": 12,
+     "ssc-chsl": 6,
+     "ssc-gd": 5,
      "rrb-ntpc": 1,
      "rrb-ntpc-ug": 1
     },
@@ -3890,10 +3830,10 @@
      "2026"
     ],
     "pool": 375,
-    "types": 1,
+    "types": 5,
     "groups": {
-     "time": 13,
-     "cover": 12
+     "time": 12,
+     "cover": 13
     },
     "gtests": {
      "time": [
@@ -3904,21 +3844,89 @@
      ]
     },
     "sizes": {
-     "1": 13,
-     "2": 12
+     "1": 12,
+     "2": 13
+    }
+   },
+   {
+    "id": "reason.calendar-clock",
+    "name": "Calendar & Clock",
+    "subject": "reasoning",
+    "count": 20,
+    "tests": 1,
+    "waiting": 0,
+    "hi": true,
+    "en": true,
+    "exams": {
+     "ssc-cgl": 3,
+     "ssc-chsl": 13,
+     "ssc-gd": 1,
+     "ssc-mts": 3
+    },
+    "years": [
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "pool": 175,
+    "types": 5,
+    "groups": {
+     "cover": 20
+    },
+    "gtests": {
+     "cover": [
+      1
+     ]
+    },
+    "sizes": {
+     "1": 20
+    }
+   },
+   {
+    "id": "reason.puzzle",
+    "name": "Puzzle / Data Arrangement",
+    "subject": "reasoning",
+    "count": 20,
+    "tests": 1,
+    "waiting": 0,
+    "hi": true,
+    "en": true,
+    "exams": {
+     "ssc-cgl": 11,
+     "ssc-chsl": 3,
+     "rrb-ntpc": 3,
+     "rrb-ntpc-ug": 3
+    },
+    "years": [
+     "2025",
+     "2026"
+    ],
+    "pool": 150,
+    "types": 3,
+    "groups": {
+     "time": 20
+    },
+    "gtests": {
+     "time": [
+      1
+     ]
+    },
+    "sizes": {
+     "1": 20
     }
    },
    {
     "id": "reason.analogy-word",
     "name": "Word Analogy",
     "subject": "reasoning",
-    "count": 25,
+    "count": 20,
     "tests": 1,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 14,
+     "ssc-cgl": 9,
      "ssc-chsl": 11
     },
     "years": [
@@ -3929,9 +3937,9 @@
      "2026"
     ],
     "pool": 200,
-    "types": 1,
+    "types": 4,
     "groups": {
-     "mist": 25
+     "mist": 20
     },
     "gtests": {
      "mist": [
@@ -3939,40 +3947,40 @@
      ]
     },
     "sizes": {
-     "1": 25
+     "1": 20
     }
    },
    {
-    "id": "reason.puzzle",
-    "name": "Puzzle / Data Arrangement",
+    "id": "reason.ranking-arrangement",
+    "name": "Ranking, Order & Day Sequence",
     "subject": "reasoning",
-    "count": 21,
+    "count": 19,
     "tests": 1,
     "waiting": 0,
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 11,
-     "ssc-chsl": 3,
-     "rrb-ntpc": 4,
-     "rrb-ntpc-ug": 3
+     "ssc-cgl": 9,
+     "ssc-chsl": 9,
+     "ssc-gd": 1
     },
     "years": [
+     "2022",
      "2025",
      "2026"
     ],
-    "pool": 150,
-    "types": 1,
+    "pool": 175,
+    "types": 5,
     "groups": {
-     "time": 21
+     "cover": 19
     },
     "gtests": {
-     "time": [
+     "cover": [
       1
      ]
     },
     "sizes": {
-     "1": 21
+     "1": 19
     }
    },
    {
@@ -4034,7 +4042,7 @@
      "2026"
     ],
     "pool": 300,
-    "types": 1,
+    "types": 4,
     "groups": {
      "cover": 15
     },
@@ -4048,73 +4056,8 @@
     }
    },
    {
-    "id": "reason.ranking-arrangement",
-    "name": "Ranking, Order & Day Sequence",
-    "subject": "reasoning",
-    "count": 15,
-    "tests": 1,
-    "waiting": 0,
-    "hi": true,
-    "en": true,
-    "exams": {
-     "ssc-cgl": 6,
-     "ssc-chsl": 8,
-     "ssc-gd": 1
-    },
-    "years": [
-     "2022",
-     "2025",
-     "2026"
-    ],
-    "pool": 175,
-    "types": 1,
-    "groups": {
-     "cover": 15
-    },
-    "gtests": {
-     "cover": [
-      1
-     ]
-    },
-    "sizes": {
-     "1": 15
-    }
-   },
-   {
-    "id": "reason.venn-diagram",
-    "name": "Venn Diagram",
-    "subject": "reasoning",
-    "count": 15,
-    "tests": 1,
-    "waiting": 0,
-    "hi": true,
-    "en": true,
-    "exams": {
-     "ssc-cgl": 13,
-     "ssc-chsl": 2
-    },
-    "years": [
-     "2024",
-     "2025",
-     "2026"
-    ],
-    "pool": 125,
-    "types": 1,
-    "groups": {
-     "cover": 15
-    },
-    "gtests": {
-     "cover": [
-      1
-     ]
-    },
-    "sizes": {
-     "1": 15
-    }
-   },
-   {
-    "id": "reason.classification-word",
-    "name": "Word Classification",
+    "id": "reason.missing-number",
+    "name": "Missing Number (Matrix)",
     "subject": "reasoning",
     "count": 13,
     "tests": 1,
@@ -4122,25 +4065,90 @@
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 7,
-     "ssc-chsl": 6
+     "ssc-cgl": 10,
+     "ssc-chsl": 3
+    },
+    "years": [
+     "2025",
+     "2026"
+    ],
+    "pool": 75,
+    "types": 3,
+    "groups": {
+     "cover": 13
+    },
+    "gtests": {
+     "cover": [
+      1
+     ]
+    },
+    "sizes": {
+     "1": 13
+    }
+   },
+   {
+    "id": "reason.venn-diagram",
+    "name": "Venn Diagram",
+    "subject": "reasoning",
+    "count": 13,
+    "tests": 1,
+    "waiting": 0,
+    "hi": true,
+    "en": true,
+    "exams": {
+     "ssc-cgl": 10,
+     "ssc-chsl": 2,
+     "ssc-gd": 1
+    },
+    "years": [
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "pool": 125,
+    "types": 3,
+    "groups": {
+     "cover": 13
+    },
+    "gtests": {
+     "cover": [
+      1
+     ]
+    },
+    "sizes": {
+     "1": 13
+    }
+   },
+   {
+    "id": "reason.classification-word",
+    "name": "Word Classification",
+    "subject": "reasoning",
+    "count": 11,
+    "tests": 1,
+    "waiting": 0,
+    "hi": true,
+    "en": true,
+    "exams": {
+     "ssc-cgl": 6,
+     "ssc-chsl": 5
     },
     "years": [
      "2022",
      "2025"
     ],
     "pool": 75,
-    "types": 1,
+    "types": 2,
     "groups": {
-     "mist": 13
+     "cover": 11
     },
     "gtests": {
-     "mist": [
+     "cover": [
       1
      ]
     },
     "sizes": {
-     "1": 13
+     "1": 11
     }
    },
    {
@@ -4163,7 +4171,7 @@
      "2026"
     ],
     "pool": 150,
-    "types": 1,
+    "types": 2,
     "groups": {
      "cover": 10
     },
@@ -4187,15 +4195,15 @@
     "en": true,
     "exams": {
      "ssc-cgl": 1,
-     "ssc-chsl": 8,
-     "rrb-ntpc": 1
+     "ssc-chsl": 7,
+     "rrb-ntpc": 2
     },
     "years": [
      "2025",
      "2026"
     ],
     "pool": 75,
-    "types": 1,
+    "types": 3,
     "groups": {
      "cover": 10
     },
@@ -4218,21 +4226,20 @@
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 4,
+     "ssc-cgl": 1,
      "ssc-chsl": 2,
      "ssc-gd": 1,
-     "rrb-ntpc": 1,
-     "rrb-ntpc-ug": 1,
+     "ssc-mts": 2,
+     "rrb-ntpc": 3,
      "rrb-sm": 1
     },
     "years": [
      "2022",
-     "2024",
      "2025",
      "2026"
     ],
     "pool": 300,
-    "types": 1,
+    "types": 3,
     "groups": {
      "cover": 10
     },
@@ -4255,8 +4262,8 @@
     "hi": true,
     "en": true,
     "exams": {
-     "ssc-cgl": 8,
-     "ssc-chsl": 2
+     "ssc-cgl": 7,
+     "ssc-chsl": 3
     },
     "years": [
      "2022",
@@ -4264,7 +4271,7 @@
      "2026"
     ],
     "pool": 300,
-    "types": 1,
+    "types": 3,
     "groups": {
      "cover": 10
     },
@@ -4297,7 +4304,7 @@
      "2026"
     ],
     "pool": 175,
-    "types": 1,
+    "types": 3,
     "groups": {
      "cover": 10
     },
@@ -4361,7 +4368,7 @@
      "2025"
     ],
     "pool": 150,
-    "types": 1,
+    "types": 2,
     "groups": {
      "cover": 10
     },
@@ -4394,7 +4401,7 @@
      "2026"
     ],
     "pool": 375,
-    "types": 1,
+    "types": 3,
     "groups": {
      "cover": 10
     },
@@ -4426,7 +4433,7 @@
      "2025"
     ],
     "pool": 50,
-    "types": 1,
+    "types": 2,
     "groups": {
      "cover": 10
     },
