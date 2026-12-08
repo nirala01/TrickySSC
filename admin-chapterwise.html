@@ -373,9 +373,10 @@ textarea{resize:vertical;min-height:80px;}
         </div>
       </div>
       <div onclick="document.getElementById('cwCsvFileInput').click()" style="border:2px dashed #334155;border-radius:12px;padding:2rem;text-align:center;cursor:pointer;margin-bottom:1rem;transition:all 0.2s;">
-        <input type="file" id="cwCsvFileInput" accept=".csv" onchange="handleCSVUpload(event)" style="display:none;">
+        <input type="file" id="cwCsvFileInput" accept=".csv" multiple onchange="handleCSVUpload(event)" style="display:none;">
         <div style="font-size:2.5rem;margin-bottom:0.5rem;">📄</div>
-        <p style="color:#94A3B8;font-size:0.9rem;">Click to select CSV file</p>
+        <p style="color:#94A3B8;font-size:0.9rem;">Click to select CSV files — pick one or many at once (batch upload)</p>
+        <p style="color:#64748B;font-size:0.8rem;margin-top:0.2rem;">Questions already uploaded (same chapter + same question text) are skipped automatically.</p>
         <p style="color:#0EA5E9;font-size:0.85rem;font-weight:600;margin-top:0.3rem;">Supports imageUrl column (base64 or Firebase URL)</p>
       </div>
       <div id="csvPreview" style="display:none;">
@@ -732,7 +733,7 @@ textarea{resize:vertical;min-height:80px;}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
-import { getFirestore, collection, addDoc, getDocs, deleteDoc, updateDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+import { getFirestore, collection, addDoc, getDocs, deleteDoc, updateDoc, doc, serverTimestamp, query, where } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyC4kjEYEZ6Zit9su9V5xpUhMd7vLhE90zA",
@@ -1143,11 +1144,15 @@ window.deleteQ = async (id) => {
 
 // ── CSV Import ──
 let csvParsedRows = [];
-window.handleCSVUpload = (event) => {
-  const file = event.target.files[0]; if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (e) => parseAndPreviewCSV(e.target.result, file.name);
-  reader.readAsText(file, 'UTF-8');
+// TSSC-BATCH-CSV: pick many CSVs at once; files are read in natural name order (T1, T2 … T12)
+window.handleCSVUpload = async (event) => {
+  const files = [...(event.target.files||[])]; if (!files.length) return;
+  files.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  const texts = await Promise.all(files.map(f=>new Promise((ok,bad)=>{const r=new FileReader();r.onload=e=>ok(e.target.result);r.onerror=bad;r.readAsText(f,'UTF-8');})));
+  if (files.length===1) { parseAndPreviewCSV(texts[0], files[0].name); return; }
+  const all=[], bad=[];
+  texts.forEach((t,i)=>{ const r=parseCSVText(t); if(r.missing.length) bad.push(files[i].name+' (missing '+r.missing.join(', ')+')'); else all.push(...r.rows); });
+  showCSVPreview(all, files.length+' files: '+files.map(f=>f.name).join(', '), bad);
 };
 function parseCSVLine(line) {
   const result=[]; let cur=''; let inQ=false;
@@ -1158,6 +1163,27 @@ function parseCSVLine(line) {
     else cur+=ch;
   }
   result.push(cur); return result;
+}
+function parseCSVText(text) {
+  const lines=text.replace(/\r\n/g,'\n').replace(/\r/g,'\n').split('\n').filter(l=>l.trim());
+  const headers=lines.length?parseCSVLine(lines[0]).map(h=>h.trim().replace(/^\uFEFF/,'')):[];
+  const required=['text','option_A','option_B','option_C','option_D','correct','exam','subject'];
+  const missing=lines.length<2?['rows']:required.filter(r=>!headers.includes(r));
+  const rows=lines.slice(1).map(l=>{const vals=parseCSVLine(l);const obj={};headers.forEach((h,i)=>obj[h]=vals[i]||'');return obj;});
+  return {headers,missing,rows};
+}
+function showCSVPreview(rows, label, bad) {
+  const validEl=document.getElementById('csvValidation');
+  csvParsedRows=rows;
+  if(bad.length){validEl.innerHTML=`<div style="background:#EF444422;border:1px solid #EF444444;border-radius:8px;padding:0.75rem;color:#EF4444;font-size:0.85rem;">❌ Fix these files first: <strong>${bad.join('; ')}</strong></div>`;}
+  else{validEl.innerHTML=`<div style="background:#00A86B22;border:1px solid #00A86B44;border-radius:8px;padding:0.75rem;color:#00A86B;font-size:0.85rem;">✅ All required columns found in every file.</div>`;}
+  document.getElementById('csvFileName').textContent='📄 '+label;
+  document.getElementById('csvRowCount').textContent=rows.length+' rows in total';
+  const visH=['text','option_A','option_B','option_C','option_D','correct','exam','subject','difficulty'];
+  document.getElementById('csvPreviewHead').innerHTML='<tr>'+visH.map(h=>`<th style="background:#0F172A;padding:0.5rem 0.75rem;text-align:left;font-size:0.75rem;font-weight:700;color:#94A3B8;text-transform:uppercase;">${h}</th>`).join('')+'</tr>';
+  document.getElementById('csvPreviewBody').innerHTML=rows.slice(0,10).map(row=>'<tr>'+visH.map(h=>`<td style="padding:0.5rem 0.75rem;border-bottom:1px solid #1E293B;font-size:0.82rem;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${row[h]||''}</td>`).join('')+'</tr>').join('');
+  document.getElementById('csvPreview').style.display='block';
+  document.getElementById('csvImportBtn').disabled=bad.length>0||!rows.length;
 }
 function parseAndPreviewCSV(text, filename) {
   const lines=text.replace(/\r\n/g,'\n').replace(/\r/g,'\n').split('\n').filter(l=>l.trim());
@@ -1188,7 +1214,16 @@ window.importCSV=async()=>{
   const ovLang=document.getElementById('cwCsvLang')?.value||'';
   const ovLevel=document.getElementById('cwCsvLevel')?.value||'';
   const ovTest=document.getElementById('cwCsvTest')?.value||'';
-  let saved=0,errors=0;
+  let saved=0,errors=0,skipped=0;
+  // TSSC-BATCH-CSV: skip questions already in Firestore (same chapterId + same text), so a re-upload never doubles a test
+  const norm=t=>String(t||'').replace(/\s+/g,' ').trim().toLowerCase();
+  const have=new Set();
+  const chs=[...new Set(csvParsedRows.map(r=>ovChapter||r.chapter||'').filter(Boolean))];
+  status.textContent='Checking for questions already uploaded...';
+  for(const ch of chs){
+    try{ const sn=await getDocs(query(collection(db,'questions'),where('chapterId','==',ch))); sn.forEach(d=>have.add(ch+'|'+norm(d.data().text))); }
+    catch(e){ console.warn('duplicate check failed for',ch,e); }
+  }
   for(let i=0;i<csvParsedRows.length;i++){
     const r=csvParsedRows[i];
     const exam=ovExam||r.exam||'';
@@ -1196,6 +1231,9 @@ window.importCSV=async()=>{
     const chapter=ovChapter||r.chapter||'';
     const language=ovLang||r.language||'en';
     if(!r.text||!r.correct||!exam){errors++;continue;}
+    const key=chapter+'|'+norm(r.text);
+    if(chapter&&have.has(key)){skipped++;bar.style.width=((i+1)/csvParsedRows.length*100)+'%';continue;}
+    have.add(key);
     try{
       await addDoc(collection(db,'questions'),{
         text:r.text,exam,tier:r.tier||'tier1',year:r.year||'',
@@ -1214,8 +1252,8 @@ window.importCSV=async()=>{
     bar.style.width=((i+1)/csvParsedRows.length*100)+'%';
     status.textContent=`Importing ${i+1}/${csvParsedRows.length}...`;
   }
-  status.textContent=`✅ Imported ${saved} questions${errors?' ('+errors+' errors)':''}.`;
-  showToast(`✅ ${saved} questions imported!`,'success');
+  status.textContent=`✅ Imported ${saved} questions${skipped?' · skipped '+skipped+' already uploaded':''}${errors?' ('+errors+' errors)':''}.`;
+  showToast(`✅ ${saved} questions imported${skipped?', '+skipped+' skipped':''}!`,'success');
   document.getElementById('csvImportBtn').disabled=false;
   loadStats();
 };
