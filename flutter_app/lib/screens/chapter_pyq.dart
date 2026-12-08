@@ -164,7 +164,7 @@ class _ChapterPyqScreenState extends State<ChapterPyqScreen> {
                               tone: si,
                               line: SubjectCounts(list.length, tests),
                               onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                                builder: (_) => _ChaptersScreen(user: widget.user, exam: exam, title: s.$2, chapters: list, paid: widget.paid, attempted: widget.attempted, onReturn: widget.onReturn, top: widget.top),
+                                builder: (_) => _ChaptersScreen(user: widget.user, exam: exam, title: s.$2, chapters: list, paid: widget.paid || hasLivePass, attempted: widget.attempted, onReturn: widget.onReturn, top: widget.top),
                               )),
                             );
                           }),
@@ -207,7 +207,7 @@ class _ChaptersScreen extends StatelessWidget {
           onTap: c.tests == 0
               ? () {}
               : () => Navigator.of(context).push(MaterialPageRoute(
-                    builder: (_) => _TestsScreen(user: user, exam: exam, ch: c, paid: paid, attempted: attempted, onReturn: onReturn, top: top),
+                    builder: (_) => _TestsScreen(user: user, exam: exam, ch: c, paid: paid || hasLivePass, attempted: attempted, onReturn: onReturn, top: top),
                   )),
         );
     return examTheme(
@@ -326,7 +326,7 @@ class _TestsScreenState extends State<_TestsScreen> {
         exam: exam,
         mockId: '${_key(n)}_$lang',
         lang: lang,
-        paid: widget.paid,
+        paid: widget.paid || hasLivePass,
         title: '${ch.name} · ${widget.top ? 'Top Questions' : 'PYQ'} Test $n',
         loader: () => loadChapterPyqTest(chapterId: ch.id, chapterName: ch.name, subject: ch.subject, testNum: n, refs: refs, lang: lang, top: widget.top),
       ),

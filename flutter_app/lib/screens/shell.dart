@@ -11,6 +11,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../app_rating.dart';
 import '../billing.dart';
 import '../data.dart';
+import '../ucb.dart' show appNavigator; // TSSC-LIVEPASS-V2
 import '../test/engine.dart';
 import 'dashboard.dart';
 import 'pyq.dart';
@@ -134,6 +135,7 @@ class _AppShellState extends State<AppShell> {
     AppUpdater.available.removeListener(_onUpdate);
     _life?.dispose();
     _ownedSub?.cancel();
+    _ownedPoll?.cancel();
     Billing.I
       ..onMessage = null
       ..onGranted = null;
@@ -150,14 +152,14 @@ class _AppShellState extends State<AppShell> {
       ..onGranted = () {
         loadOwned(widget.user.uid).then((o) {
           _cOwned = o;
-          if (mounted) setState(() => _owned = o);
+          if (mounted) setState(() => _setOwned(o));
         });
       }
       ..start();
     _loadMocks();
     if (_cUid == widget.user.uid) {
       if (_cName != null) { _name = _cName!; _nameReady = true; }
-      if (_cOwned != null) { _owned = _cOwned!; _ownedReady = true; }
+      if (_cOwned != null) { _setOwned(_cOwned!); _ownedReady = true; }
     } else {
       _cUid = widget.user.uid;
       _cName = null;
@@ -172,7 +174,7 @@ class _AppShellState extends State<AppShell> {
     loadOwnedOrNull(widget.user.uid).then((o) {
       if (o != null) _cOwned = o;
       if (!mounted) return;
-      setState(() { _owned = o ?? <String>{}; _ownedReady = true; });
+      setState(() { _setOwned(o ?? <String>{}); _ownedReady = true; });
       if (o != null) _welcome(o);
     }).catchError((_) {
       if (mounted) setState(() => _ownedReady = true);
@@ -184,12 +186,15 @@ class _AppShellState extends State<AppShell> {
     _loadAtt();
     _loadResume();
     _watchOwned(); // TSSC-LIVEPASS-V1
+    // TSSC-LIVEPASS-V2: a safety check every 2 minutes while the app is open, in case the live watch went quiet
+    _ownedPoll = Timer.periodic(const Duration(minutes: 2), (_) => _recheckOwned());
     // TSSC-INAPPUPDATE-V3: the update popup no longer waits for the account to load; it shows as soon as
     // Play says a newer version exists, and the check runs again each time the app comes back to the front
     AppUpdater.available.addListener(_onUpdate);
     _life = AppLifecycleListener(onResume: () {
       AppUpdater.check();
-      _recheckOwned(); // TSSC-AUDIT-V2
+      _recheckOwned(force: true); // TSSC-AUDIT-V2 / TSSC-LIVEPASS-V2: always read again on coming back
+      _watchOwned(); // and restart the live watch, which the phone may have paused in the background
     });
     AppUpdater.check();
     loadPrice(widget.exam).then((p) {
@@ -198,15 +203,30 @@ class _AppShellState extends State<AppShell> {
   }
 
   /// TSSC-AUDIT-V2: back in the app (for example after buying a pass on the website): read the passes again, so a
-  /// new pass opens by itself. At most once a minute; if it cannot be read, what is shown stays as it is.
+  /// new pass opens by itself. At most once in 10 seconds (always on coming back to the app); if it cannot be read,
+  /// what is shown stays as it is.
   DateTime _ownedAt = DateTime.now();
-  void _recheckOwned() {
-    if (DateTime.now().difference(_ownedAt).inSeconds < 60) return;
+
+  /// TSSC-LIVEPASS-V2 (2026-12-08): every change to the passes goes through here, so screens opened earlier
+  /// (they read [livePasses]) are redrawn and unlock too.
+  void _setOwned(Set<String> o) {
+    _owned = o;
+    final before = livePasses.value;
+    if (before.length == o.length && before.containsAll(o)) return;
+    livePasses.value = Set.of(o);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final nav = appNavigator.currentContext;
+      if (nav != null) rebuildAll(nav);
+    });
+  }
+
+  void _recheckOwned({bool force = false}) {
+    if (!force && DateTime.now().difference(_ownedAt).inSeconds < 10) return;
     _ownedAt = DateTime.now();
     loadOwnedOrNull(widget.user.uid).then((o) {
       if (o == null) return;
       _cOwned = o;
-      if (mounted && (o.length != _owned.length || !o.containsAll(_owned))) setState(() => _owned = o);
+      if (mounted && (o.length != _owned.length || !o.containsAll(_owned))) setState(() => _setOwned(o));
     }).catchError((_) {});
   }
 
@@ -214,7 +234,10 @@ class _AppShellState extends State<AppShell> {
   // admin page) unlocks here by itself within a second or two; one taken back locks again. While nothing is sold
   // in the app, a newly opened pass is announced with a small popup (never over a running test).
   StreamSubscription<Set<String>>? _ownedSub;
+  Timer? _ownedPoll;
   void _watchOwned() {
+    // TSSC-LIVEPASS-V2: a fresh watch each time (on opening, on coming back to the app, after an error)
+    _ownedSub?.cancel();
     _ownedSub = ownedLive(widget.user.uid).listen((o) {
       if (!mounted) return;
       final added = o.difference(_owned);
@@ -224,7 +247,7 @@ class _AppShellState extends State<AppShell> {
       _ownedAt = DateTime.now();
       if (same && !first) return;
       setState(() {
-        _owned = o;
+        _setOwned(o);
         _ownedReady = true;
       });
       if (first || added.isEmpty || sellInApp) return;
@@ -241,7 +264,12 @@ class _AppShellState extends State<AppShell> {
           actions: [FilledButton(onPressed: () => Navigator.pop(c), child: const Text('OK'))],
         ),
       );
-    }, onError: (_) {}); // the re-check on returning to the app and Refresh access still work
+    }, onError: (_) {
+      // TSSC-LIVEPASS-V2: the watch had stopped for good on an error; now it starts again after a short wait
+      Future.delayed(const Duration(seconds: 20), () {
+        if (mounted) _watchOwned();
+      });
+    });
   }
 
   void _loadMocks() {
@@ -335,7 +363,7 @@ class _AppShellState extends State<AppShell> {
                     if (!mounted) return;
                     if (o != null) {
                       _cOwned = o;
-                      setState(() => _owned = o);
+                      setState(() => _setOwned(o));
                     }
                     _say(o == null
                         ? 'Could not check right now. Please check your internet and try again.'

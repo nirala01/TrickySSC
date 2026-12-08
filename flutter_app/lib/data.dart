@@ -651,6 +651,14 @@ Future<Set<String>?> loadOwnedOrNull(String uid) async {
   }
 }
 
+/// TSSC-LIVEPASS-V2 (2026-12-08): the passes this student holds right now, shared by every open screen. A screen
+/// opened before the purchase (chapter tests, chapter PYQs, current affairs, PYQs, subject mocks) was given
+/// "paid: false" when it opened and kept it, so a pass bought on the website while such a screen was open stayed
+/// locked until the student signed out and in again. Those screens now also look here, and are redrawn when it
+/// changes.
+final livePasses = ValueNotifier<Set<String>>(<String>{});
+bool get hasLivePass => livePasses.value.isNotEmpty;
+
 /// TSSC-LIVEPASS-V1: the passes as they change, read live from the same record (entitlements/{uid}). A pass bought
 /// on the website, opened from the admin page or taken back shows in the app within a second or two.
 Stream<Set<String>> ownedLive(String uid) =>

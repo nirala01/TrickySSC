@@ -200,7 +200,7 @@ class ChapterSubjectsScreen extends StatelessWidget {
           tone: i,
           line: _SubjectCount(subject: s, color: exam.c1),
           onTap: () => Navigator.of(context).push(MaterialPageRoute(
-            builder: (_) => SubjectChaptersScreen(user: user, exam: exam, subject: s, paid: paid, attempted: attempted, onReturn: onReturn),
+            builder: (_) => SubjectChaptersScreen(user: user, exam: exam, subject: s, paid: paid || hasLivePass, attempted: attempted, onReturn: onReturn),
           )),
         ),
     ]);
@@ -343,7 +343,7 @@ class _SubjectChaptersScreenState extends State<SubjectChaptersScreen> {
       onTap: soon
           ? () {}
           : () => Navigator.of(context).push(MaterialPageRoute(
-                builder: (_) => ChapterTestsScreen(user: widget.user, exam: exam, subject: s, chapter: c, paid: widget.paid, attempted: widget.attempted, onReturn: widget.onReturn),
+                builder: (_) => ChapterTestsScreen(user: widget.user, exam: exam, subject: s, chapter: c, paid: widget.paid || hasLivePass, attempted: widget.attempted, onReturn: widget.onReturn),
               )),
     );
   }
@@ -457,7 +457,7 @@ class _ChapterTestsScreenState extends State<ChapterTestsScreen> {
         exam: exam,
         mockId: '${cwLbKey(ch.id, lv, tn)}_$lang',
         lang: lang,
-        paid: widget.paid,
+        paid: widget.paid || hasLivePass,
         title: '${ch.name} · Test $tn',
         loader: () => loadChapterTest(chapterId: ch.id, chapterName: ch.name, subject: widget.subject.key, level: lv, testNum: tn, lang: lang),
       ),

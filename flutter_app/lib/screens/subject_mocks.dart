@@ -119,7 +119,7 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
       });
   bool _isPaused(MockItem m) => _paused.containsKey('${mockBase(widget.exam, m)}__$_subject');
 
-  bool _open(MockItem m) => widget.hasPass || mockNo(widget.exam, m) <= widget.exam.free;
+  bool _open(MockItem m) => widget.hasPass || livePasses.value.contains(widget.exam.pass) || mockNo(widget.exam, m) <= widget.exam.free; // TSSC-LIVEPASS-V2
 
   bool _done(MockItem m) {
     final base = mockBase(widget.exam, m);
@@ -173,7 +173,7 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
         exam: exam,
         mockId: '${full}__$_subject',
         lang: lang,
-        paid: widget.paid,
+        paid: widget.paid || hasLivePass,
         title: '${exam.name} ${mockYearTag(exam, m)}${tierWord(m.tier, exam)}Mock ${mockNo(exam, m)} · ${_label()}',
         loader: () => loadPaper(full, lang, subject: _subject, title: '${exam.name} ${mockYearTag(exam, m)}${tierWord(m.tier, exam)}Mock ${mockNo(exam, m)}'),
       ),

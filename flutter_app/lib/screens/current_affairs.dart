@@ -151,7 +151,7 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
     final b = _booster;
     if (b == null) return;
     Navigator.of(context).push(MaterialPageRoute(
-      builder: (_) => CaBoosterScreen(user: widget.user, exam: widget.exam, booster: b, paid: widget.paid, attempted: widget.attempted, onReturn: widget.onReturn),
+      builder: (_) => CaBoosterScreen(user: widget.user, exam: widget.exam, booster: b, paid: widget.paid || hasLivePass, attempted: widget.attempted, onReturn: widget.onReturn),
     ));
   }
 
@@ -195,7 +195,7 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
   void _read(CaTopic t) => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CaTopicNotesScreen(exam: widget.exam, topic: t, period: _period)));
 
   void _test(CaTopic t) => Navigator.of(context).push(MaterialPageRoute(
-        builder: (_) => CaTopicTestsScreen(user: widget.user, exam: widget.exam, topic: t, period: _period, window: _window, paid: widget.paid, attempted: widget.attempted, onReturn: widget.onReturn),
+        builder: (_) => CaTopicTestsScreen(user: widget.user, exam: widget.exam, topic: t, period: _period, window: _window, paid: widget.paid || hasLivePass, attempted: widget.attempted, onReturn: widget.onReturn),
       ));
 
   @override
@@ -545,7 +545,7 @@ class CaBoosterScreen extends StatelessWidget {
     final c = _colors[i % _colors.length];
     void read() => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CaTopicNotesScreen(exam: exam, topic: t, period: booster.period)));
     void test() => Navigator.of(context).push(MaterialPageRoute(
-          builder: (_) => CaTopicTestsScreen(user: user, exam: exam, topic: t, period: booster.period, window: booster.window, paid: paid, attempted: attempted, onReturn: onReturn),
+          builder: (_) => CaTopicTestsScreen(user: user, exam: exam, topic: t, period: booster.period, window: booster.window, paid: paid || hasLivePass, attempted: attempted, onReturn: onReturn),
         ));
     return Opacity(
       opacity: live ? 1.0 : 0.6,
@@ -683,7 +683,7 @@ class _CaTopicTestsScreenState extends State<CaTopicTestsScreen> {
         exam: exam,
         mockId: '${cwLbKey(pool.keyId, 1, t.num)}_$lang',
         lang: lang,
-        paid: widget.paid,
+        paid: widget.paid || hasLivePass,
         title: '${widget.topic.name} · Test ${t.num}',
         loader: () async => caTestPaper(pool, t, widget.topic.name, lang),
       ),

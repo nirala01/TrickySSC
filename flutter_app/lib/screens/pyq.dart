@@ -295,7 +295,7 @@ class _PyqTabState extends State<PyqTab> {
               mockId: id,
               lang: lang,
               partD: exam.partD ? partD : null,
-              paid: widget.paid,
+              paid: widget.paid || hasLivePass,
               title: p.title,
             )
           : TestFlow(
@@ -303,7 +303,7 @@ class _PyqTabState extends State<PyqTab> {
               exam: exam,
               mockId: '${id}__$sub',
               lang: lang,
-              paid: widget.paid,
+              paid: widget.paid || hasLivePass,
               title: '${p.title} · $_subLabel',
               loader: () => loadPaper(id, lang, subject: sub, title: p.title),
             ),
