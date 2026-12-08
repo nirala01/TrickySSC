@@ -586,6 +586,7 @@ def nav():
   <div class="nav-links" id="navLinks">
     <a href="/index.html">Home</a>
     <a href="/{HUB}" class="on">Chapter-wise PYQ<span class="nav-new">NEW</span></a>
+    <a href="/top-questions.html">Top Questions</a>
     {''.join(f'<a href="/{EXAMS[e]["hub"]}">{n.replace("SSC ", "").replace("RRB ", "")} PYQ</a>' for e, n in NAV_EXAMS)}
     <a href="/ssc-cgl-chapterwise.html">Chapter Tests</a>
     <a href="/ssc-cgl-mock-test.html">Mock Tests</a>

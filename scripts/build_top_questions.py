@@ -368,6 +368,11 @@ def all_subjects(index): return sorted(index, key=lambda s: B.SUBJECTS[s][4])
 EXTRA_CSS = """
 .tq-hl{display:inline-flex;align-items:center;gap:.4rem;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:.78rem;letter-spacing:1px;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#F59E0B,#EA580C);border-radius:100px;padding:.25rem .8rem;margin-bottom:.6rem;animation:tqPulse 1.6s ease-in-out infinite;}
 @keyframes tqPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.45)}50%{box-shadow:0 0 0 8px rgba(245,158,11,0)}}
+.tq-ex{padding-left:1.1rem;line-height:1.7;color:#4A5568;}.tq-ex a{font-weight:600;white-space:nowrap;}
+.tq-steps{padding-left:1.2rem;line-height:1.7;color:#4A5568;}.tq-steps li{margin-bottom:.4rem;}
+#chapters .link-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.6rem;}
+@media(max-width:640px){#chapters .link-row{grid-template-columns:1fr 1fr;gap:.45rem;}#chapters .link-row a{padding:.55rem .65rem;font-size:.86rem;}}
+.tq-upd{font-size:.78rem;color:#718096;font-weight:600;margin-left:.4rem;}
 .grp-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem;margin:0 0 1.2rem;}
 .grp-key div{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:.6rem .8rem;font-size:.84rem;color:#4A5568;line-height:1.4;}
 @media(max-width:640px){.grp-key{grid-template-columns:1fr 1fr;gap:.45rem;}.grp-key div{padding:.5rem .6rem;font-size:.74rem;}.grp-key b{font-size:.88rem!important;}}
@@ -424,6 +429,10 @@ window.addEventListener('pageshow',function(ev){
   tsscPaintLast();
   if(window.__tsscUser&&window.tsscPaintAttempts){ try{ window.tsscPaintAttempts(window.__tsscUser); }catch(e){} }
 });
+/* a link to a chapter (…html#quant.percentage) opens its tests */
+window.addEventListener('load',function(){ try{ var id=decodeURIComponent((location.hash||'').slice(1)); if(!id) return;
+  var r=document.getElementById(id); if(!r||!r.classList.contains('tq-row')) return; var b=r.parentNode.querySelector('.ch-exp');
+  if(b&&b.getAttribute('aria-expanded')!=='true') b.click(); r.scrollIntoView({block:'start'}); }catch(e){} });
 /* the whole chapter row opens its tests */
 document.addEventListener('click',function(e){
   var r=e.target.closest('.tq-row'); if(!r||e.target.closest('.ch-exp')) return; e.preventDefault();
@@ -454,6 +463,8 @@ def foot(index):
     return f"""<footer><div class="wrap">{''.join(links)}
 <p style="margin-top:.9rem;font-size:.82rem;">&copy; {dt.date.today().year} TrickySSC — Top Questions are picked every week from the previous year questions of SSC and Railway exams on this site, using how TrickySSC students actually did on them.</p></div></footer>"""
 
+OG_IMAGE = f"{SITE}/og-top-questions.png"   # 1200x630 share card (WhatsApp, Telegram, Google Discover)
+
 def page(title, desc, canonical, body, index, subj=None, extra_head="", extra_js=""):
     root = f"<style>:root{{{B.accent_css(subj)}}}</style>" if subj else "<style>:root{--accent:#EA580C;--accent-soft:rgba(234,88,12,.10);--accent-dark:#C2410C;--accent-shadow:rgba(234,88,12,.32);}</style>"
     return f"""<!DOCTYPE html>
@@ -467,8 +478,10 @@ def page(title, desc, canonical, body, index, subj=None, extra_head="", extra_js
 <link rel="canonical" href="{SITE}/{canonical}">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta property="og:type" content="website"><meta property="og:site_name" content="TrickySSC"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{SITE}/{canonical}">
-<meta property="og:image" content="{SITE}/favicon.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}">
+<meta property="og:image" content="{OG_IMAGE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="TrickySSC Top Questions — SSC &amp; Railway important PYQs for last minute revision">
+<meta property="og:locale" content="en_IN"><meta property="og:locale:alternate" content="hi_IN"><meta property="article:modified_time" content="{TODAY}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{OG_IMAGE}">
+<meta name="author" content="TrickySSC"><meta name="theme-color" content="#EA580C">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Baloo+2:wght@400;600;700;800&family=Hind:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.png">
@@ -491,7 +504,7 @@ def page(title, desc, canonical, body, index, subj=None, extra_head="", extra_js
 FREE = """<div class="cw-free" role="note"><span class="cw-free-tag">100% FREE</span><span class="cw-free-txt">Every Top Questions test is free &mdash; every subject, every chapter.<small>No pass or payment needed. Just sign in and start revising. <span lang="hi">सभी टॉप क्वेश्चन टेस्ट बिल्कुल फ्री हैं।</span></small></span></div>"""
 
 def hero(h1, lede, chips, icon):
-    return f"""<header class="hero"><span class="tq-hl">⭐ Last moment revision</span><div class="hero-top"><div class="hero-ic" aria-hidden="true">{icon}</div><h1>{h1}</h1></div><p class="lede">{lede}</p>
+    return f"""<header class="hero"><span class="tq-hl">⭐ Last minute revision</span> <span class="tq-upd">Updated <time datetime="{TODAY}">{dt.date.fromisoformat(TODAY).strftime('%d %b %Y')}</time></span><div class="hero-top"><div class="hero-ic" aria-hidden="true">{icon}</div><h1>{h1}</h1></div><p class="lede">{lede}</p>
 <div class="chips">{''.join(f'<span class="chip">{c}</span>' for c in chips if c)}</div>{FREE}</header>"""
 
 def group_key():
@@ -537,11 +550,56 @@ def how_html():
 {group_key()}
 <p>The lists are refreshed every week as more students attempt. Tests use +2 / −0.5 marking with an optional 15-minute timer, and every question has a full solution with the exam, date and shift it was asked in.</p></section>"""
 
+def ld_collection(title, desc, canonical, list_name, items):
+    """CollectionPage + ItemList (subjects on the hub, chapters on a subject page), free, bilingual, dated"""
+    return B.ld({"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": f"{SITE}/{canonical}",
+                 "inLanguage": ["en", "hi"], "isAccessibleForFree": True, "dateModified": TODAY, "image": OG_IMAGE,
+                 "isPartOf": {"@type": "WebSite", "name": "TrickySSC", "url": SITE + "/"},
+                 "publisher": {"@type": "Organization", "name": "TrickySSC", "url": SITE + "/", "logo": f"{SITE}/favicon.png"},
+                 "about": [{"@type": "Thing", "name": n} for n in ("SSC CGL", "SSC CHSL", "SSC GD", "SSC MTS", "RRB NTPC", "Previous year questions")],
+                 "audience": {"@type": "EducationalAudience", "educationalRole": "student"},
+                 "mainEntity": {"@type": "ItemList", "name": list_name, "numberOfItems": len(items),
+                                "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "url": f"{SITE}/{u}"} for i, (n, u) in enumerate(items)]}})
+
+EXAM_LINE = {
+    "ssc-cgl": "Tier 1 Quant, Reasoning, English and GA questions that decide the cut-off.",
+    "ssc-chsl": "Tier 1 questions — the same chapters as CGL at a slightly easier level.",
+    "ssc-gd": "Constable (GD) questions, including the Hindi Part D.",
+    "ssc-mts": "MTS and Havaldar questions — Reasoning, Maths, English and GA.",
+    "rrb-ntpc": "Graduate level CBT-1 Maths, Reasoning and General Awareness.",
+    "rrb-ntpc-ug": "Undergraduate level CBT-1 questions.",
+    "rrb-sm": "Section Controller questions from the Railway papers.",
+}
+def exams_html(by_exam):
+    rows = []
+    for e, n in by_exam.items():
+        hub = (B.EXAMS.get(e) or {}).get("hub")
+        name = {"ssc-cgl": "SSC CGL", "ssc-chsl": "SSC CHSL", "ssc-gd": "SSC GD", "ssc-mts": "SSC MTS", "rrb-ntpc": "RRB NTPC", "rrb-ntpc-ug": "RRB NTPC UG", "rrb-sm": "RRB Section Controller"}.get(e, B.short_name(e))
+        link = f' <a href="/{hub}">All {E(name)} previous year papers &rarr;</a>' if hub else ""
+        rows.append(f"<li><b>{E(name)} important questions</b> — {n} top questions. {E(EXAM_LINE.get(e, ''))}{link}</li>")
+    return f"""<section id="exams"><h2>Important questions for every SSC and Railway exam</h2>
+<p>The same questions serve every exam, because SSC and RRB ask the same chapters. Each question shows the exam, date and shift it came in:</p>
+<ul class="tq-ex">{''.join(rows)}</ul></section>"""
+
+def popular_html(index, k=14):
+    chs = sorted([c for v in index.values() for c in v], key=lambda c: -c["count"])[:k]
+    links = "".join(f'<a href="/{subject_file(c["subject"])}#{E(c["id"])}">{E(c["name"])}<span>{c["count"]} top questions · {E(B.subj_short(c["subject"]))}</span></a>' for c in chs)
+    return f"""<section id="chapters"><h2>Most important chapters</h2><p>The chapters with the most Top Questions — start your revision here.</p>
+<div class="link-row">{links}</div></section>"""
+
+REVISE_HTML = """<section id="revise"><h2>How to use Top Questions in the last 7 days</h2>
+<ol class="tq-steps">
+<li><b>Days 1–3: Most Mistaken.</b> One subject a day. These are the questions most students get wrong, so every one you fix is marks others lose.</li>
+<li><b>Days 4–5: Toughest.</b> Attempt with the timer on. Leave a question if it takes over two minutes — exactly what you will do in the exam — then read its solution.</li>
+<li><b>Day 6: Time-taking.</b> You can solve these; practise them to get faster.</li>
+<li><b>Day 7: Every Type Covered + your wrong answers.</b> Make sure no question type is new to you, and re-attempt the tests where you scored least.</li>
+</ol></section>"""
+
 def gen_subject_page(index, subj):
     short = B.subj_short(subj); chs = index[subj]
     tq, tt, nch, by_exam = totals(chs)
     body = B.crumbs([("Home", "/index.html"), ("Top Questions", "/" + HUB), (short, "")])
-    body += hero(f"{E(short)} Top Questions — Last Moment Revision",
+    body += hero(f"{E(short)} Important Questions for SSC &amp; Railway — Last Minute Revision",
                  f"The {E(short)} questions TrickySSC students get wrong most, chapter by chapter, with every question type of each chapter covered. Real previous year questions of {E(B.exams_sentence(by_exam))}.",
                  [f"<b>{nch}</b> Chapters", f"<b>{tt}</b> Tests", f"<b>{tq}</b> Top Questions", "SSC + Railway"] + [f"<b>{E(B.short_name(e))}</b> {n}" for e, n in by_exam.items()], B.SUBJ_ICON.get(subj, "⭐"))
     body += f"""<main>
@@ -556,9 +614,11 @@ def gen_subject_page(index, subj):
 <a href="/{B.subject_file(subj)}">All {E(short)} PYQs chapter-wise<span>Every previous year question of each chapter</span></a>
 <a href="/ssc-cgl-mock-test.html">SSC CGL mock tests<span>Full-length, real sectional timing</span></a></div></section>
 </main>"""
-    title = f"{short} Top Questions – Last Moment Revision, Chapter Wise PYQs (SSC & Railway) | TrickySSC"
-    desc = f"Free {short} Top Questions for last moment revision: {tq} previous year questions of SSC and Railway exams that students get wrong most, in {nch} chapters with every question type covered, as {SET_SIZE}-question tests with solutions."
-    head = B.ld_breadcrumb([("Home", "index.html"), ("Top Questions", HUB), (short, subject_file(subj))])
+    tshort = {"quant": "Quant", "reasoning": "Reasoning", "english": "English", "ga": "GK / GS", "hindi": "Hindi", "computer": "Computer"}.get(subj, short)
+    title = f"{tshort} Important Questions for SSC & RRB – Last Minute Revision | TrickySSC"
+    desc = f"{tq} most important {tshort} PYQs of SSC CGL, CHSL, GD, MTS & RRB NTPC that students get wrong most. {nch} chapters, free tests, English & Hindi."
+    head = B.ld_breadcrumb([("Home", "index.html"), ("Top Questions", HUB), (short, subject_file(subj))]) + \
+           ld_collection(title, desc, subject_file(subj), f"{short} Top Questions chapters", [(c["name"], f"{subject_file(subj)}#{c['id']}") for c in chs])
     return page(title, desc, subject_file(subj), body, index, subj=subj, extra_head=head, extra_js=ATTEMPT_JS)
 
 def gen_hub(index):
@@ -575,13 +635,16 @@ def gen_hub(index):
     allc = [c for v in index.values() for c in v]
     tq, tt, nch, by_exam = totals(allc)
     body = B.crumbs([("Home", "/index.html"), ("Top Questions", "")])
-    body += hero("Top Questions — Last Moment Revision for SSC &amp; Railway Exams",
-                 f"Don't have time for all the PYQs? These are the {tq} previous year questions TrickySSC students get wrong most — chosen chapter by chapter so every question type is covered, from {E(B.exams_sentence(by_exam))}.",
+    body += hero("Top Questions — SSC &amp; Railway Important Questions for Last Minute Revision",
+                 f"Don't have time for all the PYQs? These are the {tq} most important previous year questions — the ones TrickySSC students get wrong most — chosen chapter by chapter so every question type is covered, from {E(B.exams_sentence(by_exam))}.",
                  [f"<b>{tq}</b> Top Questions", f"<b>{nch}</b> Chapters", f"<b>{tt}</b> Tests", "English &amp; <b>हिंदी</b>", "SSC + Railway"], "⭐")
     body += f"""<main>
 <section id="subjects"><h2>Choose a subject</h2><p>Each subject page lists its chapters; tap a chapter to see its tests in four groups.</p>
 <div class="sub-grid">{''.join(cards)}</div></section>
+{popular_html(index)}
 {how_html()}
+{exams_html(by_exam)}
+{REVISE_HTML}
 <section id="faq"><h2>Frequently asked questions</h2>{B.faq_html(FAQ)}</section>
 <section id="more"><h2>More free practice</h2><div class="link-row">
 <a href="/{B.HUB}">All PYQs chapter-wise<span>Every previous year question, every chapter</span></a>
@@ -589,16 +652,21 @@ def gen_hub(index):
 <a href="/rrb-ntpc-pyq.html">RRB NTPC previous year papers<span>Full shift-wise papers</span></a>
 <a href="/ssc-cgl-mock-test.html">SSC CGL mock tests<span>Full-length, real sectional timing</span></a></div></section>
 </main>"""
-    title = f"Top Questions for Last Moment Revision – {tq} Most Mistaken PYQs of SSC & Railway Exams | TrickySSC"
-    desc = f"Free last moment revision: {tq} SSC and Railway previous year questions that students get wrong most, chapter wise, every question type covered, in English and Hindi with solutions."
-    head = B.ld_breadcrumb([("Home", "index.html"), ("Top Questions", HUB)]) + B.ld_faq(FAQ)
+    title = "SSC & RRB Important Questions for Last Minute Revision | TrickySSC"
+    desc = f"{tq} most important PYQs of SSC CGL, CHSL, GD, MTS & RRB NTPC that students get wrong most — chapter-wise, every type covered. Free, English & Hindi."
+    head = B.ld_breadcrumb([("Home", "index.html"), ("Top Questions", HUB)]) + B.ld_faq(FAQ) + \
+           ld_collection(title, desc, HUB, "Top Questions by subject", [(B.subj_label(s) + " Top Questions", subject_file(s)) for s in all_subjects(index)])
     return page(title, desc, HUB, body, index, extra_head=head)
 
 FAQ = [("What are Top Questions?", "Real previous year questions of SSC and Railway exams that TrickySSC students get wrong or leave most often, picked chapter by chapter so that every question type of each chapter is covered. They are made for revision when there is no time to solve every PYQ."),
        ("How are they different from chapter-wise PYQs?", "Chapter-wise PYQs hold every previous year question of a chapter. Top Questions hold only the ones students get wrong, skip or take long on, plus a few of every question type — split into Most Mistaken, Toughest, Time-taking and Every Type Covered."),
        ("Which exams are the questions from?", "SSC CGL, CHSL, GD, MTS and RRB NTPC (Graduate and UG) and RRB Section Controller previous year papers on TrickySSC. The exam, date and shift are shown under every question."),
        ("Do the tests change?", "The lists are refreshed every week from new student attempts, so a test can change a little between weeks. Your past attempts and their solutions stay saved."),
-       ("Are they free?", "Yes, every Top Questions test is free. Sign in with a free TrickySSC account so your attempts and solutions are saved.")]
+       ("Are they free?", "Yes, every Top Questions test is free. Sign in with a free TrickySSC account so your attempts and solutions are saved."),
+       ("Which are the most important questions for SSC CGL 2026?", "The Top Questions for Quant, Reasoning, English and General Awareness: real CGL and CHSL previous year questions that most students get wrong, chapter by chapter. They cover every question type SSC has asked, so they are the fastest way to revise for CGL Tier 1."),
+       ("Are these important questions useful for RRB NTPC too?", "Yes. Maths, Reasoning and General Awareness chapters are the same for SSC and RRB, and the lists include RRB NTPC Graduate, NTPC UG and Section Controller previous year questions."),
+       ("How should I revise in the last week before the exam?", "Spend the first days on Most Mistaken tests, one subject a day, then Toughest with the timer on, then Time-taking for speed, and finish with Every Type Covered and the tests you scored least in."),
+       ("Are the Top Questions available in Hindi?", "Yes. Every question that has a Hindi version can be attempted in हिंदी — pick English or हिंदी on any test.")]
 
 
 # ── main ─────────────────────────────────────────────────────────────────────
