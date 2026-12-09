@@ -1034,9 +1034,11 @@ Future<void> saveResult(User u, Exam exam, Paper p, Progress pr, Result r) async
 
   final base = lbBase(mockId);
 
-  // leaderboard: best score only. All India Challenge: the board is live attempts only, so the free mock
+  // leaderboard: FIRST attempt only (TSSC-FIRSTATTEMPT-V1, 9 Dec 2026) — a reattempt never replaces the row,
+  // and only a first attempt feeds qstats (% right, average time, Topper row). All India Challenge: the board is live attempts only, so the free mock
   // taken after the result writes no row; a live attempt tries three times, because that row is the proof of "submitted".
   final aicFree = p.aic != null && !p.aic!.live;
+  var firstTry = true;
   if (!aicFree) {
     String name = 'Student';
     try {
@@ -1051,6 +1053,7 @@ Future<void> saveResult(User u, Exam exam, Paper p, Progress pr, Result r) async
       try {
         await db.runTransaction((tx) async {
           final cur = await tx.get(ref);
+          if (tries == 0) firstTry = !cur.exists;
           var prev = cur.exists ? ((cur.data() ?? const {})['marks'] as num? ?? 0).toDouble() : double.negativeInfinity;
           // a best score saved before the 390-mark change still includes Computer: compare it on the merit basis
           Map<String, dynamic>? legacy;
@@ -1069,7 +1072,7 @@ Future<void> saveResult(User u, Exam exam, Paper p, Progress pr, Result r) async
               }
             }
           }
-          if (!cur.exists || r.marks > prev) {
+          if (!cur.exists) {
             tx.set(ref, {
               'uid': u.uid,
               'name': name,
@@ -1095,8 +1098,8 @@ Future<void> saveResult(User u, Exam exam, Paper p, Progress pr, Result r) async
     r.lbSaved = ok;
   }
 
-  // per-question tallies and the topper row
-  try {
+  // per-question tallies and the topper row — first attempts only
+  if (firstTry) try {
     final qs = <String, dynamic>{};
     for (final x in log) {
       final t = (x['t'] as int);

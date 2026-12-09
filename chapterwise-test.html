@@ -2393,10 +2393,10 @@ async function saveChapterAttempt(correct,wrong,skip,marks,pct){
     const lbKey=cwLbKey(CW.lv,CW.tn);
     recordScore({uid, displayName:uname, paperId:lbKey, paperName:cwLbName(CW.lv,CW.tn), marks, maxMarks:questions.length*2, accuracy:pct, subjectMarks:{}, timeUsed:(window._cwTimeUsed||0)}).catch(()=>{});
     const _qs={}; (window._cwAnsLog||[]).forEach(x=>{ const _t=Math.max(0,Math.round(Number(x.t)||0)); _qs['q'+x.q]={a:increment(x.r==='k'?0:1),c:increment(x.r==='c'?1:0),ts:increment(_t),tn:increment(_t>0?1:0)}; });
-    setDoc(doc(db,'qstats',lbKey),{n:increment(1),total:questions.length,updatedAt:serverTimestamp(),q:_qs},{merge:true}).catch(()=>{});
+    (window.__tsscLbFirst||Promise.resolve(true)).then(_f=>_f===false?null:setDoc(doc(db,'qstats',lbKey),{n:increment(1),total:questions.length,updatedAt:serverTimestamp(),q:_qs},{merge:true})).catch(()=>{});
     /* TSSC-TOPPER-V1 — best attempt so far into qstats/{key}.top (see the full-paper engines) */
     try{ const _tm=parseFloat(marks)||0, _tu=Number(window._cwTimeUsed)||0, _tl=(window._cwAnsLog||[]).slice();
-      getDoc(doc(db,'qstats',lbKey)).then(sn=>{ const tp=sn.exists()?((sn.data()||{}).top||null):null;
+      (window.__tsscLbFirst||Promise.resolve(true)).then(_f=>_f===false?Promise.reject(0):getDoc(doc(db,'qstats',lbKey))).then(sn=>{ const tp=sn.exists()?((sn.data()||{}).top||null):null;
         if(tp&&(Number(tp.m)>_tm||(Number(tp.m)===_tm&&Number(tp.tu)>0&&Number(tp.tu)<=_tu))) return;
         const tq={}; _tl.forEach(x=>{ tq['q'+x.q]=String(x.r||'k')+Math.max(0,Math.round(Number(x.t)||0)); });
         return setDoc(doc(db,'qstats',lbKey),{top:{m:_tm,tu:_tu,q:tq,at:serverTimestamp()}},{mergeFields:['top']});

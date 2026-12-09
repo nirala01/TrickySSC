@@ -3112,11 +3112,11 @@ window.submitTest=async()=>{
      qstats/{paper} = { n: candidates, q: { <qNum>: { a: attempted, c: correct, ts: total seconds, tn: timed candidates } } }.
      One merged write per submit, never awaited, errors ignored (needs a qstats rule). */
   try{ if(_lbBase){ const _qs={}; _ansLog.forEach(x=>{ const _t=Math.max(0,Math.round(Number(x.t)||0)); _qs['q'+x.q]={a:increment(x.r==='k'?0:1),c:increment(x.r==='c'?1:0),ts:increment(_t),tn:increment(_t>0?1:0)}; });   /* TSSC-QTIME-V1: ts = total seconds, tn = candidates who spent time on it (avg = ts/tn) */
-    setDoc(doc(db,'qstats',_lbBase),{n:increment(1),total:questions.length,updatedAt:serverTimestamp(),q:_qs},{merge:true}).catch(()=>{}); } }catch(e){}
+    (window.__tsscLbFirst||Promise.resolve(true)).then(_f=>_f===false?null:setDoc(doc(db,'qstats',_lbBase),{n:increment(1),total:questions.length,updatedAt:serverTimestamp(),q:_qs},{merge:true})).catch(()=>{}); } }catch(e){}
   /* TSSC-TOPPER-V1 — qstats/{paper}.top = the best attempt so far (higher marks, then less time): per question
      r + seconds ("c43", "w12", "k0") for the solutions screen's Topper row. Separate write, never awaited. */
   try{ if(_lbBase){ const _tm=parseFloat(marks)||0, _tu=Number(_timeUsed)||0, _tl=_ansLog.slice();
-    getDoc(doc(db,'qstats',_lbBase)).then(sn=>{ const tp=sn.exists()?((sn.data()||{}).top||null):null;
+    (window.__tsscLbFirst||Promise.resolve(true)).then(_f=>_f===false?Promise.reject(0):getDoc(doc(db,'qstats',_lbBase))).then(sn=>{ const tp=sn.exists()?((sn.data()||{}).top||null):null;
       if(tp&&(Number(tp.m)>_tm||(Number(tp.m)===_tm&&Number(tp.tu)>0&&Number(tp.tu)<=_tu))) return;
       const tq={}; _tl.forEach(x=>{ tq['q'+x.q]=String(x.r||'k')+Math.max(0,Math.round(Number(x.t)||0)); });
       return setDoc(doc(db,'qstats',_lbBase),{top:{m:_tm,tu:_tu,q:tq,at:serverTimestamp()}},{mergeFields:['top']});

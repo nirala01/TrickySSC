@@ -44,18 +44,24 @@ async function resolveName(uid, fallback) {
 }
 
 /**
- * Record (upsert) the candidate's BEST score for a paper onto the leaderboard.
- * Never throws — leaderboard writes must not block the test result flow.
+ * Record the candidate's FIRST-ATTEMPT score for a paper onto the leaderboard.
+ * TSSC-FIRSTATTEMPT-V1 (9 Dec 2026): a reattempt never changes the row (a student who already knows the
+ * answers would otherwise climb the board). window.__tsscLbFirst resolves true on a first attempt and
+ * false on a reattempt, so the test pages write qstats (% right, average time, Topper row) for first
+ * attempts only. Never throws — leaderboard writes must not block the test result flow.
  */
 export async function recordScore(o) {
+  let _first = null;
+  try { window.__tsscLbFirst = new Promise(r => { _first = r; }); } catch (_) {}
+  const done = v => { try { if (_first) { _first(v); _first = null; } } catch (_) {} };
   try {
-    if (!o || !o.uid || !o.paperId) return;
+    if (!o || !o.uid || !o.paperId) { done(true); return; }
     const paperId  = String(o.paperId).trim();
     const uid      = String(o.uid);
     const marks    = Number(o.marks) || 0;
     const maxMarks = Number(o.maxMarks) || 0;
     const accuracy = (o.accuracy != null && !isNaN(o.accuracy)) ? Number(o.accuracy) : null;
-    if (!paperId) return;
+    if (!paperId) { done(true); return; }
     // TSSC-ANSWERS-V1: per-subject marks (for section rank on the dashboard)
     // and time used. Only numbers are kept; anything odd is dropped silently.
     const subjectMarks = {};
@@ -74,8 +80,10 @@ export async function recordScore(o) {
     const meritV = o.meritV ? 1 : 0;
     const merit = meritV ? { meritV: 1, computerMarks: Number(o.computerMarks) || 0, computerMax: Number(o.computerMax) || 0 } : {};
 
+    let isFirst = true;
     await runTransaction(db, async (tx) => {
       const cur = await tx.get(ref);
+      isFirst = !cur.exists();
       let prevMarks = cur.exists() ? (Number(cur.data().marks) || 0) : -Infinity;
       // A best score saved before the change still includes Computer: compare (and re-save) it on the merit scale.
       let legacy = null;
@@ -89,8 +97,8 @@ export async function recordScore(o) {
           if (mx > 0) { legacy.maxMarks = mx; legacy.accuracy = Math.round(prevMarks / mx * 1000) / 10; }
         }
       }
-      if (!cur.exists() || marks > prevMarks) {
-        // New personal best (or first attempt) → store the full row.
+      if (!cur.exists()) {
+        // First attempt → store the full row. Reattempts never replace it (TSSC-FIRSTATTEMPT-V1).
         tx.set(ref, {
           uid, name, paperId,
           paperName: (o.paperName || (cur.exists() ? cur.data().paperName : '') || '').trim(),
@@ -102,11 +110,13 @@ export async function recordScore(o) {
       } else if (legacy) {
         tx.set(ref, (cur.data().name !== name && name !== 'Student') ? { ...legacy, name } : legacy, { merge: true });
       } else if (cur.exists() && cur.data().name !== name && name !== 'Student') {
-        // Score not beaten, but keep the displayed name fresh.
+        // Reattempt: the score stays as it is, but keep the displayed name fresh.
         tx.set(ref, { name }, { merge: true });
       }
     });
+    done(isFirst);
   } catch (e) {
+    done(true);
     console.warn('[leaderboard] recordScore failed (ignored):', e);
   }
 }
