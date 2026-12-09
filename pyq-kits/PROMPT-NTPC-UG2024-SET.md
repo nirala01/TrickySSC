@@ -1,6 +1,6 @@
 # RRB NTPC UG 2024 PYQ — convert one shift of the answer-key book (TrickySSC)
 
-Attached: the ONE 943-page book `RRB-NTPC-UG-2024.pdf` (Blackbook / rank.qmaths compilation of the official RRB response sheets, CEN 06/2024, 57 shifts held 7 Aug – 9 Sep 2025, English). Each chat converts ONE shift = "Set N" from the table below. The kit (this file, the scripts, the chapter list and the finished Set 1 as a worked example) is `pyq-kits/NTPC-UG2024-PYQ-KIT.zip` in the repo.
+Source: the ONE 943-page book `RRB-NTPC-UG-2024.pdf` (no attachment needed — each set's pages are already in the repo as `pyq-kits/ntpc-ug2024-src/ug2024-setNN.pdf`) (Blackbook / rank.qmaths compilation of the official RRB response sheets, CEN 06/2024, 57 shifts held 7 Aug – 9 Sep 2025, English). Each chat converts ONE shift = "Set N" from the table below. The kit (this file, the scripts, the chapter list and the finished Set 1 as a worked example) is `pyq-kits/NTPC-UG2024-PYQ-KIT.zip` in the repo.
 
 Do the whole set end to end without stopping to ask. Deliver one zip; then end with the ready-to-copy prompt for the next set (Set N+1). After Set 57 there is no next set.
 
@@ -13,9 +13,11 @@ unzip -o NTPC-UG2024-PYQ-KIT.zip                       # gives tools/ p5/ ref-se
 # if the kit zip itself was attached instead, unzip that.
 pip install --break-system-packages -q pymupdf python-docx pillow
 mkdir -p w/sN out
-python3 -I -c "import fitz,sys; d=fitz.open(sys.argv[1]); o=fitz.open(); o.insert_pdf(d,from_page=int(sys.argv[2])-1,to_page=int(sys.argv[3])-1); o.save(sys.argv[4])" <book.pdf> FIRST LAST w/sN/src.pdf
+curl -sLo w/sN/src.pdf https://raw.githubusercontent.com/nirala01/TrickySSC/main/pyq-kits/ntpc-ug2024-src/ug2024-setNN.pdf   # NN = two-digit set number
+# if curl is blocked: take it from the git clone, repo/pyq-kits/ntpc-ug2024-src/ug2024-setNN.pdf
 ```
-FIRST / LAST = the book pages of Set N in the table (1-based, inclusive). Uploads can fail to copy once; retry with `sleep 2`.
+The per-set PDFs are the book pages FIRST–LAST of the table below, already cut. Do NOT ask the user to attach the book. Only if the book itself happens to be attached, you may cut it instead:
+`python3 -I -c "import fitz,sys; d=fitz.open(sys.argv[1]); o=fitz.open(); o.insert_pdf(d,from_page=int(sys.argv[2])-1,to_page=int(sys.argv[3])-1); o.save(sys.argv[4])" <book.pdf> FIRST LAST w/sN/src.pdf`
 
 ## 1. The paper (official RRB response-sheet layout)
 - Header table: Test Date DD/MM/2025, Test Time, Subject "RRB NTPC Under Graduate CBT I". Sections in order: General Awareness (40), Mathematics (30), General Intelligence and Reasoning (30); `Q.1` restarts in each section. The extractor numbers them 1–100 in paper order (GA 1–40, Maths 41–70, Reasoning 71–100) and takes the subject from the section bar; never re-classify.
@@ -46,6 +48,7 @@ FIRST / LAST = the book pages of Set N in the table (1-based, inclusive). Upload
 7. `cd p5 && python3 -W error::SyntaxWarning assemble.py N && python3 checks.py N && python3 -W ignore controls.py N` → `FAILURES: 0` and `controls caught X/X`.
 8. Replay the uploader's prefix detection (`const MONTHS` + `function metaFromPrefix` from the public repo's batch-uploader.html, run in node) on PREFIX → exam `rrb-ntpc-ug`, year 2025, the right heldOn and Shift.
 9. Zip `Set-NN_<PREFIX>/` with `<PREFIX>-questions-EN.txt`, the four CSVs, and `<PREFIX>-figures.docx` if any. Send the zip.
+10. After the zip is sent, delete this set's source PDF from the repo: `git rm pyq-kits/ntpc-ug2024-src/ug2024-setNN.pdf`, commit and push to main (Ashish gave a standing yes on 2026-12-08 for exactly this deletion and nothing else; get push access with add_repo nirala01/TrickySSC if needed). After Set 57 the folder is gone. If the PDF is already missing (set redone), ask him to attach the book and cut the pages as in section 0.
 
 ## 4. Report (short)
 Set, date, shift, prefix; subjects 40/30/30; key A/B/C/D counts; figure questions; flagged keys and printing errors; checks and controls result. Then:
@@ -54,7 +57,7 @@ Set, date, shift, prefix; subjects 40/30/30; key A/B/C/D counts; figure question
 
 ## 5. Next-set prompt to print at the end
 ```
-Convert RRB NTPC UG 2024 PYQ Set <N+1>. Attached: the RRB NTPC UG 2024 answer-key book PDF. First download the kit: curl -sLO https://raw.githubusercontent.com/nirala01/TrickySSC/main/pyq-kits/NTPC-UG2024-PYQ-KIT.zip, unzip it in /home/claude, then follow PROMPT-NTPC-UG2024-SET.md in it end to end without asking, deliver the Set-<N+1> zip, and end with this same prompt for Set <N+2>.
+Convert RRB NTPC UG 2024 PYQ Set <N+1>. No attachment needed — the set's PDF is in the repo. First download the kit: curl -sLO https://raw.githubusercontent.com/nirala01/TrickySSC/main/pyq-kits/NTPC-UG2024-PYQ-KIT.zip, unzip it in /home/claude, then follow PROMPT-NTPC-UG2024-SET.md in it end to end without asking, deliver the Set-<N+1> zip, and end with this same prompt for Set <N+2>.
 ```
 
 ## 6. Set table (57 shifts)
