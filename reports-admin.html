@@ -981,7 +981,47 @@ async function locateChapterDocs(ct, qn){
         found.push({...hit, base:`${ct.chapterId}_L${ct.level}_T${ct.testNum}_${lg}`, lang:lg});
     }
   }
+  if(!found.length) return locatePyqChapterDocs(ct, qn);   // TSSC-PYQCH-LOCATE-V1
   return found;
+}
+
+/* ── CHAPTER-WISE PYQ TESTS — TSSC-PYQCH-LOCATE-V1 (2026-12-08) ─────
+   pyq-chapter-test.html (and Top Questions) report as <chapter>_L1_T<n>_<lang>
+   with qNum = position 1-25 in the set, but the questions are the original PYQ
+   docs listed in /pyq-chapters/all/<chapter>.json (or /top-questions/all/…).
+   Read set n, take entry qNum-1, open its EN and HI docs by id.
+   Note: the sets are rebuilt by the weekly workflow, so an old report may point
+   at a question that has since moved within the set.                       */
+async function locatePyqChapterDocs(ct, qn){
+  const n = parseInt(qn, 10);
+  if(isNaN(n) || n < 1) return [];
+  const base = `${ct.chapterId}_L${ct.level}_T${ct.testNum}`;
+  const topq = REPORTS.some(r => String(r.mockId||'').startsWith(base) && r.source === 'top-questions');
+  const dirs = topq ? ['/top-questions/all/', '/pyq-chapters/all/'] : ['/pyq-chapters/all/', '/top-questions/all/'];
+  for(const dir of dirs){
+    let set = null;
+    try{
+      const r = await fetch(dir + encodeURIComponent(ct.chapterId) + '.json', {cache:'no-store'});
+      if(!r.ok) continue;
+      const j = await r.json();
+      set = (j.sets||[]).find(x => Number(x.n) === Number(ct.testNum));
+    }catch(e){ locErr(dir + ct.chapterId + '.json', e); }
+    const x = set && set.qs && set.qs[n-1];
+    if(!x) continue;
+    const found = [];
+    const langs = [...new Set([ct.lang, ct.lang==='en' ? 'hi' : 'en'])];
+    for(const lg of langs){
+      const id = x[lg]; if(!id) continue;
+      for(const coll of [...Q_COLLECTIONS, ...X_COLLECTIONS]){
+        try{
+          const snap = await qDoc(coll, id);
+          if(snap.exists()) found.push({coll, id:snap.id, data:snap.data(), base:`${base}_${lg}`, lang:lg});
+        }catch(e){ locErr(coll+'/'+id, e); }
+      }
+    }
+    if(found.length) return found;
+  }
+  return [];
 }
 
 /* ── PYQ PAPERS — TSSC-PYQ-LOCATE-V1 (2026-11-27) ───────────────────
