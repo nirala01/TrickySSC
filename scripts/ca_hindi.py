@@ -19,7 +19,7 @@ Questions: a cheap count per chapter decides whether a chapter is read in full;
 --full reads every chapter (weekly), so edits to English questions are picked up too.
 
 Env: ANTHROPIC_API_KEY, FIREBASE_SERVICE_ACCOUNT,
-     CA_HI_MODEL (default claude-sonnet-5-5), CA_HI_BUDGET_USD (per run, default 100).
+     CA_HI_MODEL (default claude-haiku-5-5), CA_HI_BUDGET_USD (per run, default 10).
 Question text is never printed to the log (the repo and its logs are public).
 """
 import argparse, concurrent.futures as cf, datetime, hashlib, json, os, re, sys, threading, time
@@ -35,9 +35,10 @@ SITEMAP = ROOT / "sitemap.xml"
 SITE = "https://trickyssc.com"
 LEDGER = TOP_HI / "_state.json"
 
-MODEL = os.environ.get("CA_HI_MODEL", "claude-sonnet-5-5")
-PRICE_IN, PRICE_OUT = 3.0 / 1e6, 15.0 / 1e6        # estimate, USD per token
-BUDGET = float(os.environ.get("CA_HI_BUDGET_USD", "100") or 100)
+MODEL = os.environ.get("CA_HI_MODEL", "claude-haiku-5-5")
+PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.0, 10.0), "claude-opus-5-5": (4.0, 20.0)}
+PRICE_IN, PRICE_OUT = (x / 1e6 for x in PRICES.get(MODEL, (2.0, 10.0)))   # USD per token (prompts stay under 100K)
+BUDGET = float(os.environ.get("CA_HI_BUDGET_USD", "10") or 10)
 WORKERS = int(os.environ.get("CA_HI_WORKERS", "6") or 6)
 
 PROJECT = os.environ.get("FIREBASE_PROJECT", "trickyssc-17bb3")
