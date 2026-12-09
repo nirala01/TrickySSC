@@ -296,6 +296,20 @@ def between(h, a, b, start=0):
     return (i, j) if j >= 0 else (-1, -1)
 
 
+def parse_qs(src):
+    """The quiz array: JSON on bot pages; a few hand-made pages write it as a JS literal (bare keys)."""
+    try:
+        return json.loads(src)
+    except ValueError:
+        pass
+    try:
+        fixed = re.sub(r'([{,]\s*)([A-Za-z_]\w*)\s*:', r'\1"\2":', src)
+        fixed = re.sub(r',\s*([\]}])', r'\1', fixed)
+        return json.loads(fixed)
+    except ValueError:
+        raise RuntimeError("quiz data not readable")
+
+
 def strip_en_link(h):
     h = h.replace(MARK_EN, "")
     h = re.sub(r'\s*<p class="ca-lang"[^>]*>.*?</p>', "", h, flags=re.S)
@@ -313,7 +327,7 @@ def build_hi_day(p, pool):
     # quiz data
     q0 = h.find("var QS=")
     q1 = h.find("];", q0)
-    qs = json.loads(h[q0 + len("var QS="):q1 + 1]) if q0 >= 0 and q1 > q0 else []
+    qs = parse_qs(h[q0 + len("var QS="):q1 + 1]) if q0 >= 0 and q1 > q0 else []
     # FAQs from the SEO section
     faqs = re.findall(r'<details class="faq"><summary>(.*?)</summary><div class="fa">(.*?)</div></details>', h, re.S)
     title = re.search(r"<title>(.*?)</title>", h, re.S).group(1)
@@ -404,8 +418,8 @@ def do_daily(pool, limit=0):
         p = futs[f]
         try:
             html = f.result()
-        except RuntimeError as e:
-            log(f"  {p.name}: skipped ({e})")
+        except Exception as e:                   # one bad page never stops the run
+            log(f"  {p.name}: skipped ({type(e).__name__}: {str(e)[:120]})")
             if str(e) == "budget":
                 break
             continue
@@ -601,14 +615,20 @@ def main():
     outer = cf.ThreadPoolExecutor(3)
     t0 = time.time()
     try:
-        if a.what in ("all", "notes"):
-            do_notes(outer)
-        if a.what in ("all", "daily"):
-            do_daily(outer, a.days)
-        if a.what in ("all", "questions"):
-            if not os.environ.get("FIREBASE_SERVICE_ACCOUNT"):
+        failed = []
+        for name, run in (("notes", lambda: do_notes(outer)), ("daily", lambda: do_daily(outer, a.days)),
+                          ("questions", lambda: do_questions(pool_inner, a.full))):
+            if a.what not in ("all", name):
+                continue
+            if name == "questions" and not os.environ.get("FIREBASE_SERVICE_ACCOUNT"):
                 raise SystemExit("FIREBASE_SERVICE_ACCOUNT secret is missing")
-            do_questions(pool_inner, a.full)
+            try:
+                run()
+            except Exception as e:               # keep going: the other parts still get done
+                log(f"{name} stopped: {type(e).__name__}: {str(e)[:200]}")
+                failed.append(name)
+        if failed:
+            raise SystemExit("failed: " + ", ".join(failed))
     finally:
         log(f"model {MODEL}: {SPEND['calls']} calls, {SPEND['in']} in / {SPEND['out']} out tokens, about ${SPEND['usd']:.2f}, {int(time.time() - t0)} s")
         s = os.environ.get("GITHUB_STEP_SUMMARY")
