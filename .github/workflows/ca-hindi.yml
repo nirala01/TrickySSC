@@ -1,0 +1,88 @@
+# Current affairs in Hindi (TSSC-CAHI-V1)
+#
+# Keeps a Hindi copy of every current affairs item, made from the English one:
+#   - topic-wise notes and both Rank Boosters  -> ca-topics/hi/
+#   - daily current affairs pages              -> ca-archive/hi/ (+ "हिंदी में पढ़ें" link on the English page)
+#   - every topic-wise and booster test question in Firestore -> a Hindi twin (language "hi")
+# English stays the source: fix the English and the Hindi follows on the next run.
+#
+# Runs after the daily current affairs bot, when notes are pushed to ca-topics/,
+# every day at 8 AM IST (new questions uploaded), and every Sunday in full.
+# Needs the secrets ANTHROPIC_API_KEY and FIREBASE_SERVICE_ACCOUNT.
+
+name: Current affairs in Hindi
+
+on:
+  workflow_run:
+    workflows: ["Daily Current Affairs Update"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - 'ca-topics/*.json'
+      - 'scripts/ca_hindi.py'
+      - '.github/workflows/ca-hindi.yml'
+  schedule:
+    - cron: '30 2 * * *'       # 8:00 AM IST: daily pages and any newly uploaded questions
+    - cron: '30 21 * * 6'      # Sunday 3:00 AM IST: read every question chapter in full
+  workflow_dispatch:
+    inputs:
+      what:
+        description: 'What to translate'
+        type: choice
+        options: [all, notes, daily, questions]
+        default: all
+      full:
+        description: 'Read every question chapter (finds edited English questions)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ca-hindi
+  cancel-in-progress: false
+
+jobs:
+  hindi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      CA_HI_BUDGET_USD: '100'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install
+        run: pip install --quiet google-auth requests
+
+      - name: Translate
+        run: |
+          WHAT="${{ github.event.inputs.what }}"
+          FULL=""
+          if [ "${{ github.event_name }}" = "push" ]; then WHAT=all; fi
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then WHAT=daily; fi
+          if [ "${{ github.event.schedule }}" = "30 21 * * 6" ] || [ "${{ github.event.inputs.full }}" = "true" ]; then FULL="--full"; fi
+          python scripts/ca_hindi.py "${WHAT:-all}" $FULL
+
+      - name: Commit and push
+        if: always()
+        run: |
+          git config user.email "action@github.com"
+          git config user.name "CA Hindi Bot"
+          git add ca-topics/hi ca-archive sitemap.xml
+          if git diff --staged --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Current affairs in Hindi - $(date +'%d %b %Y')"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1

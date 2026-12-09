@@ -9,6 +9,7 @@ The app (flutter_app) and the website both read these files, so they stay in syn
 - Standing yes to commit and push inside `ca-topics/` only. Anything else (landing pages, sitemap, other files) needs a fresh yes.
 - Fetch live files from raw.githubusercontent.com/nirala01/TrickySSC/main/. If the repo cannot be reached or pushed, say so, hand over the files in chat, and stop.
 - If a PDF cannot be read fully, say which pages before doing anything else.
+- Everything is published in **English and Hindi** (section 7). You write the English only; the Hindi is made from it automatically. Never edit anything in `ca-topics/hi/` by hand.
 
 ## 1. Sections (id = name), fixed order
 1. ca.international = International
@@ -34,6 +35,7 @@ The app (flutter_app) and the website both read these files, so they stay in syn
 - `kit/state.json` : the ledger (section 5).
 - `kit/bank/<YYYY-MM>.csv` : that month's questions for all sections (section 4). `kit/bank/special.csv` for Economic Survey and Budget.
 - `kit/KIT.md` : this file.
+- `hi/` : the Hindi copies (same file names and shape) and `hi/_state.json`. Made by the "Current affairs in Hindi" workflow only.
 
 ## 3. Notes rules
 - Only what SSC / Railway exams ask. Leave out routine figures (monthly GST collection, index values, daily prices and that type).
@@ -89,3 +91,17 @@ Ashish uploads the CSVs himself with admin-chapterwise.html (leave the override 
 ### ROLL (later: add a month, drop a month)
 - Add: run MONTH for the new month.
 - Drop: remove that month's part from every section file and the month from index.json `months`. Leave the bank file and Firebase alone; the app stops asking that month by itself. Push and confirm the new heading.
+
+## 7. Hindi and English (both languages, all current affairs)
+Applies to the topic-wise compilation, both Rank Boosters (SSC and Railway) and the daily current affairs.
+
+- **English is the source.** Write notes, questions and daily pages in English exactly as the rules above say. The workflow `.github/workflows/ca-hindi.yml` (script `scripts/ca_hindi.py`) then makes the Hindi:
+  - notes `ca-topics/<id>.json` -> `ca-topics/hi/<id>.json`; `index.json`, `ssc-booster.json`, `rrb-booster.json` -> `ca-topics/hi/` (names, about, "How it differs");
+  - daily page `ca-archive/DD-MM-YYYY.html` -> `ca-archive/hi/DD-MM-YYYY.html`, with "हिंदी में पढ़ें" / "Read in English" links between them;
+  - every English question in Firestore with chapterId = a topic or booster section -> a Hindi twin (doc id `<id>_hi`, language `hi`, same chapter, month, level, testNum, qNum and correct option). The app and the website pair them, so every test shows English / हिंदी.
+- It runs by itself: when notes are pushed to `ca-topics/`, after the daily bot, every morning (8 AM IST, picks up newly uploaded questions) and every Sunday in full (picks up edited questions). It can also be run by hand from the Actions tab.
+- **Fix English, Hindi follows.** A changed English part or question is translated again on the next run; a deleted English question loses its Hindi twin; a dropped month (ROLL) disappears from the Hindi notes too.
+- Upload CSVs stay English only (`language=en`). Never make or upload Hindi CSVs for current affairs.
+- The Hindi follows the same rules as the English: same points, same 4 to 5 points per heading, same boxes and tags, same 4 to 5 point explanations, same options in the same order. Style: the standard Hindi of SSC / RRB Hindi papers; digits stay 0-9; official Hindi names of ministries and bodies (गृह मंत्रालय, भारतीय रिज़र्व बैंक); scheme, mission, exercise and award names in Devanagari with the official English in brackets once; common abbreviations (ISRO, RBI, GDP) stay in Latin letters.
+- Write English that translates cleanly: one fact per point, no wordplay, no "the former / the latter".
+- New Rank Booster sections: list them in `ssc-booster.json` / `rrb-booster.json` as before; the workflow picks up their notes and questions by itself.

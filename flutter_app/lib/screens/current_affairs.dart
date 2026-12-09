@@ -11,6 +11,7 @@ import '../ui/soft.dart';
 import '../ui/soft_list.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data.dart';
 
@@ -69,6 +70,50 @@ Future<Map<String, dynamic>?> _topicJson(String name) async {
     return null;
   }
 }
+
+// TSSC-CAHI-V1: every current affairs page also comes in Hindi (made by .github/workflows/ca-hindi.yml):
+//   notes  trickyssc.com/ca-topics/hi/<id>.json   (same shape as the English file)
+//   daily  trickyssc.com/ca-archive/hi/DD-MM-YYYY.html
+// The reader's last choice is kept on the phone and used on every current affairs screen.
+const _caLangKey = 'ca_lang';
+
+Future<String> caLangGet() async {
+  try {
+    return (await SharedPreferences.getInstance()).getString(_caLangKey) == 'hi' ? 'hi' : 'en';
+  } catch (_) {
+    return 'en';
+  }
+}
+
+Future<void> caLangSet(String l) async {
+  try {
+    await (await SharedPreferences.getInstance()).setString(_caLangKey, l);
+  } catch (_) {}
+}
+
+Widget caLangSwitch(Exam exam, String lang, ValueChanged<String> onPick) => Padding(
+      padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
+      child: Row(children: [
+        for (final l in const [('en', 'English'), ('hi', 'हिंदी')]) ...[
+          if (l.$1 == 'hi') const SizedBox(width: 8),
+          ChoiceChip(
+            label: Text(l.$2, style: TextStyle(fontWeight: FontWeight.w800, color: fgc(lang == l.$1 ? Colors.white : exam.ink))),
+            selected: lang == l.$1,
+            showCheckmark: false,
+            selectedColor: bgc(const Color(0xFF0E7490)),
+            backgroundColor: bgc(Colors.white),
+            onSelected: (_) {
+              if (lang != l.$1) onPick(l.$1);
+            },
+          ),
+        ],
+      ]),
+    );
+
+List<(String, String)> _notesParts(Map<String, dynamic>? j) => [
+      for (final x in (j?['parts'] as List? ?? const []))
+        if (x is Map && '${x['html'] ?? ''}'.isNotEmpty) ('${x['title'] ?? ''}', '${x['html']}'),
+    ];
 
 class CaTopic {
   final String id, name;
@@ -770,7 +815,9 @@ class CaTopicNotesScreen extends StatefulWidget {
 }
 
 class _CaTopicNotesScreenState extends State<CaTopicNotesScreen> {
-  List<(String, String)>? _parts; // title, html
+  List<(String, String)>? _parts; // title, html (English)
+  List<(String, String)> _hiParts = const [];
+  String _lang = 'en';
   bool _failed = false;
 
   @override
@@ -782,13 +829,18 @@ class _CaTopicNotesScreenState extends State<CaTopicNotesScreen> {
   Future<void> _load() async {
     setState(() => _failed = false);
     try {
-      final j = await _topicJson(widget.topic.id);
-      final fromSite = <(String, String)>[];
-      for (final x in (j?['parts'] as List? ?? const [])) {
-        if (x is Map && '${x['html'] ?? ''}'.isNotEmpty) fromSite.add(('${x['title'] ?? ''}', '${x['html']}'));
-      }
+      final got = await Future.wait([_topicJson(widget.topic.id), _topicJson('hi/${widget.topic.id}')]);
+      final lang = await caLangGet();
+      final fromSite = _notesParts(got[0]);
+      final hi = _notesParts(got[1]);
       if (fromSite.isNotEmpty) {
-        if (mounted) setState(() => _parts = fromSite);
+        if (mounted) {
+          setState(() {
+            _parts = fromSite;
+            _hiParts = hi;
+            _lang = lang;
+          });
+        }
         return;
       }
       var docs = <Map<String, dynamic>>[];
@@ -804,7 +856,8 @@ class _CaTopicNotesScreenState extends State<CaTopicNotesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final exam = widget.exam, parts = _parts;
+    final exam = widget.exam, hasHi = _hiParts.isNotEmpty;
+    final parts = hasHi && _lang == 'hi' ? _hiParts : _parts;
     return examTheme(
       context,
       exam,
@@ -825,6 +878,11 @@ class _CaTopicNotesScreenState extends State<CaTopicNotesScreen> {
                       padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
                       child: Text('Current affairs · ${widget.period}', style: TextStyle(fontSize: 14, color: fgc(const Color(0xFF475569)), fontWeight: FontWeight.w700)),
                     ),
+                    if (hasHi)
+                      caLangSwitch(exam, _lang, (l) {
+                        setState(() => _lang = l);
+                        caLangSet(l);
+                      }),
                     if (parts.isEmpty)
                       Padding(
                         padding: EdgeInsets.all(36),
@@ -1013,6 +1071,8 @@ class CaDayScreen extends StatefulWidget {
 class _CaDayScreenState extends State<CaDayScreen> {
   List<_Story>? _stories;
   List<_Mcq> _quiz = [];
+  String? _enHtml, _hiHtml;
+  String _lang = 'en';
   final Map<int, int> _picked = {};
   bool _failed = false;
 
@@ -1027,40 +1087,57 @@ class _CaDayScreenState extends State<CaDayScreen> {
       .replaceAll(RegExp(r'<div class="scroller">'), '<div>')
       .replaceAll(RegExp(r'\s+'), ' ');
 
+  Future<String?> _page(String path) async {
+    try {
+      final r = await http.get(Uri.parse('$_base$path')).timeout(const Duration(seconds: 15));
+      return r.statusCode == 200 ? utf8.decode(r.bodyBytes) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> _load() async {
     setState(() => _failed = false);
     try {
-      final r = await http.get(Uri.parse('$_base${widget.file}'));
-      if (r.statusCode != 200) throw 'http';
-      final html = utf8.decode(r.bodyBytes);
-      final stories = <_Story>[];
-      for (final m in RegExp(r'<article class="story[^"]*"[^>]*>(.*?)</article>', dotAll: true).allMatches(html)) {
-        final a = m[1]!;
-        final title = RegExp(r'<h2>(.*?)</h2>', dotAll: true).firstMatch(a)?.group(1)?.replaceAll(RegExp(r'<[^>]*>'), '').trim() ?? '';
-        final tags = [for (final t in RegExp(r'<span class="tag[^"]*">([^<]*)</span>').allMatches(a)) t[1]!.trim()];
-        final bi = a.indexOf('<div class="story-body">');
-        var body = bi < 0 ? '' : a.substring(bi + '<div class="story-body">'.length);
-        final li = body.lastIndexOf('</div>');
-        if (li > 0) body = body.substring(0, li);
-        stories.add(_Story(title, _clean(body), tags));
-      }
-      final quiz = <_Mcq>[];
-      final qm = RegExp(r'var QS\s*=\s*(\[.*?\]);', dotAll: true).firstMatch(html);
-      if (qm != null) {
-        try {
-          for (final x in jsonDecode(qm[1]!) as List) {
-            quiz.add(_Mcq('${x['q']}', [for (final o in x['o'] as List) '$o'], (x['a'] as num).toInt(), '${x['e'] ?? ''}'));
-          }
-        } catch (_) {}
-      }
-      if (mounted) {
-        setState(() {
-          _stories = stories;
-          _quiz = quiz;
-        });
-      }
+      final got = await Future.wait([_page(widget.file), _page('hi/${widget.file}'), caLangGet()]);
+      if (got[0] == null) throw 'http';
+      _enHtml = got[0] as String;
+      _hiHtml = got[1] as String?;
+      _lang = got[2] as String;
+      _show();
     } catch (_) {
       if (mounted) setState(() => _failed = true);
+    }
+  }
+
+  void _show() {
+    final html = (_lang == 'hi' ? _hiHtml : null) ?? _enHtml!;
+    final stories = <_Story>[];
+    for (final m in RegExp(r'<article class="story[^"]*"[^>]*>(.*?)</article>', dotAll: true).allMatches(html)) {
+      final a = m[1]!;
+      final title = RegExp(r'<h2>(.*?)</h2>', dotAll: true).firstMatch(a)?.group(1)?.replaceAll(RegExp(r'<[^>]*>'), '').trim() ?? '';
+      final tags = [for (final t in RegExp(r'<span class="tag[^"]*">([^<]*)</span>').allMatches(a)) t[1]!.trim()];
+      final bi = a.indexOf('<div class="story-body">');
+      var body = bi < 0 ? '' : a.substring(bi + '<div class="story-body">'.length);
+      final li = body.lastIndexOf('</div>');
+      if (li > 0) body = body.substring(0, li);
+      stories.add(_Story(title, _clean(body), tags));
+    }
+    final quiz = <_Mcq>[];
+    final qm = RegExp(r'var QS\s*=\s*(\[.*?\]);', dotAll: true).firstMatch(html);
+    if (qm != null) {
+      try {
+        for (final x in jsonDecode(qm[1]!) as List) {
+          quiz.add(_Mcq('${x['q']}', [for (final o in x['o'] as List) '$o'], (x['a'] as num).toInt(), '${x['e'] ?? ''}'));
+        }
+      } catch (_) {}
+    }
+    if (mounted) {
+      setState(() {
+        _stories = stories;
+        _quiz = quiz;
+        _picked.clear();
+      });
     }
   }
 
@@ -1085,11 +1162,17 @@ class _CaDayScreenState extends State<CaDayScreen> {
             : stories == null
                 ? const Center(child: CircularProgressIndicator())
                 : ListView(padding: EdgeInsets.fromLTRB(12, 10, 12, 16 + MediaQuery.of(context).padding.bottom), children: [
+                    if (_hiHtml != null)
+                      caLangSwitch(exam, _lang, (l) {
+                        _lang = l;
+                        caLangSet(l);
+                        _show();
+                      }),
                     if (_quiz.isNotEmpty)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 10),
                         child: Row(children: [
-                          Expanded(child: Text('${stories.length} topics · ${_quiz.length} MCQs', style: TextStyle(fontSize: 14, color: fgc(const Color(0xFF475569)), fontWeight: FontWeight.w600))),
+                          Expanded(child: Text(_lang == 'hi' && _hiHtml != null ? '${stories.length} विषय · ${_quiz.length} प्रश्न' : '${stories.length} topics · ${_quiz.length} MCQs', style: TextStyle(fontSize: 14, color: fgc(const Color(0xFF475569)), fontWeight: FontWeight.w600))),
                           TextButton.icon(
                             onPressed: () => Scrollable.ensureVisible(_quizKey.currentContext!, duration: const Duration(milliseconds: 400)),
                             icon: const Icon(Icons.quiz_outlined, size: 18),

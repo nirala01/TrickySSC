@@ -428,8 +428,40 @@ function lab(m){var p=m.split('-');return MN[+p[1]-1]+' '+p[0];}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function slug(m){return 'm-'+(m||'notes');}
 function get(u){return fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
-Promise.all([get('ca-topics/'+ID+'.json'),get('ca-topics/index.json')]).then(function(r){
-  var parts=(r[0].parts||[]), win=r[1].months||[];
+/* TSSC-CAHI-V1: the same notes in Hindi (ca-topics/hi/<id>.json); choice kept in this browser, ?lang=hi works too */
+var LANG=(function(){var q=new URLSearchParams(location.search).get('lang');if(q==='hi'||q==='en')return q;try{return localStorage.getItem('tssc_ca_lang')==='hi'?'hi':'en';}catch(e){return 'en';}})();
+var DATA=null;
+function getSoft(u){return get(u).catch(function(){return null;});}
+function langBar(hasHi){
+  var nt=document.getElementById('notes'); if(!nt) return;
+  var bar=document.getElementById('caLang');
+  if(!hasHi){ if(bar) bar.remove(); return; }
+  if(!bar){
+    bar=document.createElement('div'); bar.id='caLang';
+    bar.style.cssText='display:flex;gap:8px;margin:4px 0 14px;flex-wrap:wrap';
+    nt.parentNode.insertBefore(bar,nt);
+  }
+  bar.innerHTML=[['en','English'],['hi','हिंदी']].map(function(l){
+    var on=l[0]===LANG;
+    return '<button type="button" data-l="'+l[0]+'" style="font:inherit;font-weight:700;cursor:pointer;padding:6px 16px;border-radius:999px;border:1.5px solid var(--violet);'+(on?'background:var(--violet);color:#fff':'background:#fff;color:var(--violet)')+'">'+l[1]+'</button>';
+  }).join('');
+  Array.prototype.forEach.call(bar.querySelectorAll('button'),function(b){b.onclick=function(){LANG=b.getAttribute('data-l');try{localStorage.setItem('tssc_ca_lang',LANG);}catch(e){}render();};});
+}
+function testLinks(){
+  Array.prototype.forEach.call(document.querySelectorAll('.tests a'),function(a){
+    var u=a.getAttribute('href').replace(/&lang=(en|hi)/,''); a.setAttribute('href',u+'&lang='+LANG);
+  });
+  document.documentElement.lang=LANG==='hi'?'hi':'en';
+}
+Promise.all([get('ca-topics/'+ID+'.json'),get('ca-topics/index.json'),getSoft('ca-topics/hi/'+ID+'.json')]).then(function(r){
+  DATA=r; render();
+}).catch(function(){});
+function render(){
+  var r=DATA; if(!r) return;
+  var hiParts=(r[2]&&r[2].parts)||[];
+  if(!hiParts.length) LANG='en';
+  langBar(hiParts.length>0); testLinks();
+  var parts=(LANG==='hi'?hiParts:(r[0].parts||[])), win=r[1].months||[];
   if(!parts.length) return;
   if(win.length){
     parts=parts.filter(function(p){return !p.month||win.indexOf(p.month)>-1;});
@@ -440,9 +472,9 @@ Promise.all([get('ca-topics/'+ID+'.json'),get('ca-topics/index.json')]).then(fun
   var chips=document.getElementById('mchips');
   if(chips){chips.innerHTML=parts.length>1?parts.map(function(p){return '<a href="#'+slug(p.month)+'">'+esc(p.month?lab(p.month):p.title)+'</a>';}).join(''):'';}
   document.getElementById('notes').innerHTML=parts.map(function(p){
-    return '<section class="part" id="'+slug(p.month)+'"><h2>'+esc(p.title)+'<span>'+(p.month?'Monthly notes':'Key highlights')+'</span></h2><div class="notes">'+p.html+'</div></section>';
+    return '<section class="part" id="'+slug(p.month)+'"><h2>'+esc(p.title)+'<span>'+(LANG==='hi'?(p.month?'मासिक नोट्स':'मुख्य बातें'):(p.month?'Monthly notes':'Key highlights'))+'</span></h2><div class="notes">'+p.html+'</div></section>';
   }).join('');
-}).catch(function(){});
+}
 })();
 
 </script>

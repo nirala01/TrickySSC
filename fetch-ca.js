@@ -13,6 +13,10 @@
 //     updates current-affairs.html (list, latest card, ItemList JSON-LD),
 //     ca-archive/index.json and sitemap.xml.
 //
+//  6. Hindi: the "Current affairs in Hindi" workflow (scripts/ca_hindi.py)
+//     runs after this bot and makes ca-archive/hi/DD-MM-YYYY.html from the
+//     English page, with links both ways. Write the English only.
+//
 //  Never overwrites an existing day page (your hand-written pages are safe)
 //  unless FORCE=true. Only 2 Gemini requests per run — fits the free tier.
 //
