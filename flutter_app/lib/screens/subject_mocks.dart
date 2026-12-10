@@ -210,7 +210,7 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
     final mocks = lv.topper > 0 ? yearMocks.where((m) => (m.n >= lv.topper) == top).toList() : yearMocks;
     final lvTotal = top ? lv.top : lv.sel;
     final lvNext = [for (final x in top ? lv.nextTop : lv.nextSel) if (x.$1 > mocks.length) x];
-    final notes = lv.sectSame && exam.sectNote; // TSSC-SECTNOTE-V4: also off for an exam with "sectNote": false; a year with separate section papers shows no "same as the full mock" notes
+    final notes = lv.sectSame; // TSSC-SECTNOTE-V5: the list follows its own year (2026 keeps the notes, a "separate" year has none); a year with separate section papers shows no "same as the full mock" notes
     final subj = _subjects.firstWhere((s) => s.$1 == _subject);
     final mins = mocks.isEmpty ? 15 : subjectMockMinutes(_minKey, _subject);
     final done = mocks.where(_done).length;

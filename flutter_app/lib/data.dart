@@ -45,8 +45,9 @@ class Exam {
   final Map<String, int> subjMin; // subject mock minutes (default 15)
   final List<String> pyqPages; // app PYQ list pages on trickyssc.com
   final bool pyqFs; // PYQ list comes from Firestore
-  /// TSSC-SECTNOTE-V4: false (catalog "sectNote": false) = this exam's section tests are papers of their own, so the
-  /// app drops every "not new mocks / same as the full mock" note for it (Home band, Subject mocks, Plans, checkout).
+  /// TSSC-SECTNOTE-V5: false (catalog "sectNote": false) = the exam's newest series has section papers of its own, so
+  /// the exam-wide places (Home band, View details, Plans, checkout) drop the "not new mocks" note. The lists inside
+  /// follow their own year: mockLevels "sect": "same" keeps the notes for that year, "separate" shows none.
   final bool sectNote;
   final List<String> chExtra; // extra chapter-test subjects: computer, finance, statistics
   final String passName; // name of the pass in My orders

@@ -1448,7 +1448,7 @@ class _MocksTab extends StatelessWidget {
           accent: lvTabs ? (top ? topColor : selColor) : exam.c1,
         ),
       // the notes of a year whose section tests are the Selection Level full mocks split into sections
-      if (lvTabs && lv.sectSame && exam.sectNote && !top && exam.hasSubjectMocks && tier <= 2) const LevelNote('Same papers, two ways.', 'Attempt each Selection Level mock in full here, or section-wise under Subject mocks. They are not separate tests.'),
+      if (lvTabs && lv.sectSame && !top && exam.hasSubjectMocks && tier <= 2) const LevelNote('Same papers, two ways.', 'Attempt each Selection Level mock in full here, or section-wise under Subject mocks. They are not separate tests.'),
       if (lvTabs && lv.sectSame && top) LevelNote('Full mocks only.', 'Topper Level mocks are not available as section tests${yr.isEmpty ? '' : ' in the $yr series'}.'),
     ];
     if (rows.isEmpty) {
