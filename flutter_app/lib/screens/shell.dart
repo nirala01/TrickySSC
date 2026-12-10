@@ -948,6 +948,8 @@ class _HomeTab extends StatelessWidget {
     final mocksSub = !split ? exam.mocks : (exam.tier2 ? '${tc(1)} Tier 1 + ${tc(2)} Tier 2' : tierParts.take(2).join(' + '));
     // TSSC-LEVELS-V1: once a list has its Topper Level, the Mocks band says so
     final hasLevels = loaded && exam.mockLevels.any((l) => l.topper > 0 && (l.show || mocks.any((m) => (exam.paper(m.tier)?.tag ?? tierName(m.tier)) == l.list && m.n >= l.topper)));
+    // TSSC-LEVELS-V2: with the levels on, the two mock bands name the tiers beside the title (no counts)
+    final lvBeside = hasLevels && exam.tier2 ? '${exam.tier1Name} + Tier 2' : null;
     final dMocks = [
       if (split) '$live mocks in all: ${tierParts.join(' + ')}.' else '${exam.mocks}, full length, on the latest ${exam.name} pattern.',
       if (split) 'Full length, on the latest ${exam.name} pattern.',
@@ -994,7 +996,7 @@ class _HomeTab extends StatelessWidget {
     ];
     // TSSC-TABLET-V1: the six tiles, laid out 2 per row on phones and 3 per row on wide screens
     final tiles = <Widget>[
-          _Tile('target', 'Full Mock tests', hasLevels ? 'Selection Level + Topper Level' : mocksSub, const Color(0xFF1552C4), onMocks, details: dMocks, glyph: Icons.track_changes_rounded, g1: const Color(0xFF2F7BEA), g2: const Color(0xFF1552C4), tag: hasPass ? const SoftTag('PREMIUM', Color(0xFF6B4A00), Color(0xFFFDE68A)) : SoftTag('${exam.free} FREE', const Color(0xFF0B5E3F), const Color(0xFFC9F5DC))),
+          _Tile('target', 'Full Mock tests', hasLevels ? 'Selection Level + Topper Level' : mocksSub, beside: lvBeside, const Color(0xFF1552C4), onMocks, details: dMocks, glyph: Icons.track_changes_rounded, g1: const Color(0xFF2F7BEA), g2: const Color(0xFF1552C4), tag: hasPass ? const SoftTag('PREMIUM', Color(0xFF6B4A00), Color(0xFFFDE68A)) : SoftTag('${exam.free} FREE', const Color(0xFF0B5E3F), const Color(0xFFC9F5DC))),
           if (exam.shows('pyq'))
             _Tile('paper', 'PYQs', 'Real exam papers', const Color(0xFF5B2BD1), onPyq, details: dPyq, glyph: Icons.description_outlined, g1: const Color(0xFF8B5CF6), g2: const Color(0xFF5B2BD1), tag: const SoftTag('FREE', Color(0xFF0B5E3F), Color(0xFFC9F5DC))),
           if (exam.shows('chapters'))
@@ -1002,7 +1004,7 @@ class _HomeTab extends StatelessWidget {
           if (exam.shows('chapterPyq'))
             _Tile('folder', 'Chapter PYQs', 'Real questions', const Color(0xFF0B7A55), onChapterPyq, details: dChapPyq, glyph: Icons.menu_book_rounded, g1: const Color(0xFF19A974), g2: const Color(0xFF0B7A55), tag: const SoftTag('FREE', Color(0xFF0B5E3F), Color(0xFFC9F5DC))),
           if (exam.hasSubjectMocks && exam.shows('subjects'))
-            _Tile('puzzle', 'Subject mocks', exam.sectNote ? 'Sectional · not new mocks' : 'Section-wise tests', const Color(0xFFC21A55), onSubjects, details: dSub, glyph: Icons.dashboard_customize_outlined, g1: const Color(0xFFF0477B), g2: const Color(0xFFC21A55), tag: hasPass ? const SoftTag('PREMIUM', Color(0xFF6B4A00), Color(0xFFFDE68A)) : SoftTag('${exam.free} FREE', const Color(0xFF0B5E3F), const Color(0xFFC9F5DC))),
+            _Tile('puzzle', 'Subject mocks', !hasLevels ? (exam.sectNote ? 'Sectional · not new mocks' : 'Section-wise tests') : (exam.sectNote ? 'Selection Level · not new mocks' : 'Selection Level + Topper Level'), beside: lvBeside, const Color(0xFFC21A55), onSubjects, details: dSub, glyph: Icons.dashboard_customize_outlined, g1: const Color(0xFFF0477B), g2: const Color(0xFFC21A55), tag: hasPass ? const SoftTag('PREMIUM', Color(0xFF6B4A00), Color(0xFFFDE68A)) : SoftTag('${exam.free} FREE', const Color(0xFF0B5E3F), const Color(0xFFC9F5DC))),
           if (exam.shows('ca'))
             _Tile('news', 'Current affairs', 'Daily · Topic-wise', const Color(0xFF4A22B3), onCa, details: dCa, glyph: Icons.emoji_events_outlined, g1: const Color(0xFF7C4DE8), g2: const Color(0xFF4A22B3), tag: const SoftTag('FREE', Color(0xFF0B5E3F), Color(0xFFC9F5DC))),
           // TSSC-CARDS-V1: extra cards from catalog.json
@@ -1165,7 +1167,8 @@ class _Tile extends StatelessWidget {
   final List<String>? details;
   final IconData glyph;
   final Color g1, g2;
-  const _Tile(this.icon, this.title, this.sub, this.accent, this.onTap, {this.tag, this.details, required this.glyph, required this.g1, required this.g2});
+  final String? beside; // small words right after the title ("Tier 1 + Tier 2")
+  const _Tile(this.icon, this.title, this.sub, this.accent, this.onTap, {this.tag, this.details, this.beside, required this.glyph, required this.g1, required this.g2});
 
   void _showDetails(BuildContext context) {
     showModalBottomSheet<void>(
@@ -1259,10 +1262,16 @@ class _Tile extends StatelessWidget {
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Row(children: [
-                            Flexible(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: baloo(18.5, color: Colors.white))),
-                            if (tag != null) ...[const SizedBox(width: 8), tag!],
-                          ]),
+                          // title, the tiers beside it, the tag: shrinks a little when the three do not fit
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Row(mainAxisSize: MainAxisSize.min, children: [
+                              Text(title, maxLines: 1, style: baloo(18.5, color: Colors.white)),
+                              if (beside != null) ...[const SizedBox(width: 7), Text(beside!, maxLines: 1, style: const TextStyle(fontSize: 13, color: Colors.white, fontWeight: FontWeight.w800))],
+                              if (tag != null) ...[const SizedBox(width: 8), tag!],
+                            ]),
+                          ),
                           // a longer line ("Sectional · not new mocks") shrinks a little to stay on one line
                           FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(sub, maxLines: 1, style: const TextStyle(fontSize: 13.5, color: Colors.white, fontWeight: FontWeight.w700))),
                         ]),
