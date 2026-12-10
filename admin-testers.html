@@ -20,7 +20,12 @@
      TSSC-TESTERS-V3 (2026-11-20): one plain list, no grouping — everyone who uses the app,
      most recently active at the top (today's testers first). Group tabs and group tags are
      gone from the view; the groups are still kept behind the scenes for the message templates.
-     Google review accounts stay out of the list (own tab only). -->
+     Google review accounts stay out of the list (own tab only).
+     TSSC-APPNUMS-V1 (2026-12-10): "App numbers" card at the top — people live on the app,
+     logins, new logins and downloads (website / Play Store / other) for today and yesterday,
+     plus total downloads till date. Counted over every app account, not only testers;
+     Google review accounts left out. Logins come from appLoginsByDay (app 2.0 update of
+     10 Dec 2026 onward); downloads from appInstallAt / appInstallSrc (same as candidates.html). -->
 <style>
   *{box-sizing:border-box;}
   body{margin:0;font-family:'Inter',sans-serif;background:#F1F5F9;color:#1E293B;}
@@ -88,6 +93,14 @@
   .box input,.box textarea,.box select{width:100%;font:inherit;font-size:14px;padding:9px 11px;border-radius:9px;border:1.5px solid #E2E8F0;background:#fff;}
   .box textarea{min-height:200px;resize:vertical;}
   .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+  .nums h4{margin:0 0 8px;font-family:'Rajdhani';font-size:18px;}
+  .nt{width:100%;min-width:0;font-size:14px;}
+  .nt th,.nt td{padding:8px 10px;text-align:center;}
+  .nt th:first-child,.nt td:first-child{text-align:left;}
+  .nt td b{font-family:'Rajdhani';font-size:22px;}
+  .nt .src{font-size:11px;color:#64748B;display:block;margin-top:2px;}
+  .tot{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}
+  .tot .stat{flex:1;min-width:130px;background:#FFF7ED;border-color:#FED7AA;}
 </style>
 </head>
 <body>
@@ -102,6 +115,7 @@
 <div class="wrap">
   <div id="gate" class="card empty">Loading…</div>
   <div id="main" class="hidden">
+    <div class="card nums" id="nums"></div>
     <div class="stats" id="stats"></div>
     <div class="card verdict" id="verdict"></div>
 
@@ -295,6 +309,7 @@ Team TrickySSC`
 let ME = null;
 let CFG = { own: [], stu: [], nb: [], set: {}, sent: {} };   // sent: email -> {inv:{ml,wa}, rem:{ml,wa}} timestamps
 let ROWS = [];
+let APPU = [];   /* TSSC-APPNUMS-V1: every app account (users with appUser), for the App numbers card */
 let FILTER = 'all';
 const SEL = new Set();
 let BULK_ON = false;
@@ -434,8 +449,9 @@ async function load() {
     if (e) { if (!byEmail[e] || ts(u.lastAppOpen) > ts(byEmail[e].u.lastAppOpen)) byEmail[e] = rec; }
     else others.push(rec);
   };
+  APPU = [];
   try {
-    (await getDocs(query(collection(db, 'users'), where('appUser', '==', true)))).forEach(d => take(d.id, d.data() || {}));
+    (await getDocs(query(collection(db, 'users'), where('appUser', '==', true)))).forEach(d => { const u = d.data() || {}; APPU.push(u); take(d.id, u); });
   } catch (e) { say('Could not read app users: ' + esc(e.message), 'err'); }
 
   const list = [...CFG.own, ...CFG.stu, ...CFG.nb];
@@ -483,7 +499,64 @@ async function load() {
 }
 
 /* ---------------------------------------------------------------- render */
+/* ---------------------------------------------- TSSC-APPNUMS-V1: App numbers
+   Live      = used the app that day (appDays, or last open / last seen that day).
+   Logins    = real sign-ins that day (OTP or Google), from appLoginsByDay.
+   New login = first day this account ever used the app.
+   Download  = Play's own install time (appInstallAt) that day, by where it came from;
+               phones without it count under "Other" on their first app day.
+   Only installs that were opened and signed in can be seen here. */
+function appNums() {
+  const today = dayIST(Date.now()), yest = dayIST(Date.now() - 86400000);
+  const U = APPU.filter(u => !isGoogleReview(u.email, u));
+  const z = () => ({ live: 0, logins: 0, loginPpl: 0, fresh: 0, freshAcc: 0, dl: { website: 0, play: 0, other: 0 } });
+  const D = { [today]: z(), [yest]: z() };
+  const tot = { website: 0, play: 0, other: 0 };
+  const srcOf = u => u.appInstallSrc === 'website' ? 'website' : u.appInstallSrc === 'play' ? 'play' : 'other';
+  U.forEach(u => {
+    const days = new Set(Array.isArray(u.appDays) ? u.appDays.map(String) : []);
+    [ts(u.lastAppOpen), ts(u.lastAppSeen), ts(u.lastAppTest)].forEach(t => { if (t) days.add(dayIST(t)); });
+    const first = [...days].sort()[0] || '';
+    const inst = ts(u.appInstallAt), src = srcOf(u);
+    const lg = u.appLoginsByDay || {};
+    tot[inst ? src : 'other']++;
+    [today, yest].forEach(d => {
+      const o = D[d];
+      if (days.has(d)) o.live++;
+      const n = Number(lg[d] || 0); if (n > 0) { o.logins += n; o.loginPpl++; }
+      if (first === d) { o.fresh++; if (ts(u.createdAt) && dayIST(ts(u.createdAt)) === d) o.freshAcc++; }
+      if (inst ? dayIST(inst) === d : first === d) o.dl[inst ? src : 'other']++;
+    });
+  });
+  return { today, yest, D, tot, total: U.length };
+}
+function renderNums() {
+  const { today, yest, D, tot, total } = appNums();
+  const t = D[today], y = D[yest];
+  const dl = o => o.dl.website + o.dl.play + o.dl.other;
+  const split = o => `<span class="src">🌐 ${o.dl.website} web · ▶ ${o.dl.play} Play Store · ${o.dl.other} other</span>`;
+  const row = (label, a, b, note) => `<tr><td><b style="font-family:Inter;font-size:13px">${label}</b>${note ? `<span class="src">${note}</span>` : ''}</td><td>${a}</td><td>${b}</td></tr>`;
+  $('nums').innerHTML = `
+    <h4>📈 App numbers <span class="note" style="font-family:Inter;font-weight:500">· all app users, India time · ${dShort(Date.now())}</span></h4>
+    <div class="tw" style="border:0"><table class="nt">
+      <thead><tr><th></th><th>Today</th><th>Yesterday</th></tr></thead>
+      <tbody>
+        ${row('People live on the app', `<b>${t.live}</b>`, `<b>${y.live}</b>`, 'opened the app that day')}
+        ${row('Logins', `<b>${t.logins}</b><span class="src">${t.loginPpl} people</span>`, `<b>${y.logins}</b><span class="src">${y.loginPpl} people</span>`, 'OTP / Google sign-ins · counted from the 10 Dec 2026 app update')}
+        ${row('New logins', `<b>${t.fresh}</b><span class="src">${t.freshAcc} brand-new accounts</span>`, `<b>${y.fresh}</b><span class="src">${y.freshAcc} brand-new accounts</span>`, 'first time on the app')}
+        ${row('Downloads', `<b>${dl(t)}</b>${split(t)}`, `<b>${dl(y)}</b>${split(y)}`, 'installed that day')}
+      </tbody>
+    </table></div>
+    <div class="tot">
+      <div class="stat"><b>${total}</b><span>Total downloads till date</span></div>
+      <div class="stat"><b>${tot.website}</b><span>🌐 from website</span></div>
+      <div class="stat"><b>${tot.play}</b><span>▶ from Play Store</span></div>
+      <div class="stat"><b>${tot.other}</b><span>Other / older app builds</span></div>
+    </div>
+    <p class="note" style="margin:8px 0 0">Downloads are counted when the app is opened and signed in to — Play Console's own install count can be a little higher. Installs from app builds before the download-source update show under “Other”.</p>`;
+}
 function summary() {
+  renderNums();
   const T = ROWS.filter(r => r.group !== 'oth' && r.group !== 'rev');
   const n = f => T.filter(f).length;
   const opened = n(r => r.status !== 'never'), act = n(r => r.status === 'today' || r.status === 'recent');

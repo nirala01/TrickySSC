@@ -105,6 +105,7 @@ class _LoginScreenState extends State<LoginScreen> {
       final token = v['token'];
       if (token is! String || token.isEmpty) throw 'Could not sign in. Please try again.';
       await FirebaseAuth.instance.signInWithCustomToken(token);
+      stampAppLogin(); // TSSC-LOGINSTAT-V1
     } on FirebaseAuthException catch (e) {
       _say('Could not sign in (${e.code}). Please try again.');
     } catch (e) {
@@ -126,6 +127,7 @@ class _LoginScreenState extends State<LoginScreen> {
       final auth = await acct.authentication;
       final cred = GoogleAuthProvider.credential(idToken: auth.idToken, accessToken: auth.accessToken);
       await FirebaseAuth.instance.signInWithCredential(cred);
+      stampAppLogin(); // TSSC-LOGINSTAT-V1
     } on FirebaseAuthException catch (e) {
       _say('Google sign-in failed (${e.code}).');
     } catch (e) {

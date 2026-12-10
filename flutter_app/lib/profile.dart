@@ -45,6 +45,22 @@ Future<void> forgetLogin() async {
 }
 
 
+/// TSSC-LOGINSTAT-V1 (2026-12-10): one real sign-in (OTP or Google, not the silent
+/// stay-logged-in restore) for the "Logins today / yesterday" numbers on admin-testers.html.
+/// appLoginsByDay.{IST date} counts the sign-ins of that day.
+Future<void> stampAppLogin() async {
+  try {
+    final u = FirebaseAuth.instance.currentUser;
+    if (u == null) return;
+    final day = DateTime.now().toUtc().add(const Duration(hours: 5, minutes: 30)).toIso8601String().substring(0, 10);
+    await FirebaseFirestore.instance.collection('users').doc(u.uid).set({
+      'appLoginAt': FieldValue.serverTimestamp(),
+      'appLogins': FieldValue.increment(1),
+      'appLoginsByDay': {day: FieldValue.increment(1)},
+    }, SetOptions(merge: true));
+  } catch (_) {}
+}
+
 class ProfileGate extends StatefulWidget {
   final User user;
   final Widget child;
