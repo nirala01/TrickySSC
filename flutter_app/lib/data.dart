@@ -52,6 +52,8 @@ class Exam {
   final String holdUntil;
   /// TSSC-MOCKYEARS-V1: the mock series by year (catalog key "mockYears"), oldest first. Empty = no year tabs.
   final List<MockYear> mockYears;
+  /// TSSC-LEVELS-V1: Selection Level / Topper Level inside a year's series (catalog key "mockLevels"). Empty = no levels.
+  final List<MockLevel> mockLevels;
   /// TSSC-OPENCAT-V1: the exam's own papers (catalog key "papers"), for a pattern this app has no built-in rule
   /// for: each paper has its own mock list, marking and clock. Empty = Tier 1 / Tier 2 as before.
   final List<PaperDef> papers;
@@ -135,6 +137,7 @@ class Exam {
       this.play = '',
       this.holdUntil = '',
       this.mockYears = const [],
+      this.mockLevels = const [],
       this.papers = const [],
       this.base = true,
       this.group = '',
@@ -202,6 +205,7 @@ class Exam {
       passName: str('passName', b?.passName ?? ''),
       play: str('play', b?.play ?? ''),
       holdUntil: str('holdUntil', b?.holdUntil ?? ''),
+      mockLevels: j['mockLevels'] is List ? [for (final x in j['mockLevels'] as List) if (x is Map && MockLevel.fromJson(x) != null) MockLevel.fromJson(x)!] : (b?.mockLevels ?? const []),
       mockYears: j['mockYears'] is List ? [for (final x in j['mockYears'] as List) if (x is Map && MockYear.fromJson(x) != null) MockYear.fromJson(x)!] : (b?.mockYears ?? const []),
       // "papers" = the course's only lists (apps from 2.0.162); "extraPapers" = lists added beside the built-in one
       // (apps from 2.0.204; older apps do not read the key, so they simply do not show these lists)
@@ -393,7 +397,68 @@ int mockYearStart(Exam e, int tier, int n) {
       found = true;
     }
   }
+  // TSSC-LEVELS-V1: Topper Level is numbered from its own Mock 1
+  final l = mockLevelAt(e, tier, n);
+  if (l != null && l.topper > best && n >= l.topper) return l.topper;
   return best;
+}
+
+/// TSSC-LEVELS-V1: the two levels of a year's series in one list. catalog.json, inside the exam:
+/// "mockLevels": [{"y": "2026", "list": "tier2", "topper": 61, "sel": 60, "top": 40, "topFree": 2, "sect": "same",
+///   "show": false, "nextTop": [{"n": 9, "on": "15 Dec"}], "nextSel": []}]
+/// y = the year tab ('' = the exam has no year tabs); list = tier1 / tier2 / paper2 / paper3 or a paper's tag;
+/// topper = first STORED mock number of Topper Level (stored 61 is shown as Topper Level Mock 1; 0 = none yet);
+/// sel / top = mocks planned in each level ("x of y live"; 0 = not shown); topFree = free Topper mocks;
+/// sect: "same" = section tests are the Selection Level full mocks split into sections (notes shown, Topper Level
+/// has no section tests), "separate" = section tests are papers of their own (no notes, both levels listed);
+/// show = show the two level tabs before the first Topper mock is live; nextSel / nextTop = the mocks coming next,
+/// n = the number shown in that level, on = the day as it should read. Older apps do not read the key.
+class MockLevel {
+  final String y, list;
+  final int topper, sel, top, topFree;
+  final bool sectSame, show;
+  final List<(int, String)> nextSel, nextTop;
+  const MockLevel(this.y, this.list, this.topper, this.sel, this.top, this.topFree, this.sectSame, this.show, this.nextSel, this.nextTop);
+  static MockLevel? fromJson(Map j) {
+    final list = '${j['list'] ?? ''}';
+    if (list.isEmpty) return null;
+    int n(String k, int d) => j[k] is num ? (j[k] as num).toInt() : d;
+    List<(int, String)> nx(String k) => [
+          if (j[k] is List)
+            for (final x in j[k] as List)
+              if (x is Map && x['n'] is num && '${x['on'] ?? ''}'.isNotEmpty) ((x['n'] as num).toInt(), '${x['on']}'),
+        ];
+    return MockLevel('${j['y'] ?? ''}', list, n('topper', 0), n('sel', 0), n('top', 0), n('topFree', 2), '${j['sect'] ?? 'same'}' != 'separate', j['show'] == true, nx('nextSel'), nx('nextTop'));
+  }
+}
+
+/// The levels entry of one list in one year (null = that list has no levels set).
+MockLevel? mockLevelDef(Exam e, int tier, String year) {
+  if (e.mockLevels.isEmpty || e.isCardTier(tier)) return null;
+  final tag = e.paper(tier)?.tag ?? tierName(tier);
+  for (final l in e.mockLevels) {
+    if (l.list == tag && l.y == year) return l;
+  }
+  return null;
+}
+
+MockLevel? mockLevelAt(Exam e, int tier, int n) => e.mockLevels.isEmpty ? null : mockLevelDef(e, tier, mockYearOf(e, MockItem(n, tier)));
+
+/// True for a Topper Level mock.
+bool isTopperAt(Exam e, int tier, int n) {
+  final l = mockLevelAt(e, tier, n);
+  return l != null && l.topper > 0 && n >= l.topper;
+}
+
+bool isTopper(Exam e, MockItem m) => isTopperAt(e, m.tier, m.n);
+
+/// "Topper " in the name of a Topper Level mock ("SSC CGL Tier 2 Topper Mock 1"); '' for every other mock.
+String levelWordAt(Exam e, int tier, int n) => isTopperAt(e, tier, n) ? 'Topper ' : '';
+
+/// The two level tabs are shown for a list once it has a Topper mock live (or the catalog says "show").
+bool hasLevelTabs(Exam e, int tier, String year, Iterable<MockItem> list) {
+  final l = mockLevelDef(e, tier, year);
+  return l != null && l.topper > 0 && (l.show || list.any((m) => m.tier == tier && m.n >= l.topper && mockYearOf(e, m) == year));
 }
 
 /// The number a mock is shown with: every year's series counts from Mock 1.
@@ -797,11 +862,13 @@ String tierName(int t) => const {2: 'tier2', 3: 'paper2', 4: 'paper3'}[t] ?? 'ti
 /// TSSC-CARDS-V1: what one test of a list is called: "Mock", or a card list's own word ("Set").
 String itemWord(Exam e, int tier) => e.paper(tier)?.item ?? 'Mock';
 /// TSSC-CARDS-V2: "Quant " for a test of a card list that has tabs, else ''.
-String cardWord(Exam e, int tier, int n) => e.isCardTier(tier) ? e.paper(tier)!.tabWord(n) : '';
+String cardWord(Exam e, int tier, int n) => e.isCardTier(tier) ? e.paper(tier)!.tabWord(n) : levelWordAt(e, tier, n); // TSSC-LEVELS-V1: "Topper "
 String tierWord(int t, [Exam? e]) => e?.paper(t)?.word ?? const {2: 'Tier 2 ', 3: 'Statistics ', 4: 'AAO '}[t] ?? '';
 
 /// Mocks 1..n of a list are free: the exam's number, and Mock 1 only for Paper II / Paper III (as on the website).
 int freeMocks(Exam e, MockItem m) {
+  final l = mockLevelAt(e, m.tier, m.n); // TSSC-LEVELS-V1: Topper Level has its own free mocks
+  if (l != null && l.topper > 0 && m.n >= l.topper) return l.topFree;
   final p = e.paper(m.tier);
   if (p != null) return p.free >= 0 ? p.free : e.free;
   return m.tier >= 3 ? 1 : e.free;

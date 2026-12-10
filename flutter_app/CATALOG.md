@@ -110,6 +110,29 @@ group on the dashboard. They never appear on the Mocks screen and are never part
 Upload a card's tests only after app 2.0.210 is the minimum version (`minVersion`): an older app does not know the
 tag and would count such a test as a Tier 1 mock.
 
+## 4b. Selection Level / Topper Level (`"mockLevels"`, app builds from 10 Dec 2026) - TSSC-LEVELS-V1
+
+Inside the course entry, one line per list and year:
+
+```json
+"mockLevels": [{"y": "2026", "list": "tier2", "topper": 61, "sel": 60, "top": 40, "topFree": 2, "sect": "same",
+                "show": false, "nextSel": [], "nextTop": [{"n": 9, "on": "15 Dec"}, {"n": 10, "on": "17 Dec"}]}]
+```
+
+| key | meaning |
+|---|---|
+| `y` | the year tab (same text as in `mockYears`) |
+| `list` | `tier1`, `tier2`, `paper2`, `paper3` or a paper's `tag` |
+| `topper` | first STORED mock number of Topper Level. Stored 61 is shown as "Topper Level Mock 1"; file names and ids keep 61 |
+| `sel`, `top` | mocks planned in each level: the list shows "8 of 40 live" (0 = not shown) |
+| `topFree` | free Topper mocks (default 2) |
+| `sect` | `same` = section tests are the Selection Level full mocks split into sections: notes are shown and Topper Level has no section tests. `separate` = section tests are papers of their own: no notes, both levels on the Subject mocks screen |
+| `show` | `true` = show the two level tabs before the first Topper mock is live. Otherwise they appear with the first Topper upload |
+| `nextSel`, `nextTop` | the mocks coming next: `n` = the number shown in that level, `on` = the day as text. Shown as "Next: Mock 9 on 15 Dec" and as dashed "Live on" cards; an entry drops off once that mock is live |
+
+Upload Topper mocks only after an app that knows `mockLevels` is the minimum version (`minVersion`): an older app
+lists them as Mock 61 onwards and offers them as section tests.
+
 ## 5. What still needs an app update
 
 A kind of screen the app does not have (a card opens a list of tests, with optional tabs and notes, or a web page): typing / skill tests, written (descriptive) answers, audio questions.

@@ -32,6 +32,7 @@ import '../profile.dart' show appVersion, forgetLogin;
 import '../ui/icons3d.dart';
 import '../ui/soft.dart';
 import '../ui/soft_list.dart';
+import '../ui/levels.dart';
 import '../ui/nav.dart';
 import '../ui/social.dart';
 import '../test/test_screen.dart';
@@ -63,6 +64,7 @@ class _AppShellState extends State<AppShell> {
   int _tier = 1;
   String _mockSub = ''; // Mocks tab: the subject picked ('' = full mocks)
   String _mockYear = ''; // Mocks tab: the year picked ('' = the newest series) TSSC-MOCKYEARS-V1
+  bool _mockTopper = false; // Mocks tab: Topper Level picked (TSSC-LEVELS-V1)
   String _name = 'Student';
   Set<String> _owned = <String>{};
   Set<String> _attempted = <String>{};
@@ -733,6 +735,8 @@ class _AppShellState extends State<AppShell> {
             tier: _tier,
             year: _mockYear,
             onYear: (y) => setState(() => _mockYear = y),
+            topper: _mockTopper,
+            onLevel: (t) => setState(() => _mockTopper = t),
             attempted: _attempted,
             isOpen: _open,
             resuming: _resuming,
@@ -942,6 +946,8 @@ class _HomeTab extends StatelessWidget {
     ];
     final split = loaded && (exam.tier2 || exam.papers.where((p) => !p.card).length > 1) && tierParts.length > 1;
     final mocksSub = !split ? exam.mocks : (exam.tier2 ? '${tc(1)} Tier 1 + ${tc(2)} Tier 2' : tierParts.take(2).join(' + '));
+    // TSSC-LEVELS-V1: once a list has its Topper Level, the Mocks band says so
+    final hasLevels = loaded && exam.mockLevels.any((l) => l.topper > 0 && (l.show || mocks.any((m) => (exam.paper(m.tier)?.tag ?? tierName(m.tier)) == l.list && m.n >= l.topper)));
     final dMocks = [
       if (split) '$live mocks in all: ${tierParts.join(' + ')}.' else '${exam.mocks}, full length, on the latest ${exam.name} pattern.',
       if (split) 'Full length, on the latest ${exam.name} pattern.',
@@ -988,7 +994,7 @@ class _HomeTab extends StatelessWidget {
     ];
     // TSSC-TABLET-V1: the six tiles, laid out 2 per row on phones and 3 per row on wide screens
     final tiles = <Widget>[
-          _Tile('target', 'Full Mock tests', mocksSub, const Color(0xFF1552C4), onMocks, details: dMocks, glyph: Icons.track_changes_rounded, g1: const Color(0xFF2F7BEA), g2: const Color(0xFF1552C4), tag: hasPass ? const SoftTag('PREMIUM', Color(0xFF6B4A00), Color(0xFFFDE68A)) : SoftTag('${exam.free} FREE', const Color(0xFF0B5E3F), const Color(0xFFC9F5DC))),
+          _Tile('target', 'Full Mock tests', hasLevels ? 'Selection Level + Topper Level' : mocksSub, const Color(0xFF1552C4), onMocks, details: dMocks, glyph: Icons.track_changes_rounded, g1: const Color(0xFF2F7BEA), g2: const Color(0xFF1552C4), tag: hasPass ? const SoftTag('PREMIUM', Color(0xFF6B4A00), Color(0xFFFDE68A)) : SoftTag('${exam.free} FREE', const Color(0xFF0B5E3F), const Color(0xFFC9F5DC))),
           if (exam.shows('pyq'))
             _Tile('paper', 'PYQs', 'Real exam papers', const Color(0xFF5B2BD1), onPyq, details: dPyq, glyph: Icons.description_outlined, g1: const Color(0xFF8B5CF6), g2: const Color(0xFF5B2BD1), tag: const SoftTag('FREE', Color(0xFF0B5E3F), Color(0xFFC9F5DC))),
           if (exam.shows('chapters'))
@@ -1005,7 +1011,7 @@ class _HomeTab extends StatelessWidget {
                 tag: c.tag.isEmpty ? null : (c.tag.toUpperCase() == 'PREMIUM' ? SoftTag(c.tag.toUpperCase(), const Color(0xFF6B4A00), const Color(0xFFFDE68A)) : SoftTag(c.tag.toUpperCase(), const Color(0xFF0B5E3F), const Color(0xFFC9F5DC)))),
     ];
     return LayoutBuilder(builder: (context, bc) {
-      final cols = bc.maxWidth >= 840 ? 3 : 2;
+      final cols = bc.maxWidth >= 840 ? 2 : 1; // TSSC-HOME-BANDS-V1
       final rows = <List<Widget>>[];
       for (var i = 0; i < tiles.length; i += cols) {
         rows.add(tiles.sublist(i, i + cols > tiles.length ? tiles.length : i + cols));
@@ -1014,7 +1020,7 @@ class _HomeTab extends StatelessWidget {
             for (var i = 0; i < r.length; i++) ...[if (i > 0) const SizedBox(width: 8), r[i]],
           ]);
       // a short screen (a phone or tablet held sideways) cannot fit everything: it scrolls
-      final scroll = bc.maxHeight < 354 + rows.length * 112;
+      final scroll = bc.maxHeight < 354 + rows.length * 66;
       final top = <Widget>[
           const UpdateStrip(),
           if (sellInApp || hasPass) // TSSC-WEBONLY-V1: no "Unlock" card while nothing is sold in the app
@@ -1029,11 +1035,11 @@ class _HomeTab extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Row(children: [
-            _Stat('Mocks live', num(live), exam, color: const Color(0xFF1552C4)),
+            _Stat('Mocks live', num(live), exam, color: const Color(0xFF1552C4), icon: Icons.assignment_outlined),
             const SizedBox(width: 8),
-            _Stat(hasPass ? 'Unlocked' : 'Free for you', num(open), exam, color: const Color(0xFF0B7A55)),
+            _Stat(hasPass ? 'Unlocked' : 'Free for you', num(open), exam, color: const Color(0xFF0B7A55), icon: Icons.card_giftcard_rounded),
             const SizedBox(width: 8),
-            _Stat('Attempted ›', num(done), exam, onTap: onDashboard, color: const Color(0xFFC21A55)),
+            _Stat('Attempted ›', num(done), exam, onTap: onDashboard, color: const Color(0xFFC21A55), icon: Icons.track_changes_rounded),
           ]),
           // TSSC-AIC-HOME-V2: the Challenge Mock card takes the place of the "Start Mock" card
           if (!hasAic) const SizedBox(height: 8),
@@ -1053,7 +1059,7 @@ class _HomeTab extends StatelessWidget {
                         Text(
                           next == null
                               ? 'See all mocks'
-                              : resumeNext ? 'Resume Mock ${mockNo(exam, next)}' : 'Start ${tierWord(next.tier, exam)}Mock ${mockNo(exam, next)}${isFreeMock(exam, next) ? ' · free' : ''}',
+                              : resumeNext ? 'Resume Mock ${mockNo(exam, next)}' : 'Start ${tierWord(next.tier, exam)}${levelWordAt(exam, next.tier, next.n)}Mock ${mockNo(exam, next)}${isFreeMock(exam, next) ? ' · free' : ''}',
                           style: baloo(19),
                         ),
                         Text(next != null && next.tier == 1 ? exam.meta : 'Full-length papers with solutions', style: TextStyle(fontSize: 14, color: fgc(softMuted), fontWeight: FontWeight.w600)),
@@ -1085,12 +1091,18 @@ class _HomeTab extends StatelessWidget {
         children: [
           ...top,
           if (scroll)
-            for (var i = 0; i < rows.length; i++) ...[if (i > 0) const SizedBox(height: 8), SizedBox(height: 150, child: row(rows[i]))]
+            for (var i = 0; i < rows.length; i++) ...[if (i > 0) const SizedBox(height: 8), SizedBox(height: 66, child: row(rows[i]))]
           else
+            // the bands share the space left: never thinner than 58, never thicker than 80
             Expanded(
-              child: Column(children: [
-                for (var i = 0; i < rows.length; i++) ...[if (i > 0) const SizedBox(height: 8), Expanded(child: row(rows[i]))],
-              ]),
+              child: LayoutBuilder(builder: (_, c) {
+                final h = ((c.maxHeight - (rows.length - 1) * 8) / (rows.isEmpty ? 1 : rows.length)).clamp(58.0, 80.0);
+                return SingleChildScrollView(
+                  child: Column(children: [
+                    for (var i = 0; i < rows.length; i++) ...[if (i > 0) const SizedBox(height: 8), SizedBox(height: h, child: row(rows[i]))],
+                  ]),
+                );
+              }),
             ),
           // TSSC-SOCIAL-V1: Telegram and YouTube under the tiles
           const SizedBox(height: 10),
@@ -1110,17 +1122,33 @@ class _Stat extends StatelessWidget {
   final Exam exam;
   final VoidCallback? onTap;
   final Color? color;
-  const _Stat(this.label, this.value, this.exam, {this.onTap, this.color});
+  final IconData? icon;
+  const _Stat(this.label, this.value, this.exam, {this.onTap, this.color, this.icon});
 
   @override
   Widget build(BuildContext context) {
     return Expanded(
       child: GestureDetector(onTap: onTap, child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 9),
         decoration: softCard(radius: 18),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(value, style: baloo(25, color: fgc(color ?? exam.c1))),
-          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13.5, color: fgc(softMuted), fontWeight: FontWeight.w700)),
+        child: Row(children: [
+          // TSSC-HOME-BANDS-V1: a small tinted icon beside each number
+          if (icon != null) ...[
+            Container(
+              width: 34,
+              height: 34,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: bgc(Color.lerp(Colors.white, color ?? exam.c1, .14)), borderRadius: BorderRadius.circular(10)),
+              child: Icon(icon, size: 20, color: fgc(color ?? exam.c1)),
+            ),
+            const SizedBox(width: 7),
+          ],
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(value, style: baloo(22, color: fgc(color ?? exam.c1))),
+              FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(label, maxLines: 1, style: TextStyle(fontSize: 12.5, color: fgc(softMuted), fontWeight: FontWeight.w700))),
+            ]),
+          ),
         ]),
       )),
     );
@@ -1187,55 +1215,69 @@ class _Tile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // TSSC-HOME-TILES-V1: colour tile, white icon in a soft box, white text
+    // TSSC-HOME-BANDS-V1 (2026-12-10): every Home card is a full-width glossy band: icon, name with its tag, one
+    // line under it, and an arrow. "View details" is the small (i) before the arrow.
     return Expanded(
       child: Material(
         color: Colors.transparent,
         child: Ink(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(22),
-            gradient: LinearGradient(colors: [g1, g2], begin: Alignment.topLeft, end: Alignment.bottomRight),
-            boxShadow: [BoxShadow(color: g2.withValues(alpha: .28), blurRadius: 14, offset: const Offset(0, 6))],
+            borderRadius: BorderRadius.circular(18),
+            gradient: LinearGradient(colors: [g1, g2], begin: Alignment.centerLeft, end: Alignment.centerRight),
+            boxShadow: [BoxShadow(color: g2.withValues(alpha: .30), blurRadius: 12, offset: const Offset(0, 5))],
           ),
           child: InkWell(
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(18),
             onTap: onTap,
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(22),
+              borderRadius: BorderRadius.circular(18),
               child: Stack(children: [
-                Positioned(
-                  right: -28,
-                  bottom: -28,
-                  child: Container(width: 100, height: 100, decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0x1FFFFFFF))),
+                // the gloss: a soft white sheen over the top half
+                const Positioned(
+                  left: 0,
+                  right: 0,
+                  top: 0,
+                  child: FractionallySizedBox(
+                    widthFactor: 1,
+                    child: SizedBox(
+                      height: 30,
+                      child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(colors: [Color(0x38FFFFFF), Color(0x00FFFFFF)], begin: Alignment.topCenter, end: Alignment.bottomCenter))),
+                    ),
+                  ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(14, 12, 12, 10),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Positioned.fill(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 6, 6, 6),
+                    child: Row(children: [
                       Container(
-                        width: 48,
-                        height: 48,
+                        width: 44,
+                        height: 44,
                         alignment: Alignment.center,
-                        decoration: BoxDecoration(color: const Color(0x3DFFFFFF), borderRadius: BorderRadius.circular(14)),
-                        child: Icon(glyph, color: Colors.white, size: 28),
+                        decoration: BoxDecoration(color: const Color(0x33FFFFFF), borderRadius: BorderRadius.circular(13), border: Border.all(color: const Color(0x4DFFFFFF))),
+                        child: Icon(glyph, color: Colors.white, size: 26),
                       ),
-                      const Spacer(),
-                      if (tag != null) tag!,
-                    ]),
-                    const Spacer(),
-                    Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: baloo(18, color: Colors.white)),
-                    // a longer line ("Sectional · not new mocks") shrinks a little to stay on one line
-                    FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(sub, maxLines: 1, style: const TextStyle(fontSize: 13.5, color: Colors.white, fontWeight: FontWeight.w700))),
-                    if (details != null)
-                      InkWell(
-                        borderRadius: BorderRadius.circular(8),
-                        onTap: () => _showDetails(context),
-                        child: const Padding(
-                          padding: EdgeInsets.fromLTRB(0, 3, 8, 2),
-                          child: Text('View details ›', style: TextStyle(fontSize: 12.5, color: Colors.white, fontWeight: FontWeight.w800)),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Row(children: [
+                            Flexible(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: baloo(18.5, color: Colors.white))),
+                            if (tag != null) ...[const SizedBox(width: 8), tag!],
+                          ]),
+                          // a longer line ("Sectional · not new mocks") shrinks a little to stay on one line
+                          FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(sub, maxLines: 1, style: const TextStyle(fontSize: 13.5, color: Colors.white, fontWeight: FontWeight.w700))),
+                        ]),
+                      ),
+                      if (details != null)
+                        IconButton(
+                          tooltip: 'View details',
+                          visualDensity: VisualDensity.compact,
+                          onPressed: () => _showDetails(context),
+                          icon: const Icon(Icons.info_outline_rounded, color: Color(0xD9FFFFFF), size: 20),
                         ),
-                      ),
-                  ]),
+                      const Icon(Icons.chevron_right_rounded, color: Colors.white, size: 26),
+                      const SizedBox(width: 2),
+                    ]),
+                  ),
                 ),
               ]),
             ),
@@ -1255,6 +1297,8 @@ class _MocksTab extends StatelessWidget {
   final int tier;
   final String year; // TSSC-MOCKYEARS-V1: the year tab picked ('' = newest)
   final void Function(String) onYear;
+  final bool topper; // TSSC-LEVELS-V1: Topper Level picked (used only where the list has the two level tabs)
+  final void Function(bool) onLevel;
   final Set<String> attempted;
   final bool Function(MockItem) isOpen;
   final bool Function(MockItem) resuming;
@@ -1283,6 +1327,8 @@ class _MocksTab extends StatelessWidget {
     required this.tier,
     required this.year,
     required this.onYear,
+    this.topper = false,
+    required this.onLevel,
     required this.attempted,
     required this.isOpen,
     required this.resuming,
@@ -1310,7 +1356,15 @@ class _MocksTab extends StatelessWidget {
     // TSSC-MOCKYEARS-V1: one year's series at a time (no "All years"); the newest opens first
     final years = mockYearsIn(exam, tierList);
     final yr = mockYearPick(years, year);
-    final list = yr.isEmpty ? tierList : tierList.where((m) => mockYearOf(exam, m) == yr).toList();
+    final yearList = yr.isEmpty ? tierList : tierList.where((m) => mockYearOf(exam, m) == yr).toList();
+    // TSSC-LEVELS-V1: Selection Level | Topper Level inside the year, once the list has a Topper mock
+    const noLevels = MockLevel('', '', 0, 0, 0, 0, true, false, [], []);
+    final lv = (only > 0 ? null : mockLevelDef(exam, tier, yr)) ?? noLevels;
+    final lvTabs = only == 0 && hasLevelTabs(exam, tier, yr, tierList);
+    final top = lvTabs && topper;
+    final list = lvTabs ? yearList.where((m) => (m.n >= lv.topper) == top).toList() : yearList;
+    final lvTotal = top ? lv.top : lv.sel;
+    final lvNext = [for (final x in top ? lv.nextTop : lv.nextSel) if (x.$1 > list.length) x];
     final open = list.where(isOpen).length;
     final rows = <Widget>[];
     var offered = hasPass;
@@ -1331,6 +1385,10 @@ class _MocksTab extends StatelessWidget {
         ));
       }
       rows.add(_MockRow(exam: exam, m: m, open: isOpen(m), free: isFreeMock(exam, m), premium: hasPass && !isFreeMock(exam, m), done: isAttempted(attempted, exam, m), resume: resuming(m), last: last[mockBase(exam, m)], onStart: onStart, onRetake: onRetake, bar: rowBar(ri++)));
+    }
+    // the mocks coming next, with the day each goes live
+    for (final x in lvNext.take(3)) {
+      rows.add(SoonRow(title: '${exam.name.replaceFirst('SSC ', '')} ${tierWord(tier, exam)}${top ? 'Topper ' : ''}${itemWord(exam, tier)} ${x.$1.toString().padLeft(2, '0')}', sub: 'Full mock · Hindi & English', on: x.$2));
     }
     final doneN = list.where((m) => isAttempted(attempted, exam, m)).length;
     final head = <Widget>[
@@ -1364,8 +1422,25 @@ class _MocksTab extends StatelessWidget {
       if (only == 0 && tier != 2 && top1 != null) top1!,
       // 2026-12-02: the Mocks tab lists full mocks only; subject (section) mocks open from the Home tile
       if (years.isNotEmpty) MockYearChips(exam: exam, mocks: tierList, years: years, picked: yr, onPick: onYear),
+      if (lvTabs)
+        LevelTabs(
+          topper: top,
+          selSub: lv.sectSame ? (exam.hasSubjectMocks && tier <= 2 ? 'Full + Sectional' : 'Full mocks') : '${lv.sel > 0 ? lv.sel : yearList.where((m) => m.n < lv.topper).length} full mocks',
+          topSub: lv.sectSame ? 'Full mocks only' : '${lv.top > 0 ? lv.top : yearList.where((m) => m.n >= lv.topper).length} full mocks',
+          onPick: onLevel,
+        ),
+      if (lvTotal > 0)
+        LiveStatus(
+          live: list.length,
+          total: lvTotal,
+          right: lvNext.isNotEmpty ? 'Next: ${itemWord(exam, tier)} ${lvNext.first.$1} on ${lvNext.first.$2}' : (list.length >= lvTotal ? 'All mocks are live' : ''),
+          accent: lvTabs ? (top ? topColor : selColor) : exam.c1,
+        ),
+      // the notes of a year whose section tests are the Selection Level full mocks split into sections
+      if (lvTabs && lv.sectSame && !top && exam.hasSubjectMocks && tier <= 2) const LevelNote('Same papers, two ways.', 'Attempt each Selection Level mock in full here, or section-wise under Subject mocks. They are not separate tests.'),
+      if (lvTabs && lv.sectSame && top) LevelNote('Full mocks only.', 'Topper Level mocks are not available as section tests${yr.isEmpty ? '' : ' in the $yr series'}.'),
     ];
-    if (list.isEmpty) {
+    if (rows.isEmpty) {
       return ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 14), children: [
         ...head,
         SizedBox(height: 260, child: _Placeholder(icon: Icons.hourglass_empty, title: 'Releasing soon', text: (exam.paper(tier)?.soon ?? '').isNotEmpty ? exam.paper(tier)!.soon : (only > 0 ? 'These are on the way.' : 'These mocks are on the way.'))),

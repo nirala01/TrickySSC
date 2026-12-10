@@ -10,6 +10,8 @@ class SectNote extends StatefulWidget {
   final String text;
 
   static const _same = 'Subject (section) mocks are the SAME full mocks, only split into sections. They are not separate or extra tests.';
+  /// TSSC-LEVELS-V1: the list note of a series that has Selection Level and Topper Level
+  static const listLevels = 'These are NOT new questions. Each test is one section of the same-numbered Selection Level full mock, given as a separate timed test. One pass unlocks both.';
   static const list = 'These are NOT new questions. Each test is one section of the same-numbered full mock, given as a separate timed test. One pass unlocks both.';
 
   @override

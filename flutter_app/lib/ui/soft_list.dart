@@ -556,7 +556,9 @@ class SubjectTiles extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: (_, bc) {
         final n = items.length;
-        final w = n <= 4 ? (bc.maxWidth - (n - 1) * 8) / (n < 1 ? 1 : n) : (bc.maxWidth - 3 * 8) / 4.35;
+        // TSSC-LEVELS-V1: up to six subjects sit on one line, no sideways scroll
+        final gap = n > 4 ? 6.0 : 8.0;
+        final w = n <= 6 ? (bc.maxWidth - (n - 1) * gap) / (n < 1 ? 1 : n) : (bc.maxWidth - 3 * 8) / 4.35;
         return SizedBox(
           height: 90,
           child: ListView(scrollDirection: Axis.horizontal, clipBehavior: Clip.none, padding: const EdgeInsets.only(bottom: 12), children: [
@@ -566,7 +568,7 @@ class SubjectTiles extends StatelessWidget {
                 final on = it.$1 == selected;
                 final lk = _look[it.$1] ?? _more[i % _more.length];
                 return Padding(
-                  padding: EdgeInsets.only(right: i == n - 1 ? 0 : 8),
+                  padding: EdgeInsets.only(right: i == n - 1 ? 0 : gap),
                   child: Material(
                     color: Colors.transparent,
                     child: Ink(

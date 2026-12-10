@@ -9,6 +9,7 @@ import '../test/test_screen.dart';
 import '../ui/sect_note.dart';
 import '../ui/soft.dart';
 import '../ui/soft_list.dart';
+import '../ui/levels.dart';
 import 'dash/logic.dart' show shortDate, n1, marksOf, maxOf;
 import 'dash/pages.dart' show showDoneSheet;
 
@@ -50,15 +51,19 @@ class MockYearChips extends StatelessWidget {
   const MockYearChips({super.key, required this.exam, required this.mocks, required this.years, required this.picked, required this.onPick});
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: SizedBox(
-          height: 46,
-          child: ListView(scrollDirection: Axis.horizontal, children: [
-            for (final y in years) SoftChip('$y (${mocks.where((m) => mockYearOf(exam, m) == y).length})', picked == y, exam.c1, () => onPick(y), icon: Icons.calendar_today_outlined),
-          ]),
-        ),
-      );
+  Widget build(BuildContext context) {
+    // TSSC-LEVELS-V1: the year is a band with a "Change year" list; each year says what is live in it
+    String line(String y) {
+      final inYear = mocks.where((m) => mockYearOf(exam, m) == y).toList();
+      if (inYear.isEmpty) return '';
+      final lv = mockLevelDef(exam, inYear.first.tier, y);
+      if (lv == null || !hasLevelTabs(exam, inYear.first.tier, y, mocks)) return '${inYear.length} mocks live';
+      final t = inYear.where((m) => m.n >= lv.topper).length, sl = inYear.length - t;
+      return 'Selection $sl${lv.sel > 0 ? ' of ${lv.sel}' : ''} live · Topper $t${lv.top > 0 ? ' of ${lv.top}' : ''} live';
+    }
+
+    return YearBand(year: picked, years: [for (final y in years) (y, line(y))], onPick: onPick);
+  }
 }
 
 /// Subject-wise mocks: one subject section of each Tier 1 mock (website: mock-test-subject.html).
@@ -88,6 +93,7 @@ class SubjectMocksScreen extends StatefulWidget {
 class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
   late int _tier = widget.exam.tier2 && widget.tier == 2 ? 2 : 1;
   late String _year = widget.year;
+  bool _topper = false; // TSSC-LEVELS-V1: Topper Level picked (a year whose section tests are papers of their own)
   late String _subject = _subjects.any((s) => s.$1 == widget.initialSubject) ? widget.initialSubject : (_subjects.isEmpty ? '' : _subjects.first.$1); // TSSC-SM-APP-V1: no subjects, no crash
   late Set<String> _attempted = widget.attempted;
   Map<String, Map<String, dynamic>> _last = {};
@@ -119,7 +125,7 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
       });
   bool _isPaused(MockItem m) => _paused.containsKey('${mockBase(widget.exam, m)}__$_subject');
 
-  bool _open(MockItem m) => widget.hasPass || livePasses.value.contains(widget.exam.pass) || mockNo(widget.exam, m) <= widget.exam.free; // TSSC-LIVEPASS-V2
+  bool _open(MockItem m) => widget.hasPass || livePasses.value.contains(widget.exam.pass) || isFreeMock(widget.exam, m); // TSSC-LIVEPASS-V2
 
   bool _done(MockItem m) {
     final base = mockBase(widget.exam, m);
@@ -145,7 +151,7 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text('${tierWord(m.tier, exam)}Mock ${mockNo(exam, m)} · ${_label()}', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: fgc(exam.ink))),
+              Text('${tierWord(m.tier, exam)}${levelWordAt(exam, m.tier, m.n)}Mock ${mockNo(exam, m)} · ${_label()}', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: fgc(exam.ink))),
               const SizedBox(height: 12),
               Row(children: [
                 for (final l in const [('en', 'English'), ('hi', 'हिंदी')]) ...[
@@ -174,8 +180,8 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
         mockId: '${full}__$_subject',
         lang: lang,
         paid: widget.paid || hasLivePass,
-        title: '${exam.name} ${mockYearTag(exam, m)}${tierWord(m.tier, exam)}Mock ${mockNo(exam, m)} · ${_label()}',
-        loader: () => loadPaper(full, lang, subject: _subject, title: '${exam.name} ${mockYearTag(exam, m)}${tierWord(m.tier, exam)}Mock ${mockNo(exam, m)}'),
+        title: '${exam.name} ${mockYearTag(exam, m)}${tierWord(m.tier, exam)}${levelWordAt(exam, m.tier, m.n)}Mock ${mockNo(exam, m)} · ${_label()}',
+        loader: () => loadPaper(full, lang, subject: _subject, title: '${exam.name} ${mockYearTag(exam, m)}${tierWord(m.tier, exam)}${levelWordAt(exam, m.tier, m.n)}Mock ${mockNo(exam, m)}'),
       ),
     ));
     widget.onReturn();
@@ -194,13 +200,23 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
     // TSSC-MOCKYEARS-V1: one year's series at a time, the newest first
     final years = mockYearsIn(exam, tierMocks);
     final yr = mockYearPick(years, _year);
-    final mocks = yr.isEmpty ? tierMocks : tierMocks.where((m) => mockYearOf(exam, m) == yr).toList();
+    final yearMocks = yr.isEmpty ? tierMocks : tierMocks.where((m) => mockYearOf(exam, m) == yr).toList();
+    // TSSC-LEVELS-V1: section tests come from the Selection Level mocks; Topper Level joins only in a year whose
+    // section tests are papers of their own ("sect": "separate")
+    const noLevels = MockLevel('', '', 0, 0, 0, 0, true, false, [], []);
+    final lv = mockLevelDef(exam, _tier, yr) ?? noLevels;
+    final lvTabs = hasLevelTabs(exam, _tier, yr, tierMocks);
+    final top = lvTabs && !lv.sectSame && _topper;
+    final mocks = lv.topper > 0 ? yearMocks.where((m) => (m.n >= lv.topper) == top).toList() : yearMocks;
+    final lvTotal = top ? lv.top : lv.sel;
+    final lvNext = [for (final x in top ? lv.nextTop : lv.nextSel) if (x.$1 > mocks.length) x];
+    final notes = lv.sectSame; // a year with separate section papers shows no "same as the full mock" notes
     final subj = _subjects.firstWhere((s) => s.$1 == _subject);
     final mins = mocks.isEmpty ? 15 : subjectMockMinutes(_minKey, _subject);
     final done = mocks.where(_done).length;
     final list = ListView(padding: widget.embedded ? const EdgeInsets.fromLTRB(16, 8, 16, 14) : EdgeInsets.fromLTRB(12, 10, 12, 16 + MediaQuery.of(context).padding.bottom), children: [
           // TSSC-SECTNOTE-V2: first thing on the list, blinking
-          const SectNote(text: SectNote.list, margin: EdgeInsets.only(bottom: 12)),
+          if (notes) SectNote(text: lvTabs ? SectNote.listLevels : SectNote.list, margin: const EdgeInsets.only(bottom: 12)),
           SoftSummary(
             icon: 'puzzle',
             title: '${subj.$2} · $done of ${mocks.length} done',
@@ -226,12 +242,6 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
             ),
             const SizedBox(height: 12),
           ],
-          SubjectTiles(
-            items: [if (widget.embedded) ('', 'Full Mock'), for (final s in _subjects) (s.$1, s.$2)],
-            selected: _subject,
-            accent: exam.c1,
-            onTap: (k) => k.isEmpty ? widget.onFull?.call() : setState(() => _subject = k),
-          ),
           if (years.isNotEmpty)
             MockYearChips(
               exam: exam,
@@ -243,9 +253,32 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
                 widget.onYear?.call(y);
               },
             ),
-          if (mocks.isNotEmpty) const SectMini(), // TSSC-SECTNOTE-V3: short reminder right above the cards
+          if (lvTabs)
+            LevelTabs(
+              topper: top,
+              selSub: lv.sectSame ? '${lv.sel > 0 ? lv.sel : mocks.length} mocks, section-wise' : 'Section tests',
+              topSub: lv.sectSame ? 'Full mocks only' : 'Section tests',
+              topLocked: lv.sectSame,
+              onPick: (t) => setState(() => _topper = t),
+              onLocked: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Topper Level mocks are full papers only. Section tests come from the Selection Level mocks.'))),
+            ),
+          SubjectTiles(
+            items: [if (widget.embedded) ('', 'Full Mock'), for (final s in _subjects) (s.$1, s.$2)],
+            selected: _subject,
+            accent: exam.c1,
+            onTap: (k) => k.isEmpty ? widget.onFull?.call() : setState(() => _subject = k),
+          ),
+          if (lvTotal > 0)
+            LiveStatus(
+              live: mocks.length,
+              total: lvTotal,
+              right: lvNext.isNotEmpty ? 'Next: ${subj.$2} ${lvNext.first.$1} on ${lvNext.first.$2}' : (mocks.length >= lvTotal ? 'All section tests are live' : ''),
+              accent: lvTabs ? (top ? topColor : selColor) : exam.c1,
+            ),
+          if (mocks.isNotEmpty && notes) const SectMini(), // TSSC-SECTNOTE-V3: short reminder right above the cards
           if (mocks.isEmpty) const Padding(padding: EdgeInsets.all(30), child: Center(child: Text('Mocks are loading or not released yet.'))),
-          for (var i = 0; i < mocks.length; i++) _row(mocks[i], i),
+          for (var i = 0; i < mocks.length; i++) _row(mocks[i], i, lvTabs, notes),
+          for (final x in lvNext.take(3)) SoonRow(title: '${tierWord(_tier, exam)}${top ? 'Topper ' : ''}Mock ${x.$1.toString().padLeft(2, '0')} · ${subj.$2}', sub: 'Section test · $mins min', on: x.$2),
         ]);
     if (widget.embedded) return list;
     return examTheme(
@@ -261,18 +294,18 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
 
   String get _minKey => _tier == 2 ? '${widget.exam.id}_tier2_' : '${widget.exam.id}_';
 
-  Widget _row(MockItem m, int i) {
+  Widget _row(MockItem m, int i, bool levels, bool notes) {
     final exam = widget.exam;
-    final open = _open(m), done = _done(m), free = mockNo(exam, m) <= exam.free;
+    final open = _open(m), done = _done(m), free = isFreeMock(exam, m);
     final a = _last['${mockBase(exam, m)}__$_subject'];
     final state = !open ? RowState.locked : (_isPaused(m) ? RowState.progress : (done ? RowState.done : RowState.todo));
     final mins = subjectMockMinutes(_minKey, _subject);
     final langs = [if (m.en) 'EN', if (m.hi) 'हिंदी'].join(', ');
-    final title = '${tierWord(m.tier, exam)}Mock ${mockNo(exam, m).toString().padLeft(2, '0')} · ${_label()}';
+    final title = '${tierWord(m.tier, exam)}${levelWordAt(exam, m.tier, m.n)}Mock ${mockNo(exam, m).toString().padLeft(2, '0')} · ${_label()}';
     return TestRow(
       tags: [if (free) const SoftTag.free() else const SoftTag.premium()],
       title: title,
-      sub: 'From full Mock ${mockNo(exam, m)}${langs.isNotEmpty ? ' · $langs' : ''}',
+      sub: '${!notes ? 'Section test' : (levels ? 'From Selection Level Mock ${mockNo(exam, m)}' : 'From full Mock ${mockNo(exam, m)}')}${langs.isNotEmpty ? ' · $langs' : ''}',
       meta: [
         if (state == RowState.done && a != null) (Icons.calendar_today_outlined, shortDate(attemptMs(a))) else (Icons.help_outline_rounded, 'Sectional'),
         (Icons.schedule_rounded, '$mins min'),
