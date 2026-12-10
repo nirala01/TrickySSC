@@ -45,6 +45,9 @@ class Exam {
   final Map<String, int> subjMin; // subject mock minutes (default 15)
   final List<String> pyqPages; // app PYQ list pages on trickyssc.com
   final bool pyqFs; // PYQ list comes from Firestore
+  /// TSSC-SECTNOTE-V4: false (catalog "sectNote": false) = this exam's section tests are papers of their own, so the
+  /// app drops every "not new mocks / same as the full mock" note for it (Home band, Subject mocks, Plans, checkout).
+  final bool sectNote;
   final List<String> chExtra; // extra chapter-test subjects: computer, finance, statistics
   final String passName; // name of the pass in My orders
   final String play; // Play product id of the pass ('' = made from the pass key)
@@ -132,6 +135,7 @@ class Exam {
       this.subjMin = const {},
       this.pyqPages = const [],
       this.pyqFs = false,
+      this.sectNote = true,
       this.chExtra = const [],
       this.passName = '',
       this.play = '',
@@ -201,6 +205,7 @@ class Exam {
       subjMin: subjMin,
       pyqPages: strs('pyqPages', b?.pyqPages ?? const []),
       pyqFs: flag('pyqFs', b?.pyqFs ?? false),
+      sectNote: flag('sectNote', b?.sectNote ?? true),
       chExtra: strs('chExtra', b?.chExtra ?? const []),
       passName: str('passName', b?.passName ?? ''),
       play: str('play', b?.play ?? ''),

@@ -705,7 +705,7 @@ class Billing with WidgetsBindingObserver {
               child: Text(q.validity, style: TextStyle(fontSize: 13, color: fgc(const Color(0xFF92400E)), fontWeight: FontWeight.w700, height: 1.35)),
             ),
             // TSSC-SECTNOTE-V2
-            if (exams.any((e) => e.hasSubjectMocks)) const SectNote(margin: EdgeInsets.only(top: 10)),
+            if (exams.any((e) => e.hasSubjectMocks && e.sectNote)) const SectNote(margin: EdgeInsets.only(top: 10)),
             const SizedBox(height: 12),
             FilledButton(
               onPressed: () {
@@ -877,7 +877,7 @@ class Billing with WidgetsBindingObserver {
               Text('Unlock ${exam.name} mocks', style: baloo(21)),
               Text('One payment · valid 1 year · Hindi & English · works on the website too', style: TextStyle(fontSize: 13.5, color: fgc(softMuted), fontWeight: FontWeight.w600)),
               // TSSC-SECTNOTE-V2: top of the sheet, blinking
-              if (exam.hasSubjectMocks) const SectNote(margin: EdgeInsets.only(top: 10)),
+              if (exam.hasSubjectMocks && exam.sectNote) const SectNote(margin: EdgeInsets.only(top: 10)),
               if (exam.held)
                 Container(
                   margin: const EdgeInsets.only(top: 10),

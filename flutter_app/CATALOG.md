@@ -17,6 +17,7 @@ so older app versions do not show it half-working.
 | `pyqPages` | PYQ list pages on trickyssc.com (`[]` = none) |
 | `subjects` | subject mocks offered (`[]` = none) |
 | `group` | courses with the same group sit behind one card (`"defence"`) |
+| `sectNote` | `false` = drop every "not new mocks / same as the full mock" note for this exam (Home band, Subject mocks, Plans, checkout); app 2.0.229+ |
 | `hide` | Home cards the course does not have: `pyq`, `chapters`, `chapterPyq`, `subjects`, `ca` |
 | `papers` | the course's own papers, see below |
 

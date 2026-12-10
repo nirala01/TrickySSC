@@ -979,7 +979,7 @@ class _HomeTab extends StatelessWidget {
       'Free for everyone.',
     ];
     final dSub = [
-      'These are not new mocks: each one is a section of a full mock.',
+      if (exam.sectNote) 'These are not new mocks: each one is a section of a full mock.',
       'One section of a full mock on its own shorter timer.',
       if (subj.isNotEmpty) 'Sections: $subj.',
       'Good for daily practice when you do not have time for a full mock.',
@@ -1002,7 +1002,7 @@ class _HomeTab extends StatelessWidget {
           if (exam.shows('chapterPyq'))
             _Tile('folder', 'Chapter PYQs', 'Real questions', const Color(0xFF0B7A55), onChapterPyq, details: dChapPyq, glyph: Icons.menu_book_rounded, g1: const Color(0xFF19A974), g2: const Color(0xFF0B7A55), tag: const SoftTag('FREE', Color(0xFF0B5E3F), Color(0xFFC9F5DC))),
           if (exam.hasSubjectMocks && exam.shows('subjects'))
-            _Tile('puzzle', 'Subject mocks', 'Sectional · not new mocks', const Color(0xFFC21A55), onSubjects, details: dSub, glyph: Icons.dashboard_customize_outlined, g1: const Color(0xFFF0477B), g2: const Color(0xFFC21A55), tag: hasPass ? const SoftTag('PREMIUM', Color(0xFF6B4A00), Color(0xFFFDE68A)) : SoftTag('${exam.free} FREE', const Color(0xFF0B5E3F), const Color(0xFFC9F5DC))),
+            _Tile('puzzle', 'Subject mocks', exam.sectNote ? 'Sectional · not new mocks' : 'Section-wise tests', const Color(0xFFC21A55), onSubjects, details: dSub, glyph: Icons.dashboard_customize_outlined, g1: const Color(0xFFF0477B), g2: const Color(0xFFC21A55), tag: hasPass ? const SoftTag('PREMIUM', Color(0xFF6B4A00), Color(0xFFFDE68A)) : SoftTag('${exam.free} FREE', const Color(0xFF0B5E3F), const Color(0xFFC9F5DC))),
           if (exam.shows('ca'))
             _Tile('news', 'Current affairs', 'Daily · Topic-wise', const Color(0xFF4A22B3), onCa, details: dCa, glyph: Icons.emoji_events_outlined, g1: const Color(0xFF7C4DE8), g2: const Color(0xFF4A22B3), tag: const SoftTag('FREE', Color(0xFF0B5E3F), Color(0xFFC9F5DC))),
           // TSSC-CARDS-V1: extra cards from catalog.json
@@ -1437,7 +1437,7 @@ class _MocksTab extends StatelessWidget {
           accent: lvTabs ? (top ? topColor : selColor) : exam.c1,
         ),
       // the notes of a year whose section tests are the Selection Level full mocks split into sections
-      if (lvTabs && lv.sectSame && !top && exam.hasSubjectMocks && tier <= 2) const LevelNote('Same papers, two ways.', 'Attempt each Selection Level mock in full here, or section-wise under Subject mocks. They are not separate tests.'),
+      if (lvTabs && lv.sectSame && exam.sectNote && !top && exam.hasSubjectMocks && tier <= 2) const LevelNote('Same papers, two ways.', 'Attempt each Selection Level mock in full here, or section-wise under Subject mocks. They are not separate tests.'),
       if (lvTabs && lv.sectSame && top) LevelNote('Full mocks only.', 'Topper Level mocks are not available as section tests${yr.isEmpty ? '' : ' in the $yr series'}.'),
     ];
     if (rows.isEmpty) {

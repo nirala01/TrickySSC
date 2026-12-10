@@ -112,7 +112,7 @@ class _PlansTabState extends State<PlansTab> {
           Text('One payment · valid 1 year · Hindi & English · same login on the app and trickyssc.com',
               style: TextStyle(fontSize: 13.5, color: fgc(softMuted), fontWeight: FontWeight.w600, height: 1.35)),
           // TSSC-SECTNOTE-V2: say it before any pass is bought, blinking
-          if (!_all) const SectNote(margin: EdgeInsets.only(top: 12)),
+          if (!_all && exam.sectNote) const SectNote(margin: EdgeInsets.only(top: 12)),
           const SizedBox(height: 14),
           if (mine.isNotEmpty) _yours(mine),
           if (mine.isNotEmpty && !_all) ...[
