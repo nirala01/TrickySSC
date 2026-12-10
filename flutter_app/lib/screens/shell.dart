@@ -949,7 +949,9 @@ class _HomeTab extends StatelessWidget {
     // TSSC-LEVELS-V1: once a list has its Topper Level, the Mocks band says so
     final hasLevels = loaded && exam.mockLevels.any((l) => l.topper > 0 && (l.show || mocks.any((m) => (exam.paper(m.tier)?.tag ?? tierName(m.tier)) == l.list && m.n >= l.topper)));
     // TSSC-LEVELS-V2: with the levels on, the two mock bands name the tiers beside the title (no counts)
-    final lvBeside = hasLevels && exam.tier2 ? '${exam.tier1Name} + Tier 2' : null;
+    final lvBesideSub = hasLevels && exam.tier2 ? '${exam.tier1Name} + Tier 2' : null; // section tests: Tier 1 / Tier 2 only
+    // full mocks: also CBT 1 + CBT 2 (a course with a list added beside its first one)
+    final lvBeside = !hasLevels ? null : (exam.tier2 ? lvBesideSub : (exam.base && exam.hasTabPapers ? [exam.tier1Name, for (final p in exam.papers) if (!p.card) p.name].join(' + ') : null));
     final dMocks = [
       if (split) '$live mocks in all: ${tierParts.join(' + ')}.' else '${exam.mocks}, full length, on the latest ${exam.name} pattern.',
       if (split) 'Full length, on the latest ${exam.name} pattern.',
@@ -1004,7 +1006,7 @@ class _HomeTab extends StatelessWidget {
           if (exam.shows('chapterPyq'))
             _Tile('folder', 'Chapter PYQs', 'Real questions', const Color(0xFF0B7A55), onChapterPyq, details: dChapPyq, glyph: Icons.menu_book_rounded, g1: const Color(0xFF19A974), g2: const Color(0xFF0B7A55), tag: const SoftTag('FREE', Color(0xFF0B5E3F), Color(0xFFC9F5DC))),
           if (exam.hasSubjectMocks && exam.shows('subjects'))
-            _Tile('puzzle', 'Subject mocks', !hasLevels ? (exam.sectNote ? 'Sectional · not new mocks' : 'Section-wise tests') : (exam.sectNote ? 'Selection Level · not new mocks' : 'Selection Level + Topper Level'), beside: lvBeside, const Color(0xFFC21A55), onSubjects, details: dSub, glyph: Icons.dashboard_customize_outlined, g1: const Color(0xFFF0477B), g2: const Color(0xFFC21A55), tag: hasPass ? const SoftTag('PREMIUM', Color(0xFF6B4A00), Color(0xFFFDE68A)) : SoftTag('${exam.free} FREE', const Color(0xFF0B5E3F), const Color(0xFFC9F5DC))),
+            _Tile('puzzle', 'Subject mocks', !hasLevels ? (exam.sectNote ? 'Sectional · not new mocks' : 'Section-wise tests') : (exam.sectNote ? 'Selection Level · not new mocks' : 'Selection Level + Topper Level'), beside: lvBesideSub, const Color(0xFFC21A55), onSubjects, details: dSub, glyph: Icons.dashboard_customize_outlined, g1: const Color(0xFFF0477B), g2: const Color(0xFFC21A55), tag: hasPass ? const SoftTag('PREMIUM', Color(0xFF6B4A00), Color(0xFFFDE68A)) : SoftTag('${exam.free} FREE', const Color(0xFF0B5E3F), const Color(0xFFC9F5DC))),
           if (exam.shows('ca'))
             _Tile('news', 'Current affairs', 'Daily · Topic-wise', const Color(0xFF4A22B3), onCa, details: dCa, glyph: Icons.emoji_events_outlined, g1: const Color(0xFF7C4DE8), g2: const Color(0xFF4A22B3), tag: const SoftTag('FREE', Color(0xFF0B5E3F), Color(0xFFC9F5DC))),
           // TSSC-CARDS-V1: extra cards from catalog.json
