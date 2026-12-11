@@ -120,7 +120,8 @@ class CaTopic {
   const CaTopic(this.id, this.name);
 }
 
-const _defaultPeriod = 'Jan 2026 to Nov 2026';
+// TSSC-CA-NOMONTH: no month is fixed in the app; the real period comes from ca-topics/index.json (months). This neutral text shows only if that file cannot be read.
+const _defaultPeriod = 'Latest 12 months';
 const _defaultTopics = [
   CaTopic('ca.international', 'International'),
   CaTopic('ca.national', 'National'),
