@@ -58,6 +58,8 @@
       '.tssc-my-lv button.on span{color:#fff;}' +
       '.tssc-my-lv button.sel.on{background:linear-gradient(180deg,#D4571F,#C2410C);box-shadow:0 5px 12px rgba(194,65,12,.3);}' +
       '.tssc-my-lv button.top.on{background:linear-gradient(180deg,#7446C9,#5B21B6);box-shadow:0 5px 12px rgba(91,33,182,.3);}' +
+      '.tssc-my-new{display:inline-block;margin-left:.35rem;padding:.1rem .45rem;border-radius:999px;background:#F59E0B;color:#1E1B4B;font-style:normal;font-size:.68rem;font-weight:900;letter-spacing:.03em;vertical-align:middle;animation:tsscMyBlink 1.1s ease-in-out infinite;}' +
+      '@keyframes tsscMyBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.92)}}' +
       '.tssc-my-st{margin-top:.7rem;}' +
       '.tssc-my-st div{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;}' +
       '.tssc-my-st b{font-size:1.02rem;font-weight:800;color:#1E1B4B;}' +
@@ -148,8 +150,8 @@
       if (s.tabs) {
         var same = d.sect !== 'separate';
         h += '<div class="tssc-my-lv">' +
-          '<button type="button" class="sel' + (s.top_ ? '' : ' on') + '" data-lv="sel"><b>Selection Level</b><span>' + (same ? 'Full + Sectional' : (d.sel || s.sel.length) + ' full mocks') + '</span></button>' +
-          '<button type="button" class="top' + (s.top_ ? ' on' : '') + '" data-lv="top"><b>Topper Level</b><span>' + (same ? 'Full mocks only' : (d.top || s.top.length) + ' full mocks') + '</span></button></div>';
+          '<button type="button" class="sel' + (s.top_ ? '' : ' on') + '" data-lv="sel"><b>Selection Level</b><span>' + (same ? 'Full + Sectional (same papers)' : (d.sel || s.sel.length) + ' full mocks') + '</span></button>' +
+          '<button type="button" class="top' + (s.top_ ? ' on' : '') + '" data-lv="top"><b>Topper Level' + (d.topNew !== false ? ' <em class="tssc-my-new">&#9733; NEW</em>' : '') + '</b><span>' + (same ? 'Full mocks only' : (d.top || s.top.length) + ' full mocks') + '</span></button></div>';
       }
       var total = d ? (s.top_ ? d.top : d.sel) : 0;
       if (total > 0) {
