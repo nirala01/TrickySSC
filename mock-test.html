@@ -1880,6 +1880,10 @@ const TG_CHSL_FREE_ALL = false;   /* TSSC-CHSLPAY-V1 2026-10-05: CHSL pass ON, M
 const TG_GD_FREE_ALL   = false;   /* TSSC-GDFREE-V1 2026-11-04: Mock 1-2 free, Mock 3+ need the GD pass once TG_ENFORCE_FROM passes (every GD mock free till 7 Nov) */
 const TG_MTS_FREE_ALL  = false;   /* TSSC-MTS-MOCK-V1: Mock 1-2 free, Mock 3+ need the SSC MTS pass. Set true to open every MTS mock. */
 const TG_FREE_UP_TO  = (TG_IS_NTPC||TG_IS_SM) ? 3 : TG_IS_MTS ? (TG_MTS_FREE_ALL ? 999 : 2) : (TG_IS_GD ? (TG_GD_FREE_ALL ? 999 : 2) : (TG_IS_CHSL ? (TG_CHSL_FREE_ALL ? 999 : 2) : 4));
+/* TSSC-LEVELS-V1 (2026-12-11) — Topper Level mocks are stored after the Selection Level ones (SSC CHSL Tier 1: stored Mock 51 = Topper Level Mock 1);
+   the first two of them are free, like flutter_app/catalog.json "mockLevels" says for the app. */
+const TG_TOPPER_FROM = /^ssc-chsl_tier1_mock\d+/i.test(new URLSearchParams(location.search).get('mockId')||'') ? 51 : 0;
+function tgIsFreeN(n){ return (TG_TOPPER_FROM && n>=TG_TOPPER_FROM) ? n<TG_TOPPER_FROM+2 : n<=TG_FREE_UP_TO; }
 const TG_ENFORCE_FROM= (TG_IS_GD || TG_IS_MTS || TG_IS_NTPC || TG_IS_SM) ? null : (TG_IS_CHSL ? null : '2026-08-25T00:00:00+05:30');   // null = enforce now; TSSC-GDPAY-NOW-V1: GD pass live from 7 Nov 2026
 const TG_BUY_URL     = TG_IS_SM ? 'rrb-station-master-mock-test.html' : TG_IS_NTPC ? (TG_IS_NTPCUG ? 'rrb-ntpc-ug-mock-test.html' : 'rrb-ntpc-mock-test.html') : TG_IS_MTS ? 'ssc-mts-mock-test.html' : TG_IS_GD ? 'ssc-gd-mock-test.html' : (TG_IS_CHSL ? 'ssc-chsl-mock-test.html' : 'ssc-cgl-mock-test.html');
 
@@ -2028,9 +2032,9 @@ function tgShowLocked(mockNum){
     '<div style="text-align:center;padding:2rem;max-width:340px;">'
     +'<div style="font-size:3rem;margin-bottom:1rem;">&#128274;</div>'
     +'<div style="font-family:\'Rajdhani\',sans-serif;font-size:1.5rem;font-weight:700;'
-    +'margin-bottom:0.6rem;">Mock Test '+mockNum+' is part of Premium</div>'
+    +'margin-bottom:0.6rem;">'+((TG_TOPPER_FROM&&mockNum>=TG_TOPPER_FROM)?'Topper Level Mock '+(mockNum-TG_TOPPER_FROM+1):'Mock Test '+mockNum)+' is part of Premium</div>'
     +'<div style="font-size:0.9rem;opacity:0.9;line-height:1.65;margin-bottom:1.5rem;">'
-    +'Mock 1 to '+TG_FREE_UP_TO+' are free to attempt. Unlock the full series &mdash; '
+    +((TG_TOPPER_FROM&&mockNum>=TG_TOPPER_FROM)?'Topper Level Mock 1 and 2':'Mock 1 to '+TG_FREE_UP_TO)+' are free to attempt. Unlock the full series &mdash; '
     +(TG_IS_SM?'all 100 RRB Station Master mocks &mdash; with one payment.':TG_IS_NTPC?(TG_IS_NTPCUG?'all 60 RRB NTPC UG mocks and every subject-wise test (sections of the same mocks) &mdash; with one payment.':'all 60 RRB NTPC mocks and every subject-wise test (sections of the same mocks) &mdash; with one payment.'):TG_IS_MTS?'all 60 SSC MTS mocks and every subject-wise test (sections of the same mocks) &mdash; with one payment.':TG_IS_GD?'all 60 SSC GD mocks and every subject-wise test (sections of the same mocks) &mdash; for &#8377;49 a year.':'all Tier I and Tier II mocks &mdash; with one payment.')+'</div>'
     +'<a href="'+TG_BUY_URL+'" style="display:inline-block;background:white;color:#FF6B00;'
     +'font-family:\'Rajdhani\',sans-serif;font-weight:700;font-size:1rem;padding:0.7rem 2rem;'
@@ -2064,7 +2068,7 @@ function tgShowCheckFailed(){
 /* true = this open needs the entitlement check before the test may start */
 function tgNeedsCheck(){
   const n=tgMockNumber();
-  return !!n && n>TG_FREE_UP_TO && tgEnforcing();
+  return !!n && !tgIsFreeN(n) && tgEnforcing();
 }
 
 /* TSSC-MTS-PREPASS-V1 (2026-11-09) — SSC MTS stays fully open until the MTS pass
@@ -2093,7 +2097,7 @@ async function tgMtsPassLive(){
 /* true = let them in, false = locked screen shown, do not start the test */
 async function tgAllowed(uid){
   const n=tgMockNumber();
-  if(!n||n<=TG_FREE_UP_TO) return true;      // PYQ paper, or a free mock
+  if(!n||tgIsFreeN(n)) return true;      // PYQ paper, or a free mock
   if(!tgEnforcing()) return true;            // before the paid launch date
   if(TG_IS_MTS||TG_IS_NTPC||TG_IS_SM){      /* TSSC-MTS-PREPASS-V1 / TSSC-NTPC-MOCK-V1 / TSSC-SM-MOCK-V1: open until the pass is Live in admin-pricing */
     let ov=null; try{ ov=sessionStorage.getItem('tssc_paywall_override'); }catch(e){}

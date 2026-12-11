@@ -1670,6 +1670,10 @@ const AIC_NAME       = TG_IS_AICT1 ? 'SSC CHSL Tier 1' : 'SSC CGL Tier 2';
 const AIC_PAGE       = TG_IS_AICT1 ? 'ssc-chsl-tier-1-all-india-challenge-mock.html' : 'ssc-cgl-tier-2-all-india-challenge-mock.html';
 let AIC_CTX=null;    /* { mode:'live'|'practice', round, r, mod } once the challenge gate has let the student in */
 const TG_FREE_UP_TO  = TG_IS_AIC ? 999 : (TG_IS_CHSL ? (TG_CHSL_FREE_ALL ? 999 : 2) : (TG_IS_PAPER ? 1 : 4));
+/* TSSC-LEVELS-V1 (2026-12-11) — Topper Level mocks are stored after the Selection Level ones (SSC CGL Tier 2: stored Mock 61 = Topper Level Mock 1);
+   the first two of them are free, like flutter_app/catalog.json "mockLevels" says for the app. */
+const TG_TOPPER_FROM = TG_IS_CGLT2 ? 61 : 0;
+function tgIsFreeN(n){ return (TG_TOPPER_FROM && n>=TG_TOPPER_FROM) ? n<TG_TOPPER_FROM+2 : n<=TG_FREE_UP_TO; }
 const TG_ENFORCE_FROM= TG_IS_CHSL ? null : '2026-08-25T00:00:00+05:30';   // null = enforce now
 const TG_BUY_URL     = TG_IS_CHSL ? 'ssc-chsl-tier-2-mock-test.html' : 'ssc-cgl-mock-test.html';
 
@@ -1763,9 +1767,9 @@ function tgShowLocked(mockNum){
     '<div style="text-align:center;padding:2rem;max-width:340px;">'
     +'<div style="font-size:3rem;margin-bottom:1rem;">&#128274;</div>'
     +'<div style="font-family:\'Rajdhani\',sans-serif;font-size:1.5rem;font-weight:700;'
-    +'margin-bottom:0.6rem;">Mock Test '+mockNum+' is part of Premium</div>'
+    +'margin-bottom:0.6rem;">'+((TG_TOPPER_FROM&&mockNum>=TG_TOPPER_FROM)?'Topper Level Mock '+(mockNum-TG_TOPPER_FROM+1):'Mock Test '+mockNum)+' is part of Premium</div>'
     +'<div style="font-size:0.9rem;opacity:0.9;line-height:1.65;margin-bottom:1.5rem;">'
-    +'Mock 1 to '+TG_FREE_UP_TO+' are free to attempt. Unlock the full series &mdash; '
+    +((TG_TOPPER_FROM&&mockNum>=TG_TOPPER_FROM)?'Topper Level Mock 1 and 2':'Mock 1 to '+TG_FREE_UP_TO)+' are free to attempt. Unlock the full series &mdash; '
     +'all Tier I and Tier II mocks &mdash; with one payment.</div>'
     +'<a href="'+TG_BUY_URL+'" style="display:inline-block;background:white;color:#FF6B00;'
     +'font-family:\'Rajdhani\',sans-serif;font-weight:700;font-size:1rem;padding:0.7rem 2rem;'
@@ -1800,14 +1804,14 @@ function tgShowCheckFailed(){
 function tgNeedsCheck(){
   if(TG_IS_AIC) return true;                 /* TSSC-AIC-V1: the challenge gate always runs, no localStorage fast-start */
   const n=tgMockNumber();
-  return !!n && n>TG_FREE_UP_TO && tgEnforcing();
+  return !!n && !tgIsFreeN(n) && tgEnforcing();
 }
 
 /* true = let them in, false = locked screen shown, do not start the test */
 async function tgAllowed(uid){
   if(TG_IS_AIC) return await aicAllowed(uid);   /* TSSC-AIC-V1 */
   const n=tgMockNumber();
-  if(!n||n<=TG_FREE_UP_TO) return true;      // PYQ paper, or a free mock
+  if(!n||tgIsFreeN(n)) return true;      // PYQ paper, or a free mock
   if(!tgEnforcing()) return true;            // before the paid launch date
   if(await tgOwns(uid)) return true;
   /* A paid user on a flaky connection must never see a payment screen. */
