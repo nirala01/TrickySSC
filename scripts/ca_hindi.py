@@ -263,7 +263,7 @@ def do_notes(pool):
             for t, n in zip(out.get("topics", []), names):
                 t["name"] = n["name"]
         else:
-            keys = [k for k in ("title", "sub", "period", "about", "tip") if en.get(k)]
+            keys = [k for k in ("title", "sub", "period", "about", "tip", "compLabel") if en.get(k)]
             head = tr_json([{k: en[k] for k in keys}], 6000)[0]
             out.update(head)
             if en.get("diff"):

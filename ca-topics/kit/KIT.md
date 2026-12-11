@@ -91,6 +91,7 @@ Ashish uploads the CSVs himself with admin-chapterwise.html (leave the override 
 ### ROLL (later: add a month, drop a month)
 - Add: run MONTH for the new month.
 - Drop: remove that month's part from every section file and the month from index.json `months`. Leave the bank file and Firebase alone; the app stops asking that month by itself. Push and confirm the new heading.
+- Month labels live only in files, never in the app (no app update when the window moves). After adding or dropping a month, also update in BOTH `ssc-booster.json` and `rrb-booster.json`: `compLabel` (e.g. "Feb–Dec compilation"), the `diff` row "Period" (`old` = compilation window, `new` = booster window), `tip`, and `period` / `months` if the booster window moved. On the website, update the static "Jan 2026 to …" text, the month chips and the saved notes block (CATOPIC) of the section pages and the hub counts; their live text is read from index.json anyway.
 
 ## 7. Hindi and English (both languages, all current affairs)
 Applies to the topic-wise compilation, both Rank Boosters (SSC and Railway) and the daily current affairs.
