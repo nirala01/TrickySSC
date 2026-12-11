@@ -1128,22 +1128,24 @@ const FU_WELCOME_END =
 /* key -> { label (editor / picker), series key, page, sub, body } */
 const FU_TEMPLATES = {
   cgl: { label: '1. SSC CGL — did not pay', key: 'ssc-cgl-mocks', page: 'ssc-cgl-mock-test.html',
-    sub: '{name}, 110 SSC CGL mocks are one step away',
+    sub: '{name}, 150 SSC CGL mocks are one step away',
     body: fuSingle('SSC CGL Mock Test Series',
       'Here is what you are leaving on the table:\n' +
-      '- 110 full-length mocks: 50 Tier I + 60 Tier II, with real sectional timing\n' +
+      '- 150 full-length mocks: 50 Tier I + 100 Tier II, with real sectional timing\n' +
+      '- NEW: Tier II now comes in two levels, 60 Selection Level + 40 Topper Level (harder papers for a top rank)\n' +
       '- English and Hindi, with detailed solutions and shortcut tricks\n' +
       '- Section-wise analysis after every attempt, unlimited reattempts',
-      'If you liked the 4 free mocks, the other 106 are the same quality. CGL is won on speed, and speed only comes from timed practice.',
+      'If you liked the 4 free mocks, the rest are the same quality, and Topper Level Mock 1 and 2 are free too, so you can try the harder level first. CGL is won on speed, and speed only comes from timed practice.',
       'P.S. Preparing for CHSL, GD, MTS, NTPC or Station Master too? The All Mocks Pass opens all 6 series for Rs 99.') },
   chsl: { label: '2. SSC CHSL — did not pay', key: 'ssc-chsl-mocks', page: 'ssc-chsl-mock-test.html',
-    sub: '{name}, 90 CHSL mocks are waiting for you',
+    sub: '{name}, 120 CHSL mocks are waiting for you',
     body: fuSingle('SSC CHSL Mock Test Series',
       'What the pass gives you:\n' +
-      '- 90 full-length mocks covering Tier I and Tier II\n' +
+      '- 120 full-length mocks: 80 Tier I + 40 Tier II\n' +
+      '- NEW: Tier I now comes in two levels, 50 Selection Level + 30 Topper Level (harder papers for a top rank)\n' +
       '- English and Hindi, with detailed solutions\n' +
       '- Section-wise analysis after every attempt',
-      'You have seen the 2 free mocks. The remaining 88 are what turn a borderline score into a safe one.',
+      'You have seen the 2 free mocks, and Topper Level Mock 1 and 2 are free too. The rest are what turn a borderline score into a safe one.',
       'P.S. The All Mocks Pass opens CGL, CHSL, GD, MTS, NTPC and Station Master together for Rs 99.') },
   gd: { label: '3. SSC GD — did not pay', key: 'ssc-gd-mocks', page: 'ssc-gd-mock-test.html',
     sub: '{name}, finish unlocking your SSC GD mocks',
@@ -1186,10 +1188,11 @@ const FU_TEMPLATES = {
     sub: '{name}, 550 mocks for Rs 99',
     body: 'Hi {name},\n\n' + FU_OPEN + 'We saw you opened the All Mocks Pass but did not finish unlocking it.\n\n' +
       'One pass, everything:\n' +
-      '- SSC CGL (110), CHSL (90), GD (60), MTS (60), RRB NTPC (60) and RRB Station Master (100): 480 full-length mocks\n' +
+      '- SSC CGL (150), CHSL (120), GD (60), MTS (60), RRB NTPC (60) and RRB Station Master (100): 550 full-length mocks\n' +
+      '- NEW: Topper Level mocks in SSC CGL Tier II (40) and SSC CHSL Tier I (30), harder papers for a top rank\n' +
       '- English and Hindi, with detailed solutions\n' +
       '- One payment of Rs 99 for a full year\n\n' +
-      'That is under 24 paise a mock. The syllabus of these exams overlaps heavily, so every mock you take helps in all of them, and you never pay again for another exam.\n\n' +
+      'That is under 20 paise a mock. The syllabus of these exams overlaps heavily, so every mock you take helps in all of them, and you never pay again for another exam.\n\n' +
       'Unlock here: {link}\n\n' + FU_HELP + '\n\n' + FU_SIGN },
   upgrade: { label: '8. Upgrade — already holds a pass', key: 'all-mocks', page: 'ssc-cgl-mock-test.html?pass=all',
     sub: '{name}, upgrade to all 6 mock series for Rs {price}',
@@ -1205,6 +1208,7 @@ const FU_TEMPLATES = {
     body: 'Hi {name},\n\n' + FU_OPEN + 'You chose {course} and reached the payment step, so you already know it is the right pass for you. Only the last step is left.\n\n' +
       'What opens the moment you pay Rs {price}:\n' +
       '- Every full-length mock in the series, on the latest pattern\n' +
+      '{levels}' +
       '- English and Hindi, with detailed solutions\n' +
       '- Your score and weak areas after every attempt\n' +
       '- A full year of access with one payment. Not per test.\n\n' +
@@ -1215,6 +1219,7 @@ const FU_TEMPLATES = {
     sub: 'Welcome to TrickySSC, {name}. Your {course} is active',
     body: 'Hi {name},\n\n' +
       'Welcome to TrickySSC, and thank you for your purchase. Your {course} is now active and valid till {valid}.\n\n' +
+      '{levelsWelcome}' +
       FU_WELCOME_TIPS +
       '- Start with Mock 1 today, in exam conditions, with the timer on\n' +
       '- After every mock, go through the solutions of the questions you got wrong or skipped\n' +
@@ -1225,7 +1230,8 @@ const FU_TEMPLATES = {
     sub: 'Welcome to TrickySSC, {name}. All 6 mock series are open for you',
     body: 'Hi {name},\n\n' +
       'Welcome to TrickySSC, and thank you for your purchase. Your All Mocks Pass is now active and valid till {valid}.\n\n' +
-      'Everything is open for you: SSC CGL, CHSL, GD, MTS, RRB NTPC and RRB Station Master, 480 full-length mocks in all.\n\n' +
+      'Everything is open for you: SSC CGL, CHSL, GD, MTS, RRB NTPC and RRB Station Master, 550 full-length mocks in all.\n\n' +
+      'NEW: SSC CGL Tier II and SSC CHSL Tier I now have Topper Level mocks too, harder papers for a top rank. Do the Selection Level mocks first, then move up.\n\n' +
       FU_WELCOME_TIPS +
       '- Pick your main exam and start with Mock 1 today, with the timer on\n' +
       '- After every mock, go through the solutions of the questions you got wrong or skipped\n' +
@@ -1340,15 +1346,22 @@ function fuVars(key, rec) {
   } else {
     price = fuPriceOf(t.key);
   }
+  /* TSSC-LVMSG-V1 (2026-12-11): Selection Level / Topper Level lines for CGL and CHSL in order + welcome messages */
+  const lvPage = (key === 'order' || key === 'welcome') ? fuExamPage(rec) : '';
+  const lv = /cgl/.test(lvPage) ? { n: '150', t: 'Tier II', s: 60, p: 40 }
+           : /chsl/.test(lvPage) ? { n: '120', t: 'Tier I', s: 50, p: 30 } : null;
   return { name: fuName(rec), course: fuCourse(rec), price, link,
-           valid: rec.expiresAt ? fmt(rec.expiresAt) : '' };
+           valid: rec.expiresAt ? fmt(rec.expiresAt) : '',
+           levels: lv ? '- ' + lv.n + ' mocks in all, with the NEW Topper Level: ' + lv.t + ' has ' + lv.s + ' Selection Level + ' + lv.p + ' Topper Level mocks (harder papers for a top rank)\n' : '',
+           levelsWelcome: lv ? 'NEW in your pass: ' + lv.t + ' now has ' + lv.s + ' Selection Level + ' + lv.p + ' Topper Level mocks, ' + lv.n + ' mocks in all. Do the Selection Level mocks first, then move up to Topper Level.\n\n' : '' };
 }
 function fuFill(text, v) {
   let s = String(text || '');
   if (!v.valid) s = s.replace(/\s+and valid till \{valid\}/g, '').replace(/\s+valid till \{valid\}/g, '');
   return s.replace(/\{name\}/g, v.name).replace(/\{course\}/g, v.course)
           .replace(/\{price\}/g, v.price == null ? '___' : String(v.price))
-          .replace(/\{link\}/g, v.link).replace(/\{valid\}/g, v.valid);
+          .replace(/\{link\}/g, v.link).replace(/\{valid\}/g, v.valid)
+          .replace(/\{levels\}/g, v.levels || '').replace(/\{levelsWelcome\}/g, v.levelsWelcome || '');
 }
 
 /* Unpaid-list rows get buttons unless the student already holds the full
