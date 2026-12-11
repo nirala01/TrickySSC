@@ -423,8 +423,9 @@ class MockLevel {
   final String y, list;
   final int topper, sel, top, topFree;
   final bool sectSame, show;
+  final bool topNew; // TSSC-LEVELS-V3: blinking "NEW" star on the Topper Level tab (catalog "topNew": false hides it)
   final List<(int, String)> nextSel, nextTop;
-  const MockLevel(this.y, this.list, this.topper, this.sel, this.top, this.topFree, this.sectSame, this.show, this.nextSel, this.nextTop);
+  const MockLevel(this.y, this.list, this.topper, this.sel, this.top, this.topFree, this.sectSame, this.show, this.nextSel, this.nextTop, {this.topNew = true});
   static MockLevel? fromJson(Map j) {
     final list = '${j['list'] ?? ''}';
     if (list.isEmpty) return null;
@@ -434,7 +435,7 @@ class MockLevel {
             for (final x in j[k] as List)
               if (x is Map && x['n'] is num && '${x['on'] ?? ''}'.isNotEmpty) ((x['n'] as num).toInt(), '${x['on']}'),
         ];
-    return MockLevel('${j['y'] ?? ''}', list, n('topper', 0), n('sel', 0), n('top', 0), n('topFree', 2), '${j['sect'] ?? 'same'}' != 'separate', j['show'] == true, nx('nextSel'), nx('nextTop'));
+    return MockLevel('${j['y'] ?? ''}', list, n('topper', 0), n('sel', 0), n('top', 0), n('topFree', 2), '${j['sect'] ?? 'same'}' != 'separate', j['show'] == true, nx('nextSel'), nx('nextTop'), topNew: j['topNew'] != false);
   }
 }
 

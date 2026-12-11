@@ -1436,7 +1436,8 @@ class _MocksTab extends StatelessWidget {
       if (lvTabs)
         LevelTabs(
           topper: top,
-          selSub: lv.sectSame ? (exam.hasSubjectMocks && tier <= 2 ? 'Full + Sectional' : 'Full mocks') : '${lv.sel > 0 ? lv.sel : yearList.where((m) => m.n < lv.topper).length} full mocks',
+          topNew: lv.topNew,
+          selSub: lv.sectSame ? (exam.hasSubjectMocks && tier <= 2 ? 'Full + Sectional (same papers)' : 'Full mocks') : '${lv.sel > 0 ? lv.sel : yearList.where((m) => m.n < lv.topper).length} full mocks',
           topSub: lv.sectSame ? 'Full mocks only' : '${lv.top > 0 ? lv.top : yearList.where((m) => m.n >= lv.topper).length} full mocks',
           onPick: onLevel,
         ),

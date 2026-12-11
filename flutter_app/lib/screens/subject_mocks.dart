@@ -259,6 +259,7 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
               selSub: lv.sectSame ? '${lv.sel > 0 ? lv.sel : mocks.length} mocks, section-wise' : 'Section tests',
               topSub: lv.sectSame ? 'Full mocks only' : 'Section tests',
               topLocked: lv.sectSame,
+              topNew: lv.topNew,
               onPick: (t) => setState(() => _topper = t),
               onLocked: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Topper Level mocks are full papers only. Section tests come from the Selection Level mocks.'))),
             ),

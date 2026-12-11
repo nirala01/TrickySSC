@@ -108,11 +108,12 @@ class LevelTabs extends StatelessWidget {
   final bool topper;
   final String selSub, topSub;
   final bool topLocked;
+  final bool topNew; // blinking NEW star on the Topper tab
   final void Function(bool topper) onPick;
   final VoidCallback? onLocked;
-  const LevelTabs({super.key, required this.topper, required this.selSub, required this.topSub, required this.onPick, this.topLocked = false, this.onLocked});
+  const LevelTabs({super.key, required this.topper, required this.selSub, required this.topSub, required this.onPick, this.topLocked = false, this.topNew = false, this.onLocked});
 
-  Widget _tab(String name, String sub, bool on, Color col, bool locked, VoidCallback onTap) => Expanded(
+  Widget _tab(String name, String sub, bool on, Color col, bool locked, VoidCallback onTap, {bool isNew = false}) => Expanded(
         child: Material(
           color: Colors.transparent,
           child: Ink(
@@ -128,17 +129,29 @@ class LevelTabs extends StatelessWidget {
               onTap: onTap,
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(name, maxLines: 1, style: baloo(16.5, color: on ? Colors.white : (locked ? const Color(0xFF4B5563) : _navy)))),
-                  const SizedBox(height: 1),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                   FittedBox(
                     fit: BoxFit.scaleDown,
                     alignment: Alignment.centerLeft,
                     child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      if (locked) ...[Icon(Icons.lock_outline_rounded, size: 13, color: fgc(const Color(0xFF4B5563))), const SizedBox(width: 3)],
-                      Text(sub, maxLines: 1, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: on ? Colors.white : fgc(const Color(0xFF4B5563)))),
+                      Text(name, maxLines: 1, style: baloo(16.5, color: on ? Colors.white : (locked ? const Color(0xFF4B5563) : _navy))),
+                      if (isNew) ...[const SizedBox(width: 6), const BlinkNew()],
                     ]),
                   ),
+                  const SizedBox(height: 1),
+                  if (locked)
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [
+                        Icon(Icons.lock_outline_rounded, size: 13, color: fgc(const Color(0xFF4B5563))),
+                        const SizedBox(width: 3),
+                        Text(sub, maxLines: 1, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: fgc(const Color(0xFF4B5563)))),
+                      ]),
+                    )
+                  else
+                    // up to two lines ("Full + Sectional (same papers)")
+                    Text(sub, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, height: 1.25, fontWeight: FontWeight.w700, color: on ? Colors.white : fgc(const Color(0xFF4B5563)))),
                 ]),
               ),
             ),
@@ -149,11 +162,40 @@ class LevelTabs extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(bottom: 10),
-        child: Row(children: [
-          _tab('Selection Level', selSub, !topper, selColor, false, () => onPick(false)),
-          const SizedBox(width: 10),
-          _tab('Topper Level', topSub, topper, topColor, topLocked, () => topLocked ? onLocked?.call() : onPick(true)),
-        ]),
+        child: IntrinsicHeight(
+          child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            _tab('Selection Level', selSub, !topper, selColor, false, () => onPick(false)),
+            const SizedBox(width: 10),
+            _tab('Topper Level', topSub, topper, topColor, topLocked, () => topLocked ? onLocked?.call() : onPick(true), isNew: topNew),
+          ]),
+        ),
+      );
+}
+
+/// TSSC-LEVELS-V3: a small amber "★ NEW" that blinks.
+class BlinkNew extends StatefulWidget {
+  const BlinkNew({super.key});
+  @override
+  State<BlinkNew> createState() => _BlinkNewState();
+}
+
+class _BlinkNewState extends State<BlinkNew> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100))..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => FadeTransition(
+        opacity: Tween(begin: 1.0, end: .35).animate(_c),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+          decoration: BoxDecoration(color: const Color(0xFFF59E0B), borderRadius: BorderRadius.circular(999)),
+          child: const Text('★ NEW', style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w900, color: _navy, letterSpacing: .3)),
+        ),
       );
 }
 
