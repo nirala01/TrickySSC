@@ -120,7 +120,7 @@ class CaTopic {
   const CaTopic(this.id, this.name);
 }
 
-const _defaultPeriod = 'Jan 2026 to Oct 2026';
+const _defaultPeriod = 'Jan 2026 to Nov 2026';
 const _defaultTopics = [
   CaTopic('ca.international', 'International'),
   CaTopic('ca.national', 'National'),
@@ -422,15 +422,16 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
 // ======================================================================= Rank Booster (TSSC-BOOSTER-V1)
 //
 //   trickyssc.com/ca-topics/rrb-booster.json  (railway courses)   ssc-booster.json (SSC courses)
-//     {title, sub, period, months: ['2026-01', ...], about, tip, diff: [{k, old, new}], sections: [{id, name, ready}]}
+//     {title, sub, period, months: ['2026-01', ...], about, tip, compLabel, diff: [{k, old, new}], sections: [{id, name, ready}]}
+//   compLabel (TSSC-BOOSTER-COMP): name of the compilation it is compared with, e.g. 'Jan–Nov compilation', so the label moves with the rolling window without an app update
 //   each section is a normal topic: notes in ca-topics/<id>.json, questions with chapterId = <id> (see loadCaPool)
 
 class CaBooster {
-  final String title, sub, period, about, tip;
+  final String title, sub, period, about, tip, comp;
   final List<String> window;
   final List<(String, String, String)> diff; // row, compilation, booster
   final List<(CaTopic, bool)> sections; // topic, live
-  const CaBooster(this.title, this.sub, this.period, this.about, this.tip, this.window, this.diff, this.sections);
+  const CaBooster(this.title, this.sub, this.period, this.about, this.tip, this.window, this.diff, this.sections, {this.comp = 'Topic-wise compilation'});
 
   static CaBooster? from(Map<String, dynamic>? m, bool rail) {
     if (m == null) return null;
@@ -454,6 +455,7 @@ class CaBooster {
           if (d is Map) ('${d['k'] ?? ''}', '${d['old'] ?? ''}', '${d['new'] ?? ''}'),
       ],
       secs,
+      comp: '${m['compLabel'] ?? ''}'.trim().isEmpty ? 'Topic-wise compilation' : '${m['compLabel']}'.trim(),
     );
   }
 }
@@ -470,7 +472,7 @@ Widget _boosterDiffTable(CaBooster b) {
     children: [
       TableRow(decoration: BoxDecoration(color: bgc(const Color(0xFFFEF3C7))), children: [
         cell('', head: true),
-        cell('Jan–Oct compilation', head: true, color: const Color(0xFF475569)),
+        cell(b.comp, head: true, color: const Color(0xFF475569)),
         cell('Rank Booster', head: true, color: const Color(0xFF92400E)),
       ]),
       for (final r in b.diff)
@@ -553,7 +555,7 @@ class CaBoosterScreen extends StatelessWidget {
                 Row(children: [
                   Icon(Icons.compare_arrows, size: 20, color: fgc(const Color(0xFFB45309))),
                   const SizedBox(width: 6),
-                  Expanded(child: Text('How it differs from the Jan–Oct compilation', style: baloo(17, height: 1.2))),
+                  Expanded(child: Text('How it differs from the ${b.comp}', style: baloo(17, height: 1.2))),
                 ]),
                 if (b.about.isNotEmpty) ...[
                   const SizedBox(height: 6),
