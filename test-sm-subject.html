@@ -2377,6 +2377,8 @@ window.nextQ=()=>{const ts=sections[curTS];const lim=ts?ts.to:questions.length-1
 window.prevQ=()=>{const ts=sections[curTS];const lo=ts?ts.from:0;if(currentQ>lo){currentQ--;renderQ();}};
 window.goQ=i=>{if(!inActiveTS(i))return;currentQ=i;renderQ();};
 window.markForReview=()=>{markedForReview[currentQ]=!markedForReview[currentQ];renderQ();};
+/* TSSC-EDQ-V1: read-only view of the live test for /tssc-eduquity.js (New SSC exam screen) */
+window.__tsscEdq={get q(){return questions;},get a(){return answers;},get m(){return markedForReview;},get i(){return currentQ;},seen:i=>{try{return tsscSeen.has(questions[i]);}catch(_){return false;}},sec:()=>{const s=TU()[curTS];return s?{from:s.from,to:s.to}:{from:0,to:questions.length-1};},review:()=>!!REVIEW_ID,render:()=>renderQ()};
 
 /* TSSC-EXAMUI-V1 (2026-11-17) — exam-style controls: Save & Next, tap again to unselect,
    silent section change, status palette with counts, and Hindi view on English tests. */
@@ -2752,6 +2754,7 @@ function updateProgress(){
   const total=questions.length;
   document.getElementById('progressText').textContent=`${answered} / ${total}`;
   document.getElementById('progressFill').style.width=`${Math.round((answered/total)*100)}%`;
+  try{ if(window.__tsscEdqAfter) window.__tsscEdqAfter(); }catch(_){}   /* TSSC-EDQ-V1 */
 }
 
 function startTimer(){
@@ -4212,5 +4215,6 @@ window.doLogout=()=>{
 </script>
 
 <script src="tssc-result-pass.js" defer></script><!-- TSSC-RESULTPASS-V1 -->
+<script src="/tssc-eduquity.js"></script>   <!-- TSSC-EDQ-V1: New SSC (Eduquity) exam screen option -->
 </body>
 </html>

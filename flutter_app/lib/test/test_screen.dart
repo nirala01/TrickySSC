@@ -11,6 +11,7 @@ import '../data.dart';
 import '../revision.dart';
 import '../screens/aic_screens.dart';
 import 'engine.dart';
+import 'exam_ui.dart';
 import 'render.dart';
 import 'report.dart';
 import '../ui/soft.dart';
@@ -41,6 +42,7 @@ class _TestFlowState extends State<TestFlow> {
   bool _starting = false;
   bool _timed = true;
   bool _stale = false; // a paper paused under the old timing: it starts fresh
+  bool _edq = true; // TSSC-EDQ-V1: New SSC (Eduquity) exam screen
 
   @override
   void initState() {
@@ -54,6 +56,7 @@ class _TestFlowState extends State<TestFlow> {
       final p = widget.loader != null ? await widget.loader!() : await loadPaper(widget.mockId, widget.lang, partD: widget.partD, title: isPyqId(widget.mockId) ? widget.title : '');
       p.aic = widget.aic;
       final s = await loadProgress(widget.user.uid, widget.mockId, p.partD);
+      await ExamUi.load(); // TSSC-EDQ-V1
       // TSSC-T2TIMING-V1: a CGL Tier 2 mock paused under the old three-section timing cannot be resumed
       // on the five timed parts: the saved state is dropped and the paper starts fresh
       final stale = s != null && s.remaining.length != p.units.length;
@@ -67,6 +70,7 @@ class _TestFlowState extends State<TestFlow> {
         _paper = p;
         _saved = (s != null && !stale) ? s : null;
         _stale = stale && p.rules.aicParts;
+        _edq = ExamUi.edqFor(widget.mockId);
       });
     } catch (e) {
       if (mounted) setState(() => _error = e is String ? e : 'Could not load this test. Check your internet and try again.');
@@ -127,8 +131,30 @@ class _TestFlowState extends State<TestFlow> {
     if (!resume) await clearProgress(widget.user.uid, widget.mockId, p.partD);
     if (live && !resume) await saveProgress(widget.user.uid, widget.mockId, p.partD, pr); // the first start is on record at once
     if (!mounted) return;
+    final edq = _edq && p.chapter == null; // TSSC-EDQ-V1
+    if (edq && !resume) {
+      // like the real SSC exam: a camera prompt before the paper (nothing is turned on or recorded)
+      await showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (c) => AlertDialog(
+          icon: const Text('📷', style: TextStyle(fontSize: 40)),
+          title: const Text('Camera access', textAlign: TextAlign.center),
+          content: const Text('In the real SSC exam, the screen asks for camera access before the paper starts. This is a practice screen only. TrickySSC does not turn on or record your camera.',
+              textAlign: TextAlign.center, style: TextStyle(height: 1.45)),
+          actions: [
+            FilledButton(
+              onPressed: () => Navigator.pop(c),
+              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48), backgroundColor: const Color(0xFF2563EB)),
+              child: const Text('Continue to the test', style: TextStyle(fontWeight: FontWeight.w800)),
+            ),
+          ],
+        ),
+      );
+      if (!mounted) return;
+    }
     await Navigator.of(context).push(MaterialPageRoute(
-      builder: (_) => TestScreen(user: widget.user, exam: widget.exam, paper: p, progress: pr, lang: widget.lang, title: widget.title),
+      builder: (_) => TestScreen(user: widget.user, exam: widget.exam, paper: p, progress: pr, lang: widget.lang, title: widget.title, edq: edq),
     ));
     if (mounted && (ModalRoute.of(context)?.isCurrent ?? false)) Navigator.of(context).pop(); // not after Home: goHome already closed this screen, a second pop removed the home screen (black screen)
   }
@@ -227,6 +253,7 @@ class _TestFlowState extends State<TestFlow> {
             const SizedBox(width: 8),
             fact('${p.rules.def == null ? (p.questions.length * p.rules.pos).round() : [for (var i = 0; i < p.questions.length; i++) p.rules.posOf(p.questions[i], i)].fold<double>(0, (x, y) => x + y).round()}', 'Marks'),
           ]),
+          if (p.chapter == null) ...[const SizedBox(height: 12), _screenPick()], // TSSC-EDQ-V1
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(14),
@@ -319,6 +346,54 @@ class _TestFlowState extends State<TestFlow> {
       ),
     ]);
   }
+
+  // TSSC-EDQ-V1: choose the exam screen (remembered for every test)
+  Widget _screenPick() {
+    const blue = Color(0xFF2563EB);
+    Widget opt(bool v, String t, String d) {
+      final on = _edq == v;
+      return Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Material(
+          color: bgc(on ? const Color(0xFFEFF6FF) : Colors.white),
+          borderRadius: BorderRadius.circular(12),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: () {
+              setState(() => _edq = v);
+              ExamUi.set(v);
+            },
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(10, 10, 12, 10),
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), border: Border.all(color: lnc(on ? blue : const Color(0xFFE2E8F0)), width: 1.5)),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Icon(on ? Icons.radio_button_checked : Icons.radio_button_off, color: fgc(on ? blue : const Color(0xFF94A3B8)), size: 22),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(t, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800)),
+                    const SizedBox(height: 2),
+                    Text(d, style: TextStyle(fontSize: 12.5, height: 1.4, color: fgc(const Color(0xFF64748B)))),
+                  ]),
+                ),
+              ]),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+      decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(14)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Text('🖥️ Choose your exam screen', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+        opt(true, 'New SSC exam screen (Eduquity)',
+            'Same as the real SSC exam: Save & Next and Mark for Review above the options, question palette from the left, Zoom, answered count at the top, select by tapping the circle, no Pause.'),
+        opt(false, 'Classic TrickySSC screen', 'The usual TrickySSC layout with Pause and tap-anywhere options.'),
+      ]),
+    );
+  }
 }
 
 // ======================================================================== test
@@ -330,7 +405,8 @@ class TestScreen extends StatefulWidget {
   final Progress progress;
   final String lang;
   final String title;
-  const TestScreen({super.key, required this.user, required this.exam, required this.paper, required this.progress, required this.lang, required this.title});
+  final bool edq; // TSSC-EDQ-V1: New SSC (Eduquity) exam screen
+  const TestScreen({super.key, required this.user, required this.exam, required this.paper, required this.progress, required this.lang, required this.title, this.edq = false});
 
   @override
   State<TestScreen> createState() => _TestScreenState();
@@ -353,6 +429,8 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
   final _optKeys = <String, GlobalKey>{};
   double _fit = 1;
   String _fitFor = '';
+  double _zoom = ExamUi.zoom; // TSSC-EDQ-V1
+  bool _radioHinted = false;
 
   Paper get p => widget.paper;
   Unit get unit => p.units[pr.unit];
@@ -440,6 +518,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
   // right or wrong (correct option green) with the solution, and locks that question. Timed tests are untouched.
   bool get _practice => pr.untimed && p.chapter != null;
   bool get _locked => _practice && pr.seen.contains(pr.current);
+  bool get _edq => widget.edq && !_practice; // TSSC-EDQ-V1
   static const _okC = Color(0xFF16A34A), _badC = Color(0xFFDC2626);
 
   /// right / wrong / skip for a question whose solution was opened
@@ -595,7 +674,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
     // TSSC-EXAMUI-V1: tapping the selected option again clears the answer
     setState(() {
       if (pr.answers[pr.current] == k) {
-        pr.answers.remove(pr.current);
+        if (!_edq) pr.answers.remove(pr.current); // TSSC-EDQ-V1: on the exam screen only Clear Response removes it
       } else {
         pr.answers[pr.current] = k;
       }
@@ -627,6 +706,43 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
     });
     if (pr.marked.contains(pr.current)) _next();
     _persist();
+  }
+
+  // TSSC-EDQ-V1: SSC rules — Save & Next saves and takes the review mark off; Mark for Review & Next marks and moves on
+  void _saveNext() {
+    setState(() => pr.marked.remove(pr.current));
+    _persist();
+    if (pr.current < unit.to) {
+      _go(pr.current + 1);
+    } else {
+      _notice('Last question of this $_unitWord. Use the Question Palette or Submit.');
+    }
+  }
+
+  void _markReviewNext() {
+    setState(() => pr.marked.add(pr.current));
+    _persist();
+    if (pr.current < unit.to) {
+      _go(pr.current + 1);
+    } else {
+      _notice('Marked. This is the last question of this $_unitWord.');
+    }
+  }
+
+  void _setZoom(int d) {
+    const steps = [0.85, 1.0, 1.15, 1.3, 1.5];
+    var k = steps.indexOf(_zoom);
+    if (k < 0) k = 1;
+    k = (k + d).clamp(0, steps.length - 1).toInt();
+    setState(() => _zoom = steps[k]);
+    ExamUi.setZoom(_zoom);
+    _notice('Zoom ${(_zoom * 100).round()}%');
+  }
+
+  void _radioHint() {
+    if (_radioHinted) return;
+    _radioHinted = true;
+    _notice('Tap the circle to choose an option');
   }
 
   void _togglePause() {
@@ -825,6 +941,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
   static const _notAnswered = Color(0xFFFEF9C3); // TSSC-EXAMUI-V1: visited but not answered = yellow
   static const _notAnsweredEdge = Color(0xFFEAB308);
   static const _markedC = Color(0xFF7C3AED);
+  static const _naRed = Color(0xFFEF4444); // TSSC-EDQ-V1: Not Answered on the SSC screen
 
   Color _stateColor(int i) {
     if (_practice && pr.seen.contains(i)) {
@@ -834,17 +951,12 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
     final a = pr.answers[i] != null, m = pr.marked.contains(i);
     if (m) return _markedC;
     if (a) return _answered;
-    if (pr.visited.contains(i)) return _notAnswered;
+    if (pr.visited.contains(i)) return _edq ? _naRed : _notAnswered;
     return const Color(0xFFE2E8F0);
   }
 
   void _openPalette() {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: bgc(Colors.white),
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-      builder: (c) => StatefulBuilder(builder: (c, set) {
+    Widget sheet(BuildContext c) => StatefulBuilder(builder: (c, set) {
         final secs = p.sections.where((s) => s.from >= unit.from && s.to <= unit.to).toList();
         int count(bool Function(int) f) => [for (var i = unit.from; i <= unit.to; i++) if (f(i)) i].length;
         // TSSC-EXAMUI-V1: five statuses, each with a live count
@@ -887,7 +999,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                 else
                 Wrap(spacing: 12, runSpacing: 6, children: [
                   legend(_answered, 'Answered', count((i) => pr.answers[i] != null && !pr.marked.contains(i))),
-                  legend(_notAnswered, 'Not Answered', count((i) => pr.answers[i] == null && pr.visited.contains(i) && !pr.marked.contains(i)), edge: _notAnsweredEdge),
+                  legend(_edq ? _naRed : _notAnswered, 'Not Answered', count((i) => pr.answers[i] == null && pr.visited.contains(i) && !pr.marked.contains(i)), edge: _edq ? null : _notAnsweredEdge),
                   legend(const Color(0xFFE2E8F0), 'Not Visited', count((i) => pr.answers[i] == null && !pr.visited.contains(i) && !pr.marked.contains(i))),
                   legend(_markedC, 'Marked for Review', count((i) => pr.marked.contains(i) && pr.answers[i] == null)),
                   legend(_markedC, 'Answered & Marked', count((i) => pr.marked.contains(i) && pr.answers[i] != null), dot: true),
@@ -954,8 +1066,42 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
             ),
           ),
         );
-      }),
-    );
+      });
+    if (_edq) {
+      // TSSC-EDQ-V1: the SSC screen has the question palette on the left
+      showGeneralDialog<void>(
+        context: context,
+        barrierDismissible: true,
+        barrierLabel: 'Close',
+        barrierColor: Colors.black54,
+        transitionDuration: const Duration(milliseconds: 220),
+        pageBuilder: (c, a1, a2) => Align(
+          alignment: Alignment.centerLeft,
+          child: Material(
+            color: bgc(Colors.white),
+            clipBehavior: Clip.antiAlias,
+            borderRadius: const BorderRadius.horizontal(right: Radius.circular(20)),
+            child: SizedBox(
+              width: (MediaQuery.sizeOf(c).width * .88).clamp(0.0, 380.0),
+              height: double.infinity,
+              child: SafeArea(right: false, child: Align(alignment: Alignment.topCenter, child: sheet(c))),
+            ),
+          ),
+        ),
+        transitionBuilder: (c, a, a2, child) => SlideTransition(
+          position: Tween(begin: const Offset(-1, 0), end: Offset.zero).animate(CurvedAnimation(parent: a, curve: Curves.easeOutCubic)),
+          child: child,
+        ),
+      );
+    } else {
+      showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: bgc(Colors.white),
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+        builder: sheet,
+      );
+    }
   }
 
   String _clock(int s) => '${(s ~/ 60).toString().padLeft(2, '0')}:${(s % 60).toString().padLeft(2, '0')}';
@@ -1024,7 +1170,11 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                 ]),
               ),
               const SizedBox(width: 6),
-              if (!_live) ...[
+              if (_edq) ...[
+                // TSSC-EDQ-V1: answered count at the top, no Pause (as in the SSC exam)
+                Tooltip(message: 'Answered', child: _pill('✓ ${pr.answers.length}/${p.questions.length}', const Color(0xFF166534), const Color(0xFFDCFCE7))),
+                const SizedBox(width: 6),
+              ] else if (!_live) ...[
                 _sbtn(_paused ? Icons.play_arrow_rounded : Icons.pause_rounded, _togglePause, _paused ? 'Resume' : 'Pause'),
                 const SizedBox(width: 6),
               ],
@@ -1107,6 +1257,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                             Rich(questionHtml(shown.text), size: 16.5, weight: FontWeight.w600),
                             if (shown.imageUrl.isNotEmpty) Figure(shown.imageUrl),
                             const SizedBox(height: 12),
+                            if (_edq) ...[_edqBar(), const SizedBox(height: 10)], // TSSC-EDQ-V1
                             if (_imageOnly(shown))
                               _optionGrid(shown)
                             else
@@ -1114,7 +1265,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                             if (_showEn && !_hiTest && _en?[q.qNumOr(pr.current + 1)] != null) _hindiPanel(),
                             if (_practice) ..._practiceBlock(),
                             Row(children: [
-                              if (pr.answers[pr.current] != null && !_locked)
+                              if (!_edq && pr.answers[pr.current] != null && !_locked)
                                 TextButton.icon(
                                   onPressed: _clear,
                                   style: TextButton.styleFrom(foregroundColor: fgc(softMuted), visualDensity: VisualDensity.compact),
@@ -1136,7 +1287,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                       top: false,
                       child: Padding(
                         padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
-                        child: Row(children: [
+                        child: _edq ? _edqBottom() : Row(children: [
                           _square(Icons.chevron_left_rounded, pr.current > unit.from ? () => _go(pr.current - 1) : null, 'Previous'),
                           const SizedBox(width: 8),
                           Expanded(
@@ -1290,12 +1441,12 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
           borderRadius: BorderRadius.circular(18),
           child: InkWell(
             borderRadius: BorderRadius.circular(18),
-            onTap: () => _pick(k),
+            onTap: _edq ? _radioHint : () => _pick(k),
             child: Container(
               padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
               decoration: BoxDecoration(borderRadius: BorderRadius.circular(18), border: Border.all(color: lnc(lc ?? (sel ? exam.c1 : Colors.transparent)), width: 2)),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                _letter(k, sel, lc),
+                _edq ? _radioLetter(k, sel) : _letter(k, sel, lc),
                 SizedBox(height: 124, child: Center(child: Figure(_img(k, shown), maxHeight: 112, tapZoom: false))),
               ]),
             ),
@@ -1338,11 +1489,11 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
           ),
           child: InkWell(
             borderRadius: BorderRadius.circular(18),
-            onTap: () => _pick(k),
+            onTap: _edq ? _radioHint : () => _pick(k),
             child: Padding(
               padding: const EdgeInsets.all(11),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                _letter(k, sel, lc),
+                _edq ? _radioLetter(k, sel) : _letter(k, sel, lc),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Padding(
@@ -1376,8 +1527,13 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
 
   Widget _fitWrap(Question shown, Widget card) {
     final size = MediaQuery.sizeOf(context);
-    final key = '${pr.current}|$_showEn|$_locked|${size.width.round()}x${size.height.round()}|${_en != null}';
-    final plain = _plainQ(shown);
+    final zoomed = _edq && _zoom != 1; // TSSC-EDQ-V1: Zoom In / Zoom Out
+    if (zoomed) {
+      final mq = MediaQuery.of(context);
+      card = MediaQuery(data: mq.copyWith(textScaler: TextScaler.linear(mq.textScaler.scale(16) / 16 * _zoom)), child: card);
+    }
+    final key = '${pr.current}|$_showEn|$_locked|${size.width.round()}x${size.height.round()}|${_en != null}|$_zoom';
+    final plain = !zoomed && _plainQ(shown);
     if (key != _fitFor) {
       _fit = 1;
       _fitFor = key;
@@ -1418,6 +1574,112 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
     final f = view / (view + extra);
     if (f < 0.68) return; // too much to shrink — keep normal scrolling
     setState(() => _fit = f);
+  }
+
+  // TSSC-EDQ-V1: the action bar above the options on the SSC screen
+  Widget _edqBar() {
+    final hasAns = pr.answers[pr.current] != null;
+    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(12));
+    return Container(
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(color: bgc(const Color(0xFFF8FAFC)), borderRadius: BorderRadius.circular(14), border: Border.all(color: lnc(const Color(0xFFE2E8F0)))),
+      child: Column(children: [
+        Row(children: [
+          _square(Icons.zoom_out_rounded, () => _setZoom(-1), 'Zoom out'),
+          const SizedBox(width: 6),
+          _square(Icons.zoom_in_rounded, () => _setZoom(1), 'Zoom in'),
+          const Spacer(),
+          OutlinedButton(
+            onPressed: hasAns ? _clear : null,
+            style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44), foregroundColor: fgc(const Color(0xFF475569)), shape: shape),
+            child: const Text('Clear Response', style: TextStyle(fontWeight: FontWeight.w800)),
+          ),
+        ]),
+        const SizedBox(height: 8),
+        Row(children: [
+          Expanded(
+            child: OutlinedButton(
+              onPressed: _markReviewNext,
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size.fromHeight(46),
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                foregroundColor: fgc(_markedC),
+                side: BorderSide(color: lnc(const Color(0xFFA78BFA)), width: 2),
+                shape: shape,
+              ),
+              child: const FittedBox(fit: BoxFit.scaleDown, child: Text('Mark for Review & Next', maxLines: 1, style: TextStyle(fontWeight: FontWeight.w800))),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: FilledButton(
+              onPressed: _saveNext,
+              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(46), backgroundColor: bgc(const Color(0xFF16A34A)), shape: shape),
+              child: const FittedBox(fit: BoxFit.scaleDown, child: Text('Save & Next', maxLines: 1, style: TextStyle(fontWeight: FontWeight.w900, color: Colors.white))),
+            ),
+          ),
+        ]),
+      ]),
+    );
+  }
+
+  // TSSC-EDQ-V1: bottom bar on the SSC screen — Previous, Question Palette, Submit
+  Widget _edqBottom() {
+    final c1 = widget.exam.c1;
+    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(15));
+    return Row(children: [
+      _square(Icons.chevron_left_rounded, pr.current > unit.from ? () => _go(pr.current - 1) : null, 'Previous'),
+      const SizedBox(width: 8),
+      Expanded(
+        child: OutlinedButton.icon(
+          onPressed: _openPalette,
+          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48), padding: const EdgeInsets.symmetric(horizontal: 6), foregroundColor: fgc(c1), side: BorderSide(color: lnc(c1), width: 1.5), shape: shape),
+          icon: const Icon(Icons.grid_view_rounded, size: 20),
+          label: const FittedBox(fit: BoxFit.scaleDown, child: Text('Question Palette', maxLines: 1, style: TextStyle(fontWeight: FontWeight.w800))),
+        ),
+      ),
+      const SizedBox(width: 8),
+      Expanded(
+        child: FilledButton(
+          onPressed: _confirmSubmitUnit,
+          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48), padding: const EdgeInsets.symmetric(horizontal: 6), backgroundColor: bgc(const Color(0xFF1E293B)), shape: shape),
+          child: FittedBox(fit: BoxFit.scaleDown, child: Text(_lastUnit ? 'Submit Test' : 'Submit ${unit.label}', maxLines: 1, style: const TextStyle(fontWeight: FontWeight.w900))),
+        ),
+      ),
+    ]);
+  }
+
+  // TSSC-EDQ-V1: a radio circle (the only part that selects) next to the option letter
+  Widget _radioLetter(String k, bool sel) {
+    const blue = Color(0xFF2563EB);
+    return Row(mainAxisSize: MainAxisSize.min, children: [
+      Semantics(
+        button: true,
+        selected: sel,
+        label: 'Choose option $k',
+        child: InkResponse(
+          onTap: () => _pick(k),
+          radius: 24,
+          child: SizedBox(
+            width: 40,
+            height: 40,
+            child: Center(
+              child: Container(
+                width: 22,
+                height: 22,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: bgc(Colors.white),
+                  border: Border.all(color: lnc(sel ? blue : const Color(0xFF64748B)), width: sel ? 7 : 2),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+      const SizedBox(width: 4),
+      _letter(k, sel),
+    ]);
   }
 
   Widget _letter(String k, bool sel, [Color? lock]) {
