@@ -330,6 +330,13 @@ def mark(it, s):
     if it.get("twin"): w.append((it["twin"]["id"], {"keyCheck": kc_info(it, s)}))
     return w
 
+def entry(cid, x, q, it, status, applied, judge, conf, why, work, new_en, new_hi, solve, sol):
+    return {"chapter": cid, "paper": x.get("p", ""), "qNum": x.get("q"), "en": x.get("en"), "hi": x.get("hi"),
+            "status": status, "applied": applied, "key": it["key"], "twinKey": it["twinKey"], "named": it["named"], "solve": solve, "sol": sol,
+            "judge": judge, "conf": conf, "why": why, "work": work, "text": plain(q.get("text"), 600),
+            "options": {k: plain(opt(q, k), 150) for k in "ABCD"}, "figure": is_fig(q), "imageUrl": q.get("imageUrl") or "",
+            "solution": plain(q.get("explanation"), 1500), "newEn": new_en, "newHi": new_hi}
+
 # ── one chapter ─────────────────────────────────────────────────────────────
 def chapter(path, redo, seen, report):
     ch = json.load(open(path, encoding="utf-8")); cid = ch.get("chapter") or os.path.basename(path)[:-5]
@@ -350,7 +357,12 @@ def chapter(path, redo, seen, report):
         tw = docs.get(x.get("hi")) if q["id"] == x.get("en") else None
         it = {"q": q, "twin": tw, "x": x, "key": key_of(q), "twinKey": key_of(tw) if tw else "", "named": named_letter(q.get("explanation"))}
         kc = q.get("keyCheck") or {}
-        if kc.get("s") and not redo: continue
+        if kc.get("s") and not redo:
+            if kc["s"] != "ok":   # checked earlier: keep it in the report
+                with LOCK:
+                    report.append(entry(cid, x, q, it, kc["s"], kc.get("mode", "") if kc["s"] == "fixed" else "", kc.get("judge", ""), "", kc.get("why", ""), "",
+                                        kc.get("newEn", ""), kc.get("newHi", ""), kc.get("solve", ""), kc.get("sol", "")))
+            continue
         if not it["key"]: continue
         items.append(it)
     if not items: return
@@ -386,13 +398,10 @@ def chapter(path, redo, seen, report):
         elif high and s in ("solwrong", "keysol") and (it["j"].get("en")): mode = "sol" if s == "solwrong" else "both"
         if mode: writes += writes_for(it, mode); n["fixed"] += 1
         else: writes += mark(it, s); n["review"] += 1
-        q = it["q"]
+        j = it.get("j") or {}
         with LOCK:
-            report.append({"chapter": cid, "paper": it["x"].get("p", ""), "qNum": it["x"].get("q"), "en": it["x"].get("en"), "hi": it["x"].get("hi"),
-                "status": s, "applied": mode, "key": it["key"], "twinKey": it["twinKey"], "named": it["named"], "solve": it.get("solve"), "sol": it.get("sol"),
-                "judge": r.get("correct", ""), "conf": (it.get("j") or {}).get("conf", ""), "why": r.get("why", ""), "work": (it.get("j") or {}).get("w", ""),
-                "text": plain(q.get("text"), 600), "options": {k2: plain(opt(q, k2), 150) for k2 in "ABCD"}, "figure": is_fig(q),
-                "solution": plain(q.get("explanation"), 1500), "newEn": (it.get("j") or {}).get("en", ""), "newHi": (it.get("j") or {}).get("hi", "")})
+            report.append(entry(cid, it["x"], it["q"], it, "fixed" if mode else s, mode, r.get("correct", ""), j.get("conf", ""), r.get("why", ""), j.get("w", ""),
+                                j.get("en", ""), j.get("hi", ""), it.get("solve"), it.get("sol")))
     if writes: commit(writes)
     log(f"{cid}: {len(items)} checked, {len(flagged)} second check, {n['fixed']} fixed, {n['review']} to review · ${SPEND['usd']:.2f}")
 
@@ -404,7 +413,7 @@ def save_report(report, done, total):
     ids = {r["en"] or r["hi"] for r in report}
     items = [r for r in old if (r.get("en") or r.get("hi")) not in ids] + report
     cnt = {}
-    for r in items: cnt[(r["applied"] and "fixed:" + r["status"]) or r["status"]] = cnt.get((r["applied"] and "fixed:" + r["status"]) or r["status"], 0) + 1
+    for r in items: k = r["status"] + (":" + r["applied"] if r["applied"] else ""); cnt[k] = cnt.get(k, 0) + 1
     json.dump({"built": NOW(), "chapters": f"{done}/{total}", "spentUsd": round(SPEND["usd"], 2), "counts": cnt, "items": items},
               open(REPORT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
