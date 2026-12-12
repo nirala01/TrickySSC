@@ -1,0 +1,85 @@
+# Top Questions answer key check (TSSC-KEYCHECK-V1)
+#
+# Checks every Top Questions question for a key that contradicts the solution or the real answer
+# (Sonnet blind solve, Opus second check on disagreements) and fixes the sure ones in Firestore.
+# The rest are marked keyCheck.s (left out of Top Questions) and listed in top-questions/keycheck-report.json.
+# Hand decisions in top-questions/keycheck-decisions.json are applied when that file is pushed.
+# Needs the secrets ANTHROPIC_API_KEY and FIREBASE_SERVICE_ACCOUNT.
+
+name: Check Top Questions answer keys
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/check_top_answer_keys.py'
+      - 'top-questions/keycheck-decisions.json'
+      - '.github/workflows/check-top-answer-keys.yml'
+  workflow_dispatch:
+    inputs:
+      redo:
+        description: 'Check again questions already checked'
+        type: boolean
+        default: false
+      only:
+        description: 'Only chapters matching (regex, e.g. ^quant)'
+        required: false
+        default: ''
+      budget:
+        description: 'Stop at (USD)'
+        required: false
+        default: '45'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: check-top-answer-keys
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      KEYCHECK_BUDGET_USD: ${{ github.event.inputs.budget || '45' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install
+        run: pip install --quiet google-auth requests
+
+      - name: Apply hand decisions
+        if: hashFiles('top-questions/keycheck-decisions.json') != ''
+        run: python scripts/check_top_answer_keys.py --apply top-questions/keycheck-decisions.json
+
+      - name: Check
+        if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[decisions only]')
+        run: |
+          ARGS=""
+          if [ "${{ github.event.inputs.redo }}" = "true" ]; then ARGS="$ARGS --redo"; fi
+          if [ -n "${{ github.event.inputs.only }}" ]; then ARGS="$ARGS --only ${{ github.event.inputs.only }}"; fi
+          python scripts/check_top_answer_keys.py $ARGS
+
+      - name: Commit and push
+        if: always()
+        run: |
+          git config user.email "action@github.com"
+          git config user.name "Key Check Bot"
+          git add top-questions/keycheck-report.json top-questions/keycheck-decisions.json 2>/dev/null || true
+          if git diff --staged --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Top Questions answer key check - $(date +'%d %b %Y %H:%M')"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
