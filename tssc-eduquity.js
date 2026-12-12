@@ -68,11 +68,23 @@
   +'#edqPick b{display:block;color:#0F172A;font-size:14px;}'
   +'#edqPick small{display:block;color:#64748B;font-size:12.5px;line-height:1.45;margin-top:2px;}'
   /* the same choice in the "Ready to start?" popup */
-  +'#edqQS{margin:12px 0 2px;text-align:left;}'
-  +'#edqQS .l{font-size:12px;font-weight:700;color:#64748B;margin-bottom:6px;text-align:center;}'
-  +'#edqQS .seg{display:flex;gap:6px;background:#F1F5F9;border-radius:11px;padding:4px;}'
-  +'#edqQS .seg button{flex:1;font:inherit;font-size:13px;font-weight:700;border:0;border-radius:8px;padding:8px 6px;background:transparent;color:#475569;cursor:pointer;line-height:1.2;}'
-  +'#edqQS .seg button.on{background:#fff;color:#1D4ED8;box-shadow:0 1px 4px rgba(15,23,42,.15);}'
+  +'#edqQS{margin:14px 0 4px;text-align:left;}'
+  +'#edqQS .l{font-size:12.5px;font-weight:800;color:#334155;margin-bottom:8px;text-align:center;letter-spacing:.3px;text-transform:uppercase;}'
+  +'#edqQS .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;}'
+  +'#edqQS .seg button{position:relative;font:inherit;border:2px solid #E2E8F0;border-radius:14px;padding:14px 8px 11px;background:#fff;color:#334155;cursor:pointer;line-height:1.2;text-align:center;transition:transform .15s,box-shadow .15s,border-color .15s;box-shadow:0 2px 6px rgba(15,23,42,.06);}'
+  +'#edqQS .seg button:hover{transform:translateY(-2px);border-color:#93C5FD;box-shadow:0 6px 16px rgba(37,99,235,.15);}'
+  +'#edqQS .seg .ic{display:block;font-size:24px;margin-bottom:4px;}'
+  +'#edqQS .seg .nm{display:block;font-size:15.5px;font-weight:900;color:#0F172A;}'
+  +'#edqQS .seg .sb{display:block;font-size:11.5px;font-weight:700;color:#64748B;margin-top:3px;}'
+  +'#edqQS .seg .tag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#F59E0B,#F97316);color:#fff;font-size:10px;font-weight:900;letter-spacing:.4px;padding:3px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 3px 8px rgba(249,115,22,.35);}'
+  +'#edqQS .seg .tk{position:absolute;top:7px;right:8px;width:20px;height:20px;border-radius:50%;background:#fff;color:#2563EB;font-size:12px;font-weight:900;display:none;align-items:center;justify-content:center;}'
+  +'#edqQS .seg button.on{border-color:transparent;background:linear-gradient(135deg,#2563EB,#7C3AED);box-shadow:0 8px 20px rgba(79,70,229,.35);}'
+  +'#edqQS .seg button.on .nm{color:#fff;}'
+  +'#edqQS .seg button.on .sb{color:#E0E7FF;}'
+  +'#edqQS .seg button.on .tk{display:flex;}'
+  +'#edqQS .seg button[data-v=classic].on{background:linear-gradient(135deg,#F97316,#EA580C);box-shadow:0 8px 20px rgba(234,88,12,.32);}'
+  +'#edqQS .seg button[data-v=classic].on .sb{color:#FFEDD5;}'
+  +'#edqQS .seg button[data-v=classic].on .tk{color:#EA580C;}'
   /* camera prompt */
   +'#edqCam{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center;padding:18px;}'
   +'#edqCam .box{background:#fff;border-radius:16px;max-width:400px;width:100%;padding:22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);}'
@@ -129,9 +141,9 @@
     if(document.getElementById('edqQS')) return;
     var btns=document.getElementById('tqsBtns'); if(!btns||!btns.parentNode) return;
     var d=el('div'); d.id='edqQS';
-    d.innerHTML='<div class="l">Exam screen</div><div class="seg">'
-      +'<button type="button" data-v="edq">🖥️ New SSC (Eduquity)</button>'
-      +'<button type="button" data-v="classic">Classic</button></div>';
+    d.innerHTML='<div class="l">Choose your exam screen</div><div class="seg">'
+      +'<button type="button" data-v="edq"><span class="tag">REAL EXAM LOOK</span><span class="tk">✓</span><span class="ic">🖥️</span><span class="nm">New SSC</span><span class="sb">Eduquity screen</span></button>'
+      +'<button type="button" data-v="classic"><span class="tk">✓</span><span class="ic">✨</span><span class="nm">Classic</span><span class="sb">TrickySSC screen</span></button></div>';
     btns.parentNode.insertBefore(d,btns);
     d.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('button'); if(b) setPref(b.getAttribute('data-v')); });
   }
