@@ -366,7 +366,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
     pr.visited.add(pr.current);
     WidgetsBinding.instance.addObserver(this);
     _start();
-    if (_practice) _loadSaved(); // TSSC-PRACSAVE-V1
+    if (p.chapter != null) _loadSaved(); // TSSC-PRACSAVE-V1 (TSSC-QSAVE-V1: every chapter test, timed too)
   }
 
   @override
@@ -575,7 +575,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
       if (q.concept.isNotEmpty) _solPanel('Concept', Icons.psychology_outlined, const Color(0xFF7C3AED), q.concept),
       if (q.explanation.isEmpty && q.solutionImage.isEmpty && q.trick.isEmpty && q.concept.isEmpty)
         Padding(padding: EdgeInsets.only(top: 8), child: Text('A written solution is not available for this question.', style: TextStyle(fontSize: 13, color: fgc(softMuted), fontWeight: FontWeight.w600))),
-      if (st != 'right' && '${q.raw['id'] ?? ''}'.isNotEmpty) _saveRow(), // TSSC-PRACSAVE-V1
+      if ('${q.raw['id'] ?? ''}'.isNotEmpty) _saveRow(), // TSSC-PRACSAVE-V1 (TSSC-QSAVE-V1: right answers too)
       const SizedBox(height: 4),
     ];
   }
@@ -1054,6 +1054,15 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                             Row(children: [
                               Text('Q ${pr.current + 1}', style: baloo(21)),
                               Text('  / ${p.questions.length}', style: const TextStyle(color: Color(0xFF8B8FB3), fontWeight: FontWeight.w800)),
+                              // TSSC-QSAVE-V1 (2026-12-12): Save on every chapter-test question, any time (Testbook-style bookmark)
+                              if (p.chapter != null && '${q.raw['id'] ?? ''}'.isNotEmpty)
+                                IconButton(
+                                  tooltip: 'Save for revision',
+                                  visualDensity: VisualDensity.compact,
+                                  onPressed: _saveBusy ? null : _toggleSave,
+                                  icon: Icon(RevStore.isSaved(chapterSaveKey('${q.raw['id'] ?? ''}')) ? Icons.bookmark : Icons.bookmark_border,
+                                      color: fgc(const Color(0xFFC2410C)), size: 24),
+                                ),
                               const Spacer(),
                               if (_langBtn)
                                 Flexible(
