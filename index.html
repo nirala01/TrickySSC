@@ -2092,6 +2092,7 @@ if (!window.TSSC_PHONE_POPUPS && window.matchMedia && matchMedia('(max-width:900
 .th .live-note{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);margin-top:6px}
 .th .dot{width:8px;height:8px;border-radius:50%;background:#16A34A;flex-shrink:0;box-shadow:0 0 0 3px rgba(22,163,74,.18)}
 .th /* choose your exam (sticky filter) */
+.th .tsx-showing .showing{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:#FFF7ED;border:1px solid var(--line);font-size:14px}
 .chooser{position:sticky;top:64px;z-index:30;background:rgba(255,251,247,.98);backdrop-filter:blur(6px);border-bottom:1px solid var(--line-2);box-shadow:0 6px 18px rgba(26,32,44,.05);padding:14px 0}
 .th .chooser-in{display:flex;flex-direction:column;align-items:stretch;gap:10px}
 .th .chooser-label{font:800 24px 'Baloo 2',sans-serif;line-height:1.1}
@@ -2306,27 +2307,10 @@ if (!window.TSSC_PHONE_POPUPS && window.matchMedia && matchMedia('(max-width:900
   </div>
 </div>
 
-<!-- ================= CHOOSE YOUR EXAM ================= -->
-<div class="chooser" id="h-chooser">
-  <div class="wrap">
-    <div class="chooser-in">
-      <span class="chooser-label" id="h-chooseLabel">Choose your exam <span class="chooser-hint">· tap one to see only its tests</span></span>
-      <div class="chips" role="group" aria-labelledby="h-chooseLabel">
-        <button class="chip" data-exam="ALL"  aria-pressed="true"  style="--c:#1A202C"><b>All exams</b><small>Everything</small></button>
-        <a class="chip chip-topq" href="/top-questions.html" style="--c:#EA580C"><span class="topq-new">NEW</span><b>⭐ Top Questions</b><small>Last moment revision</small></a><!-- TSSC-TOPQ-V1: most-mistaken PYQs of SSC + Railway, chapter-wise -->
-        <a class="chip chip-aic" data-aic-open href="/ssc-chsl-tier-1-all-india-challenge-mock.html" style="--c:#7C3AED"><b>🏆 Challenge Mock</b><small>Free · All India rank</small></a><!-- TSSC-AICTAB-V1: opens the All India Challenge pop-up (CHSL Tier 1 + CGL Tier 2) -->
-        <button class="chip" data-exam="CGL"  aria-pressed="false" style="--c:#C2410C"><b>SSC CGL</b><small>Graduate</small></button>
-        <button class="chip" data-exam="CHSL" aria-pressed="false" style="--c:#4338CA"><b>SSC CHSL</b><small>12th level</small></button>
-        <button class="chip" data-exam="MTS"  aria-pressed="false" style="--c:#0F766E"><b>SSC MTS</b><small>10th level</small></button>
-        <button class="chip" data-exam="GD"   aria-pressed="false" style="--c:#15803D"><b>SSC GD</b><small>Constable</small></button>
-        <button class="chip" data-exam="NTPC" aria-pressed="false" style="--c:#1D4ED8"><b>RRB NTPC</b><small>2026-27 · new</small></button>
-        <button class="chip" data-exam="NTPCUG" aria-pressed="false" style="--c:#4338CA"><b>RRB NTPC UG</b><small>12th level · new</small></button>
-        <button class="chip" data-exam="SM" aria-pressed="false" style="--c:#0E7490"><b>RRB Station Master</b><small>CEN 08/2026 · new</small></button>
-        <button class="chip combo" data-exam="COMBO" aria-pressed="false" style="--c:#C2410C"><b>Combo offers</b><small>from ₹79</small></button>
-      </div>
-    </div>
+<!-- TSSC-HOMEV3 (2026-12-12): the sticky "Choose your exam" bar is removed (left panel + course cards do that job).
+     This line shows only when "Explore every exam" below has narrowed the page to one exam. -->
+<div class="wrap tsx-showing">
     <div class="showing" id="h-showing" hidden>Showing <b id="h-showingName">SSC CGL</b> in every section · <button type="button" id="h-showAll">Show all exams</button></div>
-  </div>
 </div>
 
 <!-- ================= 1. MOCK TESTS ================= -->
@@ -2932,7 +2916,8 @@ if (!window.TSSC_PHONE_POPUPS && window.matchMedia && matchMedia('(max-width:900
       jump(id === 'COMBO' ? 'h-combos' : 'h-mocks');
     }
   }
-  document.querySelector('#home .chips').addEventListener('click', function(ev){
+  var chipsEl = document.querySelector('#home .chips');   // TSSC-HOMEV3: the chips bar is gone
+  if (chipsEl) chipsEl.addEventListener('click', function(ev){
     var c = ev.target.closest('.chip'); if (c && c.dataset.exam) setExam(c.dataset.exam, true, true);
   });
   document.getElementById('h-showAll').addEventListener('click', function(){ setExam('ALL', true, false); });
@@ -2941,8 +2926,7 @@ if (!window.TSSC_PHONE_POPUPS && window.matchMedia && matchMedia('(max-width:900
     setExam(b.dataset.switch, true, false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
-  var saved = store('tssc_exam');
-  if (saved && saved !== 'ALL' && saved !== 'COMBO') setExam(saved, false, false);
+  /* TSSC-HOMEV3: the home page always opens with every exam shown (no saved exam filter any more) */
 
   /* ---------------- Exam updates tabs ---------------- */
   var upTabs = $all('.up-tabs button');
