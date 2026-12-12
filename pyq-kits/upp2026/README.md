@@ -5,7 +5,7 @@ Source for the six UP Police Constable June 2026 shifts (8, 9 and 10 June, shift
 | Folder | Shift | Prefix |
 |---|---|---|
 | s1 | 8 Jun S1 | up-police-constable-2026-08-jun-shift-1 |
-| s2 | 8 Jun S2 | up-police-constable-2026-08-jun-shift-2 (Q35–50 missing; printed page 6 not in the PDF) |
+| s2 | 8 Jun S2 | up-police-constable-2026-08-jun-shift-2 (Q35–50 taken from the Testbook online paper; printed page 6 was missing from the PDF) |
 | s3 | 9 Jun S1 | up-police-constable-2026-09-jun-shift-1 |
 | s4 | 9 Jun S2 | up-police-constable-2026-09-jun-shift-2 |
 | s5 | 10 Jun S1 | up-police-constable-2026-10-jun-shift-1 |

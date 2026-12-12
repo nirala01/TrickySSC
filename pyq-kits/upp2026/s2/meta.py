@@ -1,6 +1,5 @@
 # per-question metadata: (subject_key, chapterId, difficulty, concept)
 SUBJ = {'N': 'Numerical & Mental Ability', 'G': 'General Knowledge', 'H': 'General Hindi', 'R': 'Mental Aptitude, IQ & Reasoning'}
-MISSING = set(range(35, 51))  # printed page 6 absent from the source PDF
 M = {
 1:('R','reason.mathematical-operations','moderate','Interchanging Numbers to Balance an Equation'),
 2:('R','reason.series','easy','Number Series — Differences Rising by 100'),
@@ -36,6 +35,22 @@ M = {
 32:('H','hindi.other','easy','संस्कृत साहित्य — बाणभट्ट'),
 33:('H','hindi.muhavare-lokoktiyan','easy','लोकोक्ति — गेहूँ के साथ घुन भी पिसता है'),
 34:('H','hindi.anekarthi-shabd','moderate','अनेकार्थी शब्द — अब्ज'),
+35:('H','hindi.vyakaran','easy','काल — आसन्न भूतकाल'),
+36:('H','hindi.vyakaran','easy','सर्वनाम — पुरुषवाचक के भेद'),
+37:('H','hindi.anek-shabd','moderate','वाक्यांश के लिए एक शब्द — ऊर्ध्वबाहु'),
+38:('H','hindi.upsarg-pratyay','moderate','प्रत्यय — आरी'),
+39:('H','hindi.paryayvachi','easy','पर्यायवाची — पुत्र'),
+40:('H','hindi.upsarg-pratyay','easy','उपसर्ग — उप'),
+41:('H','hindi.sandhi','easy','संधि — दीर्घ (गीतांजलि)'),
+42:('H','hindi.muhavare-lokoktiyan','easy','मुहावरा — मुँह पर कालिख लगाना'),
+43:('H','hindi.muhavare-lokoktiyan','easy','मुहावरा — लाल पीला होना'),
+44:('H','hindi.other','easy','लिंग परिवर्तन — आचार्या'),
+45:('H','hindi.paryayvachi','easy','पर्यायवाची — जंगल'),
+46:('H','hindi.other','hard','हिंदी साहित्य — सूर्यबाला की रचना'),
+47:('H','hindi.upsarg-pratyay','easy','उपसर्ग — कम'),
+48:('H','hindi.vyakaran','easy','विशेषण — गुणवाचक'),
+49:('H','hindi.anek-shabd','easy','शब्द-अर्थ — विषैला'),
+50:('H','hindi.other','moderate','विराम चिह्न — निर्देशक'),
 51:('H','hindi.anek-shabd','easy','वाक्यांश के लिए एक शब्द — जीवविज्ञान'),
 52:('H','hindi.anek-shabd','easy','वाक्यांश के लिए एक शब्द — दुर्लभ'),
 53:('H','hindi.gadyansh','easy','अपठित गद्यांश — शिक्षा'),
