@@ -1925,7 +1925,7 @@ if (TG_IS_NTPC) { try {
   document.querySelectorAll('.instr-marking-note').forEach(el => { el.innerHTML = el.innerHTML.replace(/Total marks = \(Correct &times; 2\) &minus; \(Wrong &times; 0\.5\)/, 'Total marks = Correct &minus; (Wrong &times; 1/3)'); });
   const w = document.querySelector('#statWrong + .stat-lbl span'); if (w) w.textContent = '−1/3 each';
   document.querySelectorAll('.instr-list li').forEach(li => {
-    if (/4 sections/.test(li.textContent)) li.innerHTML = 'This test is <strong>one section of 100 questions</strong>, as in the real RRB NTPC '+(TG_IS_NTPCUG?'Undergraduate':'Graduate')+' CBT-1: General Awareness 40, Mathematics 30 and General Intelligence &amp; Reasoning 30, mixed together. There are no separate section tabs.';
+    if (/4 sections/.test(li.textContent)) li.innerHTML = TG_IS_NTPCUG ? 'This test has <strong>100 questions in 3 sections</strong>: General Awareness (40), Mathematics (30) and General Intelligence &amp; Reasoning (30). Click a section name in the top bar to go to it; you can move between sections at any time.' : 'This test is <strong>one section of 100 questions</strong>, as in the real RRB NTPC Graduate CBT-1: General Awareness 40, Mathematics 30 and General Intelligence &amp; Reasoning 30, mixed together. There are no separate section tabs.';   /* TSSC-NTPCUG-TABS-V1 */
     else if (/15-minute/.test(li.textContent)) li.innerHTML = 'This test runs on a <strong>single 90-minute timer</strong> for all 100 questions, as in the real RRB NTPC exam. There is no sectional timing.';
     else if (/When a section/.test(li.textContent)) li.innerHTML = 'When the timer reaches zero, the test is submitted automatically.';
     else if (/Submit Section/.test(li.textContent)) li.innerHTML = 'You can finish early with the <strong>Submit Test</strong> button.';
@@ -3077,6 +3077,11 @@ function buildSections(){
     if(_cut<questions.length) SESSIONS.push({name:'Session II',label:'Session II',from:_cut,to:questions.length-1});
   }
   if(NTPC_TIMED&&questions.length>0){   /* TSSC-NTPC-MOCK-V1: one section, one 90-minute unit */
+    /* TSSC-NTPCUG-TABS-V1 (2026-12-12): NTPC UG shows its subject blocks as section tabs (like Testbook's UG
+       paper) on the same single 90-minute clock, with free movement between tabs. Graduate stays one mixed section. */
+    const _ugLbl={'Gen. Awareness':'General Awareness','Quant':'Mathematics','Reasoning':'Reasoning'};
+    if(TG_IS_NTPCUG&&sections.length>1&&sections.length<=4&&sections.every(s=>_ugLbl[s.name])) sections.forEach(s=>{ s.label=_ugLbl[s.name]; });
+    else
     sections=[{name:'',label:'All Questions',from:0,to:questions.length-1}];
     SESSIONS=[{name:'Paper',label:(TG_IS_NTPCUG?'RRB NTPC UG Paper':'RRB NTPC Paper'),from:0,to:questions.length-1}];
   }
