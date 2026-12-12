@@ -557,7 +557,12 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F0F4F8;min-height:10
 .review-item.skip   {border-left-color:#EAB308;}
 
 /* Review header pill */
-.rv-head{display:flex;justify-content:flex-end;margin-bottom:6px;}
+.rv-head{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-bottom:6px;}
+.rv-diff{font-size:0.72rem;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid;letter-spacing:.2px;}   /* TSSC-DIFFTAG-V1: visible Easy/Moderate/Hard tag on each solution; a bare 'medium' is the uploaders' filler default, not a tag */
+.rv-diff.easy{color:#15803D;background:rgba(22,163,74,.10);border-color:rgba(22,163,74,.35);}
+.rv-diff.mod{color:#B45309;background:rgba(217,119,6,.10);border-color:rgba(217,119,6,.35);}
+.rv-diff.hard{color:#B91C1C;background:rgba(220,38,38,.10);border-color:rgba(220,38,38,.35);}
+html.tssc-dark .rv-diff.easy,body.tssc-dark .rv-diff.easy{color:#4ADE80;}html.tssc-dark .rv-diff.mod,body.tssc-dark .rv-diff.mod{color:#FBBF24;}html.tssc-dark .rv-diff.hard,body.tssc-dark .rv-diff.hard{color:#F87171;}
 .rv-pill{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;
   padding:5px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;}
 .rv-pill.correct{background:#DCFCE7;color:#15803D;}
@@ -3434,7 +3439,9 @@ window.imgFail = function (el) {
     const vIcon=status==='correct'?'✓':status==='wrong'?'✕':'⏭';
     const pillText=status==='correct'?'Correct':status==='wrong'?'Incorrect':'Skipped';
     const vText=status==='correct'?'Correct! Well done.':status==='wrong'?`Incorrect — you chose <b>${a}</b>, the correct answer is <b>${q.correct}</b>`:'Skipped — you did not answer this question';
-    const headHtml=`<div class="rv-head"><span class="rv-pill ${status}">${vIcon} ${pillText}</span></div>`;
+    const _dfR=(String(q.difficulty||'').trim().toLowerCase()==='medium'&&!q.difficultySrc)?'':String(q.difficulty||'').trim().toLowerCase(), _dfK=/^eas/.test(_dfR)?'easy':/^(mod|med)/.test(_dfR)?'mod':/^(hard|diff|tough)/.test(_dfR)?'hard':'';   /* TSSC-DIFFTAG-V1 */
+    const _dfHtml=_dfK?`<span class="rv-diff ${_dfK}">${_dfK==='easy'?'Easy':_dfK==='mod'?'Moderate':'Hard'}</span>`:'';
+    const headHtml=`<div class="rv-head">${_dfHtml}<span class="rv-pill ${status}">${vIcon} ${pillText}</span></div>`;
     const optsHtml=`<div class="rv-opts">${opts.map(o=>{
       const txt=stripFigRef(q.options?.[o]||q['option'+o]||q['option_'+o]||'');const optImg=q.optionImages?.[o]||'';
       const isCorrect=o===q.correct;const isWrong=o===a&&a!==q.correct;

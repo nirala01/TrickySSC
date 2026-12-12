@@ -481,6 +481,27 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
   static const _col = {'right': Color(0xFF16A34A), 'wrong': Color(0xFFDC2626), 'skip': Color(0xFF94A3B8)};
   static const _label = {'right': 'Correct', 'wrong': 'Wrong', 'skip': 'Not answered'};
 
+  // TSSC-DIFFTAG-V1: visible Easy / Moderate / Hard tag on each solution. A bare 'medium' is the uploaders'
+  // filler default, not a real tag, so it shows only when the difficulty page marked it.
+  static (String, Color)? _diffTag(Question q) {
+    final d = q.difficulty;
+    if (d.isEmpty || (d == 'medium' && '${q.raw['difficultySrc'] ?? ''}'.isEmpty)) return null;
+    if (d.startsWith('eas')) return ('Easy', const Color(0xFF16A34A));
+    if (d.startsWith('mod') || d.startsWith('med')) return ('Moderate', const Color(0xFFD97706));
+    if (d.startsWith('hard') || d.startsWith('diff') || d.startsWith('tough')) return ('Hard', const Color(0xFFDC2626));
+    return null;
+  }
+
+  Widget _diffChip((String, Color) t) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1.5),
+        decoration: BoxDecoration(
+          color: bgc(Color.lerp(Colors.white, t.$2, 0.10)),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: lnc(t.$2.withValues(alpha: .45))),
+        ),
+        child: Text(t.$1, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: fgc(t.$2))),
+      );
+
   String _section(int i) {
     for (final s in p.sections) {
       if (i >= s.from && i <= s.to) return s.label;
@@ -587,6 +608,7 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
             decoration: BoxDecoration(color: bgc(_col[st]), borderRadius: BorderRadius.circular(6)),
             child: Text(_label[st]!, style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w800)),
           ),
+          if (_diffTag(q) != null) ...[const SizedBox(width: 5), _diffChip(_diffTag(q)!)],
           const SizedBox(width: 6),
           Expanded(child: Text(_section(i), overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: fgc(const Color(0xFF64748B))))),
           if (secs > 0) Text('⏱ ${secs ~/ 60}:${(secs % 60).toString().padLeft(2, '0')}', style: TextStyle(fontSize: 12, color: fgc(const Color(0xFF64748B)))),
