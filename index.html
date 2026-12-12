@@ -1856,90 +1856,186 @@ a.pr-full:hover{text-decoration:underline;}
 .tssc-mobile-menu,.mobile-menu{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
 @media (min-width:1101px) and (max-width:1340px){nav.tssc-nav{padding:0 1rem!important;}nav .nav-links>li>a{padding-left:.48rem!important;padding-right:.48rem!important;letter-spacing:.2px!important;font-size:.84rem!important;}}
 </style>
+
+<!-- TSSC-HOMEV3 (2026-12-12): new home layout — header with search, full-height left panel, cleaner hero,
+     "Choose your course" cards. Every heading, text and link of the old home page is still on the page. -->
+<style id="tssc-homev3-css">
+:root{--tsx-side:248px}
+nav.tsh{padding:0!important;height:64px}
+.tsh-in{height:64px;display:flex;align-items:center;gap:16px;padding:0 20px;max-width:none}
+nav.tsh .logo{flex:0 0 auto}
+.tsh-search{position:relative;flex:1 1 auto;max-width:640px;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border:1px solid #E2E8F0;border-radius:12px;background:#F8FAFC;box-sizing:border-box}
+.tsh-search svg{flex:0 0 auto;color:#64748B}
+.tsh-search input{flex:1;min-width:0;border:0;background:transparent;outline:0;font:500 15px 'Hind',system-ui,sans-serif;color:#1A202C;height:100%;padding:0;-webkit-appearance:none;appearance:none}
+.tsh-search input::-webkit-search-cancel-button{display:none}
+.tsh-search:focus-within{border-color:#FF6B00;background:#fff;box-shadow:0 0 0 3px rgba(255,107,0,.15)}
+.tsh-app{margin-left:auto;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:10px;background:#0F172A;color:#fff!important;font:700 14px 'Hind',system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.tsh-app:hover{background:#1E293B}
+.tsh-login{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;background:linear-gradient(135deg,#FF6B00,#F59E0B);color:#fff!important;font:700 14px 'Hind',system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.tsx-res{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #E2E8F0;border-radius:12px;box-shadow:0 14px 40px rgba(15,23,42,.16);padding:6px;z-index:3000;max-height:60vh;overflow:auto;text-align:left}
+.tsx-res[hidden]{display:none!important}
+.tsx-res a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;color:#1A202C}
+.tsx-res a:hover,.tsx-res a.k{background:#FFF7ED}
+.tsx-res b{display:block;font:600 14.5px 'Hind',system-ui,sans-serif;line-height:1.3}
+.tsx-res small{display:block;font-size:12px;color:#64748B;line-height:1.3}
+.tsx-res .none{padding:10px;font-size:14px;color:#64748B}
+
+aside.tss{box-sizing:border-box;background:#fff;font-family:'Hind',system-ui,sans-serif}
+.tss *{box-sizing:border-box}
+.tss-brand b{display:block;font:800 20px 'Baloo 2',sans-serif;color:#1A202C;line-height:1.2}
+.tss-brand small{font-size:12.5px;color:#64748B}
+.tss-i{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:9px 12px;border:0;border-radius:10px;background:transparent;color:#334155;font:600 15px 'Hind',system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:left;line-height:1.2}
+.tss-i svg{flex:0 0 18px;width:18px;height:18px}
+.tss-i:hover{background:#FFF7ED;color:#C2410C}
+.tss-i.on,.tss-i.on:hover{background:#1A202C;color:#fff;box-shadow:inset 3px 0 0 #FF6B00}
+html.tssc-dark .tss-i.on,html.tssc-dark .tss-i.on:hover{background:#EA580C;color:#fff;box-shadow:none;border-color:#EA580C}
+.tss-car{margin-left:auto;transition:transform .2s;font-size:11px}
+.tss-cbtn[aria-expanded="true"] .tss-car{transform:rotate(180deg)}
+.tss-newi::after{content:"NEW";margin-left:auto;font:800 10px 'Rajdhani',sans-serif;letter-spacing:.8px;color:#fff;background:linear-gradient(135deg,#EF4444,#F97316);border-radius:100px;padding:1px 7px}
+.tss-drop a{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 42px;border-radius:8px;color:#334155;font:500 14px 'Hind',system-ui,sans-serif;text-decoration:none}
+.tss-drop a:hover{background:#FFF7ED;color:#C2410C}
+.tss-drop a[data-new]::after{content:"NEW";margin-left:auto;font:800 9.5px 'Hind',sans-serif;color:#1D4ED8;background:#DBEAFE;border-radius:5px;padding:1px 5px}
+.tss-dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:0 0 8px}
+.tss-drop[hidden]{display:none!important}
+.tss-msearch{display:none!important}
+
+@media (min-width:901px){
+  body{padding-left:var(--tsx-side)}
+  aside.tss{position:fixed;left:0;top:64px;bottom:0;width:var(--tsx-side);border-right:1px solid #E2E8F0;overflow-y:auto;padding:18px 12px 24px;z-index:900;scrollbar-width:thin}
+  .tss-brand{padding:0 10px 14px}
+  .tss-list{display:flex;flex-direction:column;gap:2px}
+  body .tgf,body .ytf{margin-left:var(--tsx-side)}
+}
+@media (max-width:900px){
+  .tsh-top,.tsh-app{display:none!important}
+  .tsh-in{padding:0 14px;justify-content:space-between}
+  .tsh-long{display:none}
+  aside.tss{position:relative;margin-top:64px;border-bottom:1px solid #E2E8F0;padding:12px 0 0;z-index:20}
+  .tss-brand{display:none}
+  .tss-msearch{display:flex!important;margin:0 14px 10px;max-width:none}
+  .tss-list{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 14px 12px;-webkit-overflow-scrolling:touch}
+  .tss-list::-webkit-scrollbar{display:none}
+  .tss-i{width:auto;flex:0 0 auto;min-height:40px;padding:8px 12px;white-space:nowrap;border:1px solid #E2E8F0;font-size:14px;gap:8px}
+  .tss-i svg{width:16px;height:16px;flex-basis:16px}
+  .tss-i.on,.tss-i.on:hover{box-shadow:none;border-color:#1A202C}
+  .tss-newi::after,.tss-car{margin-left:2px}
+  .tss-drop{position:absolute;left:10px;right:10px;top:100%;margin-top:-6px;background:#fff;border:1px solid #E2E8F0;border-radius:12px;box-shadow:0 14px 40px rgba(15,23,42,.18);padding:6px;z-index:1500}
+  .tss-drop a{padding:11px 12px}
+  #home{padding-top:0!important}
+  section{scroll-margin-top:600px}   /* the page lands at the very top, panel row in view */
+}
+
+/* hero */
+.th .tsx-hero{padding:24px 0 6px}
+.th .tsx-herocard{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center;background:#fff;border:1px solid var(--line-2);border-radius:22px;padding:30px;box-shadow:0 10px 30px rgba(26,32,44,.05)}
+.th .tsx-herocard .hero-copy{max-width:none}
+.th .tsx-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.th .tsx-b1,.th .tsx-b2{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:12px;font:700 16px 'Hind',system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.th .tsx-b1{background:#FF6B00;color:#fff}
+.th .tsx-b1:hover{background:#EA580C}
+.th .tsx-b2{background:#fff;color:var(--ink);border:1.5px solid #E2E8F0}
+.th .tsx-b2:hover{border-color:#FF6B00;color:#C2410C}
+.th .tsx-sample{background:#0F172A;color:#fff;border-radius:18px;padding:18px}
+.th .tsx-sample .k{font:700 11.5px 'Hind',sans-serif;letter-spacing:1px;text-transform:uppercase;color:#94A3B8}
+.th .tsx-sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 12px}
+.th .tsx-sg div{background:#1E293B;border-radius:12px;padding:10px}
+.th .tsx-sg b{display:block;font:800 24px 'Baloo 2',sans-serif;line-height:1}
+.th .tsx-sg span{font-size:11.5px;color:#CBD5E1}
+.th .tsx-bar{display:grid;grid-template-columns:84px 1fr 42px;align-items:center;gap:10px;font-size:13px;color:#CBD5E1;margin-top:7px}
+.th .tsx-bar i{display:block;height:7px;border-radius:9px;background:#334155;overflow:hidden}
+.th .tsx-bar i b{display:block;height:100%;border-radius:9px}
+.th .tsx-bar em{font-style:normal;font-weight:700;color:#fff;text-align:right}
+.th .tsx-weak{margin-top:12px;background:#422006;color:#FDE68A;border-radius:10px;padding:8px 10px;font-size:13px}
+.th .tsx-hero .live-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:none;padding:0;margin:16px 0 0;min-width:0;text-align:left}
+.th .tsx-hero .live-stats>div{background:#FF6B00;border-radius:16px;padding:14px 16px;border:0!important}
+.th .tsx-hero .live-stats dd{color:#fff;font-size:28px;line-height:1.05}
+.th .tsx-hero .live-stats dt{color:#FFF1E6;font-size:13px;margin-top:3px}
+.th .tsx-aicm{display:none}
+.th .tsx-aicm>div+div{margin-top:10px}
+/* choose your course */
+.th .tsx-courses{padding:22px 0 6px}
+.th .tsx-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.th .tsx-h{font:800 26px 'Baloo 2',sans-serif;line-height:1.1;color:var(--ink)}
+.th .tsx-head span:not(.tsx-h){color:var(--ink-2);font-size:15px}
+.th .tsx-cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.th .tsx-cc{display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--line);border-top:4px solid var(--c);border-radius:16px;overflow:hidden;transition:box-shadow .15s,transform .15s}
+.th .tsx-cc:hover{box-shadow:0 10px 24px rgba(26,32,44,.08);transform:translateY(-1px)}
+.th .tsx-cc-main{display:block;padding:14px 16px 8px;text-decoration:none;color:var(--ink)}
+.th .tsx-cc-main b{display:block;font:800 21px 'Baloo 2',sans-serif;line-height:1.15}
+.th .tsx-cc-main small{display:block;font-size:13.5px;color:var(--ink-2);margin-top:2px}
+.th .tsx-cc-main .go{display:inline-block;margin-top:10px;font-weight:700;font-size:14px;color:var(--c)}
+.th .tsx-cc-free{margin:auto 16px 14px;display:inline-flex;align-self:flex-start;align-items:center;gap:6px;font-size:13px;font-weight:700;text-decoration:none;color:#166534;background:#DCFCE7;border-radius:999px;padding:4px 11px}
+.th .tsx-cc-main b[data-new]::after{content:"NEW";font:800 10px 'Hind',sans-serif;color:#fff;background:#1D4ED8;border-radius:6px;padding:1px 6px;vertical-align:3px;margin-left:4px}
+.th .tsx-soon{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;border:1.5px dashed var(--line);border-radius:14px;padding:12px 16px;font-size:14.5px;color:var(--ink-2);background:#fff}
+.th .tsx-soon b{color:var(--ink)}
+.th .tsx-soon a{margin-left:auto;font-weight:700;color:#0369A1;text-decoration:none;white-space:nowrap}
+.th .tsx-div{display:flex;align-items:center;gap:12px;margin:26px auto 0;color:#9A3412;font:800 12px 'Hind',system-ui,sans-serif;letter-spacing:1.2px;text-transform:uppercase}
+.th .tsx-div::before,.th .tsx-div::after{content:"";flex:1;border-top:1.5px dashed var(--line)}
+@media (min-width:961px) and (max-width:1400px){.th .chips{grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}}
+@media (max-width:1180px){.th .tsx-herocard{grid-template-columns:1fr}.th .tsx-sample{max-width:520px}}
+@media (max-width:900px){
+  .th .tsx-hero{padding:14px 0 4px}
+  .th .tsx-herocard{padding:20px 18px;gap:18px;border-radius:18px}
+  .th .tsx-cta a{flex:1 1 auto}
+  .th .tsx-hero .live-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .th .tsx-hero .live-stats dd{font-size:24px}
+  .th .tsx-aicm{display:block;margin-top:14px}
+  .th .tsx-h{font-size:22px}
+  .th .tsx-cgrid{grid-template-columns:1fr 1fr;gap:10px}
+  .th .tsx-cc-main{padding:12px 12px 6px}
+  .th .tsx-cc-main b{font-size:18px}
+  .th .tsx-cc-main small{font-size:12.5px}
+  .th .tsx-cc-free{margin:auto 12px 12px;font-size:12px}
+  .th .tsx-soon a{margin-left:0}
+}
+</style>
 </head>
 <body data-aic-popup>
+<script>/* TSSC-HOMEV3: on phones the challenge pop-up and the plans pop-up do not open by themselves
+   (Google: no pop-ups covering the page on mobile). The challenge shows as a strip under the hero instead.
+   Set TSSC_PHONE_POPUPS = true to bring the phone pop-ups back. */
+window.TSSC_PHONE_POPUPS = false;
+if (!window.TSSC_PHONE_POPUPS && window.matchMedia && matchMedia('(max-width:900px)').matches) {
+  document.body.removeAttribute('data-aic-popup'); document.documentElement.classList.add('tsx-nopop');
+}</script>
 
-<!-- NAVBAR -->
-<nav>
-  <div class="nav-inner">
+<!-- TSSC-HOMEV3 HEADER: logo, search, app, login. The old top-menu links are all in the left panel below. -->
+<nav class="tsh">
+  <div class="tsh-in">
     <a href="#" class="logo" onclick="showSection('home')" style="display:inline-flex;align-items:center;gap:0.5rem;">
       <div style="position:relative;width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
         <div style="position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#FF6B00,#FF8C38);box-shadow:0 0 12px rgba(255,107,0,0.6),0 0 24px rgba(255,107,0,0.2);animation:holoPulse 2.5s ease-in-out infinite;"></div>
         <span style="position:relative;z-index:2;font-size:1.3rem;line-height:1;">⚡</span>
       </div>
       Tricky<span>SSC</span></a>
-    <ul class="nav-links">
-      <li><a href="#" onclick="showSection('home')">Home</a></li>
-      <li class="nav-dropdown" style="position:relative;" onmouseenter="showDropdown(this)" onmouseleave="hideDropdown(this)">
-      <a href="#" onclick="return false;" style="display:flex;align-items:center;gap:0.3rem;">Courses <span style="font-size:0.65rem;">▼</span></a>
-      <div class="nav-drop-menu" style="display:none;position:absolute;top:100%;left:0;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.12);min-width:210px;z-index:2000;padding:0.4rem 0;margin-top:0.3rem;">
-        <a href="https://trickyssc.com/ssc-cgl.html" style="display:flex;align-items:center;gap:0.75rem;padding:0.7rem 1.1rem;color:#1A202C;font-size:0.88rem;font-weight:500;border-radius:0;transition:background 0.15s;text-transform:none;letter-spacing:0;" onmouseenter="this.style.background='#FFF7F0'" onmouseleave="this.style.background='transparent'">
-          <span style="font-size:1rem;">🎯</span> SSC CGL
-        </a>
-        <a href="https://trickyssc.com/ssc-chsl.html" style="display:flex;align-items:center;gap:0.75rem;padding:0.7rem 1.1rem;color:#1A202C;font-size:0.88rem;font-weight:500;transition:background 0.15s;text-transform:none;letter-spacing:0;" onmouseenter="this.style.background='#FFF7F0'" onmouseleave="this.style.background='transparent'">
-          <span style="font-size:1rem;">📋</span> SSC CHSL
-        </a>
-        <a href="https://trickyssc.com/ssc-mts.html" style="display:flex;align-items:center;gap:0.75rem;padding:0.7rem 1.1rem;color:#1A202C;font-size:0.88rem;font-weight:500;transition:background 0.15s;text-transform:none;letter-spacing:0;" onmouseenter="this.style.background='#FFF7F0'" onmouseleave="this.style.background='transparent'">
-          <span style="font-size:1rem;">📝</span> SSC MTS
-        </a>
-        <a href="https://trickyssc.com/ssc-gd.html" style="display:flex;align-items:center;gap:0.75rem;padding:0.7rem 1.1rem;color:#1A202C;font-size:0.88rem;font-weight:500;transition:background 0.15s;text-transform:none;letter-spacing:0;" onmouseenter="this.style.background='#FFF7F0'" onmouseleave="this.style.background='transparent'">
-          <span style="font-size:1rem;">🛡️</span> SSC GD Constable
-        </a>
-        <a href="https://trickyssc.com/rrb-ntpc.html" style="display:flex;align-items:center;gap:0.75rem;padding:0.7rem 1.1rem;color:#1A202C;font-size:0.88rem;font-weight:500;transition:background 0.15s;text-transform:none;letter-spacing:0;" onmouseenter="this.style.background='#FFF7F0'" onmouseleave="this.style.background='transparent'">
-          <span style="font-size:1rem;">🚆</span> RRB NTPC (Graduate)
-        </a>
-        <a href="https://trickyssc.com/rrb-ntpc-ug.html" style="display:flex;align-items:center;gap:0.75rem;padding:0.7rem 1.1rem;color:#1A202C;font-size:0.88rem;font-weight:500;transition:background 0.15s;text-transform:none;letter-spacing:0;" onmouseenter="this.style.background='#FFF7F0'" onmouseleave="this.style.background='transparent'">
-          <span style="font-size:1rem;">🚆</span> RRB NTPC UG (12th Level)
-        </a>
-        <a href="https://trickyssc.com/rrb-station-master.html" style="display:flex;align-items:center;gap:0.75rem;padding:0.7rem 1.1rem;color:#1A202C;font-size:0.88rem;font-weight:500;transition:background 0.15s;text-transform:none;letter-spacing:0;" onmouseenter="this.style.background='#FFF7F0'" onmouseleave="this.style.background='transparent'">
-          <span style="font-size:1rem;">🚉</span> RRB Station Master
-        </a>
-      </div>
-    </li>
-      <li><a href="#" onclick="showSection('pyq')">PYQ Bank</a></li>
-      <li><a href="#" onclick="showSection('mock');return false;">Mock Tests</a></li>
-      <li><a href="https://trickyssc.com/plans-and-passes.html">Plans &amp; Passes</a></li>
-      <li><a href="https://trickyssc.com/ssc-cgl-chapterwise.html">Chapter Wise Prep</a></li>
-      <li><a href="ssc-pyq-chapterwise.html">PYQ Chapter Tests</a></li>
-      <li class="nav-dropdown" style="position:relative;" onmouseenter="showDropdown(this)" onmouseleave="hideDropdown(this)"><a href="#" onclick="return false;" style="display:flex;align-items:center;gap:0.3rem;">Challenge Mock <span style="font-size:0.65rem;">▼</span></a><div class="nav-drop-menu" style="display:none;position:absolute;top:100%;left:0;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.12);min-width:240px;z-index:2000;padding:0.4rem 0;margin-top:0.3rem;"><a href="ssc-chsl-tier-1-all-india-challenge-mock.html" style="display:flex;align-items:center;gap:0.75rem;padding:0.7rem 1.1rem;color:#1A202C;font-size:0.88rem;font-weight:500;border-radius:0;transition:background 0.15s;text-transform:none;letter-spacing:0;white-space:nowrap;" onmouseenter="this.style.background='#FFF7F0'" onmouseleave="this.style.background='transparent'"><span style="font-size:1rem;">🏆</span> SSC CHSL Tier 1 · every Saturday</a><a href="ssc-cgl-tier-2-all-india-challenge-mock.html" style="display:flex;align-items:center;gap:0.75rem;padding:0.7rem 1.1rem;color:#1A202C;font-size:0.88rem;font-weight:500;border-radius:0;transition:background 0.15s;text-transform:none;letter-spacing:0;white-space:nowrap;" onmouseenter="this.style.background='#FFF7F0'" onmouseleave="this.style.background='transparent'"><span style="font-size:1rem;">🏆</span> SSC CGL Tier 2 · every Sunday</a></div></li>
-      <li><a href="current-affairs.html">Current Affairs</a></li>
-      <li><a href="study-notes.html">Study Notes</a></li>
-      <li><a href="login.html" class="nav-cta" style="background:linear-gradient(135deg,#FF6B00,#F59E0B)!important;color:white!important;border-radius:8px!important;padding:0.45rem 1.1rem!important;font-weight:700!important;">👤 Login / Register</a></li>
-    </ul>
-    <div class="hamburger" onclick="toggleMenu()">
-      <span></span><span></span><span></span>
-    </div>
+    <form class="tsh-search tsh-top" role="search" onsubmit="return false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" class="tsx-q" placeholder="Search exam, paper, chapter, test" aria-label="Search TrickySSC" autocomplete="off" enterkeyhint="go"><div class="tsx-res" hidden></div></form>
+    <a class="tsh-app" href="https://play.google.com/store/apps/details?id=com.trickyssc.app&amp;referrer=utm_source%3Dtrickyssc.com%26utm_medium%3Dweb-header" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Get the app</a>
+    <a href="login.html" class="tsh-login">👤 Login<span class="tsh-long">&nbsp;/ Register</span></a>
   </div>
 </nav>
 
-<!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#" onclick="showSection('home');toggleMenu()">🏠 Home</a>
-  <!-- Courses with expandable submenu -->
-  <div style="border-radius:8px;overflow:hidden;">
-    <a href="#" onclick="showSection('courses');toggleMenu()" style="display:flex;align-items:center;justify-content:space-between;padding:0.75rem 1rem;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:1rem;letter-spacing:0.5px;color:var(--text-dim);text-decoration:none;border-radius:8px;transition:all 0.15s;background:transparent;">
-      <span>🎓 Courses</span>
-    </a>
-    <div id="mobileCoursesMenu" style="display:none;background:#FFF7F0;border-radius:8px;margin:0 0 0.25rem 0;overflow:hidden;">
-      <a href="https://trickyssc.com/ssc-cgl.html" onclick="toggleMenu()" style="display:flex;align-items:center;gap:0.75rem;padding:0.65rem 1.5rem;color:#4A5568;font-size:0.9rem;text-decoration:none;border-bottom:1px solid #FFE8D6;text-transform:none;letter-spacing:0;">🎯 SSC CGL</a>
-      <a href="https://trickyssc.com/ssc-chsl.html" onclick="toggleMenu()" style="display:flex;align-items:center;gap:0.75rem;padding:0.65rem 1.5rem;color:#4A5568;font-size:0.9rem;text-decoration:none;border-bottom:1px solid #FFE8D6;text-transform:none;letter-spacing:0;">📋 SSC CHSL</a>
-      <a href="https://trickyssc.com/ssc-mts.html" onclick="toggleMenu()" style="display:flex;align-items:center;gap:0.75rem;padding:0.65rem 1.5rem;color:#4A5568;font-size:0.9rem;text-decoration:none;border-bottom:1px solid #FFE8D6;text-transform:none;letter-spacing:0;">📝 SSC MTS</a>
-      <a href="https://trickyssc.com/ssc-gd.html" onclick="toggleMenu()" style="display:flex;align-items:center;gap:0.75rem;padding:0.65rem 1.5rem;color:#4A5568;font-size:0.9rem;text-decoration:none;border-bottom:1px solid #FFE8D6;text-transform:none;letter-spacing:0;">🛡️ SSC GD Constable</a>
-      <a href="https://trickyssc.com/rrb-ntpc.html" onclick="toggleMenu()" style="display:flex;align-items:center;gap:0.75rem;padding:0.65rem 1.5rem;color:#4A5568;font-size:0.9rem;text-decoration:none;border-bottom:1px solid #FFE8D6;text-transform:none;letter-spacing:0;">🚆 RRB NTPC (Graduate)</a>
-      <a href="https://trickyssc.com/rrb-ntpc-ug.html" onclick="toggleMenu()" style="display:flex;align-items:center;gap:0.75rem;padding:0.65rem 1.5rem;color:#4A5568;font-size:0.9rem;text-decoration:none;border-bottom:1px solid #FFE8D6;text-transform:none;letter-spacing:0;">🚆 RRB NTPC UG (12th Level)</a>
-      <a href="https://trickyssc.com/rrb-station-master.html" onclick="toggleMenu()" style="display:flex;align-items:center;gap:0.75rem;padding:0.65rem 1.5rem;color:#4A5568;font-size:0.9rem;text-decoration:none;text-transform:none;letter-spacing:0;">🚉 RRB Station Master</a>
-    </div>
+<!-- TSSC-HOMEV3 LEFT PANEL: full height on computers, a scrolling tab row on phones -->
+<aside class="tss" id="tssPanel" aria-label="TrickySSC sections">
+  <div class="tss-brand"><b>TrickySSC</b><small>Free SSC &amp; Railway exam prep</small></div>
+  <form class="tsh-search tss-msearch" role="search" onsubmit="return false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" class="tsx-q" placeholder="Search exam, paper, chapter, test" aria-label="Search TrickySSC" autocomplete="off" enterkeyhint="go"><div class="tsx-res" hidden></div></form>
+  <div class="tss-list">
+    <a class="tss-i on" data-sec="home" href="#home" onclick="showSection('home');return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</a>
+    <button class="tss-i tss-cbtn" type="button" aria-expanded="false" aria-controls="tssCourses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Courses <span class="tss-car">▼</span></button>
+    <div class="tss-drop" id="tssCourses" hidden><a href="https://trickyssc.com/ssc-cgl.html"><span class="tss-dot" style="--c:#C2410C"></span>SSC CGL</a><a href="https://trickyssc.com/ssc-chsl.html"><span class="tss-dot" style="--c:#4338CA"></span>SSC CHSL</a><a href="https://trickyssc.com/ssc-mts.html"><span class="tss-dot" style="--c:#0F766E"></span>SSC MTS</a><a href="https://trickyssc.com/ssc-gd.html"><span class="tss-dot" style="--c:#15803D"></span>SSC GD Constable</a><a href="https://trickyssc.com/rrb-ntpc.html"><span class="tss-dot" style="--c:#1D4ED8"></span>RRB NTPC (Graduate)</a><a href="https://trickyssc.com/rrb-ntpc-ug.html" data-new><span class="tss-dot" style="--c:#4338CA"></span>RRB NTPC UG (12th Level)</a><a href="https://trickyssc.com/rrb-station-master.html" data-new><span class="tss-dot" style="--c:#0E7490"></span>RRB Station Master</a></div>
+    <a class="tss-i" data-sec="mock" href="#mock" onclick="showSection('mock');return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Mock tests</a>
+    <a class="tss-i" data-sec="pyq" href="#pyq" onclick="showSection('pyq');return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>Previous year papers</a>
+    <a class="tss-i" href="https://trickyssc.com/ssc-cgl-chapterwise.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Chapter tests</a>
+    <a class="tss-i" href="ssc-pyq-chapterwise.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>PYQ chapter tests</a>
+    <a class="tss-i tss-newi" href="/top-questions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg>Top Questions</a>
+    <button class="tss-i tss-cbtn" type="button" aria-expanded="false" aria-controls="tssAic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0z"/><path d="M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg>All India Challenge <span class="tss-car">▼</span></button>
+    <div class="tss-drop" id="tssAic" hidden><a href="ssc-chsl-tier-1-all-india-challenge-mock.html"><span class="tss-dot" style="--c:#7C3AED"></span>SSC CHSL Tier 1 · every Saturday</a><a href="ssc-cgl-tier-2-all-india-challenge-mock.html"><span class="tss-dot" style="--c:#BE185D"></span>SSC CGL Tier 2 · every Sunday</a></div>
+    <a class="tss-i" href="current-affairs.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg>Current affairs</a>
+    <a class="tss-i" href="study-notes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8"/></svg>Study notes</a>
+    <a class="tss-i" href="https://trickyssc.com/plans-and-passes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l9-9h8v8l-9 9z"/><circle cx="15.5" cy="8.5" r="1.5"/></svg>Plans &amp; passes</a>
+    <a class="tss-i" href="trickyssc-app.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>App &amp; channels</a>
+    <a class="tss-i" href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>My Dashboard</a>
   </div>
-  <a href="#" onclick="showSection('pyq');toggleMenu()">📚 PYQ Bank</a>
-  <a href="#" onclick="showSection('mock');toggleMenu();return false;">🎯 Mock Tests</a>
-  <a href="https://trickyssc.com/plans-and-passes.html">💳 Plans &amp; Passes</a>
-  <a href="https://trickyssc.com/ssc-cgl-chapterwise.html">📖 Chapter Wise Prep</a>
-  <a href="ssc-pyq-chapterwise.html" onclick="toggleMenu()">📝 PYQ Based Chapter Tests</a>
-  <a href="ssc-chsl-tier-1-all-india-challenge-mock.html">🏆 CHSL Tier 1 Challenge Mock (Sat)</a><a href="ssc-cgl-tier-2-all-india-challenge-mock.html">🏆 CGL Tier 2 Challenge Mock (Sun)</a>
-  <a href="current-affairs.html" onclick="toggleMenu()">📰 Current Affairs</a>
-  <a href="study-notes.html" onclick="toggleMenu()">📓 Study Notes</a>
-  <a href="login.html" style="background:linear-gradient(135deg,rgba(255,107,0,0.15),rgba(245,158,11,0.1));border:1px solid rgba(255,107,0,0.3);border-radius:8px;font-weight:700;color:var(--saffron)!important;">👤 Login / Register</a>
-</div>
+</aside>
 
 <!-- ==================== HOME ==================== -->
 <section id="home" class="active">
@@ -2166,23 +2262,47 @@ a.pr-full:hover{text-decoration:underline;}
      live, submitted, results out — and hidden by itself when there is nothing to show. -->
 
 <!-- ================= HERO ================= -->
-<div class="th-hero">
-  <div class="wrap hero-row">
-    <div class="hero-copy">
-      <span class="hero-tag">SSC + Railway · हिंदी &amp; English</span>
-      <h1>Free SSC <em>Previous Year Papers</em> &amp; Online Mock Tests <span style="display:block;font-size:.5em;line-height:1.3;color:#4A5568;font-weight:700;margin-top:8px">SSC CGL · CHSL · MTS · GD — plus RRB NTPC &amp; Station Master 2026-27 mock tests</span></h1>
-      <p>Mock tests for SSC CGL, CHSL, MTS, GD, RRB NTPC and RRB Station Master 2026-27, plus SSC previous year papers, chapter tests and PYQ chapter tests — each in one place, with live counts.</p>
-      <!-- TSSC-SM-XLINK-V1 (2026-11-18): Station Master strip -->
+<!-- TSSC-HOMEV3: same H1, text, Station Master link and live counts as before, in a cleaner card -->
+<div class="th-hero tsx-hero">
+  <div class="wrap">
+    <div class="tsx-herocard">
+      <div class="hero-copy">
+        <span class="hero-tag">SSC + Railway · हिंदी &amp; English</span>
+        <h1>Free SSC <em>Previous Year Papers</em> &amp; Online Mock Tests <span style="display:block;font-size:.5em;line-height:1.3;color:#4A5568;font-weight:700;margin-top:8px">SSC CGL · CHSL · MTS · GD — plus RRB NTPC &amp; Station Master 2026-27 mock tests</span></h1>
+        <p>Mock tests for SSC CGL, CHSL, MTS, GD, RRB NTPC and RRB Station Master 2026-27, plus SSC previous year papers, chapter tests and PYQ chapter tests — each in one place, with live counts.</p>
+        <div class="tsx-cta"><a class="tsx-b1" href="#home" data-jump="h-mocks">Take a free mock now</a><a class="tsx-b2" href="#home" data-jump="h-pyq">Solve PYQs free</a></div>
+        <!-- TSSC-SM-XLINK-V1 (2026-11-18): Station Master strip -->
       <a href="https://trickyssc.com/rrb-station-master-mock-test.html" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;align-self:flex-start;margin-top:12px;background:#ECFEFF;border:1px solid #A5F3FC;color:#164E63;text-decoration:none;font-size:14px;font-weight:600;border-radius:12px;padding:8px 14px;line-height:1.4">&#128649; <b>RRB Station Master (CEN 08/2026)</b> · Mock 1–3 free &rarr;</a>
+      </div>
+      <div class="tsx-sample"><div class="k">Sample result · SSC CGL Tier 1 mock</div><div class="tsx-sg"><div><b style="color:#FDBA74">142</b><span>Score / 200</span></div><div><b style="color:#86EFAC">86%</b><span>Accuracy</span></div><div><b style="color:#93C5FD">#37</b><span>Rank</span></div></div><div class="tsx-bar"><span>Quant</span><i><b style="width:76%;background:#FDBA74"></b></i><em>38/50</em></div><div class="tsx-bar"><span>Reasoning</span><i><b style="width:88%;background:#86EFAC"></b></i><em>44/50</em></div><div class="tsx-bar"><span>English</span><i><b style="width:72%;background:#60A5FA"></b></i><em>36/50</em></div><div class="tsx-bar"><span>GK</span><i><b style="width:48%;background:#F472B6"></b></i><em>24/50</em></div><div class="tsx-weak">Weak area: <b>Geometry</b>, <b>Para Jumbles</b> · practise next</div></div>
     </div>
-    <div>
-      <dl class="live-stats">
+    <dl class="live-stats">
         <div><dt>PYQ questions</dt><dd data-live="hero.pyqQ">42,692</dd></div>
         <div><dt>mock tests</dt><dd>630</dd></div>
         <div><dt>PYQ chapter tests</dt><dd data-live="hero.pyqTests">924</dd></div>
+        <div><dt>exams covered</dt><dd>7</dd></div>
       </dl>
-      <div class="live-note"><span class="dot" aria-hidden="true"></span><span>Live counts · <span data-live="hero.updated">PYQs updated with every upload</span></span></div>
+    <div class="live-note"><span class="dot" aria-hidden="true"></span><span>Live counts · <span data-live="hero.updated">PYQs updated with every upload</span></span></div>
+    <!-- phones only: the All India Challenge strips (filled by /tssc-aic.js; each hides itself when there is nothing to show) -->
+    <div class="tsx-aicm"><div data-aic="strip" data-aic-series="chsl" hidden></div><div data-aic="strip" hidden></div></div>
+  </div>
+</div>
+
+<!-- ================= CHOOSE YOUR COURSE (TSSC-HOMEV3) ================= -->
+<div class="tsx-courses" id="h-course-cards">
+  <div class="wrap">
+    <div class="tsx-head"><span class="tsx-h">Choose your course</span><span>Open a course for its mocks, PYQs and chapter tests</span></div>
+    <div class="tsx-cgrid">
+      <div class="tsx-cc" style="--c:#C2410C"><a class="tsx-cc-main" href="https://trickyssc.com/ssc-cgl.html"><b>SSC CGL</b><small>Graduate · Tier 1 &amp; Tier 2</small><span class="go">Open course →</span></a><a class="tsx-cc-free" href="https://trickyssc.com/ssc-cgl-mock-test.html">Free mock →</a></div>
+      <div class="tsx-cc" style="--c:#4338CA"><a class="tsx-cc-main" href="https://trickyssc.com/ssc-chsl.html"><b>SSC CHSL</b><small>12th level · Tier 1 &amp; Tier 2</small><span class="go">Open course →</span></a><a class="tsx-cc-free" href="https://trickyssc.com/ssc-chsl-mock-test.html">Free mock →</a></div>
+      <div class="tsx-cc" style="--c:#0F766E"><a class="tsx-cc-main" href="https://trickyssc.com/ssc-mts.html"><b>SSC MTS</b><small>10th level</small><span class="go">Open course →</span></a><a class="tsx-cc-free" href="https://trickyssc.com/ssc-mts-mock-test.html">Free mock →</a></div>
+      <div class="tsx-cc" style="--c:#15803D"><a class="tsx-cc-main" href="https://trickyssc.com/ssc-gd.html"><b>SSC GD</b><small>Constable</small><span class="go">Open course →</span></a><a class="tsx-cc-free" href="https://trickyssc.com/ssc-gd-mock-test.html">Free mock →</a></div>
+      <div class="tsx-cc" style="--c:#1D4ED8"><a class="tsx-cc-main" href="https://trickyssc.com/rrb-ntpc.html"><b>RRB NTPC</b><small>Graduate · CBT-1</small><span class="go">Open course →</span></a><a class="tsx-cc-free" href="https://trickyssc.com/rrb-ntpc-mock-test.html">Free mock →</a></div>
+      <div class="tsx-cc" style="--c:#4338CA"><a class="tsx-cc-main" href="https://trickyssc.com/rrb-ntpc-ug.html"><b data-new>RRB NTPC UG</b><small>12th level</small><span class="go">Open course →</span></a><a class="tsx-cc-free" href="https://trickyssc.com/rrb-ntpc-ug-mock-test.html">Free mock →</a></div>
+      <div class="tsx-cc" style="--c:#0E7490"><a class="tsx-cc-main" href="https://trickyssc.com/rrb-station-master.html"><b data-new>RRB Station Master</b><small>CEN 08/2026</small><span class="go">Open course →</span></a><a class="tsx-cc-free" href="https://trickyssc.com/rrb-station-master-mock-test.html">Free mock →</a></div>
     </div>
+    <div class="tsx-soon"><span>Coming soon: <b>UP Police Constable · SSC CPO · RRB Group D</b></span><a href="https://t.me/trickyssc" target="_blank" rel="noopener">Notify me on Telegram →</a></div>
+    <div class="tsx-div">Everything on TrickySSC</div>
   </div>
 </div>
 
@@ -3939,7 +4059,7 @@ a.pr-full:hover{text-decoration:underline;}
 
   // ===== MOBILE MENU =====
   function toggleMenu() {
-    document.getElementById('mobileMenu').classList.toggle('open');
+    var mm = document.getElementById('mobileMenu'); if (mm) mm.classList.toggle('open');
   }
 
   // ===== PYQ SIDEBAR ACTIVE =====
@@ -4830,6 +4950,7 @@ onAuthStateChanged(_auth, async user => {
      one is closed (or is not shown today). If the challenge script never answers, open after 7 s anyway. */
   function openNow(){ box.classList.add('on'); }
   function openWhenFree(){
+    if(document.documentElement.classList.contains('tsx-nopop')) return;   // TSSC-HOMEV3: no pop-up by itself on phones
     if(!document.body.hasAttribute('data-aic-popup')){ setTimeout(openNow, DELAY); return; }
     var went=false;
     function go(){ if(went) return; went=true; setTimeout(openNow, 400); }
@@ -4869,5 +4990,111 @@ onAuthStateChanged(_auth, async user => {
 })();
 </script>
 <script src="/tssc-getapp.js" defer></script>   <!-- TSSC-WEBONLY-V1: Android get-the-app card (in preview until LIVE = true in the file) -->
+
+<!-- TSSC-HOMEV3: left panel (active tab, Courses drop-down), jump buttons, and the search box -->
+<script>
+(function () {
+  var panel = document.getElementById('tssPanel'); if (!panel) return;
+  /* active tab follows the visible section */
+  function mark() {
+    var cur = document.querySelector('section.active'), id = cur ? cur.id : 'home';
+    var tabs = panel.querySelectorAll('.tss-i[data-sec]');
+    for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('on', tabs[i].getAttribute('data-sec') === id);
+    var on = panel.querySelector('.tss-i.on'), list = panel.querySelector('.tss-list');
+    if (on && list && list.scrollWidth > list.clientWidth) { try { list.scrollTo({ left: Math.max(0, on.offsetLeft - 14), behavior: 'smooth' }); } catch (e) { list.scrollLeft = on.offsetLeft - 14; } }
+  }
+  if (typeof window.showSection === 'function') {
+    var orig = window.showSection;
+    window.showSection = function () { var r = orig.apply(this, arguments); mark(); return r; };
+  }
+  window.addEventListener('popstate', function () { setTimeout(mark, 0); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark); else mark();
+  window.addEventListener('load', mark);
+  /* Courses drop-down */
+  var btns = panel.querySelectorAll('.tss-cbtn');
+  function shut(except) {
+    for (var i = 0; i < btns.length; i++) { var d = document.getElementById(btns[i].getAttribute('aria-controls'));
+      if (d && d !== except) { d.hidden = true; btns[i].setAttribute('aria-expanded', 'false'); } }
+  }
+  for (var i = 0; i < btns.length; i++) (function (cb) {
+    var cd = document.getElementById(cb.getAttribute('aria-controls')); if (!cd) return;
+    cb.addEventListener('click', function (e) {
+      e.stopPropagation(); var open = cd.hidden;
+      if (window.innerWidth <= 900) shut(cd);                  // on phones only one list floats at a time
+      cd.hidden = !open; cb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })(btns[i]);
+  document.addEventListener('click', function (e) {          // on phones a list floats, so a tap elsewhere closes it
+    if (window.innerWidth > 900) return;
+    var ds = panel.querySelectorAll('.tss-drop');
+    for (var i = 0; i < ds.length; i++) if (!ds[i].hidden && ds[i].contains(e.target)) return;
+    shut(null);
+  });
+  /* search: every link on this page (home, mock tests, PYQ bank, courses, footer ...) */
+  var IDX = null;
+  function clean(t) { return (t || '').replace(/\s+/g, ' ').trim(); }
+  function build() {
+    IDX = []; var seen = {};
+    var all = document.querySelectorAll('section a[href], footer a[href], #tssPanel a[href]');
+    for (var i = 0; i < all.length; i++) {
+      var a = all[i], href = a.getAttribute('href') || '';
+      if (!href || href === '#' || /^(javascript:|mailto:|tel:)/i.test(href) || a.closest('.tsx-res')) continue;
+      var txt = clean(a.textContent.replace(/\bNEW\b/g, ' ')).replace(/[→›»]+$/, '').trim();
+      if (txt.length < 2 || txt.length > 90) continue;
+      var ctx = '', box = a.closest('.sec,.tsx-courses,aside,footer,section');
+      if (box) { var h = box.querySelector('h2,h3,.tsx-h'); ctx = h ? clean(h.textContent) : (box.tagName === 'FOOTER' ? 'Footer' : box.tagName === 'ASIDE' ? 'Menu' : ''); }
+      var card = a.closest('.card,article,li,.tsx-cc,[class*="card"]'), ctx2 = '';
+      if (card && card !== a) { var hh = card.querySelector('h3,b,strong'); if (hh && !a.contains(hh)) ctx2 = clean(hh.textContent.replace(/\bNEW\b/g, ' ')); }
+      if (ctx2 && txt.length < 26 && txt.toLowerCase().indexOf(ctx2.toLowerCase()) === -1) txt = ctx2 + ' · ' + txt;
+      var key = txt.toLowerCase(); if (seen[key] || seen[href]) continue; seen[key] = seen[href] = 1;
+      var low = (txt + ' ' + ctx + ' ' + ctx2 + ' ' + href.replace(/[-_.\/]/g, ' ')).toLowerCase();
+      low += ' ' + low.replace(/\btier ii\b/g, 'tier 2').replace(/\btier i\b/g, 'tier 1') + (/maths|quant/.test(low) ? ' maths quant math' : '') + (/previous year|pyq/.test(low) ? ' pyq previous year papers' : '');
+      IDX.push({ a: a, href: href, t: txt, c: ctx, s: low });
+    }
+  }
+  function run(input, box) {
+    var q = clean(input.value).toLowerCase();
+    if (!q) { box.hidden = true; box.innerHTML = ''; return; }
+    if (!IDX) build();
+    var words = q.split(' '), out = [];
+    for (var i = 0; i < IDX.length && out.length < 60; i++) {
+      var it = IDX[i], ok = true;
+      for (var w = 0; w < words.length; w++) if (it.s.indexOf(words[w]) === -1) { ok = false; break; }
+      if (ok) out.push(it);
+    }
+    out.sort(function (x, y) { return (x.t.toLowerCase().indexOf(q) === -1) - (y.t.toLowerCase().indexOf(q) === -1); });
+    out = out.slice(0, 8);
+    box.innerHTML = '';
+    if (!out.length) { box.innerHTML = '<div class="none">Nothing found. Try “CGL mock”, “CHSL PYQ”, “current affairs”.</div>'; box.hidden = false; return; }
+    out.forEach(function (it, n) {
+      var r = document.createElement('a'); r.href = it.href; if (n === 0) r.className = 'k';
+      var b = document.createElement('b'); b.textContent = it.t; r.appendChild(b);
+      if (it.c) { var sm = document.createElement('small'); sm.textContent = it.c; r.appendChild(sm); }
+      r.addEventListener('click', function (e) { if (it.href.charAt(0) === '#') { e.preventDefault(); it.a.click(); } box.hidden = true; });
+      box.appendChild(r);
+    });
+    box.hidden = false;
+  }
+  var inputs = document.querySelectorAll('.tsx-q');
+  for (var k = 0; k < inputs.length; k++) (function (input) {
+    var box = input.parentNode.querySelector('.tsx-res');
+    input.addEventListener('input', function () { run(input, box); });
+    input.addEventListener('focus', function () { if (input.value) run(input, box); });
+    input.addEventListener('keydown', function (e) {
+      var items = box.querySelectorAll('a'), cur = box.querySelector('a.k'), i = Array.prototype.indexOf.call(items, cur);
+      if (e.key === 'Escape') { box.hidden = true; input.blur(); }
+      else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && items.length) {
+        e.preventDefault(); if (cur) cur.className = '';
+        i = e.key === 'ArrowDown' ? Math.min(items.length - 1, i + 1) : Math.max(0, i - 1);
+        items[i].className = 'k'; items[i].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter' && cur) { e.preventDefault(); cur.click(); if (cur.getAttribute('href').charAt(0) !== '#') location.href = cur.href; }
+    });
+  })(inputs[k]);
+  document.addEventListener('click', function (e) {
+    var bs = document.querySelectorAll('.tsx-res');
+    for (var i = 0; i < bs.length; i++) if (!bs[i].parentNode.contains(e.target)) bs[i].hidden = true;
+  });
+})();
+</script>
 </body>
 </html>
