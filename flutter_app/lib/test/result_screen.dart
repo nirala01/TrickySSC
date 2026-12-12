@@ -411,10 +411,12 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
   }
 
   // ---- TSSC-REVISION-V1: Save button (mocks and previous-year papers; chapter tests are not on the revision lists)
-  bool get _canSave => widget.paper.chapter == null;
+  // TSSC-QSAVE-V1 (2026-12-12): chapter tests too (key "d~<question id>" + meta, the same as Save during practice)
+  bool get _canSave => true;
   String? _savingKey;
   String _revKeyOf(int i) {
     final q = p.questions[i];
+    if (widget.paper.chapter != null) return chapterSaveKey('${q.raw['id'] ?? ''}');
     final own = '${q.raw['_rk'] ?? ''}';
     return own.isNotEmpty ? own : revKey(p.rules.mockId, q.qNumOr(i + 1));
   }
@@ -425,7 +427,8 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
     final key = _revKeyOf(i);
     final on = !RevStore.isSaved(key);
     setState(() => _savingKey = key);
-    final ok = await RevStore.setSaved(u.uid, key, on);
+    final ch = widget.paper.chapter;
+    final ok = await RevStore.setSaved(u.uid, key, on, meta: ch == null ? null : chapterSaveMeta(p.questions[i], ch, i + 1));
     if (!mounted) return;
     setState(() => _savingKey = null);
     final m = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
@@ -612,7 +615,7 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
           const SizedBox(width: 6),
           Expanded(child: Text(_section(i), overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: fgc(const Color(0xFF64748B))))),
           if (secs > 0) Text('⏱ ${secs ~/ 60}:${(secs % 60).toString().padLeft(2, '0')}', style: TextStyle(fontSize: 12, color: fgc(const Color(0xFF64748B)))),
-          if (_canSave) _saveBtn(i),
+          if (_canSave && _revKeyOf(i) != 'd~') _saveBtn(i),
         ]),
         if ('${q.raw['_from'] ?? ''}'.isNotEmpty)
           Padding(
