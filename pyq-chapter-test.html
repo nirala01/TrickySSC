@@ -3172,6 +3172,7 @@ function buildSectionedReview(){
   });
   const tabBar=secs.length>1?`<div class="rv-tabs" id="rvTabs">${tabsHtml}</div>`:'';
   reviewEl.innerHTML=`<div class="rv-wrap">${tabBar}${panelsHtml}</div>`;
+  try{ reviewEl.querySelectorAll('.review-item[id^="rvq"]').forEach(function(it){ const i=parseInt(it.id.slice(3),10); if(questions[i]) pracSaveRow(it,questions[i]); }); }catch(_){}   /* TSSC-QSAVE-V1: Save on every solution after a timed chapter test */
   mathDress(reviewEl);
   // The first panel is visible, so the call above rendered its math; mark it
   // so _rvActivate doesn't redo it. Other panels render lazily when shown.

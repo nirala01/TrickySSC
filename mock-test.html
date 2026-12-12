@@ -1676,6 +1676,7 @@ function _qtTick(){try{const now=Date.now();if(_qtLast!==null&&!paused&&_qtAt)_q
    answers and time. Additive only — nothing here touches the paywall, gate, login or REST paths. ── */
 window.__tsscResumeAdapter={
   review:()=>!!REVIEW_ID,
+  curQn:()=>{ const q=questions[currentQ]; return q?(parseInt(q.qNum,10)||(currentQ+1)):0; },   /* TSSC-QSAVE-V1: Save chip in tssc-revision.js */
   uid:()=>(currentUser&&currentUser.uid)||'',
   id:()=>'',
   count:()=>questions.length,

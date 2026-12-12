@@ -366,7 +366,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
     pr.visited.add(pr.current);
     WidgetsBinding.instance.addObserver(this);
     _start();
-    if (p.chapter != null) _loadSaved(); // TSSC-PRACSAVE-V1 (TSSC-QSAVE-V1: every chapter test, timed too)
+    _loadSaved(); // TSSC-PRACSAVE-V1 (TSSC-QSAVE-V1: every test, so the Save icon shows its state)
   }
 
   @override
@@ -465,14 +465,24 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
     }).catchError((_) {});
   }
 
+  // TSSC-QSAVE-V1: the Save key of the question on screen — chapter tests by question id, mocks / PYQs by paper + number
+  // (the same keys the Solutions screen uses, so a question saved in either place shows as saved in both)
+  String _qSaveKey() {
+    if (p.chapter != null) {
+      final id = '${q.raw['id'] ?? ''}';
+      return id.isEmpty ? '' : chapterSaveKey(id);
+    }
+    final own = '${q.raw['_rk'] ?? ''}';
+    return own.isNotEmpty ? own : (p.rules.mockId.isEmpty ? '' : revKey(p.rules.mockId, q.qNumOr(pr.current + 1)));
+  }
+
   Future<void> _toggleSave() async {
     final ch = p.chapter;
-    final id = '${q.raw['id'] ?? ''}';
-    if (ch == null || id.isEmpty || _saveBusy) return;
-    final key = chapterSaveKey(id);
+    final key = _qSaveKey();
+    if (key.isEmpty || _saveBusy) return;
     final on = !RevStore.isSaved(key);
     setState(() => _saveBusy = true);
-    final ok = await RevStore.setSaved(widget.user.uid, key, on, meta: chapterSaveMeta(q, ch, pr.current + 1));
+    final ok = await RevStore.setSaved(widget.user.uid, key, on, meta: ch == null ? null : chapterSaveMeta(q, ch, pr.current + 1));
     if (!mounted) return;
     setState(() => _saveBusy = false);
     ScaffoldMessenger.of(context)
@@ -484,7 +494,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
   }
 
   Widget _saveRow() {
-    final on = RevStore.isSaved(chapterSaveKey('${q.raw['id'] ?? ''}'));
+    final on = RevStore.isSaved(_qSaveKey());
     const c = Color(0xFFC2410C);
     return Align(
       alignment: Alignment.centerRight,
@@ -1055,12 +1065,12 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                               Text('Q ${pr.current + 1}', style: baloo(21)),
                               Text('  / ${p.questions.length}', style: const TextStyle(color: Color(0xFF8B8FB3), fontWeight: FontWeight.w800)),
                               // TSSC-QSAVE-V1 (2026-12-12): Save on every chapter-test question, any time (Testbook-style bookmark)
-                              if (p.chapter != null && '${q.raw['id'] ?? ''}'.isNotEmpty)
+                              if (_qSaveKey().isNotEmpty)
                                 IconButton(
                                   tooltip: 'Save for revision',
                                   visualDensity: VisualDensity.compact,
                                   onPressed: _saveBusy ? null : _toggleSave,
-                                  icon: Icon(RevStore.isSaved(chapterSaveKey('${q.raw['id'] ?? ''}')) ? Icons.bookmark : Icons.bookmark_border,
+                                  icon: Icon(RevStore.isSaved(_qSaveKey()) ? Icons.bookmark : Icons.bookmark_border,
                                       color: fgc(const Color(0xFFC2410C)), size: 24),
                                 ),
                               const Spacer(),

@@ -1,4 +1,5 @@
-/* TSSC-REVISION-V1 — "Save for revision" on every solution of a mock / previous-year paper.
+/* TSSC-REVISION-V1 — "Save for revision" on every solution of a mock / previous-year paper,
+   and (TSSC-QSAVE-V1) a Save chip next to the question number during the test.
 
    Loaded (type="module") on the mock and PYQ test screens. The engines are not edited: when the
    solutions are drawn, a Save button is added at the end of each question's card.
@@ -51,7 +52,11 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
     '.tsrv-btn.on{background:#C2410C;color:#fff;}.tsrv-btn.on svg{fill:currentColor;}' +
     '.tsrv-btn:disabled{opacity:.6;cursor:default;}' +
     '.tsrv-link{font-size:12.5px;font-weight:700;color:#C2410C;text-decoration:none;}' +
-    '.tsrv-msg{font-size:12.5px;font-weight:600;color:#B91C1C;}';
+    '.tsrv-msg{font-size:12.5px;font-weight:600;color:#B91C1C;}' +
+    '.tsrv-chip{min-height:38px;}' +
+    'html.tssc-dark .tsrv-btn,body.tssc-dark .tsrv-btn{background:transparent;color:#FB923C;border-color:#FB923C;}' +
+    'html.tssc-dark .tsrv-btn.on,body.tssc-dark .tsrv-btn.on{background:#C2410C;color:#fff;}' +
+    '#tsrvToast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#1E293B;color:#fff;font-size:13.5px;font-weight:600;padding:10px 16px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:99999;max-width:90vw;text-align:center;transition:opacity .25s;}';
   function addCss() {
     if (document.getElementById('tsrv-css')) return;
     const s = document.createElement('style'); s.id = 'tsrv-css'; s.textContent = css;
@@ -62,7 +67,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
   function paint(btn) {
     const on = !!(saved && saved[keyOf(btn.getAttribute('data-qn'))]);
     btn.classList.toggle('on', on);
-    btn.innerHTML = ICON + (on ? 'Saved' : 'Save for revision');
+    btn.innerHTML = ICON + (on ? 'Saved' : (btn.classList.contains('tsrv-chip') ? 'Save' : 'Save for revision'));
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     const link = btn.parentNode && btn.parentNode.querySelector('.tsrv-link');
     if (link) link.style.display = on ? '' : 'none';
@@ -71,9 +76,11 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 
   async function toggle(btn) {
     if (busy) return;
-    const row = btn.parentNode, msg = row.querySelector('.tsrv-msg');
-    msg.textContent = '';
-    if (!uid) { msg.textContent = 'Log in to save questions.'; return; }
+    const chip = btn.classList.contains('tsrv-chip');
+    const row = btn.parentNode, msg = chip ? null : row.querySelector('.tsrv-msg');
+    const say = t => { if (msg) msg.textContent = t; else if (t) toast(t); };
+    say('');
+    if (!uid) { say('Log in to save questions.'); return; }
     const key = keyOf(btn.getAttribute('data-qn'));
     const on = !(saved && saved[key]);
     busy = true; btn.disabled = true;
@@ -82,14 +89,41 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
       await setDoc(doc(db, 'users', uid), { rev: { s: { [key]: on ? now : deleteField() } } }, { merge: true });
       saved = saved || {};
       if (on) saved[key] = now; else delete saved[key];
+      if (chip) toast(on ? 'Saved to My Revision (Dashboard \u203a My Revision)' : 'Removed from Saved');
     } catch (e) {
-      msg.textContent = 'Could not save just now. Check your internet and try again.';
+      say('Could not save just now. Check your internet and try again.');
     }
     busy = false; btn.disabled = false;
     paintAll();
   }
 
+  function toast(t) {
+    let el = document.getElementById('tsrvToast');
+    if (!el) { el = document.createElement('div'); el.id = 'tsrvToast'; document.body.appendChild(el); }
+    el.textContent = t; el.style.opacity = '1'; clearTimeout(el._t); el._t = setTimeout(() => { el.style.opacity = '0'; }, 2200);
+  }
+
+  /* TSSC-QSAVE-V1 (2026-12-12): a "Save" chip next to the question number while the test is on, so a question
+     can be saved before or after answering. The page tells which question is showing (__tsscResumeAdapter.curQn). */
+  function chip() {
+    const A = window.__tsscResumeAdapter, row = document.querySelector('.qNum-row');
+    if (!row || !A || typeof A.curQn !== 'function') return;
+    let btn = row.querySelector('.tsrv-chip');
+    let qn = 0; try { qn = (A.review && A.review()) ? 0 : (parseInt(A.curQn(), 10) || 0); } catch (e) { qn = 0; }
+    if (!qn || !uid) { if (btn) btn.style.display = 'none'; return; }
+    addCss();
+    if (!btn) {
+      btn = document.createElement('button'); btn.type = 'button'; btn.className = 'tsrv-btn tsrv-chip';
+      btn.title = 'Save this question for revision';
+      btn.addEventListener('click', () => toggle(btn));
+      row.appendChild(btn);
+    }
+    btn.style.display = '';
+    if (btn.getAttribute('data-qn') !== String(qn) || !btn.innerHTML) { btn.setAttribute('data-qn', String(qn)); paint(btn); }
+  }
+
   function dress() {
+    try { chip(); } catch (e) {}
     const items = document.querySelectorAll('.review-item[data-qn]');
     if (!items.length) return;
     addCss();
@@ -119,13 +153,13 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
   try {
     onAuthStateChanged(auth, async u => {
       uid = u ? u.uid : ''; saved = null;
-      if (!uid) { paintAll(); return; }
+      if (!uid) { paintAll(); try { chip(); } catch (e) {} return; }
       try {
         const sn = await getDoc(doc(db, 'users', uid));
         const rev = sn.exists() ? (sn.data().rev || {}) : {};
         saved = Object.assign({}, rev.s || {});
       } catch (e) { saved = {}; }
-      paintAll();
+      paintAll(); try { chip(); } catch (e) {}
     });
   } catch (e) {}
 })();
