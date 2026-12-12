@@ -2086,7 +2086,7 @@ a.pr-full:hover{text-decoration:underline;}
 .th .box-head{padding:14px 18px;border-bottom:1px solid var(--line-2)}
 .th .box-head h2{font-size:21px;font-weight:700}
 .th .box-head small{font-size:12px;color:var(--ink-2)}
-.th .up-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:12px 14px 4px}
+.th .up-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:12px 14px 4px}
 .th .up-tabs button{min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:600 14px 'Hind',sans-serif;cursor:pointer;color:var(--ink)}
 .th .up-tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .th .up-list{list-style:none;margin:0;padding:0}
@@ -2648,10 +2648,11 @@ a.pr-full:hover{text-decoration:underline;}
 <div class="sec">
   <div class="wrap two-col">
     <div class="box">
-      <div class="box-head"><h2>SSC &amp; Railway exam updates</h2><small>Updated 12 Nov 2026</small></div>
+      <div class="box-head"><h2>SSC, Railway &amp; UP Police exam updates</h2><small>Updated 12 Dec 2026</small></div>
       <div class="up-tabs" role="tablist" aria-label="Update type">
         <button role="tab" id="h-ut-ssc" aria-controls="h-up-ssc" aria-selected="true" data-cat="ssc">SSC</button>
         <button role="tab" id="h-ut-rail" aria-controls="h-up-rail" aria-selected="false" data-cat="rail" tabindex="-1">Railway</button>
+        <button role="tab" id="h-ut-upp" aria-controls="h-up-upp" aria-selected="false" data-cat="upp" tabindex="-1">UP Police</button>
         <button role="tab" id="h-ut-result" aria-controls="h-up-result" aria-selected="false" data-cat="result" tabindex="-1">Results</button>
       </div>
       <ul class="up-list" role="tabpanel" id="h-up-ssc" aria-labelledby="h-ut-ssc" data-cat="ssc">
@@ -2665,12 +2666,17 @@ a.pr-full:hover{text-decoration:underline;}
         <li><a class="up-row" href="https://trickyssc.com/rrb-ntpc-mock-test.html"><span><b>RRB NTPC Graduate (CEN 06/2026)</b><small>3,548 posts · applications closed 6 Nov 2026 · CBT-1 date awaited</small></span><span class="th-tag tag-soon">Railway</span></a></li>
         <li><a class="up-row" href="https://trickyssc.com/rrb-ntpc-ug-mock-test.html"><span><b>RRB NTPC Undergraduate (CEN 07/2026)</b><small>1,688 posts · applications closed 15 Nov 2026 · CBT-1 date awaited</small></span><span class="th-tag tag-soon">Railway</span></a></li>
       </ul>
+      <!-- TSSC-UPP-V1 (2026-12-12): UP Police Constable and SI 2026 exam-info rows -->
+      <ul class="up-list" role="tabpanel" id="h-up-upp" aria-labelledby="h-ut-upp" data-cat="upp" hidden>
+        <li><a class="up-row" href="https://trickyssc.com/up-police-constable-2026.html"><span><b>UP Police Constable 2026-27</b><small>2,954 posts · apply 11 Dec 2026 – 10 Jan 2027</small></span><span class="th-tag" style="background:#DCFCE7;color:#166534">Form open</span></a></li>
+        <li><a class="up-row" href="https://trickyssc.com/up-police-si-2026.html"><span><b>UP Police SI 2026</b><small>1,668 posts · apply till 4 Jan 2027</small></span><span class="th-tag" style="background:#DCFCE7;color:#166534">Form open</span></a></li>
+      </ul>
       <ul class="up-list" role="tabpanel" id="h-up-result" aria-labelledby="h-ut-result" data-cat="result" hidden>
         <li><a class="up-row" href="https://trickyssc.com/ssc-gd-2027.html"><span><b>SSC GD Constable 2026</b><small>Result declared 12 Oct 2026</small></span><span class="th-tag tag-free">Result</span></a></li>
         <li><a class="up-row" href="https://trickyssc.com/ssc-selection-post-14.html"><span><b>SSC Selection Post Phase XIV</b><small>Exam held 16–26 Sep 2026 · result awaited</small></span><span class="th-tag" style="background:#FFEDD5;color:#9A3412">Awaited</span></a></li>
         <li><a class="up-row" href="https://trickyssc.com/ssc-chsl-2026.html"><span><b>SSC CHSL 2025 Final</b><small>Result declared 17 Aug 2026</small></span><span class="th-tag tag-free">Result</span></a></li>
       </ul>
-      <div class="up-foot">Dates from ssc.gov.in and rrbapply.gov.in notices. Always confirm on the official website.</div>
+      <div class="up-foot">Dates from ssc.gov.in, rrbapply.gov.in and uppbpb.gov.in notices. Always confirm on the official website.</div>
     </div>
 
     <div class="box faq">
