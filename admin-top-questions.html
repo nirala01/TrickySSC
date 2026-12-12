@@ -297,7 +297,7 @@ function renderReport(s) {
     return `<tr><td><b>${esc(r.name)}</b>${r.note ? `<div class="sub">${esc(r.note)}</div>` : ''}${r.typed ? '' : '<div class="sub">⚠ types not tagged yet — picked as one type</div>'}
       <details class="rep"><summary class="sub">types</summary><table><thead><tr><th>Type</th><th>PYQs</th><th>With data</th><th>Hot</th><th>Picked</th></tr></thead><tbody>${types}</tbody></table></details></td>
       <td>${r.pool}</td><td>${r.withData || 0}</td><td><b>${r.selected || 0}</b> / ${r.target || 0}</td><td>${gr}</td><td>${gaps || '<span class="chip ok">every type in</span>'}</td>
-      <td class="sub">${ex.reported ? ex.reported + ' reported · ' : ''}${ex.figure ? ex.figure + ' no figure · ' : ''}${ex.duplicate ? ex.duplicate + ' duplicate' : ''}</td></tr>`; }).join('') || '<tr><td colspan="7">Nothing for this subject.</td></tr>';
+      <td class="sub">${ex.reported ? ex.reported + ' reported · ' : ''}${ex.figure ? ex.figure + ' no figure · ' : ''}${ex.keycheck ? ex.keycheck + ' key in doubt · ' : ''}${ex.duplicate ? ex.duplicate + ' duplicate' : ''}</td></tr>`; }).join('') || '<tr><td colspan="7">Nothing for this subject.</td></tr>';
 }
 boot();
 }

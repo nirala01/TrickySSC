@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Answer Key Checker — TrickySSC admin</title>
+<style>
+  :root{--bg:#0f172a;--panel:#fff;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;
+        --ok:#16a34a;--ok-bg:#f0fdf4;--warn:#d97706;--warn-bg:#fffbeb;--bad:#dc2626;--bad-bg:#fef2f2;--chip:#f1f5f9}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",Arial,sans-serif;color:var(--ink);background:#f8fafc}
+  header{background:var(--bg);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+  header h1{font-size:16px;margin:0;font-weight:600}
+  header .spacer{flex:1}
+  header .who{font-size:12px;color:#cbd5e1}
+  main{max-width:1250px;margin:0 auto;padding:18px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+  .panel h2{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:0 0 12px}
+  .step{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:700;margin-right:8px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+  label.f{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+  input[type=text],input[type=password],input[type=number],select{padding:8px 10px;border:1px solid var(--line);border-radius:7px;font:inherit;background:#fff;min-width:150px}
+  input[type=number]{min-width:90px;width:100px}
+  button{padding:8px 14px;border:1px solid transparent;border-radius:7px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+  button.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  button.ghost:hover{background:#f8fafc}
+  button.sm{padding:3px 8px;font-size:12px;font-weight:500}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button.danger{background:var(--bad)}
+  button.okb{background:var(--ok)}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+  .chip{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;margin:2px 4px 2px 0}
+  .chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.warn{background:var(--warn-bg);color:var(--warn)} .chip.bad{background:var(--bad-bg);color:var(--bad)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);background:#f8fafc}
+  .st{font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;white-space:nowrap}
+  .st.todo{background:var(--chip);color:var(--muted)} .st.run{background:#dbeafe;color:#1d4ed8}
+  .st.done{background:var(--ok-bg);color:var(--ok)} .st.part{background:var(--warn-bg);color:var(--warn)} .st.fail{background:var(--bad-bg);color:var(--bad)}
+  .st.skip{background:var(--chip);color:var(--muted)} .st.skipped{background:#fff;color:var(--muted);border:1px dashed var(--line)}
+  .barwrap{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0}
+  .bar{height:100%;width:0;background:var(--accent);transition:width .3s}
+  .log{font:12px/1.5 ui-monospace,Consolas,monospace;background:#0b1220;color:#cbd5e1;border-radius:8px;padding:10px;max-height:220px;overflow:auto;white-space:pre-wrap}
+  .log .e{color:#fca5a5} .log .w{color:#fcd34d} .log .o{color:#86efac}
+  .note{background:var(--warn-bg);border:1px solid #fde68a;color:#92400e;border-radius:8px;padding:10px 12px;font-size:12.5px;margin-bottom:14px}
+  .groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+  .grp{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;gap:8px;align-items:flex-start;background:#fff;cursor:pointer}
+  .grp.sel{border-color:var(--accent);background:#eff6ff}
+  .grp small{color:var(--muted);display:block}
+  .review{background:#f8fafc;border-top:1px solid var(--line)}
+  .review td{font-size:12.5px}
+  .qt{max-width:430px}
+  .hidden{display:none!important}
+  .opts label{font-size:13px;display:block;margin:3px 0}
+  .subj label{display:inline-block;margin-right:12px;font-size:13px}
+  .sol{background:#fff;border:1px solid var(--line);border-radius:7px;padding:6px 8px;margin-top:4px;font-size:12px;white-space:pre-wrap;max-height:180px;overflow:auto}
+  .k{font-weight:700;padding:1px 6px;border-radius:4px;background:var(--chip)}
+  .k.g{background:var(--ok-bg);color:var(--ok)} .k.r{background:var(--bad-bg);color:var(--bad)}
+  .bad{color:var(--bad);font-weight:600}
+  .vs-ok{color:var(--ok);font-weight:700} .vs-fix{color:var(--accent);font-weight:700} .vs-bad{color:var(--bad);font-weight:700} .vs-unsure{color:var(--warn);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <h1>Answer Key Checker</h1>
+  <span class="who" id="who">not signed in</span>
+  <div class="spacer"></div>
+  <span class="who" id="usage"></span>
+  <button class="ghost" id="signIn">Sign in</button>
+</header>
+<main>
+  <div class="note">
+    Finds questions where the <b>answer key</b>, the <b>written solution</b> and the <b>real answer</b> don't agree
+    (the "Solution contradicts the answer key" reports).
+    <b>Step 1, free:</b> the option letter the solution names is compared with the key, and the English key with the Hindi key.
+    <b>Step 2:</b> Claude solves every question <i>without being shown the key</i> and says which option the written solution really reaches.
+    <b>Step 3:</b> only questions where these disagree go to a careful second check, which gives the final answer and, where needed, a corrected solution in English and Hindi.
+    A key is fixed automatically only when all three agree it is wrong. Everything else waits in <i>Review</i>.
+    The old key and solution are kept in <code>kcPrev</code>, so <i>Undo</i> puts them back exactly.
+  </div>
+
+  <div class="panel">
+    <h2><span class="step">1</span>Claude API key &amp; model</h2>
+    <div class="row">
+      <div style="flex:1;min-width:260px"><label class="f">API key (platform.claude.com → Keys &amp; access). Kept only in this browser.</label>
+        <input type="password" id="apiKey" placeholder="sk-ant-..." style="width:100%"></div>
+      <div><label class="f">Model for the solve (step 2)</label>
+        <select id="model">
+          <option value="claude-sonnet-5-5">Sonnet 5.5 (recommended)</option>
+          <option value="claude-opus-5-5">Opus 5.5 (most accurate, 2× cost)</option>
+          <option value="claude-haiku-5-5">Haiku 5.5 (cheap, not advised)</option>
+        </select></div>
+      <div><label class="f">Model for the second check (step 3)</label>
+        <select id="model2">
+          <option value="claude-opus-5-5">Opus 5.5 (recommended)</option>
+          <option value="claude-sonnet-5-5">Sonnet 5.5</option>
+        </select></div>
+      <div><label class="f">Tests at a time</label>
+        <select id="parallel"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+      <div><label class="f">Stop this run at ($)</label>
+        <input type="number" id="cap" min="1" step="1" value="20"></div>
+      <button class="ghost" id="testKey">Test key</button><span class="hint" id="keyMsg"></span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2><span class="step">2</span>Pick what to check</h2>
+    <div class="row">
+      <div><label class="f">Source</label>
+        <select id="kind"><option value="top">Top Questions (chapter-wise)</option><option value="mock">Mocks</option><option value="pyq">PYQ papers</option></select></div>
+      <div id="examBox" class="hidden"><label class="f">Exam</label>
+        <select id="exam">
+          <option value="ssc-cgl">SSC CGL</option><option value="ssc-chsl">SSC CHSL</option><option value="ssc-gd">SSC GD</option>
+          <option value="ssc-mts">SSC MTS</option><option value="rrb-ntpc">RRB NTPC Graduate</option>
+          <option value="rrb-ntpc-ug">RRB NTPC UG</option><option value="rrb-sm">RRB Station Master</option>
+        </select></div>
+      <button class="ghost" id="loadSets" disabled>Load</button>
+      <span class="hint" id="setsMsg">Sign in first.</span>
+    </div>
+    <div class="subj hint" id="subjBox" style="margin-top:10px">Subjects:
+      <label><input type="checkbox" value="quant" checked> Quant</label>
+      <label><input type="checkbox" value="reasoning" checked> Reasoning</label>
+      <label><input type="checkbox" value="english" checked> English</label>
+      <label><input type="checkbox" value="ga" checked> GK / GA</label>
+      <label><input type="checkbox" value="computer" checked> Computer</label>
+      <label><input type="checkbox" value="hindi" checked> Hindi</label>
+      <label><input type="checkbox" value="other" checked> Others</label>
+    </div>
+    <div class="groups" id="groups" style="margin-top:12px"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="ghost sm" id="selAll">Select all</button><button class="ghost sm" id="selNone">Select none</button>
+      <label style="font-size:13px;margin-left:8px" id="onlyBox">Only mock numbers <input type="text" id="only" placeholder="e.g. 23-25, 30" style="min-width:120px;width:130px;padding:4px 8px"></label>
+      <span class="hint" id="estMsg"></span>
+    </div>
+    <div class="opts" style="margin-top:10px">
+      <label><input type="checkbox" id="autoKey" checked> Fix the key automatically when the solve, the written solution and the second check all say the key is wrong (and the English / Hindi key mismatches)</label>
+      <label><input type="checkbox" id="autoSol"> Also put the corrected solution in automatically when the second check is sure (off = you approve each one in Review)</label>
+      <label><input type="checkbox" id="figs" checked> Send the question figure to Claude (questions with a picture)</label>
+      <label><input type="checkbox" id="redo"> Check again questions this tool has already checked</label>
+      <label><input type="checkbox" id="dry"> Dry run (check and show in Review, but don't save anything to Firebase)</label>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2><span class="step">3</span>Check</h2>
+    <div class="row">
+      <button id="start" disabled>Check selected</button>
+      <button class="danger" id="stop" disabled>Stop</button>
+      <button class="ghost" id="undo" disabled>Undo fixes on selected</button>
+      <span class="hint" id="runMsg"></span>
+    </div>
+    <div class="barwrap"><div class="bar" id="bar"></div></div>
+    <div id="chips"></div>
+    <div style="overflow:auto;margin-top:10px">
+      <table><thead><tr><th>Test / chapter</th><th>Qs</th><th>Status</th><th>OK</th><th>Fixed</th><th>To review</th><th>Result</th><th></th><th title="Ticked rows are left out of Check and Undo">Skip</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="9" style="color:var(--muted);text-align:center;padding:24px">Load to begin.</td></tr></tbody></table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Log</h2>
+    <div class="log" id="log"></div>
+  </div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+"use strict";
+/* TSSC-KEYCHECK-V1 — answer key / solution consistency checker (Top Questions, mocks, PYQs).
+   Writes on every checked question doc (EN and HI):  keyCheck = { s, at, m, key, solve, sol, judge, why }
+     s: ok | fixed | keywrong | keysol | solwrong | label | twin | unsure   (label = working right, but it names the wrong option letter)
+   A fix keeps the old values once in kcPrev = { correct, explanation, shortTrick, shortTrickSrc, explanationPrev } for Undo.
+   scripts/build_top_questions.py leaves out questions whose keyCheck.s is keywrong / keysol / solwrong / label / twin / unsure. */
+const firebaseConfig = {
+  apiKey: "AIzaSyC4kjEYEZ6Zit9su9V5xpUhMd7vLhE90zA",
+  authDomain: "trickyssc-17bb3.firebaseapp.com",
+  projectId: "trickyssc-17bb3",
+  storageBucket: "trickyssc-17bb3.firebasestorage.app",
+  messagingSenderId: "450627057220",
+  appId: "1:450627057220:web:366267bf437d94f20c6e11"
+};
+const ADMIN_EMAILS = ['nirala01@gmail.com', 'ashish@trickyssc.com'];
+const PRICE = { 'claude-haiku-5-5': [0.10, 0.50], 'claude-sonnet-5-5': [2, 10], 'claude-opus-5-5': [4, 20] };
+const EXAM_LABEL = {
+  'ssc-cgl': 'SSC CGL', 'ssc-chsl': 'SSC CHSL', 'ssc-gd': 'SSC GD Constable', 'ssc-mts': 'SSC MTS',
+  'rrb-ntpc': 'RRB NTPC Graduate', 'rrb-ntpc-ug': 'RRB NTPC Undergraduate', 'rrb-sm': 'RRB Station Master' };
+const CHUNK = 6, JCHUNK = 3;
+const OPEN_STATES = ['keywrong', 'keysol', 'solwrong', 'label', 'twin', 'unsure'];
+
+/* ───────────── pure helpers ───────────── */
+const stripLang = id => String(id || '').replace(/([_\-])(hi|en|hindi|english)$/i, '');
+const isT2 = tier => /2|ii/i.test(String(tier || ''));
+function normSubject(name) {
+  const k = String(name || '').trim().toLowerCase();
+  if (!k) return null;
+  if (/हिंदी|हिन्दी|hindi/.test(k)) return 'hindi';
+  if (/statistic|सांख्यिक/.test(k)) return 'statistics';
+  if (/finance|econom|वित्त|अर्थ/.test(k)) return 'finance_economics';
+  if (/computer|कंप्यूटर|कम्प्यूटर/.test(k)) return 'computer';
+  if (/english|अंग्रेज/.test(k)) return 'english';
+  if (/quant|math|गणित|numer|arith/.test(k)) return 'quant';
+  if (/reason|intelligen|तर्क|बुद्धि/.test(k)) return 'reasoning';
+  if (/aware|knowledge|studies|science|सामान्य|ज्ञान|विज्ञान|जागरूकता|^ga$|^gk$|^gs$/.test(k)) return 'ga';
+  return null;
+}
+function bandSubject(exam, tier, q) {
+  if (exam === 'ssc-gd') return q <= 20 ? 'reasoning' : q <= 40 ? 'ga' : q <= 60 ? 'quant' : 'english';
+  if (exam === 'ssc-cgl' || exam === 'ssc-chsl') {
+    if (!isT2(tier)) return q <= 25 ? 'reasoning' : q <= 50 ? 'ga' : q <= 75 ? 'quant' : 'english';
+    if (exam === 'ssc-chsl') return q <= 30 ? 'quant' : q <= 60 ? 'reasoning' : q <= 100 ? 'english' : q <= 125 ? 'ga' : 'computer';
+    return q <= 30 ? 'quant' : q <= 60 ? 'reasoning' : q <= 105 ? 'english' : q <= 130 ? 'ga' : 'computer';
+  }
+  return 'other';
+}
+/* Top Questions chapter ids: quant.ages, eng.antonyms, ga.physics, computer.fundamentals, reasoning.*, hindi.* */
+function subjectOfChapter(id) {
+  const p = String(id || '').split('.')[0].toLowerCase();
+  return { quant: 'quant', reasoning: 'reasoning', eng: 'english', english: 'english', ga: 'ga', gk: 'ga', computer: 'computer', hindi: 'hindi' }[p] || 'other';
+}
+const plain = (s, n) => String(s == null ? '' : s).replace(/<br\s*\/?>/gi, '\n').replace(/<\/(div|p|li)>/gi, '\n').replace(/<[^>]*>/g, ' ')
+  .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim().slice(0, n);
+function optOf(q, k) { const o = q.options || {}; return o[k] || q['option_' + k] || q['option' + k] || ''; }
+function keyOf(q) { const c = String(q.correct == null ? '' : q.correct).trim().toUpperCase(); return /^[1-4]$/.test(c) ? 'ABCD'.charAt(Number(c) - 1) : (/^[A-D]/.test(c) ? c.charAt(0) : ''); }
+/* write the new key in the same form the doc already uses (1-4 or A-D) */
+function keyValue(q, L) { return /^[1-4]$/.test(String(q.correct == null ? '' : q.correct).trim()) ? String('ABCD'.indexOf(L) + 1) : L; }
+const LET = s => { const c = String(s || '').trim().toUpperCase(); return /^[1-4]$/.test(c) ? 'ABCD'.charAt(+c - 1) : (/^[A-D]$/.test(c.charAt(0)) && c.length <= 3 ? c.charAt(0) : ''); };
+/* the option letter the written solution names (last one wins), '' when it names none */
+const NAMED = [
+  /correct\s+(?:answer|option)\s*(?:is)?\s*[:\-–]?\s*(?:option\s*)?\(?\s*([A-D1-4])\s*\)?(?![a-z0-9])/gi,
+  /hence,?\s*(?:the\s+)?(?:correct\s+)?(?:answer|option)\s*(?:is)?\s*[:\-–]?\s*(?:option\s*)?\(\s*([A-D1-4])\s*\)/gi,
+  /hence,?\s*(?:the\s+)?(?:correct\s+)?(?:answer|option)\s*(?:is)?\s*[:\-–]?\s*(?:option\s*)?([A-D])(?![a-z0-9])/gi,
+  /option\s*\(?\s*([A-D1-4])\s*\)?\s*(?:“[^”]{0,120}”\s*|"[^"]{0,120}"\s*)?is\s+(?:the\s+)?(?:correct|right)/gi,
+  /सही\s*(?:उत्तर|विकल्प)\s*(?:है)?\s*[:\-–]?\s*(?:विकल्प\s*)?\(?\s*([A-D1-4])\s*\)?(?![a-z0-9])/g,
+  /विकल्प\s*\(?\s*([A-D1-4])\s*\)?\s*(?:“[^”]{0,120}”\s*|"[^"]{0,120}"\s*)?सही/g,
+  /\bans(?:wer)?\s*[:=]\s*\(?\s*([A-D])\s*\)?(?![a-z0-9])/gi
+];
+function namedLetter(expl) {
+  const t = plain(expl, 100000); let best = -1, L = '';
+  for (const re of NAMED) { re.lastIndex = 0; let m; while ((m = re.exec(t))) if (m.index > best) { best = m.index; L = LET(m[1]); } }
+  return L;
+}
+/* after a key change: point the solution's "option (C)" / "विकल्प (C)" lines at the new letter */
+function relabel(expl, oldL, newL) {
+  if (!expl || !oldL || !newL || oldL === newL) return expl;
+  const oi = String('ABCD'.indexOf(oldL) + 1), ni = String('ABCD'.indexOf(newL) + 1);
+  return String(expl)
+    .replace(new RegExp('((?:[Oo]ption|OPTION|विकल्प)\\s*)\\(\\s*' + oldL + '\\s*\\)', 'g'), '$1(' + newL + ')')
+    .replace(new RegExp('((?:[Oo]ption|OPTION|विकल्प)\\s*)\\(\\s*' + oi + '\\s*\\)', 'g'), '$1(' + ni + ')')
+    .replace(new RegExp('((?:[Oo]ption|OPTION|विकल्प)\\s+)' + oldL + '(?![A-Za-z0-9])', 'g'), '$1' + newL)
+    .replace(new RegExp('((?:[Aa]nswer|ANS|Ans)\\s*[:=]\\s*\\(?\\s*)' + oldL + '(?![A-Za-z0-9])', 'g'), '$1' + newL);
+}
+function parseArr(text) {
+  const t = String(text || '').replace(/```[a-z]*/gi, '').trim();
+  try { const a = JSON.parse(t); if (Array.isArray(a)) return a; } catch (e) {}
+  const m = t.match(/\[[\s\S]*\]/); if (m) { try { const a = JSON.parse(m[0]); if (Array.isArray(a)) return a; } catch (e) {} }
+  const out = []; const re = /\{[^{}]*"i"\s*:\s*\d+[^{}]*\}/g; let x;
+  while ((x = re.exec(t))) { try { out.push(JSON.parse(x[0])); } catch (e) {} }
+  return out;
+}
+function cost(model, input, output) { const p = PRICE[model] || PRICE['claude-opus-5-5']; return (input * p[0] + output * p[1]) / 1e6; }
+/* about 15% of questions reach the second check */
+function estCost(m1, m2, nQ) { return cost(m1, nQ * 900, nQ * 160) + cost(m2, nQ * 0.15 * 1400, nQ * 0.15 * 900); }
+/* final verdict from: key, Hindi key, step-2 solve, letter the solution reaches, step-3 judge */
+function decide(x) {
+  const { key, twinKey, solve, sol, j, named } = x;
+  const twinBad = !!(twinKey && twinKey !== key);
+  if (!j) {   // no second check needed
+    return { s: 'ok' };
+  }
+  const c = LET(j.correct), conf = String(j.conf || '').toLowerCase(), solOk = j.sol_ok === true;
+  if (!c || String(j.verdict || '') === 'broken' || conf === 'low') return { s: 'unsure', why: j.why || (c ? 'not sure' : 'question looks broken') };
+  if (c === key) {
+    if (!solOk) return { s: 'solwrong', correct: c, why: j.why || '' };
+    if (named && named !== c) return { s: 'label', correct: c, why: `working is right, but the solution says option ${named}` };
+    if (twinBad) return { s: 'twin', correct: c, why: 'Hindi key is ' + twinKey + ', English key ' + key };
+    return { s: 'ok', correct: c };
+  }
+  /* the judge says the key is wrong: believe it only when the blind solve agrees (or the Hindi paper already has that key) */
+  if (c !== solve && c !== twinKey) return { s: 'unsure', correct: c, why: `check says ${c}, solve said ${solve || '?'}` };
+  if (solOk && (sol === c || !sol || sol === 'NONE')) return { s: 'keywrong', correct: c, why: j.why || '' };
+  return { s: 'keysol', correct: c, why: j.why || '' };
+}
+/* which items need the second check */
+function needsJudge(x) {
+  const { key, twinKey, solve, sol, named, conf } = x;
+  if (twinKey && twinKey !== key) return 'English and Hindi keys differ';
+  if (named && named !== key) return `solution names option ${named}, key is ${key}`;
+  if (!solve) return 'solve gave no answer';
+  if (solve !== key) return `blind solve gave ${solve}, key is ${key}`;
+  if (sol && sol !== 'NONE' && sol !== key) return `solution reaches ${sol}, key is ${key}`;
+  if (String(conf || '').toLowerCase() === 'low') return 'solve not sure';
+  return '';
+}
+const solToText = (s) => String(s || '').replace(/\r/g, '').split('\n').map(l => l.trim()).filter(Boolean).join('\n');
+
+const SYSTEM_SOLVE = `You check questions of Indian government exams (SSC CGL, CHSL, GD, MTS; RRB NTPC, Station Master) for TrickySSC — maths, reasoning, English, GK, computer and Hindi.
+For each item you get the question, its four options and the solution shown to students. You are NOT shown the answer key. For each item:
+1. "w": solve the question yourself, independently of the given solution. Show the key steps or facts in at most 60 words (for GK: the fact you rely on).
+2. "solve": the letter (A/B/C/D) of the correct option by your own working. If no option is correct, or two are, use "X".
+3. "conf": "high", "med" or "low" — how sure you are of "solve". Use "low" whenever you are guessing, the figure is needed and not shown, or the fact is uncertain.
+4. "sol": the letter of the option that the GIVEN solution's working actually arrives at — judge by its final value or conclusion, not only by a letter it names. If its final value matches no option, or the solution is empty, use "NONE".
+Items marked [figure attached] have their picture attached before them in order; items marked [figure missing] have a picture you cannot see.
+
+OUTPUT: ONLY a JSON array, no prose, no code fences. One object per # item, in order:
+[{"i":1,"w":"...","solve":"B","conf":"high","sol":"B"}]`;
+
+const SYSTEM_JUDGE = `You are the final checker of disputed exam questions for TrickySSC (SSC / RRB exams). Students have complained that the solution contradicts the answer key.
+For each item you get the question, the four options, the stored answer key, the solution shown to students, and notes from an earlier automatic check (which may itself be wrong).
+Work the question carefully and independently, then decide:
+- "w": your working, at most 150 words. Check every number. For GK, state the fact and its standard source year/value.
+- "correct": the letter (A/B/C/D) of the option that is truly correct.
+- "conf": "high" only if you are certain; otherwise "med" or "low".
+- "verdict": "key_ok" if the stored key is correct, "key_wrong" if it is not, "broken" if no option or more than one option is correct.
+- "sol_ok": true if the given solution's working is correct and its final value / conclusion is the value of the "correct" option. Ignore which option LETTER it names — a wrong letter is fixed automatically. Otherwise false.
+- "why": one short sentence for the admin (what was wrong).
+- If sol_ok is false and verdict is not "broken": "en" = a complete corrected solution in English, 3 to 8 short lines separated by \\n, exam style, maths in KaTeX \\( ... \\). The last line must be exactly "Hence, option (L) is the correct answer." with L = correct.
+  For items marked [needs Hindi], also "hi" = the same solution in natural exam Hindi (Devanagari), last line exactly "अतः विकल्प (L) सही उत्तर है।".
+  No HTML, no markdown, no bullet marks, never "i.e." or "e.g.".
+OUTPUT: ONLY a JSON array, no prose, no code fences:
+[{"i":1,"w":"...","correct":"C","conf":"high","verdict":"key_wrong","sol_ok":true,"why":"key should be C; solution already reaches 12√3"}]`;
+
+if (typeof document === 'undefined') { if (typeof module !== 'undefined') module.exports = { keyOf, keyValue, LET, namedLetter, relabel, parseArr, decide, needsJudge, plain, subjectOfChapter, estCost, solToText }; }
+else {
+/* ───────────── state ───────────── */
+const $ = id => document.getElementById(id);
+let db, auth, user = null, units = [], groups = [], jobs = [], running = false, stopFlag = false, abort = null;
+const USAGE = { calls: 0, input: 0, output: 0, usd: 0 };
+const store = { get: k => { try { return localStorage.getItem('tssc_keycheck_' + k) || ''; } catch (e) { return ''; } },
+                set: (k, v) => { try { localStorage.setItem('tssc_keycheck_' + k, v); } catch (e) {} } };
+let savedKey = store.get('key'); if (!savedKey) { try { savedKey = localStorage.getItem('tssc_tricks_key') || localStorage.getItem('tssc_enrich_key') || ''; } catch (e) {} }
+$('apiKey').value = savedKey;
+if (store.get('model') && PRICE[store.get('model')]) $('model').value = store.get('model');
+if (store.get('model2') && PRICE[store.get('model2')]) $('model2').value = store.get('model2');
+$('apiKey').oninput = () => store.set('key', $('apiKey').value.trim());
+$('model').onchange = () => { store.set('model', $('model').value); showEstimate(); };
+$('model2').onchange = () => { store.set('model2', $('model2').value); showEstimate(); };
+const SKIP = new Set((() => { try { return JSON.parse(store.get('skip') || '[]'); } catch (e) { return []; } })());
+const saveSkip = () => store.set('skip', JSON.stringify([...SKIP]));
+const isSkip = j => SKIP.has(j.p.statsKey);
+const subjOn = () => new Set([...document.querySelectorAll('#subjBox input:checked')].map(c => c.value));
+document.querySelectorAll('#subjBox input').forEach(c => c.onchange = () => { renderGroups(); showEstimate(); });
+
+function log(msg, cls) { const d = document.createElement('div'); d.className = cls || ''; d.textContent = new Date().toLocaleTimeString() + '  ' + msg; $('log').prepend(d); }
+function showUsage() { $('usage').textContent = USAGE.calls ? `${USAGE.calls} calls · ${(USAGE.input / 1000).toFixed(0)}k in / ${(USAGE.output / 1000).toFixed(1)}k out · about $${USAGE.usd.toFixed(2)}` : ''; }
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const capUsd = () => Math.max(0, Number($('cap').value) || 0);
+$('kind').onchange = () => { const k = $('kind').value; $('examBox').classList.toggle('hidden', k === 'top'); $('onlyBox').classList.toggle('hidden', k !== 'mock'); groups = []; jobs = []; renderGroups(); renderRows(); };
+$('kind').onchange();
+
+/* ───────────── Firebase ───────────── */
+firebase.initializeApp(firebaseConfig); db = firebase.firestore(); auth = firebase.auth();
+const FV = firebase.firestore.FieldValue;
+auth.onAuthStateChanged(u => {
+  user = (u && (ADMIN_EMAILS.includes(u.email) || /@trickyssc\.com$/.test(u.email || ''))) ? u : null;
+  if (u && !user) { log('This account is not an admin: ' + u.email, 'e'); auth.signOut(); }
+  $('who').textContent = user ? 'signed in — ' + user.email : 'not signed in';
+  $('signIn').textContent = user ? 'Sign out' : 'Sign in';
+  $('loadSets').disabled = !user; $('setsMsg').textContent = user ? '' : 'Sign in first.';
+});
+$('signIn').onclick = async () => {
+  if (user) return auth.signOut();
+  try { await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); } catch (e) { log('Sign-in failed: ' + e.message, 'e'); }
+};
+
+/* ───────────── Claude ───────────── */
+async function claude(model, system, content, maxTokens, signal) {
+  const key = $('apiKey').value.trim(); if (!key) throw new Error('No API key');
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST', signal,
+      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model, max_tokens: maxTokens, system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }], messages: [{ role: 'user', content }] })
+    });
+    if (res.status === 429 || res.status === 529 || res.status >= 500) {
+      const wait = Math.min(60000, 3000 * 2 ** attempt); log(`API ${res.status} — waiting ${wait / 1000}s`, 'w'); await sleep(wait); continue;
+    }
+    if (!res.ok) { let m = await res.text(); try { m = JSON.parse(m).error.message; } catch (e) {} const err = new Error(res.status + ': ' + m); err.status = res.status; throw err; }
+    const j = await res.json(); const u = j.usage || {};
+    const inp = (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), out = u.output_tokens || 0;
+    USAGE.calls++; USAGE.input += inp; USAGE.output += out; USAGE.usd += cost(model, inp, out); showUsage();
+    return { text: (j.content || []).map(c => c.text || '').join(''), stop: j.stop_reason };
+  }
+  throw new Error('API kept failing (rate limit / overload)');
+}
+$('testKey').onclick = async () => {
+  $('keyMsg').textContent = 'Checking…';
+  try { const r = await claude($('model').value, 'Reply with the single word OK.', 'ping', 10); $('keyMsg').textContent = 'Key works ✓ (' + r.text.trim() + ')'; }
+  catch (e) { $('keyMsg').textContent = e.message; }
+};
+
+/* ───────────── what to pick from ───────────── */
+const langOf = p => /^h/i.test(String(p.language || p.lang || 'en')) ? 'hi' : 'en';
+async function getJson(path) { const r = await fetch(path + '?v=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); }
+const SUBJ_NAME = { quant: 'Quant', reasoning: 'Reasoning', english: 'English', ga: 'GK / GA', computer: 'Computer', hindi: 'Hindi', other: 'Other' };
+$('loadSets').onclick = async () => {
+  const exam = $('exam').value, kind = $('kind').value;
+  $('setsMsg').textContent = 'Loading…'; $('groups').innerHTML = ''; jobs = []; units = []; groups = []; renderRows();
+  try {
+    const by = {};
+    if (kind === 'top') {
+      const idx = await getJson('/top-questions/index.json');
+      Object.entries(idx.subjects || {}).forEach(([s, list]) => (list || []).forEach(c => {
+        units.push({ kind, id: c.id, title: c.name || c.id, subj: subjectOfChapter(c.id), n: Number(c.count) || 0, statsKey: 'top:' + c.id });
+      }));
+      const gk = {};
+      units.forEach(u => (gk[u.subj] = gk[u.subj] || { name: 'Top Questions · ' + SUBJ_NAME[u.subj], subj: u.subj, units: [], sel: false }).units.push(u));
+      groups = Object.values(gk);
+    } else if (kind === 'pyq') {
+      const snap = await db.collection('papers').where('exam', '==', exam).get();
+      snap.forEach(d => { const p = { id: d.id, ...d.data() };
+        if (String(p.type || '').toLowerCase() === 'mock' || p.mockId) return;
+        const key = [p.year, p.tier, p.shift, p.heldOn].join('|');
+        const g = by[key] = by[key] || { kind, exam, year: String(p.year || ''), tier: String(p.tier || ''), shift: p.shift || '', heldOn: p.heldOn || '', en: '', hi: '', n: 0 };
+        g[langOf(p)] = p.paperId || p.id; g.n = Math.max(g.n, Number(p.questionCount) || 0); });
+      units = Object.values(by).filter(p => p.en || p.hi).sort((a, b) => (b.year + b.heldOn).localeCompare(a.year + a.heldOn) || String(a.shift).localeCompare(String(b.shift)));
+    } else {
+      const snap = await db.collection('mock_tests').where('exam', '==', exam).get();
+      snap.forEach(d => { const p = { id: d.id, ...d.data() }; const mid = p.mockId || p.id; const key = stripLang(mid);
+        const g = by[key] = by[key] || { kind, exam, tier: String(p.tier || ''), num: Number(p.mockNum || p.seriesNum) || 0, title: '', en: '', hi: '', n: 0 };
+        const L = /[_\-](hi|hindi)$/i.test(mid) ? 'hi' : /[_\-](en|english)$/i.test(mid) ? 'en' : langOf(p);
+        g[L] = mid; g.n = Math.max(g.n, Number(p.totalQuestions) || 0); if (!g.title || L === 'en') g.title = p.title || g.title; });
+      units = Object.values(by).filter(p => p.en || p.hi).sort((a, b) => a.tier.localeCompare(b.tier) || a.num - b.num);
+    }
+    if (kind !== 'top') {
+      units.forEach(u => { u.statsKey = stripLang(u.en || u.hi); });
+      const gk = {};
+      units.forEach(u => { const k = kind === 'pyq' ? u.year + '|' + u.tier : u.tier; (gk[k] = gk[k] || { name: kind === 'pyq' ? `${u.year} · ${isT2(u.tier) ? 'Tier II' : 'Tier I'}` : `Mocks · ${u.tier || 'tier ?'}`, units: [], sel: false }).units.push(u); });
+      groups = Object.values(gk); if (kind === 'pyq') groups.sort((a, b) => b.name.localeCompare(a.name));
+    }
+    $('setsMsg').textContent = `${units.length} ${kind === 'top' ? 'chapters' : kind === 'pyq' ? 'papers' : 'mocks'} in ${groups.length} groups`;
+    renderGroups();
+  } catch (e) { $('setsMsg').textContent = 'Failed: ' + e.message; log(e.message, 'e'); }
+};
+function renderGroups() {
+  const on = subjOn();
+  $('groups').innerHTML = groups.map((g, i) => (g.subj && !on.has(g.subj)) ? '' : `<label class="grp ${g.sel ? 'sel' : ''}"><input type="checkbox" data-g="${i}" ${g.sel ? 'checked' : ''}>
+    <span><b>${esc(g.name)}</b><small>${g.units.length} ${g.subj ? 'chapters' : 'tests'} · about ${g.units.reduce((a, p) => a + (p.n || 0), 0)} questions</small></span></label>`).join('');
+  $('groups').querySelectorAll('input').forEach(cb => cb.onchange = () => { groups[+cb.dataset.g].sel = cb.checked; renderGroups(); buildJobs(); });
+  setButtons();
+}
+function setButtons() { const any = groups.some(g => g.sel); $('start').disabled = running || !any; $('undo').disabled = running || !any; $('loadSets').disabled = running || !user; }
+$('selAll').onclick = () => { const on = subjOn(); groups.forEach(g => g.sel = !g.subj || on.has(g.subj)); renderGroups(); buildJobs(); };
+$('selNone').onclick = () => { groups.forEach(g => g.sel = false); renderGroups(); buildJobs(); };
+const newCnt = () => ({ ok: 0, fixed: 0, review: 0 });
+function onlySet() { const t = $('only').value.trim(); if (!t) return null; const s = new Set();
+  t.split(/[,\s]+/).forEach(x => { const m = x.match(/^(\d+)(?:-(\d+))?$/); if (!m) return; const a = +m[1], b = m[2] ? +m[2] : a; for (let n = Math.min(a, b); n <= Math.max(a, b) && n - a < 500; n++) s.add(n); });
+  return s.size ? s : null; }
+$('only').oninput = () => buildJobs();
+function buildJobs() {
+  const only = onlySet(), on = subjOn();
+  jobs = []; groups.filter(g => g.sel && (!g.subj || on.has(g.subj))).forEach(g => g.units.forEach(p => (only && p.kind === 'mock' && !only.has(p.num)) ? null : jobs.push({ p, status: SKIP.has(p.statsKey) ? 'skipped' : 'todo', cnt: newCnt(), total: 0, note: '', rows: [] })));
+  renderRows(); showEstimate(); updateBar();
+}
+function showEstimate() {
+  const live = jobs.filter(j => !isSkip(j));
+  let nQ = live.reduce((a, j) => a + (j.p.n || 0), 0);
+  if (live.length && live[0].p.kind !== 'top') { const on = subjOn(); const share = Math.max(0.15, on.size / 7); nQ = Math.round(nQ * Math.min(1, share)); }
+  if (!nQ) { $('estMsg').textContent = jobs.length ? 'All selected rows are ticked Skip.' : ''; return; }
+  $('estMsg').textContent = `${live.length} rows${jobs.length > live.length ? ' (' + (jobs.length - live.length) + ' skipped)' : ''} · about ${nQ} questions · about $${estCost($('model').value, $('model2').value, nQ).toFixed(2)} (less where questions are already checked)`;
+}
+function label(p) {
+  if (p.kind === 'top') return p.title;
+  if (p.kind === 'mock') return p.title || `${p.exam} ${p.tier} mock ${p.num}`;
+  return `${EXAM_LABEL[p.exam] || p.exam} ${p.year} · ${isT2(p.tier) ? 'T2' : 'T1'} · ${p.heldOn || ''} · ${p.shift || ''}`.replace(/( · )+$/, '');
+}
+const ST_TEXT = { skipped: 'Skipped', todo: 'Waiting', run: 'Working…', done: 'Done', part: 'Review', fail: 'Failed', skip: 'Nothing to do' };
+function renderRows() {
+  if (!jobs.length) { $('rows').innerHTML = '<tr><td colspan="9" style="color:var(--muted);text-align:center;padding:24px">Select one or more groups.</td></tr>'; return; }
+  $('rows').innerHTML = jobs.map((j, i) => `<tr id="jr${i}"><td>${esc(label(j.p))}<br><small style="color:var(--muted)">${esc(j.p.kind === 'top' ? j.p.id : (j.p.en || j.p.hi || ''))}${j.p.en && j.p.hi ? ' + HI' : ''}</small></td>
+    <td>${j.total || ''}</td><td><span class="st ${j.status}">${ST_TEXT[j.status] || j.status}</span></td>
+    <td>${j.cnt.ok || ''}</td><td>${j.cnt.fixed || ''}</td><td>${j.cnt.review ? `<b class="bad">${j.cnt.review}</b>` : ''}</td><td style="font-size:12px;color:var(--muted)">${esc(j.note)}</td>
+    <td>${j.status !== 'run' ? `<button class="ghost sm" data-rev="${i}">${j.rows.length ? 'Review' : 'Review saved'}</button>` : ''}</td>
+    <td style="text-align:center"><input type="checkbox" data-skip="${i}" ${isSkip(j) ? 'checked' : ''}></td></tr>`).join('');
+  $('rows').querySelectorAll('[data-rev]').forEach(b => b.onclick = () => { const i = +b.dataset.rev; jobs[i].rows.length ? toggleReview(i) : loadSaved(i); });
+  $('rows').querySelectorAll('[data-skip]').forEach(cb => cb.onchange = () => { const j = jobs[+cb.dataset.skip];
+    if (cb.checked) SKIP.add(j.p.statsKey); else SKIP.delete(j.p.statsKey); saveSkip();
+    if (j.status !== 'run') j.status = cb.checked ? 'skipped' : (j.status === 'skipped' ? 'todo' : j.status);
+    renderRows(); updateBar(); showEstimate(); });
+}
+
+/* ───────────── reading questions ───────────── */
+async function readQ(q) { const snap = await q.get(); const out = []; snap.forEach(d => out.push({ id: d.id, ...d.data() })); return out; }
+async function byIds(ids) {
+  ids = [...new Set(ids.filter(Boolean))]; const out = {};
+  for (let i = 0; i < ids.length; i += 30) {
+    (await readQ(db.collection('questions').where(firebase.firestore.FieldPath.documentId(), 'in', ids.slice(i, i + 30)))).forEach(q => out[q.id] = q);
+  }
+  return out;
+}
+async function fetchQs(id, p, lang) {
+  if (!id) return [];
+  let out = [];
+  if (p.kind === 'mock') out = await readQ(db.collection('questions').where('mockId', '==', id));
+  else {
+    const ids = [id, id.replace(/_hi$/, '_hindi'), id.replace(/_hindi$/, '_hi'), id.replace(/_en$/, '_english'), id.replace(/_english$/, '_en')];
+    for (const x of [...new Set(ids)]) { out = await readQ(db.collection('questions').where('paperId', '==', x)); if (out.length) break; }
+    if (!out.length) {
+      let q = db.collection('questions').where('exam', '==', p.exam).where('type', '==', 'pyq');
+      if (p.year) q = q.where('year', '==', isNaN(Number(p.year)) ? p.year : Number(p.year));
+      if (p.heldOn) q = q.where('heldOn', '==', p.heldOn);
+      if (p.shift) q = q.where('shift', '==', p.shift);
+      try { out = (await readQ(q)).filter(x => langOf(x) === lang); } catch (e) { out = []; }
+    }
+  }
+  return out.sort((a, b) => (Number(a.qNum) || 0) - (Number(b.qNum) || 0));
+}
+const subjectOf = (q, p) => normSubject(q.subject || q.section) || bandSubject(p.exam, p.tier, Number(q.qNum) || 0);
+/* items = [{ q: base doc (EN when there is one), twin: Hindi doc or null, tag }] */
+async function loadItems(p) {
+  if (p.kind === 'top') {
+    const ch = await getJson('/top-questions/all/' + p.id + '.json');
+    const pairs = [], seen = new Set();
+    (ch.sets || []).forEach(s => (s.qs || []).forEach(x => { const k = x.en || x.hi; if (k && !seen.has(k)) { seen.add(k); pairs.push(x); } }));
+    const docs = await byIds(pairs.flatMap(x => [x.en, x.hi]));
+    return pairs.map(x => { const q = docs[x.en] || docs[x.hi]; if (!q) return null;
+      const t = (q.id === x.en && docs[x.hi]) ? docs[x.hi] : null; return { q, twin: t, tag: (x.p || '') + (x.q ? ' · Q' + x.q : ''), grp: x.g || '' }; }).filter(Boolean);
+  }
+  const on = subjOn();
+  const en = await fetchQs(p.en, p, 'en'), hi = await fetchQs(p.hi, p, 'hi');
+  const base = en.length ? en : hi;
+  const hiByQ = {}; if (en.length) hi.forEach(q => hiByQ[q.qNum] = q);
+  return base.filter(q => { const s = subjectOf(q, p); return on.has(['quant', 'reasoning', 'english', 'ga', 'computer', 'hindi'].includes(s) ? s : 'other'); })
+    .map(q => { const t = hiByQ[q.qNum]; return { q, twin: (t && t.id !== q.id) ? t : null, tag: 'Q' + q.qNum }; });
+}
+const isFig = q => !!(q.imageUrl || /\[FIGURE/i.test(q.text || '') || (q.optionImages && Object.keys(q.optionImages).length));
+function imgUrls(q) { const u = []; if (q.imageUrl) u.push(String(q.imageUrl)); if (q.optionImages) ['A', 'B', 'C', 'D'].forEach(k => { const v = q.optionImages[k] || q.optionImages[k.toLowerCase()]; if (v) u.push(String(v)); }); return u.filter(x => /^https:\/\//.test(x)); }
+const optsLine = q => ['A', 'B', 'C', 'D'].map(x => `(${x}) ${plain(optOf(q, x), 200) || (q.optionImages && q.optionImages[x] ? '[picture]' : '')}`).join('  ');
+/* content blocks for step 2 (no key shown) */
+function solveContent(part, head, withFigs) {
+  const blocks = [{ type: 'text', text: head }];
+  part.forEach((it, i) => {
+    const urls = withFigs ? imgUrls(it.q) : [];
+    const figTag = isFig(it.q) ? (urls.length ? ' [figure attached]' : ' [figure missing]') : '';
+    urls.forEach(u => blocks.push({ type: 'image', source: { type: 'url', url: u } }));
+    blocks.push({ type: 'text', text: `#${i + 1}${figTag}\nQuestion: ${plain(it.q.text, 1500)}\nOptions: ${optsLine(it.q)}\nGiven solution: ${plain(it.q.explanation, 2500) || '(none)'}` });
+  });
+  blocks.push({ type: 'text', text: 'Return the JSON array now, one object per # item.' });
+  return blocks;
+}
+function judgeContent(part, head, withFigs) {
+  const blocks = [{ type: 'text', text: head }];
+  part.forEach((it, i) => {
+    const urls = withFigs ? imgUrls(it.q) : [];
+    const figTag = isFig(it.q) ? (urls.length ? ' [figure attached]' : ' [figure missing]') : '';
+    urls.forEach(u => blocks.push({ type: 'image', source: { type: 'url', url: u } }));
+    const k = it.key, notes = [`blind solve: ${it.solve || '?'} (${it.conf || '?'})`, `given solution reaches: ${it.sol || '?'}`];
+    if (it.named) notes.push(`given solution names option ${it.named}`);
+    if (it.twinKey && it.twinKey !== k) notes.push(`the Hindi copy of this question has key ${it.twinKey}`);
+    blocks.push({ type: 'text', text: `#${i + 1}${figTag}${it.twin || it.q.language === 'hi' ? ' [needs Hindi]' : ''}\nQuestion: ${plain(it.q.text, 1500)}\nOptions: ${optsLine(it.q)}\nStored answer key: ${k} — ${plain(optOf(it.q, k), 200)}\nGiven solution: ${plain(it.q.explanation, 2500) || '(none)'}\nEarlier check: ${notes.join('; ')}` });
+  });
+  blocks.push({ type: 'text', text: 'Return the JSON array now, one object per # item.' });
+  return blocks;
+}
+/* a call with figures that fails because an image URL can't be fetched is retried without figures */
+async function callWithFigs(model, system, build, part, head, maxTok, signal) {
+  const figs = $('figs').checked && part.some(it => imgUrls(it.q).length);
+  try { return await claude(model, system, build(part, head, figs), maxTok, signal); }
+  catch (e) { if (figs && e.status === 400 && /image|url|fetch|download/i.test(e.message)) { log('A figure could not be loaded — checking those questions without the figure', 'w'); return claude(model, system, build(part, head, false), maxTok, signal); } throw e; }
+}
+
+/* ───────────── writing ───────────── */
+async function commit(writes) {
+  for (let i = 0; i < writes.length; i += 300) { const b = db.batch(); writes.slice(i, i + 300).forEach(([id, data]) => b.update(db.collection('questions').doc(id), data)); await b.commit(); }
+}
+const kcInfo = (it, s, extra) => Object.assign({ s, at: FV.serverTimestamp(), m: $('model').value, key: it.key || '', solve: it.solve || '', sol: it.sol || '', judge: it.j ? LET(it.j.correct) : '', why: String((it.res && it.res.why) || '').slice(0, 300),
+  newEn: it.j && it.j.en ? String(it.j.en).slice(0, 8000) : '', newHi: it.j && it.j.hi ? String(it.j.hi).slice(0, 8000) : '' }, extra || {});
+function prevOf(q) { return { correct: q.correct == null ? '' : q.correct, explanation: q.explanation == null ? '' : q.explanation,
+  shortTrick: q.shortTrick == null ? null : q.shortTrick, shortTrickSrc: q.shortTrickSrc == null ? null : q.shortTrickSrc, explanationPrev: q.explanationPrev == null ? null : q.explanationPrev }; }
+/* the doc changes for one question doc; mode: 'key' (key only), 'sol' (new solution), 'both' */
+function fixData(q, it, mode, lang) {
+  const L = it.res.correct, d = {};
+  if (!q.kcPrev) d.kcPrev = prevOf(q);
+  const oldKey = keyOf(q);
+  if ((mode === 'key' || mode === 'both') && L && oldKey !== L) d.correct = keyValue(q, L);
+  /* an AI Short trick was written to reach the OLD key — drop it whenever the key changes or the solution is rewritten */
+  const dropTrick = !!q.shortTrickSrc && !!(d.correct || mode === 'sol' || mode === 'both');
+  let base = dropTrick && q.explanationPrev != null ? String(q.explanationPrev) : (q.explanation == null ? '' : String(q.explanation));
+  if (mode === 'sol' || mode === 'both') {
+    const txt = solToText(lang === 'hi' ? it.j.hi : it.j.en);
+    if (txt) base = txt;
+  } else {
+    if (d.correct) base = relabel(base, oldKey, L);
+    const n = namedLetter(base); if (n && L && n !== L) base = relabel(base, n, L);   // the solution must name the right letter
+  }
+  if (base !== String(q.explanation == null ? '' : q.explanation)) d.explanation = base;
+  if (dropTrick) { d.shortTrick = FV.delete(); d.shortTrickSrc = FV.delete(); d.explanationPrev = FV.delete(); d.shortTrickAt = FV.delete(); }
+  d.keyCheck = kcInfo(it, 'fixed', { mode, by: auth.currentUser ? auth.currentUser.email : '' });
+  return d;
+}
+function writesFor(it, mode) {
+  const w = [[it.q.id, fixData(it.q, it, mode, it.q.language === 'hi' ? 'hi' : 'en')]];
+  if (it.twin) {
+    /* Hindi twin: same letter; when only the twin key was wrong (status twin) the base doc is left alone */
+    const tm = mode === 'sol' ? (it.j && it.j.hi ? 'sol' : 'none') : mode === 'both' ? (it.j && it.j.hi ? 'both' : 'key') : mode;
+    if (tm !== 'none') w.push([it.twin.id, fixData(it.twin, it, tm, 'hi')]);
+  }
+  if (it.res.s === 'twin') return w.slice(1).concat([[it.q.id, { keyCheck: kcInfo(it, 'ok') }]]);
+  return w;
+}
+function markWrites(it, s) { const w = [[it.q.id, { keyCheck: kcInfo(it, s) }]]; if (it.twin) w.push([it.twin.id, { keyCheck: kcInfo(it, s) }]); return w; }
+const restore = q => { const p = q.kcPrev || {}; const d = { correct: p.correct, explanation: p.explanation, kcPrev: FV.delete(), keyCheck: FV.delete() };
+  ['shortTrick', 'shortTrickSrc', 'explanationPrev'].forEach(k => d[k] = p[k] == null ? FV.delete() : p[k]); return d; };
+function overCap() { if (capUsd() && USAGE.usd >= capUsd()) { if (!stopFlag) log(`Stopped: this run has reached the $${capUsd()} limit`, 'w'); stopFlag = true; return true; } return false; }
+
+/* ───────────── one row ───────────── */
+async function doUnit(j, signal) {
+  const p = j.p; j.status = 'run'; j.note = ''; j.rows = []; j.cnt = newCnt(); renderRows();
+  const redo = $('redo').checked, dry = $('dry').checked, autoKey = $('autoKey').checked, autoSol = $('autoSol').checked;
+  const items = await loadItems(p);
+  j.total = items.length;
+  if (!items.length) { j.status = 'skip'; j.note = 'no questions found'; return; }
+  const ask = [];
+  for (const it of items) {
+    it.key = keyOf(it.q); it.twinKey = it.twin ? keyOf(it.twin) : ''; it.named = namedLetter(it.q.explanation);
+    const kc = it.q.keyCheck;
+    if (kc && kc.s && !redo) { j.rows.push({ it, kind: kc.s === 'ok' || kc.s === 'fixed' ? 'kept' : 'open', note: 'checked earlier: ' + kc.s + (kc.why ? ' — ' + kc.why : ''), s: kc.s }); continue; }
+    if (!it.key) { j.rows.push({ it, kind: 'left', note: 'no answer key' }); continue; }
+    ask.push(it);
+  }
+  const head = p.kind === 'top' ? `Top Questions — chapter: ${p.title}\n\n` : `Exam: ${EXAM_LABEL[p.exam] || p.exam}${isT2(p.tier) ? ' Tier II' : ''} — ${p.kind === 'mock' ? 'mock test' : 'previous year paper'}\n\n`;
+  /* step 2: blind solve */
+  for (let k = 0; k < ask.length && !stopFlag; k += CHUNK) {
+    let part = ask.slice(k, k + CHUNK);
+    for (let tryNo = 1; tryNo <= 2 && part.length && !stopFlag && !overCap(); tryNo++) {
+      const r = await callWithFigs($('model').value, SYSTEM_SOLVE, solveContent, part, head, 6000, signal);
+      const by = {}; parseArr(r.text).forEach(x => { if (x && x.i != null) by[Number(x.i)] = x; });
+      const miss = [];
+      part.forEach((it, i) => { const x = by[i + 1]; if (!x) { miss.push(it); return; }
+        it.solve = String(x.solve || '').trim().toUpperCase() === 'X' ? 'X' : LET(x.solve); it.conf = String(x.conf || ''); it.w = String(x.w || '');
+        it.sol = String(x.sol || '').trim().toUpperCase() === 'NONE' ? 'NONE' : LET(x.sol); it.done1 = true; });
+      if (miss.length && tryNo < 2) log(`${label(p)}: ${miss.length} item(s) came back empty${r.stop === 'max_tokens' ? ' (output cut off)' : ''} — asking again`, 'w');
+      part = miss;
+    }
+  }
+  /* step 3: second check on disagreements */
+  const flagged = ask.filter(it => it.done1 && (it.flag = needsJudge(it)));
+  for (let k = 0; k < flagged.length && !stopFlag && !overCap(); k += JCHUNK) {
+    const part = flagged.slice(k, k + JCHUNK);
+    const r = await callWithFigs($('model2').value, SYSTEM_JUDGE, judgeContent, part, head, 9000, signal);
+    const by = {}; parseArr(r.text).forEach(x => { if (x && x.i != null) by[Number(x.i)] = x; });
+    part.forEach((it, i) => { it.j = by[i + 1] || null; it.done2 = !!it.j; });
+  }
+  /* decide and save */
+  const writes = []; let unfinished = 0;
+  for (const it of ask) {
+    if (!it.done1 || (it.flag && !it.done2)) { unfinished++; j.rows.push({ it, kind: 'left', note: 'not finished (stopped)' }); continue; }
+    it.res = decide(it);
+    const s = it.res.s;
+    if (s === 'ok') { j.cnt.ok++; writes.push(...markWrites(it, 'ok')); j.rows.push({ it, kind: 'ok', s, note: it.flag ? 'cleared by second check (' + it.flag + ')' : '' }); continue; }
+    const conf = it.j && String(it.j.conf).toLowerCase() === 'high';
+    let mode = '';
+    if ((s === 'keywrong' || s === 'twin') && autoKey && conf) mode = 'key';
+    else if (s === 'label' && autoKey && conf) mode = 'label';
+    else if ((s === 'solwrong' || s === 'keysol') && autoSol && conf && it.j.en) mode = s === 'solwrong' ? 'sol' : 'both';
+    if (mode) { writes.push(...writesFor(it, mode)); j.cnt.fixed++; j.rows.push({ it, kind: 'fixed', s, note: (mode === 'key' ? 'key fixed → ' : mode === 'label' ? 'option letter in solution fixed → ' : mode === 'sol' ? 'solution rewritten · ' : 'key + solution fixed → ') + (it.res.correct || '') + (it.res.why ? ' · ' + it.res.why : '') }); }
+    else { writes.push(...markWrites(it, s)); j.cnt.review++; j.rows.push({ it, kind: 'open', s, note: (it.res.why || it.flag || '') }); }
+  }
+  j.rows.sort((a, b) => (a.kind === 'open' ? 0 : a.kind === 'fixed' ? 1 : 2) - (b.kind === 'open' ? 0 : b.kind === 'fixed' ? 1 : 2));
+  if (!dry && writes.length) await commit(writes);
+  if (!ask.length) { j.status = 'skip'; j.note = 'every question already checked'; j.cnt.review = j.rows.filter(r => r.kind === 'open').length; return; }
+  j.status = (unfinished || j.cnt.review) ? 'part' : 'done';
+  j.note = (dry ? 'DRY RUN — nothing written. ' : '') + `${ask.length} checked · ${flagged.length} went to the second check · ${j.cnt.fixed} fixed · ${j.cnt.review} to review` + (unfinished ? ` · ${unfinished} not finished` : '');
+}
+
+async function worker(queue, signal) {
+  while (queue.length && !stopFlag) {
+    const j = queue.shift();
+    if (isSkip(j)) { j.status = 'skipped'; renderRows(); updateBar(); continue; }
+    try { await doUnit(j, signal); log(`${label(j.p)}: ${j.note || j.status}`, j.status === 'fail' ? 'e' : j.status === 'part' ? 'w' : 'o'); }
+    catch (e) { if (e.name === 'AbortError') { j.status = 'todo'; renderRows(); return; } j.status = 'fail'; j.note = e.message; log(`${label(j.p)}: ${e.message}`, 'e'); }
+    renderRows(); updateBar();
+  }
+}
+function updateBar() {
+  const done = jobs.filter(j => !['todo', 'run'].includes(j.status)).length;
+  $('bar').style.width = (jobs.length ? 100 * done / jobs.length : 0) + '%';
+  const c = s => jobs.filter(j => j.status === s).length, t = newCnt(); jobs.forEach(j => { t.ok += j.cnt.ok; t.fixed += j.cnt.fixed; t.review += j.cnt.review; });
+  $('chips').innerHTML = jobs.length ? `<span class="chip">${done} / ${jobs.length}</span><span class="chip ok">${c('done')} clean</span><span class="chip warn">${c('part')} to review</span>${c('skipped') ? `<span class="chip">${c('skipped')} skipped</span>` : ''}<span class="chip bad">${c('fail')} failed</span>` +
+    (t.ok + t.fixed + t.review ? `<span class="chip ok">Questions OK ${t.ok}</span><span class="chip ok">Fixed ${t.fixed}</span><span class="chip bad">To review ${t.review}</span>` : '') : '';
+}
+function setRunning(on, msg) { running = on; $('stop').disabled = !on; setButtons(); $('runMsg').textContent = msg || ''; }
+$('start').onclick = async () => {
+  if (!jobs.length) return;
+  if (!$('apiKey').value.trim()) { $('runMsg').textContent = 'Add the API key first.'; return; }
+  stopFlag = false; abort = new AbortController();
+  const queue = jobs.filter(j => !isSkip(j) && ['todo', 'fail', 'part'].includes(j.status)); queue.forEach(j => j.status = 'todo');
+  if (!queue.length) { $('runMsg').textContent = 'Nothing to do.'; return; }
+  setRunning(true, `Checking ${queue.length} rows… keep this tab open.`);
+  log(`Start: ${queue.length} rows, solve ${$('model').value}, second check ${$('model2').value}${$('dry').checked ? ', DRY RUN' : ''}`);
+  await Promise.all(Array.from({ length: Number($('parallel').value) }, () => worker(queue, abort.signal)));
+  setRunning(false, stopFlag ? 'Stopped. Press Check again to continue.' : 'Finished.'); updateBar(); renderRows();
+};
+$('stop').onclick = () => { stopFlag = true; if (abort) abort.abort(); };
+
+/* ───────────── undo ───────────── */
+$('undo').onclick = async () => {
+  if (!jobs.length || running) return;
+  const n = jobs.filter(j => !isSkip(j)).length;
+  if ($('undo').dataset.arm !== '1') { $('undo').dataset.arm = '1'; $('undo').textContent = `Press again to undo this tool's fixes on ${n} rows`; setTimeout(() => { $('undo').dataset.arm = ''; $('undo').textContent = 'Undo fixes on selected'; }, 6000); return; }
+  $('undo').dataset.arm = ''; $('undo').textContent = 'Undo fixes on selected';
+  setRunning(true, 'Putting the old keys and solutions back…'); let total = 0;
+  for (const j of jobs) {
+    if (isSkip(j)) continue;
+    try {
+      const items = await loadItems(j.p); const docs = [];
+      items.forEach(it => [it.q, it.twin].forEach(q => { if (q && q.kcPrev) docs.push(q); }));
+      await commit(docs.map(q => [q.id, restore(q)])); total += docs.length;
+      j.status = 'todo'; j.rows = []; j.cnt = newCnt(); j.note = `old key / solution restored on ${docs.length} docs`;
+    } catch (e) { j.status = 'fail'; j.note = 'undo failed: ' + e.message; log(`${label(j.p)}: undo failed — ${e.message}`, 'e'); }
+    renderRows();
+  }
+  log(`Undo: restored ${total} question docs`, 'o'); setRunning(false, 'Undo finished.'); updateBar();
+};
+
+/* ───────────── review ───────────── */
+async function loadSaved(i) {
+  const j = jobs[i];
+  try {
+    const items = await loadItems(j.p);
+    if (!items.length) { log(label(j.p) + ': no questions found', 'e'); return; }
+    j.total = items.length; j.cnt = newCnt();
+    j.rows = items.map(it => { it.key = keyOf(it.q); it.twinKey = it.twin ? keyOf(it.twin) : ''; const kc = it.q.keyCheck || {};
+      Object.assign(it, { solve: kc.solve, sol: kc.sol, named: namedLetter(it.q.explanation) }); it.res = { s: kc.s, correct: kc.judge, why: kc.why };
+      if (kc.newEn || kc.judge) it.j = { correct: kc.judge, en: kc.newEn || '', hi: kc.newHi || '', conf: 'high' };
+      const kind = !kc.s ? 'none' : kc.s === 'ok' ? 'ok' : kc.s === 'fixed' ? 'fixed' : 'open';
+      if (kind === 'ok') j.cnt.ok++; else if (kind === 'fixed') j.cnt.fixed++; else if (kind === 'open') j.cnt.review++;
+      return { it, kind, s: kc.s || '', note: kc.s ? (kc.why || '') + (kc.mode ? ' · ' + kc.mode : '') : 'not checked yet' }; });
+    j.rows.sort((a, b) => ['open', 'fixed', 'ok', 'none'].indexOf(a.kind) - ['open', 'fixed', 'ok', 'none'].indexOf(b.kind));
+    renderRows(); updateBar(); toggleReview(i);
+  } catch (e) { log(label(j.p) + ': ' + e.message, 'e'); }
+}
+const KIND_TEXT = { open: 'To review', fixed: 'Fixed', ok: 'OK', kept: 'Checked earlier', left: 'Left out', none: 'Not checked' };
+const S_TEXT = { label: 'Solution names wrong option', keywrong: 'Key wrong', keysol: 'Key + solution wrong', solwrong: 'Solution wrong', twin: 'Hindi key differs', unsure: 'Not sure — check by hand', ok: 'OK', fixed: 'Fixed' };
+const kb = (L, good) => L ? `<span class="k ${good === true ? 'g' : good === false ? 'r' : ''}">${esc(L)}</span>` : '–';
+function toggleReview(i) {
+  const old = document.getElementById('rv' + i); if (old) { old.remove(); return; }
+  const j = jobs[i]; const tr = document.createElement('tr'); tr.id = 'rv' + i; tr.className = 'review';
+  tr.innerHTML = `<td colspan="9"><div style="margin-bottom:6px">
+    <select id="fk${i}"><option value="">All</option>${Object.keys(KIND_TEXT).map(k => `<option value="${k}" ${k === 'open' ? 'selected' : ''}>${KIND_TEXT[k]}</option>`).join('')}</select>
+    <span class="hint" id="rvm${i}" style="margin-left:10px"></span></div>
+    <table><thead><tr><th>Q</th><th>Question</th><th>Key · Solve · Sol · Check</th><th>Verdict</th><th>New solution</th><th>Action</th></tr></thead><tbody>` +
+    j.rows.map((r, k) => { const it = r.it, c = it.res && it.res.correct, q = it.q;
+      const canAct = r.kind === 'open';
+      const hasSol = !!(it.j && it.j.en);
+      return `<tr class="rr ${r.kind !== 'open' ? 'hidden' : ''}" data-k="${r.kind}"><td>${esc(it.tag || q.qNum)}</td>
+      <td class="qt">${esc(plain(q.text, 300))}<br><small style="color:var(--muted)">${['A', 'B', 'C', 'D'].map(x => `(${x}) ${esc(plain(optOf(q, x), 60))}`).join(' ')}</small>
+        <details><summary style="font-size:11px;color:var(--muted);cursor:pointer">current solution</summary><div class="sol">${esc(plain(q.explanation, 3000))}</div></details></td>
+      <td style="white-space:nowrap">Key ${kb(it.key, c ? it.key === c : null)}${it.twinKey && it.twinKey !== it.key ? ' HI ' + kb(it.twinKey, false) : ''}<br>Solve ${kb(it.solve)} · Sol ${kb(it.sol)}<br>Check ${kb(c, true)}</td>
+      <td><span class="${r.kind === 'ok' ? 'vs-ok' : r.kind === 'fixed' ? 'vs-fix' : r.s === 'unsure' ? 'vs-unsure' : 'vs-bad'}">${esc(S_TEXT[r.s] || KIND_TEXT[r.kind] || '')}</span><br><small>${esc(r.note || '')}</small>${it.j && it.j.w ? `<details><summary style="font-size:11px;color:var(--muted);cursor:pointer">working</summary><div class="sol">${esc(it.j.w)}</div></details>` : ''}</td>
+      <td style="max-width:330px">${hasSol ? `<div class="sol">${esc(it.j.en)}</div>${it.j.hi ? `<div class="sol">${esc(it.j.hi)}</div>` : ''}` : ''}</td>
+      <td style="white-space:nowrap">${canAct ? `${c && c !== it.key ? `<button class="sm okb" data-act="key" data-r="${k}">Fix key → ${esc(c)}</button><br>` : ''}${c && it.twinKey && it.twinKey !== c && c === it.key ? `<button class="sm okb" data-act="key" data-r="${k}">Fix Hindi key → ${esc(c)}</button><br>` : ''}${r.s === 'label' && c ? `<button class="sm okb" data-act="label" data-r="${k}">Fix option letter → ${esc(c)}</button><br>` : ''}${hasSol ? `<button class="sm" data-act="${c && c !== it.key ? 'both' : 'sol'}" data-r="${k}">Use new solution${c && c !== it.key ? ' + key' : ''}</button><br>` : ''}<button class="ghost sm" data-act="ok" data-r="${k}">Mark OK</button>` : ''}</td></tr>`; }).join('') + '</tbody></table></td>';
+  document.getElementById('jr' + i).after(tr);
+  const filt = () => { const v = $('fk' + i).value; tr.querySelectorAll('tr.rr').forEach(x => x.classList.toggle('hidden', !!(v && x.dataset.k !== v))); };
+  $('fk' + i).onchange = filt; filt();
+  tr.querySelectorAll('[data-act]').forEach(b => b.onclick = async () => {
+    const r = j.rows[+b.dataset.r], it = r.it, act = b.dataset.act;
+    if ($('dry').checked) { $('rvm' + i).textContent = 'Dry run is on — untick it to save.'; return; }
+    try {
+      if (!it.res) it.res = { s: r.s };
+      const w = act === 'ok' ? markWrites(it, 'ok') : writesFor(it, act);
+      await commit(w);
+      r.kind = act === 'ok' ? 'ok' : 'fixed'; r.note = act === 'ok' ? 'marked OK by hand' : 'fixed by hand (' + act + ')';
+      j.cnt.review = Math.max(0, j.cnt.review - 1); if (act === 'ok') j.cnt.ok++; else j.cnt.fixed++;
+      log(`${label(j.p)} ${it.tag}: ${r.note}`, 'o'); tr.remove(); toggleReview(i); renderRows(); updateBar();
+    } catch (e) { $('rvm' + i).textContent = 'Save failed: ' + e.message; }
+  });
+}
+}
+</script>
+</body>
+</html>

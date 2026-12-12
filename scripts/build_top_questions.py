@@ -69,7 +69,7 @@ clean_id = lambda s: re.sub(r"[^a-zA-Z0-9]", "", str(s or ""))
 
 
 # ── reading ──────────────────────────────────────────────────────────────────
-Q_FIELDS = ["paperId", "qNum", "language", "subject", "qType", "qTypeConf", "text", "imageUrl", "difficulty", "heldOn"]
+Q_FIELDS = ["paperId", "qNum", "language", "subject", "qType", "qTypeConf", "text", "imageUrl", "difficulty", "heldOn", "keyCheck"]
 
 def fs_client():
     key = os.environ.get("FIREBASE_SERVICE_ACCOUNT", "").strip()
@@ -247,19 +247,28 @@ def classify(st):
         return "mist", 1.5 + (1 - acc)
     return None, ((1 - acc) * 0.5 if acc is not None else 0.0)
 
+KEY_DOUBT = {"keywrong", "keysol", "solwrong", "label", "twin", "unsure"}
+
+def key_doubtful(d):
+    """admin-answer-key-check.html found the key and solution disagreeing and it is not fixed yet"""
+    kc = (d or {}).get("keyCheck") or {}
+    return isinstance(kc, dict) and str(kc.get("s") or "") in KEY_DOUBT
+
 def target_of(n):
     if n < SET_SIZE: return n
     return min(n, max(T_MIN, min(T_MAX, int(round(n * SHARE)))))
 
 def choose(cid, items, docs, by_base, by_cw, types, bad_paper, bad_ids):
     tlist = [t[0] for t in types.get(cid, [])]
-    rep = {"id": cid, "name": B.NAME[cid], "subject": B.SUBJ_OF[cid], "pool": len(items), "excluded": {"reported": 0, "figure": 0, "duplicate": 0}}
+    rep = {"id": cid, "name": B.NAME[cid], "subject": B.SUBJ_OF[cid], "pool": len(items), "excluded": {"reported": 0, "figure": 0, "duplicate": 0, "keycheck": 0}}
     cands = []
     for it in items:
         d = docs.get(it["en"]) or docs.get(it["hi"]) or {}
         base = strip_lang(d.get("paperId"))
         if (it["en"] in bad_ids or it["hi"] in bad_ids) or (base, int(it["q"] or 0)) in bad_paper:
             rep["excluded"]["reported"] += 1; continue
+        if key_doubtful(docs.get(it["en"])) or key_doubtful(docs.get(it["hi"])):
+            rep["excluded"]["keycheck"] += 1; continue
         if d and figure_missing(d):
             rep["excluded"]["figure"] += 1; continue
         qt = str(d.get("qType") or "")
