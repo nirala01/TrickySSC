@@ -212,6 +212,11 @@ body.tssc-practice .dot.pr-right.current,body.tssc-practice .dot.pr-wrong.curren
   box-shadow:0 1px 4px rgba(0,0,0,0.05);
 }
 .qNum-badge .qNum-accent{color:#FF6B00;font-size:20px;line-height:1;}
+/* TSSC-QSAVE-V1: Save for revision on every question, any time (like a bookmark) */
+.q-save-chip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid #C2410C;background:#fff;color:#C2410C;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer;}
+.q-save-chip[aria-pressed="true"]{background:#C2410C;color:#fff;}
+.q-save-chip:disabled{opacity:.6;cursor:wait;}
+html.tssc-dark .q-save-chip,body.tssc-dark .q-save-chip{background:transparent;color:#FB923C;border-color:#FB923C;}html.tssc-dark .q-save-chip[aria-pressed="true"],body.tssc-dark .q-save-chip[aria-pressed="true"]{background:#C2410C;color:#fff;}
 
 
 /* Question text card */
@@ -1323,6 +1328,7 @@ html.tssc-dark .rv-diff.easy,body.tssc-dark .rv-diff.easy{color:#4ADE80;}html.ts
         <div class="q-inner">
           <div class="qNum-row">
             <div class="qNum-badge" id="qNum">Question <span class="qNum-accent" id="qNumCurrent">1</span>&nbsp;of&nbsp;<span id="qNumTotal">0</span></div>
+            <button type="button" id="qSaveChip" class="q-save-chip" style="display:none" onclick="qSaveChipTap()"></button>   <!-- TSSC-QSAVE-V1 -->
           </div>
           <div class="q-card">
             <div class="qText" id="qText"></div>
@@ -1977,7 +1983,7 @@ function pracPaintQ(){
   t.querySelectorAll('.verdict,.sol-panel').forEach(function(n){ box.appendChild(n); });
   if(!box.querySelector('.sol-panel')){ const d=document.createElement('div'); d.style.cssText='font-size:13px;color:#64748B;margin-top:10px;'; d.textContent='The correct answer is option '+(q.correct||'')+'. A written solution is not available for this question.'; box.appendChild(d); }
   try{ mathDress(box); }catch(_){}
-  try{ if(pracStatus(currentQ)!=='right') pracSaveRow(box,q); }catch(_){}   /* TSSC-PRACSAVE-V1 */
+  try{ pracSaveRow(box,q); }catch(_){}   /* TSSC-PRACSAVE-V1 (TSSC-QSAVE-V1: every answer, right ones too) */
   const cb=document.getElementById('clearBtn'); if(cb) cb.disabled=true;
 }
 
@@ -2027,12 +2033,44 @@ function pracSaveRow(box,q){
       await setDoc(doc(db,'users',u),{rev:{s:{[key]:on?now:deleteField()},x:{[key]:on?pracSaveMeta(q):deleteField()}}},{merge:true});
       if(on) pracRev[key]=now; else delete pracRev[key];
     }catch(e){ console.warn('[practice] save failed',e); msg.textContent='Could not save just now. Check your internet and try again.'; }
-    pracRevBusy=false; btn.disabled=false; pracSavePaint(btn);
+    pracRevBusy=false; btn.disabled=false; pracSavePaint(btn); try{ qSaveChipPaint(); }catch(_){}
   });
   row.appendChild(msg); row.appendChild(link); row.appendChild(btn); box.appendChild(row);
   pracSavePaint(btn);
   if(!(pracRev&&pracRevUid===((currentUser&&currentUser.uid)||''))) pracRevLoad().then(function(){ if(btn.isConnected) pracSavePaint(btn); });
 }
+/* ── TSSC-QSAVE-V1 (2026-12-12): a "Save" chip next to the question number on every question of a chapter test,
+   practice or timed, before or after answering (a student asked for a Testbook-style save). Same store as above:
+   users/{uid}.rev.s / rev.x, so the question shows in My Revision › Saved. ── */
+function qSaveChipPaint(){
+  const c=document.getElementById('qSaveChip'); if(!c) return;
+  const q=questions[currentQ], key=pracSaveKey(q);
+  if(REVIEW_ID||!key||!(currentUser&&currentUser.uid)){ c.style.display='none'; return; }
+  c.style.display='inline-flex'; c.setAttribute('data-key',key);
+  const on=!!(pracRev&&pracRev[key]);
+  c.innerHTML=PRAC_BM+(on?'Saved':'Save'); c.setAttribute('aria-pressed',on?'true':'false');
+  c.title=on?'Saved in My Revision (tap to remove)':'Save this question for revision';
+  if(!(pracRev&&pracRevUid===currentUser.uid)) pracRevLoad().then(function(){ if(pracRev) qSaveChipPaint(); });
+}
+function qSaveToast(t){
+  let el=document.getElementById('qSaveToast');
+  if(!el){ el=document.createElement('div'); el.id='qSaveToast'; el.style.cssText='position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#1E293B;color:#fff;font-size:13.5px;font-weight:600;padding:10px 16px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:99999;max-width:90vw;text-align:center;transition:opacity .25s;'; document.body.appendChild(el); }
+  el.textContent=t; el.style.opacity='1'; clearTimeout(el._t); el._t=setTimeout(function(){ el.style.opacity='0'; },2200);
+}
+window.qSaveChipTap=async function(){
+  const c=document.getElementById('qSaveChip'), q=questions[currentQ], key=pracSaveKey(q);
+  const u=(currentUser&&currentUser.uid)||''; if(!c||!key||!u||pracRevBusy) return;
+  pracRevBusy=true; c.disabled=true;
+  try{
+    await pracRevLoad();
+    const on=!pracRev[key], now=Math.floor(Date.now()/1000);
+    await setDoc(doc(db,'users',u),{rev:{s:{[key]:on?now:deleteField()},x:{[key]:on?pracSaveMeta(q):deleteField()}}},{merge:true});
+    if(on) pracRev[key]=now; else delete pracRev[key];
+    qSaveToast(on?'Saved to My Revision (Dashboard › My Revision)':'Removed from Saved');
+  }catch(e){ console.warn('[qsave] failed',e); qSaveToast('Could not save just now. Check your internet and try again.'); }
+  pracRevBusy=false; c.disabled=false; qSaveChipPaint();
+  document.querySelectorAll('#pracSaveRow button[data-key]').forEach(function(b){ try{ pracSavePaint(b); }catch(_){} });
+};
 function pracPaint(){
   const on=pracOn();
   document.body.classList.toggle('tssc-practice', on && document.getElementById('testScreen').style.display!=='none' && cwEl().style.display!=='none');
@@ -2761,6 +2799,7 @@ function renderQ(){_qtTick();
   updateGrid();
   updateProgress();
   try{ pracPaintQ(); pracPaint(); }catch(_){}   /* TSSC-PRACTICE-V1 */
+  try{ qSaveChipPaint(); }catch(_){}   /* TSSC-QSAVE-V1 */
 }
 
 window.selectOpt=o=>{ if(pracOn()&&pracSeen[currentQ]) return;   /* TSSC-PRACTICE-V1: locked after View Solution */
