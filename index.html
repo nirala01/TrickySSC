@@ -2815,8 +2815,9 @@ if (!window.TSSC_PHONE_POPUPS && window.matchMedia && matchMedia('(max-width:900
 <!-- ================= UPDATES + FAQ ================= -->
 <div class="sec">
   <div class="wrap two-col">
-    <div class="box">
-      <div class="box-head"><h2>SSC, Railway &amp; UP Police exam updates</h2><small>Updated 12 Dec 2026</small></div>
+    <div id="h-updates" class="box">
+      <div class="box-head"><h2>SSC, Railway &amp; UP Police exam updates</h2><small id="h-updated">Updated 12 Dec 2026</small></div>
+      <!-- TSSC-UPDATES-V1 (2026-12-12): rows come from /exam-updates.json via /tssc-updates.js (tags switch by date). The rows below are the fallback; edit the JSON, not these. -->
       <div class="up-tabs" role="tablist" aria-label="Update type">
         <button role="tab" id="h-ut-ssc" aria-controls="h-up-ssc" aria-selected="true" data-cat="ssc">SSC</button>
         <button role="tab" id="h-ut-rail" aria-controls="h-up-rail" aria-selected="false" data-cat="rail" tabindex="-1">Railway</button>
@@ -2824,15 +2825,17 @@ if (!window.TSSC_PHONE_POPUPS && window.matchMedia && matchMedia('(max-width:900
         <button role="tab" id="h-ut-result" aria-controls="h-up-result" aria-selected="false" data-cat="result" tabindex="-1">Results</button>
       </div>
       <ul class="up-list" role="tabpanel" id="h-up-ssc" aria-labelledby="h-ut-ssc" data-cat="ssc">
-        <li><a class="up-row" href="https://trickyssc.com/ssc-chsl-2026.html"><span><b>SSC CHSL 2026 Tier I</b><small>Exam 30 Nov – 31 Dec 2026 (tentative)</small></span><span class="th-tag" style="background:#E0E7FF;color:#3730A3">Upcoming</span></a></li>
-        <li><a class="up-row" href="https://trickyssc.com/ssc-cgl-2026.html"><span><b>SSC CGL 2026 Tier II</b><small>Tier I held 30 Sep – 30 Oct · Tier II date awaited</small></span><span class="th-tag" style="background:#FFEDD5;color:#9A3412">Awaited</span></a></li>
-        <li><a class="up-row" href="https://trickyssc.com/ssc-gd-2027.html"><span><b>SSC GD Constable 2027</b><small>Notification expected · CBE Jan–Mar 2027 (tentative)</small></span><span class="th-tag" style="background:#DCFCE7;color:#166534">Soon</span></a></li>
-        <li><a class="up-row" href="https://trickyssc.com/ssc-cpo-2026.html"><span><b>SSC CPO 2026 Paper I</b><small>Exam 23–28 Nov 2026 (tentative)</small></span><span class="th-tag" style="background:#EDE9FE;color:#5B21B6">This month</span></a></li>
-        <li><a class="up-row" href="https://trickyssc.com/ssc-mts-2027.html"><span><b>SSC MTS</b><small>Notification awaited</small></span><span class="th-tag" style="background:#CCFBF1;color:#115E59">Awaited</span></a></li>
+        <li><a class="up-row" href="https://trickyssc.com/ssc-chsl-2026.html"><span><b>SSC CHSL 2026 Tier I</b><small>Exam on now · 30 Nov – 31 Dec 2026 · check your city slip</small></span><span class="th-tag" style="background:#DCFCE7;color:#166534">Exam on now</span></a></li>
+        <li><a class="up-row" href="https://trickyssc.com/ssc-cgl-2026.html"><span><b>SSC CGL 2026</b><small>Tier I held Sep–Oct 2026 · Tier I result and Tier II date awaited</small></span><span class="th-tag" style="background:#FFEDD5;color:#9A3412">Awaited</span></a></li>
+        <li><a class="up-row" href="https://trickyssc.com/ssc-gd-2027.html"><span><b>SSC GD Constable 2027</b><small>Notification awaited · CBE Jan–Mar 2027 as per SSC calendar (tentative)</small></span><span class="th-tag" style="background:#FFEDD5;color:#9A3412">Awaited</span></a></li>
+        <li><a class="up-row" href="https://trickyssc.com/ssc-cpo-2026.html"><span><b>SSC CPO 2026 Paper I</b><small>Exam held 23–28 Nov 2026 · 1,871 posts · answer key and result next</small></span><span class="th-tag" style="background:#F1F5F9;color:#334155">Held</span></a></li>
+        <li><a class="up-row" href="https://trickyssc.com/ssc-je.html"><span><b>SSC JE 2026 Paper I</b><small>Held 2–6 Nov and 30 Nov – 1 Dec 2026 · tentative answer keys released</small></span><span class="th-tag" style="background:#EDE9FE;color:#5B21B6">Answer key</span></a></li>
+        <li><a class="up-row" href="https://trickyssc.com/ssc-mts-2027.html"><span><b>SSC MTS 2026</b><small>Notification awaited</small></span><span class="th-tag" style="background:#FFEDD5;color:#9A3412">Awaited</span></a></li>
       </ul>
       <ul class="up-list" role="tabpanel" id="h-up-rail" aria-labelledby="h-ut-rail" data-cat="rail" hidden>
-        <li><a class="up-row" href="https://trickyssc.com/rrb-ntpc-mock-test.html"><span><b>RRB NTPC Graduate (CEN 06/2026)</b><small>3,548 posts · applications closed 6 Nov 2026 · CBT-1 date awaited</small></span><span class="th-tag tag-soon">Railway</span></a></li>
-        <li><a class="up-row" href="https://trickyssc.com/rrb-ntpc-ug-mock-test.html"><span><b>RRB NTPC Undergraduate (CEN 07/2026)</b><small>1,688 posts · applications closed 15 Nov 2026 · CBT-1 date awaited</small></span><span class="th-tag tag-soon">Railway</span></a></li>
+        <li><a class="up-row" href="https://trickyssc.com/rrb-ntpc-mock-test.html"><span><b>RRB NTPC Graduate (CEN 06/2026)</b><small>CBT-1 on 23, 24 and 28–31 Dec 2026 · 3,548 posts</small></span><span class="th-tag" style="background:#FEF3C7;color:#92400E">Exam soon</span></a></li>
+        <li><a class="up-row" href="https://trickyssc.com/rrb-ntpc-ug-mock-test.html"><span><b>RRB NTPC Undergraduate (CEN 07/2026)</b><small>CBT-1 on 2, 4–9 and 11 Jan 2027 · 1,688 posts</small></span><span class="th-tag" style="background:#FEF3C7;color:#92400E">Exam soon</span></a></li>
+        <li><a class="up-row" href="https://trickyssc.com/rrb-station-master-2026.html"><span><b>RRB Station Master (CEN 08/2026)</b><small>1,265 posts · applications closed 25 Nov 2026 · CBT date awaited</small></span><span class="th-tag" style="background:#FFEDD5;color:#9A3412">Awaited</span></a></li>
       </ul>
       <!-- TSSC-UPP-V1 (2026-12-12): UP Police Constable and SI 2026 exam-info rows -->
       <ul class="up-list" role="tabpanel" id="h-up-upp" aria-labelledby="h-ut-upp" data-cat="upp" hidden>
@@ -2840,11 +2843,12 @@ if (!window.TSSC_PHONE_POPUPS && window.matchMedia && matchMedia('(max-width:900
         <li><a class="up-row" href="https://trickyssc.com/up-police-si-2026.html"><span><b>UP Police SI 2026</b><small>1,668 posts · apply till 4 Jan 2027</small></span><span class="th-tag" style="background:#DCFCE7;color:#166534">Form open</span></a></li>
       </ul>
       <ul class="up-list" role="tabpanel" id="h-up-result" aria-labelledby="h-ut-result" data-cat="result" hidden>
-        <li><a class="up-row" href="https://trickyssc.com/ssc-gd-2027.html"><span><b>SSC GD Constable 2026</b><small>Result declared 12 Oct 2026</small></span><span class="th-tag tag-free">Result</span></a></li>
+        <li><a class="up-row" href="https://trickyssc.com/ssc-cgl-2026.html"><span><b>SSC CGL 2026 Tier I result</b><small>Not declared yet · SSC has given no date</small></span><span class="th-tag" style="background:#FFEDD5;color:#9A3412">Awaited</span></a></li>
         <li><a class="up-row" href="https://trickyssc.com/ssc-selection-post-14.html"><span><b>SSC Selection Post Phase XIV</b><small>Exam held 16–26 Sep 2026 · result awaited</small></span><span class="th-tag" style="background:#FFEDD5;color:#9A3412">Awaited</span></a></li>
-        <li><a class="up-row" href="https://trickyssc.com/ssc-chsl-2026.html"><span><b>SSC CHSL 2025 Final</b><small>Result declared 17 Aug 2026</small></span><span class="th-tag tag-free">Result</span></a></li>
+        <li><a class="up-row" href="https://trickyssc.com/ssc-cpo-2026.html"><span><b>SSC CPO 2025 PET/PST</b><small>Result declared 29 Oct 2026 · next stage Paper II</small></span><span class="th-tag" style="background:#DCFCE7;color:#166534">Result</span></a></li>
+        <li><a class="up-row" href="https://trickyssc.com/ssc-gd-2027.html"><span><b>SSC GD Constable 2026</b><small>Result declared 12 Oct 2026</small></span><span class="th-tag" style="background:#DCFCE7;color:#166534">Result</span></a></li>
       </ul>
-      <div class="up-foot">Dates from ssc.gov.in, rrbapply.gov.in and uppbpb.gov.in notices. Always confirm on the official website.</div>
+      <div class="up-foot">Dates from ssc.gov.in, rrbapply.gov.in and uppbpb.gov.in notices, checked twice a week. Always confirm on the official website.</div>
     </div>
 
     <div class="box faq">
@@ -5046,6 +5050,7 @@ onAuthStateChanged(_auth, async user => {
   });
 })();
 </script>
+<script src="/tssc-updates.js" defer></script>
 <script src="/tssc-getapp.js" defer></script>   <!-- TSSC-WEBONLY-V1: Android get-the-app card (in preview until LIVE = true in the file) -->
 
 <!-- TSSC-HOMEV3: left panel (active tab, Courses drop-down), jump buttons, and the search box -->
