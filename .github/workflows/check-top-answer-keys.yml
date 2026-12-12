@@ -21,6 +21,10 @@ on:
         description: 'Check again questions already checked'
         type: boolean
         default: false
+      pyq:
+        description: 'Check whole PYQ papers instead (paperId prefix, e.g. ssc-cgl_2026)'
+        required: false
+        default: ''
       only:
         description: 'Only chapters matching (regex, e.g. ^quant)'
         required: false
@@ -68,6 +72,7 @@ jobs:
           ARGS=""
           if [ "${{ github.event.inputs.redo }}" = "true" ]; then ARGS="$ARGS --redo"; fi
           if [ -n "${{ github.event.inputs.only }}" ]; then ARGS="$ARGS --only ${{ github.event.inputs.only }}"; fi
+          if [ -n "${{ github.event.inputs.pyq }}" ]; then ARGS="$ARGS --pyq ${{ github.event.inputs.pyq }}"; fi
           python scripts/check_top_answer_keys.py $ARGS
 
       - name: Commit and push
@@ -75,7 +80,7 @@ jobs:
         run: |
           git config user.email "action@github.com"
           git config user.name "Key Check Bot"
-          for f in top-questions/keycheck-report.json top-questions/keycheck-decisions.json; do [ -f "$f" ] && git add "$f"; done
+          for f in top-questions/keycheck-report*.json top-questions/keycheck-decisions.json; do [ -f "$f" ] && git add "$f"; done
           if git diff --staged --quiet; then echo "Nothing new"; exit 0; fi
           git commit -m "Top Questions answer key check - $(date +'%d %b %Y %H:%M')"
           for i in 1 2 3 4 5; do

@@ -340,6 +340,9 @@ def entry(cid, x, q, it, status, applied, judge, conf, why, work, new_en, new_hi
 # ── one chapter ─────────────────────────────────────────────────────────────
 def chapter(path, redo, seen, report):
     ch = json.load(open(path, encoding="utf-8")); cid = ch.get("chapter") or os.path.basename(path)[:-5]
+    return check_unit(cid, f"Top Questions — chapter: {ch.get('name') or cid}", ch, None, redo, seen, report)
+
+def check_unit(cid, title, ch, docs, redo, seen, report):
     pairs = []
     for s in ch.get("sets") or []:
         for x in s.get("qs") or []:
@@ -349,7 +352,7 @@ def chapter(path, redo, seen, report):
                 seen.add(k)
             pairs.append(x)
     if not pairs: return
-    docs = get_docs([i for x in pairs for i in (x.get("en"), x.get("hi"))])
+    if docs is None: docs = get_docs([i for x in pairs for i in (x.get("en"), x.get("hi"))])
     items = []
     for x in pairs:
         q = docs.get(x.get("en")) or docs.get(x.get("hi"))
@@ -366,7 +369,7 @@ def chapter(path, redo, seen, report):
         if not it["key"]: continue
         items.append(it)
     if not items: return
-    head = f"Top Questions — chapter: {ch.get('name') or cid}\n\n"
+    head = title + "\n\n"
     for k in range(0, len(items), CHUNK):
         part = items[k:k + CHUNK]
         for _ in range(2):
@@ -405,6 +408,31 @@ def chapter(path, redo, seen, report):
     if writes: commit(writes)
     log(f"{cid}: {len(items)} checked, {len(flagged)} second check, {n['fixed']} fixed, {n['review']} to review · ${SPEND['usd']:.2f}")
 
+def pyq_units(prefix):
+    """every question whose paperId starts with prefix (e.g. ssc-cgl_2026), one unit per paper, EN + HI paired by qNum"""
+    q = {"structuredQuery": {"from": [{"collectionId": "questions"}], "where": {"compositeFilter": {"op": "AND", "filters": [
+        {"fieldFilter": {"field": {"fieldPath": "paperId"}, "op": "GREATER_THAN_OR_EQUAL", "value": {"stringValue": prefix}}},
+        {"fieldFilter": {"field": {"fieldPath": "paperId"}, "op": "LESS_THAN", "value": {"stringValue": prefix + "\uf8ff"}}}]}}}}
+    rows = fs("POST", f"{FS}:runQuery", q)
+    docs = {}
+    for r in rows:
+        d = r.get("document")
+        if d:
+            did = d["name"].rsplit("/", 1)[-1]; docs[did] = {k: dec(v) for k, v in (d.get("fields") or {}).items()} | {"id": did}
+    papers = {}
+    for did, d in docs.items():
+        pid = str(d.get("paperId") or ""); base = re.sub(r"([_\-])(hi|en|hindi|english)$", "", pid, flags=re.I)
+        lang = "hi" if (d.get("language") == "hi" or re.search(r"[_\-](hi|hindi)$", pid)) else "en"
+        papers.setdefault(base, {}).setdefault(int(d.get("qNum") or 0), {})[lang] = did
+    units = []
+    for base, qs in sorted(papers.items()):
+        m = re.search(r"(\d{4}-\d{2}-\d{2})", base); sh = re.search(r"shift-(\d+)", base); t2 = "tier2" in base
+        label = f"{base.split('_')[0].upper().replace('-', ' ')} {base.split('_')[1]} · {'Tier II' if t2 else 'Tier I'} · {m.group(1) if m else ''} · Shift {sh.group(1) if sh else ''}"
+        pairs = [{"en": v.get("en") or "", "hi": v.get("hi") or "", "p": label, "q": n} for n, v in sorted(qs.items())]
+        units.append((base, label, {"sets": [{"qs": pairs}]}))
+    log(f"{prefix}: {len(docs)} question docs in {len(units)} papers")
+    return units, docs
+
 def save_report(report, done, total):
     old = []
     if os.path.exists(REPORT):
@@ -441,9 +469,24 @@ def apply_decisions(path):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--redo", action="store_true"); ap.add_argument("--apply"); ap.add_argument("--only")
+    ap.add_argument("--pyq", help="check whole PYQ papers whose paperId starts with this, e.g. ssc-cgl_2026")
     a = ap.parse_args()
     if a.apply: return apply_decisions(a.apply)
     if not os.environ.get("ANTHROPIC_API_KEY"): raise SystemExit("ANTHROPIC_API_KEY secret is missing")
+    global REPORT
+    if a.pyq:
+        REPORT = os.path.join(ROOT, "top-questions", f"keycheck-report-{a.pyq}.json")
+        units, docs = pyq_units(a.pyq); seen, report, done = set(), [], 0; t0 = time.time()
+        with cf.ThreadPoolExecutor(WORKERS) as pool:
+            futs = {pool.submit(check_unit, b, f"Previous year paper — {lab}", ch, docs, a.redo, seen, report): b for b, lab, ch in units}
+            for fu in cf.as_completed(futs):
+                done += 1
+                try: fu.result()
+                except Budget: log(f"{futs[fu]}: budget reached, left for the next run")
+                except Exception as e: log(f"{futs[fu]}: FAILED {e}")
+                if done % 10 == 0: save_report(report, done, len(units))
+        save_report(report, done, len(units)); log(f"done: {SPEND['calls']} calls, about ${SPEND['usd']:.2f}, {int(time.time() - t0)} s")
+        return
     files = sorted(glob.glob(os.path.join(TOP, "*.json")))
     if a.only: files = [f for f in files if re.search(a.only, os.path.basename(f))]
     seen, report, done = set(), [], 0
