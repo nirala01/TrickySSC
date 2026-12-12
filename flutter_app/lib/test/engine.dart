@@ -627,9 +627,20 @@ Future<Paper> loadPaper(String mockId, String lang, {String? partD, String title
     if (cut > 0) units.add(Unit('Session I', 0, cut - 1));
     if (cut < qs.length) units.add(Unit('Session II', cut, qs.length - 1));
   } else if (rules.ntpc) {
-    sections
-      ..clear()
-      ..add(Section('All Questions', 0, qs.length - 1));
+    // TSSC-NTPCUG-TABS-V1 (2026-12-12): NTPC UG shows its subject blocks as section tabs (like Testbook's UG paper)
+    // on the same single 90-minute clock; NTPC Graduate stays one mixed section
+    const ugLbl = {'Gen. Awareness': 'General Awareness', 'Quant': 'Mathematics', 'Reasoning': 'Reasoning'};
+    final ugTabs = rules.mockId.startsWith('rrb-ntpc-ug_') && !rules.mockId.contains('__') &&
+        sections.length > 1 && sections.length <= 4 && sections.every((s) => ugLbl.containsKey(canonSubject(s.label)));
+    if (ugTabs) {
+      for (var i = 0; i < sections.length; i++) {
+        sections[i] = Section(ugLbl[canonSubject(sections[i].label)]!, sections[i].from, sections[i].to);
+      }
+    } else {
+      sections
+        ..clear()
+        ..add(Section('All Questions', 0, qs.length - 1));
+    }
     units.add(Unit('${rules.ex!.name} Paper', 0, qs.length - 1));
   } else {
     for (final s in sections) {
