@@ -92,17 +92,49 @@ class AttemptsPage extends StatefulWidget {
 
 class _AttemptsPageState extends State<AttemptsPage> {
   String _tab = 'all';
+  String _when = 'any'; // TSSC-ATTDATE-V1: any · today · yday · week · month · pick
+  DateTime? _picked;
   int _show = 25;
   final _ranks = <String, LbInfo?>{};
 
   String _kind(Att a) => isChapter(a) ? 'chapter' : (isMockAtt(a) ? 'mock' : 'pyq');
 
+  bool _inDate(Att a, String w) {
+    if (w == 'any') return true;
+    final ms = tsOf(a);
+    if (ms == 0) return false;
+    final day = dayStart(DateTime.fromMillisecondsSinceEpoch(ms)), today = dayStart(DateTime.now());
+    final gap = today.difference(day).inDays;
+    return switch (w) {
+      'today' => gap == 0,
+      'yday' => gap == 1,
+      'week' => gap >= 0 && gap < 7,
+      'month' => day.year == today.year && day.month == today.month,
+      'pick' => _picked != null && day == dayStart(_picked!),
+      _ => true,
+    };
+  }
+
+  Future<void> _pickDate() async {
+    final now = DateTime.now();
+    final d = await showDatePicker(context: context, initialDate: _picked ?? now, firstDate: DateTime(2024), lastDate: now, helpText: 'Tests attempted on');
+    if (d != null && mounted) {
+      setState(() {
+        _picked = d;
+        _when = 'pick';
+        _show = 25;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final x = widget.x, exam = x.exam;
+    final dated = x.all.where((a) => _inDate(a, _when)).toList();
+    int cnt(String k) => k == 'all' ? dated.length : dated.where((a) => _kind(a) == k).length;
+    int dcnt(String w) => x.all.where((a) => _inDate(a, w)).length;
+    final list = _tab == 'all' ? dated : dated.where((a) => _kind(a) == _tab).toList();
     final all = x.all;
-    int cnt(String k) => k == 'all' ? all.length : all.where((a) => _kind(a) == k).length;
-    final list = _tab == 'all' ? all : all.where((a) => _kind(a) == _tab).toList();
     final trend = all.where((a) => isFullPaper(a) && s(a['exam']) == exam.id).take(10).toList().reversed.toList();
     return DashPage(exam: exam, title: 'My recent attempts', children: [
       const AicHeldNote(), // a live All India Challenge attempt is held back until its result
@@ -112,8 +144,21 @@ class _AttemptsPageState extends State<AttemptsPage> {
           for (final t in const [('all', 'All'), ('pyq', 'PYQ'), ('mock', 'Mocks'), ('chapter', 'Chapter')]) SoftChip('${t.$2} ${cnt(t.$1)}', _tab == t.$1, exam.c1, () => setState(() => _tab = t.$1)),
         ]),
       ),
+      const SizedBox(height: 8),
+      // TSSC-ATTDATE-V1: find the tests taken on a day
+      SizedBox(
+        height: 44,
+        child: ListView(scrollDirection: Axis.horizontal, children: [
+          for (final w in const [('any', 'Any date'), ('today', 'Today'), ('yday', 'Yesterday'), ('week', 'Last 7 days'), ('month', 'This month')])
+            SoftChip(w.$1 == 'any' ? w.$2 : '${w.$2} ${dcnt(w.$1)}', _when == w.$1, exam.c1, () => setState(() {
+                  _when = w.$1;
+                  _show = 25;
+                })),
+          SoftChip(_when == 'pick' && _picked != null ? '${shortDate(_picked!.millisecondsSinceEpoch)} ${_picked!.year} · ${dcnt('pick')}' : 'Pick a date', _when == 'pick', exam.c1, _pickDate, icon: Icons.calendar_month_rounded),
+        ]),
+      ),
       const SizedBox(height: 10),
-      if (trend.length >= 2 && _tab != 'chapter')
+      if (trend.length >= 2 && _tab != 'chapter' && _when == 'any')
         PCard(title: 'Score trend', sub: 'Full tests, oldest to newest', children: [
           SizedBox(
             height: 130,
@@ -135,11 +180,29 @@ class _AttemptsPageState extends State<AttemptsPage> {
             ]),
           ),
         ]),
-      if (list.isEmpty) emptyNote('No tests here yet.'),
-      for (final a in list.take(_show)) _row(a),
+      if (list.isEmpty) emptyNote(_when == 'any' ? 'No tests here yet.' : 'No tests attempted in this period.'),
+      for (final (i, a) in list.take(_show).indexed) ...[
+        if (i == 0 || dayHeader(tsOf(a)) != dayHeader(tsOf(list[i - 1]))) _dayHead(a, list),
+        _row(a),
+      ],
       if (list.length > _show)
         TextButton(onPressed: () => setState(() => _show += 50), child: Text('Show more (${list.length - _show} left)', style: TextStyle(fontWeight: FontWeight.w800, color: fgc(exam.c1)))),
     ]);
+  }
+
+  Widget _dayHead(Att a, List<Att> list) {
+    final h = dayHeader(tsOf(a));
+    final n = list.where((b) => dayHeader(tsOf(b)) == h).length;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 6, 4, 8),
+      child: Row(children: [
+        Icon(Icons.event_rounded, size: 17, color: fgc(widget.x.exam.c1)),
+        const SizedBox(width: 6),
+        Text(h, style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w900, color: fgc(softInk))),
+        const SizedBox(width: 6),
+        Text('· $n ${n == 1 ? 'test' : 'tests'}', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: fgc(softMuted))),
+      ]),
+    );
   }
 
   Widget _row(Att a) {
@@ -181,7 +244,7 @@ class _AttemptsPageState extends State<AttemptsPage> {
                   const SizedBox(height: 3),
                   Wrap(spacing: 6, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
                     tag,
-                    Text('✓${inum(a['correct'])}  ✕${inum(a['wrong'])}  · ${shortDate(tsOf(a))}', style: TextStyle(fontSize: 12.5, color: fgc(softMuted), fontWeight: FontWeight.w700)),
+                    Text('✓${inum(a['correct'])}  ✕${inum(a['wrong'])}  · ${attDate(tsOf(a))}', style: TextStyle(fontSize: 12.5, color: fgc(softMuted), fontWeight: FontWeight.w700)),
                   ]),
                   if (sm.isNotEmpty)
                     Padding(

@@ -11,7 +11,7 @@ import '../data.dart';
 import '../test/engine.dart';
 import '../test/test_screen.dart';
 import '../ui/soft_list.dart';
-import 'dash/logic.dart' show shortDate, n1, marksOf, maxOf;
+import 'dash/logic.dart' show attDate, n1, marksOf, maxOf;
 import 'dash/pages.dart' show showDoneSheet;
 
 /// One previous-year paper, read from the website's own PYQ list page.
@@ -419,7 +419,7 @@ class _PyqTabState extends State<PyqTab> {
       title: _sub ? '$title · $_subLabel' : title,
       sub: '$sub${langs.isNotEmpty ? ' · $langs' : ''}',
       meta: [
-        if (state == RowState.done && a != null) (Icons.calendar_today_outlined, shortDate(attemptMs(a))) else (Icons.help_outline_rounded, _sub ? 'Sectional' : (p.tier == 1 ? em.first : 'Tier 2')),
+        if (state == RowState.done && a != null) (Icons.calendar_today_outlined, attDate(attemptMs(a))) else (Icons.help_outline_rounded, _sub ? 'Sectional' : (p.tier == 1 ? em.first : 'Tier 2')),
         (Icons.schedule_rounded, _sub ? '${subjectMockMinutes('${exam.id}_', _subject)} min' : (p.tier == 1 && em.length > 1 ? em[1] : '135 min')),
       ],
       state: state,

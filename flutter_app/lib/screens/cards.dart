@@ -218,7 +218,7 @@ class _CardScreenState extends State<CardScreen> {
         title: title,
         sub: sub,
         meta: [
-          if (state == RowState.done && a != null) (Icons.calendar_today_outlined, shortDate(attemptMs(a))) else if (parts.first.isNotEmpty) (Icons.help_outline_rounded, parts.first),
+          if (state == RowState.done && a != null) (Icons.calendar_today_outlined, attDate(attemptMs(a))) else if (parts.first.isNotEmpty) (Icons.help_outline_rounded, parts.first),
           if (parts.length > 1) (Icons.schedule_rounded, parts[1]),
         ],
         state: state,

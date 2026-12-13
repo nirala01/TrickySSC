@@ -641,6 +641,36 @@ String shortDate(int ms) {
   return '${d.day} ${m[d.month - 1]}';
 }
 
+// TSSC-ATTDATE-V1: when a test was attempted — "Today, 9:15 pm", "Yesterday, 9:15 pm", "13 Dec, 9:15 pm", "13 Dec 2025"
+const _mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+DateTime dayStart(DateTime d) => DateTime(d.year, d.month, d.day);
+
+String clock(DateTime d) {
+  final h = d.hour % 12 == 0 ? 12 : d.hour % 12;
+  return '$h:${d.minute.toString().padLeft(2, '0')} ${d.hour < 12 ? 'am' : 'pm'}';
+}
+
+String attDate(int ms) {
+  if (ms == 0) return '';
+  final d = DateTime.fromMillisecondsSinceEpoch(ms), now = DateTime.now();
+  final gap = dayStart(now).difference(dayStart(d)).inDays;
+  if (gap == 0) return 'Today, ${clock(d)}';
+  if (gap == 1) return 'Yesterday, ${clock(d)}';
+  if (d.year != now.year) return '${d.day} ${_mon[d.month - 1]} ${d.year}';
+  return '${d.day} ${_mon[d.month - 1]}, ${clock(d)}';
+}
+
+/// Day heading over a group of attempts: "Today", "Yesterday", "Sat, 13 Dec 2026".
+String dayHeader(int ms) {
+  if (ms == 0) return 'Date not saved';
+  final d = DateTime.fromMillisecondsSinceEpoch(ms), now = DateTime.now();
+  final gap = dayStart(now).difference(dayStart(d)).inDays;
+  if (gap == 0) return 'Today';
+  if (gap == 1) return 'Yesterday';
+  const wd = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  return '${wd[d.weekday - 1]}, ${d.day} ${_mon[d.month - 1]} ${d.year}';
+}
+
 String fmtSec(num v) {
   final x = v.round();
   if (x <= 0) return '0s';

@@ -1670,7 +1670,7 @@ class _MockRow extends StatelessWidget {
     final state = !open ? RowState.locked : (resume ? RowState.progress : (done ? RowState.done : RowState.todo));
     final a = last;
     final meta = <(IconData, String)>[
-      if (state == RowState.done && a != null) (Icons.calendar_today_outlined, shortDate(attemptMs(a))) else if ((m.tier == 1 || own != null) && parts.isNotEmpty) (Icons.help_outline_rounded, parts.first) else (Icons.help_outline_rounded, m.tier >= 3 ? '100 Qs' : 'Tier 2'),
+      if (state == RowState.done && a != null) (Icons.calendar_today_outlined, attDate(attemptMs(a))) else if ((m.tier == 1 || own != null) && parts.isNotEmpty) (Icons.help_outline_rounded, parts.first) else (Icons.help_outline_rounded, m.tier >= 3 ? '100 Qs' : 'Tier 2'),
       (Icons.schedule_rounded, (m.tier == 1 || own != null) && parts.length > 1 ? parts[1] : (own != null ? 'Timed' : (m.tier >= 3 ? '120 min' : '135 min'))),
     ];
     return TestRow(

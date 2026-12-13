@@ -10,7 +10,7 @@ import '../ui/sect_note.dart';
 import '../ui/soft.dart';
 import '../ui/soft_list.dart';
 import '../ui/levels.dart';
-import 'dash/logic.dart' show shortDate, n1, marksOf, maxOf;
+import 'dash/logic.dart' show attDate, n1, marksOf, maxOf;
 import 'dash/pages.dart' show showDoneSheet;
 
 /// The subject (or section) choices of an exam's mocks: key, label, icon, colour.
@@ -308,7 +308,7 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
       title: title,
       sub: '${!notes ? 'Section test' : (levels ? 'From Selection Level Mock ${mockNo(exam, m)}' : 'From full Mock ${mockNo(exam, m)}')}${langs.isNotEmpty ? ' · $langs' : ''}',
       meta: [
-        if (state == RowState.done && a != null) (Icons.calendar_today_outlined, shortDate(attemptMs(a))) else (Icons.help_outline_rounded, 'Sectional'),
+        if (state == RowState.done && a != null) (Icons.calendar_today_outlined, attDate(attemptMs(a))) else (Icons.help_outline_rounded, 'Sectional'),
         (Icons.schedule_rounded, '$mins min'),
       ],
       state: state,
