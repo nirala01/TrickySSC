@@ -12,6 +12,7 @@ Source for the UP Police Constable re-exam shifts of 23, 24, 25, 30 and 31 Augus
 | s6 | 30 Aug S1 | up-police-constable-2024-30-aug-shift-1 |
 | s7 | 30 Aug S2 | up-police-constable-2024-30-aug-shift-2 |
 | s8 | 31 Aug S1 | up-police-constable-2024-31-aug-shift-1 |
+| s9 | 23 Aug S2 | up-police-constable-2024-23-aug-shift-2 |
 | s10 | 31 Aug S2 | up-police-constable-2024-31-aug-shift-2 |
 
 Each shift folder has src_*.txt (questions), meta.py (subject, chapter, difficulty), hindi_sol.py, sol_en_*.py / sol_hi_*.py, cut.py and fig/.
