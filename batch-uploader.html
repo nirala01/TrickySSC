@@ -367,6 +367,8 @@ function metaFromPrefix(prefix) {
   else if (/rrb[-_]?ntpc|(?:^|[-_])ntpc(?:$|[-_])/.test(p)) meta.exam = 'rrb-ntpc';   /* TSSC-NTPC-PYQ-V1: rrb-ntpc-2026-mar16-s1 */
   else if (/rrb[-_]?sm(?:$|[-_])|station[-_]?master|section[-_]?controller/.test(p)) meta.exam = 'rrb-sm';   /* TSSC-SM-PYQ-V1: rrb-sm-2026-12-oct-shift-1 (Section Controller papers on the Station Master page) */
 
+  else if (/up[-_]?police|(?:^|[-_])upp(?:$|[-_])/.test(p)) meta.exam = 'up-police-constable';   /* TSSC-UPP-PYQ-V1: up-police-constable-2024-23-aug-shift-1 */
+
   if (/tier[-_]?(2|ii)\b/.test(p)) meta.tier = 'tier2';
 
   const yr = p.match(/(20\d{2})/);
@@ -631,7 +633,7 @@ async function ingest(fileList) {
 /* ══════════════════════════════════════════════════════════
    Step 2 — manifest table
    ══════════════════════════════════════════════════════════ */
-const EXAMS = ['ssc-cgl','ssc-chsl','ssc-mts','ssc-gd','ssc-cpo','ssc-jht','ssc-je','rrb-ntpc','rrb-ntpc-ug','rrb-sm'];
+const EXAMS = ['ssc-cgl','ssc-chsl','ssc-mts','ssc-gd','ssc-cpo','ssc-jht','ssc-je','rrb-ntpc','rrb-ntpc-ug','rrb-sm','up-police-constable'];
 
 function renderManifest() {
   const body = document.getElementById('manifestBody');

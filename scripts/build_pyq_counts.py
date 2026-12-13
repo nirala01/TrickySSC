@@ -23,6 +23,7 @@ SERIES = [
     ('rrb-ntpc',    'RRB NTPC',           ['rrb-ntpc-pyq.html'], 100),
     ('rrb-ntpc-ug', 'RRB NTPC UG',        ['rrb-ntpc-ug-pyq.html'], 100),
     ('rrb-sm',      'RRB Station Master', ['rrb-station-master-pyq.html'], 100),
+    ('up-police-constable', 'UP Police Constable', ['up-police-constable-pyq.html'], 150),   # TSSC-UPP-PYQ-V1
 ]
 PID = re.compile(r'paperId=([A-Za-z0-9._-]+?)_en(?=["&\'])')
 QS = re.compile(r'(\d{2,3})\s*Qs\b')

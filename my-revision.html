@@ -736,7 +736,7 @@ const auth = getAuth(app);
 const SUBJECTS = ['Maths','Reasoning','English','GK','Computer','Statistics','Hindi','Other'];
 const TAB_NAME = { w:'Wrong', k:'Skipped', s:'Saved' };
 const EXAM_LABEL = { 'ssc-cgl':'SSC CGL', 'ssc-chsl':'SSC CHSL', 'ssc-mts':'SSC MTS', 'ssc-gd':'SSC GD Constable', 'ssc-cpo':'SSC CPO', 'ssc-jht':'SSC JHT', 'ssc-je':'SSC JE',
-  'rrb-ntpc':'RRB NTPC', 'rrb-ntpc-ug':'RRB NTPC UG', 'rrb-sm':'RRB Station Master', 'rrb-group-d':'RRB Group D' };
+  'rrb-ntpc':'RRB NTPC', 'rrb-ntpc-ug':'RRB NTPC UG', 'rrb-sm':'RRB Station Master', 'rrb-group-d':'RRB Group D', 'up-police-constable':'UP Police Constable' };
 const TIERED = { 'ssc-cgl':1, 'ssc-chsl':1 };
 const stripLang = id => String(id||'').replace(/([_\-])(hi|en|hindi|english)$/i,'');
 const revKey = (paperId, q) => stripLang(String(paperId||'').replace(/__.*$/,'')).replace(/[^A-Za-z0-9_\-]/g,'-') + '~' + q;
