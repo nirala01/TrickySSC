@@ -569,8 +569,6 @@ class _AppShellState extends State<AppShell> {
     if (mounted) setState(() => _version++);
   }
 
-  DateTime? _backAt; // TSSC-BACKEXIT-V1
-
   @override
   Widget build(BuildContext context) {
     if (_tab != _seenTab) {
@@ -585,16 +583,8 @@ class _AppShellState extends State<AppShell> {
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) return;
         if (_tab == 0) {
-          // TSSC-BACKEXIT-V1: Back on Home closes the app (press twice), instead of looping to the exam picker.
-          final now = DateTime.now();
-          if (_backAt != null && now.difference(_backAt!) < const Duration(seconds: 2)) {
-            SystemNavigator.pop();
-            return;
-          }
-          _backAt = now;
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(const SnackBar(content: Text('Press back again to exit'), duration: Duration(seconds: 2)));
+          // TSSC-BACKEXIT-V1 / TSSC-EXITRATE-V1: Back on Home asks to exit (with Rate this app), never loops to the exam picker.
+          AppRating.exitSheet(context, widget.exam.id);
         } else {
           setState(() => _tab = 0);
         }

@@ -5,6 +5,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'ui/dark.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -167,6 +168,77 @@ class AppRating {
           await r.openStoreListing();
         }
       } catch (_) {}
+    }
+  }
+
+  /// TSSC-EXITRATE-V1: Back on Home asks "Exit TrickySSC?" with a "Rate this app" option (until the student has
+  /// rated). Exit closes the app; Stay (or tapping outside) keeps it open.
+  static Future<void> exitSheet(BuildContext context, String examId) async {
+    var rated = true;
+    try {
+      rated = (await SharedPreferences.getInstance()).getBool(_kDone) == true;
+    } catch (_) {}
+    if (!context.mounted) return;
+    final pick = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: bgc(Colors.white),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
+      builder: (c) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Container(width: 40, height: 4, decoration: BoxDecoration(color: bgc(const Color(0xFFE2E8F0)), borderRadius: BorderRadius.circular(4))),
+            const SizedBox(height: 14),
+            const Text('Exit TrickySSC?', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+            if (!rated) ...[
+              const SizedBox(height: 12),
+              InkWell(
+                borderRadius: BorderRadius.circular(14),
+                onTap: () => Navigator.of(c).pop('rate'),
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                  decoration: BoxDecoration(color: bgc(const Color(0xFFFFF8E6)), borderRadius: BorderRadius.circular(14), border: Border.all(color: lnc(const Color(0xFFFAC775)))),
+                  child: Row(children: [
+                    const Icon(Icons.star_rounded, color: Color(0xFFF59E0B), size: 28),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text('Rate this app', style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800, color: fgc(const Color(0xFF412402)))),
+                        Text('Takes 10 seconds · helps other students find us', style: TextStyle(fontSize: 12.5, color: fgc(const Color(0xFF854F0B)), fontWeight: FontWeight.w600)),
+                      ]),
+                    ),
+                    Row(mainAxisSize: MainAxisSize.min, children: [for (var i = 0; i < 5; i++) const Icon(Icons.star_rounded, size: 16, color: Color(0xFFF59E0B))]),
+                  ]),
+                ),
+              ),
+            ],
+            const SizedBox(height: 14),
+            Row(children: [
+              Expanded(
+                child: OutlinedButton(
+                  style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 13), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+                  onPressed: () => Navigator.of(c).pop('exit'),
+                  child: const Text('Exit', style: TextStyle(fontWeight: FontWeight.w800)),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: FilledButton(
+                  style: FilledButton.styleFrom(backgroundColor: const Color(0xFFEF9F27), foregroundColor: const Color(0xFF412402), padding: const EdgeInsets.symmetric(vertical: 13), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+                  onPressed: () => Navigator.of(c).pop(),
+                  child: const Text('Stay', style: TextStyle(fontWeight: FontWeight.w800)),
+                ),
+              ),
+            ]),
+          ]),
+        ),
+      ),
+    );
+    if (pick == 'exit') {
+      SystemNavigator.pop();
+    } else if (pick == 'rate' && context.mounted) {
+      await show(context, examId);
     }
   }
 }
