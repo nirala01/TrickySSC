@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="/tssc-dark.js"></script><!-- TSSC-DARK-V1: dark mode (Off by default) -->
+<script src="/tssc-dark.js"></script>
+<script>/* TSSC-UPP-MARK-V2 (2026-12-13): the 2024 re-exam cut 0.5 a wrong answer; the June 2026 exam had no negative marking */window.UPP_NEG=(parseInt(new URLSearchParams(location.search).get("year")||"0",10)>=2026)?0:0.5;</script>
+<!-- TSSC-DARK-V1: dark mode (Off by default) -->
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-3MMDNVBJQN"></script>
     <script>
@@ -1510,7 +1512,7 @@ const SUBJ=SUBJ_META[subjectKey]||null;
 const _tierParam=String(new URLSearchParams(window.location.search).get('tier')||'').toLowerCase();
 const _pidParam=String(new URLSearchParams(window.location.search).get('paperId')||'').toLowerCase();
 const IS_TIER2=/tier-?2/.test(_tierParam)||/_tier2_/.test(_pidParam);
-const MARK_POS=2, MARK_NEG=0.5;   /* UP Police Constable: +2 / −0.5 */
+const MARK_POS=2, MARK_NEG=window.UPP_NEG;   /* UP Police Constable: +2 / −0.5 */
 /* TSSC-T2-SUBJ-TIME-V1: a Tier II subject test runs on the 2026 Tier II sectional
    clock (Maths 30, Reasoning 30, English 40, GA 20 min), the same timing as the
    Tier II mocks, instead of the Tier I 15 minutes. Tier I is unchanged. */
@@ -1527,10 +1529,10 @@ const SUBJ_PAGE_T2=SUBJ_PAGE;   /* GD: single CBE */
   try{
     const p=document.getElementById('instrMarkPos'), n=document.getElementById('instrMarkNeg');
     if(p) p.textContent='+'+MARK_POS.toFixed(2);
-    if(n) n.innerHTML='&minus;'+MARK_NEG.toFixed(2);
+    if(n) n.innerHTML=MARK_NEG?'&minus;'+MARK_NEG.toFixed(2):'0';
     const mp=document.getElementById('instrMkP'), mn=document.getElementById('instrMkN');
-    if(mp) mp.textContent=String(MARK_POS); if(mn) mn.textContent='0.5';
-    const sn=document.getElementById('statNegLbl'); if(sn) sn.textContent='−0.5 each';
+    if(mp) mp.textContent=String(MARK_POS); if(mn) mn.textContent=String(MARK_NEG);
+    const sn=document.getElementById('statNegLbl'); if(sn) sn.textContent=MARK_NEG?'−0.5 each':'no minus';
     const sj=document.getElementById('instrSubjName'); if(sj&&SUBJ) sj.textContent=SUBJ.label;
   }catch(e){}
 })();
@@ -3896,7 +3898,7 @@ window.doLogout=()=>{
     if(lbM==null||!(lbM>0)){ /* no leaderboard score yet: each question on its own */
       its.forEach(function(it){var q=it.getAttribute('data-qn'),pc=pcOf(it),pOk=Math.min(0.97,0.5+pc/100*0.55),u=seed(q+'p');
         var r=u<pOk?'c':(u<pOk+(1-pOk)*0.6?'w':'k');m[q]=r+(r==='k'?0:topTime(it,q));});return m;}
-    var mk=[2,0.5];   /* UP Police: +2 / −0.5 */
+    var mk=[2,window.UPP_NEG];   /* UP Police: +2 / −0.5 */
     var sm=LBT.subjectMarks||{},keys=Object.keys(sm),byKind={},plan=[],sum=0,ok=keys.length>1;
     its.forEach(function(it){var k=secKind(it)||'_';(byKind[k]=byKind[k]||[]).push(it);});
     keys.forEach(function(k){var kk=kindOf(k),v=Number(sm[k])||0;sum+=v;if(!kk||!byKind[kk])ok=false;else plan.push([byKind[kk],v]);});
@@ -4065,7 +4067,7 @@ window.doLogout=()=>{
     var vp=visiblePanel(), ci=vp&&cur(vp);
     var h=ring(cnt.correct,all.length,'#22C55E','Correct')+ring(cnt.wrong,all.length,'#EF4444','Incorrect')+ring(cnt.skip,all.length,'#94A3B8','Unattempted');
     var tl='';
-    if(QS){ if(!TOPMAP)TOPMAP=buildTopMap(); var tc={c:0,w:0,k:0}, mk=[2,0.5];   /* UP Police: +2 / −0.5 */
+    if(QS){ if(!TOPMAP)TOPMAP=buildTopMap(); var tc={c:0,w:0,k:0}, mk=[2,window.UPP_NEG];   /* UP Police: +2 / −0.5 */
       all.forEach(function(it){var t=String(TOPMAP[it.getAttribute('data-qn')]||'k0').charAt(0);if(tc[t]!=null)tc[t]++;});
       tl='<div class="rvp-topline">👑 Topper: <b>'+(Math.round((tc.c*mk[0]-tc.w*mk[1])*10)/10)+' marks</b> · ✓ '+tc.c+' · ✕ '+tc.w+' · – '+tc.k+'</div>'; }
     h='<div class="rvp-rings">'+h+'</div>'+tl+'<div class="rvp-flt">'
@@ -4229,5 +4231,12 @@ window.doLogout=()=>{
 
 <script src="tssc-result-pass.js" defer></script><!-- TSSC-RESULTPASS-V1 -->
 <script src="/tssc-eduquity.js"></script>   <!-- TSSC-EDQ-V1: New SSC (Eduquity) exam screen option -->
+<script>/* TSSC-UPP-MARK-V2: marking text for papers without negative marking */
+document.addEventListener('DOMContentLoaded',function(){ if(window.UPP_NEG) return;
+  document.querySelectorAll('.instr-mark-val').forEach(function(e){ if(/0\.5/.test(e.textContent)) e.textContent='0'; });
+  document.querySelectorAll('.instr-mark-row.wrong .instr-mark-desc').forEach(function(e){ e.textContent='No negative marking in this paper'; });
+  var n=document.querySelector('.instr-marking-note'); if(n) n.innerHTML=n.innerHTML.replace(/&minus;\s*\(Wrong[^)]*\)/,'(no negative marking)').replace(/−\s*\(Wrong[^)]*\)/,'(no negative marking)');
+  document.querySelectorAll('.stat-lbl span').forEach(function(e){ if(/0\.5 each/.test(e.textContent)) e.textContent='no minus'; });
+});</script>
 </body>
 </html>

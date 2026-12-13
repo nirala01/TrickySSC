@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="/tssc-dark.js"></script><!-- TSSC-DARK-V1: dark mode (Off by default) -->
+<script src="/tssc-dark.js"></script>
+<script>/* TSSC-UPP-MARK-V2 (2026-12-13): the 2024 re-exam cut 0.5 a wrong answer; the June 2026 exam had no negative marking */window.UPP_NEG=(parseInt(new URLSearchParams(location.search).get("year")||"0",10)>=2026)?0:0.5;</script>
+<!-- TSSC-DARK-V1: dark mode (Off by default) -->
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-3MMDNVBJQN"></script>
     <script>
@@ -2954,8 +2956,8 @@ window.submitTest=async()=>{
     else{wrong++;subjectStats[subj].wrong++;}
     _ansLog.push({q:(parseInt(q.qNum,10)||(i+1)),s:subj,ch:String(q.chapter||q.concept||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;|&amp;/g,m=>m==='&amp;'?'&':' ').replace(/\s+/g,' ').trim().slice(0,40),   /* chapter, else the solution's concept tag (HTML stripped) */d:String(q.difficulty||'').trim().toLowerCase(),a:a||'',c:String(q.correct||''),r:(!a?'k':(a===q.correct?'c':'w')),t:Math.round((_qtime[i]||0)/1000)});
   });
-  const marks=(correct*2-wrong*0.5).toFixed(2);   /* UP Police: +2 / −0.5 per wrong answer */
-  const _subjMarks={};Object.keys(subjectStats).forEach(k=>{const _s=subjectStats[k];_subjMarks[k]=+(_s.correct*2-_s.wrong*0.5).toFixed(2);});
+  const marks=(correct*2-wrong*window.UPP_NEG).toFixed(2);   /* UP Police: +2 / −0.5 per wrong answer */
+  const _subjMarks={};Object.keys(subjectStats).forEach(k=>{const _s=subjectStats[k];_subjMarks[k]=+(_s.correct*2-_s.wrong*window.UPP_NEG).toFixed(2);});
   const _timeUsed=Math.round(Object.values(_qtime).reduce((x,y)=>x+y,0)/1000);  // TSSC-ANSWERS-V1
   const maxMarks = questions.length * 2;
   const pct = parseFloat(((parseFloat(marks)/maxMarks)*100).toFixed(1));
@@ -3864,7 +3866,7 @@ window.doLogout=()=>{
     if(lbM==null||!(lbM>0)){ /* no leaderboard score yet: each question on its own */
       its.forEach(function(it){var q=it.getAttribute('data-qn'),pc=pcOf(it),pOk=Math.min(0.97,0.5+pc/100*0.55),u=seed(q+'p');
         var r=u<pOk?'c':(u<pOk+(1-pOk)*0.6?'w':'k');m[q]=r+(r==='k'?0:topTime(it,q));});return m;}
-    var mk=[2,0.5];   /* UP Police: +2 / −0.5 */
+    var mk=[2,window.UPP_NEG];   /* UP Police: +2 / −0.5 */
     var sm=LBT.subjectMarks||{},keys=Object.keys(sm),byKind={},plan=[],sum=0,ok=keys.length>1;
     its.forEach(function(it){var k=secKind(it)||'_';(byKind[k]=byKind[k]||[]).push(it);});
     keys.forEach(function(k){var kk=kindOf(k),v=Number(sm[k])||0;sum+=v;if(!kk||!byKind[kk])ok=false;else plan.push([byKind[kk],v]);});
@@ -4033,7 +4035,7 @@ window.doLogout=()=>{
     var vp=visiblePanel(), ci=vp&&cur(vp);
     var h=ring(cnt.correct,all.length,'#22C55E','Correct')+ring(cnt.wrong,all.length,'#EF4444','Incorrect')+ring(cnt.skip,all.length,'#94A3B8','Unattempted');
     var tl='';
-    if(QS){ if(!TOPMAP)TOPMAP=buildTopMap(); var tc={c:0,w:0,k:0}, mk=[2,0.5];   /* UP Police: +2 / −0.5 */
+    if(QS){ if(!TOPMAP)TOPMAP=buildTopMap(); var tc={c:0,w:0,k:0}, mk=[2,window.UPP_NEG];   /* UP Police: +2 / −0.5 */
       all.forEach(function(it){var t=String(TOPMAP[it.getAttribute('data-qn')]||'k0').charAt(0);if(tc[t]!=null)tc[t]++;});
       tl='<div class="rvp-topline">👑 Topper: <b>'+(Math.round((tc.c*mk[0]-tc.w*mk[1])*10)/10)+' marks</b> · ✓ '+tc.c+' · ✕ '+tc.w+' · – '+tc.k+'</div>'; }
     h='<div class="rvp-rings">'+h+'</div>'+tl+'<div class="rvp-flt">'
@@ -4198,5 +4200,12 @@ window.doLogout=()=>{
 
 <script src="tssc-result-pass.js" defer></script><!-- TSSC-RESULTPASS-V1 -->
 <script src="/tssc-eduquity.js"></script>   <!-- TSSC-EDQ-V1: New SSC (Eduquity) exam screen option -->
+<script>/* TSSC-UPP-MARK-V2: marking text for papers without negative marking */
+document.addEventListener('DOMContentLoaded',function(){ if(window.UPP_NEG) return;
+  document.querySelectorAll('.instr-mark-val').forEach(function(e){ if(/0\.5/.test(e.textContent)) e.textContent='0'; });
+  document.querySelectorAll('.instr-mark-row.wrong .instr-mark-desc').forEach(function(e){ e.textContent='No negative marking in this paper'; });
+  var n=document.querySelector('.instr-marking-note'); if(n) n.innerHTML=n.innerHTML.replace(/&minus;\s*\(Wrong[^)]*\)/,'(no negative marking)').replace(/−\s*\(Wrong[^)]*\)/,'(no negative marking)');
+  document.querySelectorAll('.stat-lbl span').forEach(function(e){ if(/0\.5 each/.test(e.textContent)) e.textContent='no minus'; });
+});</script>
 </body>
 </html>

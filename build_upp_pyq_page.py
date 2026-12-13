@@ -196,6 +196,21 @@ def test_url(p, lang):
     return f"{ENGINE}?{q}"
 
 
+MON_SLUG = ["january", "february", "march", "april", "may", "june", "july", "august", "september",
+            "october", "november", "december"]
+
+
+def paper_page(p):
+    """URL of pyq/up-police-constable-<d>-<month>-<yyyy>-shift-<n>.html if that file exists in the repo, else ''."""
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", p["heldOn"] or "")
+    n = re.search(r"(\d+)", p["shift"] or "")
+    if not m or not n:
+        return ""
+    slug = f"up-police-constable-{int(m.group(3))}-{MON_SLUG[int(m.group(2)) - 1]}-{m.group(1)}-shift-{n.group(1)}"
+    root = os.path.dirname(os.path.abspath(__file__))
+    return f"{SITE}/pyq/{slug}.html" if os.path.exists(os.path.join(root, "pyq", slug + ".html")) else ""
+
+
 def fmt_date(d):
     m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", d or "")
     if not m:
@@ -225,6 +240,9 @@ def row_html(p):
         attrs.append(f'data-hi="{e(hi_url)}" data-pid-hi="{e(paper_id(p, "hi"))}"')
     attrs += [f'data-title="{e(title)}"', 'onclick="return openLangChooser(this)"']
     lang_links = ""
+    pp = paper_page(p)   # TSSC-UPP-PAPERPAGES-V1: static question-paper page in pyq/, when there is one
+    if pp:
+        lang_links += f'<a class="pyq-lang-link" href="{e(pp)}" title="{e(label)} — question paper">Paper</a>'
     if en_url:
         lang_links += f'<a class="pyq-lang-link" href="{e(en_url)}" title="{e(label)} — English">EN</a>'
     if hi_url:
@@ -253,7 +271,7 @@ def empty_html(what):
     return ('\n<div class="pyq-empty"><div style="font-size:2rem;margin-bottom:0.5rem;">📭</div>'
             '<div style="font-family:\'Rajdhani\',sans-serif;font-weight:800;font-size:1.05rem;color:#1E293B;'
             'margin-bottom:0.25rem;">UP Police Constable papers are being added</div>'
-            '<div style="font-size:0.85rem;">The 2024 re-exam shifts will appear here automatically as soon as '
+            '<div style="font-size:0.85rem;">The June 2026 and August 2024 shifts will appear here automatically as soon as '
             'they are uploaded.</div></div>\n')
 
 
@@ -433,6 +451,8 @@ def build(page_path, sitemap_path=None, dry_run=False, subject_pages=True):
     if sitemap_path:
         urls = [f"{SITE}/{PAGE}"]
         for p in papers:
+            if paper_page(p):
+                urls.append(paper_page(p))
             if p["en"]:
                 urls.append(test_url(p, "en"))
             if p["hi"]:
