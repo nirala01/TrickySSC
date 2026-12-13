@@ -606,18 +606,10 @@ class _AppShellState extends State<AppShell> {
         surfaceTintColor: Colors.transparent,
         scrolledUnderElevation: 0,
         automaticallyImplyLeading: false,
-        // TSSC-HOME-TILES-V1: purple header on the Home tab
-        foregroundColor: fgc(_tab == 0 ? Colors.white : null),
-        iconTheme: _tab == 0 ? const IconThemeData(color: Colors.white) : null,
-        systemOverlayStyle: _tab == 0 ? SystemUiOverlayStyle.light : null,
-        flexibleSpace: _tab == 0
-            ? Container(
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(colors: [Color(0xFF6D28D9), Color(0xFF4C1D95)], begin: Alignment.topLeft, end: Alignment.bottomRight),
-                  borderRadius: BorderRadius.vertical(bottom: Radius.circular(22)),
-                ),
-              )
-            : null,
+        // TSSC-HOME-COURSE-V1: warm cream header on the Home tab
+        foregroundColor: fgc(_tab == 0 ? _brown : null),
+        iconTheme: _tab == 0 ? IconThemeData(color: fgc(_brown)) : null,
+        flexibleSpace: _tab == 0 ? Container(color: bgc(_cream)) : null,
         leading: IconButton(
           tooltip: _tab == 0 ? 'Change exam' : 'Back',
           icon: const Icon(Icons.arrow_back_rounded),
@@ -633,9 +625,9 @@ class _AppShellState extends State<AppShell> {
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               Icon3D(exam.icon3d, size: 32),
               const SizedBox(width: 8),
-              Flexible(child: Text(exam.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: _tab == 0 ? baloo(21, color: Colors.white) : baloo(24))),
+              Flexible(child: Text(exam.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: _tab == 0 ? baloo(22, color: _brown) : baloo(24))),
               const SizedBox(width: 2),
-              Icon(Icons.expand_more, size: 24, color: fgc(_tab == 0 ? Colors.white : exam.c1)),
+              Icon(Icons.expand_more, size: 24, color: fgc(_tab == 0 ? _amber : exam.c1)),
             ]),
           ),
         ),
@@ -664,7 +656,7 @@ class _AppShellState extends State<AppShell> {
               ),
             ),
           // TSSC-DARK-V3: dark mode On / Off in one tap, on every tab
-          DarkToggle(color: _tab == 0 ? Colors.white : null),
+          DarkToggle(color: _tab == 0 ? fgc(_brown) : null),
           if (_tab == 0)
             Padding(
               padding: const EdgeInsets.only(right: 12),
@@ -942,7 +934,7 @@ class _HomeTab extends StatelessWidget {
     final hasAic = (exam.id == 'ssc-cgl' && aicCgl.on) || (exam.id == 'ssc-chsl' && aicChsl.on);
     String num(int v) => loaded ? '$v' : '–';
     // "View details" on each card: what is inside, in plain words
-    final passLine = hasPass ? 'Your pass is active, so every one of them is open for you.' : (sellInApp ? 'Mocks 1 to ${exam.free} are free. The ${exam.name} pass opens all of them for 1 year.' : 'Mocks 1 to ${exam.free} are free for everyone.');
+    final passLine = hasPass ? 'Premium is unlocked for you: every mock is open.' : 'Mocks 1 to ${exam.free} are free for everyone.'; // TSSC-HOME-COURSE-V1: no pass wording
     final subj = subjectChoices(exam).map((x) => x.$2).join(', ');
     // TSSC-LISTUI-V2: the exact number of mocks in each part, counted from the live list
     int tc(int t) => mocks.where((m) => m.tier == t).length;
@@ -999,7 +991,7 @@ class _HomeTab extends StatelessWidget {
       if (subj.isNotEmpty) 'Sections: $subj.',
       'Good for daily practice when you do not have time for a full mock.',
       'Your score is saved separately from the full mock.',
-      hasPass ? 'Your pass is active, so every section of every mock is open.' : (sellInApp ? 'Free for Mocks 1 to ${exam.free}; the pass opens the rest.' : 'Free for Mocks 1 to ${exam.free}.'),
+      hasPass ? 'Premium is unlocked for you: every section of every mock is open.' : 'Free for Mocks 1 to ${exam.free}.',
     ];
     final dCa = [
       'Daily current affairs, updated every day.',
@@ -1007,127 +999,292 @@ class _HomeTab extends StatelessWidget {
       'Covers the questions asked in the GK section of the exam.',
       'Free for everyone.',
     ];
-    // TSSC-TABLET-V1: the six tiles, laid out 2 per row on phones and 3 per row on wide screens
-    final tiles = <Widget>[
-          _Tile('target', 'Full Mock tests', hasLevels ? 'Selection Level + Topper Level' : mocksSub, beside: lvBeside, const Color(0xFF1552C4), onMocks, details: dMocks, glyph: Icons.track_changes_rounded, g1: const Color(0xFF2F7BEA), g2: const Color(0xFF1552C4), tag: hasPass ? const SoftTag('PREMIUM', Color(0xFF6B4A00), Color(0xFFFDE68A)) : SoftTag('${exam.free} FREE', const Color(0xFF0B5E3F), const Color(0xFFC9F5DC))),
-          if (exam.shows('pyq'))
-            _Tile('paper', 'PYQs', 'Real exam papers', const Color(0xFF5B2BD1), onPyq, details: dPyq, glyph: Icons.description_outlined, g1: const Color(0xFF8B5CF6), g2: const Color(0xFF5B2BD1), tag: const SoftTag('FREE', Color(0xFF0B5E3F), Color(0xFFC9F5DC))),
-          if (exam.shows('chapters'))
-            _Tile('book', 'Chapter tests', '2 levels', const Color(0xFFD2560A), onChapters, details: dChap, glyph: Icons.layers_outlined, g1: const Color(0xFFF58A1F), g2: const Color(0xFFD2560A), tag: const SoftTag('FREE', Color(0xFF0B5E3F), Color(0xFFC9F5DC))),
-          if (exam.shows('chapterPyq'))
-            _Tile('folder', 'Chapter PYQs', 'Real questions', const Color(0xFF0B7A55), onChapterPyq, details: dChapPyq, glyph: Icons.menu_book_rounded, g1: const Color(0xFF19A974), g2: const Color(0xFF0B7A55), tag: const SoftTag('FREE', Color(0xFF0B5E3F), Color(0xFFC9F5DC))),
-          if (exam.hasSubjectMocks && exam.shows('subjects'))
-            _Tile('puzzle', 'Subject mocks', !hasLevels ? (exam.sectNote ? 'Sectional · not new mocks' : 'Section-wise tests') : (exam.sectNote ? 'Selection Level · not new mocks' : 'Selection Level + Topper Level'), beside: lvBesideSub, const Color(0xFFC21A55), onSubjects, details: dSub, glyph: Icons.dashboard_customize_outlined, g1: const Color(0xFFF0477B), g2: const Color(0xFFC21A55), tag: hasPass ? const SoftTag('PREMIUM', Color(0xFF6B4A00), Color(0xFFFDE68A)) : SoftTag('${exam.free} FREE', const Color(0xFF0B5E3F), const Color(0xFFC9F5DC))),
-          if (exam.shows('ca'))
-            _Tile('news', 'Current affairs', 'Daily · Topic-wise', const Color(0xFF4A22B3), onCa, details: dCa, glyph: Icons.emoji_events_outlined, g1: const Color(0xFF7C4DE8), g2: const Color(0xFF4A22B3), tag: const SoftTag('FREE', Color(0xFF0B5E3F), Color(0xFFC9F5DC))),
-          // TSSC-CARDS-V1: extra cards from catalog.json
-          for (final c in exam.cards)
-            _Tile('star', c.title, c.sub, c.c2, () => onCard(c), details: c.details.isEmpty ? null : c.details, glyph: cardGlyph(c.icon), g1: c.c1, g2: c.c2,
-                tag: c.tag.isEmpty ? null : (c.tag.toUpperCase() == 'PREMIUM' ? SoftTag(c.tag.toUpperCase(), const Color(0xFF6B4A00), const Color(0xFFFDE68A)) : SoftTag(c.tag.toUpperCase(), const Color(0xFF0B5E3F), const Color(0xFFC9F5DC)))),
+    // TSSC-HOME-COURSE-V1 (2026-12-13): course-style cards in a warm cream theme, one under another: a tinted
+    // banner (title, line, ribbon, big icon), up to three detail lines, the access pill and a button. Tapping opens
+    // a details page. No pass, price or Buy anywhere. The All India Challenge sits at the bottom.
+    final premPill = hasPass ? 'Premium · unlocked' : (exam.free > 0 ? 'Mocks 1–${exam.free} free' : 'Premium');
+    final mockLines = [
+      split ? '$live mocks live: ${tierParts.join(' + ')}' : (loaded ? '$live mocks live · full length, latest pattern' : 'Full length, latest pattern'),
+      'Hindi and English · solution for every question',
+      'Score, accuracy, time and section-wise analysis',
     ];
-    return LayoutBuilder(builder: (context, bc) {
-      final cols = bc.maxWidth >= 840 ? 2 : 1; // TSSC-HOME-BANDS-V1
-      final rows = <List<Widget>>[];
-      for (var i = 0; i < tiles.length; i += cols) {
-        rows.add(tiles.sublist(i, i + cols > tiles.length ? tiles.length : i + cols));
-      }
-      Widget row(List<Widget> r) => Row(children: [
-            for (var i = 0; i < r.length; i++) ...[if (i > 0) const SizedBox(width: 8), r[i]],
-          ]);
-      // a short screen (a phone or tablet held sideways) cannot fit everything: it scrolls
-      final scroll = bc.maxHeight < 354 + rows.length * 66;
-      final top = <Widget>[
-          const UpdateStrip(),
-          if (sellInApp || hasPass) // TSSC-WEBONLY-V1: no "Unlock" card while nothing is sold in the app
-          _PassCard(
-            exam: exam,
-            hasPass: hasPass,
-            price: price,
-            title: '${exam.name} Mock Pass',
-            sub: '${exam.mocks} · Hindi & English · valid 1 year',
-            onTap: () => hasPass ? onMocks() : onSoon('Buying a pass'),
-            plain: true,
+    final mockCards = <Widget>[
+      _CourseCard(
+        title: 'Full Mock Tests', line: lvBeside ?? (hasLevels ? exam.name : mocksSub), ribbon: hasLevels ? 'Selection Level + Topper Level' : 'Full length',
+        glyph: Icons.track_changes_rounded, tint: const Color(0xFFE6F1FB), ink: const Color(0xFF0C447C), mid: const Color(0xFF185FA5),
+        lines: mockLines, details: dMocks, pill: premPill, premium: true, onOpen: onMocks,
+        chips: [('Mocks', loaded ? '$live live' : '–'), ('Language', 'Hindi + English'), ('Solutions', 'Every question'), ('Resume', 'Same question')],
+      ),
+      if (exam.hasSubjectMocks && exam.shows('subjects'))
+        _CourseCard(
+          title: 'Subject Mocks', line: lvBesideSub ?? 'Section-wise tests', ribbon: hasLevels ? 'Selection Level' : 'Sectional',
+          glyph: Icons.dashboard_customize_outlined, tint: const Color(0xFFFBEAF0), ink: const Color(0xFF72243E), mid: const Color(0xFF993556),
+          lines: [if (exam.sectNote) 'Not new mocks: each is a section of a full mock', 'One section on its own shorter timer', if (subj.isNotEmpty) subj],
+          details: dSub, pill: premPill, premium: true, onOpen: onSubjects,
+        ),
+    ];
+    final freeCards = <Widget>[
+      if (exam.shows('pyq'))
+        _CourseCard(
+          title: 'PYQs', line: 'Real exam papers', ribbon: 'Free',
+          glyph: Icons.description_outlined, tint: const Color(0xFFEEEDFE), ink: const Color(0xFF3C3489), mid: const Color(0xFF534AB7),
+          lines: ['Previous ${exam.name} papers, exactly as asked', 'Full paper on the real exam clock · Hindi and English'],
+          details: dPyq, pill: 'Free for everyone', onOpen: onPyq,
+        ),
+      if (exam.shows('chapters'))
+        _CourseCard(
+          title: 'Chapter Tests', line: 'Every chapter, every subject', ribbon: 'Free',
+          glyph: Icons.layers_outlined, tint: const Color(0xFFFAEEDA), ink: const Color(0xFF633806), mid: const Color(0xFF854F0B),
+          lines: const ['Level 1 for basics · Level 2 at real exam level', 'Solutions after every test'],
+          details: dChap, pill: 'Free for everyone', onOpen: onChapters,
+        ),
+      if (exam.shows('chapterPyq'))
+        _CourseCard(
+          title: 'Chapter PYQs', line: 'Real questions, chapter-wise', ribbon: 'Free',
+          glyph: Icons.menu_book_rounded, tint: const Color(0xFFE1F5EE), ink: const Color(0xFF085041), mid: const Color(0xFF0F6E56),
+          lines: const ['See what the exam asks from each topic, and how often'],
+          details: dChapPyq, pill: 'Free for everyone', onOpen: onChapterPyq,
+        ),
+      if (exam.shows('ca'))
+        _CourseCard(
+          title: 'Current Affairs', line: 'Daily · topic-wise', ribbon: 'Free',
+          glyph: Icons.newspaper_rounded, tint: const Color(0xFFEAF3DE), ink: const Color(0xFF27500A), mid: const Color(0xFF3B6D11),
+          lines: const ['Read a topic, then attempt a short test on it'],
+          details: dCa, pill: 'Free for everyone', onOpen: onCa,
+        ),
+      // TSSC-CARDS-V1: extra cards from catalog.json
+      for (final c in exam.cards)
+        _CourseCard(
+          title: c.title, line: c.sub, ribbon: c.tag.isEmpty ? '' : c.tag,
+          glyph: cardGlyph(c.icon), tint: Color.lerp(Colors.white, c.c2, .12)!, ink: Color.lerp(c.c2, Colors.black, .35)!, mid: c.c2,
+          lines: c.details.take(2).toList(), details: c.details.isEmpty ? null : c.details,
+          pill: c.tag.toUpperCase() == 'PREMIUM' ? premPill : (c.tag.isEmpty ? '' : 'Free for everyone'), premium: c.tag.toUpperCase() == 'PREMIUM', onOpen: () => onCard(c),
+        ),
+    ];
+    final aic = exam.id == 'ssc-cgl' && aicCgl.on ? aicCgl : (exam.id == 'ssc-chsl' && aicChsl.on ? aicChsl : null);
+    Widget head(String t) => Padding(
+          padding: const EdgeInsets.fromLTRB(2, 14, 0, 8),
+          child: Container(
+            padding: const EdgeInsets.only(left: 8),
+            decoration: const BoxDecoration(border: Border(left: BorderSide(color: _amber, width: 3))),
+            child: Text(t, style: baloo(18, color: _brown)),
           ),
-          const SizedBox(height: 8),
-          Row(children: [
-            _Stat('Mocks live', num(live), exam, color: const Color(0xFF1552C4), icon: Icons.assignment_outlined),
-            const SizedBox(width: 8),
-            _Stat(hasPass ? 'Unlocked' : 'Free for you', num(open), exam, color: const Color(0xFF0B7A55), icon: Icons.card_giftcard_rounded),
-            const SizedBox(width: 8),
-            _Stat('Attempted ›', num(done), exam, onTap: onDashboard, color: const Color(0xFFC21A55), icon: Icons.track_changes_rounded),
-          ]),
-          // TSSC-AIC-HOME-V2: the Challenge Mock card takes the place of the "Start Mock" card
-          if (!hasAic) const SizedBox(height: 8),
-          if (!hasAic)
-          Material(
-            color: Colors.transparent,
-            child: Ink(
-              decoration: softCard(radius: 20, glow: exam.c1),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(20),
-                onTap: next == null ? onMocks : () => onStart(next!),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
-                  child: Row(children: [
-                    Expanded(
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(
-                          next == null
-                              ? 'See all mocks'
-                              : resumeNext ? 'Resume Mock ${mockNo(exam, next)}' : 'Start ${tierWord(next.tier, exam)}${levelWordAt(exam, next.tier, next.n)}Mock ${mockNo(exam, next)}${isFreeMock(exam, next) ? ' · free' : ''}',
-                          style: baloo(19),
-                        ),
-                        Text(next != null && next.tier == 1 ? exam.meta : 'Full-length papers with solutions', style: TextStyle(fontSize: 14, color: fgc(softMuted), fontWeight: FontWeight.w600)),
-                      ]),
-                    ),
-                    Container(
-                      width: 44,
-                      height: 44,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: const LinearGradient(colors: [Color(0xFF34D399), Color(0xFF059669)], begin: Alignment.topCenter, end: Alignment.bottomCenter),
-                        boxShadow: [BoxShadow(color: const Color(0xFF059669).withValues(alpha: .35), blurRadius: 12, offset: const Offset(0, 5))],
-                      ),
-                      child: const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 28),
-                    ),
-                  ]),
-                ),
-              ),
+        );
+    Widget stat(String label, String v, Color c, IconData ic, [VoidCallback? tap]) => Expanded(
+          child: GestureDetector(
+            onTap: tap,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+              decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(14), border: Border.all(color: lnc(const Color(0xFFFAC775)), width: .8)),
+              child: Row(children: [
+                Icon(ic, size: 22, color: fgc(c)),
+                const SizedBox(width: 8),
+                Text(v, style: baloo(21, color: c)),
+                const SizedBox(width: 6),
+                Expanded(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: fgc(const Color(0xFF854F0B)), fontWeight: FontWeight.w700))),
+              ]),
             ),
           ),
-          // TSSC-AIC-HOME-V1: Challenge Mock card on SSC CGL and SSC CHSL
-          if (exam.id == 'ssc-cgl' && aicCgl.on) ...[const SizedBox(height: 8), AicHomeCard(user: user, exam: exam, series: aicCgl)],
-          if (exam.id == 'ssc-chsl' && aicChsl.on) ...[const SizedBox(height: 8), AicHomeCard(user: user, exam: exam, series: aicChsl)],
-          const SizedBox(height: 8),
-      ];
-      final body = Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: scroll ? MainAxisSize.min : MainAxisSize.max,
+        );
+    return ColoredBox(
+      color: bgc(_cream),
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 14),
         children: [
-          ...top,
-          if (scroll)
-            for (var i = 0; i < rows.length; i++) ...[if (i > 0) const SizedBox(height: 8), SizedBox(height: 66, child: row(rows[i]))]
-          else
-            // the bands share the space left: never thinner than 58, never thicker than 80
-            Expanded(
-              child: LayoutBuilder(builder: (_, c) {
-                final h = ((c.maxHeight - (rows.length - 1) * 8) / (rows.isEmpty ? 1 : rows.length)).clamp(58.0, 80.0);
-                return SingleChildScrollView(
-                  child: Column(children: [
-                    for (var i = 0; i < rows.length; i++) ...[if (i > 0) const SizedBox(height: 8), SizedBox(height: h, child: row(rows[i]))],
-                  ]),
-                );
-              }),
+          const UpdateStrip(),
+          Row(children: [
+            stat('Mocks live', num(live), const Color(0xFF1552C4), Icons.assignment_outlined),
+            const SizedBox(width: 8),
+            stat('Attempted ›', num(done), const Color(0xFFC21A55), Icons.track_changes_rounded, onDashboard),
+          ]),
+          head('Mock tests'),
+          ...mockCards,
+          if (freeCards.isNotEmpty) head('Free practice'),
+          ...freeCards,
+          if (aic != null) ...[
+            head('Weekly challenge'),
+            _CourseCard(
+              title: 'All India Challenge', line: '${aic.name} · every ${aic.day}', ribbon: 'Free · with solutions',
+              glyph: Icons.emoji_events_outlined, tint: const Color(0xFFFAECE7), ink: const Color(0xFF712B13), mid: const Color(0xFF993C1D),
+              lines: const ['All India rank · no registration needed', 'Past papers stay open to attempt'],
+              pill: 'Free', button: 'Attempt', onOpen: () => openChallenge(context, user, exam, aic),
             ),
-          // TSSC-SOCIAL-V1: Telegram and YouTube under the tiles
-          const SizedBox(height: 10),
+          ],
+          // TSSC-SOCIAL-V1: Telegram and YouTube under the cards
+          const SizedBox(height: 6),
           const SocialStrip(),
         ],
+      ),
+    );
+  }
+}
+
+const _cream = Color(0xFFFFF8E6);
+const _amber = Color(0xFFEF9F27);
+const _brown = Color(0xFF412402);
+
+/// TSSC-HOME-COURSE-V1: one course-style card on the exam Home.
+class _CourseCard extends StatelessWidget {
+  final String title, line, ribbon, pill, button;
+  final IconData glyph;
+  final Color tint, ink, mid;
+  final List<String> lines;
+  final List<String>? details;
+  final List<(String, String)> chips;
+  final bool premium;
+  final VoidCallback onOpen;
+  const _CourseCard({
+    required this.title,
+    required this.line,
+    required this.ribbon,
+    required this.glyph,
+    required this.tint,
+    required this.ink,
+    required this.mid,
+    required this.lines,
+    this.details,
+    required this.pill,
+    this.premium = false,
+    this.button = 'Open',
+    this.chips = const [],
+    required this.onOpen,
+  });
+
+  Widget _banner({double big = 46}) => Container(
+        color: bgc(tint),
+        child: Stack(children: [
+          Padding(
+            padding: EdgeInsets.fromLTRB(14, 12, 12, ribbon.isEmpty ? 12 : 26),
+            child: Row(children: [
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: baloo(22, color: ink)),
+                  if (line.isNotEmpty) Text(line, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13.5, color: fgc(mid), fontWeight: FontWeight.w700)),
+                ]),
+              ),
+              Icon(glyph, size: big, color: fgc(mid)),
+            ]),
+          ),
+          if (ribbon.isNotEmpty)
+            Positioned(
+              left: 14,
+              bottom: 0,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                decoration: const BoxDecoration(color: _brown, borderRadius: BorderRadius.vertical(top: Radius.circular(8))),
+                child: Text(ribbon, style: const TextStyle(color: Color(0xFFFAEEDA), fontSize: 11.5, fontWeight: FontWeight.w700)),
+              ),
+            ),
+        ]),
       );
-      return scroll
-          ? SingleChildScrollView(padding: const EdgeInsets.fromLTRB(12, 10, 12, 10), child: body)
-          : Padding(padding: const EdgeInsets.fromLTRB(12, 10, 12, 10), child: body);
-    });
+
+  Widget _pill() => pill.isEmpty
+      ? const SizedBox()
+      : Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          decoration: BoxDecoration(color: bgc(premium ? const Color(0xFFFAEEDA) : const Color(0xFFEAF3DE)), borderRadius: BorderRadius.circular(8)),
+          child: Text(pill, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: fgc(premium ? const Color(0xFF633806) : const Color(0xFF27500A)))),
+        );
+
+  Widget _button(VoidCallback tap, [String? text]) => FilledButton(
+        style: FilledButton.styleFrom(
+          backgroundColor: _amber,
+          foregroundColor: _brown,
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        ),
+        onPressed: tap,
+        child: Text(text ?? button, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+      );
+
+  Widget _line(String l, IconData ic, Color c) => Padding(
+        padding: const EdgeInsets.only(top: 5),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Padding(padding: const EdgeInsets.only(top: 1), child: Icon(ic, size: 16, color: fgc(c))),
+          const SizedBox(width: 7),
+          Expanded(child: Text(l, style: TextStyle(fontSize: 13.5, height: 1.3, color: fgc(const Color(0xFF4A4A4A)), fontWeight: FontWeight.w600))),
+        ]),
+      );
+
+  void _openDetails(BuildContext context) {
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (c) => Scaffold(
+        backgroundColor: bgc(_cream),
+        appBar: AppBar(
+          backgroundColor: bgc(_cream),
+          surfaceTintColor: Colors.transparent,
+          foregroundColor: fgc(_brown),
+          title: Text(title, style: baloo(21, color: _brown)),
+          actions: const [DarkToggle()],
+        ),
+        body: ListView(padding: const EdgeInsets.fromLTRB(14, 6, 14, 20), children: [
+          ClipRRect(borderRadius: BorderRadius.circular(14), child: _banner(big: 54)),
+          if (chips.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            GridView.count(
+              crossAxisCount: 2,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              mainAxisSpacing: 8,
+              crossAxisSpacing: 8,
+              childAspectRatio: 2.8,
+              children: [
+                for (final ch in chips)
+                  Container(
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(12), border: Border.all(color: lnc(const Color(0xFFFAC775)), width: .8)),
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                      Text(ch.$1, style: TextStyle(fontSize: 12, color: fgc(const Color(0xFF854F0B)), fontWeight: FontWeight.w600)),
+                      Text(ch.$2, style: TextStyle(fontSize: 14, color: fgc(_brown), fontWeight: FontWeight.w800)),
+                    ]),
+                  ),
+              ],
+            ),
+          ],
+          const SizedBox(height: 14),
+          Text('What you get', style: baloo(18, color: _brown)),
+          for (final l in details ?? lines) _line(l, Icons.check_circle_rounded, const Color(0xFF3B6D11)),
+          const SizedBox(height: 16),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(12)),
+            child: Row(children: [
+              Expanded(child: Align(alignment: Alignment.centerLeft, child: _pill())),
+              _button(() {
+                Navigator.pop(c);
+                onOpen();
+              }, button == 'Open' ? 'Open $title' : button),
+            ]),
+          ),
+        ]),
+      ),
+    ));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Material(
+        color: bgc(Colors.white),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: lnc(const Color(0xFFFAC775)), width: .8)),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => details != null || lines.isNotEmpty ? _openDetails(context) : onOpen(),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            _banner(),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 6, 14, 12),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                for (final l in lines.take(3)) _line(l, Icons.check_rounded, mid),
+                const SizedBox(height: 10),
+                Row(children: [Expanded(child: Align(alignment: Alignment.centerLeft, child: _pill())), _button(onOpen)]),
+              ]),
+            ),
+          ]),
+        ),
+      ),
+    );
   }
 }
 
@@ -1541,8 +1698,7 @@ class _MockRow extends StatelessWidget {
       bar: bar,
       onTap: () => onStart(m),
       onAction: state == RowState.done ? () => onRetake(m) : null,
-      // TSSC-T2TIMING-V1: SSC CGL Tier 2 mocks run on the 2026 timing (five timed parts)
-      note: exam.id == 'ssc-cgl' && m.tier == 2 ? const TimingNote() : null,
+      // TSSC-T2TIMING-V2: the 2026 timing note is no longer shown on the list rows (only on the test's start page)
     );
   }
 }

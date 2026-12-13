@@ -662,7 +662,6 @@ class _AicStatusCardState extends State<AicStatusCard> with WidgetsBindingObserv
                 Text(body, style: const TextStyle(color: Color(0xF2FFFFFF), fontSize: 13.5, height: 1.35, fontWeight: FontWeight.w600)),
               ],
               if (actions.isNotEmpty) Wrap(children: actions),
-              if (se.parts && AicClock.synced) const Padding(padding: EdgeInsets.only(top: 8), child: TimingNote()),
               if (showCount)
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
@@ -1193,7 +1192,6 @@ class _ScheduleCard extends StatelessWidget {
         _line(Icons.emoji_events_outlined, 'Result', aicWhen(res)),
         const SizedBox(height: 6),
         win,
-        if (se.parts && now < res) const Padding(padding: EdgeInsets.only(top: 6), child: TimingNote()),
         if (note != null)
           Padding(
             padding: const EdgeInsets.only(top: 4),
@@ -1214,6 +1212,10 @@ class _ScheduleCard extends StatelessWidget {
 }
 
 /// Home (SSC CGL, SSC CHSL): the card that opens the Challenge screen.
+/// TSSC-HOME-COURSE-V1: opens the challenge screen (used by the course-style Home card).
+void openChallenge(BuildContext context, User user, Exam exam, AicSeries series) =>
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => ChallengeScreen(user: user, exam: _examOf(series, exam), series: series)));
+
 class AicHomeCard extends StatelessWidget {
   final User user;
   final Exam exam;
