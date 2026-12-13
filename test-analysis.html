@@ -2442,10 +2442,10 @@ function renderRank(a){
   const r=rankOf(v);
   h+='<div style="display:flex;align-items:baseline;gap:1rem;"><span class="pbig">#'+r+'</span><span class="muted">of '+v.total+' candidate'+(v.total===1?'':'s')+(_aic?' in the live challenge':'')+'</span></div>';
   if(_aic&&!_aic.live) h+='<div class="pnote">You took this paper as a free mock after the challenge, so this is where your score would have stood. Take the next All India Challenge live to get a real rank. <a href="'+(/^ssc-chsl_/i.test(String(a.mockId||''))?'/ssc-chsl-tier-1-all-india-challenge-mock.html':'/ssc-cgl-tier-2-all-india-challenge-mock.html')+'">All India Challenge →</a></div>';
-  h+='<div class="kv"><span>Percentile</span><b>'+pctile(v)+'</b></div><div class="kv"><span>Your marks</span><b>'+n1(v.my)+(v.max?' / '+v.max:'')+'</b></div><div class="kv"><span>Topper'+(v.topName?' · '+esc(v.topName):'')+'</span><b>'+n1(v.top)+'</b></div><div class="kv"><span>Average</span><b>'+n1(v.avg)+'</b></div>';
-  if(v.top>v.my) h+='<div class="kv"><span>To reach the topper</span><b class="warn">+'+n1(v.top-v.my)+' marks</b></div>';
+  h+='<div class="kv"><span>Percentile</span><b>'+pctile(v)+'</b></div><div class="kv"><span>Your marks</span><b>'+n1(v.my)+(v.max?' / '+v.max:'')+'</b></div>'+(upFew(a,v)?'':'<div class="kv"><span>Topper'+(v.topName?' · '+esc(v.topName):'')+'</span><b>'+n1(v.top)+'</b></div><div class="kv"><span>Average</span><b>'+n1(v.avg)+'</b></div>');   /* TSSC-UPP-MIN5-V1 */
+  if(v.top>v.my&&!upFew(a,v)) h+='<div class="kv"><span>To reach the topper</span><b class="warn">+'+n1(v.top-v.my)+' marks</b></div>';
   const secs=Object.keys(v.subj);
-  if(secs.length){ h+='<h4 style="margin-top:.9rem">Section rank</h4>'; secs.forEach(s=>{ const x=v.subj[s]; const rk=x.ahead+1; const base=x.n||v.total; const pc=base?1-rk/base:0; h+='<div class="prow"><span class="lbl">'+esc(s)+' '+n1(x.my)+' <span class="muted">avg '+n1(x.avg)+'</span></span><div class="bar"><i class="'+(pc>0.6?'':pc>0.3?'a':'r')+'" style="width:'+Math.max(4,Math.round(pc*100))+'%"></i></div><span class="val">#'+rk+'</span></div>'; }); }
+  if(secs.length){ h+='<h4 style="margin-top:.9rem">Section rank</h4>'; secs.forEach(s=>{ const x=v.subj[s]; const rk=x.ahead+1; const base=x.n||v.total; const pc=base?1-rk/base:0; h+='<div class="prow"><span class="lbl">'+esc(s)+' '+n1(x.my)+' '+(upFew(a,v)?'':'<span class="muted">avg '+n1(x.avg)+'</span>')+'</span><div class="bar"><i class="'+(pc>0.6?'':pc>0.3?'a':'r')+'" style="width:'+Math.max(4,Math.round(pc*100))+'%"></i></div><span class="val">#'+rk+'</span></div>'; }); }
   else if(!isChapter(a)) h+='<div class="pnote">Section ranks appear once you submit a test after this update.</div>';
   h+='<div style="margin-top:.6rem"><a class="pbtn" href="rank.html?paper='+encodeURIComponent(k)+(isChapter(a)?'&name='+encodeURIComponent(testName(a)):'')+'">Full leaderboard →</a></div>';
   el.innerHTML=h;
@@ -2573,6 +2573,8 @@ function renderReady(full){
   else if(subj.length){ const w=subj[subj.length-1]; h+='<div class="pnote">Biggest score opportunity: <b>'+w.name+'</b>.</div>'; }
   el.innerHTML=h;
 }
+/* TSSC-UPP-MIN5-V1 (2026-12-13): on UP Police Constable papers the topper and average show only once 5 students have taken the paper */
+function upFew(a,v){ return String((a&&a.exam)||'')==='up-police-constable' && (Number(v&&v.total)||0)<5; }
 function renderTopper(a){
   const el=$('cNext'); const k=lbKey(a); const v=OWNED?LB[k]:null;
   let h='<h4>Compare with topper <em>'+esc(testName(a))+'</em></h4>';
@@ -2581,6 +2583,7 @@ function renderTopper(a){
   if(!k){ el.innerHTML=h+'<div class="pnote">'+(isChapter(a)?'This chapter attempt predates the chapter leaderboard — take the test again to see the topper comparison.':'This test type has no leaderboard.')+'</div>'; return; }
   if(!v){ el.innerHTML=h+'<div class="muted">Loading…</div>'; return; }
   if(v.none||v.err){ el.innerHTML=h+'<div class="pnote">'+(v.none?'Your score for this test is not on the leaderboard yet.':'Topper data could not be loaded right now.')+'</div>'; return; }
+  if(upFew(a,v)){ el.innerHTML=h+'<div class="pnote">The topper and average comparison appears once 5 students have taken this paper.</div>'; return; }   /* TSSC-UPP-MIN5-V1 */
   const meAcc=(parseInt(a.correct)+parseInt(a.wrong))?Math.round(parseInt(a.correct)/(parseInt(a.correct)+parseInt(a.wrong))*100):null;
   const nq=parseInt(a.total)||100; const meT=a.timeUsed?Math.round(a.timeUsed/nq):null; const tpT=v.topTime?Math.round(v.topTime/nq):null;
   h+='<div class="kv"><span></span><b><span class="muted">You · '+(v.topName?esc(v.topName):'Topper')+'</span></b></div>';

@@ -3915,6 +3915,7 @@ window.doLogout=()=>{
     var box=it.querySelector('.rvp-cmp'); if(!box)return;
     if(!QS){box.hidden=true;return;}
     var qn=it.getAttribute('data-qn'), d=it.getAttribute('data-d')||'', s=QS.q&&QS.q['q'+qn], n=Number(QS.n)||0, est=n<MIN_N;
+    if(n<5){box.hidden=true;return;}   /* TSSC-UPP-MIN5-V1: Topper / Average / % right only once 5 students have taken the paper */
     /* real data counts from the first stored attempt: blended with the estimate (the estimate weighs like 8 students),
        so one or two attempts nudge the figure instead of showing 0% or 100%; fully real from 20 students on */
     var K=8, pc=pcOf(it);
@@ -4067,7 +4068,7 @@ window.doLogout=()=>{
     var vp=visiblePanel(), ci=vp&&cur(vp);
     var h=ring(cnt.correct,all.length,'#22C55E','Correct')+ring(cnt.wrong,all.length,'#EF4444','Incorrect')+ring(cnt.skip,all.length,'#94A3B8','Unattempted');
     var tl='';
-    if(QS){ if(!TOPMAP)TOPMAP=buildTopMap(); var tc={c:0,w:0,k:0}, mk=[2,window.UPP_NEG];   /* UP Police: +2 / −0.5 */
+    if(QS&&(Number(QS.n)||0)>=5){ if(!TOPMAP)TOPMAP=buildTopMap(); var tc={c:0,w:0,k:0}, mk=[2,window.UPP_NEG];   /* TSSC-UPP-MIN5-V1 */   /* UP Police: +2 / −0.5 */
       all.forEach(function(it){var t=String(TOPMAP[it.getAttribute('data-qn')]||'k0').charAt(0);if(tc[t]!=null)tc[t]++;});
       tl='<div class="rvp-topline">👑 Topper: <b>'+(Math.round((tc.c*mk[0]-tc.w*mk[1])*10)/10)+' marks</b> · ✓ '+tc.c+' · ✕ '+tc.w+' · – '+tc.k+'</div>'; }
     h='<div class="rvp-rings">'+h+'</div>'+tl+'<div class="rvp-flt">'
@@ -4230,7 +4231,7 @@ window.doLogout=()=>{
 </script>
 
 <script src="tssc-result-pass.js" defer></script><!-- TSSC-RESULTPASS-V1 -->
-<script src="/tssc-eduquity.js"></script>   <!-- TSSC-EDQ-V1: New SSC (Eduquity) exam screen option -->
+<!-- TSSC-UPP-NOEDQ-V1 (2026-12-13): no New SSC (Eduquity) screen or camera prompt on UP Police tests: the real exam is an offline OMR paper -->
 <script>/* TSSC-UPP-MARK-V2: marking text for papers without negative marking */
 document.addEventListener('DOMContentLoaded',function(){ if(window.UPP_NEG) return;
   document.querySelectorAll('.instr-mark-val').forEach(function(e){ if(/0\.5/.test(e.textContent)) e.textContent='0'; });
