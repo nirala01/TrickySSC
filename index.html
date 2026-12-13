@@ -1980,23 +1980,38 @@ html.tssc-dark .tss-i.on,html.tssc-dark .tss-i.on:hover{background:#EA580C;color
   .tss-list{display:flex;flex-direction:column;gap:2px}
   body .tgf,body .ytf{margin-left:var(--tsx-side)}
 }
+.tsx-menu,.tsx-mrow,.tss-x,.tss-dark{display:none}
 @media (max-width:900px){
   .tsh-top,.tsh-app{display:none!important}
-  .tsh-in{padding:0 14px;justify-content:space-between}
+  .tsh-in{padding:0 14px 0 8px;gap:6px}
+  .tsh-login{margin-left:auto}
   .tsh-long{display:none}
-  aside.tss{position:relative;margin-top:64px;border-bottom:1px solid #E2E8F0;padding:12px 0 0;z-index:20}
-  .tss-brand{display:none}
-  .tss-msearch{display:flex!important;margin:0 14px 10px;max-width:none}
-  .tss-list{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 14px 12px;-webkit-overflow-scrolling:touch}
-  .tss-list::-webkit-scrollbar{display:none}
-  .tss-i{width:auto;flex:0 0 auto;min-height:40px;padding:8px 12px;white-space:nowrap;border:1px solid #E2E8F0;font-size:14px;gap:8px}
-  .tss-i svg{width:16px;height:16px;flex-basis:16px}
-  .tss-i.on,.tss-i.on:hover{box-shadow:none;border-color:#1A202C}
-  .tss-newi::after,.tss-car{margin-left:2px}
-  .tss-drop{position:absolute;left:10px;right:10px;top:100%;margin-top:-6px;background:#fff;border:1px solid #E2E8F0;border-radius:12px;box-shadow:0 14px 40px rgba(15,23,42,.18);padding:6px;z-index:1500}
-  .tss-drop a{padding:11px 12px}
+  .tsx-menu{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 10px;border:0;border-radius:10px;background:transparent;color:#1A202C;cursor:pointer;flex:0 0 auto}
+  .tsx-menu i{display:block;height:2.5px;border-radius:2px;background:currentColor}
+  .tsx-menu:active{background:#FFF7ED}
+  .tsx-mrow{display:block;margin-top:64px;padding:12px 14px;background:#fff;border-bottom:1px solid #E2E8F0}
+  .tsx-mrow .tsh-search{max-width:none}
+  .tsx-mrow .tss-msearch{display:flex!important}
+  body.tss-lock #tsscGetAppBar,body.tss-lock .tgf,body.tss-lock .ytf,body.tss-lock #tsscDarkBtn,body.tss-lock .th .dock{display:none!important}
+  aside.tss{position:fixed;left:0;top:0;bottom:0;width:min(84vw,320px);overflow-y:auto;padding:14px 12px 28px;z-index:100001;border-right:1px solid #E2E8F0;box-shadow:12px 0 40px rgba(15,23,42,.25);transform:translateX(-105%);transition:transform .22s ease;visibility:hidden}
+  aside.tss.open{transform:none;visibility:visible}
+  .tss-brand{display:flex;flex-wrap:wrap;align-items:center;padding:4px 8px 14px;margin-bottom:6px;border-bottom:1px solid #F1F5F9}
+  .tss-brand b{flex:1 0 70%}
+  .tss-brand small{order:3;flex-basis:100%}
+  .tss-x{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:0;border-radius:18px;background:#F1F5F9;color:#334155;font:600 22px/1 Inter,system-ui,sans-serif;cursor:pointer}
+  .tss-list{display:flex;flex-direction:column;gap:2px}
+  .tss-i{min-height:46px;font-size:15.5px}
+  .tss-dark{display:flex;margin-top:8px;border-top:1px solid #F1F5F9;border-radius:0 0 10px 10px;padding-top:14px}
+  .tss-dk{width:18px;text-align:center}
+  .tss-sw{margin-left:auto;width:40px;height:22px;border-radius:11px;background:#CBD5E1;position:relative;transition:background .2s}
+  .tss-sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+  html.tssc-dark .tss-sw{background:#FF6B00}
+  html.tssc-dark .tss-sw::after{left:21px}
+  .tss-scrim{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:100000}
+  .tss-scrim[hidden]{display:none}
+  body.tss-lock{overflow:hidden}
   #home{padding-top:0!important}
-  section{scroll-margin-top:600px}   /* the page lands at the very top, panel row in view */
+  section{scroll-margin-top:600px}   /* the page lands at the very top, search row in view */
 }
 
 /* hero */
@@ -2076,6 +2091,7 @@ if (!window.TSSC_PHONE_POPUPS && window.matchMedia && matchMedia('(max-width:900
 <!-- TSSC-HOMEV3 HEADER: logo, search, app, login. The old top-menu links are all in the left panel below. -->
 <nav class="tsh">
   <div class="tsh-in">
+    <button class="tsx-menu" type="button" aria-label="Open menu" aria-controls="tssPanel" aria-expanded="false"><i></i><i></i><i></i></button>
     <a href="#" class="logo" onclick="showSection('home')" style="display:inline-flex;align-items:center;gap:0.5rem;">
       <div style="position:relative;width:34px;height:34px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
         <div style="position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#FF6B00,#FF8C38);box-shadow:0 0 12px rgba(255,107,0,0.6),0 0 24px rgba(255,107,0,0.2);animation:holoPulse 2.5s ease-in-out infinite;"></div>
@@ -2090,8 +2106,7 @@ if (!window.TSSC_PHONE_POPUPS && window.matchMedia && matchMedia('(max-width:900
 
 <!-- TSSC-HOMEV3 LEFT PANEL: full height on computers, a scrolling tab row on phones -->
 <aside class="tss" id="tssPanel" aria-label="TrickySSC sections">
-  <div class="tss-brand"><b>TrickySSC</b><small>Free SSC &amp; Railway exam prep</small></div>
-  <form class="tsh-search tss-msearch" role="search" onsubmit="return false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" class="tsx-q" placeholder="Search exams, mocks, PYQs, chapters, notes…" aria-label="Search TrickySSC" autocomplete="off" enterkeyhint="go"><div class="tsx-res" hidden></div></form>
+  <div class="tss-brand"><b>TrickySSC</b><small>Free SSC &amp; Railway exam prep</small><button class="tss-x" type="button" aria-label="Close menu">×</button></div>
   <div class="tss-list">
     <a class="tss-i on" data-sec="home" href="#home" onclick="showSection('home');return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</a>
     <button class="tss-i tss-cbtn" type="button" aria-expanded="false" aria-controls="tssCourses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Courses <span class="tss-car">▼</span></button>
@@ -2108,8 +2123,14 @@ if (!window.TSSC_PHONE_POPUPS && window.matchMedia && matchMedia('(max-width:900
     <a class="tss-i" href="https://trickyssc.com/plans-and-passes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l9-9h8v8l-9 9z"/><circle cx="15.5" cy="8.5" r="1.5"/></svg>Plans &amp; passes</a>
     <a class="tss-i" href="trickyssc-app.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>App &amp; channels</a>
     <a class="tss-i" href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>My Dashboard</a>
+    <button class="tss-i tss-dark" type="button"><span class="tss-dk">🌙</span>Dark mode<span class="tss-sw" aria-hidden="true"></span></button>
   </div>
 </aside>
+<div class="tss-scrim" id="tssScrim" hidden></div>
+<!-- phones: the search box sits under the header; the panel above opens from the ☰ button -->
+<div class="tsx-mrow">
+  <form class="tsh-search tss-msearch" role="search" onsubmit="return false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" class="tsx-q" placeholder="Search mocks, PYQs, chapters, notes…" aria-label="Search TrickySSC" autocomplete="off" enterkeyhint="go"><div class="tsx-res" hidden></div></form>
+</div>
 
 <!-- ==================== HOME ==================== -->
 <section id="home" class="active">
@@ -5092,16 +5113,31 @@ onAuthStateChanged(_auth, async user => {
     var cd = document.getElementById(cb.getAttribute('aria-controls')); if (!cd) return;
     cb.addEventListener('click', function (e) {
       e.stopPropagation(); var open = cd.hidden;
-      if (window.innerWidth <= 900) shut(cd);                  // on phones only one list floats at a time
       cd.hidden = !open; cb.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   })(btns[i]);
-  document.addEventListener('click', function (e) {          // on phones a list floats, so a tap elsewhere closes it
-    if (window.innerWidth > 900) return;
-    var ds = panel.querySelectorAll('.tss-drop');
-    for (var i = 0; i < ds.length; i++) if (!ds[i].hidden && ds[i].contains(e.target)) return;
-    shut(null);
+  /* phones: the panel is a drawer opened by the ☰ button */
+  var menuBtn = document.querySelector('.tsx-menu'), scrim = document.getElementById('tssScrim');
+  function drawer(open) {
+    panel.classList.toggle('open', open);
+    if (scrim) scrim.hidden = !open;
+    document.body.classList.toggle('tss-lock', open);
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { var on = panel.querySelector('.tss-i.on') || panel.querySelector('.tss-i'); if (on) try { on.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  if (menuBtn) menuBtn.addEventListener('click', function () { drawer(!panel.classList.contains('open')); });
+  if (scrim) scrim.addEventListener('click', function () { drawer(false); });
+  var xb = panel.querySelector('.tss-x'); if (xb) xb.addEventListener('click', function () { drawer(false); });
+  panel.addEventListener('click', function (e) {                  // a tab or link was chosen: close the drawer
+    var a = e.target.closest && e.target.closest('a'); if (a && panel.classList.contains('open')) drawer(false);
   });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) drawer(false); });
+  var sx = null;                                                    // swipe left to close
+  panel.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  panel.addEventListener('touchend', function (e) { if (sx !== null && e.changedTouches[0].clientX - sx < -60) drawer(false); sx = null; });
+  window.addEventListener('resize', function () { if (window.innerWidth > 900 && panel.classList.contains('open')) drawer(false); });
+  var dk = panel.querySelector('.tss-dark');
+  if (dk) dk.addEventListener('click', function () { if (window.tsscTheme) window.tsscTheme.set(window.tsscTheme.dark() ? 'light' : 'dark'); });
   /* the search boxes are run by /tssc-search.js (TSSC-SEARCH-V2) */
 })();
 </script>
