@@ -36,6 +36,7 @@ Future<String> loadCat() async => (await SharedPreferences.getInstance()).getStr
 Future<void> saveCat(String c) async => (await SharedPreferences.getInstance()).setString('tssc_cat', c);
 
 bool canOpenSolutions(Att a) {
+  if (canOpenChapterSolutions(a)) return true; // TSSC-CWSOL-APP-V1
   var id = s(a['mockId']).isNotEmpty ? s(a['mockId']) : s(a['paperId']);
   if (id.contains('__')) id = id.substring(0, id.indexOf('__')); // one subject of a paper / mock
   final ok = RegExp(r'_(tier1|tier2|aic|cbt1|paper2|paper3)_mock\d+_(en|hi)$').hasMatch(id) || RegExp(r'^[a-z-]+_\d{4}_tier[12]_.*_(en|hi)$').hasMatch(id) ||

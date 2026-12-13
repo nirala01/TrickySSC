@@ -1,4 +1,6 @@
 import '../app_rating.dart';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -798,7 +800,47 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
 
 
 /// Open the solutions of a saved attempt (from the dashboard).
+/// TSSC-CWSOL-APP-V1 (2026-12-12): a chapter test / chapter-wise PYQ / Top Questions attempt can be reopened with its
+/// solutions, like a mock. Needs the test number (and the level for a chapter test) — older attempts without them stay closed.
+bool canOpenChapterSolutions(Map<String, dynamic> a) {
+  final t = a['type'];
+  if (t != 'chapterwise' && t != 'pyq-chapter') return false;
+  if (a['answers'] is! List || (a['answers'] as List).isEmpty) return false;
+  if (s0(a['chapterId'] ?? a['chapter']).isEmpty) return false;
+  int n(Object? v) => int.tryParse(s0(v)) ?? 0;
+  if (n(a['testNum']) < 1) return false;
+  return t == 'pyq-chapter' || n(a['level']) >= 1;
+}
+
+Future<Paper> _loadChapterAttemptPaper(Map<String, dynamic> a) async {
+  final cid = s0(a['chapterId'] ?? a['chapter']);
+  final tn = int.tryParse(s0(a['testNum'])) ?? 1;
+  final lang = a['language'] == 'hi' ? 'hi' : 'en';
+  final subject = s0(a['subject']);
+  var name = s0(a['chapterName']).isNotEmpty ? s0(a['chapterName']) : s0(a['examName']);
+  name = name.replaceAll(RegExp(r'\s*\((PYQ|Top Questions)\)\s*$'), '').trim();
+  if (a['type'] != 'pyq-chapter') {
+    final lv = int.tryParse(s0(a['level'])) ?? 1;
+    return loadChapterTest(chapterId: cid, chapterName: name.isEmpty ? 'Chapter test' : name, subject: subject, level: lv, testNum: tn, lang: lang);
+  }
+  final top = a['tier'] == 'top' || a['src'] == 'top';
+  final base = top ? 'https://trickyssc.com/top-questions/' : 'https://trickyssc.com/pyq-chapters/';
+  final r = await http.get(Uri.parse('${base}all/${Uri.encodeComponent(cid)}.json?t=${DateTime.now().millisecondsSinceEpoch ~/ 600000}'));
+  if (r.statusCode != 200) throw 'http';
+  final j = jsonDecode(utf8.decode(r.bodyBytes)) as Map;
+  List<PyqRef>? refs;
+  for (final x in (j['sets'] as List? ?? const [])) {
+    if (x is Map && (x['n'] as num?)?.toInt() == tn) {
+      refs = [for (final q in (x['qs'] as List? ?? const [])) PyqRef('${q['en'] ?? ''}', '${q['hi'] ?? ''}', '${q['p'] ?? ''}', (q['q'] as num? ?? 0).toInt())];
+      break;
+    }
+  }
+  if (refs == null || refs.isEmpty) throw 'This test is not available just now.';
+  return loadChapterPyqTest(chapterId: cid, chapterName: name.isEmpty ? 'Chapter PYQ' : name, subject: subject, testNum: tn, refs: refs, lang: lang, top: top);
+}
+
 Future<void> openAttemptSolutions(BuildContext context, Exam exam, Map<String, dynamic> a, {int? openQ}) async {
+  final chapter = a['type'] == 'chapterwise' || a['type'] == 'pyq-chapter';
   final full = '${a['mockId'] ?? ''}'.isNotEmpty ? '${a['mockId']}' : '${a['paperId'] ?? ''}';
   // one subject section of a paper / mock is saved as <id>__<subject>
   final cut = full.indexOf('__');
@@ -810,7 +852,9 @@ Future<void> openAttemptSolutions(BuildContext context, Exam exam, Map<String, d
   final msg = ScaffoldMessenger.of(context);
   showDialog(context: context, barrierDismissible: false, builder: (_) => const Center(child: CircularProgressIndicator()));
   try {
-    final p = await loadPaper(mockId, lang, partD: pd.isEmpty || subject.isNotEmpty ? null : pd, title: subject.isEmpty ? '${a['examName'] ?? ''}' : '', subject: subject.isEmpty ? null : subject);
+    final p = chapter
+        ? await _loadChapterAttemptPaper(a)
+        : await loadPaper(mockId, lang, partD: pd.isEmpty || subject.isNotEmpty ? null : pd, title: subject.isEmpty ? '${a['examName'] ?? ''}' : '', subject: subject.isEmpty ? null : subject);
     useOldVersions(p.questions, a); // TSSC-QVERSIONS-V1: questions as they were in this attempt
     final pr = Progress();
     final byQ = <String, Map>{};
