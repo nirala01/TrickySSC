@@ -6,6 +6,9 @@
 <meta name="robots" content="noindex,nofollow">
 <title>App issue reports — TrickySSC Admin</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- TSSC-RATINGS-TAB-V1 (2026-12-14): app ratings from the "Rate the app" popup get their own
+     ⭐ Ratings tab. A rating with a written suggestion still shows first in Open / Resolved / All;
+     stars-only ratings (no text) show only in the Ratings tab. -->
 <!-- TSSC-APPISSUE-V2 (2026-11-18): issues reported from the Android app's Me tab
      ("Report an issue"). No new Firestore rules: they are saved in question_reports with
      source 'app-issue' (reply email, phone and device in the note). Resolved / mailed is
@@ -59,6 +62,18 @@
   .box textarea{min-height:220px;resize:vertical;}
   .say{font-size:13px;margin-top:8px;}
   .say.err{color:#DC2626;} .say.ok{color:#15803D;}
+  /* TSSC-RATINGS-TAB-V1 */
+  .stars{color:#F59E0B;font-size:16px;letter-spacing:1px;}
+  .stars i{color:#CBD5E1;font-style:normal;}
+  .rsum{display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+  .ravg{font-family:'Rajdhani';font-size:38px;font-weight:700;line-height:1;}
+  .rbars{flex:1;min-width:220px;font-size:12px;color:#475569;}
+  .rbar{display:flex;align-items:center;gap:8px;margin:2px 0;}
+  .rbar span.t{flex:1;height:8px;background:#F1F5F9;border-radius:99px;overflow:hidden;}
+  .rbar span.t b{display:block;height:100%;background:#F59E0B;}
+  .rrow{background:#fff;border:1px solid #EDF1F6;border-radius:12px;padding:10px 14px;margin-bottom:8px;display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;font-size:13px;color:#334155;}
+  .rrow .when{margin-left:auto;}
+  .sec{font-size:12px;font-weight:800;color:#64748B;text-transform:uppercase;letter-spacing:.5px;margin:16px 2px 8px;}
 </style>
 </head>
 <body>
@@ -76,6 +91,7 @@
       <button class="tab active" data-f="open" id="tOpen">Open</button>
       <button class="tab" data-f="resolved" id="tRes">Resolved</button>
       <button class="tab" data-f="all" id="tAll">All</button>
+      <button class="tab" data-f="rate" id="tRate">⭐ Ratings</button>
       <button class="tab" data-f="rev" id="tRev">🤖 Google review</button>
       <button class="btn btn-ghost" id="reload" style="margin-left:auto">↻ Refresh</button>
     </div>
@@ -162,6 +178,13 @@ function parse(r){
   r.email = get('Reply email'); r.phone = get('Phone'); r.device = get('Device');
   r.exam = r.subject || '';
   r.review = isGoogleReview(r.email, {}, r.device);
+  /* "Rate the app" popup: reason '⭐ App rating: 4★' or '💡 App suggestion' */
+  const why = String(r.reason || '');
+  r.isRating = r.testName === 'App rating' || /App rating|App suggestion/.test(why);
+  r.stars = r.isRating ? (+((why.match(/(\d)\s*★/) || [])[1]) || 0) : 0;
+  const txt = String(r.message || '').trim();
+  r.hasText = !!txt && txt !== '(no suggestion written)';
+  r.starOnly = r.isRating && !r.hasText;
   const st = STATE[r.id] || {};
   if(!r.status && st.status) r.status = st.status;
   if(!r.resolvedAt && st.resolvedAt) r.resolvedAt = st.resolvedAt;
@@ -218,22 +241,55 @@ async function load(){
   paint();
 }
 
+const starStr = n => '★'.repeat(n) + '<i>' + '★'.repeat(Math.max(0, 5 - n)) + '</i>';
+function paintRatings(q){
+  const all = ALL.filter(r => r.isRating && !r.review);
+  const rated = all.filter(r => r.stars > 0), cnt = [0,0,0,0,0,0];
+  rated.forEach(r => cnt[r.stars]++);
+  const avg = rated.length ? (rated.reduce((a, r) => a + r.stars, 0) / rated.length) : 0;
+  const rows = all.filter(r => !q || [r.name,r.email,r._email,r.phone,r._phone,r.message,r.appVersion,r.uid,r.exam,r.stars+'★'].join(' ').toLowerCase().includes(q));
+  const sum = `<div class="card"><div class="rsum">
+      <div><div class="ravg">${rated.length ? avg.toFixed(1) : '—'}</div><div class="stars">${starStr(Math.round(avg))}</div>
+        <div class="note">${rated.length} rating${rated.length===1?'':'s'} · ${all.filter(r => r.hasText).length} with a suggestion</div></div>
+      <div class="rbars">${[5,4,3,2,1].map(n => `<div class="rbar">${n}★<span class="t"><b style="width:${rated.length ? Math.round(cnt[n]*100/rated.length) : 0}%"></b></span>${cnt[n]}</div>`).join('')}</div>
+    </div></div>`;
+  if(!rows.length){ $('list').innerHTML = sum + '<div class="card empty">No ratings yet.</div>'; return; }
+  const withText = rows.filter(r => r.hasText), only = rows.filter(r => !r.hasText);
+  $('list').innerHTML = sum
+    + (withText.length ? `<div class="sec">💡 With a suggestion (${withText.length})</div>` + withText.map(card).join('') : '')
+    + (only.length ? `<div class="sec">⭐ Stars only (${only.length})</div>` + only.map(r => {
+        const email = r.email || r._email || '';
+        return `<div class="rrow">
+          <span class="stars">${r.stars ? starStr(r.stars) : '—'}</span>
+          <span><b>${esc(r.name||'—')}</b></span>
+          <span>${email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : ''}</span>
+          <span>${esc(r.exam||'')}</span>
+          <span class="note">${esc(r.appVersion ? 'App ' + r.appVersion : '')}</span>
+          <span class="when">${esc(when(r.createdAt))}</span>
+        </div>`; }).join('') : '');
+}
+
 function paint(){
-  const real = ALL.filter(r => !r.review), open = real.filter(r => r.status !== 'resolved').length;
-  $('tRev').textContent = `🤖 Google review (${ALL.length - real.length})`;
+  const real = ALL.filter(r => !r.review && !r.starOnly), open = real.filter(r => r.status !== 'resolved').length;
+  $('tRev').textContent = `🤖 Google review (${ALL.filter(r => r.review).length})`;
+  $('tRate').textContent = `⭐ Ratings (${ALL.filter(r => r.isRating && !r.review).length})`;
   $('tOpen').textContent = `Open (${open})`;
   $('tRes').textContent = `Resolved (${real.length - open})`;
   $('tAll').textContent = `All (${real.length})`;
   const q = $('q').value.trim().toLowerCase();
-  const rows = ALL.filter(r => FILTER === 'rev' ? r.review : !r.review)
+  if(FILTER === 'rate'){ paintRatings(q); return; }
+  const rows = ALL.filter(r => FILTER === 'rev' ? r.review : (!r.review && !r.starOnly))
     .filter(r => FILTER === 'all' || FILTER === 'rev' || (FILTER === 'resolved') === (r.status === 'resolved'))
     .filter(r => !q || [r.name,r.email,r._email,r.phone,r._phone,r.message,r.appVersion,r.uid,r.exam,kindOf(r)].join(' ').toLowerCase().includes(q));
   if(!rows.length){ $('list').innerHTML = `<div class="card empty">${FILTER==='open' ? 'No open issues 🎉' : 'Nothing here.'}</div>`; return; }
-  $('list').innerHTML = rows.map(r => {
+  $('list').innerHTML = rows.map(card).join('');
+}
+
+function card(r){
     const res = r.status === 'resolved', email = r.email || r._email || '', phone = r.phone || r._phone || '';
     return `<div class="card ${res?'resolved':'open'}">
       <div class="head">
-        <span class="kind">${esc(kindOf(r))}</span>
+        <span class="kind">${esc(kindOf(r))}</span>${r.stars ? ` <span class="stars">${starStr(r.stars)}</span>` : ''}
         ${r.review ? '<span class="pill p-res" title="Sent by Google Play\'s review device while a build was checked — not a student">🤖 Google review</span>' : `<span class="pill ${res?'p-res':'p-open'}">${res?'✓ Resolved':'Open'}</span>`}
         <span class="when">${esc(when(r.createdAt))}</span>
       </div>
@@ -256,7 +312,6 @@ function paint(){
         <span class="note">${res ? 'Resolved ' + esc(when(r.resolvedAt)) : ''}${r.mailedAt ? (res?' · ':'') + 'mailed ' + esc(when(r.mailedAt)) : ''}${r.waAt ? ((res||r.mailedAt)?' · ':'') + 'WhatsApp ' + esc(when(r.waAt)) : ''}</span>
       </div>`}
     </div>`;
-  }).join('');
 }
 
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
