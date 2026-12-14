@@ -169,7 +169,6 @@ const EXAM_LABEL = {
 const LEVELS = ['easy', 'moderate', 'hard'];
 const CHUNK = 40;            // questions per Claude call
 const EASY_PCT = 70, MOD_PCT = 40;   // same cut-offs as dashboard.html diffTag()
-const LOW_ATTEMPT = 0.4;     // fewer than 40% of candidates tried it → one level harder
 
 /* ───────────── pure helpers (no DOM, no Firebase) ───────────── */
 const stripLang = id => String(id || '').replace(/([_\-])(hi|en|hindi|english)$/i, '');
@@ -209,7 +208,8 @@ function levelFromStats(st, n, minN) {
   if (a < minN || a <= 0) return null;
   const pct = Math.round(Math.min(c, a) * 100 / a);
   let i = pct >= EASY_PCT ? 0 : pct >= MOD_PCT ? 1 : 2;
-  if (n > 0 && a / n < LOW_ATTEMPT && i < 2) i++;
+  /* TSSC-ENRICH-NOBUMP: no 'few tried it → one level harder' step. Students skip and quit papers all through,
+     so it pushed questions 90–100% got right up a level. Accuracy alone, like dashboard.html diffTag(). */
   return { level: LEVELS[i], pct };
 }
 function parseLevels(text) {
