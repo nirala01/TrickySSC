@@ -1859,7 +1859,8 @@ function renderAttempts(attempts) {
       const _t2 = (a.tier==='tier2') || String(a.paperId||'').includes('tier2');
       const _isSubj = a.testKind==='pyq-subject' && a.subjectKey;
       /* TSSC-GD-MOCK-V1: each exam has its own engines; subject tests use that exam's subject engine */
-      const _eng = a.exam==='up-police-si' ? (_isSubj ? 'test-upsi-subject.html' : 'test-upsi.html') : _isSubj ? (a.exam==='ssc-gd' ? 'test-gd-subject.html' : a.exam==='ssc-chsl' ? 'test-chsl-subject.html' : 'test-subject.html')
+      const _own = ({'rrb-ntpc':'ntpc','rrb-ntpc-ug':'ntpc','rrb-sm':'sm','up-police-constable':'upp','up-police-si':'upsi'})[a.exam];   /* TSSC-OWNENG-V1: these exams run on their own test pages, not the SSC CGL one */
+      const _eng = _own ? ('test-'+_own+(_isSubj?'-subject':'')+'.html') : _isSubj ? (a.exam==='ssc-gd' ? 'test-gd-subject.html' : a.exam==='ssc-chsl' ? 'test-chsl-subject.html' : 'test-subject.html')
                  : (a.exam==='ssc-gd' ? 'test-gd.html' : a.exam==='ssc-chsl' ? (_t2?'test-chsl-tier2.html':'test-chsl.html') : (_t2?'test-tier2.html':'test.html'));
       const _pidR = _isSubj ? (a.basePaperId||a.paperId||'') : (a.paperId||'');
       const _hiR  = /(_|-)(hi|hindi)$/i.test(String(a.paperId||'')) ? '&lang=hi' : '';

@@ -60,6 +60,7 @@ EXAMS = {
     # TSSC-SM-PYQ-V1 (2026-11-18): exam id rrb-sm holds the RRB Section Controller CBT 2026 papers shown on the Station Master PYQ page
     "rrb-sm":   {"name": "RRB Section Controller", "tiered": False, "hub": "rrb-station-master-pyq.html", "mock": "rrb-station-master-mock-test.html", "cw": ""},
     # TSSC-UPSI-PYQ-V1 (2026-12-14): UP Police SI papers, labelled "UP Police SI <year> · <date> · <shift>"
+    "up-police-constable": {"name": "UP Police Constable", "tiered": False, "hub": "up-police-constable-pyq.html", "mock": "up-police-constable-mock-test.html", "cw": ""},
     "up-police-si": {"name": "UP Police SI", "tiered": False, "hub": "up-police-si-pyq.html", "mock": "", "cw": ""},
 }
 EXAM_ORDER = list(EXAMS)
@@ -151,6 +152,7 @@ def norm_exam(v):
     v = str(v or "").strip().lower().replace("_", "-").replace(" ", "-")
     if v in ("ntpc-ug", "rrb-ntpc-ug", "rrbntpcug", "ntpcug"): return "rrb-ntpc-ug"   # TSSC-NTPCUG-V1
     if v in ("ntpc", "rrb-ntpc", "rrbntpc"): return "rrb-ntpc"          # TSSC-NTPC-PYQ-V1: not an SSC exam — never prefix it
+    if v in ("up-police-constable", "upp", "up-police"): return "up-police-constable"   # not an SSC exam — never prefix it
     if v in ("up-police-si", "upsi"): return "up-police-si"            # TSSC-UPSI-PYQ-V1: not an SSC exam — never prefix it
     return v if v.startswith(("ssc-", "rrb-")) else ("ssc-" + v if v else "")
 
