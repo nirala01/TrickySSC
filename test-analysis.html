@@ -542,7 +542,7 @@ window.aicHeldNotice=function(held){
     .eb-table,.eb-table tbody,.eb-table tr,.eb-table td{display:block;width:100%;}
     .eb-table thead{display:none;}
     .eb-table tr{border:1px solid var(--border);border-left-width:4px;border-radius:10px;padding:.55rem .7rem;margin-bottom:.55rem;background:#fff;}
-    .eb-table tr.pr-c{border-left-color:var(--green);}.eb-table tr.pr-w{border-left-color:#DC2626;}.eb-table tr.pr-k{border-left-color:#94A3B8;}
+    .eb-table tr.pr-c{border-left-color:var(--green);}.eb-table tr.pr-w{border-left-color:#DC2626;}.eb-table tr.pr-k{border-left-color:#EAB308;}
     .eb-table td{border:none;padding:.15rem 0;max-width:none!important;}
     .eb-table td[data-l="Q"]{display:inline-block;width:auto;font-family:'Rajdhani',sans-serif;font-weight:800;color:var(--gray);font-size:.78rem;}
     .eb-table td[data-l="Q"]::before{content:"Q";}
@@ -668,7 +668,9 @@ window.aicHeldNotice=function(held){
   .qchip u{display:block;text-decoration:none;font-size:.8rem;line-height:1.2;}
   .qchip.c{border-color:#BBF7D0;background:#F0FDF4;}.qchip.c u{color:#16A34A;}
   .qchip.w{border-color:#FECACA;background:#FEF2F2;}.qchip.w u{color:#DC2626;}
-  .qchip.k u{color:#94A3B8;}
+  .qchip.k{border-color:#FDE68A;background:#FEF9C3;}.qchip.k u{color:#B45309;}   /* TSSC-SKIPCOL-V1 (2026-12-15): skipped questions in yellow */
+  .skp{color:#B45309;}.skp b{background:#FEF3C7;border-radius:6px;padding:.05rem .4rem;}
+  html.tssc-dark .qchip.k,body.tssc-dark .qchip.k{background:#3B2F0B;border-color:#92400E;color:#FDE68A;}html.tssc-dark .qchip.k u,body.tssc-dark .qchip.k u{color:#FBBF24;}html.tssc-dark .skp,body.tssc-dark .skp{color:#FBBF24;}html.tssc-dark .skp b,body.tssc-dark .skp b{background:#3B2F0B;}
   /* TSSC-DASHNAV-V2 — desktop: everything is sized in rem and the root size follows the
      window width, so the page fills the screen and looks the same on a 1366px laptop,
      a 1920px monitor or a zoomed-out browser. */
@@ -1469,7 +1471,7 @@ async function loadDashboard(user) {
       document.getElementById('statAvg').textContent = avgMarks;
       document.getElementById('statBest').textContent = bestMarks;
       document.getElementById('statStreak').textContent = days.size;
-      document.getElementById('wSub').textContent = `${attempts.length} test${attempts.length>1?'s':''} attempted · ${totalCorrect} correct${marksArr.length?` · Avg ${avgMarks}/200 marks`:''} 💪`;
+      document.getElementById('wSub').textContent = `${attempts.length} test${attempts.length>1?'s':''} attempted · ${totalCorrect} correct${marksArr.length?` · Avg ${avgMarks} marks`:''} 💪`;
 
       // Update user profile stats in Firestore
       await setDoc(doc(db, 'users', effectiveUid), {
@@ -1554,7 +1556,7 @@ async function loadDashboardMobile(mUser) {
       document.getElementById('statBest').textContent = marksArr2.length ? Math.max(...marksArr2).toFixed(1) : '—';
       const days = new Set(attempts.map(a => a.timestamp?.toDate ? a.timestamp.toDate().toDateString() : null).filter(Boolean));
       document.getElementById('statStreak').textContent = days.size;
-      document.getElementById('wSub').textContent = `${attempts.length} test${attempts.length>1?'s':''} attempted · ${totalCorrect} correct${marksArr2.length?` · Avg ${avgM2}/200 marks`:''} 💪`;
+      document.getElementById('wSub').textContent = `${attempts.length} test${attempts.length>1?'s':''} attempted · ${totalCorrect} correct${marksArr2.length?` · Avg ${avgM2} marks`:''} 💪`;
     }
     // Split into the same tab buckets the desktop path uses, so all tabs work.
     attempts.forEach(window.tsscMeritNorm);   /* TSSC-MERIT390-V1 */
@@ -1946,12 +1948,24 @@ function meritMarks(a){
 const CATS = ['GEN','OBC','EWS','SC','ST'];
 
 /* Subject key normalisation — subjectStats keys come from SUBJECT_SHORT in the engines */
+/* TSSC-SUBJALL-V1 (2026-12-15): every exam's section names — SSC GD, MTS, Railway, Station Master, UP Police Constable and SI */
 const SUBJ_KEY = { 'quant':'Q','maths':'Q','mathematical abilities':'Q','quantitative aptitude':'Q',
+  'mathematics':'Q','elementary mathematics':'Q','numerical and mathematical ability':'Q','numerical & mathematical ability':'Q',
+  'general intelligence and reasoning':'R','reasoning ability and problem solving':'R','reasoning ability & problem solving':'R','mental aptitude, iq & reasoning':'R','mental aptitude, iq and reasoning':'R',
+  'english language and comprehension':'E','english comprehension':'E',
+  'general knowledge & general awareness':'G','general knowledge and general awareness':'G','general knowledge':'G',
+  'hindi':'H','general hindi':'H','hindi language':'H',
+  'law & gk':'L','law and gk':'L','law':'L','basic law, constitution & general knowledge':'L','basic law, constitution and general knowledge':'L',
+  'numerical':'N','numerical ability':'N','numerical & mental ability':'N','numerical and mental ability':'N',
+  'data analysis and interpretation':'D','data analysis & interpretation':'D','data interpretation':'D','di':'D',
+  'logical reasoning':'O','logical capability':'O','logical':'O','reading comprehension':'O',
+  'mental reasoning':'M','mental':'M',
   'reasoning':'R','general intelligence & reasoning':'R',
   'english':'E','english language':'E','english language & comprehension':'E',
   'gen. awareness':'G','general awareness':'G','ga':'G','gk':'G',
   'computer':'C','computer knowledge':'C','statistics':'S' };
-const SUBJ_NAME = { Q:'Quant', R:'Reasoning', E:'English', G:'Gen. Awareness', C:'Computer', S:'Statistics' };
+const SUBJ_NAME = { Q:'Quant', R:'Reasoning', E:'English', G:'Gen. Awareness', C:'Computer', S:'Statistics', H:'Hindi', L:'Law & GK', N:'Numerical', D:'Data Interpretation', O:'Logical Capability', M:'Mental Reasoning' };
+const SUBJ_ORD = 'QREGCSHLNDOM';
 const skey = k => SUBJ_KEY[String(k||'').trim().toLowerCase()] || null;
 
 /* Chapter name normalisation — merges spelling variants into one row */
@@ -1985,6 +1999,8 @@ function _tsscPN(a){
   const e = String((a&&a.exam)||'');
   if (/^rrb-(ntpc|ntpc-ug|sm|group-d)$/.test(e)) return {pos:1, neg:1/3};
   if (e==='up-police-si') return {pos:2.5, neg:0};   /* TSSC-UPSI-PYQ-V1 */
+  if (e==='up-police-constable') return {pos:2, neg:(parseInt(a.year,10)>=2026)?0:0.5};   /* the June 2026 exam had no negative marking */
+  if (isPaper23(a)) return {pos:2, neg:0.5};   /* SSC CGL Tier II Paper II (Statistics) and Paper III (Finance): 100 Qs, 200 marks */
   if (e==='ssc-mts') return {pos:3, neg:1};
   if (e==='ssc-gd') return {pos:2, neg:0.25};
   if (isTier2(a)) return {pos:3, neg:1};
@@ -1998,7 +2014,9 @@ const lbKey = a => { if(isChapter(a)) return a.lbKey||cwLbKey(a);
   if(a.testKind==='pyq-subject') return '';
   if(a.testKind==='mock-subject' && a.subjectKey){ const b=a.baseMockId||String(a.mockId||'').replace(/__[a-z]+$/i,''); return b ? String(b).replace(/^(.*?[^_\-])[_\-](hi|en|hindi|english)$/i,'$1')+'__'+a.subjectKey : ''; }   /* TSSC-SUBJECT-MOCK-V1 */
   const id=a.paperId||a.mockId||''; return id ? String(id).replace(/^(.*?[^_\-])[_\-](hi|en|hindi|english)$/i,'$1') : ''; };
-const examTier = a => (a.exam||'ssc-cgl')+'|'+(isTier2(a)?'tier2':'tier1');
+const isPaper23 = a => /(^|_)paper[23](_|$)/i.test(String(a.mockId||'')+'_'+String(a.paperId||'')) || /^paper[23]$/i.test(String(a.tier||''));
+const paperNo = a => { const m=(String(a.mockId||'')+'_'+String(a.paperId||'')+'_'+String(a.tier||'')).match(/paper([23])/i); return m?m[1]:''; };
+const examTier = a => (a.exam||'ssc-cgl')+'|'+(isPaper23(a)?'paper'+paperNo(a):isTier2(a)?'tier2':'tier1');   /* Paper II / III are their own group: no Tier II cut-off, their own trend */
 /* TSSC-DASHNAV-V2: the full name of the test as the student saw it (date/shift or mock number kept) */
 function fullTestName(a){
   const n=String(a.examName||'').replace(/\s+/g,' ').trim() || ((a.exam||'Test')+(a.year?' '+a.year:''));
@@ -2006,7 +2024,7 @@ function fullTestName(a){
   const subj=(a.testKind==='pyq-subject'||a.testKind==='mock-subject')&&a.subjectKey ? (SUBJ_NAME[skey(a.subjectKey)]||String(a.subjectKey)) : '';
   const id=String(a.paperId||''); const low=id.toLowerCase(); const bits=[]; let head=n;
   if(id && !isMock(a)){   // PYQ: the saved name is only "SSC CGL 2025" — tier, date and shift are in the paper id
-    const t=low.match(/tier[-_]?(\d)/); if(t && !/tier/i.test(n)) head+=' Tier '+(t[1]==='2'?'II':'I');
+    const t=low.match(/tier[-_]?(\d)/); if(t && !/tier/i.test(n) && (t[1]==='2'||TIERED[a.exam])) head+=' Tier '+(t[1]==='2'?'II':'I');   /* only SSC CGL and CHSL have tiers */
     const dm=id.match(/(20\d{2})[-_](\d{2})[-_](\d{2})/);
     if(dm){ const mo=parseInt(dm[2],10), d=parseInt(dm[3],10); const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; if(mo>=1&&mo<=12&&d>=1&&d<=31) bits.push(d+' '+M[mo-1]+' '+dm[1]); }
     const sh=low.match(/shift[-_]?(\d)/); if(sh) bits.push('Shift '+sh[1]);
@@ -2035,7 +2053,7 @@ function cur(){ if(PAGE==='analysis'){ const a=ATT.find(x=>x.id===SEL_ID); if(a)
 const EXAM_LABEL = { 'ssc-cgl':'SSC CGL', 'ssc-chsl':'SSC CHSL', 'ssc-mts':'SSC MTS', 'ssc-gd':'SSC GD Constable', 'ssc-cpo':'SSC CPO', 'ssc-jht':'SSC JHT', 'ssc-je':'SSC JE',
   'ssc':'SSC (chapter-wise PYQ)', 'rrb-ntpc':'RRB NTPC', 'rrb-ntpc-ug':'RRB NTPC UG', 'rrb-sm':'RRB Station Master', 'rrb-group-d':'RRB Group D', 'up-police-constable':'UP Police Constable', 'up-police-si':'UP Police SI' };
 const TIERED = { 'ssc-cgl':1, 'ssc-chsl':1 };
-function examLabel(ex, tier){ const n=EXAM_LABEL[ex] || String(ex||'Exam').toUpperCase().replace(/-/g,' '); return n+((TIERED[ex]||tier==='tier2')?(tier==='tier2'?' Tier II':' Tier I'):''); }
+function examLabel(ex, tier){ const n=EXAM_LABEL[ex] || String(ex||'Exam').toUpperCase().replace(/-/g,' '); return n+(/^paper[23]$/.test(tier)?(' Tier II Paper '+(tier==='paper2'?'II':'III')):(TIERED[ex]||tier==='tier2')?(tier==='tier2'?' Tier II':' Tier I'):''); }
 function scopeOf(a){ return PAGE==='dashboard' ? 'exam|'+examTier(a) : kindOf(a); }
 function kindOf(a){
   if(isChapter(a)) return 'ch|'+(a.chapterId||a.chapter||'');
@@ -2245,7 +2263,9 @@ function lostBreakdown(a){
   Object.values(tags).forEach(t=>{ if(cnt[t]!==undefined) cnt[t]++; });
   const tagged=Object.values(cnt).reduce((x,y)=>x+y,0);
   const recover = tagged ? (cnt.calc+cnt.silly)*(pos+neg)+cnt.fact*pos : Math.round(w*0.4)*(pos+neg);
-  return { wrongMiss:w*pos, penalty:w*neg, skipped:k*pos, cnt, tagged, recover, acc: (c+w)?c/(c+w):0, attempted:c+w, total:parseInt(a.total)||100, w,k,c,pos,neg };
+  /* marks actually cut, from the saved score (SSC MTS cuts only in Session II); the flat rate is the fallback */
+  let pen=w*neg; if(!a.meritV && a.marks!==undefined && a.marks!==null && a.marks!==''){ const p=c*pos-(parseFloat(a.marks)||0); if(p>=-0.01 && p<=w*Math.max(neg,1)+0.01) pen=Math.max(0,Math.round(p*100)/100); }
+  return { wrongMiss:w*pos, penalty:pen, skipped:k*pos, cnt, tagged, recover, acc: (c+w)?c/(c+w):0, attempted:c+w, total:parseInt(a.total)||100, w,k,c,pos,neg };
 }
 
 /* ───────── render everything ───────── */
@@ -2279,7 +2299,7 @@ function renderAll(){
    Overview tiles, subject breakdown table, time table, difficulty table and the
    question grid. All of them are computed from the attempt that is already loaded
    (a.subjectStats / a.answers) — no extra Firestore reads. */
-const SUBJ_COL = { Q:'#FF6B00', R:'#0EA5E9', E:'#00A86B', G:'#7C3AED', C:'#64748B', S:'#0D9488' };
+const SUBJ_COL = { Q:'#FF6B00', R:'#0EA5E9', E:'#00A86B', G:'#7C3AED', C:'#64748B', S:'#0D9488', H:'#E11D48', L:'#B45309', N:'#FF6B00', D:'#0D9488', O:'#6366F1', M:'#0EA5E9' };
 function navDur(v){ v=Math.round(Number(v)||0); if(v<=0) return '0s'; if(v<60) return v+'s'; const m=Math.floor(v/60), r=v%60; return m+'m'+(r?' '+r+'s':''); }
 function subjRows(a){
   const m={}; const ss=(a.subjectStats&&typeof a.subjectStats==='object')?a.subjectStats:{}; const ans=answersOf(a);
@@ -2287,7 +2307,7 @@ function subjRows(a){
   if(!Object.keys(m).length) ans.forEach(x=>{ const s=skey(x.s); if(!s) return; if(!m[s]) m[s]={c:0,w:0,k:0,t:0}; m[s][x.r==='c'?'c':x.r==='w'?'w':'k']++; });
   ans.forEach(x=>{ const s=skey(x.s); if(s&&m[s]) m[s].t+=Number(x.t)||0; });
   const sm=subjMarks(a); const {pos,neg}=posneg(a);
-  return 'QREGCS'.split('').filter(s=>m[s]&&(m[s].c+m[s].w+m[s].k)>0).map(s=>{ const x=m[s]; const n=x.c+x.w+x.k; return {s,name:SUBJ_NAME[s]+(s==='C'&&a.meritV?' (qualifying)':''),col:SUBJ_COL[s],n,c:x.c,w:x.w,k:x.k,t:x.t,marks:sm[s]!==undefined?sm[s]:(x.c*pos-x.w*neg),max:n*pos}; });
+  return SUBJ_ORD.split('').filter(s=>m[s]&&(m[s].c+m[s].w+m[s].k)>0).map(s=>{ const x=m[s]; const n=x.c+x.w+x.k; return {s,name:SUBJ_NAME[s]+(s==='C'&&a.meritV?' (qualifying)':''),col:SUBJ_COL[s],n,c:x.c,w:x.w,k:x.k,t:x.t,marks:sm[s]!==undefined?sm[s]:(x.c*pos-x.w*neg),max:n*pos}; });
 }
 function paintHeroSubj(a){
   const el=$('bsSubj'); if(!el) return; const rows=subjRows(a);
@@ -2334,7 +2354,7 @@ function renderTrend(all){
 function renderSubjAll(full){
   const el=$('cSubjAll'); if(!el) return;
   const m={}; full.forEach(a=>{ const ss=a.subjectStats||{}; for(const k in ss){ const s=skey(k); if(!s) continue; const st=ss[k]||{}; if(!m[s]) m[s]={c:0,w:0,k:0}; m[s].c+=parseInt(st.correct)||0; m[s].w+=parseInt(st.wrong)||0; m[s].k+=parseInt(st.skip)||0; } });
-  const rows='QREGCS'.split('').filter(s=>m[s]&&(m[s].c+m[s].w+m[s].k)>0);
+  const rows=SUBJ_ORD.split('').filter(s=>m[s]&&(m[s].c+m[s].w+m[s].k)>0);
   if(rows.length<2){ el.style.display='none'; return; }   // chapter / single-subject groups: nothing to compare
   el.style.display='';
   let h='<h4>Subject-wise accuracy <em>all '+full.length+' test'+(full.length>1?'s':'')+' in this exam</em></h4><div class="qt-wrap last"><table class="qtable qt5"><thead><tr><th>Subject</th><th><span class="th-l">Questions seen</span><span class="th-s">Seen</span></th><th>Correct</th><th>Wrong</th><th><span class="th-l">Not attempted</span><span class="th-s">Skipped</span></th></tr></thead><tbody>';
@@ -2351,7 +2371,7 @@ function renderTiles(a){
   h+=tile('#0EA5E9','Qs attempted', L.attempted, '/'+L.total);
   h+=tile('#7C3AED','Accuracy', L.attempted?(Math.round(L.acc*1000)/10)+'%':'—', '');
   h+=tile('#00A86B','Positive score', n1(L.c*L.pos), '/'+mx);
-  h+=tile('#DC2626','Negative marks', n1(L.w*L.neg), L.w?(' from '+L.w+' wrong'):'');
+  h+=tile('#DC2626','Negative marks', n1(L.penalty), L.w?(' from '+L.w+' wrong'):'');
   h+=tile('#F59E0B','Time taken', secs>0?navDur(secs):'—', '');
   el.innerHTML=h+'</div>';
 }
@@ -2405,7 +2425,7 @@ function renderGrid(a){
   el.style.display='';
   const groups=[]; const idx={};
   ans.forEach(x=>{ const s=skey(x.s); const nm=s?SUBJ_NAME[s]:(String(x.s||'').trim()||'Questions'); if(idx[nm]===undefined){ idx[nm]=groups.length; groups.push({nm,col:s?SUBJ_COL[s]:'#1A202C',q:[]}); } groups[idx[nm]].q.push(x); });
-  let h='<h4>All questions <em>'+esc(testName(a))+'</em></h4><div class="lg" style="margin-top:0"><span><b class="good">✓</b> Correct</span><span><b class="bad">✗</b> Wrong</span><span><b class="muted">–</b> Not attempted</span></div>';
+  let h='<h4>All questions <em>'+esc(testName(a))+'</em></h4><div class="lg" style="margin-top:0"><span><b class="good">✓</b> Correct</span><span><b class="bad">✗</b> Wrong</span><span><b style="color:#B45309;background:#FEF9C3;border-radius:4px;padding:0 .3rem;">–</b> Not attempted</span></div>';
   groups.forEach(g=>{ const c=g.q.filter(x=>x.r==='c').length;
     h+='<div class="qg-sub" style="--c:'+g.col+'">'+esc(g.nm)+' <span class="muted">· '+c+' / '+g.q.length+' correct</span></div><div class="qg">'+g.q.map(x=>{ const r=x.r==='c'?'c':x.r==='w'?'w':'k'; return '<div class="qchip '+r+'" title="Q'+x.q+(Number(x.t)>0?' · '+navDur(x.t):'')+'">'+x.q+'<u>'+(r==='c'?'✓':r==='w'?'✗':'–')+'</u></div>'; }).join('')+'</div>'; });
   el.innerHTML=h;
@@ -2738,7 +2758,7 @@ function renderPerf(full){
       if(tag){ if(tag[0]==='Easy')e++; else if(tag[0]==='Hard')hd++; else m++; }
       const txt=sample?'Sample question text — appears here for your real tests':((qt[x.q]&&qt[x.q].t)||('Question '+x.q+(x.s?' · '+(SUBJ_NAME[skey(x.s)]||x.s):'')));
       const corr=x.c||(qt[x.q]&&qt[x.q].c)||'—';
-      t+='<tr class="'+(x.r==='c'?'pr-c':x.r==='w'?'pr-w':'pr-k')+'"><td data-l="Q">'+x.q+'</td><td data-l="Question" class="pq" style="max-width:420px;">'+esc(txt)+'</td><td data-l="Correct" class="good"><b>'+esc(corr)+'</b></td><td data-l="You" class="'+(x.r==='c'?'good':x.r==='w'?'bad':'muted')+'"><b>'+(x.r==='k'?'Skipped':esc(x.a))+'</b></td><td data-l="Your time" class="tq'+(x.t>0?'':' muted')+'">'+(x.t>0?fmtSec(x.t):'—')+'</td><td data-l="Avg time">'+avgTimeCell(Number(x.t)||0,avgT,tnT,x.r,estT)+'</td><td data-l="% got it right">'+(pc==null?'<span class="muted">—</span>':(est&&!sample?'~':'')+pc+'%')+'</td><td data-l="Level">'+(tag?'<span class="'+tag[1]+'">'+tag[0]+'</span>':'<span class="muted">—</span>')+'</td></tr>'; });
+      t+='<tr class="'+(x.r==='c'?'pr-c':x.r==='w'?'pr-w':'pr-k')+'"><td data-l="Q">'+x.q+'</td><td data-l="Question" class="pq" style="max-width:420px;">'+esc(txt)+'</td><td data-l="Correct" class="good"><b>'+esc(corr)+'</b></td><td data-l="You" class="'+(x.r==='c'?'good':x.r==='w'?'bad':'skp')+'"><b>'+(x.r==='k'?'Skipped':esc(x.a))+'</b></td><td data-l="Your time" class="tq'+(x.t>0?'':' muted')+'">'+(x.t>0?fmtSec(x.t):'—')+'</td><td data-l="Avg time">'+avgTimeCell(Number(x.t)||0,avgT,tnT,x.r,estT)+'</td><td data-l="% got it right">'+(pc==null?'<span class="muted">—</span>':(est&&!sample?'~':'')+pc+'%')+'</td><td data-l="Level">'+(tag?'<span class="'+tag[1]+'">'+tag[0]+'</span>':'<span class="muted">—</span>')+'</td></tr>'; });
     t+='</tbody></table></div>';
     const wrongEasy=noStats?ans.filter(x=>x.r!=='c'&&x.d==='easy').length:ans.filter(x=>x.r!=='c'&&(est?estimate(x)>=70:(()=>{const st=(qs.q||{})['q'+x.q];return st&&Number(st.c)/n>=0.7;})())).length;
     t+='<div class="pnote">'+(noStats?'Candidate-wide statistics are not collected for this test type; Level is the question\'s own difficulty tag. ':est?'"% got it right" is an estimate (~) until more candidates have taken this test. ':'Based on '+n+' candidates who took this test. ')+(e+m+hd?'Easy '+e+' · Moderate '+m+' · Hard '+hd+'. ':'')+(wrongEasy?'<b>'+wrongEasy+' easy question'+(wrongEasy>1?'s':'')+'</b> '+(noStats?'you missed':'(70%+ got them right) you missed')+' — the cheapest marks to recover.':'')+'</div>';

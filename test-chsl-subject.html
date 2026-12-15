@@ -1519,6 +1519,7 @@ const SUBJ_PAGE_T2={quant:'ssc-chsl-tier-2-quant-previous-year-questions.html',r
     const mp=document.getElementById('instrMkP'), mn=document.getElementById('instrMkN');
     if(mp) mp.textContent=String(MARK_POS); if(mn) mn.textContent=String(MARK_NEG);
     const sn=document.getElementById('statNegLbl'); if(sn) sn.textContent='−'+MARK_NEG+' each';
+    const sp=document.querySelector('#statCorrect + .stat-lbl span'); if(sp) sp.textContent='+'+MARK_POS+' each';
     const sj=document.getElementById('instrSubjName'); if(sj&&SUBJ) sj.textContent=SUBJ.label;
   }catch(e){}
 })();

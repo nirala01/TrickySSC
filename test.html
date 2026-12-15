@@ -1527,6 +1527,27 @@ window.__tsscResumeAdapter={
 };
 
 const SECTION_DUR=15*60; // 15 minutes per section
+/* TSSC-MTS-PYQ-V1 (2026-12-15) — SSC MTS previous year papers follow the MTS pattern: +3 a question, no negative
+   in Session I (Q1-40, Maths and Reasoning), −1 in Session II (Q41-90, GA and English), 270 marks, two sessions of
+   45 minutes. Before this they ran on the CGL rules (+2 / −0.5, four 15-minute sections). */
+const IS_MTS=(function(){ try{ const p=new URLSearchParams(location.search); return /^ssc-mts$/i.test(p.get('exam')||'')||/^ssc-mts_/i.test(p.get('paperId')||''); }catch(e){ return false; } })();
+const MK_POS=IS_MTS?3:2;
+const MTS_SESSION_DUR=45*60;
+if(IS_MTS){ try{
+  document.querySelectorAll('.instr-mark-row.correct .instr-mark-val').forEach(el=>{ el.innerHTML='+3.00'; });
+  document.querySelectorAll('.instr-mark-row.wrong .instr-mark-val').forEach(el=>{ el.innerHTML='&minus;1 / 0'; });
+  document.querySelectorAll('.instr-mark-row.wrong .instr-mark-desc').forEach(el=>{ el.innerHTML='&minus;1 in Session II (GA, English) &middot; no negative marking in Session I (Maths, Reasoning)'; });
+  document.querySelectorAll('.instr-marking-note').forEach(el=>{ el.innerHTML='Total marks = (Correct &times; 3) &minus; (Session II wrong &times; 1) &nbsp;&bull;&nbsp; Maximum marks: <strong id="instrMaxMarks">270</strong>'; });
+  const c=document.querySelector('#statCorrect + .stat-lbl span'); if(c) c.textContent='+3 each';
+  const w=document.querySelector('#statWrong + .stat-lbl span'); if(w) w.textContent='−1 in Session II';
+  document.querySelectorAll('.instr-list li').forEach(li=>{
+    if(/4 sections/.test(li.textContent)) li.innerHTML='This paper has <strong>4 sections in 2 sessions</strong>, as in the real SSC MTS exam: <strong>Session I</strong> &mdash; Numerical &amp; Mathematical Ability and Reasoning Ability &amp; Problem Solving; <strong>Session II</strong> &mdash; General Awareness and English Language &amp; Comprehension.';
+    else if(/15-minute/.test(li.textContent)) li.innerHTML='This test runs in <strong>two sessions of 45 minutes each</strong>, as in the real SSC MTS exam. The timer at the top shows the time left in the open session.';
+    else if(/When a section/.test(li.textContent)) li.innerHTML='When Session I&rsquo;s timer reaches zero it is submitted automatically and Session II opens. When Session II ends, the test is submitted.';
+    else if(/Submit Section/.test(li.textContent)) li.innerHTML='You can submit Session I early with the <strong>Submit Section</strong> button. Once it is submitted you <strong>cannot return to it</strong>, and its remaining time is lost. In Session II the button becomes <strong>Submit Test</strong>.';
+    else if(/currently active section/.test(li.textContent)) li.innerHTML='You may move freely between the questions of the open session; the other session stays locked.';
+  });
+}catch(e){} }
 let curTS=0, tsRemaining=[], tsSubmitted=[];
 const SUBJECT_SHORT={
   'General Intelligence & Reasoning':'Reasoning',
@@ -2083,7 +2104,7 @@ async function loadTest(){
     if(_instrTitle) _instrTitle.textContent=document.getElementById('examTitle').textContent;
     if(_instrUser) _instrUser.textContent=currentUser?.displayName||'Student';
     const _instrMax=document.getElementById('instrMaxMarks');
-    if(_instrMax) _instrMax.textContent=questions.length*2;
+    { const _im=document.getElementById('instrMaxMarks'); if(_im) _im.textContent=questions.length*MK_POS; }
     if(REVIEW_ID){ await tsscEnterReview(); return; }   /* TSSC-REVIEW-V1 */
     document.getElementById('loader').style.display='none';
     document.getElementById('instrScreen').style.display='flex';
@@ -2600,8 +2621,13 @@ function buildSections(){
   });
   if(sections.length===0&&questions.length>0)
     sections=[{name:'',label:'All Questions',from:0,to:questions.length-1}];
+  /* TSSC-MTS-PYQ-V1 — SSC MTS: two sessions (Q1-40, Q41-90) of 45 minutes instead of four 15-minute sections */
+  if(IS_MTS&&questions.length>40){
+    let sp=questions.findIndex((q,i)=>(parseInt(q.qNum,10)||(i+1))>40); if(sp<1) sp=40;
+    sections=[{name:'Session I',label:'Session I · Maths & Reasoning',from:0,to:sp-1},{name:'Session II',label:'Session II · GA & English',from:sp,to:questions.length-1}];
+  }
   // Sectional timing: each subject section gets its own 15-min timer
-  tsRemaining=sections.map(()=>SECTION_DUR);
+  tsRemaining=sections.map(()=>IS_MTS?MTS_SESSION_DUR:SECTION_DUR);
   tsSubmitted=sections.map(()=>false);
   curTS=0;
 }
@@ -2914,17 +2940,20 @@ window.submitTest=async()=>{
   _qtTick();const _ansLog=[];  // TSSC-ANSWERS-V1
   questions.forEach((q,i)=>{
     const a=answers[i];
-    const subj=(SUBJECT_SHORT[(q.subject||q.section||'').trim()]||(q.subject||q.section||'General').trim()||'General');
+    const subj=IS_MTS?(canonSubject(q.subject||q.section||'')||'General'):(SUBJECT_SHORT[(q.subject||q.section||'').trim()]||(q.subject||q.section||'General').trim()||'General');
     if(!subjectStats[subj])subjectStats[subj]={correct:0,wrong:0,skip:0};
     if(!a){skip++;subjectStats[subj].skip++;}
     else if(a===q.correct){correct++;subjectStats[subj].correct++;}
     else{wrong++;subjectStats[subj].wrong++;}
     _ansLog.push({q:(parseInt(q.qNum,10)||(i+1)),s:subj,ch:String(q.chapter||q.concept||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;|&amp;/g,m=>m==='&amp;'?'&':' ').replace(/\s+/g,' ').trim().slice(0,40),   /* chapter, else the solution's concept tag (HTML stripped) */d:String(q.difficulty||'').trim().toLowerCase(),a:a||'',c:String(q.correct||''),r:(!a?'k':(a===q.correct?'c':'w')),t:Math.round((_qtime[i]||0)/1000)});
   });
-  const marks=(correct*2-wrong*0.5).toFixed(1);
-  const _subjMarks={};Object.keys(subjectStats).forEach(k=>{const _s=subjectStats[k];_subjMarks[k]=+(_s.correct*2-_s.wrong*0.5).toFixed(1);});
+  let _mk=correct*2-wrong*0.5; const _mtsSub={};
+  if(IS_MTS){ _mk=0; questions.forEach((q,i)=>{ const a=answers[i]; if(!a) return; const s=canonSubject(q.subject||q.section||'')||'General';
+    const v=(a===q.correct)?3:-(((parseInt(q.qNum,10)||(i+1))>40)?1:0); _mk+=v; _mtsSub[s]=(_mtsSub[s]||0)+v; }); }   /* TSSC-MTS-PYQ-V1 */
+  const marks=_mk.toFixed(1);
+  const _subjMarks={};Object.keys(subjectStats).forEach(k=>{const _s=subjectStats[k];_subjMarks[k]=IS_MTS?+((_mtsSub[k]||0)).toFixed(1):+(_s.correct*2-_s.wrong*0.5).toFixed(1);});
   const _timeUsed=Math.round(Object.values(_qtime).reduce((x,y)=>x+y,0)/1000);  // TSSC-ANSWERS-V1
-  const maxMarks = questions.length * 2;
+  const maxMarks = questions.length * MK_POS;
   const pct = parseFloat(((parseFloat(marks)/maxMarks)*100).toFixed(1));
   document.getElementById('testScreen').style.display='none';
   document.getElementById('resultScreen').style.display='block';

@@ -2993,7 +2993,7 @@ window.submitTest=async()=>{
   document.getElementById('testScreen').style.display='none';
   document.getElementById('resultScreen').style.display='block';
   try{ const _pb=document.getElementById('cwMockOffer'); if(_pb) _pb.innerHTML=''; if(window.tsscResultPass) window.tsscResultPass({isMock:!!mockId,exam:exam,readEnt:tsscReadEntitlement}); }catch(e){ console.warn('[plans]',e); }   /* TSSC-RESULTPASS-V1: plans moved from under the result to a once-a-day popup */
-  document.getElementById('resultExamName').textContent=mockMeta?.title||((exam||'').toUpperCase().replace('-',' ')+(year?' '+year:'')+(SUBJ?' · '+SUBJ.label:''));
+  document.getElementById('resultExamName').textContent=mockMeta?.title||((({'rrb-ntpc':'RRB NTPC','rrb-ntpc-ug':'RRB NTPC UG','rrb-sm':'RRB Section Controller','up-police-constable':'UP Police Constable'})[exam]||(exam||'').toUpperCase().replace(/-/g,' '))+(year?' '+year:'')+(SUBJ?' · '+SUBJ.label:''));
   // maxMarks already declared above
   document.getElementById('scorePct').textContent = marks;
   document.getElementById('scoreSubLabel').textContent = 'out of ' + maxMarks + ' marks';

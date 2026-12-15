@@ -18,8 +18,7 @@
   /* palette on the LEFT */
   +'body.edq #testScreen .sidebar{order:-1;border-left:0;border-right:1px solid #E2E8F0;}'
   +'body.edq #sidebarDrawer{right:auto;left:0;box-shadow:8px 0 32px rgba(0,0,0,.18);}'
-  /* no pause in the real exam */
-  +'body.edq #testScreen .pause-btn{display:none!important;}'
+  /* TSSC-EDQ-PAUSE-V1 (2026-12-15): the Pause button stays on this screen too (students asked for it: an interruption should not force a restart) */
   /* palette colours of the SSC legend */
   +'body.edq .dot.answered{background:#16A34A;border-color:#16A34A;color:#fff;}'
   +'body.edq .dot.skipped{background:#EF4444;border-color:#DC2626;color:#fff;}'
@@ -130,7 +129,7 @@
     var box=el('div'); box.id='edqPick';
     box.innerHTML='<div class="t">🖥️ Choose your exam screen</div>'
       +'<label data-v="edq"><input type="radio" name="edqui" value="edq"><span><b>New SSC exam screen (Eduquity)</b>'
-      +'<small>Same as the real SSC exam: question palette on the left, Save &amp; Next and Mark for Review above the options, Zoom, answered count at the top, select by tapping the circle, no Pause.</small></span></label>'
+      +'<small>Same as the real SSC exam: question palette on the left, Save &amp; Next and Mark for Review above the options, Zoom, answered count at the top, select by tapping the circle. Pause is available.</small></span></label>'
       +'<label data-v="classic"><input type="radio" name="edqui" value="classic"><span><b>Classic TrickySSC screen</b>'
       +'<small>The usual TrickySSC layout with Pause and tap-anywhere options.</small></span></label>';
     foot.parentNode.insertBefore(box,foot);
