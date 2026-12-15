@@ -1,0 +1,93 @@
+name: Telegram daily notes
+
+# TSSC-TGNOTES-V1
+# 6:00 PM IST   1) put today's chapter live on the website (notes page EN + HI, study-notes hub, sitemap)
+#               2) post the English + Hindi "Tricky Notes" PDFs to Telegram with a short caption
+# 8:30 AM IST   3 quiz polls on yesterday's chapter
+#
+# What goes out on which day is in telegram-notes/schedule.json; PDFs are in telegram-notes/pdf/,
+# chapter content in telegram-notes/src/chapters/. A day with no chapter posts nothing.
+# The website step also catches up any earlier scheduled day that was missed.
+# Uses the same repo secrets as "Telegram post": TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.
+
+on:
+  schedule:
+    - cron: '30 12 * * *'   # 6:00 PM IST — website pages + notes PDFs
+    - cron: '0 3 * * *'     # 8:30 AM IST — quiz on yesterday's chapter
+  workflow_dispatch:
+    inputs:
+      what:
+        description: 'What to run'
+        type: choice
+        options:
+          - notes
+          - quiz
+          - pages-only
+        default: notes
+      slug:
+        description: 'Chapter slug instead of the scheduled one (blank = scheduled)'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Dry run: show it in the log, post and commit nothing'
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: telegram-notes
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Decide what to run
+        id: mode
+        env:
+          TG_MODE: ${{ github.event.inputs.what }}
+          TG_CRON: ${{ github.event.schedule }}
+        run: |
+          mode="$TG_MODE"
+          if [ -z "$mode" ]; then
+            case "$TG_CRON" in
+              '0 3 * * *') mode=quiz ;;
+              *)           mode=notes ;;
+            esac
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "Running: $mode"
+
+      - name: Put notes pages live on the website
+        if: steps.mode.outputs.mode != 'quiz'
+        env:
+          TG_SLUG: ${{ github.event.inputs.slug }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          python3 telegram-notes/publish.py
+          if [ -z "$(git status --porcelain)" ]; then echo "Website already up to date"; exit 0; fi
+          git status --short
+          if [ "$DRY_RUN" = "true" ]; then echo "[dry run] not committing"; exit 0; fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Tricky Notes: website pages for $(TZ=Asia/Kolkata date +%F)"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          echo "Push failed"; exit 1
+
+      - name: Post to Telegram
+        if: steps.mode.outputs.mode != 'pages-only'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TG_SLUG: ${{ github.event.inputs.slug }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: python3 telegram-notes/post.py "${{ steps.mode.outputs.mode }}"
