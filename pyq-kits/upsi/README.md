@@ -29,7 +29,7 @@ Same pattern as 2026: 160 questions, 4 x 40, 2.5 marks each, 400 marks, 2 hours.
 | 2021/s7 | 20 Nov S2 | up-police-si-2021-20-nov-shift-2 | DONE (159/160) |
 | 2021/s8 | 23 Nov S2 | up-police-si-2021-23-nov-shift-2 | DONE (147/160) |
 | 2021/s9 | 01 Dec S1 | up-police-si-2021-01-dec-shift-1 | DONE (160/160) |
-| 2021/s10 | 02 Dec S1 | up-police-si-2021-02-dec-shift-1 | draft.json + figures ready, keys and solutions to do |
+| 2021/s10 | 02 Dec S1 | up-police-si-2021-02-dec-shift-1 | DONE (160/160) |
 
 On Testbook's public pages but not received: 12 Nov S1, 21 Nov S3, 22 Nov S1, 22 Nov S2, 24 Nov S3, 25 Nov S3, 27 Nov S2, 28 Nov S2, 28 Nov S3, 29 Nov S2, 1 Dec S2, 2 Dec S2, 2 Dec S3. (14 Nov S2 and 16 Nov S2 were received but are not named on those pages.)
 
@@ -51,8 +51,9 @@ In argument / conclusion / syllogism / passage questions the paper gives a lette
 - 2021/s7: none differ from the board's key. Q29 is left out (missing.txt): the letters in the question are lost in the draft (board key C = 2; PDF needed). Weaker: Q21 (A; C प्रस्ताव also has प्र), Q47 (915 is the board's figure), Q68 (board: Beijing; the SCO was formed in Shanghai, which is not an option), Q135 (C, pattern 11-12-13)
 - 2021/s8: none differ from the board's key. 13 figure questions are left out (missing.txt: Q82 86 92 100 101 109 113 127 139 148 150 152 153): the figures are blank in 2021/s8/pages too, so another copy of the paper is needed; board keys D C C A C A B D C C C A B. Weaker: Q35, Q46 (board's view, joint patta); Q108 wording corrected (Rs.225936 is the price after both discounts, not before)
 - 2021/s9: none differ from the board's key. English and Hindi lines cut off in the PDF at Q41 46 52 67 71 73 74 80 83 88 92 102 104 108 110 111 114 123 125 126 128 131 149 153 154 156 157 and the passage of Q38-40 were completed. Weaker: Q9, Q57 (older app behaviour), Q137 (19.3% = six notified minorities)
+- 2021/s10: none differ from the board's key. Weaker: Q17 (D; ने also comes in संदिग्ध भूत), Q37 (दृक / दृग), Q62 (board: only Krishna Iyer). Passage of Q24-26: cut words completed
 
 ## Next
-2021: finish s10 to s10 (one notes file each), then the 13 shifts not received, then 2017.
+2021: s1 to s10 are done; next the 13 shifts not received, then 2017.
 All 4 shifts of 2026 are done. Website test pages, PYQ pages, builder and dashboard links pushed 14 Dec 2026; still to do after the CSV upload: SI hub, home page card, pyq counts, sitemap.xml, app catalog. The scans are not kept in the repo: ask for the PDFs in the new chat.
 Hindi solution notes: a `C` line before the `A` note is context, after it is option (C) (fixed in build_shift.py with 2026/s3; checks.py tests it).
