@@ -14,7 +14,7 @@ Commands (from this folder): `python3 2026/sN/cut.py <page PNG folder>`, `python
 
 Format: `src_*.txt` holds questions + key + `META: section;chapterId;difficulty;concept`; `sol_*.txt` holds both languages on one line (`English ¦ Hindi`), see the header of kit/build_shift.py. `missing.txt` in a shift folder lists absent question numbers.
 tools/tables.py redraws tables and Venn diagrams (scans carry a candidate's pencil marks), tools/cutlib.py cuts figures, tools/sheet.py makes a contact sheet for checking.
-Keys are solved independently; ticks in the scans are a candidate's marks. New chapter IDs: law.* and apt.* at the end of kit/valid_chapters.txt (not yet in the site's chapter list).
+Keys are solved independently; ticks in the scans are a candidate's marks. New chapter IDs: law.* and apt.* at the end of kit/valid_chapters.txt (in the site's chapter lists since 14 Dec 2026, shown under one subject "Law & Police Aptitude").
 
 ## Doubtful keys
 - 2026/s1: Q1 (B "की बजाय" also questioned by some), Q25 (asks "वाच्य" but options are sentence types), Q37 (A vs B), Q94 (3 counting the first toll), Q117 (g)

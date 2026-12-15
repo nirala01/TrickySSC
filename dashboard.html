@@ -2033,6 +2033,7 @@ function _tsscPN(a){
   if (isTier2(a)) return {pos:3, neg:1};
   return {pos:2, neg:0.5};
 }
+window._tsscPN=_tsscPN;   /* the attempts table lives in another module script, so it needs the global (without it the page stopped with 'not defined' and showed no tests) */
 const tsOf = a => a.timestamp?.toDate ? a.timestamp.toDate().getTime() : (a.clientSubmittedAt ? new Date(a.clientSubmittedAt).getTime() : 0);
 /* TSSC-CWRANK-V1: chapter tests carry a board key cw_<chapterId stripped>_L<level>_T<test> (stored as lbKey from this update; derived for older attempts) */
 const cwLbKey = a => { const c=String(a.chapterId||a.chapter||'').replace(/[^a-zA-Z0-9]/g,''); return c ? 'cw_'+c+'_L'+(parseInt(a.level)||1)+'_T'+(parseInt(a.testNum)||1) : ''; };
