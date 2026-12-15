@@ -111,6 +111,22 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
     final ss = a['subjectStats'] is Map ? a['subjectStats'] as Map : const {};
     final sm = a['subjectMarks'] is Map ? a['subjectMarks'] as Map : const {};
 
+    // ---- TSSC-OPEN-V2: qualifying check (catalog "qual": every section and the whole paper, in percent)
+    final qualRows = <(String, double, double)>[]; // name, scored %, needed %
+    if ((exam.qualEach > 0 || exam.qualAll > 0) && isFullPaper(a) && ss.length > 1 && max > 0) {
+      if (exam.qualEach > 0) {
+        for (final e in ss.entries) {
+          if (e.value is! Map) continue;
+          final n = inum(e.value['correct']) + inum(e.value['wrong']) + inum(e.value['skip']);
+          if (n == 0 || pn.pos <= 0) continue;
+          final got = sm.containsKey(e.key) ? dnum(sm[e.key]) : inum(e.value['correct']) * pn.pos - inum(e.value['wrong']) * pn.neg;
+          qualRows.add(('${e.key}', got * 100 / (n * pn.pos), exam.qualEach));
+        }
+      }
+      if (exam.qualAll > 0) qualRows.add(('Whole paper', marks * 100 / max, exam.qualAll));
+    }
+    final qualOk = qualRows.every((r) => r.$2 >= r.$3);
+
     // ---- question selection
     final lim = _limit(exam);
     String subOf(Map q) => subjName[skey(s(q['s']))] ?? '';
@@ -282,6 +298,22 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
             label: const Text('Leaderboard', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
           ),
         ),
+
+      // ================================================= TSSC-OPEN-V2: qualifying check
+      if (qualRows.isNotEmpty)
+        PCard(title: 'Qualifying check', sub: qualOk ? 'You cleared every qualifying mark in this paper.' : 'You are below the qualifying mark in the parts marked in red.', children: [
+          for (final r in qualRows)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(children: [
+                Expanded(child: Text(r.$1, style: const TextStyle(fontWeight: FontWeight.w700))),
+                Text('${r.$2 < 0 ? 0 : r.$2.round()}%', style: TextStyle(fontWeight: FontWeight.w800, color: fgc(r.$2 >= r.$3 ? cGood : cBad))),
+                SizedBox(width: 82, child: Text('needs ${r.$3.round()}%', textAlign: TextAlign.right, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600))),
+                const SizedBox(width: 6),
+                Icon(r.$2 >= r.$3 ? Icons.check_circle : Icons.cancel, size: 18, color: fgc(r.$2 >= r.$3 ? cGood : cBad)),
+              ]),
+            ),
+        ]),
 
       // ================================================= subject-wise
       if (ss.isNotEmpty)

@@ -1,7 +1,10 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import '../ui/dark.dart';
 
+import '../app_update.dart';
 import '../data.dart';
+import '../test/engine.dart' show isAdminEmail;
 import '../ui/icons3d.dart';
 import '../ui/soft.dart';
 
@@ -20,8 +23,11 @@ class ChooseExamScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final cards = <Widget>[];
     final placed = <String>{};
-    for (final e in exams) {
-      final members = e.group.isEmpty ? const <Exam>[] : exams.where((x) => x.group == e.group).toList();
+    // TSSC-OPEN-V2: a course marked "adminOnly" in catalog.json is listed for the admin accounts only
+    final admin = isAdminEmail(FirebaseAuth.instance.currentUser?.email);
+    final shown = [for (final e in exams) if (!e.adminOnly || admin) e, if (admin) ...trialExams];
+    for (final e in shown) {
+      final members = e.group.isEmpty ? const <Exam>[] : shown.where((x) => x.group == e.group).toList();
       if (members.length >= 2) {
         if (!placed.add(e.group)) continue;
         final card = _groupCard(e.group);
@@ -55,10 +61,37 @@ class ChooseExamScreen extends StatelessWidget {
               const _HeroCard(),
               const SizedBox(height: 18),
               for (final w in cards) Padding(padding: const EdgeInsets.only(bottom: 12), child: w),
+              const _NewerCoursesLine(),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// TSSC-OPEN-V2: one quiet line when catalog.json has courses this build is too old to show and Google Play has
+/// a newer version for this phone. The student may ignore it: nothing is blocked.
+class _NewerCoursesLine extends StatelessWidget {
+  const _NewerCoursesLine();
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<int?>(
+      valueListenable: AppUpdater.available,
+      builder: (context, v, _) {
+        if (newerCourses <= 0 || v == null) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(6, 2, 6, 0),
+          child: Row(children: [
+            Expanded(
+              child: Text(newerCourses == 1 ? '1 new course is in the latest app.' : '$newerCourses new courses are in the latest app.',
+                  style: TextStyle(color: fgc(softMuted), fontSize: 14, fontWeight: FontWeight.w600)),
+            ),
+            TextButton(onPressed: () => AppUpdater.update(context), child: const Text('Update')),
+          ]),
+        );
+      },
     );
   }
 }

@@ -165,14 +165,18 @@ class RevData {
   List<RevItem> of(String tab) => tab == 'w' ? wrong : (tab == 'k' ? skipped : saved);
 }
 
-const revSubjects = ['Maths', 'Reasoning', 'English', 'GK', 'Computer', 'Statistics', 'Hindi', 'Other'];
+const _revSubjectsBase = ['Maths', 'Reasoning', 'English', 'GK', 'Computer', 'Statistics', 'Hindi'];
+
+/// The subjects My Revision sorts questions under: the built-in ones, the ones catalog.json adds (TSSC-OPEN-V2), then Other.
+List<String> get revSubjects => [..._revSubjectsBase, for (final d in subjDefs) if (d.inScope && !_revSubjectsBase.contains(d.name) && !_letterName.containsKey(d.key)) d.name, 'Other'];
 const _letterName = {'Q': 'Maths', 'R': 'Reasoning', 'E': 'English', 'G': 'GK', 'C': 'Computer', 'S': 'Statistics'};
 final _hindi = RegExp(r'hindi|हिंदी|हिन्दी', caseSensitive: false);
 
 String _subjectOf(Att a, Map<String, dynamic> x) {
   final raw = s(x['s']);
   if (_hindi.hasMatch(raw)) return 'Hindi';
-  return _letterName[skey(raw) ?? skey(s(a['subjectKey'])) ?? ''] ?? 'Other';
+  final k = skey(raw) ?? skey(s(a['subjectKey'])) ?? '';
+  return _letterName[k] ?? subjDefByKey(k)?.name ?? 'Other';
 }
 
 /// The paper of an attempt, as its questions are stored (a subject section belongs to its full paper).

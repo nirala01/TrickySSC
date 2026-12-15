@@ -140,6 +140,8 @@ String _subjName(String k) => const {'quant': 'Maths', 'maths': 'Maths', 'reason
 String? skey(String k) {
   final l = k.trim().toLowerCase();
   if (l.isEmpty) return null;
+  final cat = subjDefOf(l); // TSSC-OPEN-V2: subjects written in catalog.json (Hindi, Law, Banking Awareness, ...)
+  if (cat != null) return cat.key;
   if (RegExp(r'^(quant|maths?|mathematical abilities|quantitative aptitude|mathematics)$').hasMatch(l) || l.contains('quant') || l.contains('math')) return 'Q';
   if (l.contains('reason') || l.contains('intelligence')) return 'R';
   if (l.contains('english')) return 'E';
@@ -149,7 +151,10 @@ String? skey(String k) {
   return null;
 }
 
-const subjName = {'Q': 'Quant', 'R': 'Reasoning', 'E': 'English', 'G': 'Gen. Awareness', 'C': 'Computer', 'S': 'Statistics'};
+const _subjNameBase = {'Q': 'Quant', 'R': 'Reasoning', 'E': 'English', 'G': 'Gen. Awareness', 'C': 'Computer', 'S': 'Statistics'};
+
+/// Dashboard code -> subject name: the six built-in subjects, then the ones catalog.json adds (TSSC-OPEN-V2).
+Map<String, String> get subjName => subjDefs.isEmpty ? _subjNameBase : {..._subjNameBase, for (final d in subjDefs) if (d.inScope) d.key: d.name};
 
 Map<String, double> subjMarks(Att a) {
   final out = <String, double>{};
@@ -429,7 +434,7 @@ String? chapterIdOf(String raw, [String? letter]) {
         if (k.startsWith(raw)) return k;
       }
     }
-    return RegExp(r'^(quant|reason|eng|ga|computer|statistics|fineco|hindi)\.').hasMatch(raw) ? raw : null;
+    return RegExp(r'^(quant|reason|eng|ga|computer|statistics|fineco|hindi)\.').hasMatch(raw) || subjDefOfCh(raw.split(RegExp(r'[._]')).first) != null ? raw : null;
   }
   if (_chPhrases == null || _chPhrasesN != chapterNames.length) {
     final out = <({String id, String letter, Set<String> words})>[];
@@ -521,7 +526,7 @@ Map<String, List<ChStat>> chaptersBySubject(List<Att> list) {
       if (raw.isEmpty && id == null) continue;
       final pre = RegExp(r'^([a-z]+)[._]').firstMatch(id ?? raw)?.group(1);
       final sub = (hindi ? 'Hindi' : null) ??
-          (id != null ? _chPrefix[pre] : null) ??
+          (id != null ? (subjDefOfCh(pre)?.name ?? _chPrefix[pre]) : null) ??
           subjName[skey(s(x['s']))] ??
           own ??
           _chPrefix[pre] ??

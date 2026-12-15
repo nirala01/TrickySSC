@@ -78,6 +78,14 @@ class Exam {
   /// TSSC-CARDS-V1: extra Home cards from catalog.json (catalog key "cards"). A card's own list is one of [papers]
   /// (marked card), so tests, marking, analysis and the dashboard work as for any paper.
   final List<CardDef> cards;
+  /// TSSC-OPEN-V2: qualifying marks in percent (catalog "qual": {"each": 35, "all": 50}): every section and the
+  /// whole paper. 0 = none. The result of a full paper then shows a qualifying check.
+  final double qualEach, qualAll;
+  /// TSSC-OPEN-V2: a course the app has no screens for (catalog "web": a page on trickyssc.com): choosing it
+  /// opens that page inside the app instead of a Home screen.
+  final String web;
+  /// TSSC-OPEN-V2: true (catalog "adminOnly") = only the admin accounts see the course (a course being tried out).
+  final bool adminOnly;
   /// True for the tier number of a card's list.
   bool isCardTier(int tier) => paper(tier)?.card ?? false;
   /// The papers that are tabs on the Mocks screen (a card's list is not one).
@@ -155,7 +163,11 @@ class Exam {
       this.base = true,
       this.group = '',
       this.hide = const [],
-      this.cards = const []});
+      this.cards = const [],
+      this.qualEach = 0,
+      this.qualAll = 0,
+      this.web = '',
+      this.adminOnly = false});
 
   /// One exam of catalog.json. Anything the file leaves out comes from [base] (the same exam built into this app) or the usual default.
   static Exam? fromJson(Map j, Exam? base) {
@@ -234,6 +246,10 @@ class Exam {
       group: str('group', b?.group ?? (id.startsWith('rrb-') ? 'rrb' : '')),
       hide: strs('hide', b?.hide ?? const []),
       cards: cards,
+      qualEach: j['qual'] is Map && (j['qual'] as Map)['each'] is num ? ((j['qual'] as Map)['each'] as num).toDouble() : (b?.qualEach ?? 0),
+      qualAll: j['qual'] is Map && (j['qual'] as Map)['all'] is num ? ((j['qual'] as Map)['all'] as num).toDouble() : (b?.qualAll ?? 0),
+      web: str('web', b?.web ?? '').startsWith('https://') ? str('web', b?.web ?? '') : '',
+      adminOnly: flag('adminOnly', b?.adminOnly ?? false),
     );
   }
 }
@@ -589,6 +605,76 @@ bool sellInApp = false;
 /// shows a full-screen "Update to continue" page (main.dart), but only when Google Play has a newer version to give.
 bool mustUpdate = false;
 
+/// TSSC-OPEN-V2: a subject the app has no built-in rule for, written in catalog.json (top level "subjects"), so a
+/// new course's subjects need no app update:
+/// {"key": "H", "name": "Hindi", "short": "Hindi", "match": ["hindi", "हिंदी", "हिन्दी"], "ch": ["hindi"],
+///  "exams": ["up-police-si"]}
+/// key   = the subject's code on the dashboard (Q R E G C S are the built-in ones; a new subject takes a new code)
+/// name  = its name on the dashboard, in chapter analysis and in My Revision
+/// short = its name on the test screen and in the result (left out = name)
+/// match = words; a question whose subject name has one of them belongs to this subject (checked before the
+///         built-in rules, so "Banking Awareness" is not read as General Awareness)
+/// ch    = chapter id prefixes of the subject ("law" for law.bns)
+/// exams = exam ids it applies to (left out = every course)
+class SubjDef {
+  final String key, name, short;
+  final List<String> match, ch, exams;
+  const SubjDef(this.key, this.name, this.short, this.match, this.ch, this.exams);
+  bool get inScope => exams.isEmpty || exams.contains(subjExam);
+  static SubjDef? fromJson(Map j) {
+    final key = '${j['key'] ?? ''}'.trim(), name = '${j['name'] ?? ''}'.trim();
+    if (key.isEmpty || name.isEmpty) return null;
+    List<String> strs(String k) => j[k] is List ? [for (final x in j[k] as List) if ('$x'.trim().isNotEmpty) '$x'.trim().toLowerCase()] : const [];
+    final short = '${j['short'] ?? ''}'.trim();
+    return SubjDef(key, name, short.isEmpty ? name : short, strs('match'), strs('ch'), strs('exams'));
+  }
+}
+
+List<SubjDef> subjDefs = const [];
+
+/// The exam id of the course that is open (set when a course is chosen): decides which [subjDefs] apply.
+String subjExam = '';
+
+/// The catalog subject a question's subject name (or a saved subject key) belongs to, or null.
+SubjDef? subjDefOf(String? raw) {
+  if (subjDefs.isEmpty) return null;
+  final low = (raw ?? '').toLowerCase().trim();
+  if (low.isEmpty) return null;
+  for (final d in subjDefs) {
+    if (!d.inScope) continue;
+    if (low == d.key.toLowerCase() || low == d.name.toLowerCase() || low == d.short.toLowerCase()) return d;
+    for (final m in d.match) {
+      if (low.contains(m)) return d;
+    }
+  }
+  return null;
+}
+
+/// The catalog subject with this dashboard code, or null.
+SubjDef? subjDefByKey(String? key) {
+  for (final d in subjDefs) {
+    if (d.key == key && d.inScope) return d;
+  }
+  return null;
+}
+
+/// The catalog subject a chapter id prefix belongs to ("law" of law.bns), or null.
+SubjDef? subjDefOfCh(String? prefix) {
+  if (prefix == null || prefix.isEmpty) return null;
+  for (final d in subjDefs) {
+    if (d.inScope && d.ch.contains(prefix)) return d;
+  }
+  return null;
+}
+
+/// TSSC-OPEN-V2: how many live courses of catalog.json this build is too old to show ("minApp"). The course list
+/// then says so in one line; nobody is made to update.
+int newerCourses = 0;
+
+/// TSSC-OPEN-V2: courses being tried out (catalog.json "trial"). Kept out of [exams], so passes, plans and offers
+/// never count them; the course list shows them to the admin accounts only.
+List<Exam> trialExams = const [];
+
 /// Goes up each time [exams] is replaced, so open screens can rebuild.
 final ValueNotifier<int> catalogVersion = ValueNotifier(0);
 
@@ -622,8 +708,13 @@ class Catalog {
       final v = j['v'] is num ? (j['v'] as num).toInt() : 0;
       if (v < _v) return false;
       final list = <Exam>[];
+      var newer = 0;
       for (final x in j['exams'] as List) {
-        if (x is! Map || x['live'] == false || _tooOld('${x['minApp'] ?? ''}')) continue;
+        if (x is! Map || x['live'] == false || x['adminOnly'] == true) continue; // a course on trial goes under "trial"
+        if (_tooOld('${x['minApp'] ?? ''}')) {
+          newer++; // TSSC-OPEN-V2
+          continue;
+        }
         Exam? base;
         for (final b in _builtIn) {
           if (b.k == x['k']) base = b;
@@ -632,6 +723,17 @@ class Catalog {
         if (e != null && !list.any((o) => o.k == e.k || o.pass == e.pass)) list.add(e);
       }
       if (list.isEmpty) return false;
+      // TSSC-OPEN-V2: "trial" = courses being tried out. Only this app reads the key (not older apps, the payment
+      // Worker or the website), and only the admin accounts are shown them.
+      final trial = <Exam>[];
+      if (j['trial'] is List) {
+        for (final x in j['trial'] as List) {
+          if (x is! Map || x['live'] == false) continue;
+          final e = Exam.fromJson(Map<String, dynamic>.from(x)..['adminOnly'] = true, null);
+          if (e != null && !list.any((o) => o.k == e.k || o.pass == e.pass || o.id == e.id) && !trial.any((o) => o.k == e.k || o.id == e.id)) trial.add(e);
+        }
+      }
+      trialExams = trial;
       // TSSC-OPENCAT-V1: the cards that hold a group of courses ("groups": {"defence": {"name", "sub", "title"}})
       final g = <String, Map<String, String>>{};
       if (j['groups'] is Map) {
@@ -640,6 +742,9 @@ class Catalog {
         }
       }
       examGroups = g;
+      // TSSC-OPEN-V2: subjects written in the catalog
+      subjDefs = j['subjects'] is List ? [for (final x in j['subjects'] as List) if (x is Map && SubjDef.fromJson(x) != null) SubjDef.fromJson(x)!] : const [];
+      newerCourses = newer;
       payments = j['payments'] is Map ? Map<String, dynamic>.from(j['payments'] as Map) : const {};
       sellInApp = j['purchaseMode'] == 'play'; // TSSC-WEBONLY-V1
       mustUpdate = _tooOld('${j['minVersion'] ?? ''}'); // TSSC-MUSTUPDATE-V1
@@ -681,21 +786,21 @@ class Catalog {
 
 /// The exam a mock / paper id belongs to (ssc-cgl_tier1_mock5_en -> SSC CGL).
 Exam? examOfPaper(String id) {
-  for (final e in exams) {
+  for (final e in [...exams, ...trialExams]) {
     if (id.startsWith('${e.id}_')) return e;
   }
   return null;
 }
 
 Exam? examById(String id) {
-  for (final e in exams) {
+  for (final e in [...exams, ...trialExams]) {
     if (e.id == id) return e;
   }
   return null;
 }
 
 Exam? examByKey(String? k) {
-  for (final e in exams) {
+  for (final e in [...exams, ...trialExams]) {
     if (e.k == k) return e;
   }
   return null;

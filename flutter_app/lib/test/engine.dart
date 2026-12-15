@@ -44,6 +44,8 @@ const Map<String, String> subjectShort = {
 String canonSubject(String? raw) {
   final s = (raw ?? '').replaceAll(RegExp(r'\s+'), ' ').trim();
   if (s.isEmpty) return '';
+  final cat = subjDefOf(s); // TSSC-OPEN-V2: a subject written in catalog.json comes before the built-in rules
+  if (cat != null) return cat.short;
   final known = subjectShort[s];
   if (known != null) return known;
   final low = s.toLowerCase();
@@ -799,8 +801,11 @@ const List<String> _admins = ['nirala01@gmail.com', 'ashish@trickyssc.com'];
 
 String _todayIst() => DateTime.now().toUtc().add(const Duration(hours: 5, minutes: 30)).toIso8601String().substring(0, 10);
 
-bool _isAdmin(User u) {
-  final e = (u.email ?? '').toLowerCase();
+bool _isAdmin(User u) => isAdminEmail(u.email);
+
+/// TSSC-OPEN-V2: the admin accounts (they also see the courses marked "adminOnly" in catalog.json).
+bool isAdminEmail(String? email) {
+  final e = (email ?? '').toLowerCase();
   return e.isNotEmpty && (_admins.contains(e) || e.endsWith('@trickyssc.com'));
 }
 

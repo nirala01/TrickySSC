@@ -31,6 +31,7 @@ import '../app_update.dart';
 import '../profile.dart' show appVersion, forgetLogin;
 import '../ui/icons3d.dart';
 import '../ui/soft.dart';
+import '../ui/web_open.dart';
 import '../ui/soft_list.dart';
 import '../ui/levels.dart';
 import '../ui/nav.dart';
@@ -426,7 +427,7 @@ class _AppShellState extends State<AppShell> {
       return;
     }
     if (list == null) {
-      launchUrl(Uri.parse(c.url), mode: LaunchMode.externalApplication).catchError((_) => false);
+      openWebInApp(c.url); // TSSC-OPEN-V2: inside the app, not in the phone's browser
       return;
     }
     final tier = exam.tierOfTag(list.tag);

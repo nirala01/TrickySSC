@@ -138,3 +138,52 @@ lists them as Mock 61 onwards and offers them as section tests.
 
 A kind of screen the app does not have (a card opens a list of tests, with optional tabs and notes, or a web page): typing / skill tests, written (descriptive) answers, audio questions.
 Chapter tests and Chapter PYQs are the SSC bank; a course of another kind should `hide` them.
+
+## 6. Any course without an app update (app 2.0.255+) - TSSC-OPEN-V2
+
+New courses never need a forced update. `minVersion` stays for serious bugs only. A course that needs a newer
+build carries its own `"minApp"`; older apps simply do not list it, and when Google Play has a newer version
+for the phone the course list shows one quiet line ("2 new courses are in the latest app · Update").
+
+### Subjects (top level `"subjects"`)
+
+The app has six built-in subjects (codes `Q R E G C S` = Quant, Reasoning, English, Gen. Awareness, Computer,
+Statistics). Any other subject, or another name for one of them, is written here:
+
+```json
+"subjects": [
+  {"key": "B", "name": "Banking Awareness", "short": "Banking Awareness",
+   "match": ["banking awareness", "बैंकिंग"], "ch": ["banking"], "exams": ["sbi-po"]}
+]
+```
+
+| key | meaning |
+|---|---|
+| `key` | the subject's code on the dashboard. A new subject takes a new code; a built-in code renames that subject for the listed exams |
+| `name` | name on the dashboard, in chapter analysis and in My Revision |
+| `short` | name on the test screen (left out = `name`) |
+| `match` | lower-case words looked for in the questions' subject names. Checked in the order written and BEFORE the built-in rules, so the narrower subject goes first ("banking awareness" before anything with "aware") |
+| `ch` | chapter id prefixes of the subject (`banking` for `banking.rbi`) |
+| `exams` | exam ids it applies to. Left out = every course, so always give it unless every course should change |
+
+### Qualifying marks (`"qual"` inside a course)
+
+`"qual": {"each": 35, "all": 50}` = 35% in every section and 50% in the whole paper. The Test analysis of a full
+paper then shows a "Qualifying check" card. Either number can be left out.
+
+### Sectional mocks with their own questions
+
+A Home card with a `list` that has `tabs`, and `"place": "mocks"`:
+`{"title": "Sectional Mocks", "place": "mocks", "tag": "PREMIUM", "list": {"tag": "sec", "item": "Test", "qs": 40, "min": 30, "pos": 2.5, "neg": 0, "free": 1, "tabs": [{"name": "Hindi", "from": 1, "to": 100}, {"name": "Law", "from": 101, "to": 200}]}}`
+Test ids are `<exam id>_sec_mock<N>_<en|hi>`; every tab counts from 1 and has its own free tests.
+
+### Something the app has no screen for
+
+- A card with only a `"url"` opens that page inside the app (a browser sheet over the app; Google sign-in works there).
+- A whole course with `"web": "https://trickyssc.com/page.html"` (and `"minApp": "2.0.255"`): its card on the
+  course list opens that page inside the app. Use it for a kind of course the app cannot show yet.
+
+### Courses on trial (top level `"trial"`)
+
+`"trial": [ {course}, ... ]` - written like any course. Only the admin accounts see them, and older apps, the
+payment Worker and the website never read the key. Move the course into `"exams"` when it is ready.

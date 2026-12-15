@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'ui/dark.dart';
 import 'ui/billing_overlay.dart';
 import 'ui/soft.dart';
+import 'ui/web_open.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:http/http.dart' as http;
@@ -485,6 +486,10 @@ class _ExamGateState extends State<ExamGate> {
   }
 
   void _pick(Exam e) {
+    if (e.web.isNotEmpty) {
+      openWebInApp(e.web); // TSSC-OPEN-V2: a course the app has no screens for opens its page inside the app
+      return;
+    }
     Prefs.setExam(e.k);
     setState(() => _exam = e);
   }
@@ -503,6 +508,7 @@ class _ExamGateState extends State<ExamGate> {
         child: ValueListenableBuilder<int>(valueListenable: catalogVersion, builder: (_, __, ___) => ChooseExamScreen(onPick: _pick)),
       );
     }
+    subjExam = exam.id; // TSSC-OPEN-V2: the catalog subjects of this course apply
     return AppShell(
         key: ValueKey(exam.k),
         user: widget.user,
