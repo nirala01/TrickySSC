@@ -16,12 +16,37 @@ Format: `src_*.txt` holds questions + key + `META: section;chapterId;difficulty;
 tools/tables.py redraws tables and Venn diagrams (scans carry a candidate's pencil marks), tools/cutlib.py cuts figures, tools/sheet.py makes a contact sheet for checking.
 Keys are solved independently; ticks in the scans are a candidate's marks. New chapter IDs: law.* and apt.* at the end of kit/valid_chapters.txt (in the site's chapter lists since 14 Dec 2026, shown under one subject "Law & Police Aptitude").
 
+## 2021 (exam 12 Nov - 2 Dec 2021, 18 days x 3 = 54 shifts; 10 papers received on 15 Dec 2026)
+Same pattern as 2026: 160 questions, 4 x 40, 2.5 marks each, 400 marks, 2 hours.
+| Folder | Shift | Prefix | Status |
+|---|---|---|---|
+| 2021/s1 | 13 Nov S2 | up-police-si-2021-13-nov-shift-2 | DONE (160/160) |
+| 2021/s2 | 13 Nov S3 | up-police-si-2021-13-nov-shift-3 | DONE (160/160) |
+| 2021/s3 | 14 Nov S2 | up-police-si-2021-14-nov-shift-2 | draft.json + figures ready, keys and solutions to do |
+| 2021/s4 | 16 Nov S1 | up-police-si-2021-16-nov-shift-1 | draft.json + figures ready, keys and solutions to do |
+| 2021/s5 | 16 Nov S2 | up-police-si-2021-16-nov-shift-2 | draft.json + figures ready, keys and solutions to do |
+| 2021/s6 | 17 Nov S1 | up-police-si-2021-17-nov-shift-1 | draft.json + figures ready, keys and solutions to do |
+| 2021/s7 | 20 Nov S2 | up-police-si-2021-20-nov-shift-2 | draft.json + figures ready, keys and solutions to do |
+| 2021/s8 | 23 Nov S2 | up-police-si-2021-23-nov-shift-2 | draft.json ready; figures still to be cut from 2021/s8/pages; keys and solutions to do |
+| 2021/s9 | 01 Dec S1 | up-police-si-2021-01-dec-shift-1 | draft.json + figures ready, keys and solutions to do |
+| 2021/s10 | 02 Dec S1 | up-police-si-2021-02-dec-shift-1 | draft.json + figures ready, keys and solutions to do |
+
+On Testbook's public pages but not received: 12 Nov S1, 21 Nov S3, 22 Nov S1, 22 Nov S2, 24 Nov S3, 25 Nov S3, 27 Nov S2, 28 Nov S2, 28 Nov S3, 29 Nov S2, 1 Dec S2, 2 Dec S2, 2 Dec S3. (14 Nov S2 and 16 Nov S2 were received but are not named on those pages.)
+
+These PDFs are digital response sheets, not scans: each question prints "(Correct Answer)" = the board's answer key, and "(Chosen option)" = the candidate's mark. draft.json keeps the board's key only. Solve independently, then compare; put every difference below.
+Files per shift: `draft.json` = extracted questions (English and digits from the PDF text, Hindi by OCR, so read the Hindi). Write one notes file (format at the top of tools/digital/comp.py; tools/digital/tm.py has solved templates for repeated maths types), run `python3 tools/digital/comp.py 2021/sN notes.txt`, fix what it prints (flag, num, hi?, TEMPLATE, MARKER; "no hindi" is only a reminder), then the usual kit commands. ext.py, fmt.py, hin.sh and figs.py made the drafts from the PDFs.
+In argument / conclusion / syllogism / passage questions the paper gives a lettered list (A)-(E) and options that are only letters; the CSV options carry the meaning itself and the list is left out of the question.
+
 ## Doubtful keys
 - 2026/s1: Q1 (B "की बजाय" also questioned by some), Q25 (asks "वाच्य" but options are sentence types), Q37 (A vs B), Q94 (3 counting the first toll), Q117 (g)
 - 2026/s2: Q10 (C; A differs only in word order), Q14 (B vs the wider A), Q38 (C vs B), Q53 (SIA - A), Q68 (Tamil Nadu)
 - 2026/s3: Q20 (paper calls the epic 'Haldighati' a novel), Q45 (B yellow; many undivided roads use broken white), Q85 (A; D if college is taken as a building), Q133 (A, +64)
 - 2026/s4: Q26 (C; A also has an object), Q39 (paper calls 'Ityalam' a satirical poem; author Agyeya is certain), Q68 (D Ashok Kumar Pandey; A Subhash Kumar also speaks of personal grudge), Q129 (D; paper puts profit and investment on the same scale), Q154 (C 230 = total of the two skills)
+- 2021/s1: none differ from the board's key; weaker wording in Q34 (52 letters), Q55 (Revenue Code 2006, assent 2012), Q124 (sides changed), Q159 (F <= G not taken because F < G is strict)
+- 2021/s2: none differ from the board's key; Q5 (board: plural of छाया = छाया; many grammars give छायाएँ, which would make D right), Q9 (the non-standard letter shape is lost in the print), Q18 (asks अनेकार्थी but means a synonym), Q115 (sum is faulty: A = 25000 is more than the total 19500; board's 25000 kept)
+- 2021/s5 (draft, seen while reading): Q77 board marks Lord Wellesley for the Zamindari system; Lord Cornwallis (C) is right
 
 ## Next
-All 4 shifts of 2026 are done. Website test pages, PYQ pages, builder and dashboard links pushed 14 Dec 2026; still to do after the CSV upload: SI hub, home page card, pyq counts, sitemap.xml, app catalog. Then 2021 and 2017 with a fresh Testbook shift check for each. The scans are not kept in the repo: ask for the PDFs in the new chat.
+2021: finish s3 to s10 (one notes file each), then the 13 shifts not received, then 2017.
+All 4 shifts of 2026 are done. Website test pages, PYQ pages, builder and dashboard links pushed 14 Dec 2026; still to do after the CSV upload: SI hub, home page card, pyq counts, sitemap.xml, app catalog. The scans are not kept in the repo: ask for the PDFs in the new chat.
 Hindi solution notes: a `C` line before the `A` note is context, after it is option (C) (fixed in build_shift.py with 2026/s3; checks.py tests it).
