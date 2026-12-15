@@ -35,7 +35,7 @@ def post(E,H):
     r=re.findall(r'\d+(?:\s?:\s?\d+)+',E)
     if r and len(re.findall(r'«[^»]*:[^»]*»',H))==1: H=re.sub(r'«[^»]*:[^»]*»',r[0],H)
     H=re.sub(r'«?\*»?','*',H); H=re.sub(r'(?<![A-Z,] )\b([A-Z]) ([A-Z]) (?=का |की |के |को |में |से |ने |द्वारा)',r'\1 और \2 ',H)
-    H=re.sub(r'प्रश्न(-| )?चिह्(?!न)[ऀ-ॿ"]?(?=[ ,।)]|$)','प्रश्न-चिह्न',H)
+    H=re.sub(r'प्रश्न[- ]?चि[ऀ-ॿ]{0,4}"?(?=[ ,।()]|$)','प्रश्न-चिह्न',H); H=re.sub(r'(कौन)[- ]?(सा|सी|से)(?=[क-ह]{2})',r'\1-\2 ',H)
     return H.replace('चिह्"ों','चिह्नों').replace('केतिगुने','के तिगुने').replace('ग्रैंडसदर','ग्रैंडमदर').replace('माँ ँ','माँ ')
 # short forms: chapter h. q. r. g. l. ; difficulty e m h ; Hindi notes without A-D/T letters and GK notes without '- ' / 'F ' / 'T ' get them by position
 def short(m):
@@ -64,6 +64,8 @@ def build(s,out):
             m=re.match(r'^!(EN|HI|ES|HS|H|A|B|C|D|K|PE|PH|P)(?= |$)\s?(.*)$',l)
             if l.startswith('!R '): rep.append(l[3:].split(' => '))
             elif m: ov[m[1]]=m[2]
+            elif l.startswith('@@'):
+                a=l[2:].split(); x=tm2.qtext(a[0],a[1:]); ov.setdefault('EN',x[0]); ov.setdefault('HI',x[1]); body.append(l[1:])
             else: body.append(l)
         if 'K' in ov: key=ov['K']
         body=auto(n,body); meta=short(meta)

@@ -73,7 +73,7 @@ def sg(d): return f'+{d}' if d>0 else f'−{-d}' if d<0 else '+0'
 def mv(c,d): return chr((A(c)-1+d)%26+65)
 @t
 def shift(w,c,x,code='0'):
-    S=[sh(a,e) for a,e in zip(w,c)]; r=''.join(mv(a,d) for a,d in zip(x,S)); u=len(set(S))==1
+    S=[sh(a,e) for a,e in zip(w,c)]; lo=x.islower(); mv=lambda q,d:(lambda z:z.lower() if lo else z)(chr((A(q)-1+d)%26+65)); r=''.join(mv(a,d) for a,d in zip(x,S)); u=len(set(S))==1
     P=', '.join(sg(d) for d in S)
     return r,[b(f'c Compare {w} and {c} letter by letter',f'{w} और {c} को अक्षर-दर-अक्षर मिलाएँ'),'n '+', '.join(f'{a}→{e} ({sg(d)})' for a,e,d in zip(w,c,S)),'p '+', '.join(f'{a}→{mv(a,d)}' for a,d in zip(x,S)),f'a {x} → {r}',b(f'T Every letter moves {sg(S[0])}.' if u else f'T Pattern of steps: {P}.',f'हर अक्षर {sg(S[0])} चलता है।' if u else f'चाल का क्रम: {P}।')]
 @t
@@ -142,3 +142,96 @@ def turn(st,*a):
 @t
 def peel(p):
     return p[1:-1] if len(p)>2 else p,[]
+@t
+def swapk(w,c,x,k='4'):
+    k=int(k); add=lambda s:''.join(mv(a,k) for a in s); sw=lambda s:s[1]+s[0]+s[2]+s[4]+s[3]; assert sw(add(w))==c,(w,c,sw(add(w))); a=add(x);r=sw(a); z=add(w)
+    return r,[b(f'c Move {w} by {sg(k)}: {", ".join(z)}',f'{w} को {sg(k)} चलाएँ: {", ".join(z)}'),b(f'n {z[:2]} {z[2]} {z[3:]} → swap the first pair and the last pair: {c[:2]} {c[2]} {c[3:]} ✓',f'{z[:2]} {z[2]} {z[3:]} → पहले और अंतिम जोड़े को आपस में बदलें: {c[:2]} {c[2]} {c[3:]} ✓'),f'p {x} {sg(k)}: {", ".join(a)}',b(f'a Swap: {r[:2]} {r[2]} {r[3:]} = {r}',f'अदला-बदली: {r[:2]} {r[2]} {r[3:]} = {r}'),b(f'T The middle letter only gets {sg(k)}: {x[2]} → {r[2]}.',f'बीच के अक्षर में केवल {sg(k)}: {x[2]} → {r[2]}।')]
+@t
+def cutw(k,*w):
+    # alternate series of words, k letters removed from both ends each time
+    k=int(k);p=w[-2];a=p[k:-k]; m=len(w); o=[w[i] for i in range(m%2,m,2)];q=[w[i] for i in range((m+1)%2,m,2)]
+    for L in (o+[a],q):
+        for x,y in zip(L,L[1:]): assert x[k:-k]==y,(x,y)
+    N={1:('one letter is','एक-एक अक्षर हटता'),2:('two letters are','दो-दो अक्षर हटते'),3:('three letters are','तीन-तीन अक्षर हटते')}[k]; hi='है' if k==1 else 'हैं'
+    return a,[b('n Two series run alternately','दो शृंखलाएँ बारी-बारी से चलती हैं'),'1 '+' → '.join(q),'2 '+' → '.join(o)+' → ?',b(f'c Each time {N[0]} removed from both ends',f'हर बार दोनों सिरों से {N[1]} {hi}'),b(f'a {p} gives {a}',f'{p} से {a} बनता है'),b('T Look at the term two places back and cut both ends.','दो स्थान पीछे का पद देखें और दोनों सिरे काटें।')]
+@t
+def queue(a,m,r):
+    a,m,r=int(a),int(m),int(r);B_=a+m+1;z=B_-r
+    return z,[b(f'g A is at place {a} from the front',f'A आरंभ से {a}वें स्थान पर है'),b(f'c {m} persons are between, so B $= {a} + {m} + 1 = {B_}$',f'बीच में {m} व्यक्ति हैं, अतः B $= {a} + {m} + 1 = {B_}$'),b(f'd The first {r} persons leave',f'पहले {r} व्यक्ति हट जाते हैं'),f'a B $= {B_} - {r} = {z}$',b(f'T {m} persons between → add {m+1}.',f'बीच में {m} व्यक्ति → {m+1} जोड़ें।')]
+@t
+def rowt(y,t_,k,m):
+    # t_ is k-th to the right/left of y (extreme); m persons on the far side
+    k,m=int(k),int(m)
+    return k+1+m,[b(f'g Person {y} is at the end of the row: place 1',f'व्यक्ति {y} पंक्ति के छोर पर है: स्थान 1'),b(f'c Person {t_} is at place $1 + {k} = {k+1}$ from that end',f'{t_} उस छोर से $1 + {k} = {k+1}$ स्थान पर है'),b(f'd {m} persons are beyond {t_}',f'{t_} के आगे {m} व्यक्ति और हैं'),b(f'a Total $= {k+1} + {m} = {k+1+m}$',f'कुल $= {k+1} + {m} = {k+1+m}$'),b('T Place from one end + persons on the other side = total.','एक छोर से स्थान + दूसरी ओर के व्यक्ति = कुल।')]
+@t
+def abc(p,k,m='R',rev=''):
+    # normal alphabet: p-th letter from left, then k right/left ; rev: letter p given, alphabet reversed
+    k=int(k)
+    if rev:
+        i=A(p); j=i-k if m=='R' else i+k; z=chr(64+j); D=('right','दाईं') if m=='R' else ('left','बाईं')
+        return z,[b('n In the reversed alphabet (Z to A) right and left change places','उल्टी वर्णमाला (Z से A) में दायाँ और बायाँ बदल जाते हैं'),b(f'g In the normal order {p} = {i}',f'सामान्य क्रम में {p} = {i}'),b(f'c {k} to the {D[0]} in the reversed order: ${i} {"-" if m=="R" else "+"} {k} = {j}$',f'उल्टे क्रम में {D[1]} ओर {k}: ${i} {"-" if m=="R" else "+"} {k} = {j}$'),f'a {j} = {z}',b('T Reversed alphabet: going right means subtract.','उल्टी वर्णमाला: दाईं ओर जाना = घटाना।')]
+    i=int(p); j=i+k if m=='R' else i-k; z=chr(64+j); D=('right','दाईं') if m=='R' else ('left','बाईं')
+    return z,[b(f'g Letter number {i} from the left = {chr(64+i)}',f'बाएँ से {i}वाँ अक्षर = {chr(64+i)}'),b(f'n Going {D[0]} means {"adding" if m=="R" else "subtracting"}',f'{D[1]} ओर जाना = {"जोड़ना" if m=="R" else "घटाना"}'),f'c ${i} {"+" if m=="R" else "-"} {k} = {j}$',f'a {j} = {z}',b('T EJOTY = 5, 10, 15, 20, 25.','EJOTY = 5, 10, 15, 20, 25।')]
+@t
+def pipeC(T,x,y):
+    T,x,y=F(T),F(x),F(y);d=x/T;l=1-d;ab=y/l;c=1/(1/T-1/ab)
+    return c,[b(f'c Filled in {n(x)} h $= \\frac{{{n(x)}}}{{{n(T)}}} = {fr(d)}$; left $= {fr(l)}$',f'{n(x)} घंटे में भरा $= \\frac{{{n(x)}}}{{{n(T)}}} = {fr(d)}$; शेष $= {fr(l)}$'),b(f'd A + B fill ${fr(l)}$ in {n(y)} h, so the full tank in ${n(ab)}$ h',f'A + B, ${fr(l)}$ भाग {n(y)} घंटे में भरते हैं, अतः पूरी टंकी ${n(ab)}$ घंटे में'),f'p C $= \\frac{{1}}{{{n(T)}}} - \\frac{{1}}{{{n(ab)}}} = \\frac{{1}}{{{n(c)}}}$',b(f'a C alone takes ${n(c)}$ h',f'C अकेले ${n(c)}$ घंटे लेगा'),b('T C = (A + B + C) − (A + B).','C = (A + B + C) − (A + B)।')]
+@t
+def eff(a,p):
+    a,p=F(a),F(p);r=a*100/(100+p)
+    return r,[b(f'g Work of A : B in a day $= 100 : {n(100+p)} = {F(100,1)/gcd(100,int(100+p))} : {F(100+p)/gcd(100,int(100+p))}$',f'एक दिन का कार्य A : B $= 100 : {n(100+p)} = {F(100,1)/gcd(100,int(100+p))} : {F(100+p)/gcd(100,int(100+p))}$'),b('n Days are in the opposite ratio','दिन विपरीत अनुपात में होते हैं'),f'p B $= {n(a)} \\times \\frac{{100}}{{{n(100+p)}}}$',b(f'a $= {n(r)}$ days',f'$= {n(r)}$ दिन'),b('T More efficient → fewer days; so the answer is less than the days of A.','अधिक कुशल → कम दिन; अतः उत्तर A के दिनों से कम होगा।')]
+@t
+def saving(s,*p):
+    s=F(s);p=[F(x) for x in p];q=100-sum(p);r=s*100/q
+    return r,[b('c Total spending $= '+' + '.join(n(x) for x in p)+f' = {n(sum(p))}\\%$','कुल खर्च $= '+' + '.join(n(x) for x in p)+f' = {n(sum(p))}\\%$'),b(f'd Saving $= 100 - {n(sum(p))} = {n(q)}\\%$',f'बचत $= 100 - {n(sum(p))} = {n(q)}\\%$'),f'p ${n(q)}\\% = {n(s)}$',f'a $100\\% = {n(s)} \\times \\frac{{100}}{{{n(q)}}} = {n(r)}$',b('T All the percents are of the income, so just add them.','सभी प्रतिशत आय पर हैं, इसलिए सीधे जोड़ें।')]
+@t
+def unit(a,p,c,q):
+    a,p,c,q=map(int,(a,p,c,q));u=a%10;v=c%10;x=pow(u,(p%4) or 4,10);y=pow(v,(q%4) or 4,10)
+    return x*y%10,[b('n Only the last digits matter; powers repeat after every 4','केवल अंतिम अंक देखें; घात हर 4 के बाद दोहराती है'),f'1 ${p} = 4 \\times {p//4} + {p%4}$: ${u}^{{{(p%4) or 4}}} \\to {x}$',f'2 ${q} = 4 \\times {q//4} + {q%4}$: ${v}^{{{(q%4) or 4}}} \\to {y}$',b(f'a ${x} \\times {y} = {x*y}$: units digit {x*y%10}',f'${x} \\times {y} = {x*y}$: इकाई अंक {x*y%10}'),b('T Divide the power by 4 and use the remainder.','घात को 4 से भाग दें और शेषफल लें।')]
+@t
+def coins(T,ask,*v):
+    # ask: each|total ; v in rupees
+    T=F(T);v=[F(x) for x in v];s=sum(v);k=T/s;r=k if ask=='each' else k*len(v)
+    return r,[b('g Let there be $x$ coins of each kind','माना प्रत्येक प्रकार के $x$ सिक्के हैं'),'p $'+' + '.join(n(x)+'x' for x in v)+f' = {n(T)}$',f'e ${n(s)}x = {n(T)} \\Rightarrow x = {n(k)}$',(b(f'a Coins of one kind $= {n(k)}$',f'एक प्रकार के सिक्के $= {n(k)}$') if ask=='each' else b(f'a All coins $= {len(v)} \\times {n(k)} = {n(r)}$',f'कुल सिक्के $= {len(v)} \\times {n(k)} = {n(r)}$')),b(f'T One set of {len(v)} coins = ₹{n(s)}; divide the total by it.',f'{len(v)} सिक्कों का एक सेट = ₹{n(s)}; कुल राशि को इससे भाग दें।')]
+@t
+def cit(k,T,m):
+    k,T,m=int(k),int(T),int(m);e=0;x=1
+    while x<m: x*=k;e+=1
+    assert x==m
+    return T*e,[b(f'g In {T} years the amount becomes {k} times',f'{T} वर्ष में राशि {k} गुना होती है'),b('n In compound interest it is multiplied again and again','चक्रवृद्धि ब्याज में यह बार-बार गुणा होती है'),f'c ${m} = {k}^{{{e}}}$',b(f'a Time $= {e} \\times {T} = {T*e}$ years',f'समय $= {e} \\times {T} = {T*e}$ वर्ष'),b(f'T Write {m} as a power of {k}, then multiply the power by {T}.',f'{m} को {k} की घात में लिखें, फिर घात को {T} से गुणा करें।')]
+@t
+def add9(N,d='9'):
+    d=int(d);s=sum(int(c) for c in N);r=(-s)%d
+    return r,[b(f'n Divisible by {d} when the sum of the digits is divisible by {d}',f'अंकों का योग {d} से विभाज्य हो तो संख्या {d} से विभाज्य है'),'c $'+' + '.join(N)+f' = {s}$',b(f'd The next multiple of {d} is ${s+r}$',f'{d} का अगला गुणज ${s+r}$ है'),f'a ${s+r} - {s} = {r}$',b('T Only the sum of the digits is needed, not the division.','केवल अंकों का योग चाहिए, भाग देने की ज़रूरत नहीं।')]
+@t
+def cask(k,a,c):
+    # k litres replaced twice; wine:water a:c
+    k,a,c=int(k),int(a),int(c);w=isqrt(a);t_=isqrt(a+c); assert w*w==a and t_*t_==a+c; x=F(k*t_,t_-w)
+    return x,[b(f'g Wine left : total $= {a} : {a+c}$',f'शेष शराब : कुल $= {a} : {a+c}$'),f'f $\\left(1 - \\frac{{{k}}}{{x}}\\right)^2 = \\frac{{{a}}}{{{a+c}}}$',f'e $1 - \\frac{{{k}}}{{x}} = \\frac{{{w}}}{{{t_}}} \\Rightarrow \\frac{{{k}}}{{x}} = \\frac{{{t_-w}}}{{{t_}}}$',f'a $x = {n(x)}$',b('T Done two times → take the square root.','दो बार किया → वर्गमूल लें।')]
+# question wording that repeats in the 2021 papers: '@@name args' in the notes sets both texts
+QT={'twosch':('Mr. Jacob invested Rs.{0} divided into two different schemes A and B at simple interest rate of {1}% and {2}% respectively. If the total amount of simple interest earned in 2 years is Rs.{3}, what was the amount invested in scheme A? (In Rs.)','श्री जेकॉब ने क्रमशः {1}% और {2}% की साधारण ब्याज दर पर दो अलग-अलग योजनाओं A और B में Rs.{0} का निवेश किया। यदि 2 वर्षों में अर्जित साधारण ब्याज की कुल राशि Rs.{3} है, तो योजना A में निवेश की गई राशि क्या थी? (Rs. में)'),
+'bridge':('A train takes {0} seconds to cross a bridge of length {1} m. If the same train takes {2} seconds to cross a man standing on the bridge, find the length of the train. (In m)','एक ट्रेन को {1} m लंबे पुल को पार करने में {0} सेकंड का समय लगता है। यदि वही ट्रेन पुल पर खड़े व्यक्ति को पार करने में {2} सेकंड लेती है, तो ट्रेन की लंबाई ज्ञात कीजिए। (m में)'),
+'lossgain':('When the article sold at the rate of Rs.{0} earned a profit of {1}% more than that of the loss incurred when the same article sold at the rate of Rs.{2}. Find the cost price of the article. (In Rs.)','एक वस्तु को जब Rs.{0} के मूल्य पर बेचा जाता है, तो उसी वस्तु को Rs.{2} में बेचे जाने से होने वाली हानि से {1}% अधिक लाभ प्राप्त होता है। वस्तु का क्रय मूल्य ज्ञात कीजिए। (Rs. में)'),
+'boat':('Ajay rows {0} kmph in still water. If the river is running at {1} kmph, it takes him {2} minutes to row to a place and back. How far is the place from the starting point? (In km)','अजय शांत जल में {0} kmph की गति से नाव खेता है। यदि नदी के प्रवाह की गति {1} kmph है, तो उसे एक स्थान तक नाव खेकर जाने और वापस आने में {2} मिनट लगते हैं। वह स्थान आरंभ बिंदु से कितना दूर है? (km में)'),
+'disc':('The selling price of the table is Rs.{0} after a discount of {1}%. If the cost price is {2}% of the marked price, then what is the cost price? (In Rs.)','{1}% की छूट के बाद एक टेबल का विक्रय मूल्य Rs.{0} है। यदि क्रय मूल्य, अंकित मूल्य का {2}% है, तो क्रय मूल्य कितना है? (Rs. में)'),
+'nxt':('A grocer has a sale of Rs.{1}, Rs.{2}, Rs.{3}, Rs.{4} and Rs.{5} for 5 consecutive months. How much sale must he have in the sixth month so that he gets an average sale of Rs.{0}? (In Rs.)','एक किराने की दुकान की 5 क्रमागत महीनों की बिक्री Rs.{1}, Rs.{2}, Rs.{3}, Rs.{4} और Rs.{5} है। छठे महीने में उसकी बिक्री कितनी होनी चाहिए ताकि उसकी औसत बिक्री Rs.{0} हो? (Rs. में)'),
+'cp':('A data card when sold for Rs.{0} fetches a profit of {1}%. Find the cost price of the data card. (In Rs.)','एक डेटा कार्ड को Rs.{0} में बेचने पर {1}% का लाभ प्राप्त होता है। डेटा कार्ड का क्रय मूल्य ज्ञात कीजिए। (Rs. में)'),
+'sphere':('Find the surface area of the sphere whose radius is {0} cm and π = 3.14. (In cm²)','उस गोले का पृष्ठीय क्षेत्रफल ज्ञात कीजिए जिसकी त्रिज्या {0} cm और π = 3.14 है। (cm² में)'),
+'hemi':('Find the total surface area of the hemisphere whose radius is {0} cm and π = 3.14. (In cm²)','उस अर्धगोले का कुल पृष्ठीय क्षेत्रफल ज्ञात कीजिए जिसकी त्रिज्या {0} cm और π = 3.14 है। (cm² में)'),
+'chain':('A bought an article and spent Rs.{1} on its repairs. He then sold it to B at a profit of {2}%. B sold it to C at a loss of {3}%. C finally sold it for Rs.{0} at a profit of {4}%. How much did A pay for the article? (In Rs.)','A ने एक वस्तु खरीदी और उसकी मरम्मत पर Rs.{1} खर्च किए। फिर उसने इसे {2}% के लाभ पर B को बेच दिया। B ने इसे {3}% की हानि पर C को बेचा। अंत में C ने इसे {4}% के लाभ पर Rs.{0} में बेचा। वस्तु के लिए A ने कितना भुगतान किया? (Rs. में)'),
+'meet':('A train started from station A and proceeded towards station B at a speed of {0} kmph. {1} minutes later, another train started from station B and proceeded towards station A at {2} kmph. If the distance between the two stations is {3} km, at what distance from station A will the trains meet? (In km)','एक ट्रेन स्टेशन A से चली और {0} kmph की गति से स्टेशन B की ओर बढ़ी। {1} मिनट बाद, स्टेशन B से एक और ट्रेन चली और स्टेशन A की ओर {2} kmph की गति से बढ़ी। यदि दोनों स्टेशनों के बीच की दूरी {3} km है, तो ट्रेनें स्टेशन A से कितनी दूरी पर मिलेंगी? (km में)'),
+'work':('A, B and C can complete a piece of work in {0}, {1} and {2} days respectively. Working together, they will complete the same work in how many days?','A, B और C क्रमशः {0}, {1} और {2} दिनों में एक कार्य को पूरा कर सकते हैं। एक साथ कार्य करते हुए, वे उसी कार्य को कितने दिनों में पूरा करेंगे?'),
+'cyc3':('A can do a piece of work in {0} days, B can do it in {1} days and C can do the same work alone in {2} days. On the first day A worked alone, on the second day B and C worked together and on the third day A and C worked together. If they repeat the cycle, then in how many days can the total work be completed?','A एक कार्य को {0} दिनों में, B उसी कार्य को {1} दिनों में और C उसी कार्य को अकेले {2} दिनों में पूरा कर सकता है। पहले दिन A ने अकेले कार्य किया, दूसरे दिन B और C ने एक साथ कार्य किया और तीसरे दिन A और C ने एक साथ कार्य किया। यदि वे इसी चक्र को दोहराते हैं तो कुल कार्य कितने दिनों में पूरा होगा?'),
+'pipeC':('Three pipes A, B and C can fill a cistern in {0} hours. After working together for {1} hours, C is closed, then A and B filled the remaining part in {2} hours. Find the number of hours taken by C alone to fill the cistern.','तीन पाइप A, B और C एक टंकी को {0} घंटों में भर सकते हैं। {1} घंटे तक एक साथ खुला रखने के बाद, C को बंद कर दिया गया, फिर A और B ने शेष भाग को {2} घंटों में भर दिया। टंकी को अकेले भरने में C द्वारा लिए गए घंटों की संख्या ज्ञात कीजिए।'),
+'eff':('A can do a piece of work in {0} days. B is {1}% more efficient than A. Find the number of days taken by B to do the same piece of work.','A एक कार्य को {0} दिनों में कर सकता है। B, A की तुलना में {1}% अधिक कुशल है। उसी कार्य को करने के लिए B द्वारा लिए गए दिनों की संख्या ज्ञात कीजिए।'),
+'saving':('Rakesh spends {1}% of his monthly income on his household expenditure, {2}% on books, {3}% on clothes and saves the rest. On counting, he comes to know that he has finally saved Rs.{0}. Find his monthly income. (In Rs.)','राकेश अपनी मासिक आय का {1}% अपने घरेलू खर्च पर, {2}% किताबों पर, {3}% कपड़ों पर खर्च करता है और शेष की बचत करता है। गणना करने पर, उसे पता चलता है कि उसने अंततः Rs.{0} की बचत की। उसकी मासिक आय ज्ञात कीजिए। (Rs. में)'),
+'hcf':('Find the highest length which can be used to measure exactly the lengths {0} m, {1} m, {2} m and {3} m.','वह उच्चतम लंबाई ज्ञात कीजिए जिसका उपयोग {0} m, {1} m, {2} m और {3} m की लंबाई को पूर्णतः मापने के लिए किया जा सकता है।'),
+'queue':('A stands in the {0}th position from the front of the queue and there are {1} persons between A and B. B stands after A. If the first {2} persons are removed from the queue then what is the position of B from the front of the queue?','A, पंक्ति के आरंभ से {0}वें स्थान पर खड़ा है तथा A और B के बीच {1} व्यक्ति हैं। B, A के बाद खड़ा है। यदि पहले {2} व्यक्तियों को पंक्ति से हटा दिया जाता है तो पंक्ति के आरंभ से B कौन-से स्थान पर होगा?'),
+'cask':('{0} litres are drawn from a cask full of wine and it is then filled with water. This operation is performed once more. The ratio of the quantity of wine now left in the cask to that of the water is {1}:{2}. How much wine did the cask hold originally? (In litres)','शराब से भरे पीपे में से {0} लीटर शराब निकाली जाती है और फिर उसे पानी से भर दिया जाता है। यह क्रिया एक बार फिर की जाती है। पीपे में अब शेष शराब की मात्रा का पानी की मात्रा से अनुपात {1}:{2} है। पीपे में मूल रूप से कितनी शराब थी? (लीटर में)'),
+'passed':('In a college there are {0} students, of which {1}% are boys. If {2}% of the girls and {3}% of the boys failed in the examination, then find the number of students who passed in the examination.','एक कॉलेज में {0} छात्र हैं, जिनमें {1}% लड़के हैं। यदि {2}% लड़कियाँ और {3}% लड़के परीक्षा में अनुत्तीर्ण हो गए, तो परीक्षा में उत्तीर्ण होने वाले छात्रों की संख्या ज्ञात कीजिए।'),
+'halfci':('What is the difference between the compound interests on Rs.{0} for 1 year at {1}% per annum compounded yearly and half-yearly? (In Rs.)','वार्षिक और अर्धवार्षिक रूप से संयोजित {1}% वार्षिक दर पर 1 वर्ष के लिए Rs.{0} पर अर्जित चक्रवृद्धि ब्याजों के बीच कितना अंतर है? (Rs. में)'),
+'sitimes':('A sum of money invested at simple interest becomes {0} times itself in {1} years. Find in how many years it will become {2} times itself at the same rate of interest.','साधारण ब्याज पर निवेश किया गया धन {1} वर्षों में अपने आप का {0} गुना हो जाता है। ज्ञात कीजिए कि उसी ब्याज दर पर कितने वर्षों में यह धन अपने आप का {2} गुना हो जाएगा।'),
+'day':('Today is {0}. After {1} days, it will be:','आज {0h} है। {1} दिनों के बाद कौन-सा दिन होगा?')}
+def qtext(k,a):
+    d=lambda s:s.replace('{0h}',DH[DE.index(a[0])] if a and a[0] in DE else '')
+    return tuple(d(x).format(*a) for x in QT[k])
