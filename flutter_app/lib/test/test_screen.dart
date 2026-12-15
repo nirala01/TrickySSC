@@ -6,6 +6,7 @@ import '../ui/dark.dart';
 import '../ui/nav.dart';
 
 import '../aic.dart';
+import '../app_update.dart';
 import '../aic_io.dart';
 import '../data.dart';
 import '../revision.dart';
@@ -443,6 +444,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
     if (pr.current < unit.from || pr.current > unit.to) pr.current = unit.from;
     pr.visited.add(pr.current);
     WidgetsBinding.instance.addObserver(this);
+    AppUpdater.hold++; // TSSC-INAPPUPDATE-V4: no app update is installed while a test is open
     _start();
     _loadSaved(); // TSSC-PRACSAVE-V1 (TSSC-QSAVE-V1: every test, so the Save icon shows its state)
   }
@@ -451,6 +453,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
   void dispose() {
     _timer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
+    if (AppUpdater.hold > 0) AppUpdater.hold--;
     _scroll.dispose();
     super.dispose();
   }

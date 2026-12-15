@@ -19,6 +19,12 @@ from googleapiclient.http import MediaFileUpload
 pkg, aab, tracks, name = sys.argv[1], sys.argv[2], [t for t in sys.argv[3].split(',') if t], sys.argv[4]
 notes = (os.environ.get('NOTES') or '').strip().splitlines()
 notes = (notes[0] if notes else 'Improvements and fixes.')[:500]
+# In-app update priority, 0 to 5 (PRIORITY). The app opens Play's full-screen update by itself at 4 or 5;
+# below that it downloads the update in the background.
+try:
+    priority = max(0, min(5, int(os.environ.get('PRIORITY') or 0)))
+except ValueError:
+    priority = 0
 
 socket.setdefaulttimeout(900)
 creds = service_account.Credentials.from_service_account_info(
@@ -37,9 +43,9 @@ except Exception:
 for t in tracks:
     edits.tracks().update(packageName=pkg, editId=eid, track=t, body={
         'track': t,
-        'releases': [{'name': name, 'versionCodes': [str(code)], 'status': 'completed',
+        'releases': [{'name': name, 'versionCodes': [str(code)], 'status': 'completed', 'inAppUpdatePriority': priority,
                       'releaseNotes': [{'language': lang, 'text': notes}]}],
     }).execute()
-    print('Release', name, 'set on track', t)
+    print('Release', name, 'set on track', t, '- update priority', priority)
 edits.commit(packageName=pkg, editId=eid).execute()
 print('Done: %s is on %s' % (name, ', '.join(tracks)))

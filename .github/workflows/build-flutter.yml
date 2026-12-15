@@ -29,6 +29,10 @@ on:
         description: 'Also send this build to production (full rollout; Google reviews it first)'
         type: boolean
         default: false
+      urgent:
+        description: 'Urgent fix: students get the full-screen update as soon as they open the app'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -145,6 +149,7 @@ jobs:
           PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           TRACKS: ${{ format('internal{0}{1}', (github.event_name == 'workflow_dispatch' && inputs.closed) && ',alpha' || '', (github.event_name == 'workflow_dispatch' && inputs.production) && ',production' || '') }}
           NOTES: ${{ github.event.head_commit.message }}
+          PRIORITY: ${{ (github.event_name == 'workflow_dispatch' && inputs.urgent) && '5' || '0' }}
         run: |
           if [ -z "${PLAY_JSON:-}" ]; then echo "::notice::PLAY_SERVICE_ACCOUNT_JSON is not set, so the Play upload is skipped."; exit 0; fi
           pip install -q google-api-python-client google-auth

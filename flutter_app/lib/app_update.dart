@@ -1,6 +1,15 @@
 // TSSC-INAPPUPDATE-V1: Google Play in-app updates.
 // When Play has a newer version for this phone (testers and, after launch, everyone), the app shows
 // "Update available" on Home and a red dot on Me; one tap installs it without leaving the app.
+//
+// TSSC-INAPPUPDATE-V4: updates without asking the student to do anything.
+// - On opening the app, a newer version starts downloading in the background (Google Play shows its own small
+//   "Update" sheet once; the student keeps using the app while it downloads).
+// - When the download is done, Home shows "Update ready - Restart". If the student ignores it, the update is
+//   installed by itself the next time the app is opened, or when they come back after 5 minutes or more away.
+// - Never while a test is open ([AppUpdater.hold]).
+// - A release marked urgent in the build workflow (Play in-app update priority 4 or 5) opens Play's full-screen
+//   update by itself instead.
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -21,6 +30,56 @@ class AppUpdater {
   static AppUpdateInfo? _info;
   static bool _busy = false;
 
+  /// TSSC-INAPPUPDATE-V4: true once the update is downloaded and only has to be installed.
+  static final ValueNotifier<bool> ready = ValueNotifier<bool>(false);
+
+  /// True while the update is downloading in the background.
+  static final ValueNotifier<bool> downloading = ValueNotifier<bool>(false);
+
+  /// How many tests are open. An update is never installed while this is above 0.
+  static int hold = 0;
+
+  static bool _autoRan = false, _opened = false, _installing = false;
+  static AppLifecycleListener? _life;
+  static DateTime? _pausedAt;
+
+  /// Installs a downloaded update (the app closes and comes back on the new version). Nothing while a test is open.
+  static Future<void> installIfReady() async {
+    if (!ready.value || hold > 0 || _installing) return;
+    _installing = true;
+    try {
+      await InAppUpdate.completeFlexibleUpdate();
+    } catch (_) {
+    } finally {
+      _installing = false;
+    }
+  }
+
+  /// On opening the app (once per opening): an urgent release opens Play's full-screen update; any other newer
+  /// version downloads in the background. Not awaited by the caller: it ends when the download ends.
+  static Future<void> auto() async {
+    if (_autoRan || _busy || hold > 0 || ready.value) return;
+    final i = _info;
+    if (i == null || available.value == null) return;
+    _autoRan = true;
+    _busy = true;
+    try {
+      // ignore: unnecessary_cast
+      final urgent = ((i.updatePriority as int?) ?? 0) >= 4;
+      if (urgent && i.immediateUpdateAllowed) {
+        await InAppUpdate.performImmediateUpdate();
+      } else if (i.flexibleUpdateAllowed) {
+        downloading.value = true;
+        final r = await InAppUpdate.startFlexibleUpdate();
+        if (r == AppUpdateResult.success) ready.value = true;
+      }
+    } catch (_) {
+    } finally {
+      downloading.value = false;
+      _busy = false;
+    }
+  }
+
   /// Why the last check found nothing: null = Play answered; otherwise Play's error (shown in Me > App updates).
   static String? lastError;
 
@@ -33,6 +92,24 @@ class AppUpdater {
       lastError = null;
       final has = i.updateAvailability == UpdateAvailability.updateAvailable ||
           i.updateAvailability == UpdateAvailability.developerTriggeredUpdateInProgress;
+      // TSSC-INAPPUPDATE-V4: coming back after 5 minutes or more away installs a downloaded update, like a fresh
+      // opening. Not at the moment of leaving: the student may only be on a web page, a payment or a sign-in that
+      // the app itself opened, and installing would close it.
+      _life ??= AppLifecycleListener(
+        onPause: () => _pausedAt = DateTime.now(),
+        onResume: () {
+          final t = _pausedAt;
+          _pausedAt = null;
+          if (t != null && DateTime.now().difference(t) >= const Duration(minutes: 5)) installIfReady();
+        },
+      );
+      final first = !_opened;
+      _opened = true;
+      if (i.installStatus == InstallStatus.downloaded) {
+        ready.value = true;
+        // downloaded in an earlier visit and never installed: install it now, on opening
+        if (first) installIfReady();
+      }
       available.value = has ? (i.availableVersionCode ?? 0) : null;
       return has;
     } catch (e) {
@@ -44,6 +121,18 @@ class AppUpdater {
   /// Installs the update: full-screen Play update when allowed, else a background download and restart.
   /// Falls back to the Play Store page.
   static Future<void> update(BuildContext context) async {
+    if (ready.value) {
+      // TSSC-INAPPUPDATE-V4: already downloaded, so only the restart is left
+      final h = hold;
+      hold = 0; // the student asked for it
+      await installIfReady();
+      hold = h;
+      return;
+    }
+    if (downloading.value) {
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(const SnackBar(content: Text('The update is downloading. The app will offer a restart when it is ready.')));
+      return;
+    }
     if (_busy) return;
     _busy = true;
     final msg = ScaffoldMessenger.maybeOf(context);
@@ -152,9 +241,9 @@ class UpdateStrip extends StatelessWidget {
   const UpdateStrip({super.key});
 
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder<int?>(
-        valueListenable: AppUpdater.available,
-        builder: (_, v, __) => v == null
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: Listenable.merge([AppUpdater.available, AppUpdater.ready, AppUpdater.downloading]),
+        builder: (_, __) => AppUpdater.available.value == null && !AppUpdater.ready.value
             ? const SizedBox.shrink()
             : Padding(
                 padding: const EdgeInsets.only(bottom: 8),
@@ -170,13 +259,20 @@ class UpdateStrip extends StatelessWidget {
                         Icon(Icons.system_update_rounded, color: fgc(const Color(0xFF15803D)), size: 22),
                         const SizedBox(width: 10),
                         Expanded(
-                          child: Text('New version available', style: TextStyle(fontWeight: FontWeight.w800, color: fgc(const Color(0xFF14532D)), fontSize: 14.5)),
+                          child: Text(
+                              AppUpdater.ready.value
+                                  ? 'Update ready'
+                                  : AppUpdater.downloading.value
+                                      ? 'Downloading the update…'
+                                      : 'New version available',
+                              style: TextStyle(fontWeight: FontWeight.w800, color: fgc(const Color(0xFF14532D)), fontSize: 14.5)),
                         ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-                          decoration: BoxDecoration(color: const Color(0xFF16A34A), borderRadius: BorderRadius.circular(10)),
-                          child: const Text('Update', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800)),
-                        ),
+                        if (AppUpdater.ready.value || !AppUpdater.downloading.value)
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+                            decoration: BoxDecoration(color: const Color(0xFF16A34A), borderRadius: BorderRadius.circular(10)),
+                            child: Text(AppUpdater.ready.value ? 'Restart' : 'Update', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800)),
+                          ),
                       ]),
                     ),
                   ),

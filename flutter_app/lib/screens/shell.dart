@@ -295,9 +295,8 @@ class _AppShellState extends State<AppShell> {
 
   void _onUpdate() {
     if (AppUpdater.available.value == null) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) showUpdatePopup(context);
-    });
+    // TSSC-INAPPUPDATE-V4: no popup of our own; the update downloads in the background
+    AppUpdater.auto();
   }
 
   /// On entering the app: a student with no pass sees Full Access (with a link to every other pass);
@@ -307,7 +306,7 @@ class _AppShellState extends State<AppShell> {
     _welcomed = widget.user.uid;
     // TSSC-INAPPUPDATE-V2: a waiting app update comes first, as a popup
     final upd = await AppUpdater.check().timeout(const Duration(seconds: 6), onTimeout: () => false);
-    if (upd && mounted) await showUpdatePopup(context);
+    if (upd) AppUpdater.auto(); // TSSC-INAPPUPDATE-V4: in the background, not awaited
     if (!mounted) return;
     if (!sellInApp) {
       // TSSC-WEBONLY-V1: nothing is sold in the app, so no pass offer on entering
