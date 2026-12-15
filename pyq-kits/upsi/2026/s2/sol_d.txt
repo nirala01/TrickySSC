@@ -1,0 +1,400 @@
+[Q121]
+S Number the seats ¦ सीटों को क्रम दें
+Facing the centre, right means anticlockwise. Put A at seat 1; then B is at seat 3. ¦ केंद्र की ओर मुख हो तो दायाँ = वामावर्त। A को सीट 1 पर रखें; तब B सीट 3 पर है।
+S Place D ¦ D को रखें
+Neighbours of A are seats 2 and 6; of B seats 2 and 4. So D is at seat 5. ¦ A के पड़ोसी सीट 2 और 6; B के सीट 2 और 4 हैं। अतः D सीट 5 पर है।
+S Place F ¦ F को रखें
+F is not next to D, so it is not at 4 or 6. Only seat 2 is left. ¦ F, D के बगल में नहीं है, अतः सीट 4 या 6 पर नहीं। केवल सीट 2 बचती है।
+S Answer ¦ उत्तर
+Seat 2 is just to the right of A, so F is there. C and E take seats 4 and 6. ¦ सीट 2, A के ठीक दाईं ओर है, अतः वहाँ F है। C और E सीट 4 और 6 पर हैं।
+T The seat between A and B is next to neither 4, 5 nor 6 → it must be F. ¦ A और B के बीच वाली सीट D से दूर है → वहाँ F ही होगा।
+[Q122]
+S Number from the left ¦ बाएँ से क्रम
+5-1, %-2, 3-3, 7-4, &-5, 9-6, $-7, 1-8, @-9, 4-10
+S 8th to the right of % ¦ % के दाएँ 8वाँ
+\( 2 + 8 = 10 \)th place, which is 4. ¦ \( 2 + 8 = 10 \)वाँ स्थान, जो 4 है।
+S 3rd to the left of it ¦ उसके बाएँ तीसरा
+\( 10 - 3 = 7 \)th place ¦ \( 10 - 3 = 7 \)वाँ स्थान
+S Answer ¦ उत्तर
+The 7th element is $. ¦ 7वाँ तत्त्व $ है।
+T Right 8 and left 3 = right 5 of %: the answer is the 5th element after %. ¦ दाएँ 8 और बाएँ 3 = % के दाएँ 5वाँ तत्त्व।
+[Q123]
+S Rule ¦ नियम
+Value = 2 × position in the alphabet ¦ मान = 2 × वर्णमाला में स्थान
+S Positions ¦ स्थान
+F = 6, L = 12, O = 15, W = 23, E = 5, R = 18
+S Sum of positions ¦ स्थानों का योग
+\( 6 + 12 + 15 + 23 + 5 + 18 = 79 \)
+S Double it ¦ दुगुना करें
+\( 79 \times 2 = 158 \)
+T Add the positions first and double only once. ¦ पहले स्थान जोड़ें, फिर एक बार दुगुना करें।
+[Q124]
+S Compare the letters ¦ अक्षरों की तुलना
+C → A and F → D: each goes back by 2. ¦ C → A और F → D: हर अक्षर 2 पीछे।
+S Compare the number ¦ संख्या की तुलना
+5 → 3: reduced by 2. ¦ 5 → 3: 2 कम।
+S Apply to E7H ¦ E7H पर लागू करें
+E → C, 7 → 5, H → F
+S Answer ¦ उत्तर
+C5F
+T Every item is reduced by 2, so the answer is the first word of the question itself. ¦ हर चीज़ 2 कम होती है, अतः उत्तर प्रश्न का पहला पद ही है।
+[Q125]
+S Replace the symbols ¦ प्रतीक बदलें
+\( (74574 + 78346) \div 5 \)
+S Add ¦ जोड़ें
+\( 74574 + 78346 = 152920 \)
+S Divide ¦ भाग दें
+\( 152920 \div 5 \)
+S Answer ¦ उत्तर
+\( = 30584 \)
+T Dividing by 5 = double and cut one zero: \( 305840 \div 10 = 30584 \). ¦ 5 से भाग = दुगुना करके एक शून्य हटाएँ: \( 305840 \div 10 = 30584 \)।
+[Q126]
+S Lipstick ¦ लिपस्टिक
+\( 48.17 - 20.15 = 28.02 \)
+S Conditioner ¦ कंडीशनर
+\( 38.22 - 5.93 = 32.29 \)
+S Talcum powder and shampoo ¦ टैल्कम पाउडर और शैम्पू
+\( 29.14 - 14.97 = 14.17 \); \( 12.21 - 7.88 = 4.33 \)
+S Compare ¦ तुलना
+32.29 is the highest, so the answer is Conditioner. ¦ 32.29 सबसे अधिक है, अतः उत्तर कंडीशनर है।
+T Conditioner also leads in percentage growth (more than 6 times). ¦ प्रतिशत वृद्धि में भी कंडीशनर आगे है (6 गुना से अधिक)।
+[Q127]
+S Change to numbers ¦ संख्याओं में बदलें
+C = 100, XC = 90, LXXV = 75, XXX = 30
+S Differences ¦ अंतर
+\( 100 - 90 = 10,\ 90 - 75 = 15 \); next 20 and 25. ¦ \( 100 - 90 = 10,\ 90 - 75 = 15 \); अगले 20 और 25।
+S Missing number ¦ लुप्त संख्या
+\( 75 - 20 = 55 \); check \( 55 - 25 = 30 \) ✓ ¦ \( 75 - 20 = 55 \); जाँच \( 55 - 25 = 30 \) ✓
+S In Roman numerals ¦ रोमन में
+55 = LV
+T L = 50, V = 5 → LV = 55. ¦ L = 50, V = 5 → LV = 55।
+[Q128]
+S Sales of C4 ¦ C4 की बिक्री
+2024: 96, 2025: 100
+S Add ¦ जोड़ें
+\( 96 + 100 = 196 \)
+S Divide by 2 ¦ 2 से भाग दें
+\( 196 \div 2 \)
+S Average ¦ औसत
+\( = 98 \) lakhs ¦ \( = 98 \) लाख
+T The average of two numbers is the middle of them: 96 and 100 → 98. ¦ दो संख्याओं का औसत उनके ठीक बीच में: 96 और 100 → 98।
+[Q129]
+S Rule ¦ नियम
+In a vertical mirror, left and right change places. ¦ ऊर्ध्वाधर दर्पण में बाएँ और दाएँ बदल जाते हैं।
+S Reverse the order ¦ क्रम उलटें
+△○□ becomes □○△. ¦ △○□ का क्रम □○△ हो जाता है।
+S Check the shapes ¦ आकृतियों की जाँच
+All three shapes are symmetric, so each looks the same. ¦ तीनों आकृतियाँ सममित हैं, अतः हर आकृति वैसी ही दिखती है।
+S Answer ¦ उत्तर
+□○△
+T For symmetric figures, only the order is reversed. ¦ सममित आकृतियों में केवल क्रम उलटता है।
+[Q130]
+S Look at the first pair ¦ पहला जोड़ा देखें
+\( 8^2 = 64 \)
+S Find the rule ¦ नियम
+\( 64 + 100 = 164 \)
+S Apply to 6 ¦ 6 पर लागू करें
+\( 6^2 + 100 \)
+S Answer ¦ उत्तर
+\( 36 + 100 = 136 \)
+T The last two digits of 164 are 64 = 8²; so look for 36 = 6² → 136. ¦ 164 के अंतिम दो अंक 64 = 8²; अतः 36 = 6² वाला 136 चुनें।
+[Q131]
+S Find the rule ¦ नियम
+B ↔ Y, O ↔ L, D ↔ W: each letter becomes its opposite letter (A ↔ Z). ¦ B ↔ Y, O ↔ L, D ↔ W: हर अक्षर अपने विपरीत अक्षर (A ↔ Z) में बदलता है।
+S Check with ROYAL ¦ ROYAL से जाँच
+R → I, O → L, Y → B, A → Z, L → O ✓
+S Code SILVER ¦ SILVER का कोड
+Letters: S → H, I → R, L → O, V → E, E → V, R → I ¦ अक्षर: S → H, I → R, L → O, V → E, E → V, R → I
+S Join ¦ जोड़ें
+HROEVI
+T Opposite letters add to 27: S(19) + H(8) = 27, L(12) + O(15) = 27. ¦ विपरीत अक्षरों का योग 27: S(19) + H(8) = 27, L(12) + O(15) = 27।
+[Q132]
+S Compare the letters ¦ अक्षरों की तुलना
+F → H, H → J, J → L, L → N: +2
+S Compare the numbers ¦ संख्याओं की तुलना
+6 → 10, 8 → 12, 10 → 14, 12 → 16: +4
+S Apply to the third cluster ¦ तीसरे समूह पर लागू करें
+J14 → L18, L16 → N20, N18 → P22, P20 → R24
+S Join ¦ जोड़ें
+L18N20P22R24
+T The first pair J14 → L18 is enough; only one option starts with L18. ¦ पहला जोड़ा J14 → L18 ही काफी है; केवल एक विकल्प L18 से शुरू होता है।
+[Q133]
+S Compare the letters ¦ अक्षरों की तुलना
+P → Q (+1), O → Q (+2), R → U (+3)
+S Continue ¦ आगे
+Next: T → X (+4), U → Z (+5), G → M (+6), A → H (+7), L → T (+8) ¦ शेष: T → X (+4), U → Z (+5), G → M (+6), A → H (+7), L → T (+8)
+S Check INDIA ¦ INDIA की जाँच
+I+1 = J, N+2 = P, D+3 = G, I+4 = M, A+5 = F → JPGMF ✓
+S Others ¦ शेष
+KOREA should start with L, CHINA with D and JAPAN with K, so they fail. ¦ KOREA का कोड L से, CHINA का D से और JAPAN का K से शुरू होना चाहिए, अतः ये गलत हैं।
+T Check only the first letter +1: just INDIA → J fits. ¦ केवल पहला अक्षर +1 देखें: केवल INDIA → J ठीक है।
+[Q134]
+S Find the rule ¦ नियम
+P = 16, E = 5, A = 1, C = 3, O = 15, C = 3, K = 11 → 1651315311: positions written together. ¦ P = 16, E = 5, A = 1, C = 3, O = 15, C = 3, K = 11 → 1651315311: स्थान साथ-साथ लिखे हैं।
+S Positions, first half ¦ पहला भाग
+Letters: S = 19, C = 3, O = 15, R = 18 ¦ अक्षर: S = 19, C = 3, O = 15, R = 18
+S Positions, second half ¦ दूसरा भाग
+P = 16, I = 9, O = 15, N = 14
+S Join ¦ जोड़ें
+19-3-15-18-16-9-15-14 → 19315181691514
+T Start 193 and end 14 (N): only one option has 19315… and …1514. ¦ शुरू 193 और अंत 14 (N): केवल एक विकल्प में 19315… और …1514 है।
+[Q135]
+S Formula ¦ सूत्र
+Total = left position + right position − 1 ¦ कुल = बाएँ से स्थान + दाएँ से स्थान − 1
+S Put the values ¦ मान रखें
+\( 411 + 509 - 1 \)
+S Reason ¦ कारण
+Michael is counted twice, so subtract 1. ¦ माइकल दो बार गिना गया है, अतः 1 घटाते हैं।
+S Answer ¦ उत्तर
+\( = 919 \)
+T Add and take away one: 920 − 1. ¦ जोड़कर एक घटाएँ: 920 − 1।
+[Q136]
+S First two walks ¦ पहली दो चालें
+10 m North; right turn → 7 m East. ¦ 10 मी उत्तर; दाएँ मोड़ → 7 मी पूर्व।
+S Next two walks ¦ अगली दो चालें
+Right turn → 6 m South; left turn → 5 m East. ¦ दाएँ मोड़ → 6 मी दक्षिण; बाएँ मोड़ → 5 मी पूर्व।
+S Net distances ¦ शुद्ध दूरियाँ
+North \( = 10 - 6 = 4 \) m; East \( = 7 + 5 = 12 \) m ¦ उत्तर \( = 10 - 6 = 4 \) मी; पूर्व \( = 7 + 5 = 12 \) मी
+S Shortest distance and facing ¦ न्यूनतम दूरी और दिशा
+\( \sqrt{4^2 + 12^2} = \sqrt{160} \) m, facing East. ¦ \( \sqrt{4^2 + 12^2} = \sqrt{160} \) मी, मुख पूर्व की ओर।
+T The last walk was towards East, so the facing is East; then choose the one with a square root. ¦ अंतिम चाल पूर्व की ओर थी, अतः मुख पूर्व; फिर वर्गमूल वाला विकल्प चुनें।
+[Q137]
+S Read the first part ¦ पहला भाग पढ़ें
+Priya + Rohan: Priya is the mother of Rohan. ¦ प्रिया + रोहन: प्रिया, रोहन की माँ है।
+S Read the second part ¦ दूसरा भाग पढ़ें
+Rohan * Divya: Divya is the wife of Rohan. ¦ रोहन * दिव्या: दिव्या, रोहन की पत्नी है।
+S Join ¦ जोड़ें
+Priya is the mother of Divya's husband. ¦ प्रिया, दिव्या के पति की माँ है।
+S Relation ¦ संबंध
+Priya is Divya's mother-in-law. ¦ प्रिया, दिव्या की सास है।
+T In A * B the second person is the wife; read the direction carefully. ¦ A * B में दूसरा व्यक्ति पत्नी है; दिशा ध्यान से पढ़ें।
+[Q138]
+S Find the row ¦ पंक्ति चुनें
+Use the row of 2021. ¦ 2021 वाली पंक्ति लें।
+S Read the values ¦ मान पढ़ें
+160, 150, 130, 130, 180
+S Find the highest ¦ सबसे बड़ा मान
+180
+S Company ¦ कंपनी
+180 is in the column of Company 5. ¦ 180 कंपनी 5 के स्तंभ में है।
+T Read only one row, not the whole table. ¦ पूरी तालिका नहीं, केवल एक पंक्ति पढ़ें।
+[Q139]
+S Let the number be x ¦ संख्या x मानें
+\( x + 25\% \) of \( x = 450 \) ¦ \( x + x \) का \( 25\% = 450 \)
+S Write as a fraction ¦ भिन्न में लिखें
+\( \dfrac{125}{100} x = 450 \)
+S Solve ¦ हल करें
+\( x = 450 \times \dfrac{4}{5} \)
+S Answer ¦ उत्तर
+\( x = 360 \)
+T 25% = 1/4 → new number is 5 parts = 450, 1 part = 90, old = 4 parts = 360. ¦ 25% = 1/4 → नई संख्या 5 भाग = 450, 1 भाग = 90, पुरानी 4 भाग = 360।
+[Q140]
+S Split into two series ¦ दो श्रृंखलाएँ बनाएँ
+Odd places: 1005, 1010, 1015, 1020 (+5) ¦ विषम स्थान: 1005, 1010, 1015, 1020 (+5)
+S Even places ¦ सम स्थान
+9990, 9980, ?, 9960
+S Rule ¦ नियम
+It falls by 10. ¦ इसमें 10 घटता है।
+S Answer ¦ उत्तर
+\( 9980 - 10 = 9970 \)
+T Big and small numbers alternate → two series mixed together. ¦ बड़ी और छोटी संख्याएँ बारी-बारी → दो मिली हुई श्रृंखलाएँ।
+[Q141]
+S Think of squares ¦ वर्ग सोचें
+\( 97^2 = 9409 \)
+S Next ¦ आगे
+\( 87^2 = 7569 \)
+S Next ¦ आगे
+\( 89^2 = 7921 \)
+S Check 8271 ¦ 8271 की जाँच
+\( 90^2 = 8100 \) and \( 91^2 = 8281 \), so 8271 is not a perfect square. ¦ \( 90^2 = 8100 \) और \( 91^2 = 8281 \), अतः 8271 पूर्ण वर्ग नहीं है।
+T A square ending in 1 has an even tens digit; in 8271 it is 7 (odd). ¦ 1 पर समाप्त वर्ग में दहाई अंक सम होता है; 8271 में वह 7 (विषम) है।
+[Q142]
+S Interest ¦ ब्याज
+\( 69906 - 36600 = 33306 \)
+S Interest of one year ¦ एक वर्ष का ब्याज
+\( 36600 \times \dfrac{7}{100} = 2562 \)
+S Time ¦ समय
+\( 33306 \div 2562 \)
+S Answer ¦ उत्तर
+\( = 13 \) years ¦ \( = 13 \) वर्ष
+T Last digit: \( 2 \times 3 = 6 \) → 13 years gives 33306. ¦ अंतिम अंक: \( 2 \times 3 = 6 \) → 13 वर्ष से 33306।
+[Q143]
+S First pair ¦ पहला जोड़ा
+\( 16^2 = 256 \)
+S Rule ¦ नियम
+Second number = square of the first ¦ दूसरी संख्या = पहली का वर्ग
+S Apply to 43 ¦ 43 पर लागू करें
+\( 43^2 = (40 + 3)^2 = 1600 + 240 + 9 \)
+S Answer ¦ उत्तर
+\( = 1849 \)
+T \( 43 = 50 - 7 \): \( 25 - 7 = 18 \) and \( 7^2 = 49 \) → 1849. ¦ \( 43 = 50 - 7 \): \( 25 - 7 = 18 \) और \( 7^2 = 49 \) → 1849।
+[Q144]
+S Rule ¦ नियम
+M to Z → capital; A to L → small. ¦ M से Z → बड़े अक्षर; A से L → छोटे अक्षर।
+S Letters before M ¦ M से पहले के अक्षर
+H, I, A, L are small: h, i, a, l. ¦ H, I, A, L छोटे होंगे: h, i, a, l।
+S Letters from M onwards ¦ M से आगे के अक्षर
+M and Y are capital. ¦ M और Y बड़े होंगे।
+S Join ¦ जोड़ें
+hiMalaYa
+T Only two letters (M and Y) are capital. ¦ केवल दो अक्षर (M और Y) बड़े होंगे।
+[Q145]
+S Digits of 457 ¦ 457 के अंक
+4, 5, 7
+S Find the rule ¦ नियम
+First × third − second: \( 4 \times 7 - 5 = 23 \) ✓ ¦ पहला × तीसरा − दूसरा: \( 4 \times 7 - 5 = 23 \) ✓
+S Apply to 749 ¦ 749 पर लागू करें
+\( 7 \times 9 - 4 \)
+S Answer ¦ उत्तर
+\( = 63 - 4 = 59 \)
+T Try products of the end digits first: 28 is close to 23 (28 − 5). ¦ पहले सिरों के अंकों का गुणा देखें: 28, 23 के पास है (28 − 5)।
+[Q146]
+S Take clockwise as + ¦ दक्षिणावर्त को + लें
+\( +135 - 225 \)
+S Net turn ¦ कुल घुमाव
+\( = -90^\circ \), i.e. 90° anticlockwise. ¦ \( = -90^\circ \), अर्थात् 90° वामावर्त।
+S Start from South ¦ दक्षिण से शुरू
+Anticlockwise from South is towards East. ¦ दक्षिण से वामावर्त घूमना पूर्व की ओर है।
+S Answer ¦ उत्तर
+He faces East. ¦ उसका मुँह पूर्व की ओर है।
+T Anticlockwise order: South → East → North → West. ¦ वामावर्त क्रम: दक्षिण → पूर्व → उत्तर → पश्चिम।
+[Q147]
+S Look at ACE ¦ ACE देखें
+One letter is skipped each time: A (B) C (D) E. ¦ हर बार एक अक्षर छूटा है: A (B) C (D) E।
+S BDF and DFH ¦ BDF और DFH
+B (C) D (E) F and D (E) F (G) H follow the same rule. ¦ B (C) D (E) F और D (E) F (G) H में भी यही नियम है।
+S CEI ¦ CEI
+C (D) E, then E (F, G, H) I skips three letters. ¦ C (D) E, फिर E (F, G, H) I में तीन अक्षर छूटे हैं।
+S Answer ¦ उत्तर
+CEI is different. ¦ CEI अलग है।
+T CEG would have been regular; CEI breaks the pattern. ¦ CEG नियमित होता; CEI क्रम तोड़ता है।
+[Q148]
+S Read the statement ¦ कथन पढ़ें
+P = Q < R and R ≥ S > T. ¦ P = Q < R और R ≥ S > T।
+S Check R and T ¦ R और T की जाँच
+R ≥ S and S > T give R > T — certain. ¦ R ≥ S और S > T से R > T — निश्चित।
+S Check P, Q with S ¦ P, Q और S की जाँच
+The signs change direction at R, so no relation is certain. ¦ R पर चिह्न की दिशा बदलती है, अतः कोई संबंध निश्चित नहीं।
+S Check Q and T ¦ Q और T की जाँच
+This is also not certain for the same reason. ¦ इसी कारण यह भी निश्चित नहीं है।
+T Same direction (≥, >) → sure result; opposite direction (<, ≥) → no result. ¦ एक ही दिशा (≥, >) → निश्चित; विपरीत दिशा (<, ≥) → कोई निष्कर्ष नहीं।
+[Q149]
+S One day's work ¦ एक दिन का काम
+\( \dfrac{1}{21} + \dfrac{1}{30} \)
+S Add with LCM 210 ¦ LCM 210 से जोड़ें
+\( \dfrac{10 + 7}{210} = \dfrac{17}{210} \)
+S Time together ¦ साथ में समय
+\( \dfrac{210}{17} \) days ¦ \( \dfrac{210}{17} \) दिन
+S Answer ¦ उत्तर
+\( \approx 12.35 \) days ¦ \( \approx 12.35 \) दिन
+T \( \dfrac{ab}{a + b} = \dfrac{21 \times 30}{51} = \dfrac{630}{51} \approx 12.35 \)
+[Q150]
+S Powers ¦ घात
+\( 7^3 = 343,\ 2^2 = 4 \)
+S Bracket ¦ कोष्ठक
+\( 343 + 4 = 347 \)
+S Multiplication ¦ गुणा
+\( 4 \times 3 = 12 \)
+S Subtract ¦ घटाएँ
+\( 347 - 12 = 335 \)
+T 347 is the trap: do not stop before subtracting 12. ¦ 347 भ्रामक विकल्प है: 12 घटाए बिना न रुकें।
+[Q151]
+S Total runs ¦ कुल रन
+\( 5 \times 42 = 210 \)
+S Runs of P, S and T ¦ P, S और T के रन
+\( 210 - 135 = 75 \)
+S Write in terms of T ¦ T के रूप में लिखें
+P = T + 9 and S = T + 6: \( (T + 9) + (T + 6) + T = 75 \) ¦ P = T + 9 और S = T + 6: \( (T + 9) + (T + 6) + T = 75 \)
+S Solve ¦ हल करें
+\( 3T = 60 \Rightarrow T = 20 \)
+T Q + R is given together, so the line about Q alone is not needed. ¦ Q + R साथ में दिया है, अतः केवल Q वाली पंक्ति की जरूरत नहीं।
+[Q152]
+S Differences ¦ अंतर
+\( 174 - 150 = 24,\ 222 - 174 = 48 \)
+S Continue ¦ आगे
+\( 246 - 222 = 24,\ 294 - 246 = 48 \)
+S Rule ¦ नियम
++24 and +48 alternate; the next is +24. ¦ +24 और +48 बारी-बारी; अगला +24।
+S Answer ¦ उत्तर
+\( 294 + 24 = 318 \); check \( 318 + 48 = 366 \) ✓ ¦ \( 294 + 24 = 318 \); जाँच \( 318 + 48 = 366 \) ✓
+T Two steps = +72 always: \( 246 + 72 = 318 \). ¦ दो चरण = हमेशा +72: \( 246 + 72 = 318 \)।
+[Q153]
+S Find the rule ¦ नियम
+N → Q, O → R, T → W, E → H: +3 ¦ N → Q, O → R, T → W, E → H: +3
+S First four letters ¦ पहले चार अक्षर
+M → P, O → R, U → X, N → Q
+S Last four letters ¦ अंतिम चार अक्षर
+Here T → W, A → D, I → L, N → Q ¦ यहाँ T → W, A → D, I → L, N → Q
+S Join ¦ जोड़ें
+PRXQWDLQ
+T Options differ at the 5th letter: T + 3 = W, not X. ¦ विकल्प 5वें अक्षर पर अलग हैं: T + 3 = W, X नहीं।
+[Q154]
+S Rule ¦ नियम
+With a vertical mirror on the right, left and right change places. ¦ दाईं ओर ऊर्ध्वाधर दर्पण में बाएँ-दाएँ बदलते हैं।
+S Order of letters ¦ अक्षरों का क्रम
+"resemble" is read backwards: e, l, b, m, e, s, e, r. ¦ "resemble" उलटे क्रम में: e, l, b, m, e, s, e, r।
+S Shape of letters ¦ अक्षरों की आकृति
+Each letter is turned sideways; b looks like d. ¦ हर अक्षर पार्श्व में पलटता है; b, d जैसा दिखता है।
+S Choose ¦ चुनें
+Only figure 4 has the reversed order and reversed letters. ¦ केवल आकृति 4 में क्रम और अक्षर दोनों उलटे हैं।
+T The image must start with the last letter e; figures 1 to 3 start with r. ¦ प्रतिबिंब अंतिम अक्षर e से शुरू होगा; आकृति 1 से 3, r से शुरू हैं।
+[Q155]
+S First set ¦ पहला समूह
+\( 2 + 5 + 6 = 13 \), and 256 reversed is 652. ¦ \( 2 + 5 + 6 = 13 \), और 256 उलटने पर 652।
+S Second set ¦ दूसरा समूह
+\( 1 + 4 + 4 = 9 \), and 144 reversed is 441. ¦ \( 1 + 4 + 4 = 9 \), और 144 उलटने पर 441।
+S Check 196 ¦ 196 की जाँच
+\( 1 + 9 + 6 = 16 \), and 196 reversed is 691 ✓ ¦ \( 1 + 9 + 6 = 16 \), और 196 उलटने पर 691 ✓
+S Check the others ¦ शेष की जाँच
+495 reversed is 594, not 972; 819 has digit sum 18, not 14; 16 reversed is 61, not 46. ¦ 495 उलटने पर 594 है, 972 नहीं; 819 का अंक-योग 18 है, 14 नहीं; 16 उलटने पर 61 है, 46 नहीं।
+T Pattern: (number, sum of digits, number reversed). ¦ पैटर्न: (संख्या, अंकों का योग, उलटी संख्या)।
+[Q156]
+S Letters ¦ अक्षर
+A(1), C(3), F(6), J(10), O(15): +2, +3, +4, +5
+S Next letter ¦ अगला अक्षर
+\( 15 + 6 = 21 \) → U
+S Numbers ¦ संख्याएँ
+2, 4, 8, 14, 22: +2, +4, +6, +8
+S Next number ¦ अगली संख्या
+\( 22 + 10 = 32 \). Answer: U32 ¦ \( 22 + 10 = 32 \)। उत्तर: U32
+T U30 is the trap; the number gap is +10, not +8. ¦ U30 भ्रामक है; संख्या में अंतर +10 है, +8 नहीं।
+[Q157]
+S Rule ¦ नियम
+In a water image top and bottom change; left and right stay the same. ¦ जल प्रतिबिंब में ऊपर-नीचे बदलते हैं; बाएँ-दाएँ वही रहते हैं।
+S Order ¦ क्रम
+The order stays L, 4, N, P, 9, X, 6, so figure 2 is out. ¦ क्रम L, 4, N, P, 9, X, 6 ही रहता है, अतः आकृति 2 हट जाती है।
+S Shape ¦ आकृति
+Each character must be upside down, so figure 4 (unchanged) is out. ¦ हर वर्ण ऊपर-नीचे उलटा होना चाहिए, अतः आकृति 4 (बिना बदलाव) हट जाती है।
+S Compare figures 1 and 3 ¦ आकृति 1 और 3 की तुलना
+In figure 3 the last 6 is not inverted. So figure 1 is correct. ¦ आकृति 3 में अंतिम 6 उलटा नहीं है। अतः आकृति 1 सही है।
+T The options differ only at the last character, so check the 6. ¦ विकल्पों में अंतर केवल अंतिम वर्ण का है, अतः 6 देखें।
+[Q158]
+S Kiara and Sita ¦ कियारा और सीता
+Kiara is Rohan's daughter and Sita's granddaughter, so Sita is taken as Rohan's mother. ¦ कियारा रोहन की बेटी और सीता की पोती है, अतः सीता रोहन की माँ है।
+S Rohan and Neha ¦ रोहन और नेहा
+They are brother and sister, so Sita is Neha's mother too. ¦ वे भाई-बहन हैं, अतः सीता नेहा की भी माँ है।
+S Anika and Neha ¦ अनिका और नेहा
+Anika is Neha's daughter. ¦ अनिका नेहा की बेटी है।
+S Relation ¦ संबंध
+Daughter of Sita's daughter = granddaughter. ¦ सीता की बेटी की बेटी = नातिन।
+T In English both a son's and a daughter's daughter are "granddaughter". ¦ बेटे की बेटी पोती और बेटी की बेटी नातिन; अंग्रेज़ी में दोनों granddaughter।
+[Q159]
+S Largest number ¦ सबसे बड़ी संख्या
+Digits in falling order: 9863 ¦ अंक घटते क्रम में: 9863
+S Smallest number ¦ सबसे छोटी संख्या
+Digits in rising order: 3689 ¦ अंक बढ़ते क्रम में: 3689
+S Subtract ¦ घटाएँ
+\( 9863 - 3689 \)
+S Answer ¦ उत्तर
+\( = 6174 \)
+T The difference is always a multiple of 9: only 6174 (digit sum 18) qualifies. ¦ अंतर हमेशा 9 का गुणज होता है: केवल 6174 (अंक-योग 18) ऐसा है।
+[Q160]
+S My father's only son ¦ मेरे पिता का इकलौता पुत्र
+The speaker is a man, so this is the speaker himself. ¦ बोलने वाला पुरुष है, अतः यह वह स्वयं है।
+S Replace ¦ बदलें
+"She is my daughter." ¦ "वह मेरी पुत्री है।"
+S Relation ¦ संबंध
+The woman is the man's daughter. ¦ महिला पुरुष की पुत्री है।
+S Check the trap ¦ भ्रामक विकल्प
+Niece would need a brother, but he is the only son. ¦ भतीजी के लिए भाई चाहिए, पर वह इकलौता पुत्र है।
+T "My father's only son" said by a man = "I". ¦ पुरुष के मुँह से "मेरे पिता का इकलौता पुत्र" = "मैं"।
