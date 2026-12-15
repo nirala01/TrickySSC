@@ -7,7 +7,7 @@
 |---|---|---|---|
 | 2026/s1 | 14 Mar S1 | up-police-si-2026-14-mar-shift-1 | DONE (160/160) |
 | 2026/s2 | 14 Mar S2 | up-police-si-2026-14-mar-shift-2 | DONE (160/160) |
-| 2026/s3 | 15 Mar S1 | up-police-si-2026-15-mar-shift-1 | to do |
+| 2026/s3 | 15 Mar S1 | up-police-si-2026-15-mar-shift-1 | DONE (160/160) |
 | 2026/s4 | 15 Mar S2 | up-police-si-2026-15-mar-shift-2 | to do |
 
 Commands (from this folder): `python3 2026/sN/cut.py <page PNG folder>`, `python3 kit/checks_src.py 2026/sN`, `python3 kit/build_shift.py 2026/sN PREFIX`, `python3 kit/checks.py 2026/sN PREFIX` (must print "errors: none"), `python3 kit/figdocx.py 2026/sN PREFIX "title"`.
@@ -19,6 +19,7 @@ Keys are solved independently; ticks in the scans are a candidate's marks. New c
 ## Doubtful keys
 - 2026/s1: Q1 (B "की बजाय" also questioned by some), Q25 (asks "वाच्य" but options are sentence types), Q37 (A vs B), Q94 (3 counting the first toll), Q117 (g)
 - 2026/s2: Q10 (C; A differs only in word order), Q14 (B vs the wider A), Q38 (C vs B), Q53 (SIA - A), Q68 (Tamil Nadu)
+- 2026/s3: Q20 (paper calls the epic 'Haldighati' a novel), Q45 (B yellow; many undivided roads use broken white), Q85 (A; D if college is taken as a building), Q133 (A, +64)
 
 ## Next
 s3 = 15 Mar S1 (Adda247 PDF, page 2 and 31 are adverts), s4 = 15 Mar S2 (pages 2 and 30 are adverts); both scans checked page by page as complete, not yet solved. Extract the scan image of each page with pdfimages (no watermark), then follow the s2 files. Keep each source file under about 100 KB when writing it in one command.

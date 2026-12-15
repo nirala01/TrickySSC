@@ -26,6 +26,7 @@ for a, b, s, t in zip(qe, qh, se, sh):
         steps = e.count('sol-step'); bul = e.count('sol-bullet"'); sec = e.count('sol-section')
         if sub in 'NR' and steps < 4: err.append((n, lang, f'steps {steps}'))
         if sub == 'G' and (bul < 7 or sec != 1): err.append((n, lang, f'gk bullets {bul} sec {sec}'))
+        if sub == 'H' and any(e.count(f'\u0935\u093f\u0915\u0932\u094d\u092a ({L})') != 1 + (L == a['correct']) for L in 'ABCD'): err.append((n, lang, 'option note label'))
         if sub == 'H' and bul < 4: err.append((n, lang, f'hindi bullets {bul}'))
         L = a['correct']
         if f'({L})' not in e.split('sol-verdict')[1]: err.append((n, lang, 'verdict letter'))

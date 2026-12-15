@@ -81,10 +81,11 @@ assert sorted(SOL) == NUMS, ('solutions', [n for n in NUMS if n not in SOL])
 def solve(n, i):
     s = M[n][0]; raw, trick, step, fact = [], '', 0, False
     if s == 'H':
-        tx = opts(Q[n], 'HI')
+        tx = opts(Q[n], 'HI'); seen = False   # 'C' before the 'A' note = context, after it = option (C)
         for l in SOL[n]:
             k, v = l[0], l[2:]
-            if k == 'C': raw.append('-> ' + v)
+            seen = seen or k == 'A'
+            if k == 'C' and not seen: raw.append('-> ' + v)
             elif k in 'ABCD':
                 t = tx['ABCD'.index(k)]
                 raw.append(f'-> \u0935\u093f\u0915\u0932\u094d\u092a ({k}) \u201c{t}\u201d \u2014 {v}' if len(t) <= 60 else f'-> \u0935\u093f\u0915\u0932\u094d\u092a ({k}) \u2014 {v}')
