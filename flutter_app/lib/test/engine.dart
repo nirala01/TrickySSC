@@ -48,6 +48,7 @@ String canonSubject(String? raw) {
   if (known != null) return known;
   final low = s.toLowerCase();
   if (RegExp(r'\benglish\b|comprehension').hasMatch(low)) return 'English';
+  if (low.contains('reason')) return 'Reasoning'; // TSSC-UPP-APP-V1: "Mental Aptitude, IQ & Reasoning" is reasoning
   if (RegExp(r'quant|aptitude|numerical|\bmath').hasMatch(low)) return 'Quant';
   if (RegExp(r'aware|general studies|\bg\.?k\.?\b|current affairs').hasMatch(low)) return 'Gen. Awareness';
   if (RegExp(r'reason|intelligence|mental ability').hasMatch(low)) return 'Reasoning';
@@ -152,7 +153,15 @@ class Rules {
   static String _n(double v) => v == v.roundToDouble() ? '${v.round()}' : ((v * 3 - 1).abs() < 1e-9 ? '1/3' : v.toStringAsFixed(2));
 
   double get pos => def?.pos ?? (tier2 ? 3 : (ex?.pos ?? 2));
-  double get negBase => def?.neg ?? (tier2 ? 1 : (ex?.neg ?? 0.5));
+  double get negBase {
+    // TSSC-UPP-APP-V1: a previous-year paper of a year written in catalog "pyqNeg" keeps that year's marking
+    final py = ex?.pyqNeg ?? const <String, double>{};
+    if (def == null && py.isNotEmpty && isPyqId(mockId)) {
+      final y = RegExp(r'^[a-z-]+_(\d{4})_').firstMatch(mockId)?.group(1) ?? '';
+      if (py.containsKey(y)) return py[y]!;
+    }
+    return def?.neg ?? (tier2 ? 1 : (ex?.neg ?? 0.5));
+  }
   /// Marks for a correct answer to this question (a catalog paper can mark its parts differently).
   double posOf(Question q, int i) => def == null ? pos : (def!.partOf(q.subjectRaw, q.qNumOr(i + 1))?.pos ?? def!.pos);
   double neg(Question q, int i) {
@@ -172,6 +181,7 @@ class Rules {
     }
     if (tier2) return '+3 for a correct answer · −1 for a wrong answer';
     if (ex?.negS2 ?? false) return '+${_n(pos)} for a correct answer · −${_n(negBase)} in Session II only (no negative in Session I)';
+    if (negBase == 0) return '+${_n(pos)} for a correct answer · no negative marking';
     return '+${_n(pos)} for a correct answer · −${_n(negBase)} for a wrong answer';
   }
 

@@ -959,6 +959,7 @@ class _HomeTab extends StatelessWidget {
       'Real question papers from previous ${exam.name} exams, exactly as asked.',
       'Attempt the full paper on the real exam clock.',
       if (exam.secTests.isEmpty && subj.isNotEmpty) 'Or attempt just one subject of a paper: $subj.',
+      if (exam.pyqSec && exam.secTests.isNotEmpty) 'Or attempt just one subject of every paper: ${exam.secTests.map((t) => t.name).join(', ')}.',
       'Hindi and English, with solutions.',
       'Free for everyone.',
     ];
@@ -994,7 +995,7 @@ class _HomeTab extends StatelessWidget {
     // a details page. No pass, price or Buy anywhere. The All India Challenge sits at the bottom.
     final premPill = hasPass ? 'Premium · unlocked' : (exam.free > 0 ? 'Mocks 1–${exam.free} free' : 'Premium');
     final mockLines = [
-      split ? '$live mocks live: ${tierParts.join(' + ')}' : (loaded ? '$live mocks live · full length, latest pattern' : 'Full length, latest pattern'),
+      split ? '$live mocks live: ${tierParts.join(' + ')}' : (loaded ? (live == 0 ? 'Coming soon · ${exam.mocks}' : '$live mocks live · full length, latest pattern') : 'Full length, latest pattern'),
       'Hindi and English · solution for every question',
       'Score, accuracy, time and section-wise analysis',
     ];
@@ -1002,7 +1003,7 @@ class _HomeTab extends StatelessWidget {
       _CourseCard(
         title: 'Full Mock Tests', line: lvBeside ?? (hasLevels ? exam.name : mocksSub), ribbon: hasLevels ? 'Selection Level + Topper Level' : 'Full length',
         glyph: Icons.track_changes_rounded, tint: const Color(0xFFE6F1FB), ink: const Color(0xFF0C447C), mid: const Color(0xFF185FA5),
-        lines: mockLines, details: dMocks, pill: premPill, premium: true, onOpen: onMocks,
+        lines: mockLines, details: dMocks, pill: loaded && live == 0 ? 'Coming soon' : premPill, premium: !(loaded && live == 0), onOpen: onMocks,
         chips: [('Mocks', loaded ? '$live live' : '–'), ('Language', 'Hindi + English'), ('Solutions', 'Every question'), ('Resume', 'Same question')],
       ),
       if (exam.hasSubjectMocks && exam.shows('subjects'))
@@ -1011,6 +1012,14 @@ class _HomeTab extends StatelessWidget {
           glyph: Icons.dashboard_customize_outlined, tint: const Color(0xFFFBEAF0), ink: const Color(0xFF72243E), mid: const Color(0xFF993556),
           lines: [if (exam.sectNote) 'Not new mocks: each is a section of a full mock', 'One section on its own shorter timer', if (subj.isNotEmpty) subj],
           details: dSub, pill: premPill, premium: true, onOpen: onSubjects,
+        ),
+      // TSSC-UPP-APP-V1: catalog cards that belong to the paid part of the course
+      for (final c in exam.cards.where((c) => c.place == 'mocks'))
+        _CourseCard(
+          title: c.title, line: c.sub, ribbon: c.tag.isEmpty ? '' : c.tag,
+          glyph: cardGlyph(c.icon), tint: Color.lerp(Colors.white, c.c2, .12)!, ink: Color.lerp(c.c2, Colors.black, .35)!, mid: c.c2,
+          lines: c.details.take(2).toList(), details: c.details.isEmpty ? null : c.details,
+          pill: c.soon ? 'Coming soon' : premPill, premium: !c.soon, onOpen: () => onCard(c),
         ),
     ];
     final freeCards = <Widget>[
@@ -1042,13 +1051,13 @@ class _HomeTab extends StatelessWidget {
           lines: const ['Read a topic, then attempt a short test on it'],
           details: dCa, pill: 'Free for everyone', onOpen: onCa,
         ),
-      // TSSC-CARDS-V1: extra cards from catalog.json
-      for (final c in exam.cards)
+      // TSSC-CARDS-V1: extra cards from catalog.json (TSSC-UPP-APP-V1: "place": "mocks" ones sit under Mock tests)
+      for (final c in exam.cards.where((c) => c.place != 'mocks'))
         _CourseCard(
           title: c.title, line: c.sub, ribbon: c.tag.isEmpty ? '' : c.tag,
           glyph: cardGlyph(c.icon), tint: Color.lerp(Colors.white, c.c2, .12)!, ink: Color.lerp(c.c2, Colors.black, .35)!, mid: c.c2,
           lines: c.details.take(2).toList(), details: c.details.isEmpty ? null : c.details,
-          pill: c.tag.toUpperCase() == 'PREMIUM' ? premPill : (c.tag.isEmpty ? '' : 'Free for everyone'), premium: c.tag.toUpperCase() == 'PREMIUM', onOpen: () => onCard(c),
+          pill: c.soon ? 'Coming soon' : (c.tag.toUpperCase() == 'PREMIUM' ? premPill : (c.tag.isEmpty ? '' : 'Free for everyone')), premium: c.tag.toUpperCase() == 'PREMIUM', onOpen: () => onCard(c),
         ),
     ];
     final aic = exam.id == 'ssc-cgl' && aicCgl.on ? aicCgl : (exam.id == 'ssc-chsl' && aicChsl.on ? aicChsl : null);

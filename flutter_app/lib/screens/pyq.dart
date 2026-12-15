@@ -163,6 +163,8 @@ class _PyqTabState extends State<PyqTab> {
 
   List<(String, String)> get _subjects {
     final e = widget.exam;
+    // TSSC-UPP-APP-V1: an exam whose subject PYQs are its own sections (UP Police)
+    if (e.pyqSec) return [for (final t in e.secTests) (t.key, t.name)];
     if (e.secTests.isNotEmpty) return const [];
     const all = ['quant', 'reasoning', 'gk', 'english'];
     return [

@@ -45,6 +45,12 @@ class Exam {
   final Map<String, int> subjMin; // subject mock minutes (default 15)
   final List<String> pyqPages; // app PYQ list pages on trickyssc.com
   final bool pyqFs; // PYQ list comes from Firestore
+  /// TSSC-UPP-APP-V1: true (catalog "pyqSec") = the subject-wise PYQ tiles are the exam's [secTests] (UP Police),
+  /// picked by the questions' own subject names, instead of the four SSC subjects.
+  final bool pyqSec;
+  /// TSSC-UPP-APP-V1: marks cut for a wrong answer in a previous-year paper of a given year (catalog "pyqNeg",
+  /// e.g. {"2024": 0.5}); a year left out uses [neg]. The UP Police Constable 2024 re-exam cut 0.5, June 2026 none.
+  final Map<String, double> pyqNeg;
   /// TSSC-SECTNOTE-V5: false (catalog "sectNote": false) = the exam's newest series has section papers of its own, so
   /// the exam-wide places (Home band, View details, Plans, checkout) drop the "not new mocks" note. The lists inside
   /// follow their own year: mockLevels "sect": "same" keeps the notes for that year, "separate" shows none.
@@ -136,6 +142,8 @@ class Exam {
       this.subjMin = const {},
       this.pyqPages = const [],
       this.pyqFs = false,
+      this.pyqSec = false,
+      this.pyqNeg = const {},
       this.sectNote = true,
       this.chExtra = const [],
       this.passName = '',
@@ -206,6 +214,8 @@ class Exam {
       subjMin: subjMin,
       pyqPages: strs('pyqPages', b?.pyqPages ?? const []),
       pyqFs: flag('pyqFs', b?.pyqFs ?? false),
+      pyqSec: flag('pyqSec', b?.pyqSec ?? false),
+      pyqNeg: j['pyqNeg'] is Map ? {for (final e in (j['pyqNeg'] as Map).entries) if (e.value is num) '${e.key}': (e.value as num).toDouble()} : (b?.pyqNeg ?? const {}),
       sectNote: flag('sectNote', b?.sectNote ?? true),
       chExtra: strs('chExtra', b?.chExtra ?? const []),
       passName: str('passName', b?.passName ?? ''),
@@ -340,7 +350,11 @@ class CardDef {
   /// TSSC-TOPQ-V1 (app 2.0.217+): one of the app's own screens to open — "topq" = Top Questions.
   /// An older app does not know it and opens [url] instead, so such a card also gives a url.
   final String open;
-  const CardDef(this.key, this.title, this.sub, this.icon, this.tag, this.url, this.c1, this.c2, this.details, this.list, [this.open = '']);
+  /// TSSC-UPP-APP-V1: "mocks" (catalog "place") = the card sits under "Mock tests" (a paid part of the course),
+  /// otherwise under "Free practice". A tag with "SOON" in it shows the card as coming soon.
+  final String place;
+  bool get soon => tag.toUpperCase().contains('SOON');
+  const CardDef(this.key, this.title, this.sub, this.icon, this.tag, this.url, this.c1, this.c2, this.details, this.list, [this.open = '', this.place = '']);
   static const knownScreens = {'topq'};
   static CardDef? fromJson(Map j) {
     final title = '${j['title'] ?? ''}'.trim();
@@ -354,7 +368,7 @@ class CardDef {
     }
 
     return CardDef('${j['key'] ?? list?.tag ?? title}', title, '${j['sub'] ?? ''}', '${j['icon'] ?? 'star'}', '${j['tag'] ?? ''}'.trim(), url, col('c1', const Color(0xFFF59E0B)), col('c2', const Color(0xFFB45309)),
-        j['details'] is List ? [for (final x in j['details'] as List) '$x'] : const [], list, open);
+        j['details'] is List ? [for (final x in j['details'] as List) '$x'] : const [], list, open, '${j['place'] ?? ''}'.trim());
   }
 }
 
