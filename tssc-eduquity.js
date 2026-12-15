@@ -93,6 +93,19 @@
   +'#edqCam button{font:inherit;font-weight:800;font-size:15px;border:0;border-radius:10px;padding:12px 22px;background:#2563EB;color:#fff;cursor:pointer;width:100%;}'
   +'@media(max-width:640px){'
   +  'body.edq .edq-cand{display:none;}'
+  /* TSSC-EDQ-FIT-V1 (2026-12-16): timer + Pause + Answered + Questions + Logout were wider than a phone, so the whole test screen slid left and cut the question. The top bar now always fits and the screen cannot slide sideways. */
+  +  'body.edq #testScreen{overflow:clip;max-width:100vw;}'
+  +  'body.edq #testScreen .topbar{padding:0 6px;gap:4px;min-width:0;}'
+  +  'body.edq #testScreen .topbar-left{display:none;}'
+  +  'body.edq #testScreen .topbar-center{flex:0 1 auto;gap:4px;min-width:0;justify-content:flex-start;}'
+  +  'body.edq #testScreen .topbar-right{flex:0 1 auto;gap:4px;min-width:0;margin-left:auto;}'
+  +  'body.edq #edqTop{gap:0;flex:none;}'
+  +  'body.edq #testScreen .timer-wrap{padding-left:6px!important;padding-right:6px!important;}'
+  +  'body.edq #testScreen .pause-btn{padding:5px 7px;font-size:11.5px;white-space:nowrap;}'
+  +  'body.edq #testScreen #gridToggleBtn{padding:5px 8px;font-size:11.5px;gap:3px;}'
+  +  'body.edq #testScreen .logout-btn{padding:5px 6px;font-size:10.5px;white-space:nowrap;}'
+  +  'body.edq .edq-count .lbl{display:none;}'
+  +  'body.edq .edq-count::before{content:"\\2713  ";font-weight:900;}'
   +  '.edq-count{padding:3px 7px;font-size:11px;}.edq-count b{font-size:12.5px;}'
   +  'body.edq #edqBar{gap:6px;padding:6px;}'
   +  '#edqBar button{padding:8px 10px;font-size:12.5px;}'
@@ -103,6 +116,11 @@
   +  '#edqBar .e-clear{grid-row:1;grid-column:2;}'
   +  '#edqBar .e-mark{grid-row:2;grid-column:1;white-space:normal;line-height:1.2;}'
   +  '#edqBar .e-save{grid-row:2;grid-column:2;margin-left:0;}'
+  +'}'
+  /* very small phones: the Questions button keeps only its icon */
+  +'@media(max-width:350px){'
+  +  'body.edq #testScreen #gridToggleBtn{font-size:0;gap:0;padding:5px 9px;}'
+  +  'body.edq #testScreen #gridToggleBtn::before{content:"\\2630";font-size:15px;line-height:1.2;}'
   +'}';
 
   var zoom=1;
@@ -161,7 +179,7 @@
     if(document.getElementById('edqTop')) return;
     var right=document.querySelector('#testScreen .topbar-right'); if(!right) return;
     var top=el('div'); top.id='edqTop';
-    top.innerHTML='<div class="edq-count" id="edqCount">Answered <b>0</b> / 0</div>'
+    top.innerHTML='<div class="edq-count" id="edqCount"><span class="lbl">Answered </span><b>0</b> / 0</div>'
       +'<div class="edq-cand"><div class="edq-av" id="edqAv">?</div></div>';
     right.insertBefore(top,right.firstChild);
   }
@@ -260,7 +278,7 @@
       var b=B(); if(!b) return;
       var qs=b.q||[], a=b.a||{}, m=b.m||{};
       var n=0; for(var k in a) if(Object.prototype.hasOwnProperty.call(a,k)&&a[k]!==undefined) n++;
-      var c=document.getElementById('edqCount'); if(c) c.innerHTML='Answered <b>'+n+'</b> / '+qs.length;
+      var c=document.getElementById('edqCount'); if(c) c.innerHTML='<span class="lbl">Answered </span><b>'+n+'</b> / '+qs.length;
       var nm=(document.getElementById('userName')||{}).textContent||'';
       var av=document.getElementById('edqAv');
       if(av){ var ini=nm.trim().split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w[0];}).join('').toUpperCase(); av.textContent=ini||'👤'; av.title=nm||'Candidate'; }
