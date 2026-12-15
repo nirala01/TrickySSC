@@ -23,5 +23,5 @@ Keys are solved independently; ticks in the scans are a candidate's marks. New c
 - 2026/s4: Q26 (C; A also has an object), Q39 (paper calls 'Ityalam' a satirical poem; author Agyeya is certain), Q68 (D Ashok Kumar Pandey; A Subhash Kumar also speaks of personal grudge), Q129 (D; paper puts profit and investment on the same scale), Q154 (C 230 = total of the two skills)
 
 ## Next
-All 4 shifts of 2026 are done. Website step 4 (needs Ashish's yes), then 2021 and 2017 with a fresh Testbook shift check for each. The scans are not kept in the repo: ask for the PDFs in the new chat.
+All 4 shifts of 2026 are done. Website test pages, PYQ pages, builder and dashboard links pushed 14 Dec 2026; still to do after the CSV upload: SI hub, home page card, pyq counts, sitemap.xml, app catalog. Then 2021 and 2017 with a fresh Testbook shift check for each. The scans are not kept in the repo: ask for the PDFs in the new chat.
 Hindi solution notes: a `C` line before the `A` note is context, after it is option (C) (fixed in build_shift.py with 2026/s3; checks.py tests it).
