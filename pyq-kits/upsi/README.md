@@ -28,7 +28,7 @@ Same pattern as 2026: 160 questions, 4 x 40, 2.5 marks each, 400 marks, 2 hours.
 | 2021/s6 | 17 Nov S1 | up-police-si-2021-17-nov-shift-1 | DONE (157/160) |
 | 2021/s7 | 20 Nov S2 | up-police-si-2021-20-nov-shift-2 | DONE (159/160) |
 | 2021/s8 | 23 Nov S2 | up-police-si-2021-23-nov-shift-2 | DONE (147/160) |
-| 2021/s9 | 01 Dec S1 | up-police-si-2021-01-dec-shift-1 | draft.json + figures ready, keys and solutions to do |
+| 2021/s9 | 01 Dec S1 | up-police-si-2021-01-dec-shift-1 | DONE (160/160) |
 | 2021/s10 | 02 Dec S1 | up-police-si-2021-02-dec-shift-1 | draft.json + figures ready, keys and solutions to do |
 
 On Testbook's public pages but not received: 12 Nov S1, 21 Nov S3, 22 Nov S1, 22 Nov S2, 24 Nov S3, 25 Nov S3, 27 Nov S2, 28 Nov S2, 28 Nov S3, 29 Nov S2, 1 Dec S2, 2 Dec S2, 2 Dec S3. (14 Nov S2 and 16 Nov S2 were received but are not named on those pages.)
@@ -43,15 +43,16 @@ In argument / conclusion / syllogism / passage questions the paper gives a lette
 - 2026/s3: Q20 (paper calls the epic 'Haldighati' a novel), Q45 (B yellow; many undivided roads use broken white), Q85 (A; D if college is taken as a building), Q133 (A, +64)
 - 2026/s4: Q26 (C; A also has an object), Q39 (paper calls 'Ityalam' a satirical poem; author Agyeya is certain), Q68 (D Ashok Kumar Pandey; A Subhash Kumar also speaks of personal grudge), Q129 (D; paper puts profit and investment on the same scale), Q154 (C 230 = total of the two skills)
 - 2021/s1: none differ from the board's key; weaker wording in Q34 (52 letters), Q55 (Revenue Code 2006, assent 2012), Q124 (sides changed), Q159 (F <= G not taken because F < G is strict)
-- 2021/s2: none differ from the board's key; Q5 (board: plural of छाया = छाया; many grammars give छायाएँ, which would make D right), Q9 (the non-standard letter shape is lost in the print), Q18 (asks अनेकार्थी but means a synonym), Q115 (sum is faulty: A = 25000 is more than the total 19500; board's 25000 kept)
+- 2021/s2: none differ from the board's key; Q5 (board: plural of छाया = छाया; many grammars give छायाएँ, which would make D right), Q9 (the non-standard letter shape is lost in the print), Q18 (asks अनेकार्थी but means a synonym), Q115 (sum is faulty: A = 25000 is more than the total 19500; board's 25000 kept) Q121: the sign $ is now & in src_d.txt (a pair of $ signs turns into maths on the site); rebuild if the old CSVs were uploaded.
 - 2021/s3: none differ from the board's key; Q1 (paper prints Nandkishore Naval; the poet is Nandkishore Acharya), Q12 (A भक्ति; some books equate उज्ज्वल रस with शृंगार), Q20 (B लु; many grammars write आलु), Q24 (the word चंदन is lost in the print, restored from the key), Q55 (552 before the 104th Amendment), Q97 (third share 8:4 does not fit; A and B give 64800), Q139 (T > R is strict, so T >= R not taken), Q155 (riots were in September 1924; the exact day differs)
 - 2021/s4: none differ from the board's key; Q1 (D; आभोग and गोकर्ण are rare senses), Q6 (sub-dialect name read as निबट्ठा), Q28 (name in the sentence read as अनुज), Q60 (C; B also fits hot pursuit), Q121 (C, keeping 3 on top; 5 is also possible on a free turn), Q125 (A)
 - 2021/s5: two keys changed from the board's key: Q40 (board A पूर्णभूत; 'लिख चुका हूँ' is आसन्नभूत, D) and Q77 (board A Wellesley; Cornwallis started the Zamindari system, C). Others kept: Q15 (युद्ध for शांति), Q142 (Ocean). Figures: Q112 option 1 and Q121 option 2 were lost in extraction (copies of the next option), so both are redrawn as wrong options; check them against the PDF
 - 2021/s6: none differ from the board's key. Q127, Q133 and Q136 are left out (missing.txt): their figures were lost when the draft was made from the PDF (PDF pages 33, 34, 35; board keys B, C, B). Weaker: Q13 and Q14 (अल्प विराम; अर्द्ध विराम also fits Q14), Q49 (D; eminent domain can cover other property too), Q87 (C, reading S as 'subtract from')
 - 2021/s7: none differ from the board's key. Q29 is left out (missing.txt): the letters in the question are lost in the draft (board key C = 2; PDF needed). Weaker: Q21 (A; C प्रस्ताव also has प्र), Q47 (915 is the board's figure), Q68 (board: Beijing; the SCO was formed in Shanghai, which is not an option), Q135 (C, pattern 11-12-13)
 - 2021/s8: none differ from the board's key. 13 figure questions are left out (missing.txt: Q82 86 92 100 101 109 113 127 139 148 150 152 153): the figures are blank in 2021/s8/pages too, so another copy of the paper is needed; board keys D C C A C A B D C C C A B. Weaker: Q35, Q46 (board's view, joint patta); Q108 wording corrected (Rs.225936 is the price after both discounts, not before)
+- 2021/s9: none differ from the board's key. English and Hindi lines cut off in the PDF at Q41 46 52 67 71 73 74 80 83 88 92 102 104 108 110 111 114 123 125 126 128 131 149 153 154 156 157 and the passage of Q38-40 were completed. Weaker: Q9, Q57 (older app behaviour), Q137 (19.3% = six notified minorities)
 
 ## Next
-2021: finish s9 to s10 (one notes file each), then the 13 shifts not received, then 2017.
+2021: finish s10 to s10 (one notes file each), then the 13 shifts not received, then 2017.
 All 4 shifts of 2026 are done. Website test pages, PYQ pages, builder and dashboard links pushed 14 Dec 2026; still to do after the CSV upload: SI hub, home page card, pyq counts, sitemap.xml, app catalog. The scans are not kept in the repo: ask for the PDFs in the new chat.
 Hindi solution notes: a `C` line before the `A` note is context, after it is option (C) (fixed in build_shift.py with 2026/s3; checks.py tests it).

@@ -29,6 +29,10 @@ def kind(t):
     if 'followed by two conclusions numbered' in t: return 'conc'
 def cut(L,keys,ends):
     i=next((k for k,x in enumerate(L) if re.match(keys,x)),0); j=next((k for k,x in enumerate(L) if k>i and re.match(ends,x)),len(L)); return L[i:j]
+def nodollar(l,hi=False):
+    # a pair of $ signs turns into maths on the site: A$B -> A&B, $5200 -> 5200 dollars
+    l=re.sub(r'\$\s?(\d[\d,.]*\d)',r'\1 '+('डॉलर' if hi else 'dollars'),l).replace('In $','In dollars').replace('$ में','डॉलर में')
+    return re.sub(r'(?<=[A-Z])\$(?=[A-Z])','&',l)
 def post(E,H):
     m=re.match(r'A dice is numbered from 1 to 6\. Which number is opposite to (\d)',E)
     if m: return f'एक पासा 1 से 6 तक संख्यांकित है। कौन सी संख्या {m[1]} के विपरीत है?'
@@ -107,7 +111,7 @@ def build(s,out):
         t=f'[Q{n}]\n'
         if n<=40: t+=f"H: {ov.get('H',H)}\n"
         else:
-            t+=f'EN: {E}\nHI: {H}\n'
+            E=nodollar(E); H=nodollar(H,True); t+=f'EN: {E}\nHI: {H}\n'
             a=sorted(re.findall(r'\d+',E.split('||')[-1])); b=sorted(re.findall(r'\d+',H.split('||')[-1]))
             if a!=b and 'HI' not in ov and not K: warn.append((n,'num',E[-90:],H[-90:]))
         for k in 'ABCD':
