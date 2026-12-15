@@ -235,3 +235,58 @@ QT={'twosch':('Mr. Jacob invested Rs.{0} divided into two different schemes A an
 def qtext(k,a):
     d=lambda s:s.replace('{0h}',DH[DE.index(a[0])] if a and a[0] in DE else '')
     return tuple(d(x).format(*a) for x in QT[k])
+@t
+def tunnel(L,v,s):
+    L,v,s=F(L),F(v),F(s);m=v*5/18;r=m*s-L
+    return r,[b(f'g Speed $= {n(v)} \\times \\frac{{5}}{{18}} = {n(m)}$ m/s',f'चाल $= {n(v)} \\times \\frac{{5}}{{18}} = {n(m)}$ m/s'),b('n Distance covered = train + tunnel','तय दूरी = ट्रेन + सुरंग'),b(f'c Distance in {n(s)} s $= {n(m)} \\times {n(s)} = {n(m*s)}$ m',f'{n(s)} s में दूरी $= {n(m)} \\times {n(s)} = {n(m*s)}$ m'),b(f'a Length $= {n(m*s)} - {n(L)} = {n(r)}$ m',f'लंबाई $= {n(m*s)} - {n(L)} = {n(r)}$ m'),b('T Take away the length of the train at the end.','अंत में ट्रेन की लंबाई घटाना न भूलें।')]
+@t
+def over(a,c,v,w):
+    a,c,v,w=map(F,(a,c,v,w));d=v-w;m=d*5/18;r=(a+c)/m
+    return r,[b(f'g Same direction: relative speed $= {n(v)} - {n(w)} = {n(d)}$ km/h',f'समान दिशा: सापेक्ष चाल $= {n(v)} - {n(w)} = {n(d)}$ km/h'),f'c ${n(d)} \\times \\frac{{5}}{{18}} = {fr(m)}$ m/s',b(f'd Total length $= {n(a)} + {n(c)} = {n(a+c)}$ m',f'कुल लंबाई $= {n(a)} + {n(c)} = {n(a+c)}$ m'),f'a ${n(a+c)} \\div {fr(m)} = {n(r)}$ s',b('T Same direction → subtract the speeds, add the lengths.','समान दिशा → चालें घटाएँ, लंबाइयाँ जोड़ें।')]
+@t
+def markp(cp,d,p):
+    cp,d,p=F(cp),F(d),F(p);s=cp*(100+p)/100;m=s*100/(100-d)
+    return m,[b(f'g CP $= {n(cp)}$, profit $= {n(p)}\\%$, discount $= {n(d)}\\%$',f'क्रय मूल्य $= {n(cp)}$, लाभ $= {n(p)}\\%$, छूट $= {n(d)}\\%$'),b(f'c SP $= {n(cp)} \\times {n((100+p)/100)} = {n(s)}$',f'विक्रय मूल्य $= {n(cp)} \\times {n((100+p)/100)} = {n(s)}$'),b(f'd SP is ${n(100-d)}\\%$ of the marked price',f'विक्रय मूल्य, अंकित मूल्य का ${n(100-d)}\\%$ है'),b(f'a Marked price $= {n(s)} \\times \\frac{{100}}{{{n(100-d)}}} = {n(m)}$',f'अंकित मूल्य $= {n(s)} \\times \\frac{{100}}{{{n(100-d)}}} = {n(m)}$'),b(f'T MP : CP = {n(100+p)} : {n(100-d)}.',f'अंकित : क्रय = {n(100+p)} : {n(100-d)}।')]
+@t
+def remd(D,r,d):
+    D,r,d=int(D),int(r),int(d);assert D%d==0
+    return r%d,[b(f'g Number $= {D}k + {r}$',f'संख्या $= {D}k + {r}$'),b(f'n ${D} = {d} \\times {D//d}$, so ${D}k$ leaves no remainder',f'${D} = {d} \\times {D//d}$, अतः ${D}k$ से शेष नहीं बचता'),b(f'c Only {r} is to be divided by {d}',f'अब केवल {r} को {d} से भाग देना है'),f'a ${r} = {d} \\times {r//d} + {r%d}$',b(f'T If the second divisor divides the first, just divide the old remainder.','दूसरा भाजक पहले को विभाजित करे तो केवल पुराने शेषफल को भाग दें।')]
+@t
+def midt(N,a,k,x,l,y):
+    N,a,k,x,l,y=map(F,(N,a,k,x,l,y));T=N*a;r=T-k*x-l*y
+    return (r if k+l<N else -r),[b(f'g Total of {n(N)} $= {n(N)} \\times {n(a)} = {n(T)}$',f'{n(N)} का योग $= {n(N)} \\times {n(a)} = {n(T)}$'),b(f'1 First {n(k)}: ${n(k)} \\times {n(x)} = {n(k*x)}$',f'पहले {n(k)}: ${n(k)} \\times {n(x)} = {n(k*x)}$'),b(f'2 Last {n(l)}: ${n(l)} \\times {n(y)} = {n(l*y)}$',f'अंतिम {n(l)}: ${n(l)} \\times {n(y)} = {n(l*y)}$'),(f'a ${n(T)} - {n(k*x)} - {n(l*y)} = {n(r)}$' if k+l<N else f'a ${n(k*x)} + {n(l*y)} - {n(T)} = {n(-r)}$'),b('T Use the gaps from the average instead of big totals.','बड़े योग की जगह औसत से अंतर लेकर भी करें।')]
+@t
+def fillm(a,c,u='h'):
+    a,c=F(a),F(c);x=a*c/(c-a);r=x/60 if u=='h' else x
+    return r,[b(f'g In one minute: filled $\\frac{{1}}{{{n(a)}}}$, emptied $\\frac{{1}}{{{n(c)}}}$',f'एक मिनट में: भरा $\\frac{{1}}{{{n(a)}}}$, खाली $\\frac{{1}}{{{n(c)}}}$'),f'p $\\frac{{1}}{{{n(a)}}} - \\frac{{1}}{{{n(c)}}} = \\frac{{1}}{{{n(x)}}}$',b(f'c Time $= {n(x)}$ minutes',f'समय $= {n(x)}$ मिनट'),b(f'a ${n(x)} \\div 60 = {n(r)}$ hours',f'${n(x)} \\div 60 = {n(r)}$ घंटे'),b('T The answer is asked in hours: divide by 60 at the end.','उत्तर घंटों में है: अंत में 60 से भाग दें।')]
+@t
+def diffq(d,q,r,w='L'):
+    d,q,r=int(d),int(q),int(r);x=F(d-r,q-1);y=x+d
+    return (y if w=='L' else x),[b('g Let the smaller number $= x$',f'माना छोटी संख्या $= x$'),b(f'n Larger $= {q}x + {r}$',f'बड़ी $= {q}x + {r}$'),f'p ${q}x + {r} - x = {d} \\Rightarrow {q-1}x = {d-r}$',b(f'a $x = {n(x)}$, larger $= {n(x)} + {d} = {n(y)}$',f'$x = {n(x)}$, बड़ी $= {n(x)} + {d} = {n(y)}$'),b('T Larger − smaller = (quotient − 1) × smaller + remainder.','बड़ी − छोटी = (भागफल − 1) × छोटी + शेषफल।')]
+@t
+def cyl(r,h):
+    r,h=F(r),F(h);v=F(22,7)*r*r*h
+    return v,[b(f'g $r = {n(r)}$ cm, $h = {n(h)}$ cm',f'$r = {n(r)}$ cm, $h = {n(h)}$ cm'),b('f Volume of a cylinder $= \\pi r^2 h$','बेलन का आयतन $= \\pi r^2 h$'),f'p $\\frac{{22}}{{7}} \\times {n(r)} \\times {n(r)} \\times {n(h)}$',f'a $= 22 \\times {n(r/7)} \\times {n(r)} \\times {n(h)} = {n(v)}$ cm³',b('T Cancel 7 with the radius first.','पहले 7 को त्रिज्या से काटें।')]
+@t
+def arts(a,c):
+    a,c=F(a),F(c);r=(a-c)/c*100;w=('Gain','लाभ') if r>0 else ('Loss','हानि')
+    return abs(r),[b('g Let the CP of one article $= 1$','माना एक वस्तु का क्रय मूल्य $= 1$'),b(f'c CP of {n(c)} articles $= {n(c)}$; their SP $= {n(a)}$',f'{n(c)} वस्तुओं का क्रय मूल्य $= {n(c)}$; विक्रय मूल्य $= {n(a)}$'),b(f'd {w[0]} $= {n(abs(a-c))}$',f'{w[1]} $= {n(abs(a-c))}$'),f'a $\\frac{{{n(abs(a-c))}}}{{{n(c)}}} \\times 100 = {n(abs(r))}\\%$',b('T Difference ÷ number of articles sold × 100.','अंतर ÷ बेची गई वस्तुओं की संख्या × 100।')]
+@t
+def joinm(a,c):
+    a,c=F(a),F(c);y=12*a/c;x=12-y
+    return x,[b('n Equal profit → capital × time is equal','बराबर लाभ → पूंजी × समय बराबर'),f'p ${n(a)} \\times 12 = {n(c)} \\times t$',b(f'e $t = {n(y)}$ months',f'$t = {n(y)}$ महीने'),b(f'a Joined after $12 - {n(y)} = {n(x)}$ months',f'$12 - {n(y)} = {n(x)}$ महीने बाद जुड़ा'),b('T The answer is 12 − t, not t.','उत्तर 12 − t है, t नहीं।')]
+@t
+def two(a,c):
+    a,c=F(a),F(c);L=F(lcm(int(a),int(c)));x,y=L/a,L/c;r=L/(x+y)
+    return mix(r),[b(f'g Total work = LCM $= {n(L)}$ units',f'कुल कार्य = LCM $= {n(L)}$ इकाई'),b(f'c One day: A $= {n(x)}$, B $= {n(y)}$',f'एक दिन: A $= {n(x)}$, B $= {n(y)}$'),f'd A + B $= {n(x+y)}$',b(f'a $\\frac{{{n(L)}}}{{{n(x+y)}}} = {mixl(r)}$ days',f'$\\frac{{{n(L)}}}{{{n(x+y)}}} = {mixl(r)}$ दिन'),b('T Two persons: product ÷ sum.','दो व्यक्ति: गुणनफल ÷ योग।')]
+@t
+def meetrow(a,c):
+    a,c=int(a),int(c)
+    return a+c,[b(f'g X is at place {a} from the left',f'X बाएँ से {a}वें स्थान पर है'),b(f'd Y is at place {c} from the right',f'Y दाएँ से {c}वें स्थान पर है'),b('n X and Y stand side by side, with no one between them','X और Y पास-पास खड़े हैं, बीच में कोई नहीं'),f'a ${a} + {c} = {a+c}$',b('T Side by side and not crossed → just add.','पास-पास हों और पार न किया हो → सीधे जोड़ें।')]
+@t
+def vowout(w,i,k,rep=''):
+    # remove vowels, sort; i-th from right then k to the left
+    i,k=int(i),int(k);c=[x for x in w if x not in 'AEIOU'];s=sorted(c);z=s[-(i+k)]
+    return z,[b(f'c Without vowels: {" ".join(c)}',f'स्वर हटाने पर: {" ".join(c)}'),b(f'd In order: {" ".join(s)}',f'क्रम में: {" ".join(s)}'),b(f'n Place {i} from the right, then {k} left = place {i+k} from the right',f'दाएँ से {i}वाँ, फिर {k} बाएँ = दाएँ से {i+k}वाँ'),b(f'a Place {i+k} from the right = {z}',f'दाएँ से {i+k}वाँ = {z}'),b(f'T Left of a right count → add: {i} + {k} = {i+k}.',f'दाएँ की गिनती से बाएँ जाना → जोड़ें: {i} + {k} = {i+k}।')]
+QT.update({'tunnel':('A train of length {0} m which travels at a speed of {1} kmph crosses a tunnel in {2} seconds. Find the length of the tunnel. (In metres)','{0} m लंबी एक ट्रेन {1} kmph की चाल से चलते हुए एक सुरंग को {2} सेकंड में पार करती है। उस सुरंग की लंबाई ज्ञात करें। (मीटर में)'),
+'cyl':('Find the volume of the cylinder whose radius is {0} cm and height is {1} cm. (In cm³ and use π = 22/7)','उस बेलन का आयतन ज्ञात करें जिसकी त्रिज्या {0} cm और ऊँचाई {1} cm है। (cm³ में और π = 22/7 का उपयोग कीजिए)')})
