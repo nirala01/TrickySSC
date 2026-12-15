@@ -290,3 +290,67 @@ def vowout(w,i,k,rep=''):
     return z,[b(f'c Without vowels: {" ".join(c)}',f'स्वर हटाने पर: {" ".join(c)}'),b(f'd In order: {" ".join(s)}',f'क्रम में: {" ".join(s)}'),b(f'n Place {i} from the right, then {k} left = place {i+k} from the right',f'दाएँ से {i}वाँ, फिर {k} बाएँ = दाएँ से {i+k}वाँ'),b(f'a Place {i+k} from the right = {z}',f'दाएँ से {i+k}वाँ = {z}'),b(f'T Left of a right count → add: {i} + {k} = {i+k}.',f'दाएँ की गिनती से बाएँ जाना → जोड़ें: {i} + {k} = {i+k}।')]
 QT.update({'tunnel':('A train of length {0} m which travels at a speed of {1} kmph crosses a tunnel in {2} seconds. Find the length of the tunnel. (In metres)','{0} m लंबी एक ट्रेन {1} kmph की चाल से चलते हुए एक सुरंग को {2} सेकंड में पार करती है। उस सुरंग की लंबाई ज्ञात करें। (मीटर में)'),
 'cyl':('Find the volume of the cylinder whose radius is {0} cm and height is {1} cm. (In cm³ and use π = 22/7)','उस बेलन का आयतन ज्ञात करें जिसकी त्रिज्या {0} cm और ऊँचाई {1} cm है। (cm³ में और π = 22/7 का उपयोग कीजिए)')})
+@t
+def zeros(N):
+    N=int(N);L=[];k=5
+    while k<=N: L.append((k,N//k));k*=5
+    s=sum(c for a,c in L)
+    return s,[b('n Zeros at the end = number of 5s in the factorial','अंत के शून्य = क्रमगुणित में 5 की संख्या'),'c $'+',\\ '.join(f'\\lfloor {N}/{a} \\rfloor = {c}' for a,c in L)+'$','d $'+' + '.join(str(c) for a,c in L)+'$',f'a $= {s}$',b('T Divide by 5 again and again and add the quotients.','बार-बार 5 से भाग दें और भागफल जोड़ें।')]
+@t
+def twodis(sp,*d):
+    sp=F(sp);f=F(1);L=[]
+    for x in d: f*=(100-F(x))/100; L.append(n((100-F(x))/100))
+    m=sp/f
+    return m,[b(f'g After discounts of '+' and '.join(n(x)+'%' for x in d),'छूट '+' और '.join(n(x)+'%' for x in d)+' के बाद'),'c $'+' \\times '.join(L)+f' = {n(f)}$',b(f'p ${n(f)} \\times \\text{{MP}} = {n(sp)}$',f'${n(f)} \\times$ अंकित मूल्य $= {n(sp)}$'),b(f'a MP $= \\frac{{{n(sp)}}}{{{n(f)}}} = {n(m)}$',f'अंकित मूल्य $= \\frac{{{n(sp)}}}{{{n(f)}}} = {n(m)}$'),b('T Multiply the remaining parts, do not add the discounts.','बचे हुए भागों का गुणा करें, छूट को जोड़ें नहीं।')]
+@t
+def resell(s,l,g):
+    s,l,g=F(s),F(l),F(g);c=s*100/(100-l);r=c*(100+g)/100
+    return r,[b(f'g ${n(s)}$ is ${n(100-l)}\\%$ of CP',f'${n(s)}$, क्रय मूल्य का ${n(100-l)}\\%$ है'),b(f'c CP $= {n(s)} \\times \\frac{{100}}{{{n(100-l)}}} = {n(c)}$',f'क्रय मूल्य $= {n(s)} \\times \\frac{{100}}{{{n(100-l)}}} = {n(c)}$'),b(f'd New SP $= {n(100+g)}\\%$ of CP',f'नया विक्रय मूल्य $= $ क्रय मूल्य का ${n(100+g)}\\%$'),f'a ${n(c)} \\times {n((100+g)/100)} = {n(r)}$',b(f'T Directly: ${n(s)} \\times \\frac{{{n(100+g)}}}{{{n(100-l)}}}$.',f'सीधे: ${n(s)} \\times \\frac{{{n(100+g)}}}{{{n(100-l)}}}$।')]
+@t
+def sia(P,r,t_):
+    P,r,t_=F(P),F(r),F(t_);i=P*r*t_/100
+    return P+i,['f $\\text{SI} = \\frac{P \\times R \\times T}{100}$',f'p $\\frac{{{n(P)} \\times {n(r)} \\times {n(t_)}}}{{100}}$',f'c SI $= {n(i)}$',b(f'a Amount $= {n(P)} + {n(i)} = {n(P+i)}$',f'मिश्रधन $= {n(P)} + {n(i)} = {n(P+i)}$'),b('T Amount = principal + interest; add P at the end.','मिश्रधन = मूलधन + ब्याज; अंत में P जोड़ें।')]
+@t
+def opptr(a,c,v,w):
+    a,c,v,w=map(F,(a,c,v,w));d=v+w;m=d*5/18;r=(a+c)/m
+    return r,[b(f'g Opposite direction: relative speed $= {n(v)} + {n(w)} = {n(d)}$ km/h',f'विपरीत दिशा: सापेक्ष चाल $= {n(v)} + {n(w)} = {n(d)}$ km/h'),f'c ${n(d)} \\times \\frac{{5}}{{18}} = {fr(m)}$ m/s',b(f'd Total length $= {n(a)} + {n(c)} = {n(a+c)}$ m',f'कुल लंबाई $= {n(a)} + {n(c)} = {n(a+c)}$ m'),f'a ${n(a+c)} \\div {fr(m)} = {n(r)}$ s',b('T Opposite direction → add the speeds and add the lengths.','विपरीत दिशा → चालें जोड़ें और लंबाइयाँ जोड़ें।')]
+@t
+def half2(T,a,c):
+    T,a,c=F(T),F(a),F(c);av=2*a*c/(a+c);r=av*T
+    return r,[b('n Equal distances → average speed $= \\frac{2ab}{a + b}$','समान दूरियाँ → औसत चाल $= \\frac{2ab}{a + b}$'),f'p $\\frac{{2 \\times {n(a)} \\times {n(c)}}}{{{n(a)} + {n(c)}}}$',f'c $= \\frac{{{n(2*a*c)}}}{{{n(a+c)}}}$ km/h',b(f'a Distance $= \\frac{{{n(2*a*c)}}}{{{n(a+c)}}} \\times {n(T)} = {n(r)}$ km',f'दूरी $= \\frac{{{n(2*a*c)}}}{{{n(a+c)}}} \\times {n(T)} = {n(r)}$ km'),b('T The time cancels with the sum of the speeds.','समय, चालों के योग से कट जाता है।')]
+@t
+def mgr(k,a,d):
+    k,a,d=F(k),F(a),F(d);r=(k+1)*(a+d)-k*a
+    return r,[b(f'g Old total $= {n(k)} \\times {n(a)} = {n(k*a)}$',f'पुराना योग $= {n(k)} \\times {n(a)} = {n(k*a)}$'),b(f'c New total $= {n(k+1)} \\times {n(a+d)} = {n((k+1)*(a+d))}$',f'नया योग $= {n(k+1)} \\times {n(a+d)} = {n((k+1)*(a+d))}$'),f'p ${n((k+1)*(a+d))} - {n(k*a)}$',f'a $= {n(r)}$',b(f'T New average + old number × rise: ${n(a+d)} + {n(k)} \\times {n(d)} = {n(r)}$.',f'नया औसत + पुरानी संख्या × वृद्धि: ${n(a+d)} + {n(k)} \\times {n(d)} = {n(r)}$।')]
+@t
+def factors(N):
+    N=int(N);m=N;p=2;L=[]
+    while m>1:
+        e=0
+        while m%p==0: m//=p;e+=1
+        if e: L.append((p,e))
+        p+=1
+    r=1
+    for _,e in L: r*=e+1
+    return r,[b('n Write the number as a product of primes','संख्या को अभाज्य गुणनखंडों में लिखें'),f'c ${N} = '+' \\times '.join(f'{p}^{{{e}}}' for p,e in L)+'$',b('f Number of factors = product of (power + 1)','गुणनखंडों की संख्या = (घात + 1) का गुणनफल'),'a $'+' \\times '.join(str(e+1) for _,e in L)+f' = {r}$',b('T Add 1 to each power, then multiply.','हर घात में 1 जोड़ें, फिर गुणा करें।')]
+@t
+def addmilk(T,a,c,d,e):
+    T,a,c,d,e=map(F,(T,a,c,d,e));u=T/(a+c);M=u*a;W=u*c;r=W*d/e-M
+    return r,[b(f'g Milk $= {n(T)} \\times \\frac{{{n(a)}}}{{{n(a+c)}}} = {n(M)}$, water $= {n(W)}$',f'दूध $= {n(T)} \\times \\frac{{{n(a)}}}{{{n(a+c)}}} = {n(M)}$, पानी $= {n(W)}$'),b(f'n Water does not change: {n(e)} parts $= {n(W)}$',f'पानी नहीं बदलता: {n(e)} भाग $= {n(W)}$'),b(f'c New milk $= {n(d)}$ parts $= {n(W)} \\times \\frac{{{n(d)}}}{{{n(e)}}} = {n(W*d/e)}$',f'नया दूध $= {n(d)}$ भाग $= {n(W)} \\times \\frac{{{n(d)}}}{{{n(e)}}} = {n(W*d/e)}$'),b(f'a Milk added $= {n(W*d/e)} - {n(M)} = {n(r)}$ litres',f'मिलाया दूध $= {n(W*d/e)} - {n(M)} = {n(r)}$ लीटर'),b('T Fix the part that does not change (water).','जो भाग नहीं बदलता (पानी), उसे स्थिर मानें।')]
+@t
+def betw(p,k,q):
+    # A midway: P p-th from front, Q q-th from end, k persons between P and A
+    p,k,q=int(p),int(k),int(q);m=2*k+1
+    return p+m+q,[b(f'g P is at place {p} from the front, Q at place {q} from the end',f'P आरंभ से {p}वें और Q अंत से {q}वें स्थान पर है'),b(f'c {k} persons between P and A, so {k} between A and Q also',f'P और A के बीच {k}, अतः A और Q के बीच भी {k}'),b(f'd Between P and Q: ${k} + 1 + {k} = {m}$ persons',f'P और Q के बीच: ${k} + 1 + {k} = {m}$ व्यक्ति'),b(f'a Total $= {p} + {m} + {q} = {p+m+q}$',f'कुल $= {p} + {m} + {q} = {p+m+q}$'),b('T Front place + persons between + end place.','आरंभ का स्थान + बीच के व्यक्ति + अंत का स्थान।')]
+@t
+def altcap(w,i,k):
+    # alternate capitals from left, reverse; i-th from right, then k left
+    i,k=int(i),int(k);z=''.join(c.upper() if j%2==0 else c.lower() for j,c in enumerate(w));v=z[::-1];r=v[-(i+k)]
+    return r,[b(f'c New word: {" ".join(z)}',f'नया शब्द: {" ".join(z)}'),b(f'd Reverse: {" ".join(v)}',f'उल्टा: {" ".join(v)}'),b(f'n Place {i} from the right, then {k} left = place {i+k} from the right',f'दाएँ से {i}वाँ, फिर {k} बाएँ = दाएँ से {i+k}वाँ'),b(f'a Place {i+k} from the right = {r}',f'दाएँ से {i+k}वाँ = {r}'),b(f'T After reversing, the right count = the left count of the old word.','उल्टा करने पर दाएँ की गिनती = पुराने शब्द में बाएँ की गिनती।')]
+QT.update({'saving2':('',''),
+'resell':('When a plot is sold for Rs.{0}, the owner loses {1}%. At what price must that plot be sold in order to gain {2}%? (In Rs.)','जब एक भूखंड (प्लॉट) को Rs.{0} में बेचा जाता है, तो मालिक को {1}% की हानि होती है। {2}% लाभ प्राप्त करने के लिए उस भूखंड (प्लॉट) को किस मूल्य पर बेचना चाहिए? (Rs. में)'),
+'lossg2':('The loss incurred by selling an article at Rs.{2} is {1}% of the gain attained by selling the same article at Rs.{0}. Find the cost price of the article. (In Rs.)','Rs.{2} में एक वस्तु को बेचने से जो हानि हुई है, वह उसी वस्तु को Rs.{0} में बेचकर प्राप्त होने वाले लाभ का {1}% है। उस वस्तु का क्रय मूल्य ज्ञात कीजिए। (Rs. में)'),
+'cisiP':('The difference between the interest earned on the same amount invested under compound interest and simple interest at the same rate of interest for 2 years is Rs.{0}. If the rate of interest is {1}% p.a. then find the amount invested. (In Rs.)','2 वर्ष के लिए समान ब्याज दर पर निवेश की गई राशि पर प्राप्त चक्रवृद्धि ब्याज और साधारण ब्याज के बीच का अंतर Rs.{0} है। यदि ब्याज की दर {1}% प्रति वर्ष है तो निवेश की गई राशि ज्ञात कीजिए। (Rs. में)'),
+'betw':('Person A is standing exactly in-between P and Q in a queue. P is {0}th from the front of the queue and Q is {2}th from the end of the queue. P and A have {1} persons between them. What is the total number of people in the queue?','व्यक्ति A एक पंक्ति में P और Q के ठीक बीच में खड़ा है। P, पंक्ति के आरंभ से {0}वें स्थान पर है और Q, पंक्ति के अंत से {2}वें स्थान पर है। P और A के बीच {1} व्यक्ति हैं। पंक्ति में कुल कितने व्यक्ति हैं?')})
+@t
+def lossg2(a,p,c): return TM['lossgain'](a,p,c,'loss')

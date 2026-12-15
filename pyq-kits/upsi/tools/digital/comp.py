@@ -51,7 +51,7 @@ def build(s,out):
     D={int(k):v for k,v in json.load(open(out+'/draft.json',encoding='utf-8')).items()}; A={}
     for m in re.finditer(r'^\[(\d+)\]\s*(.*?)\n(.*?)(?=^\[\d+\]|\Z)',open(s,encoding='utf-8').read(),re.S|re.M): 
         assert int(m[1]) not in A,m[1]; A[int(m[1])]=(m[2],[l.rstrip() for l in m[3].split('\n') if l.strip()])
-    miss=[n for n in range(1,161) if n not in A]
+    mf=out+'/missing.txt'; skip={int(x) for x in open(mf).read().split()} if os.path.exists(mf) else set(); miss=[n for n in range(1,161) if n not in A and n not in skip]
     if miss: print('missing',miss)
     en_mx=max(len(x) for n in D if n>40 for x in q2(n,D[n])[0]); hi_mx=max(len(x) for n in D if n>40 for x in q2(n,D[n])[1])
     src={k:'' for k in 'abcd'};sol=dict(src);pasA=None;kp=[];warn=[]
