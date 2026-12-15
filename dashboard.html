@@ -2761,7 +2761,9 @@ const fmtSec=v=>{ v=Math.round(Number(v)||0); if(v<=0) return '0s'; if(v<60) ret
 function avgTimeCell(mine,avg,tn,r,est){
   if(avg==null||!(tn>0)) return '<span class="muted">—</span>';
   const a=Math.round(avg); const pre=est?'~':'';
-  if(!(mine>0)||(r==='k'&&mine<=2)) return '<span class="tq muted">'+pre+fmtSec(a)+'</span>';
+  /* TSSC-SKIPAVG-V1 (2026-12-15): a skipped question's average time is yellow like the word Skipped, never green or red */
+  if(r==='k') return '<span class="tq tq-y" title="You skipped this question">'+pre+fmtSec(a)+'</span>';
+  if(!(mine>0)) return '<span class="tq muted">'+pre+fmtSec(a)+'</span>';
   const cls=a<mine*0.9?'tq-r':a>mine*1.1?'tq-g':'tq-y';
   const tip=cls==='tq-r'?'Others solved this faster than you':cls==='tq-g'?'You were faster than average':'About the same as others';
   return '<span class="tq '+cls+'" title="'+tip+'">'+pre+fmtSec(a)+'</span>';
@@ -2794,7 +2796,7 @@ function renderPerf(full){
     let tFast=0,tSlow=0,tHasAvg=0;
     ans.forEach(x=>{ const st=(qs.q||{})['q'+x.q];
       const tnT=sample?30:(st?(Number(st.tn)||0):0); const avgT=sample?Math.max(8,Math.round((Number(x.t)||40)*(x.q%3?1.25:0.7))):(tnT>0?(Number(st.ts)||0)/tnT:null); const estT=!sample&&tnT<MIN_N;
-      if(avgT!=null&&tnT>0&&x.t>0&&!(x.r==='k'&&x.t<=2)){ tHasAvg++; if(Math.round(avgT)<x.t*0.9) tSlow++; else if(Math.round(avgT)>x.t*1.1) tFast++; }
+      if(avgT!=null&&tnT>0&&x.t>0&&x.r!=='k'){ tHasAvg++; if(Math.round(avgT)<x.t*0.9) tSlow++; else if(Math.round(avgT)>x.t*1.1) tFast++; }
       const pc=noStats?null:(sample?(x.q%3?72:(x.q%5?48:22)):(()=>{const _a=st?(Number(st.a)||0):0,_r=_a>0?(Number(st.c)||0)*100/_a:0;return _a>=20?Math.round(_r):Math.round((estimate(x)*8+_r*_a)/(8+_a));})()   /* TSSC-ESTBLEND-V1 + TSSC-PCATT-V1: correct ÷ students who answered that question, blended with the estimate (weight 8) until 20 have answered — same as the solutions screen */);
       const tag=diffTag(pc)||(x.d?[x.d.charAt(0).toUpperCase()+x.d.slice(1),x.d==='easy'?'good':x.d==='hard'?'bad':'warn']:null);
       if(tag){ if(tag[0]==='Easy')e++; else if(tag[0]==='Hard')hd++; else m++; }
@@ -2807,7 +2809,7 @@ function renderPerf(full){
     /* TSSC-QTIME-V1 — time legend / note */
     const anyTs=ans.some(x=>{ const st=(qs.q||{})['q'+x.q]; return st&&Number(st.tn)>0; });
     t+='<div class="pnote"><b>Avg time</b> = average time other candidates spent on that question, coloured against yours: '
-      +'<span class="tq-leg"><span class="tq tq-r">red</span> others were faster than you <span class="tq tq-g">green</span> you were faster <span class="tq tq-y">yellow</span> about the same (±10%)</span>'
+      +'<span class="tq-leg"><span class="tq tq-r">red</span> others were faster than you <span class="tq tq-g">green</span> you were faster <span class="tq tq-y">yellow</span> about the same (±10%), or a question you skipped</span>'
       +(sample?'':(noStats?'<br>Average time is not collected for this test type yet.':!anyTs?'<br>Average time starts appearing for tests taken from today onwards, once other candidates have attempted them.':(tHasAvg?'<br>You were faster than average on <b>'+tFast+'</b> and slower on <b>'+tSlow+'</b> of '+tHasAvg+' timed questions.'+(anyTs&&ans.some(x=>{const st=(qs.q||{})['q'+x.q];return st&&Number(st.tn)>0&&Number(st.tn)<MIN_N;})?' Values marked ~ rest on fewer than '+MIN_N+' candidates.':''):'')))+'</div>';
     const body=$('perfBody'); if(body) body.innerHTML=t; if(body) body.className='';
   })();
