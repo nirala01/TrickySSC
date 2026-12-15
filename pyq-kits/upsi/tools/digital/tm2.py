@@ -354,3 +354,46 @@ QT.update({'saving2':('',''),
 'betw':('Person A is standing exactly in-between P and Q in a queue. P is {0}th from the front of the queue and Q is {2}th from the end of the queue. P and A have {1} persons between them. What is the total number of people in the queue?','व्यक्ति A एक पंक्ति में P और Q के ठीक बीच में खड़ा है। P, पंक्ति के आरंभ से {0}वें स्थान पर है और Q, पंक्ति के अंत से {2}वें स्थान पर है। P और A के बीच {1} व्यक्ति हैं। पंक्ति में कुल कितने व्यक्ति हैं?')})
 @t
 def lossg2(a,p,c): return TM['lossgain'](a,p,c,'loss')
+@t
+def lates(a,c,m): return TM['late'](a,c,m)
+@t
+def ciint(r,k,I):
+    r,I=F(r),F(I);k=int(k);f=((100+r)/100)**k;P=I/(f-1)
+    return P,[f'g $R = {n(r)}\\%,\\ n = {k}$, CI $= {n(I)}$',f'f $\\text{{CI}} = P\\left[\\left(1 + \\frac{{R}}{{100}}\\right)^n - 1\\right]$',f'c $({n((100+r)/100)})^{{{k}}} - 1 = {n(f-1)}$',f'a $P = \\frac{{{n(I)}}}{{{n(f-1)}}} = {n(P)}$',b(f'T CI for {k} years at {n(r)}% = {n((f-1)*100)}% of P.',f'{n(r)}% पर {k} वर्ष का चक्रवृद्धि ब्याज = P का {n((f-1)*100)}%।')]
+@t
+def bags(x):
+    x=F(x);l=x*x/100
+    return None,[b('n Same SP, same % profit and loss → always a loss','समान विक्रय मूल्य, समान % लाभ और हानि → सदैव हानि'),'f Loss % $= \\frac{x^2}{100}$ ¦ हानि % $= \\frac{x^2}{100}$',f'p $\\frac{{{n(x)}^2}}{{100}} = \\frac{{{n(x*x)}}}{{100}}$',b(f'a Loss $= {n(l)}\\%$',f'हानि $= {n(l)}\\%$'),b('T The selling price is not needed.','विक्रय मूल्य की ज़रूरत नहीं।')]
+@t
+def remsq(d,r,p='2'):
+    d,r,p=int(d),int(r),int(p);z=r**p%d
+    return z,[b(f'g Number $= {d}k + {r}$',f'संख्या $= {d}k + {r}$'),b('n The remainder of the power depends only on the remainder','घात का शेषफल केवल शेषफल पर निर्भर है'),f'c ${r}^{{{p}}} = {r**p}$',f'a ${r**p} = {d} \\times {r**p//d} + {z}$',b(f'T Take the power of the remainder, then divide by {d}.',f'शेषफल की घात लें, फिर {d} से भाग दें।')]
+@t
+def leastrem(dg,r,*x):
+    r=int(r);x=[int(i) for i in x];L=lcm(*x);m=10**(int(dg)-1);k=-(-m//L);
+    while L*(k-1)+r>=m: k-=1
+    v=L*k+r
+    return v,[b(f'c LCM of {", ".join(map(str,x))} $= {L}$',f'{", ".join(map(str,x))} का LCM $= {L}$'),b(f'd Smallest multiple of {L} with {dg} digits: ${L} \\times {k} = {L*k}$',f'{dg} अंकों का {L} का सबसे छोटा गुणज: ${L} \\times {k} = {L*k}$'),b(f'n Add the remainder {r}',f'शेषफल {r} जोड़ें'),f'a ${L*k} + {r} = {v}$',b('T LCM × k + remainder.','LCM × k + शेषफल।')]
+@t
+def spd(a,c,d):
+    a,c,d=F(a),F(c),F(d);t_=d/(c-a)
+    return c*t_,[b(f'g Extra speed $= {n(c)} - {n(a)} = {n(c-a)}$ km/h',f'अतिरिक्त चाल $= {n(c)} - {n(a)} = {n(c-a)}$ km/h'),b(f'n The extra ${n(d)}$ km is covered by this extra speed in the same time',f'उतने ही समय में ${n(d)}$ km अतिरिक्त, इसी अतिरिक्त चाल से तय होता है'),b(f'c Time $= \\frac{{{n(d)}}}{{{n(c-a)}}} = {n(t_)}$ h',f'समय $= \\frac{{{n(d)}}}{{{n(c-a)}}} = {n(t_)}$ घंटे'),b(f'a Distance $= {n(c)} \\times {n(t_)} = {n(c*t_)}$ km',f'दूरी $= {n(c)} \\times {n(t_)} = {n(c*t_)}$ km'),b('T Time = extra distance ÷ extra speed.','समय = अतिरिक्त दूरी ÷ अतिरिक्त चाल।')]
+@t
+def pl2(s,p,s2):
+    s,p,s2=F(s),F(p),F(s2);c=s*100/(100+p);d=(s2-c)/c*100;w=('profit','लाभ') if d>0 else ('loss','हानि')
+    return None,[b(f'g ${n(s)}$ is ${n(100+p)}\\%$ of CP',f'${n(s)}$, क्रय मूल्य का ${n(100+p)}\\%$ है'),b(f'c CP $= {n(s)} \\times \\frac{{100}}{{{n(100+p)}}} = {n(c)}$',f'क्रय मूल्य $= {n(s)} \\times \\frac{{100}}{{{n(100+p)}}} = {n(c)}$'),b(f'd At ${n(s2)}$: {w[0]} $= {n(abs(s2-c))}$',f'${n(s2)}$ पर: {w[1]} $= {n(abs(s2-c))}$'),b(f'a $\\frac{{{n(abs(s2-c))}}}{{{n(c)}}} \\times 100 = {n(abs(d))}\\%$ {w[0]}',f'$\\frac{{{n(abs(s2-c))}}}{{{n(c)}}} \\times 100 = {n(abs(d))}\\%$ {w[1]}'),b('T First find the CP, then compare the new price with it.','पहले क्रय मूल्य निकालें, फिर नए मूल्य से तुलना करें।')]
+@t
+def midrow(k):
+    k=int(k)
+    return 2*k-1,[b(f'g He is at place {k} from the right',f'वह दाएँ से {k}वें स्थान पर है'),b(f'n In the middle → he is at place {k} from the left also',f'मध्य में है → बाएँ से भी {k}वाँ है'),f'p ${k} + {k} - 1$',f'a $= {2*k-1}$',b('T Middle place: 2 × place − 1.','मध्य स्थान: 2 × स्थान − 1।')]
+@t
+def oddev(op,k,*s):
+    # odd +op, even -op (op may be like 2 or 3:-3 ), k = R5 / L5
+    a,c=(op.split(':')+[None])[:2]; a=int(a); c=int(c) if c else -a; s=[int(i) for i in s]; z=[i+a if i%2 else i+c for i in s]; v=sorted(z); q=int(k[1:]); r=v[-q] if k[0]=='R' else v[q-1]
+    side_=('right','दाएँ',v[::-1][:q]) if k[0]=='R' else ('left','बाएँ',v[:q])
+    f=lambda L:' '.join(map(str,L))
+    return r,[b(f'n Odd {sg(a)}, even {sg(c)}',f'विषम {sg(a)}, सम {sg(c)}'),b(f'c New sequence: {f(z)}',f'नया अनुक्रम: {f(z)}'),b(f'd Ascending: {f(v)}',f'आरोही: {f(v)}'),b(f'a From the {side_[0]}: {", ".join(map(str,side_[2]))} → number {q} is {r}',f'{side_[1]} से: {", ".join(map(str,side_[2]))} → {q}वीं संख्या {r} है'),b(f'T Only {q} numbers from the {side_[0]} end are needed.',f'केवल {side_[1]} छोर की {q} संख्याएँ चाहिए।')]
+QT.update({'lates':('A travels from X to Y at a speed of {0} kmph and reaches {2} minutes late. If he travels at a speed of {1} kmph, he reaches early by {2} minutes. Find the distance between X and Y. (In km)','A, X से Y तक {0} kmph की चाल से यात्रा करता है और {2} मिनट देरी से पहुँचता है। यदि वह {1} kmph की चाल से यात्रा करता, तो {2} मिनट जल्दी पहुँचता। X और Y के बीच की दूरी ज्ञात कीजिए। (km में)'),
+'markp':('A tradesman marks the price of his goods such that after allowing a discount of {1}%, he earns a profit of {2}%. What is the marked price of an article whose cost price is Rs.{0}? (In Rs.)','एक व्यापारी अपने माल का मूल्य इस प्रकार अंकित करता है कि {1}% की छूट देने के बाद भी, वह {2}% का लाभ प्राप्त करता है। Rs.{0} के क्रय मूल्य वाली वस्तु का अंकित मूल्य ज्ञात कीजिए। (Rs. में)'),
+'ciint':('A sum of money is invested at {0}% per annum compounding annually for {1} years. If the interest received is Rs.{2}, find the principal. (In Rs.)','एक धनराशि को {1} वर्षों के लिए {0}% वार्षिक चक्रवृद्धि ब्याज दर पर निवेश किया जाता है। यदि प्राप्त ब्याज Rs.{2} है, तो मूलधन ज्ञात कीजिए। (Rs. में)'),
+'spd':('If a man drives at {1} kmph instead of {0} kmph, he will travel {2} km more. Find the distance travelled by him when he travels at {1} kmph. (In km)','यदि एक आदमी {0} kmph के बजाय {1} kmph पर गाड़ी चलाता है, तो वह {2} km अधिक यात्रा करेगा। जब वह {1} kmph की चाल से यात्रा करता है तो उसके द्वारा तय की गई दूरी ज्ञात कीजिए। (km में)')})

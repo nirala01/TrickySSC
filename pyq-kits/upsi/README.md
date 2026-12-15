@@ -26,7 +26,7 @@ Same pattern as 2026: 160 questions, 4 x 40, 2.5 marks each, 400 marks, 2 hours.
 | 2021/s4 | 16 Nov S1 | up-police-si-2021-16-nov-shift-1 | DONE (160/160) |
 | 2021/s5 | 16 Nov S2 | up-police-si-2021-16-nov-shift-2 | DONE (160/160) |
 | 2021/s6 | 17 Nov S1 | up-police-si-2021-17-nov-shift-1 | DONE (157/160) |
-| 2021/s7 | 20 Nov S2 | up-police-si-2021-20-nov-shift-2 | draft.json + figures ready, keys and solutions to do |
+| 2021/s7 | 20 Nov S2 | up-police-si-2021-20-nov-shift-2 | DONE (159/160) |
 | 2021/s8 | 23 Nov S2 | up-police-si-2021-23-nov-shift-2 | draft.json ready; figures still to be cut from 2021/s8/pages; keys and solutions to do |
 | 2021/s9 | 01 Dec S1 | up-police-si-2021-01-dec-shift-1 | draft.json + figures ready, keys and solutions to do |
 | 2021/s10 | 02 Dec S1 | up-police-si-2021-02-dec-shift-1 | draft.json + figures ready, keys and solutions to do |
@@ -48,8 +48,9 @@ In argument / conclusion / syllogism / passage questions the paper gives a lette
 - 2021/s4: none differ from the board's key; Q1 (D; आभोग and गोकर्ण are rare senses), Q6 (sub-dialect name read as निबट्ठा), Q28 (name in the sentence read as अनुज), Q60 (C; B also fits hot pursuit), Q121 (C, keeping 3 on top; 5 is also possible on a free turn), Q125 (A)
 - 2021/s5: two keys changed from the board's key: Q40 (board A पूर्णभूत; 'लिख चुका हूँ' is आसन्नभूत, D) and Q77 (board A Wellesley; Cornwallis started the Zamindari system, C). Others kept: Q15 (युद्ध for शांति), Q142 (Ocean). Figures: Q112 option 1 and Q121 option 2 were lost in extraction (copies of the next option), so both are redrawn as wrong options; check them against the PDF
 - 2021/s6: none differ from the board's key. Q127, Q133 and Q136 are left out (missing.txt): their figures were lost when the draft was made from the PDF (PDF pages 33, 34, 35; board keys B, C, B). Weaker: Q13 and Q14 (अल्प विराम; अर्द्ध विराम also fits Q14), Q49 (D; eminent domain can cover other property too), Q87 (C, reading S as 'subtract from')
+- 2021/s7: none differ from the board's key. Q29 is left out (missing.txt): the letters in the question are lost in the draft (board key C = 2; PDF needed). Weaker: Q21 (A; C प्रस्ताव also has प्र), Q47 (915 is the board's figure), Q68 (board: Beijing; the SCO was formed in Shanghai, which is not an option), Q135 (C, pattern 11-12-13)
 
 ## Next
-2021: finish s7 to s10 (one notes file each), then the 13 shifts not received, then 2017.
+2021: finish s8 to s10 (one notes file each), then the 13 shifts not received, then 2017.
 All 4 shifts of 2026 are done. Website test pages, PYQ pages, builder and dashboard links pushed 14 Dec 2026; still to do after the CSV upload: SI hub, home page card, pyq counts, sitemap.xml, app catalog. The scans are not kept in the repo: ask for the PDFs in the new chat.
 Hindi solution notes: a `C` line before the `A` note is context, after it is option (C) (fixed in build_shift.py with 2026/s3; checks.py tests it).
