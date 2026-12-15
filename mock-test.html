@@ -2673,7 +2673,7 @@ function renderQ(){_qtTick();
   const isHindiTest=(new URLSearchParams(window.location.search).get('lang')==='hi');
   // Offer the toggle on Q1-75 for Hindi tests even before the English map is
   // fetched — the map loads lazily on first tap.
-  const hasEnglish=(isHindiTest||(TSSC_EN2HI()&&tsscHiOk(qNum))) && qNum>=1 && qNum<=((TG_IS_NTPC||TG_IS_SM)?100:TG_IS_MTS?65:(TG_IS_GD?60:75));   /* TSSC-GD-MOCK-V1 / TSSC-MTS-MOCK-V1 */
+  const hasEnglish=(isHindiTest||(TSSC_EN2HI()&&tsscHiOk(qNum))) && tsscOtherLangOk(q,qNum);   /* TSSC-ENLANG-V1 */
   if(enBtn){
     if(hasEnglish){
       enBtn.style.display='flex';
@@ -2740,6 +2740,12 @@ window.__tsscEdq={get q(){return questions;},get a(){return answers;},get m(){re
 
 /* TSSC-EXAMUI-V1 (2026-11-17) — exam-style controls: Save & Next, tap again to unselect,
    silent section change, status palette with counts, and Hindi view on English tests. */
+/* TSSC-ENLANG-V1 (2026-12-16): the other-language button never shows on a language question (English, Hindi, reading comprehension), in any exam.
+   The subject decides; the question-number limit is used only when a question has no subject. */
+function tsscOtherLangOk(q,n){ const s=String((q&&(q.subject||q.section))||'').trim();
+  if(/english|comprehension|hindi|language|अंग्रे|हिंदी|हिन्दी|भाषा/i.test(s)) return false;
+  if(s) return n>=1;
+  return n>=1 && n<=((TG_IS_NTPC||TG_IS_SM)?100:TG_IS_MTS?65:(TG_IS_GD?60:75)); }
 function TSSC_EN2HI(){ try{ if(typeof CW!=='undefined'&&CW&&CW.lang) return CW.lang!=='hi'; }catch(_){} return new URLSearchParams(location.search).get('lang')!=='hi'; }
 function tsscHiOk(n){ let ok=true; try{ ok=(typeof CW!=='undefined')||!!enFetchParams; }catch(_){} return ok && !(enMapLoaded && !enQMap[n]); }
 function tsscToast(msg){
@@ -2994,7 +3000,7 @@ async function ensureEnglishMap(){
       let allEn=await fetchByYearSDK(exam,yv,heldOn)||await fetchByYearREST(exam,yv,heldOn)||[];
       enDocs=filterDocs(allEn,'en',shift,heldOn);
     }
-    enDocs.forEach(q=>{normaliseQ(q);const n=parseInt(q.qNum)||0;if(n>=1&&n<=75)enQMap[n]=q;});
+    enDocs.forEach(q=>{normaliseQ(q);const n=parseInt(q.qNum)||0;if(n>=1)enQMap[n]=q;});   /* TSSC-ENMAP-100 (2026-12-16): every question is kept; tsscOtherLangOk decides where the button shows (the old 75 cut left Q76-100 of NTPC and Station Master mocks as 'not available') */
     console.log('[TrickySSC] English map built (lazy):',Object.keys(enQMap).length,'entries');
     enMapLoaded=true;          // mark loaded only after a successful fetch
   }catch(e){console.warn('[TrickySSC] English fetch failed:',e.message); enFetchError=true;}

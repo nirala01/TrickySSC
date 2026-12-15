@@ -1557,7 +1557,7 @@ const SUBJECT_SHORT={
 const EN_Q_FROM=61, EN_Q_TO=80;
 const _NON_EN_SUBJ=/reason|intellig|quant|math|aware|knowledge|^gk$|^ga$|computer|बुद्धि|तर्क|गणित|मात्रात्मक|जागरूकता|सामान्य ज्ञान|कंप्यूटर|कम्प्यूटर/i;
 function isEnglishSubject(q,idx){
-  return false;   /* TSSC-NTPC-PYQ-V1: RRB NTPC has no English/Hindi language part */
+  return !!q && /comprehension|english/i.test(String(q.subject||q.section||''));   /* TSSC-ENLANG-V1: Station Master reading comprehension stays in English on the Hindi paper, so no other-language button there */
   if(!q) return false;
   const raw=(q.subject||q.section||'').trim();
   if(raw){
