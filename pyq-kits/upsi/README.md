@@ -22,7 +22,7 @@ Same pattern as 2026: 160 questions, 4 x 40, 2.5 marks each, 400 marks, 2 hours.
 |---|---|---|---|
 | 2021/s1 | 13 Nov S2 | up-police-si-2021-13-nov-shift-2 | DONE (160/160) |
 | 2021/s2 | 13 Nov S3 | up-police-si-2021-13-nov-shift-3 | DONE (160/160) |
-| 2021/s3 | 14 Nov S2 | up-police-si-2021-14-nov-shift-2 | draft.json + figures ready, keys and solutions to do |
+| 2021/s3 | 14 Nov S2 | up-police-si-2021-14-nov-shift-2 | DONE (160/160) |
 | 2021/s4 | 16 Nov S1 | up-police-si-2021-16-nov-shift-1 | draft.json + figures ready, keys and solutions to do |
 | 2021/s5 | 16 Nov S2 | up-police-si-2021-16-nov-shift-2 | draft.json + figures ready, keys and solutions to do |
 | 2021/s6 | 17 Nov S1 | up-police-si-2021-17-nov-shift-1 | draft.json + figures ready, keys and solutions to do |
@@ -34,7 +34,7 @@ Same pattern as 2026: 160 questions, 4 x 40, 2.5 marks each, 400 marks, 2 hours.
 On Testbook's public pages but not received: 12 Nov S1, 21 Nov S3, 22 Nov S1, 22 Nov S2, 24 Nov S3, 25 Nov S3, 27 Nov S2, 28 Nov S2, 28 Nov S3, 29 Nov S2, 1 Dec S2, 2 Dec S2, 2 Dec S3. (14 Nov S2 and 16 Nov S2 were received but are not named on those pages.)
 
 These PDFs are digital response sheets, not scans: each question prints "(Correct Answer)" = the board's answer key, and "(Chosen option)" = the candidate's mark. draft.json keeps the board's key only. Solve independently, then compare; put every difference below.
-Files per shift: `draft.json` = extracted questions (English and digits from the PDF text, Hindi by OCR, so read the Hindi). Write one notes file (format at the top of tools/digital/comp.py; tools/digital/tm.py has solved templates for repeated maths types), run `python3 tools/digital/comp.py 2021/sN notes.txt`, fix what it prints (flag, num, hi?, TEMPLATE, MARKER; "no hindi" is only a reminder), then the usual kit commands. ext.py, fmt.py, hin.sh and figs.py made the drafts from the PDFs.
+Files per shift: `draft.json` = extracted questions (English and digits from the PDF text, Hindi by OCR, so read the Hindi). Write one notes file (format at the top of tools/digital/comp.py; tools/digital/tm.py has solved templates for repeated maths types), run `python3 tools/digital/comp.py 2021/sN notes.txt`, fix what it prints (flag, num, hi?, TEMPLATE, MARKER; "no hindi" is only a reminder), then the usual kit commands. ext.py, fmt.py, hin.sh and figs.py made the drafts from the PDFs. cid.py decodes "(cid:nnn)" glyph codes left in a draft (run once on s3, s5, s7). tm2.py has more solved templates; comp.py also takes short forms (chapter `q.` `r.` `h.` `g.` `l.` `a.`, difficulty `e m h`, Hindi and GK lines without markers, `!R old => new`, `!ES` / `!HS` for the statement part).
 In argument / conclusion / syllogism / passage questions the paper gives a lettered list (A)-(E) and options that are only letters; the CSV options carry the meaning itself and the list is left out of the question.
 
 ## Doubtful keys
@@ -45,8 +45,9 @@ In argument / conclusion / syllogism / passage questions the paper gives a lette
 - 2021/s1: none differ from the board's key; weaker wording in Q34 (52 letters), Q55 (Revenue Code 2006, assent 2012), Q124 (sides changed), Q159 (F <= G not taken because F < G is strict)
 - 2021/s2: none differ from the board's key; Q5 (board: plural of छाया = छाया; many grammars give छायाएँ, which would make D right), Q9 (the non-standard letter shape is lost in the print), Q18 (asks अनेकार्थी but means a synonym), Q115 (sum is faulty: A = 25000 is more than the total 19500; board's 25000 kept)
 - 2021/s5 (draft, seen while reading): Q77 board marks Lord Wellesley for the Zamindari system; Lord Cornwallis (C) is right
+- 2021/s3: none differ from the board's key; Q1 (paper prints Nandkishore Naval; the poet is Nandkishore Acharya), Q12 (A भक्ति; some books equate उज्ज्वल रस with शृंगार), Q20 (B लु; many grammars write आलु), Q24 (the word चंदन is lost in the print, restored from the key), Q55 (552 before the 104th Amendment), Q97 (third share 8:4 does not fit; A and B give 64800), Q139 (T > R is strict, so T >= R not taken), Q155 (riots were in September 1924; the exact day differs)
 
 ## Next
-2021: finish s3 to s10 (one notes file each), then the 13 shifts not received, then 2017.
+2021: finish s4 to s10 (one notes file each), then the 13 shifts not received, then 2017.
 All 4 shifts of 2026 are done. Website test pages, PYQ pages, builder and dashboard links pushed 14 Dec 2026; still to do after the CSV upload: SI hub, home page card, pyq counts, sitemap.xml, app catalog. The scans are not kept in the repo: ask for the PDFs in the new chat.
 Hindi solution notes: a `C` line before the `A` note is context, after it is option (C) (fixed in build_shift.py with 2026/s3; checks.py tests it).
