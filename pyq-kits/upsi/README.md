@@ -58,6 +58,6 @@ In argument / conclusion / syllogism / passage questions the paper gives a lette
 Complete incomplete questions yourself. If the board's key looks wrong, solve it and put your own answer; list every change under Doubtful keys.
 
 ## Next
-2021: s1 to s10 are done; 44 of the 54 shifts are left (days: 12-17 Nov, 20-25 Nov, 27 Nov-2 Dec): first the 13 named above, then 31 for which no paper has been found yet; then 2017.
+2021: s1 to s10 are done; 44 of the 54 shifts are left (days: 12-17 Nov, 20-25 Nov, 27 Nov-2 Dec): Prepp (https://prepp.in/up-police-exam/practice-papers, seen 15 Dec 2026) links a PDF for 41 of them. No PDF there for 12 Nov S1 (it is on Testbook), 30 Nov S1 and 1 Dec S3. The PDFs have not been opened yet: check the exam date and time printed on page 1 of each, as file names may be wrong. Then 2017.
 All 4 shifts of 2026 are done. Website test pages, PYQ pages, builder and dashboard links pushed 14 Dec 2026; still to do after the CSV upload: SI hub, home page card, pyq counts, sitemap.xml, app catalog. The scans are not kept in the repo: ask for the PDFs in the new chat.
 Hindi solution notes: a `C` line before the `A` note is context, after it is option (C) (fixed in build_shift.py with 2026/s3; checks.py tests it).
