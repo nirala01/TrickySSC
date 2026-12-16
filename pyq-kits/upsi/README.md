@@ -40,7 +40,7 @@ Same pattern as 2026: 160 questions, 4 x 40, 2.5 marks each, 400 marks, 2 hours.
 | 2021/s18 | 15 Nov S3 | up-police-si-2021-15-nov-shift-3 | DONE (160/160) |
 | 2021/s19 | 16 Nov S3 | up-police-si-2021-16-nov-shift-3 | DONE (160/160) |
 | 2021/s20 | 17 Nov S2 | up-police-si-2021-17-nov-shift-2 | DONE (160/160) |
-| 2021/s21 | 17 Nov S3 | up-police-si-2021-17-nov-shift-3 | waiting (PDF received 15 Dec 2026) |
+| 2021/s21 | 17 Nov S3 | up-police-si-2021-17-nov-shift-3 | DONE (160/160) |
 | 2021/s22 | 20 Nov S1 | up-police-si-2021-20-nov-shift-1 | waiting (PDF received 15 Dec 2026) |
 | 2021/s23 | 20 Nov S3 | up-police-si-2021-20-nov-shift-3 | waiting (PDF received 15 Dec 2026) |
 
@@ -78,6 +78,7 @@ Complete incomplete questions yourself. If the board's key looks wrong, solve it
 - 2021/s18: all keys agree with the board. Weak questions: Q36 (A तादात्म्य is also close, board key B kept), Q60 (asks whose law was modified: Mendeleev), Q132 (stem made clear as UP)
 - 2021/s19: all keys agree with the board. Weak questions: Q29 (लिखना is सकर्मक, but no कर्म is given, भाववाच्य kept), Q107 (neither follows, since the subject of the centum is not told), Q109 (middle letter logic N to O)
 - 2021/s20: Q32 key changed D → C (पहुँचना is अकर्मक; बाजार is a place, not कर्म); Q55 SEBI was formed in 1988 and got legal power in 1992 (key 1992 kept); Q142 option A figure re-cut from the page
+- 2021/s21: Q26 key changed B → C (gender does not change in the आज्ञार्थक form: तुम जाओ; it does change in the past: गया/गई); weak, board key kept: Q19 (तर्कसिद्ध / तर्कसम्मत), Q38 (भाववाच्य / कर्मवाच्य), Q64, Q139 (quote not traced), Q155; Q88 option A picture cleaned
 
 ## Next
 2021: s1 to s10 are done; 44 of the 54 shifts are left (days: 12-17 Nov, 20-25 Nov, 27 Nov-2 Dec): Prepp (https://prepp.in/up-police-exam/practice-papers, seen 15 Dec 2026) links a PDF for 41 of them. No PDF there for 12 Nov S1 (it is on Testbook), 30 Nov S1 and 1 Dec S3. The PDFs have not been opened yet: check the exam date and time printed on page 1 of each, as file names may be wrong. Then 2017.
