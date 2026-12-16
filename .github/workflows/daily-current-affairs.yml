@@ -1,26 +1,22 @@
-name: Fetch Current Affairs
+name: Daily Current Affairs Practice
 
-# PIB-only daily current affairs → ca-archive/DD-MM-YYYY.html via Gemini Flash.
-# Needs one repo secret: GEMINI_API_KEY (Settings → Secrets and variables → Actions).
-# Optional repo variable GEMINI_MODEL pins a model (otherwise the newest Flash on the key is used).
-# Optional second provider: secret OPENAI_API_KEY (+ variable OPENAI_MODEL). It runs when Gemini fails;
-# set variable CA_PROVIDER=openai to make OpenAI the first choice instead.
-# News On AIR (All India Radio) is used as a second news source for international/business/sports;
-# set variable CA_NEWSONAIR=off to turn it off. If the site is unreachable the run continues with PIB only.
-# A day that already has a page (e.g. one you wrote by hand) is never overwritten.
+# TSSC-CA-PRACTICE-V1: every day, one question from each current affairs topic (10 questions) from the
+# latest 6 months of the checked bank (ca-topics/kit/bank) -> ca-archive/DD-MM-YYYY.html.
+# Script: ca-bot/daily-practice.js. No AI and no news feed, so no API key is needed here.
+# Questions already asked are never picked again; ca-bot/practice-skip.json lists the ones not to ask.
+# A day that already has a page is never overwritten unless "force" is ticked.
 #
-# TSSC-TELEGRAM-V1: when a NEW day's page is built, its "Today at a glance" lines are also
-# posted to the Telegram channel. Needs two more repo secrets, TELEGRAM_BOT_TOKEN and
-# TELEGRAM_CHAT_ID. Without them that step does nothing. A Telegram failure never blocks the page.
+# When a NEW day's page is built, it is also announced on the Telegram channel (secrets
+# TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID). A Telegram failure never blocks the page.
 
 on:
   schedule:
-    - cron: '30 14 * * *'   # 8:00 PM IST — main run, covers the day's PIB releases
+    - cron: '30 14 * * *'   # 8:00 PM IST — main run
     - cron: '0 17 * * *'    # 10:30 PM IST — backup; skips if the page already exists
   workflow_dispatch:
     inputs:
       date:
-        description: 'Date DD-MM-YYYY (blank = today IST). PIB feeds only carry the last day or two.'
+        description: 'Date DD-MM-YYYY (blank = today IST)'
         required: false
         default: ''
       force:
@@ -36,7 +32,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 10
     permissions:
       contents: write
 
@@ -47,17 +43,11 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Build today's page from PIB with Gemini
+      - name: Build today's practice
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
-          CA_PROVIDER: ${{ vars.CA_PROVIDER }}
-          CA_NEWSONAIR: ${{ vars.CA_NEWSONAIR }}
           CA_DATE: ${{ github.event.inputs.date }}
           FORCE: ${{ github.event.inputs.force }}
-        run: node fetch-ca.js
+        run: node ca-bot/daily-practice.js
 
       # A page that did not exist before this run shows up as an untracked file.
       # The backup run and forced rebuilds find nothing new, so nothing is posted twice.
@@ -74,14 +64,14 @@ jobs:
           git config --local user.name "CA Bot"
           git add ca-archive/ current-affairs.html sitemap.xml
           if git diff --staged --quiet; then echo "Nothing to commit"; exit 0; fi
-          git commit -m "🗞️ Daily CA $(TZ=Asia/Kolkata date +'%d %b %Y')"
+          git commit -m "📝 Daily CA practice $(TZ=Asia/Kolkata date +'%d %b %Y')"
           for i in 1 2 3; do
             git pull --rebase origin main && git push && exit 0
             sleep 5
           done
           exit 1
 
-      - name: Post the day's digest to Telegram
+      - name: Announce the day's practice on Telegram
         if: steps.newpage.outputs.file != ''
         continue-on-error: true
         env:

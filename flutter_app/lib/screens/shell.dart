@@ -985,7 +985,7 @@ class _HomeTab extends StatelessWidget {
       hasPass ? 'Premium is unlocked for you: every section of every mock is open.' : 'Free for Mocks 1 to ${exam.free}.',
     ];
     final dCa = [
-      'Daily current affairs, updated every day.',
+      'Daily practice: new questions every day, one from each topic.',
       'Topic-wise collections: read a topic, then attempt a short test on it.',
       'Covers the questions asked in the GK section of the exam.',
       'Free for everyone.',

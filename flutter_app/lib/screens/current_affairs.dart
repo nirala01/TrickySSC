@@ -292,11 +292,11 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
         Row(children: [
           const Icon(Icons.today, color: Colors.white, size: 20),
           const SizedBox(width: 6),
-          Text('Daily current affairs', style: baloo(20, color: Colors.white)),
+          Text('Daily CA Practice', style: baloo(20, color: Colors.white)),
         ]),
         const SizedBox(height: 4),
         Text(
-          d == null ? 'Exam-ready news + practice MCQs, every day' : 'Latest: ${d.$2.day} ${_months[d.$2.month - 1]} ${d.$2.year} · news + 8 MCQs',
+          d == null ? '10 new questions every day, one from each topic' : '${d.$2.day} ${_months[d.$2.month - 1]} ${d.$2.year} · one question from each topic',
           style: const TextStyle(color: Color(0xF2FFFFFF), fontSize: 14, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 12),
@@ -305,8 +305,8 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
             child: FilledButton.icon(
               onPressed: _today,
               style: FilledButton.styleFrom(backgroundColor: bgc(Colors.white), foregroundColor: fgc(const Color(0xFF0E7490)), minimumSize: const Size.fromHeight(44)),
-              icon: const Icon(Icons.menu_book, size: 18),
-              label: const Text('Read today', style: TextStyle(fontWeight: FontWeight.w800)),
+              icon: const Icon(Icons.quiz_outlined, size: 18),
+              label: const Text('Practise today', style: TextStyle(fontWeight: FontWeight.w800)),
             ),
           ),
           const SizedBox(width: 10),
@@ -953,7 +953,7 @@ class _CaDailyScreenState extends State<CaDailyScreen> {
       exam,
       Scaffold(
         backgroundColor: bgc(const Color(0xFFEEF2FF)),
-        appBar: softAppBar('Daily current affairs'),
+        appBar: softAppBar('Daily current affairs practice'),
         body: _failed
             ? Center(
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -998,10 +998,10 @@ class _CaDailyScreenState extends State<CaDailyScreen> {
               child: Row(children: [
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    const Text('Latest · Daily digest', style: TextStyle(color: Color(0xEEFFFFFF), fontSize: 13.5, fontWeight: FontWeight.w600)),
+                    const Text('Latest · Daily practice', style: TextStyle(color: Color(0xEEFFFFFF), fontSize: 13.5, fontWeight: FontWeight.w600)),
                     const SizedBox(height: 2),
                     Text('${d.$2.day} ${_months[d.$2.month - 1]} ${d.$2.year}', style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900)),
-                    const Text('Exam-ready news + 8 practice MCQs', style: TextStyle(color: Color(0xEEFFFFFF), fontSize: 13.5)),
+                    const Text('One question from each topic', style: TextStyle(color: Color(0xEEFFFFFF), fontSize: 13.5)),
                   ]),
                 ),
                 CircleAvatar(radius: 20, backgroundColor: bgc(Colors.white), child: Icon(Icons.arrow_forward, color: fgc(const Color(0xFF0E7490)))),
@@ -1035,7 +1035,7 @@ class _CaDailyScreenState extends State<CaDailyScreen> {
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(_weekdays[d.$2.weekday - 1], style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
-                    Text('Daily current affairs · quiz', style: TextStyle(fontSize: 13.5, color: fgc(const Color(0xFF64748B)))),
+                    Text('Current affairs practice', style: TextStyle(fontSize: 13.5, color: fgc(const Color(0xFF64748B)))),
                   ]),
                 ),
                 Icon(Icons.chevron_right, color: fgc(const Color(0xFF0E7490))),
@@ -1055,10 +1055,10 @@ class _Story {
 }
 
 class _Mcq {
-  final String q, e;
+  final String q, e, topic;
   final List<String> o;
   final int a;
-  _Mcq(this.q, this.o, this.a, this.e);
+  _Mcq(this.q, this.o, this.a, this.e, [this.topic = '']);
 }
 
 class CaDayScreen extends StatefulWidget {
@@ -1131,7 +1131,7 @@ class _CaDayScreenState extends State<CaDayScreen> {
     if (qm != null) {
       try {
         for (final x in jsonDecode(qm[1]!) as List) {
-          quiz.add(_Mcq('${x['q']}', [for (final o in x['o'] as List) '$o'], (x['a'] as num).toInt(), '${x['e'] ?? ''}'));
+          quiz.add(_Mcq('${x['q']}', [for (final o in x['o'] as List) '$o'], (x['a'] as num).toInt(), '${x['e'] ?? ''}', '${(_lang == 'hi' && _hiHtml != null ? x['th'] : null) ?? x['t'] ?? ''}'));
         }
       } catch (_) {}
     }
@@ -1171,7 +1171,7 @@ class _CaDayScreenState extends State<CaDayScreen> {
                         caLangSet(l);
                         _show();
                       }),
-                    if (_quiz.isNotEmpty)
+                    if (_quiz.isNotEmpty && stories.isNotEmpty) // a practice day (from 16 Dec 2026) has questions only
                       Padding(
                         padding: const EdgeInsets.only(bottom: 10),
                         child: Row(children: [
@@ -1194,7 +1194,7 @@ class _CaDayScreenState extends State<CaDayScreen> {
                           gradient: const LinearGradient(colors: [Color(0xFF0E7490), Color(0xFF22D3EE)]),
                         ),
                         child: Row(children: [
-                          const Expanded(child: Text('Test yourself', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900))),
+                          Expanded(child: Text(stories.isEmpty ? 'Today\'s ${_quiz.length} questions' : 'Test yourself', style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900))),
                           Text('$score / ${_picked.length}', style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900)),
                         ]),
                       ),
@@ -1245,6 +1245,11 @@ class _CaDayScreenState extends State<CaDayScreen> {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(16)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        if (m.topic.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Text(m.topic, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: fgc(const Color(0xFF0E7490)))),
+          ),
         Text('Q${i + 1}. ${m.q}', style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, height: 1.35)),
         const SizedBox(height: 8),
         for (var k = 0; k < m.o.length; k++)

@@ -6,8 +6,8 @@
    page the CA bot has ALREADY written (ca-archive/DD-MM-YYYY.html), so it
    never calls Gemini or PIB and costs nothing to run.
 
-     node ca-bot/telegram-post.js digest   the "Today at a glance" lines + link
-     node ca-bot/telegram-post.js quiz     5 of the page's MCQs as quiz polls
+     node ca-bot/telegram-post.js digest   the Daily Current Affairs Practice announcement + link
+     node ca-bot/telegram-post.js quiz     the page's questions as quiz polls (one from each topic)
      node ca-bot/telegram-post.js trick    the next Trick of the Day (ca-bot/tricks.json)
      node ca-bot/telegram-post.js mock     the Sunday free-mock challenge
      node ca-bot/telegram-post.js noon     Sunday → mock, any other day → trick
@@ -191,6 +191,7 @@ function readQuiz(html) {
     o: (x && Array.isArray(x.o) ? x.o : []).map(plain),
     a: x && Number.isInteger(x.a) ? x.a : -1,
     e: plain(x && x.e || ''),
+    t: plain(x && x.t || ''), m: plain(x && x.m || ''),
   }));
 }
 
@@ -217,6 +218,34 @@ function digestText(p, lines, quizCount) {
   let body = lines.map(t => '\uD83D\uDD39 ' + esc(t));
   while (body.length > 1 && (head + body.join('\n\n') + tail).length > 3900) body.pop();
   return head + body.join('\n\n') + tail;
+}
+
+/* TSSC-CA-PRACTICE-V1: the daily page is now a practice set, one question from each topic. */
+const isPractice = html => html.includes('TSSC-CA-PRACTICE-V1');
+
+/* Evening post: the topics and the link only, so it does not give any answer away. */
+function practiceText(p, quiz) {
+  return `\uD83D\uDCDD <b>Daily Current Affairs Practice \u00B7 ${esc(p.long)}</b>\n` +
+         `<i>${quiz.length} questions, one from each topic, from the last 6 months</i>\n\n` +
+         quiz.map(x => '\uD83D\uDD39 ' + esc(x.t)).join('\n') +
+         `\n\nFor SSC, Railway and Police exams. Free, with answers and key points:\n${SITE}/ca-archive/${p.name}\n\n${promoLine()}`;
+}
+
+function practiceHeader(p, n) {
+  return `\u2600\uFE0F <b>Daily Current Affairs Practice \u00B7 ${esc(p.long)}</b>\n` +
+         `${n} questions below, one from each topic. Tap an option to check your answer.\n\n` +
+         `Key points for every question:\n${SITE}/ca-archive/${p.name}#quiz`;
+}
+
+/* As many whole points of the solution as fit in Telegram's 200 characters. */
+function shortPoints(e) {
+  let out = '';
+  for (const s of e.split(/\s*\u2022\s*/).filter(Boolean)) {
+    const next = out + (out ? '\n' : '') + '\u2022 ' + s;
+    if (next.length > 200) break;
+    out = next;
+  }
+  return out || clip(e, 200);
 }
 
 function quizHeader(p, n, total) {
@@ -497,6 +526,15 @@ async function call(method, payload) {
 }
 
 async function postDigest(p, html) {
+  if (isPractice(html)) {
+    const qs = readQuiz(html);
+    if (qs.length < 2) throw new Error(`no questions found in ${p.name}`);
+    await call('sendMessage', {
+      chat_id: CHAT, text: practiceText(p, qs), parse_mode: 'HTML', link_preview_options: { is_disabled: true },
+    });
+    log(`practice announcement posted for ${p.long} (${qs.length} questions)`);
+    return;
+  }
   const lines = readGlance(html);
   if (lines.length < 2) throw new Error(`"Today at a glance" not found in ${p.name}`);
   const quiz = readQuiz(html);
@@ -509,20 +547,21 @@ async function postDigest(p, html) {
 
 async function postQuiz(p, html) {
   const all = readQuiz(html);
-  const pick = all.filter(pollable).slice(0, QUIZ_COUNT);
+  const practice = isPractice(html);
+  const pick = all.filter(pollable).slice(0, practice ? 10 : QUIZ_COUNT);
   if (pick.length < 2) throw new Error(`fewer than 2 usable MCQs in ${p.name}`);
   await call('sendMessage', {
-    chat_id: CHAT, text: quizHeader(p, pick.length, all.length), parse_mode: 'HTML',
+    chat_id: CHAT, text: practice ? practiceHeader(p, pick.length) : quizHeader(p, pick.length, all.length), parse_mode: 'HTML',
     link_preview_options: { is_disabled: true },
   });
   for (let i = 0; i < pick.length; i++) {
     const x = pick[i];
     await sleep(DRY ? 0 : 1500);                       // stay well inside Telegram's rate limit
     const payload = {
-      chat_id: CHAT, question: clip(`Q${i + 1}. ${x.q}`, 300), options: x.o,
+      chat_id: CHAT, question: clip(practice && x.t && x.q.length + x.t.length < 285 ? `Q${i + 1} (${x.t}) ${x.q}` : `Q${i + 1}. ${x.q}`, 300), options: x.o,
       type: 'quiz', correct_option_id: x.a, is_anonymous: true, disable_notification: true,
     };
-    if (x.e) payload.explanation = clip(x.e, 200);
+    if (x.e) payload.explanation = practice ? shortPoints(x.e) : clip(x.e, 200);
     await call('sendPoll', payload);
   }
   log(`quiz posted for ${p.long} (${pick.length} polls)`);

@@ -1,11 +1,11 @@
 name: Telegram post
 
 # TSSC-TELEGRAM-V3
-# 7:00 AM   5 MCQs from the latest daily current-affairs page, as quiz polls.
+# 7:00 AM   Daily Current Affairs Practice: the latest page's 10 questions, as quiz polls.
 # 12:30 PM  Trick of the Day (Monday to Saturday) or the Sunday Mock Challenge.
 # 3:00 PM   PYQ of the Day: one real previous-year question as a quiz poll,
 #           linking to that paper's free test. Reads 1 to 3 Firestore documents.
-# (The 8 PM digest is posted by "Fetch Current Affairs" right after it builds the
+# (The 8 PM digest is posted by "Daily Current Affairs Practice" right after it builds the
 # day's page.)
 #
 # Needs two repo secrets (Settings -> Secrets and variables -> Actions):
@@ -50,7 +50,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     permissions:
       contents: read
 
