@@ -32,7 +32,7 @@ Same pattern as 2026: 160 questions, 4 x 40, 2.5 marks each, 400 marks, 2 hours.
 | 2021/s10 | 02 Dec S1 | up-police-si-2021-02-dec-shift-1 | DONE (160/160) |
 | 2021/s11 | 12 Nov S2 | up-police-si-2021-12-nov-shift-2 | waiting (PDF received 15 Dec 2026) |
 | 2021/s12 | 12 Nov S3 | up-police-si-2021-12-nov-shift-3 | DONE (160/160) |
-| 2021/s13 | 13 Nov S1 | up-police-si-2021-13-nov-shift-1 | waiting (PDF received 15 Dec 2026) |
+| 2021/s13 | 13 Nov S1 | up-police-si-2021-13-nov-shift-1 | DONE (160/160) |
 | 2021/s14 | 14 Nov S1 | up-police-si-2021-14-nov-shift-1 | waiting (PDF received 15 Dec 2026) |
 | 2021/s15 | 14 Nov S3 | up-police-si-2021-14-nov-shift-3 | waiting (PDF received 15 Dec 2026) |
 | 2021/s16 | 15 Nov S1 | up-police-si-2021-15-nov-shift-1 | waiting (PDF received 15 Dec 2026) |
@@ -70,6 +70,7 @@ In argument / conclusion / syllogism / passage questions the paper gives a lette
 ## Standing rule (Ashish, 15 Dec 2026)
 Complete incomplete questions yourself. If the board's key looks wrong, solve it and put your own answer; list every change under Doubtful keys.
 - 2021/s12: none differ from the board's key. Weaker: Q5 (passage names all three classes only in part), Q38 (जीमूतवाहन is an Indra name in old lexicons), Q54 (D5 / Digital Nations), Q98 (20(3/4) read as 20 x 3/4), Q122 (6 km taken on the straight line back to the start)
+- 2021/s13: none differ from the board's key. Weaker: Q28 (व्यास सम्मान of Kunwar Narain was for 'कोई दूसरा नहीं', 1995; आत्मजयी is his only book in the options), Q115 (third ratio 4:6 does not fit; A and B give 15882.75), Q125 (seven with Assam Rifles)
 
 ## Next
 2021: s1 to s10 are done; 44 of the 54 shifts are left (days: 12-17 Nov, 20-25 Nov, 27 Nov-2 Dec): Prepp (https://prepp.in/up-police-exam/practice-papers, seen 15 Dec 2026) links a PDF for 41 of them. No PDF there for 12 Nov S1 (it is on Testbook), 30 Nov S1 and 1 Dec S3. The PDFs have not been opened yet: check the exam date and time printed on page 1 of each, as file names may be wrong. Then 2017.
