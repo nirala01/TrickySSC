@@ -239,7 +239,7 @@ function noticeText() {
 function practiceText(p, quiz) {
   return `\uD83D\uDCDD <b>Daily Current Affairs Practice \u00B7 ${esc(p.long)}</b>\n` +
          `<i>${quiz.length} questions, one from each topic, from important news of the last 1 year</i>\n\n` +
-         quiz.map(x => '\uD83D\uDD39 ' + esc(x.t)).join('\n') +
+         quiz.map(x => '\uD83D\uDD39 ' + esc(x.t) + (x.m ? ` \u00B7 ${esc(x.m)}` : '')).join('\n') +
          `\n\nFor SSC, Railway and Police exams. Free, with answers and key points:\n${SITE}/ca-archive/${p.name}\n\n${promoLine()}`;
 }
 

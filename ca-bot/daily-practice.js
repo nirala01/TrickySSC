@@ -6,6 +6,9 @@
 //
 //  - Topics and months come from ca-topics/index.json. Only the LATEST 12 months
 //    there are used, so the window moves by itself when a month is added.
+//  - Latest first: each topic uses up its newest month, then the month before it. The month is
+//    written at the end of every question, e.g. [Dec 2026].
+//  - ca-bot/latest-bank/<YYYY-MM>.csv holds questions of the running month.
 //  - No repeats: each page keeps the ids of its questions (QS[].id); an id found
 //    on any earlier page is never asked again. Only if a topic has nothing new
 //    left does it take the question asked longest ago (a warning is logged),
@@ -27,6 +30,7 @@ const ARCHIVE = path.join(ROOT, 'ca-archive');
 const TEMPLATE = path.join(__dirname, 'practice-template.html');
 const TOPICS = path.join(ROOT, 'ca-topics');
 const BANK = path.join(TOPICS, 'kit', 'bank');
+const LATEST = path.join(__dirname, 'latest-bank');   // questions of the running month, before the monthly kit covers it (qNum from 9001)
 const HUB = path.join(ROOT, 'current-affairs.html');
 const SITEMAP = path.join(ROOT, 'sitemap.xml');
 const SITE = 'https://trickyssc.com';
@@ -96,9 +100,9 @@ const text = (s) => decode(String(s).replace(/<[^>]+>/g, ' ')).replace(/\s+([,.;
 function loadBank(months, skip) {
   const out = [], seen = new Set();
   for (const month of months) {
-    const f = path.join(BANK, month + '.csv');
-    if (!fs.existsSync(f)) { log(`bank ${month}.csv is missing`); continue; }
-    for (const r of parseCsv(fs.readFileSync(f, 'utf8'))) {
+    const files = [path.join(LATEST, month + '.csv'), path.join(BANK, month + '.csv')].filter(f => fs.existsSync(f));
+    if (!files.length) { log(`bank ${month}.csv is missing`); continue; }
+    for (const r of files.flatMap(f => parseCsv(fs.readFileSync(f, 'utf8')))) {
       const topic = r.chapter, n = +r.qNum, id = `${topic}-${n}`;
       if ((skip[topic] || []).includes(n) || seen.has(id)) continue;
       const o = ['A', 'B', 'C', 'D'].map(k => text(r['option_' + k]));
@@ -131,14 +135,16 @@ function askedBefore(today) {
 function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); return (h ^ (h >>> 15)) >>> 0; }
 
 function pickDay(topics, months, bank, asked, day) {
-  const picks = [], answers = new Set();
-  topics.forEach((t, ti) => {
+  const picks = [];
+  const low = (s) => s.toLowerCase();
+  topics.forEach((t) => {
     const mine = bank.filter(x => x.topic === t.id).sort((a, b) => hash(a.id) - hash(b.id));
-    const clash = (x) => answers.has(x.o[x.a].toLowerCase());     // two questions of a day never share an answer
+    // two questions of a day never share an answer, and no question gives away another one's answer
+    const clash = (x) => picks.some(y => { const a = low(x.o[x.a]), b = low(y.o[y.a]); return a === b || (a.length > 3 && low(y.q).includes(a)) || (b.length > 3 && low(x.q).includes(b)); });
     const fresh = mine.filter(x => !asked.has(x.id));
     let hit = null;
-    for (let k = 0; k < months.length && !hit; k++) {             // the month rotates, so a day mixes old and new months
-      const mon = months[(day + ti + k) % months.length];
+    for (const mon of months.slice().reverse()) {                 // latest month first, then the month before it, and so on
+      if (hit) break;
       hit = fresh.find(x => x.month === mon && !clash(x)) || null;
     }
     if (!hit) hit = fresh[0] || null;
@@ -147,7 +153,6 @@ function pickDay(topics, months, bank, asked, day) {
       console.log(`::warning::${t.id}: no new question left in the last ${months.length} months — ${hit ? 'repeating ' + hit.id : 'topic left out today'}. Add a month to the bank.`);
     }
     if (!hit) return;
-    answers.add(hit.o[hit.a].toLowerCase());
     picks.push(hit);
   });
   return picks;
@@ -272,7 +277,9 @@ function main() {
     refreshArchive(iso, file); return;
   }
   const idx = JSON.parse(fs.readFileSync(path.join(TOPICS, 'index.json'), 'utf8'));
-  const months = idx.months.slice().sort().slice(-WINDOW_MONTHS);
+  const extra = fs.existsSync(LATEST) ? fs.readdirSync(LATEST).map(f => (f.match(/^(\d{4}-\d{2})\.csv$/) || [])[1]).filter(Boolean) : [];
+  const now = `${T.y}-${pad(T.m)}`;
+  const months = [...new Set(idx.months.concat(extra))].filter(m => m <= now).sort().slice(-WINDOW_MONTHS);
   const skipFile = path.join(__dirname, 'practice-skip.json');
   const bank = loadBank(months, fs.existsSync(skipFile) ? JSON.parse(fs.readFileSync(skipFile, 'utf8')) : {});
   const topics = idx.topics.filter(t => bank.some(x => x.topic === t.id));   // Economic Survey and Budget have no month, so they stay out
@@ -331,7 +338,7 @@ function main() {
         { '@type': 'ListItem', position: 3, name: `Daily Practice ${dateLong}`, item: canon }] }),
       jsonLd({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }),
     ].join('\n\n'),
-    QS_JSON: JSON.stringify(picks.map(x => ({ id: x.id, t: name(x.topic), th: SHORT_HI[x.topic] || name(x.topic), m: ml(x.month), q: x.q, o: x.o, a: x.a, e: x.e })), null, 1).replace(/</g, '\\u003c'),
+    QS_JSON: JSON.stringify(picks.map(x => ({ id: x.id, t: name(x.topic), th: SHORT_HI[x.topic] || name(x.topic), m: ml(x.month), q: `${x.q} [${ml(x.month)}]`, o: x.o, a: x.a, e: x.e })), null, 1).replace(/</g, '\\u003c'),
   };
   const page = fs.readFileSync(TEMPLATE, 'utf8').replace(/\{\{([A-Z0-9_]+)\}\}/g, (m, k) => (k in tok ? tok[k] : m));
   fs.writeFileSync(outPath, page);

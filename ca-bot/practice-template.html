@@ -325,7 +325,7 @@ main .quiz{margin-top:0}
 <section class="quiz reveal" id="quiz">
   <div class="eyebrow">One question from each topic</div>
   <h2>Today's {{N_MCQ}} questions</h2>
-  <p class="qsub">Tap an option to see the answer and the points to remember.</p>
+  <p class="qsub">Latest news first. The month is given with every question. Tap an option to see the answer and the points to remember.</p>
   <div class="score">Score <b id="sc">0</b> / <span id="tot">0</span> attempted</div>
 
   <div id="qbox"></div>
@@ -479,7 +479,7 @@ main .quiz{margin-top:0}
     document.getElementById('tot').textContent='0';
     QS.forEach(function(item,i){
       var d=document.createElement('div');d.className='q';
-      var h='<div class="qn">Question '+(i+1)+' · '+esc((document.documentElement.lang==='hi'&&item.th)||item.t||'')+(item.m?' · '+esc(item.m):'')+'</div><p class="qt">'+esc(item.q)+'</p><div class="opts">';
+      var h='<div class="qn">Question '+(i+1)+' · '+esc((document.documentElement.lang==='hi'&&item.th)||item.t||'')+'</div><p class="qt">'+esc(item.q)+'</p><div class="opts">';
       item.o.forEach(function(op,j){
         h+='<button class="opt" type="button" data-q="'+i+'" data-o="'+j+'"><span class="k">'+KEY[j]+'</span><span>'+esc(op)+'</span></button>';
       });

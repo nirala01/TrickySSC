@@ -35,6 +35,7 @@ The app (flutter_app) and the website both read these files, so they stay in syn
 - `kit/state.json` : the ledger (section 5).
 - `kit/bank/<YYYY-MM>.csv` : that month's questions for all sections (section 4). `kit/bank/special.csv` for Economic Survey and Budget.
 - `kit/KIT.md` : this file.
+- `ca-bot/latest-bank/<YYYY-MM>.csv` (outside this folder): early questions of the running month for the Daily Current Affairs Practice, qNum from 9001. Read it before writing that month's questions and do not repeat a fact asked there. The daily practice reads both files.
 - `hi/` : the Hindi copies (same file names and shape) and `hi/_state.json`. Made by the "Current affairs in Hindi" workflow only.
 
 ## 3. Notes rules
