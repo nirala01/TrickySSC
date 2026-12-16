@@ -30,7 +30,7 @@ Same pattern as 2026: 160 questions, 4 x 40, 2.5 marks each, 400 marks, 2 hours.
 | 2021/s8 | 23 Nov S2 | up-police-si-2021-23-nov-shift-2 | DONE (160/160) |
 | 2021/s9 | 01 Dec S1 | up-police-si-2021-01-dec-shift-1 | DONE (160/160) |
 | 2021/s10 | 02 Dec S1 | up-police-si-2021-02-dec-shift-1 | DONE (160/160) |
-| 2021/s11 | 12 Nov S2 | up-police-si-2021-12-nov-shift-2 | waiting (PDF received 15 Dec 2026) |
+| 2021/s11 | 12 Nov S2 | up-police-si-2021-12-nov-shift-2 | DONE (160/160) |
 | 2021/s12 | 12 Nov S3 | up-police-si-2021-12-nov-shift-3 | DONE (160/160) |
 | 2021/s13 | 13 Nov S1 | up-police-si-2021-13-nov-shift-1 | DONE (160/160) |
 | 2021/s14 | 14 Nov S1 | up-police-si-2021-14-nov-shift-1 | DONE (160/160) |
@@ -81,6 +81,7 @@ Complete incomplete questions yourself. If the board's key looks wrong, solve it
 - 2021/s21: Q26 key changed B → C (gender does not change in the आज्ञार्थक form: तुम जाओ; it does change in the past: गया/गई); weak, board key kept: Q19 (तर्कसिद्ध / तर्कसम्मत), Q38 (भाववाच्य / कर्मवाच्य), Q64, Q139 (quote not traced), Q155; Q88 option A picture cleaned
 - 2021/s22: Q19 key (D) is printed on the page but was split in the text, read from print; Q112 is worked as 'subtracted from 40' = 40 − 38 = 2 (board key kept); weak, board key kept: Q13 (द्विगु / बहुव्रीहि), Q39 ('वह' as सार्वनामिक विशेषण), Q128 (quote not traced); Q57 IPC age 16 (BNS: 18)
 - 2021/s23: no key changed; weak, board key kept: Q12 (असुरक्षित and अत्याचार also have two prefixes), Q27 (वृत्यनुप्रास), Q70; Q140 paper is of 2021 (Uttarakhand has a UCC from 2025); Q157 options B and D pictures cut from the page
+- 2021/s11: the PDF is cut at the right edge, so these were completed here to fit the board key: passage 34-36, Q52, Q56, Q62, Q63, Q82, Q93, Q96, Q100, Q101, Q113, Q115, Q129, Q133, Q146, Q148 ('sixth from the left'), Q149, Q156 (last walks 2 km and 7 km); Q143 figure redrawn (only the first picture and option (1) are visible in the PDF); no key changed; weak, board key kept: Q4 (स्थायी is also तत्सम), Q33 (उदार - कठोर / अनुदार)
 
 ## Next
 2021: s1 to s10 are done; 44 of the 54 shifts are left (days: 12-17 Nov, 20-25 Nov, 27 Nov-2 Dec): Prepp (https://prepp.in/up-police-exam/practice-papers, seen 15 Dec 2026) links a PDF for 41 of them. No PDF there for 12 Nov S1 (it is on Testbook), 30 Nov S1 and 1 Dec S3. The PDFs have not been opened yet: check the exam date and time printed on page 1 of each, as file names may be wrong. Then 2017.
