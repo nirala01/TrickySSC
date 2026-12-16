@@ -51,12 +51,19 @@ class _TestFlowState extends State<TestFlow> {
     _load();
   }
 
-  Future<void> _load() async {
+  // TSSC-NTPCUG-MIXED-V1: [mixed] is set when the student taps an order on the instructions; otherwise the
+  // remembered choice is used, and a test left half-way opens in the order it was started in
+  Future<void> _load({bool? mixed}) async {
     setState(() => _error = null);
     try {
-      final p = widget.loader != null ? await widget.loader!() : await loadPaper(widget.mockId, widget.lang, partD: widget.partD, title: isPyqId(widget.mockId) ? widget.title : '');
+      Future<Paper> fetchPaper(bool m) => loadPaper(widget.mockId, widget.lang, partD: widget.partD, title: isPyqId(widget.mockId) ? widget.title : '', mixed: m);
+      var p = widget.loader != null ? await widget.loader!() : await fetchPaper(mixed ?? (widget.mockId.startsWith('rrb-ntpc-ug_') ? await UgOrder.mixed() : false));
       p.aic = widget.aic;
       final s = await loadProgress(widget.user.uid, widget.mockId, p.partD);
+      if (widget.loader == null && mixed == null && s != null && p.canMix && s.mixed != p.mixed) {
+        p = await fetchPaper(s.mixed);
+        p.aic = widget.aic;
+      }
       await ExamUi.load(); // TSSC-EDQ-V1
       // TSSC-T2TIMING-V1: a CGL Tier 2 mock paused under the old three-section timing cannot be resumed
       // on the five timed parts: the saved state is dropped and the paper starts fresh
@@ -69,7 +76,7 @@ class _TestFlowState extends State<TestFlow> {
       if (!mounted) return;
       setState(() {
         _paper = p;
-        _saved = (s != null && !stale) ? s : null;
+        _saved = (s != null && !stale && (!p.canMix || s.mixed == p.mixed)) ? s : null;
         _stale = stale && p.rules.aicParts;
         _edq = ExamUi.edqFor(widget.mockId);
       });
@@ -128,6 +135,7 @@ class _TestFlowState extends State<TestFlow> {
         : (Progress()
           ..remaining = [for (var i = 0; i < p.units.length; i++) p.unitSecs(i)]
           ..untimed = p.chapter != null && !_timed
+          ..mixed = p.mixed
           ..startedAt = live ? AicClock.now : 0);
     if (!resume) await clearProgress(widget.user.uid, widget.mockId, p.partD);
     if (live && !resume) await saveProgress(widget.user.uid, widget.mockId, p.partD, pr); // the first start is on record at once
@@ -254,6 +262,7 @@ class _TestFlowState extends State<TestFlow> {
             const SizedBox(width: 8),
             fact('${p.rules.def == null ? (p.questions.length * p.rules.pos).round() : [for (var i = 0; i < p.questions.length; i++) p.rules.posOf(p.questions[i], i)].fold<double>(0, (x, y) => x + y).round()}', 'Marks'),
           ]),
+          if (p.canMix) ...[const SizedBox(height: 12), _orderPick(p)], // TSSC-NTPCUG-MIXED-V1
           if (p.chapter == null) ...[const SizedBox(height: 12), _screenPick()], // TSSC-EDQ-V1
           const SizedBox(height: 12),
           Container(
@@ -349,6 +358,58 @@ class _TestFlowState extends State<TestFlow> {
   }
 
   // TSSC-EDQ-V1: choose the exam screen (remembered for every test)
+  /// TSSC-NTPCUG-MIXED-V1: RRB NTPC UG mocks, Section-wise (three tabs) or Mixed (one section, real exam pattern).
+  Widget _orderPick(Paper p) {
+    const orange = Color(0xFFFF6B00);
+    Widget opt(bool v, String t, String d) {
+      final on = p.mixed == v;
+      return Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Material(
+          color: bgc(on ? const Color(0xFFFFF1E6) : Colors.white),
+          borderRadius: BorderRadius.circular(12),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: on || _starting
+                ? null
+                : () {
+                    UgOrder.set(v);
+                    setState(() => _paper = null);
+                    _load(mixed: v);
+                  },
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(10, 10, 12, 10),
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), border: Border.all(color: lnc(on ? orange : const Color(0xFFE2E8F0)), width: 1.5)),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Icon(on ? Icons.radio_button_checked : Icons.radio_button_off, color: fgc(on ? orange : const Color(0xFF94A3B8)), size: 22),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(t, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800)),
+                    const SizedBox(height: 2),
+                    Text(d, style: TextStyle(fontSize: 12.5, height: 1.4, color: fgc(const Color(0xFF64748B)))),
+                  ]),
+                ),
+              ]),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+      decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(14)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Text('🔀 Choose the question order', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+        const SizedBox(height: 2),
+        Text('Same ${p.questions.length} questions, same clock and same marking in both. Your choice is remembered.', style: TextStyle(fontSize: 12.5, height: 1.4, color: fgc(const Color(0xFF64748B)))),
+        opt(false, 'Section-wise', 'Three section tabs: General Awareness, Mathematics and Reasoning. Move between them at any time.'),
+        opt(true, 'Mixed · real exam pattern', 'All the questions in one mixed section, as they come in the real RRB NTPC exam. Best for practising time management.'),
+      ]),
+    );
+  }
+
   Widget _screenPick() {
     const blue = Color(0xFF2563EB);
     Widget opt(bool v, String t, String d) {
