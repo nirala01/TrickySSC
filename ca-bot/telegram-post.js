@@ -223,10 +223,22 @@ function digestText(p, lines, quizCount) {
 /* TSSC-CA-PRACTICE-V1: the daily page is now a practice set, one question from each topic. */
 const isPractice = html => html.includes('TSSC-CA-PRACTICE-V1');
 
+/* One-time message about the change (Actions → Telegram post → notice). */
+function noticeText() {
+  return `\uD83D\uDCE2 <b>Important update</b>\n\n` +
+         `<b>Daily Current Affairs</b> has been discontinued.\n` +
+         `<b>Daily Current Affairs Practice</b> has been started in its place.\n\n` +
+         `\uD83D\uDD39 10 questions every day, one from each topic\n` +
+         `\uD83D\uDD39 Important news of the last 1 year\n` +
+         `\uD83D\uDD39 Useful for current SSC and Railway exams\n` +
+         `\uD83D\uDD39 Answer and key points for every question, free\n\n` +
+         `New set on the website every evening, and as a quiz here every morning:\n${SITE}/current-affairs.html`;
+}
+
 /* Evening post: the topics and the link only, so it does not give any answer away. */
 function practiceText(p, quiz) {
   return `\uD83D\uDCDD <b>Daily Current Affairs Practice \u00B7 ${esc(p.long)}</b>\n` +
-         `<i>${quiz.length} questions, one from each topic, from the last 6 months</i>\n\n` +
+         `<i>${quiz.length} questions, one from each topic, from important news of the last 1 year</i>\n\n` +
          quiz.map(x => '\uD83D\uDD39 ' + esc(x.t)).join('\n') +
          `\n\nFor SSC, Railway and Police exams. Free, with answers and key points:\n${SITE}/ca-archive/${p.name}\n\n${promoLine()}`;
 }
@@ -606,12 +618,16 @@ async function postPyq() {
 (async () => {
   let mode = MODE;
   if (mode === 'noon') mode = todayIst().dow === 0 ? 'mock' : 'trick';
-  if (!['digest', 'quiz', 'trick', 'mock', 'pyq'].includes(mode)) {
+  if (!['digest', 'quiz', 'trick', 'mock', 'pyq', 'notice'].includes(mode)) {
     log(`unknown mode "${MODE}" — use digest, quiz, trick, mock, noon or pyq`); process.exit(1);
   }
   if (!DRY && (!TOKEN || !CHAT)) {
     log('TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID are not set — nothing posted. Add the two repo secrets to switch this on.');
     return;
+  }
+  if (mode === 'notice') {
+    await call('sendMessage', { chat_id: CHAT, text: noticeText(), parse_mode: 'HTML', link_preview_options: { is_disabled: true } });
+    log('change notice posted'); return;
   }
   if (mode === 'trick') { await postTrick(); return; }
   if (mode === 'mock')  { await postMock();  return; }

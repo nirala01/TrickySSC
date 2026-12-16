@@ -4,7 +4,7 @@
 //  affairs topic, every day. No AI and no news feed: every question comes from
 //  the checked bank ca-topics/kit/bank/<YYYY-MM>.csv.
 //
-//  - Topics and months come from ca-topics/index.json. Only the LATEST 6 months
+//  - Topics and months come from ca-topics/index.json. Only the LATEST 12 months
 //    there are used, so the window moves by itself when a month is added.
 //  - No repeats: each page keeps the ids of its questions (QS[].id); an id found
 //    on any earlier page is never asked again. Only if a topic has nothing new
@@ -16,7 +16,7 @@
 //  - Hindi: scripts/ca_hindi.py makes ca-archive/hi/DD-MM-YYYY.html from it.
 //
 //  Env: CA_DATE=DD-MM-YYYY (default today, IST) · FORCE=true rebuilds the day.
-//  The old news page bot is fetch-ca.js (kept, no longer scheduled).
+//  Replaces the daily news page bot fetch-ca.js (discontinued 2026-12-16; see git history).
 // ═══════════════════════════════════════════════════════════════════════════
 'use strict';
 const fs = require('fs');
@@ -32,7 +32,7 @@ const SITEMAP = path.join(ROOT, 'sitemap.xml');
 const SITE = 'https://trickyssc.com';
 
 const FORCE = String(process.env.FORCE || '').toLowerCase() === 'true';
-const WINDOW_MONTHS = 6;
+const WINDOW_MONTHS = 12;
 const MIN_GAP_DAYS = 45;
 const SHORT = {                       // short topic names for the question label and Telegram
   'ca.international': 'International', 'ca.national': 'National', 'ca.economic': 'Economy',
@@ -153,7 +153,7 @@ function pickDay(topics, months, bank, asked, day) {
   return picks;
 }
 
-// ─────────────────────────── hub / index / sitemap (same as fetch-ca.js) ───────────────────────────
+// ─────────────────────────── hub / index / sitemap ───────────────────────────
 function listDays() {
   return fs.readdirSync(ARCHIVE)
     .map(f => { const m = f.match(/^(\d{2})-(\d{2})-(\d{4})\.html$/); return m ? { f, d: +m[1], m: +m[2], y: +m[3] } : null; })
@@ -290,9 +290,9 @@ function main() {
   const n = picks.length, canon = `${SITE}/ca-archive/${file}`;
   const title = `Daily Current Affairs Practice ${dateLong} | TrickySSC`;
   const desc = `Daily Current Affairs Practice ${dateLong}: ${n} exam-level MCQs for SSC and Railway exams, one from each topic, with answers.`;
-  const card = `${n} questions, one from each topic, from the last ${months.length} months of current affairs.`;
+  const card = `${n} questions, one from each topic, from important news of the last 1 year.`;
   const faqs = [
-    { q: 'How are these current affairs questions chosen?', a: `One question is taken from each current affairs topic, from the last ${months.length} months (${period}). Questions already asked in the daily practice are kept out, so you get new ones every day.` },
+    { q: 'How are these current affairs questions chosen?', a: `One question is taken from each current affairs topic, from important news of the last 1 year (${period}). Questions already asked in the daily practice are kept out, so you get new ones every day.` },
     { q: 'Which exams is this daily practice useful for?', a: 'SSC CGL, CHSL, MTS, CPO and GD Constable, RRB NTPC and other Railway exams, and UP Police exams. All of them ask factual current affairs in the General Awareness section.' },
     { q: 'Is the daily current affairs practice free?', a: 'Yes. It is free every day on the website, in the TrickySSC app and on Telegram, with no login needed.' },
     { q: 'Where can I read the notes for these topics?', a: 'Open Topic-wise Current Affairs on TrickySSC. Every topic has month-wise notes and full tests of 25 questions.' },
@@ -318,7 +318,9 @@ function main() {
 <meta name="twitter:description" content="${esc(card)}">`,
     DATE_LONG: dateLong, DD: pad(T.d), MON3: MONTHS[T.m - 1].slice(0, 3), YEAR: String(T.y),
     WEEKDAY: DAYS[new Date(Date.UTC(T.y, T.m - 1, T.d)).getUTCDay()],
-    N_MCQ: String(n), N_MONTHS: String(months.length), PERIOD: period,
+    N_MCQ: String(n), PERIOD: period,
+    // shown only in the first weeks after the change
+    NOTICE: iso > '2027-01-15' ? '' : `<div class="note" style="margin:0 0 22px"><b>Daily Current Affairs has been discontinued.</b> Daily Current Affairs Practice has started in its place. It has important news of the last 1 year, for current SSC and Railway exams.</div>\n`,
     TOPIC_LIST: picks.map(x => `      <li><strong>${esc(name(x.topic))}</strong></li>`).join('\n'),
     FAQ_HTML: faqs.map(f => `    <details class="faq"><summary>${esc(f.q)}</summary><div class="fa">${esc(f.a)}</div></details>`).join('\n\n'),
     JSONLD: [
