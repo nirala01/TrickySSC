@@ -3479,7 +3479,14 @@ setTimeout(()=>{document.querySelectorAll('.mock-card:not(.resolved)').forEach(c
 
 (async () => {
   try {
-    const snap = await getDocs(query(collection(db,'mock_tests'), where('exam','==',EXAM)));
+    /* TSSC-LISTRETRY-V1 (2026-12-16): now and then the first read comes back empty or fails, which greyed out every mock until a reload. Try again (up to 5 times in all). */
+    let snap = null;
+    for (let t = 0; t < 5; t++) {
+      try { snap = await getDocs(query(collection(db,'mock_tests'), where('exam','==',EXAM))); }
+      catch (e) { if (t === 4) throw e; console.warn('mock list read failed, trying again:', e.message); }
+      if (snap && !snap.empty) break;
+      if (t < 4) await new Promise(r => setTimeout(r, 1000 * (t + 1)));
+    }
     // Count distinct published mocks per tier (EN + HI of the same mock count once)
     const t1 = new Set(), t2 = new Set();
     snap.docs.forEach(d => {
