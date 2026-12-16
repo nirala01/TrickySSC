@@ -36,7 +36,7 @@ Same pattern as 2026: 160 questions, 4 x 40, 2.5 marks each, 400 marks, 2 hours.
 | 2021/s14 | 14 Nov S1 | up-police-si-2021-14-nov-shift-1 | DONE (160/160) |
 | 2021/s15 | 14 Nov S3 | up-police-si-2021-14-nov-shift-3 | DONE (160/160) |
 | 2021/s16 | 15 Nov S1 | up-police-si-2021-15-nov-shift-1 | DONE (160/160) |
-| 2021/s17 | 15 Nov S2 | up-police-si-2021-15-nov-shift-2 | waiting (PDF received 15 Dec 2026) |
+| 2021/s17 | 15 Nov S2 | up-police-si-2021-15-nov-shift-2 | DONE (160/160) |
 | 2021/s18 | 15 Nov S3 | up-police-si-2021-15-nov-shift-3 | waiting (PDF received 15 Dec 2026) |
 | 2021/s19 | 16 Nov S3 | up-police-si-2021-16-nov-shift-3 | waiting (PDF received 15 Dec 2026) |
 | 2021/s20 | 17 Nov S2 | up-police-si-2021-17-nov-shift-2 | waiting (PDF received 15 Dec 2026) |
@@ -74,6 +74,7 @@ Complete incomplete questions yourself. If the board's key looks wrong, solve it
 - 2021/s14: one key changed from the board's key: Q8 (board C अनुप्रास; repetition of words is यमक, A). Others kept: Q57 (A any land; D agricultural land is also used in books), Q132 (O < E is strict, so O <= E not taken), Q159 (right face of the third dice is blank)
 - 2021/s15: all keys agree with the board. Weak questions: Q47 (Act passed in 1988, in force 1989; 1988 not in options), Q61 (Anglo-Indian seat ended in Jan 2020; stem now says before 2020), Q72 (revenue department functions, wording loose; stem made clearer), Q148 (logic by gap 2/0)
 - 2021/s16: all keys agree with the board. Weak questions: Q18 (पूर्वकालिक kept; some books call it संयुक्त), Q51 (stem reworded: revenue taken directly from the cultivator), Q53 (thug offence dropped in BNS), Q69 (B explains A, wording loose), Q75 (amount now Rs 1000), Q117 ($ sign printed, changed to Rs)
+- 2021/s17: all keys agree with the board. Weak questions: Q2 (Henna film and मलबे का मालिक: link not confirmed from any source, board key kept), Q31 (C is loosely worded), Q39, Q62 (farm act repealed in 2021; stem now says so), Q104 (5:4:7 is only approximate)
 
 ## Next
 2021: s1 to s10 are done; 44 of the 54 shifts are left (days: 12-17 Nov, 20-25 Nov, 27 Nov-2 Dec): Prepp (https://prepp.in/up-police-exam/practice-papers, seen 15 Dec 2026) links a PDF for 41 of them. No PDF there for 12 Nov S1 (it is on Testbook), 30 Nov S1 and 1 Dec S3. The PDFs have not been opened yet: check the exam date and time printed on page 1 of each, as file names may be wrong. Then 2017.
