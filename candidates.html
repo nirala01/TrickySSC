@@ -671,10 +671,12 @@ const MOCK_COURSES = [
   { key:'ntpc',     label:'RRB NTPC',                      re:/^rrb-ntpc_/i,            module:'rrb-ntpc-mocks' },
   { key:'ntpc-ug',  label:'RRB NTPC UG',                   re:/^rrb-ntpc-ug_/i,         module:'rrb-ntpc-ug-mocks' },
   { key:'sm',       label:'RRB Station Master',            re:/^rrb-sm_/i,              module:'rrb-sm-mocks' },
-  { key:'groupd',   label:'RRB Group D',                   re:/^rrb-(group-?d|grpd)_/i, module:'rrb-group-d-mocks' }
+  { key:'groupd',   label:'RRB Group D',                   re:/^rrb-(group-?d|grpd)_/i, module:'rrb-group-d-mocks' },
+  { key:'upp',      label:'UP Police Constable',           re:/^up-police-constable_/i, module:'up-police-constable-mocks' },
+  { key:'upsi',     label:'UP Police SI',                  re:/^up-police-si_/i,        module:'up-police-si-mocks' }
 ];
 const COURSE_BY_KEY = Object.fromEntries(MOCK_COURSES.map(c => [c.key, c]));
-const COURSE_EXAM_FALLBACK = { 'ssc-cgl':'cgl-t1', 'ssc-chsl':'chsl-t1', 'ssc-gd':'gd', 'ssc-mts':'mts', 'ssc-cpo':'cpo', 'rrb-ntpc':'ntpc', 'rrb-ntpc-ug':'ntpc-ug', 'rrb-sm':'sm' };
+const COURSE_EXAM_FALLBACK = { 'ssc-cgl':'cgl-t1', 'ssc-chsl':'chsl-t1', 'ssc-gd':'gd', 'ssc-mts':'mts', 'ssc-cpo':'cpo', 'rrb-ntpc':'ntpc', 'rrb-ntpc-ug':'ntpc-ug', 'rrb-sm':'sm', 'up-police-constable':'upp', 'up-police-si':'upsi' };
 
 function mockCourse(a){
   const id = String(a.baseMockId || a.mockId || '').trim();
@@ -701,7 +703,9 @@ const PYQ_EXAMS = {
   'rrb-ntpc':    { label:'RRB NTPC',           tiers:false, module:'rrb-ntpc-mocks' },
   'rrb-ntpc-ug': { label:'RRB NTPC UG',        tiers:false, module:'rrb-ntpc-ug-mocks' },
   'rrb-sm':      { label:'RRB Station Master', tiers:false, module:'rrb-sm-mocks' },
-  'rrb-group-d': { label:'RRB Group D',        tiers:false, module:'rrb-group-d-mocks' }
+  'rrb-group-d': { label:'RRB Group D',        tiers:false, module:'rrb-group-d-mocks' },
+  'up-police-constable': { label:'UP Police Constable', tiers:false, module:'up-police-constable-mocks' },
+  'up-police-si':        { label:'UP Police SI',        tiers:false, module:'up-police-si-mocks' }
 };
 const PYQ_OTHER = { key:'other', label:'Other / untagged', module:null };
 function pyqCourseByKey(key){
