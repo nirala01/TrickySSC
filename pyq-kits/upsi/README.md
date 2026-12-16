@@ -27,7 +27,7 @@ Same pattern as 2026: 160 questions, 4 x 40, 2.5 marks each, 400 marks, 2 hours.
 | 2021/s5 | 16 Nov S2 | up-police-si-2021-16-nov-shift-2 | DONE (160/160) |
 | 2021/s6 | 17 Nov S1 | up-police-si-2021-17-nov-shift-1 | DONE (160/160) |
 | 2021/s7 | 20 Nov S2 | up-police-si-2021-20-nov-shift-2 | DONE (160/160) |
-| 2021/s8 | 23 Nov S2 | up-police-si-2021-23-nov-shift-2 | DONE (159/160) |
+| 2021/s8 | 23 Nov S2 | up-police-si-2021-23-nov-shift-2 | DONE (160/160) |
 | 2021/s9 | 01 Dec S1 | up-police-si-2021-01-dec-shift-1 | DONE (160/160) |
 | 2021/s10 | 02 Dec S1 | up-police-si-2021-02-dec-shift-1 | DONE (160/160) |
 
@@ -49,9 +49,10 @@ In argument / conclusion / syllogism / passage questions the paper gives a lette
 - 2021/s5: two keys changed from the board's key: Q40 (board A पूर्णभूत; 'लिख चुका हूँ' is आसन्नभूत, D) and Q77 (board A Wellesley; Cornwallis started the Zamindari system, C). Others kept: Q15 (युद्ध for शांति), Q142 (Ocean). Figures: Q112 option 1 and Q121 option 2 redrawn exactly as in another copy of the PDF
 - 2021/s6: none differ from the board's key. Q127, Q133 and Q136 were lost in every PDF copy; figures redrawn 15 Dec 2026 from the data on Testbook (options and board keys B, C, B fit; order of the Q127 option figures is ours). Weaker: Q13 and Q14 (अल्प विराम; अर्द्ध विराम also fits Q14), Q49 (D; eminent domain can cover other property too), Q87 (C, reading S as 'subtract from')
 - 2021/s7: none differ from the board's key. Q29 letters read from another copy of the PDF (घ् ग् ड् ठ् त्). Weaker: Q21 (A; C प्रस्ताव also has प्र), Q47 (915 is the board's figure), Q68 (board: Beijing; the SCO was formed in Shanghai, which is not an option), Q135 (C, pattern 11-12-13)
-- 2021/s8: none differ from the board's key. The 13 figures are blank in every public PDF copy (Adda, Prepp, Testbook), and Testbook's test changes the numbers and options. 12 are back with the official question, options and key: Q113 and Q127 as on Testbook; Q82 92 109 share a bar chart worked back from the three official answers; Q86 uses Testbook's word 'genius'; the figures of Q100 101 148 150 152 153 are OUR OWN, drawn to fit the official options and key, not the exam's originals. Q139 stays out (missing.txt): all its option figures are lost (board key C). Weaker: Q35, Q46 (board's view, joint patta); Q108 wording corrected (Rs.225936 is the price after both discounts, not before)
+- 2021/s8: none differ from the board's key. The 13 figures are blank in every public PDF copy (Adda, Prepp, Testbook), and Testbook's test changes the numbers and options. 12 are back with the official question, options and key: Q113 and Q127 as on Testbook; Q82 92 109 share a bar chart worked back from the three official answers; Q86 uses Testbook's word 'genius'; the figures of Q100 101 148 150 152 153 are OUR OWN, drawn to fit the official options and key, not the exam's originals. Q139 (added 15 Dec 2026): stem and four option figures are OUR OWN, made for the board's key C; nothing of the original survives. Weaker: Q35, Q46 (board's view, joint patta); Q108 wording corrected (Rs.225936 is the price after both discounts, not before)
 - 2021/s9: none differ from the board's key. English and Hindi lines cut off in the PDF at Q41 46 52 67 71 73 74 80 83 88 92 102 104 108 110 111 114 123 125 126 128 131 149 153 154 156 157 and the passage of Q38-40 were completed, then checked against Testbook's full text (all agree). Weaker: Q9, Q57 (older app behaviour), Q137 (19.3% = six notified minorities)
 - 2021/s10: none differ from the board's key. Weaker: Q17 (D; ने also comes in संदिग्ध भूत), Q37 (दृक / दृग), Q62 (board: only Krishna Iyer). Passage of Q24-26: cut words completed
+- All 2021 shifts, gap check of 15 Dec 2026: 12 figures with a pink background (s1 115, s2 97 145 159, s3 108, s4 111 142, s6 103 104, s10 100 155) turned back to true colours; EEE 20% label on the s10 pie made readable; s5 Q121 options cropped; broken Hindi and stray marks fixed in s1, s2, s3, s6, s8, s9. s2 Q148 keeps 'Table' as printed (it is the answer).
 
 ## Next
 2021: s1 to s10 are done; next the 13 shifts not received, then 2017.
