@@ -32,6 +32,9 @@ for e,h,d in [('Varnamala, Sangya to Avyay','वर्णमाला, संज
  ('Muhavare and Lokoktiyan','मुहावरे और लोकोक्तियाँ','Idioms and proverbs'),('Ras, Chhand, Alankar','रस, छंद, अलंकार','Rules with examples'),('Vartani and Vakya Shuddhi','वर्तनी, वाक्य शुद्धि, वाक्य भेद','Spelling and sentences'),
  ('Sahitya 1: Adikal to Ritikal','साहित्य 1: आदिकाल से रीतिकाल','Periods and poets'),('Sahitya 2: Modern Poetry','साहित्य 2: आधुनिक काव्य','Poets and works'),('Sahitya 3: Prose','साहित्य 3: गद्य','Novels, stories, plays'),
  ('Sahitya 4: Awards','साहित्य 4: पुरस्कार','Jnanpith, Akademi, Vyas'),('Sahitya 5: Bhasha and Rajbhasha','साहित्य 5: बोलियाँ और राजभाषा','Dialects, journals, terms')]: N.append(('both',H,e,h,d,HS[e][0],'up-police-'+HS[e][1]+'-notes'))
+# the 12 Constitution chapters also stand under Constable, without any SI wording; the one-liners come last, for revision
+CE=[('con',C,n[2],n[3],n[4],n[5],n[6].replace('police-si','police-constable')) for n in N if n[0]=='si' and n[1]==C]
+k1=next(i for i,n in enumerate(N) if n[5]=='constable_constitution_oneliners'); one=N.pop(k1); N[k1:k1]=CE+[one[:2]+('Constitution One-Liners (Revision)','संविधान वन-लाइनर (रिविज़न)')+one[4:]]
 LIVE=[n for n in N if n[6]]
 # ---------- read one sheet through core.pdf ----------
 def sheets(src):
@@ -78,6 +81,18 @@ def convert(h,l):
         new='<div class="pq">'+''.join(f'<details><summary><b>{i+1}.</b> {x}</summary><p>{y}</p></details>' for i,(x,y) in enumerate(zip(q,an)))+'</div>'
         i=b.index('<div class="q">'); j=b.index(a[0])+len(a[0]); b=b[:i]+new+b[j:]
     return b,toc
+def noSI(b,l):
+    """Constable edition: SI paper tags become a plain "Asked" tag, SI wording goes. Constable June 2026 tags stay."""
+    hi=l=='hi'; A='पूछा गया' if hi else 'Asked'
+    b=re.sub(r'<(a|span) class="tg [ab]"[^>]*>.*?</\1>',f'<span class="tg a">{A}</span>',b,flags=re.S)
+    b=re.sub(rf'(<span class="tg a">{A}</span>)(?:[\s,·]*<span class="tg a">{A}</span>)+',r'\1',b)
+    for x,y in SIW: b=re.sub(x,y,b)
+    return b
+SIW=[(r'(\d+) SI questions',r'\1 asked questions'),(r', all from SI papers|, सभी SI पेपरों से',''),(r', used because no SI paper asked about Art\. 11; it is not counted in the SI number',''),(r'; अनु\. 11 पर कोई SI प्रश्न नहीं था, इसलिए लिया गया; यह SI संख्या में नहीं गिना गया',''),
+(r'(Asked in|कब पूछा)</th>','PYQ</th>'),(r'B\. Asked in SI papers','B. Asked in other UP Police papers'),(r' \(orange 2026, gr[ea]y 2021\)',' (orange)'),(r' \(नारंगी 2026, ग्रे 2021\)',' (नारंगी)'),(r'Q1–Q3 were asked in March 2026, Q10 in 2021, the rest are likely','Q1–Q3 and Q10 were asked in UP Police papers, the rest are likely'),(r'Q1–Q3 मार्च 2026 में, Q10 2021 में पूछे गए','Q1–Q3 और Q10 UP पुलिस पेपरों में पूछे गए'),
+(r'orange and gr[ea]y rows','orange rows'),(r'asked in SI papers','asked in UP Police papers'),(r'The SI answer for districts','The exam answer for districts'),(r'the SI answer','the answer in older papers'),(r'SI papers \(2021\) gave','Older papers (2021) gave'),(r'2021 SI answer key','2021 answer key'),
+(r'SI के (\d+) पूछे गए प्रश्न',r'\1 पूछे गए प्रश्न'),(r'(\d+) पूछे गए SI प्रश्न',r'\1 पूछे गए प्रश्न'),(r'(\d+) SI प्रश्न',r'\1 पूछे गए प्रश्न'),(r'नारंगी और (?:स्लेटी|धूसर|ग्रे) (टैग वाली )?पंक्तियाँ',r'नारंगी \1पंक्तियाँ'),
+(r'SI पेपरों में पूछे गए','UP पुलिस पेपरों में पूछे गए'),(r'ज़िलों का SI उत्तर','ज़िलों का परीक्षा वाला उत्तर'),(r'SI का उत्तर','पुराने पेपरों का उत्तर'),(r'SI पेपरों \(2021\) में','पुराने पेपरों (2021) में'),(r'2021 SI उत्तर कुंजी','2021 की उत्तर कुंजी')]
 TPL={k:open(f'{os.path.dirname(os.path.abspath(__file__))}/tpl/up-police-{v}-notes.html',encoding='utf8').read() for k,v in {'si':'si','con':'constable','both':'si'}.items()}
 CSSN=open(os.path.dirname(os.path.abspath(__file__))+'/notes.css',encoding='utf8').read()
 EX={'si':('UP Police SI','up-police-si.html','up-police-si-notes.html'),'con':('UP Police Constable','up-police-constable.html','up-police-constable-notes.html'),'both':('UP Police','','')}
@@ -107,7 +122,7 @@ CTA={'si':[('SI March 2026 papers','SI मार्च 2026 के पेपर'
 CTA['both']=[('SI Hindi questions asked','SI में पूछे गए हिंदी प्रश्न','up-police-si-hindi-previous-year-questions.html','',''),CTA['si'][2],CTA['con'][2]]
 def pat(ex,l,c=0):
     if ex=='si' and c: return '27 SI पेपर और जून 2026 के कांस्टेबल पेपर' if l=='hi' else '27 SI papers and the June 2026 Constable papers'
-    if ex=='con': return 'जून 2026 के 6 कांस्टेबल और 27 SI पेपर' if l=='hi' else '6 Constable papers of June 2026 and 27 SI papers'
+    if ex=='con': return 'UP पुलिस के पेपरों में पूछे गए तथ्य' if l=='hi' else 'Facts asked in UP Police papers'
     if ex=='both': return 'UP पुलिस SI और कांस्टेबल, दोनों के लिए'
     return '27 SI पेपर (2021 और 2026)' if l=='hi' else '27 real SI papers (2021 and 2026)'
 HX={'si':'UP पुलिस SI','con':'UP पुलिस कांस्टेबल','both':'UP पुलिस'}
@@ -122,7 +137,9 @@ for ex,grp,en,hi,dsc,src,file in LIVE:
     got,refs=sheets(src); n=len(refs); COUNT[file]=(n,list(got))
     for l,(h,_) in got.items():
         two=len(got)>1; url=file+('-hi' if l=='hi' and two else '')+'.html'; w=W[l]; e,eu,hu=EX[ex]
-        b,toc=convert(h,l); name=hi if l=='hi' else en
+        b,toc=convert(h,l)
+        if ex=='con': b=noSI(b,l); toc=[noSI(x,l) for x in toc]
+        name=hi if l=='hi' else en
         na,nl=len(re.findall('<tr class="ra"',b)),len(re.findall('<tr class="rl"',b))
         if l=='hi': title=f'{name} नोट्स: {HX[ex]} | {n} पूछे गए प्रश्न'; desc=f'{HX[ex]} के लिए {name} के मुफ़्त नोट्स: {n} पूछे गए प्रश्न पेपर की तारीख़ के साथ, संभावित तथ्य, ट्रिक और अभ्यास प्रश्न।'; h1=f'{name} नोट्स: {HX[ex]}'; kw=f'{name} नोट्स, {e} {en} notes in Hindi, {e} notes'
         else: title=f'{name} Notes for {e} | {n} Asked Questions'; desc=f'Free {name} notes for {e}: {n} questions really asked, each with its paper date, plus likely facts, tricks and practice questions. In English and Hindi.'; h1=f'{name} Notes for {e}'; kw=f'{e} {name} notes, {e} constitution notes, {name} notes in Hindi'
@@ -133,6 +150,8 @@ for ex,grp,en,hi,dsc,src,file in LIVE:
             alt=''.join(f'\n<link rel="alternate" hreflang="{x}" href="{S}{file}{s}.html">' for x,s in (('en',''),('hi','-hi'),('x-default','')))
         sw=f'<a class="lang" href="{S}{file}{"" if l=="hi" else "-hi"}.html" hreflang="{"en" if l=="hi" else "hi"}">{"Read in English" if l=="hi" else "हिंदी में पढ़ें"}</a>' if two else ''
         lg=f'<p class="lg">{w["how"]} <span><i class="tg a">14 {"मार्च" if l=="hi" else "Mar"} 26 S1</i> {w["o"]}</span> <span><i class="tg b">13 {"नव." if l=="hi" else "Nov"} 21 S2</i> {w["g"]}</span> '+(f'<span><i class="tg c">8 {"जून" if l=="hi" else "Jun"} 26 S1</i> {w["c"]}</span> ' if 'tg c' in b else '')+f'<span><i class="tg l">{"संभावित" if l=="hi" else "Likely"}</i> {w["lk"]}</span> <span>{w["x"]}</span></p>'
+        if ex=='con': lg='<p class="lg">'+(f'<span><i class="tg a">{"पूछा गया" if l=="hi" else "Asked"}</i> {"UP पुलिस के पेपर में" if l=="hi" else "in a UP Police paper"}</span> ')+(f'<span><i class="tg c">8 {"जून" if l=="hi" else "Jun"} 26 S1</i> {w["c"]}</span> ' if 'tg c' in b else '')+f'<span><i class="tg l">{"संभावित" if l=="hi" else "Likely"}</i> {w["lk"]}</span> <span>{w["x"]}</span></p>'
+        if ex=='con': desc=desc.replace(', each with its paper date',' in UP Police papers').replace(' पेपर की तारीख़ के साथ','')
         tocn=[strip(x) for x in toc]
         if 'class="pq"' in b:
             m=[x for x in re.finditer(r'<h[34]>(.*?)</h[34]>',b) if x.start()<b.index('class="pq"')][-1:]
@@ -184,7 +203,7 @@ def keepold(p):
     pick=lambda k:next(x for x in s if k in x[:260])
     return pick('exam pattern')
 FAQ={'si':[('Are these notes free?','Yes. All chapter notes are free to read. Only the mock tests are paid.'),('Are the questions really from UP Police SI papers?','Yes. Every coloured tag names the paper and shift that asked the fact. We used 23 papers of 2021 and 4 papers of March 2026.'),('Where can I get the PDF?','On our Telegram channel, t.me/trickyssc. One chapter PDF is posted there every day from 19 December 2026, free.'),('Are the notes in Hindi?','Law chapters are in Hindi and English. Hindi subject chapters are in Hindi.'),('Do the law notes have the new laws?','Yes. Punishments, seats and section numbers are updated to December 2026, and the old one is shown where old books still print it.')],
-'con':[('Are these notes free?','Yes. All chapter notes are free to read. Only the mock tests are paid.'),('Are the questions really from UP Police papers?','Yes. Every coloured tag names the paper and shift that asked the fact, starting with the six Constable papers of June 2026.'),('Where can I get the PDF?','On our Telegram channel, t.me/trickyssc. One chapter PDF is posted there every day from 19 December 2026, free.'),('Are the notes in Hindi or English?','The Constitution chapter is in Hindi and English. General Hindi chapters are in Hindi.'),('Why are SI questions included?','The board asks many of the same facts in both exams. Constable questions come first, then the SI ones.')]}
+'con':[('Are these notes free?','Yes. All chapter notes are free to read. Only the mock tests are paid.'),('Are the questions really from UP Police papers?','Yes. A green tag names the Constable paper and shift of June 2026 that asked the fact. An orange Asked tag means another UP Police paper asked it.'),('Where can I get the PDF?','On our Telegram channel, t.me/trickyssc. One chapter PDF is posted there every day from 19 December 2026, free.'),('Are the notes in Hindi or English?','The Constitution chapters are in Hindi and English. General Hindi chapters are in Hindi.'),('What does the orange Asked tag mean?','The fact was asked in another UP Police recruitment paper. The board repeats many of the same facts. A green tag with a date is a Constable paper of June 2026.')]}
 for p in ('si','con'):
     e,eu,hu=EX[p]; mine=[n for n in N if n[0] in(p,'both')]
     subs=SUB[p]; tot=sum(len(x[3]) for x in subs); rd=sum(bool(c[2]) for x in subs for c in x[3])
@@ -192,13 +211,13 @@ for p in ('si','con'):
     secs=''.join(f'<details class="sub" id="{k}"{" open" if n==0 else ""}><summary><span><b>{en}</b><span lang="hi">{hi}</span></span><em>{sum(bool(c[2]) for c in cs)} of {len(cs)} notes ready</em></summary><ol class="chl">{"".join(chap(i+1,c) for i,c in enumerate(cs))}</ol></details>' for n,(k,en,hi,cs) in enumerate(subs))
     faq=''.join(f'<details class="np-faq"><summary>{q}</summary><p>{a}</p></details>' for q,a in FAQ[p])
     sub='Every subject, chapter by chapter. Open a chapter for its notes or its practice questions.'
-    title=f'{e} Notes in Hindi, Free | Chapter-Wise with Asked Questions'; desc=(f'Free UP Police SI notes in Hindi and English: Constitution, Special Acts and General Hindi, chapter by chapter, with the paper date of every asked question.' if p=='si' else 'Free UP Police Constable notes in Hindi and English: Constitution one-liners and General Hindi, chapter by chapter, with the paper date of every asked question.')
+    title=f'{e} Notes in Hindi, Free | Chapter-Wise with Asked Questions'; desc=(f'Free UP Police SI notes in Hindi and English: Constitution, Special Acts and General Hindi, chapter by chapter, with the paper date of every asked question.' if p=='si' else 'Free UP Police Constable notes in Hindi and English: the full Constitution, one-liners for revision and General Hindi, chapter by chapter, with every asked fact marked.')
     kw=f'{e} notes, {e} notes in Hindi, {e} notes free, '+('UP SI constitution notes, UP SI mool vidhi notes' if p=='si' else 'UP Police Constable GK notes, UP Police Hindi notes')
     main=f'''<div class="np-wrap un hub">
   {tgtop('en')}
   <div class="crumb"><a href="{S}index.html">Home</a> &rsaquo; <a href="{S}{eu}">{e}</a> &rsaquo; Notes</div>
   <header class="unh"><div><h1>{e} Study Notes</h1><p>{sub}</p></div><div class="big"><b>{rd}</b><span>chapters ready</span></div></header>
-  <p class="lg"><span><i class="tg a">14 Mar 26 S1</i> asked in SI 2026</span> <span><i class="tg b">13 Nov 21 S2</i> SI 2021</span> <span><i class="tg c">8 Jun 26 S1</i> Constable 2026</span> <span><i class="tg l">Likely</i> good chance next</span></p>
+  <p class="lg">{'<span><i class="tg a">14 Mar 26 S1</i> asked in SI 2026</span> <span><i class="tg b">13 Nov 21 S2</i> SI 2021</span>' if p=='si' else '<span><i class="tg a">Asked</i> in a UP Police paper</span>'} <span><i class="tg c">8 Jun 26 S1</i> Constable 2026</span> <span><i class="tg l">Likely</i> good chance next</span></p>
   <nav class="jmp" aria-label="Subjects">{jump}</nav>
   {secs}
   <section class="cta"><h2>Now practise it</h2><div>{"".join(f'<a href="{S}{u}"><b>{ee}</b><span>{de}</span></a>' for ee,hh,u,de,dh in CTA[p][:2])}<a href="{S}{eu}"><b>{e} page</b><span>Papers, mocks and notes</span></a></div></section>
@@ -210,3 +229,5 @@ for p in ('si','con'):
 (function(){function o(){var d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
 window.addEventListener('hashchange',o);document.querySelectorAll('.jmp a').forEach(function(a){a.addEventListener('click',function(){var d=document.getElementById(a.hash.slice(1));if(d)d.open=true})});o()})();</script>'''
     shell(p,'en',title,desc,kw,hu,ld,main,typ='website'); print(hu,rd,'of',tot)
+# subjects and chapters for the app (build_app.py reads this)
+json.dump({p:[{'en':en,'hi':hi,'items':[{'en':c[0],'hi':c[1],'f':c[2],'q':COUNT[c[2]][0] if c[2] in COUNT else 0} for c in cs]} for k,en,hi,cs in SUB[p]] for p in SUB},open(f'{sys.argv[2]}/subjects-src.json','w',encoding='utf8'),ensure_ascii=False)
