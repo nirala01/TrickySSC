@@ -520,6 +520,18 @@ font-weight:800;font-size:1.5rem;color:#C2410C;}
 #mockBuyPop .mbp-go{width:100%;background:linear-gradient(135deg,#FF6B00,#FF8C38);color:#fff;
 border:none;border-radius:11px;padding:.8rem;font-family:'Rajdhani',sans-serif;font-weight:800;
 font-size:1.02rem;cursor:pointer;}
+/* TSSC-PLANPICK-V1 (2026-12-17): step 1 shows Full Access next to the single pass */
+#mockBuyPop .pk{border:1.5px solid #E2E8F0;border-radius:14px;padding:.85rem .95rem .95rem;margin:0 0 .75rem;background:#fff;color:#334155;position:relative;}
+#mockBuyPop .pk.pk-best{border:2px solid #F59E0B;background:#FFFBEB;}
+#mockBuyPop .pk-tag{display:inline-block;background:#B45309;color:#fff;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:.72rem;letter-spacing:.05em;border-radius:6px;padding:.1rem .5rem;margin-bottom:.35rem;}
+#mockBuyPop .pk-row{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;font-family:'Rajdhani',sans-serif;font-weight:800;color:#0F172A;}
+#mockBuyPop .pk-row b{font-size:1.14rem;line-height:1.2;}
+#mockBuyPop .pk-row span{font-size:1.4rem;white-space:nowrap;}
+#mockBuyPop .pk-row small{font-size:.76rem;font-weight:700;color:#64748B;}
+#mockBuyPop .pk ul{margin:.4rem 0 .7rem;padding-left:1.1rem;font-size:.82rem;line-height:1.55;}
+#mockBuyPop .pk-go{display:block;width:100%;min-height:44px;border-radius:10px;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;background:#fff;color:#C2410C;border:1.5px solid #FB923C;}
+#mockBuyPop .pk-best .pk-go{background:linear-gradient(135deg,#FF6B00,#FF8C38);color:#fff;border:none;}
+#mockBuyPop .pk-alt{display:block;width:100%;background:none;border:none;color:#475569;font:inherit;font-size:.8rem;text-decoration:underline;cursor:pointer;min-height:40px;margin:0 0 .4rem;}
 #mockBuyPop .mbp-go[disabled]{opacity:.6;cursor:progress;}
 #mockBuyPop .mbp-no{text-align:center;margin-top:.6rem;font-size:.78rem;color:#94A3B8;cursor:pointer;}
 /* step dots */
@@ -950,7 +962,7 @@ a.mc-attempt:hover{filter:brightness(1.05);}
       <span class="hero-badge">💻 30 Tier II Computer Tests</span>
       <span class="hero-badge">⏱ 15 Qs · 15 min</span>
       <span class="hero-badge">🌐 Hindi &amp; English</span>
-      <span class="hero-badge">✅ Mock 1&ndash;2 Free &middot; &#8377;49 for all 60</span>
+      <span class="hero-badge">✅ Mock 1&ndash;2 Free &middot; &#8377;49 for all 120</span>
     </div>
   </div>
   <!-- TSSC-SECTNOTE-V2: sectional tests are sections of the full mocks, not new questions -->
@@ -992,7 +1004,7 @@ a.mc-attempt:hover{filter:brightness(1.05);}
     <p class="mlb-sub">All 30 SSC CHSL Tier II Computer tests in one place. Each card opens in English or Hindi as soon as its mock is released — <span lang="hi">हर टेस्ट हिंदी और अंग्रेज़ी दोनों में, शुरू करते समय भाषा चुनें।</span> Mock 26–30 are challenge papers.</p>
     <div class="mock-explain" id="explain-tier2"><div class="me-col me-practice"><div class="me-h"><span class="me-ico">&#127919;</span>Mock 1&ndash;25 &middot; Practice</div><p>Pitched at the real SSC CHSL Tier II level, spread across every topic in the syllabus so nothing is left untouched.</p></div><div class="me-col me-chal"><div class="me-h"><span class="me-ico">&#128293;</span>Mock 26&ndash;30 &middot; Challenge</div><p>One level above the actual CHSL paper. Same question types, harder versions &mdash; if you can hold your score here, the real exam will feel calm.</p></div></div>
 
-    <div class="price-note"><span class="pn-tag">&#8377;49</span><span class="pn-txt"><b>SSC CHSL Premium pass &mdash; &#8377;49 for one year.</b><br>Mock 1 and Mock 2 are free with a TrickySSC account (Topper Level Mock 1 and 2 too). The pass unlocks all 80 Tier I mocks (50 Selection Level + 30 Topper Level <span class="tssc-new">new</span>) and all 40 Tier II mocks and every subject-wise test (sections of the same mocks) &mdash; one payment, nothing more to pay as new mocks release. <span lang="hi">मॉक 1&ndash;2 फ्री; पूरी सीरीज़ (120 मॉक) सिर्फ़ &#8377;49 में।</span></span></div>
+    <div class="price-note"><span class="pn-tag">&#8377;49</span><span class="pn-txt"><b>SSC CHSL Premium pass &mdash; &#8377;49 for one year.</b><br>Mock 1 and Mock 2 are free with a TrickySSC account (Topper Level Mock 1 and 2 too). The pass unlocks all 80 Tier I mocks (50 Selection Level + 30 Topper Level <span class="tssc-new">new</span>) and all 40 Tier II mocks and every subject-wise test (sections of the same mocks) &mdash; one payment, nothing more to pay as new mocks release. <span lang="hi">मॉक 1&ndash;2 फ्री; पूरी सीरीज़ (120 मॉक) सिर्फ़ &#8377;49 में।</span><br><b>Preparing for CGL, GD, MTS or Railway too?</b> <a href="https://trickyssc.com/ssc-chsl-mock-test.html?pass=all" style="color:#9A3412;font-weight:800;">Full Access at &#8377;99</a> opens every mock series for a year.</span></div>
 
     <div class="search-row">
       <input type="text" id="mockSearch" placeholder="&#128269; Jump to mock number (e.g. 12)" aria-label="Jump to mock number" oninput="filterMocks()">
@@ -2159,13 +2171,14 @@ onAuthStateChanged(_aAuth, user => {
 
     <!-- ---------- step 1: what you are buying ---------- -->
     <div class="mbp-body mbp-step" data-step="1">
-      <!-- TSSC-SECTNOTE-V2 --><style>/* TSSC-SECTNOTE-V2 (2026-11-28): blinking Please-note box */@keyframes tsscSnPulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.6);border-color:#DC2626}50%{box-shadow:0 0 0 8px rgba(220,38,38,0);border-color:#F59E0B}}@keyframes tsscSnBlink{0%,100%{opacity:1}50%{opacity:.15}}.tssc-sn{background:#FEF2F2;border:2px solid #DC2626;border-radius:12px;padding:.75rem .9rem;font-size:.92rem;line-height:1.55;color:#7F1D1D;text-align:left;font-weight:600;animation:tsscSnPulse 1.3s ease-in-out infinite}.tssc-sn b{color:#B91C1C}.tssc-sn .tssc-sn-tag{display:inline-block;background:#DC2626;color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.05em;padding:.14rem .55rem;border-radius:6px;margin-right:.45rem;vertical-align:middle;animation:tsscSnBlink 1s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.tssc-sn,.tssc-sn .tssc-sn-tag{animation:none}}</style>
-      <div class="tssc-sn" style="margin:0 0 .8rem;font-size:.84rem;padding:.6rem .75rem;"><span class="tssc-sn-tag">&#9888; PLEASE NOTE</span>The subject-wise (section) tests are the <b>SAME full mocks, only split into sections</b> &mdash; they are not separate or extra tests. <span lang="hi">&#2360;&#2375;&#2325;&#2381;&#2358;&#2344; &#2335;&#2375;&#2360;&#2381;&#2335; &#2313;&#2344;&#2381;&#2361;&#2368;&#2306; &#2347;&#2369;&#2354; &#2350;&#2377;&#2325; &#2325;&#2375; &#2360;&#2375;&#2325;&#2381;&#2358;&#2344; &#2361;&#2376;&#2306;, &#2309;&#2354;&#2327; &#2335;&#2375;&#2360;&#2381;&#2335; &#2344;&#2361;&#2368;&#2306;&#2404;</span></div>
       <div class="mbp-mock" id="mbpMock"></div>
+      <div id="mbpPlans" hidden></div>   <!-- TSSC-PLANPICK-V1 -->
       <div class="mbp-price" id="mbpPrice"></div>
       <ul id="mbpPerks"></ul>
       <div class="mbp-release" id="mbpRelease" hidden></div>   <!-- TSSC-RELNOTE-V1 -->
       <div class="mbp-up" id="mbpUp" hidden></div>   <!-- TSSC-CGLUPSELL-V1 -->
+      <!-- TSSC-SECTNOTE-V2 --><style>/* TSSC-SECTNOTE-V2 (2026-11-28): blinking Please-note box */@keyframes tsscSnPulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.6);border-color:#DC2626}50%{box-shadow:0 0 0 8px rgba(220,38,38,0);border-color:#F59E0B}}@keyframes tsscSnBlink{0%,100%{opacity:1}50%{opacity:.15}}.tssc-sn{background:#FEF2F2;border:2px solid #DC2626;border-radius:12px;padding:.75rem .9rem;font-size:.92rem;line-height:1.55;color:#7F1D1D;text-align:left;font-weight:600;animation:tsscSnPulse 1.3s ease-in-out infinite}.tssc-sn b{color:#B91C1C}.tssc-sn .tssc-sn-tag{display:inline-block;background:#DC2626;color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.05em;padding:.14rem .55rem;border-radius:6px;margin-right:.45rem;vertical-align:middle;animation:tsscSnBlink 1s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.tssc-sn,.tssc-sn .tssc-sn-tag{animation:none}}</style>
+      <div class="tssc-sn" style="margin:0 0 .8rem;font-size:.84rem;padding:.6rem .75rem;"><span class="tssc-sn-tag">&#9888; PLEASE NOTE</span>The subject-wise (section) tests are the <b>SAME full mocks, only split into sections</b> &mdash; they are not separate or extra tests. <span lang="hi">&#2360;&#2375;&#2325;&#2381;&#2358;&#2344; &#2335;&#2375;&#2360;&#2381;&#2335; &#2313;&#2344;&#2381;&#2361;&#2368;&#2306; &#2347;&#2369;&#2354; &#2350;&#2377;&#2325; &#2325;&#2375; &#2360;&#2375;&#2325;&#2381;&#2358;&#2344; &#2361;&#2376;&#2306;, &#2309;&#2354;&#2327; &#2335;&#2375;&#2360;&#2381;&#2335; &#2344;&#2361;&#2368;&#2306;&#2404;</span></div>
       <button class="mbp-go" id="mbpNext">Proceed to checkout &rarr;</button>
       <div class="mbp-no" data-close>Maybe later</div>
     </div>
@@ -2392,14 +2405,9 @@ function paintReleaseNote() {
   const t1 = liveMockCount('tier1'), t2 = liveMockCount('tier2');
   if (t1 >= TSSC_REL_TOTAL && t2 >= TSSC_REL_TOTAL) { box.hidden = true; return; }   // everything is out
 
-  let html = '';
-  if (t1 >= TSSC_REL_TOTAL) html += '<b>All 30 Tier I mocks are live.</b> ';
-  else if (t1 > 0)          html += '<b>Tier I Mocks 1&ndash;' + t1 + ' are live right now.</b> The rest release daily; all 30 Tier I mocks complete by <b>25 October</b>, well before the Tier I exam (30 Nov &ndash; 31 Dec 2026). ';
-  else                      html += '<b>Tier I mocks are releasing daily</b> &mdash; all 30 complete by <b>25 October</b>, well before the Tier I exam (30 Nov &ndash; 31 Dec 2026). ';
-  if (t2 >= TSSC_REL_TOTAL) html += '<b>All 30 Tier II mocks are live.</b> ';
-  else if (t2 > 0)          html += 'Tier II Mocks 1&ndash;' + t2 + ' are live; all 30 Tier II mocks complete by <b>30 November</b>. ';
-  else                      html += 'The 30 Tier II mocks release from late October and complete by <b>30 November</b>, months before the Tier II exam. ';
-  html += 'Everything is <b>included in this one payment</b> &mdash; nothing more to pay.';
+  /* TSSC-PLANPICK-V1: everything below is out, so the dated release schedule is gone */
+  const html = '<b>All 80 Tier I mocks are live</b> (50 Selection Level + 30 Topper Level). <b>30 Tier II mocks are live.</b> ' +
+    'The 10 Tier II Refresher mocks (31&ndash;40) open before the Tier II exam. Everything is <b>included in this one payment</b>.';
   box.innerHTML = html;
   box.hidden = false;
 }
@@ -2450,6 +2458,7 @@ async function openBuy(card) {
   mockBox.innerHTML =
     (title ? '<b>' + title + '</b>' : '') + (stats ? '<span>' + stats + '</span>' : '');
   mockBox.style.display = (title || stats) ? '' : 'none';
+  tsscPlanPickReset();   /* TSSC-PLANPICK-V1 */
   document.getElementById('mbpPrice').innerHTML = '<span style="font-size:.9rem;">Loading price\u2026</span>';
   document.getElementById('mbpPerks').innerHTML = '';
   document.getElementById('mbpSub').textContent = '';
@@ -2564,7 +2573,53 @@ async function openBuy(card) {
   paintUpsell(upsell, lead, cat, upgraded);
   if (/^p-upgrade-all-/.test(lead.id)) tsscAllUpBox(lead, OWN);   /* TSSC-ALLUPBOX-V1 */
 
+  tsscPlanPick(cat, P, OWN, lead, upsell, upgraded || (typeof allPass !== 'undefined' && allPass));   /* TSSC-PLANPICK-V1 */
+
   PREFILL = prefill();
+}
+
+/* TSSC-PLANPICK-V1 (2026-12-17) — a new buyer (holds no series) sees Full Access and the single
+   pass side by side, each with its own button; the combo stays as a link below them. Before this,
+   Full Access was only a bullet under the single pass ("Pick it in the next step").
+   Holders, upgrades, ?pass=all and ?combo=1 arrivals keep the earlier screens. Prices come from
+   the catalog, and Full Access disappears by itself if it is not Live in admin-pricing. */
+const TSSC_PK_HIDE = ['mbpPrice', 'mbpPerks', 'mbpUp', 'mbpNext'];
+function tsscPlanPickReset() {
+  const box = document.getElementById('mbpPlans');
+  if (!box || box.hidden) return;
+  box.hidden = true; box.innerHTML = '';
+  TSSC_PK_HIDE.forEach(id => { const e = document.getElementById(id); if (e) e.style.display = ''; });
+}
+function tsscPlanPick(cat, P, own, lead, combo, skip) {
+  const box = document.getElementById('mbpPlans'), sel = document.getElementById('mbpCourse');
+  if (!box || !sel || skip || !own || own.all || own.keys.size) return;
+  if (/[?&]combo=1(&|$)/.test(location.search)) return;
+  const full = (cat.products || []).filter(p => p.live !== false && !P.isUpgrade(p) && (p.grants || []).indexOf('all-mocks') !== -1)
+                                   .sort((a, b) => a.price - b.price)[0];
+  if (!full || full.id === lead.id || full.price <= lead.price) return;
+  if (![...sel.options].some(o => o.value === full.id)) sel.add(new Option(full.label + ' \u2014 \u20b9' + full.price, full.id));
+  const price = p => '<span>\u20b9' + p.price + ' <small>/ year</small></span>';
+  box.innerHTML =
+    '<div class="pk pk-best"><div class="pk-tag">BEST VALUE</div>' +
+      '<div class="pk-row"><b>Full Access</b>' + price(full) + '</div>' +
+      '<ul><li><b>All SSC CHSL mocks</b>, Tier 1 and Tier 2</li>' +
+      '<li>Plus every SSC CGL, GD, MTS, RRB NTPC and Station Master mock</li>' +
+      '<li>New mock series added during the year are included</li></ul>' +
+      '<button type="button" class="pk-go" data-pk="' + full.id + '">Get Full Access for \u20b9' + full.price + '</button></div>' +
+    '<div class="pk"><div class="pk-row"><b>SSC CHSL only</b>' + price(lead) + '</div>' +
+      '<ul><li>All SSC CHSL mocks, Tier 1 and Tier 2</li><li>Every subject-wise CHSL test</li></ul>' +
+      '<button type="button" class="pk-go" data-pk="' + lead.id + '">Get CHSL for \u20b9' + lead.price + '</button></div>' +
+    (combo ? '<button type="button" class="pk-alt" data-pk="' + combo.id + '">Only CGL + CHSL? Combo for \u20b9' + combo.price + '</button>' : '');
+  box.querySelectorAll('[data-pk]').forEach(b => b.addEventListener('click', () => {
+    sel.value = b.getAttribute('data-pk');
+    ORDER = { courseId: sel.value };
+    const t = b.textContent; b.disabled = true; b.textContent = 'Loading your details\u2026';
+    document.getElementById('mbpNext').click();
+    const iv = setInterval(() => { if (!document.getElementById('mbpNext').disabled) { clearInterval(iv); b.disabled = false; b.textContent = t; } }, 150);
+  }));
+  TSSC_PK_HIDE.forEach(id => { const e = document.getElementById(id); if (e) e.style.display = 'none'; });
+  document.getElementById('mbpSub').textContent = 'Choose your plan. One payment, valid for a year.';
+  box.hidden = false;
 }
 
 /* TSSC-CGLUPSELL-V2 — does the signed-in buyer already hold the SSC CGL mocks?
