@@ -1,4 +1,4 @@
-# UP Police Constable mock series — blueprint (50 mocks)
+# UP Police Constable mock series — blueprint (50 full mocks + 200 sectional mocks)
 
 Source: the six June 2026 shifts in `pyq-kits/upp2026/` (900 questions, counted from `meta.py`).
 Rule: a student attempting any mock must feel he is attempting a June 2026 paper — same subjects, same topic counts, same question styles, same section layout. Only the difficulty mix changes across the three bands.
@@ -148,3 +148,24 @@ How bands B and C get harder (topics and counts never change):
 - Current affairs taken from the latest 8–10 months before the mock's release.
 - Solutions: maths and reasoning at least 4 steps; GK 5 points + exam facts; Hindi one note per option + याद रखें.
 - Every question tagged with chapter and easy / moderate / hard, as in the PYQ kit.
+
+## 6. Sectional mocks (50 per section, 200 in all)
+
+Separate tests with their own questions — never a full mock cut into sections.
+
+| Section | Sectional mocks | Questions each | Time |
+|---|---|---|---|
+| General Knowledge | 50 | 38 | 30 min |
+| General Hindi | 50 | 37 | 30 min |
+| Numerical & Mental Ability | 50 | 34 | 27 min |
+| Mental Aptitude, IQ & Reasoning | 50 | 41 | 33 min |
+
+- Marking: +2 a correct answer, no negative marking.
+- Time: 0.8 minute a question, the full paper's speed.
+- Topics: the section's counts from section 3 (Numerical and Reasoning use the middle of their ranges: 34 and 41).
+- Difficulty, inside each section, scaled from the full-mock bands:
+  - Sectional 1–25: PYQ level (about 65% easy / 31% moderate / 4% hard), rising gently
+  - Sectional 26–35: a bit harder (about 53% / 39% / 8%)
+  - Sectional 36–50: hardest (about 47% / 42% / 11%)
+- Strict dedup: no question repeated across any sectional, any full mock, the PYQs or other exams.
+- Volume: about 7,500 sectional questions on top of 7,500 in the full mocks.
