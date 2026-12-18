@@ -1,15 +1,17 @@
-import core
+import core,re
 from core import *
 core.CSS+='tbody tr:nth-child(-n+2),tbody tr:nth-last-child(2){break-after:avoid}thead{break-after:avoid}p.rule:has(+table){break-after:avoid}'
 core.CSS+='.tight th,.tight td{padding:1.8px 7px!important}'
 # Sheet 1: Constitution one-liners for UP Police Constable (Hindi and English). Facts only from the 12 corrected chapters.
 core.CSS+="\n.tg.l{background:#ece4fb;color:#5b2ca0}.part{background:#1F2A44;color:#fff;font-weight:700;font-size:12pt;padding:5px 11px;border-radius:7px;margin:12px 0 4px;border-left:7px solid #F26B1D;break-after:avoid}"
 _t=core.tag
+# a Constable sheet: papers of other UP Police exams show only "asked"; Constable papers keep their date
+plain=lambda x,l: re.sub(r'<span class="tg [ab]">.*?</span>','<span class="tg a">'+('पूछा गया' if l=='hi' else 'Asked')+'</span>',x)
 def tag(r,l,c=''):
     if r=='*': return '<span class="tg l">संभावित</span>'
-    return _t(r,l,c)
+    return plain(_t(r,l,c),l)
 R=lambda D:[[a,b,tag(r,'hi',a)] for a,b,r in D]
-H=['विषय','एक पंक्ति में','कब पूछा']
+H=['विषय','एक पंक्ति में','PYQ']
 
 # A. Asked in UP Constable, June 2026 (green)
 A=[('प्रधानमंत्री की नियुक्ति','राष्ट्रपति करता है, <b>अनु. 75(1)</b>; प्रायः लोकसभा में बहुमत दल का नेता','13 Nov S1 Q49,17 Nov S2 Q69,C 8 Jun S1 Q26'),
@@ -27,7 +29,7 @@ A=[('प्रधानमंत्री की नियुक्ति','र�
 ('सबसे ऊँची GST दर','<b>40%</b> (विलासिता और हानिकारक वस्तुएँ), 22 सितंबर 2025 से; मुख्य दरें 5% और 18%','C 8 Jun S1 Q48'),
 ('UCC विधेयक 2026 पारित करने वाला राज्य','<b>गुजरात</b> (दूसरा राज्य): विधानसभा ने 24 मार्च 2026 को पारित किया, राष्ट्रपति की स्वीकृति 17 सितंबर 2026 (लागू होने की तिथि अलग से तय होगी)। पहला राज्य उत्तराखंड (27 जनवरी 2025 से लागू)','C 8 Jun S1 Q23')]
 
-# B. Asked in UP SI papers (orange 2026, grey 2021), grouped
+# B. Asked in other UP Police papers, grouped
 B1=[('संविधान सभा की पहली बैठक','<b>9 दिसंबर 1946</b>; अस्थायी अध्यक्ष डॉ. सच्चिदानंद सिन्हा','16 Nov S3 Q47'),
 ('संविधान लागू','<b>26 जनवरी 1950</b> (26 जनवरी 1930 पूर्ण स्वराज दिवस था)','15 Mar S2 Q74'),
 ('प्रस्तावना में संशोधन','केवल एक बार: <b>42वाँ (1976)</b>, “समाजवादी, पंथनिरपेक्ष, अखंडता” जुड़े','16 Nov S1 Q44,15 Nov S3 Q55,12 Nov S3 Q53,02 Dec S1 Q50'),
@@ -244,25 +246,25 @@ EC=[('Part IV','<b>Directive Principles</b>, Arts. 36–51; idea from Ireland'),
 ('Source of the Concurrent List','<b>Australia</b> (also the joint sitting of both Houses)')]
 def RE(D,E):
     assert len(D)==len(E); o=[]
-    for (a,b,r),(x,y) in zip(D,E): o.append([x,y,'<span class="tg l">Likely</span>' if r=='*' else _t(r,'en',x)])
+    for (a,b,r),(x,y) in zip(D,E): o.append([x,y,'<span class="tg l">Likely</span>' if r=='*' else plain(_t(r,'en',x),'en')])
     return o
 def english():
-    G=['Topic','In one line','Asked in']
-    b='<p class="lg">Tag = the latest shift that asked it: <span class="tg a">14 Mar 26 S1</span> SI 2026 · <span class="tg b">13 Nov 21 S2</span> SI 2021 · <span class="tg c">8 Jun 26 S1</span> Constable 2026. <b class="n">×2</b> = asked 2 times in these papers.</p>'
-    b+=lib.box('key','How to use this chapter','First the <b>green Part A</b>: really asked in the Constable papers of June 2026. Then <b>Part B</b>: asked in SI papers (orange 2026, grey 2021), which can come in Constable too. Last the <b>purple Part C</b>: likely. Every fact is from our 12 corrected Constitution chapters.')
+    G=['Topic','In one line','PYQ']
+    b='<p class="lg"><span class="tg c">8 Jun 26 S1</span> a Constable 2026 paper · <span class="tg a">Asked</span> in another UP Police paper · <b class="n">×2</b> = asked 2 times.</p>'
+    b+=lib.box('key','How to use this chapter','First the <b>green Part A</b>: really asked in the Constable papers of June 2026. Then <b>Part B</b>: asked in other UP Police papers (orange), which can come in Constable too. Last the <b>purple Part C</b>: likely. Every fact is from our 12 corrected Constitution chapters.')
     b+='<div class="part">A. Asked in Constable, June 2026</div>'+T(G,RE(A,EA))
     b+=lib.box('trick','Trick: Schedules in one word each','<b>2</b> salaries · <b>4</b> Rajya Sabha seats · <b>9</b> First Amendment · <b>10</b> defection · <b>11</b> Panchayats (29) · <b>12</b> Municipalities (18). Remember: <b>from 11 to 12, subjects fall from 29 to 18</b>.')
-    b+='<div class="part">B. Asked in SI papers</div>'
+    b+='<div class="part">B. Asked in other UP Police papers</div>'
     for h,d,e in (('1. Making, sources, Preamble, Schedules',B1,EB1),('2. Fundamental Rights, Directive Principles, Duties',B2,EB2),('3. President, Prime Minister, Governor, Parliament',B3,EB3),('4. Courts and cases',B4,EB4),('5. Panchayats, Centre and states, Emergency, commissions, UP',B5,EB5)): b+=f'<h3>{h}</h3>'+T(G,RE(d,e))
     b+='<div class="part">C. Likely</div>'+T(G,RE(C,EC))
     b+=lib.box('trap','Trap','The 24-hour rule of <b>Art. 22</b> does not apply to <b>preventive detention</b>. · Removal of the Vice President starts <b>only in the Rajya Sabha</b>, but impeachment of the President starts in <b>either House</b>. · In GST, <b>40%</b> is the rate for luxury and harmful goods; the main rates are only 5% and 18%.')
-    return page('UP Police Constable: Constitution One-Liners','First asked in Constable, then asked in SI, then likely','Basic Law and Constitution · 6 Constable papers of June 2026 and 27 SI papers (2021, March 2026)',b,'en',tight=True)
+    return page('UP Police Constable: Constitution One-Liners','First asked in Constable, then asked in other UP Police papers, then likely','Basic Law and Constitution · with the facts asked in the June 2026 Constable papers',b,'en',tight=True)
 
-b=legend('hi',True)
-b+=lib.box('key','यह शीट कैसे पढ़ें','पहले <b>हरा भाग A</b>: जून 2026 के कांस्टेबल पेपरों में सच में पूछे गए। फिर <b>भाग B</b>: SI पेपरों में पूछे गए (नारंगी 2026, ग्रे 2021), जो कांस्टेबल में भी आ सकते हैं। अंत में <b>बैंगनी भाग C</b>: संभावित। हर तथ्य हमारे 12 संशोधित संविधान अध्यायों से है।')
+b='<p class="lg"><span class="tg c">8 जून 26 S1</span> कांस्टेबल 2026 का पेपर · <span class="tg a">पूछा गया</span> UP पुलिस के दूसरे पेपर में · <b class="n">×2</b> = 2 बार पूछा गया।</p>'
+b+=lib.box('key','यह शीट कैसे पढ़ें','पहले <b>हरा भाग A</b>: जून 2026 के कांस्टेबल पेपरों में सच में पूछे गए। फिर <b>भाग B</b>: UP पुलिस के दूसरे पेपरों में पूछे गए (नारंगी), जो कांस्टेबल में भी आ सकते हैं। अंत में <b>बैंगनी भाग C</b>: संभावित। हर तथ्य हमारे 12 संशोधित संविधान अध्यायों से है।')
 b+='<div class="part">A. कांस्टेबल जून 2026 में पूछे गए</div>'+T(H,R(A))
 b+=lib.box('trick','ट्रिक: अनुसूचियाँ, एक-एक शब्द में','<b>2</b> वेतन · <b>4</b> राज्यसभा की सीटें · <b>9</b> पहला संशोधन · <b>10</b> दल-बदल · <b>11</b> पंचायत (29) · <b>12</b> नगरपालिका (18)। याद रखें: <b>11 से 12 जाते-जाते विषय 29 से 18</b>।')
-b+='<div class="part">B. SI पेपरों में पूछे गए</div>'
+b+='<div class="part">B. UP पुलिस के दूसरे पेपरों में पूछे गए</div>'
 b+='<h3>1. निर्माण, स्रोत, प्रस्तावना, अनुसूचियाँ</h3>'+T(H,R(B1))
 b+='<h3>2. मौलिक अधिकार, नीति निदेशक तत्व, कर्तव्य</h3>'+T(H,R(B2))
 b+='<h3>3. राष्ट्रपति, प्रधानमंत्री, राज्यपाल, संसद</h3>'+T(H,R(B3))
@@ -270,7 +272,7 @@ b+='<h3>4. न्यायपालिका और मुक़दमे</h3>'+
 b+='<h3>5. पंचायत, केंद्र-राज्य, आपातकाल, आयोग, उ.प्र.</h3>'+T(H,R(B5))
 b+='<div class="part">C. संभावित</div>'+T(H,R(C))
 b+=lib.box('trap','यहाँ ग़लती होती है','<b>अनु. 22</b> का 24 घंटे का नियम <b>निवारक निरोध</b> पर लागू नहीं। · उपराष्ट्रपति को हटाने की शुरुआत <b>केवल राज्यसभा</b> से, पर राष्ट्रपति पर महाभियोग <b>किसी भी सदन</b> से। · GST में <b>40%</b> विलासिता और हानिकारक वस्तुओं की दर है, मुख्य दरें केवल 5% और 18%।')
-html=page('UP पुलिस कांस्टेबल: संविधान वन-लाइनर','पहले कांस्टेबल में पूछे गए, फिर SI में पूछे गए, फिर संभावित','मूल विधि और संविधान · कांस्टेबल जून 2026 के 6 पेपर और 27 SI पेपर (2021, मार्च 2026)',b,'hi',tight=True)
+html=page('UP पुलिस कांस्टेबल: संविधान वन-लाइनर','पहले कांस्टेबल में पूछे गए, फिर UP पुलिस के दूसरे पेपरों में पूछे गए, फिर संभावित','मूल विधि और संविधान · कांस्टेबल जून 2026 के पेपरों में पूछे गए तथ्यों के साथ',b,'hi',tight=True)
 pdf('UP-Police-Constable-Constitution-One-Liners-HI',html)
 pdf('UP-Police-Constable-Constitution-One-Liners-EN',english())
 seen=set()

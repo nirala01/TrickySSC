@@ -32,6 +32,8 @@ for e,h,d in [('Varnamala, Sangya to Avyay','वर्णमाला, संज
  ('Muhavare and Lokoktiyan','मुहावरे और लोकोक्तियाँ','Idioms and proverbs'),('Ras, Chhand, Alankar','रस, छंद, अलंकार','Rules with examples'),('Vartani and Vakya Shuddhi','वर्तनी, वाक्य शुद्धि, वाक्य भेद','Spelling and sentences'),
  ('Sahitya 1: Adikal to Ritikal','साहित्य 1: आदिकाल से रीतिकाल','Periods and poets'),('Sahitya 2: Modern Poetry','साहित्य 2: आधुनिक काव्य','Poets and works'),('Sahitya 3: Prose','साहित्य 3: गद्य','Novels, stories, plays'),
  ('Sahitya 4: Awards','साहित्य 4: पुरस्कार','Jnanpith, Akademi, Vyas'),('Sahitya 5: Bhasha and Rajbhasha','साहित्य 5: बोलियाँ और राजभाषा','Dialects, journals, terms')]: N.append(('both',H,e,h,d,HS[e][0],'up-police-'+HS[e][1]+'-notes'))
+# Constable has its own copy of the General Hindi chapters, without SI wording
+N+=[('con',)+n[1:6]+(n[6].replace('up-police-','up-police-constable-'),) for n in N if n[0]=='both']
 # the 12 Constitution chapters also stand under Constable, without any SI wording; the one-liners come last, for revision
 CE=[('con',C,n[2],n[3],n[4],n[5],n[6].replace('police-si','police-constable')) for n in N if n[0]=='si' and n[1]==C]
 k1=next(i for i,n in enumerate(N) if n[5]=='constable_constitution_oneliners'); one=N.pop(k1); N[k1:k1]=CE+[one[:2]+('Constitution One-Liners (Revision)','संविधान वन-लाइनर (रिविज़न)')+one[4:]]
@@ -87,8 +89,14 @@ def noSI(b,l):
     b=re.sub(r'<(a|span) class="tg [ab]"[^>]*>.*?</\1>',f'<span class="tg a">{A}</span>',b,flags=re.S)
     b=re.sub(rf'(<span class="tg a">{A}</span>)(?:[\s,·]*<span class="tg a">{A}</span>)+',r'\1',b)
     for x,y in SIW: b=re.sub(x,y,b)
+    k=[0]
+    def gd(m): k[0]+=1; return f'<td class="k">गद्यांश {k[0]}</td>'
+    b=re.sub(r'<td class="k">\d+ (?:मार्च|नव\.|दिसं\.) S\d[^<]*</td>',gd,b)  # reading passages were listed by SI shift
     return b
-SIW=[(r'(\d+) SI questions',r'\1 asked questions'),(r', all from SI papers|, सभी SI पेपरों से',''),(r', used because no SI paper asked about Art\. 11; it is not counted in the SI number',''),(r'; अनु\. 11 पर कोई SI प्रश्न नहीं था, इसलिए लिया गया; यह SI संख्या में नहीं गिना गया',''),
+SIW=[(r'27 SI पेपरों में|SI के 27 पेपरों \(2021 और 2026\) में','UP पुलिस के पिछले पेपरों में'),(r'SI \(2021 और 2026\) की','UP पुलिस के पिछले पेपरों की'),(r'इन SI और जून 2026 के पेपरों','इन पेपरों'),(r'\(SI में पूछा\)','(पूछा गया)'),(r'\(SI में दो बार\)','(दो बार पूछा गया)'),
+(r'SI, कांस्टेबल और दूसरी','कांस्टेबल और दूसरी'),(r'SI 2021 की एक पाली','2021 की एक पाली'),(r'SI 2021 ने','2021 के एक पेपर ने'),(r'में SI ने','में एक पेपर ने'),(r'<b>SI में पूछे गए</b>','<b>पूछे गए</b>'),(r'SI में ऐसे शब्द','पेपरों में ऐसे शब्द'),(r'SI पेपरों में आईं; पूछने की पाली [^।]*दी है।','UP पुलिस पेपरों में आईं।'),
+(r'<b>15 नव\. S2 और 16 नव\. S1</b> में एक ही गद्यांश दोबारा आया','एक बार <b>एक ही गद्यांश दो पेपरों</b> में आया'),(r'<b>(?:SI )?\d+ (?:Mar|Nov|Dec|मार्च|नव\.) S\d Q\d+</b>:','<b>पूछा गया प्रश्न:</b>'),(r'<b>C (\d+ Jun S\d Q\d+)</b>',r'<b>\1</b>'),(r'\bSI की ','UP पुलिस पेपरों की '),
+(r'(\d+) SI questions',r'\1 asked questions'),(r', all from SI papers|, सभी SI पेपरों से',''),(r', used because no SI paper asked about Art\. 11; it is not counted in the SI number',''),(r'; अनु\. 11 पर कोई SI प्रश्न नहीं था, इसलिए लिया गया; यह SI संख्या में नहीं गिना गया',''),
 (r'(Asked in|कब पूछा)</th>','PYQ</th>'),(r'B\. Asked in SI papers','B. Asked in other UP Police papers'),(r' \(orange 2026, gr[ea]y 2021\)',' (orange)'),(r' \(नारंगी 2026, ग्रे 2021\)',' (नारंगी)'),(r'Q1–Q3 were asked in March 2026, Q10 in 2021, the rest are likely','Q1–Q3 and Q10 were asked in UP Police papers, the rest are likely'),(r'Q1–Q3 मार्च 2026 में, Q10 2021 में पूछे गए','Q1–Q3 और Q10 UP पुलिस पेपरों में पूछे गए'),
 (r'orange and gr[ea]y rows','orange rows'),(r'asked in SI papers','asked in UP Police papers'),(r'The SI answer for districts','The exam answer for districts'),(r'the SI answer','the answer in older papers'),(r'SI papers \(2021\) gave','Older papers (2021) gave'),(r'2021 SI answer key','2021 answer key'),
 (r'SI के (\d+) पूछे गए प्रश्न',r'\1 पूछे गए प्रश्न'),(r'(\d+) पूछे गए SI प्रश्न',r'\1 पूछे गए प्रश्न'),(r'(\d+) SI प्रश्न',r'\1 पूछे गए प्रश्न'),(r'नारंगी और (?:स्लेटी|धूसर|ग्रे) (टैग वाली )?पंक्तियाँ',r'नारंगी \1पंक्तियाँ'),
@@ -188,7 +196,7 @@ SUB={'si':[('constitution','Constitution','भारत का संविध�
 ('acts','Special Acts','विशेष अधिनियम',live(('si',),A)+soon(('Motor Vehicles Act and Traffic Rules','मोटर वाहन अधिनियम और यातायात नियम'),('National Security Act','राष्ट्रीय सुरक्षा अधिनियम'),('RTI, Corruption, Lokpal, CVC','RTI, भ्रष्टाचार, लोकपाल, CVC'),('Laws for Women','महिलाओं के क़ानून'),('Laws for Children and SC/ST','बच्चों और SC/ST के क़ानून'),('Other Acts','अन्य अधिनियम'))),
 ('police','Human Rights, Police and PIL','मानव अधिकार, पुलिस और PIL',soon(('Human Rights and NHRC','मानव अधिकार और NHRC'),('Police Acts, Police System and PIL','पुलिस अधिनियम, पुलिस व्यवस्था और PIL'))),
 ('hindi','General Hindi','सामान्य हिंदी',live(('both',),H)),('gk','General Knowledge','सामान्य ज्ञान',GK),('upgk','UP GK','उत्तर प्रदेश सामान्य ज्ञान',UP),('numerical','Numerical Ability','संख्यात्मक योग्यता',NUM),('reasoning','Reasoning','तर्कशक्ति',RSN)],
-'con':[('constitution','Constitution','भारत का संविधान',live(('con',),C)),('gk','General Knowledge','सामान्य ज्ञान',GK),('upgk','UP GK','उत्तर प्रदेश सामान्य ज्ञान',UP),('hindi','General Hindi','सामान्य हिंदी',live(('both',),H)),('numerical','Numerical Ability','संख्यात्मक योग्यता',NUM),('reasoning','Reasoning','तर्कशक्ति',RSN)]}
+'con':[('constitution','Constitution','भारत का संविधान',live(('con',),C)),('gk','General Knowledge','सामान्य ज्ञान',GK),('upgk','UP GK','उत्तर प्रदेश सामान्य ज्ञान',UP),('hindi','General Hindi','सामान्य हिंदी',live(('con',),H)),('numerical','Numerical Ability','संख्यात्मक योग्यता',NUM),('reasoning','Reasoning','तर्कशक्ति',RSN)]}
 def chap(i,c):
     en,hi,f,pr=c; pr=pr or PRACTICE.get(f) or PRACTICE.get(en)
     two=f and (os.path.exists(f'{ROOT}/{f}-hi.html') or len(COUNT.get(f,(0,[0]))[1])>1)

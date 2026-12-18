@@ -19,7 +19,7 @@ def caption(d, no, total):
     e = lambda t: html.escape(t, quote=False)
     name, page = EXAM[d["exam"]]
     two = len(d["files"]) > 1
-    lines = [f"📕 <b>{name} नोट्स · {no}/{total}</b>", f"<b>{e(d['title'])}</b>", f"{d['asked']} पूछे गए प्रश्न, पेपर की तारीख़ के साथ", "",
+    lines = [f"📕 <b>{name} नोट्स · {no}/{total}</b>", f"<b>{e(d['title'])}</b>", f"{d['asked']} पूछे गए प्रश्न" + ("" if d["exam"] == "con" else ", पेपर की तारीख़ के साथ"), "",
              "⚡ <b>आज याद करें</b>"] + [f"• {e(x)}" for x in d["facts"]]
     lines += ["", f"📖 ऑनलाइन पढ़ें: {SITE}{d['web']}"]
     if d["exam"] == "both":
