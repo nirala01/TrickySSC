@@ -162,6 +162,7 @@
       <div class="muted mono" id="docxInfo" style="margin-top:8px"></div>
       <div class="toolbar">
         <label class="chk"><input type="checkbox" id="selAll" checked onchange="selectAll(this.checked)"> Select all ready</label>
+        <button class="sm" id="useAllBtn" onclick="useCurrentAll()" title="For every slot with no new figure: copy the picture imgbb shows now">Use current figure for all “not in docx”</button>
         <button class="green" id="applyBtn" onclick="applyPaper()" disabled>⬆ Upload to Firebase &amp; replace links</button>
         <button class="ghost" onclick="closePanel()">Close</button>
         <span class="muted mono" id="applyText"></span>
@@ -451,19 +452,41 @@ async function parseFiguresDocx(file) {
       const rid = blip.getAttributeNS(NS_R, 'embed') || blip.getAttribute('r:embed');
       if (rid && ridMap[rid]) imgs.push(ridMap[rid]);
     }
-    if (text || imgs.length) paras.push({ text, imgs });
+    // Word's automatic list numbering (1. 2. 3. …) is not text — it sits in w:numPr
+    const isList = para.getElementsByTagNameNS(NS_W, 'numPr').length > 0;
+    if (text || imgs.length) paras.push({ text, imgs, isList });
   }
   const title = paras.length ? paras[0].text : '';
   const questions = [];
   const used = new Set();
   let cur = null;
   const nextFreeOpt = (q, img) => { for (const l of ['A','B','C','D']) { if (!q.imgs['opt' + l]) { q.imgs['opt' + l] = img; return; } } };
+  // Pictures without a label: numbered-list items are options; for the rest the count decides —
+  // as many as the free option slots = options; one more = question figure + options;
+  // a single one with no question figure = question figure. Anything else is marked unclear.
+  const finishQ = q => {
+    (q._list || []).forEach(img => nextFreeOpt(q, img));
+    const unl = q._unl || [];
+    if (unl.length) {
+      const free = ['A', 'B', 'C', 'D'].filter(l => !q.imgs['opt' + l]).length;
+      if (!q.imgs.q && unl.length === free + 1) { q.imgs.q = unl[0]; unl.slice(1).forEach(img => nextFreeOpt(q, img)); }
+      else if (free > 0 && unl.length === free && (free < 4 || q.imgs.q || (q._list || []).length || unl.length === 4)) unl.forEach(img => nextFreeOpt(q, img));
+      else if (!q.imgs.q && unl.length === 1 && free === 4) q.imgs.q = unl[0];
+      else {
+        q.unclear = true;
+        if (!q.imgs.q) { q.imgs.q = unl[0]; unl.slice(1).forEach(img => nextFreeOpt(q, img)); }
+        else unl.forEach(img => nextFreeOpt(q, img));
+      }
+    }
+    delete q._list; delete q._unl;
+    return q;
+  };
   const putOpt = (q, slot, img) => { const l = 'ABCD'[slot - 1]; if (l && !q.imgs['opt' + l]) { q.imgs['opt' + l] = img; return; } nextFreeOpt(q, img); };
   let pendingLabel = null;
   for (const para of paras) {
     const qm = para.text.match(/^Q\.?\s*(\d+)[.)]?\s*(.*)/i);
     if (qm) {
-      if (cur) questions.push(cur);
+      if (cur) questions.push(finishQ(cur));
       cur = { qNum: parseInt(qm[1]), imgs: {}, text: qm[2] || '', _textOpen: true };
       pendingLabel = null;
       para.imgs.forEach((img, i) => { cur.imgs[i === 0 ? 'q' : 'opt' + String.fromCharCode(64 + i)] = img; used.add(img); });
@@ -477,9 +500,13 @@ async function parseFiguresDocx(file) {
     }
     if (/^(Solution|Explanation|Answer)\s*:?$/i.test(para.text)) cur._expectSol = true;
     const optM = para.text.match(/^(?:Diagram|Figure|Option|Image)\s*(\d+)/i);
+    // option markers "(1)…(4)", "(a)…(d)" — a line may hold one option or all four
+    const optNo = c => { c = String(c).toLowerCase(); return 'abcd'.includes(c) ? 'abcd'.indexOf(c) + 1 : parseInt(c, 10); };
+    const markers = [...para.text.matchAll(/\(\s*([1-4a-dA-D])\s*\)/g)].map(m => optNo(m[1]));
     const stemM = /^\[\s*figure\s*\]$/i.test(para.text);
     if (!para.imgs.length) {
       if (optM) pendingLabel = parseInt(optM[1]);
+      else if (markers.length === 1 && /^\(\s*[1-4a-dA-D]\s*\)\s*(\[\s*figure\s*\])?\s*$/i.test(para.text)) pendingLabel = markers[0];
       else if (stemM) pendingLabel = 'stem';
       else if (para.text) pendingLabel = null;
       continue;
@@ -488,6 +515,11 @@ async function parseFiguresDocx(file) {
     pendingLabel = null;
     // PYQ "question.docx" style: "(1) [figure] (2) [figure] (3) [figure] (4) [figure]" — the
     // four option pictures sit in one line, even when the question has no stem picture.
+    // one picture per marker, in order: "(4) [figure]" alone, or all four markers on one line
+    if (!cur._expectSol && markers.length && markers.length === para.imgs.length && /^\(\s*[1-4a-dA-D]\s*\)/.test(para.text)) {
+      para.imgs.forEach((img, i) => { used.add(img); cur.imgs['opt' + 'ABCD'[markers[i] - 1]] = img; });
+      continue;
+    }
     if (/^\(1\)/.test(para.text) && para.imgs.length >= 2 && !cur._expectSol) {
       para.imgs.slice(0, 4).forEach((img, i) => { used.add(img); cur.imgs['opt' + 'ABCD'[i]] = img; });
       continue;
@@ -497,14 +529,15 @@ async function parseFiguresDocx(file) {
       para.imgs.slice(1).forEach(img => { used.add(img); nextFreeOpt(cur, img); });
     } else if (typeof label === 'number') {
       para.imgs.forEach((img, i) => { used.add(img); putOpt(cur, label + i, img); });
-    } else if (label === 'stem' || !cur.imgs.q) {
+    } else if (label === 'stem') {
       cur.imgs.q = para.imgs[0]; used.add(para.imgs[0]);
       para.imgs.slice(1).forEach(img => { used.add(img); nextFreeOpt(cur, img); });
     } else {
-      para.imgs.forEach(img => { used.add(img); nextFreeOpt(cur, img); });
+      // no label: decided when the question is complete (finishQ), by list numbering and count
+      para.imgs.forEach(img => { used.add(img); (para.isList ? (cur._list = cur._list || []) : (cur._unl = cur._unl || [])).push(img); });
     }
   }
-  if (cur) questions.push(cur);
+  if (cur) questions.push(finishQ(cur));
   const unassigned = Object.keys(blobs).filter(n => !used.has(n));
   return { title, blobs, questions, unassigned };
 }
@@ -548,7 +581,9 @@ function renderPanel() {
     if (!it._url && it.newBlob) it._url = blobUrl(it.newBlob);
     const status = it.status === 'done' ? '<span class="badge ok">replaced</span>'
       : it.status === 'error' ? `<span class="badge bad" title="${esc(it.err || '')}">failed</span>`
-      : it.newBlob ? `<span class="badge info">ready${it.fromDocx ? '' : ' (picked)'}</span>`
+      : it.newBlob && it.fromDocx && it.nameBad ? '<span class="badge bad" title="The docx picture name differs from the imgbb file name — probably the wrong slot">picture name differs</span>'
+      : it.newBlob && it.fromDocx && it.unclear ? '<span class="badge warn" title="The docx does not label these pictures clearly — compare with the current figure">layout unclear</span>'
+      : it.newBlob ? `<span class="badge info">ready${it.fromDocx ? '' : it.fromCurrent ? ' (current figure)' : ' (picked)'}</span>`
       : '<span class="badge warn">not in docx</span>';
     return `<tr class="${it.status === 'done' ? 'done' : ''}">
       <td><input type="checkbox" ${it.sel && it.newBlob && it.status !== 'done' ? 'checked' : ''} ${it.newBlob && it.status !== 'done' ? '' : 'disabled'}
@@ -561,19 +596,74 @@ function renderPanel() {
             : it.textScore === null ? '<span class="badge warn">no text</span>'
             : `<span class="badge ${it.textScore >= TEXT_OK ? 'ok' : 'bad'}">${it.textScore >= TEXT_OK ? 'matches' : 'different'} ${Math.round(it.textScore * 100)}%</span>`}</td>
       <td>${status}</td>
-      <td>${it.status === 'done' ? '' : `<button class="sm" onclick="pickFile('${k}')">${it.newBlob ? 'Change' : 'Choose image'}</button>`}</td>
+      <td>${it.status === 'done' ? '' : `<button class="sm" onclick="pickFile('${k}')">${it.newBlob ? 'Change' : 'Choose image'}</button>` +
+            (it.newBlob ? '' : `<div style="margin-top:6px"><button class="sm" onclick="useCurrent('${k}')" title="Copy the picture that imgbb shows now to Firebase">Use current figure</button></div>`)}</td>
     </tr>`;
   }).join('');
   document.getElementById('applyBtn').disabled = !items.some(it => it.sel && it.newBlob && it.status !== 'done');
 }
 window.setSel = (k, v) => { const it = current.items.get(k); if (it) it.sel = v; renderPanel(); };
 window.selectAll = v => { current && current.items.forEach(it => { it.sel = v; }); renderPanel(); };
+// Copy the picture imgbb shows now (through the wsrv.nl image cache, which allows the browser
+// to read it). Only for slots whose current figure still loads. It is the very same picture,
+// so it cannot end up on a different question.
+async function fetchCurrent(url) {
+  const via = 'https://wsrv.nl/?url=' + encodeURIComponent(String(url).replace(/^https?:\/\//i, ''));
+  for (const src of [via, url]) {
+    try {
+      const r = await fetch(src, { mode: 'cors', cache: 'no-store' });
+      if (!r.ok) continue;
+      const b = await r.blob();
+      if (b.size > 60 && /^image\//.test(b.type)) return b;
+    } catch (e) { /* try the next way */ }
+  }
+  return null;
+}
+async function useCurrentItem(it) {
+  const urls = [...new Set(it.targets.map(t => t.old))];
+  let blob = null;
+  for (const u of urls) { blob = await fetchCurrent(u); if (blob) break; }
+  if (!blob) { log(`Q${it.qNum} ${it.label}: the current figure does not load — upload it with Choose image`, 'warn'); return false; }
+  it.newBlob = blob; it.newName = 'current.' + ((blob.type.split('/')[1] || 'png').replace('jpeg', 'jpg'));
+  it.newExt = it.newName.split('.').pop(); it.fromDocx = false; it.fromCurrent = true; it._url = null;
+  it.sel = true; it.status = 'need'; it.textScore = undefined; it.nameBad = it.unclear = false;
+  return true;
+}
+window.useCurrent = async k => {
+  const it = current && current.items.get(k); if (!it) return;
+  await useCurrentItem(it); renderPanel();
+};
+window.useCurrentAll = async () => {
+  if (!current) return;
+  const its = [...current.items.values()].filter(it => it.status !== 'done' && !it.newBlob);
+  const btn = document.getElementById('useAllBtn'); btn.disabled = true;
+  let ok = 0;
+  for (const it of its) { if (await useCurrentItem(it)) ok++; renderPanel(); }
+  // imgbb sometimes serves its own "service unavailable" picture: the same picture coming back
+  // for different links is that placeholder, never a real figure — drop those
+  const seen = {};
+  for (const it of its.filter(x => x.fromCurrent && x.newBlob)) {
+    const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', await it.newBlob.arrayBuffer()))].slice(0, 12).join(',');
+    (seen[h] = seen[h] || []).push(it);
+  }
+  for (const list of Object.values(seen)) {
+    const urls = new Set(list.map(it => it.targets[0].old));
+    if (list.length > 1 && urls.size > 1) {
+      list.forEach(it => { it.newBlob = null; it.fromCurrent = false; it.sel = false; ok--; });
+      log(`${list.length} slots came back as the same picture (imgbb placeholder?) — not used. Try again later or use Choose image.`, 'warn');
+    }
+  }
+  renderPanel();
+  btn.disabled = false;
+  log(`${current.label}: copied ${ok} of ${its.length} current figure(s) — check the pictures, then upload.`, ok < its.length ? 'warn' : 'ok');
+};
+
 window.pickFile = k => {
   const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
   inp.onchange = () => {
     const f = inp.files[0]; if (!f) return;
     const it = current.items.get(k);
-    it.newBlob = f; it.newName = f.name; it.fromDocx = false; it._url = null; it.sel = true; it.status = 'need';
+    it.newBlob = f; it.newName = f.name; it.fromDocx = false; it._url = null; it.sel = true; it.status = 'need'; it.nameBad = it.unclear = false;
     renderPanel();
   };
   inp.click();
@@ -604,7 +694,11 @@ async function loadDocx(file) {
       const ext = (name.match(/\.(\w+)$/) || [, 'png'])[1].toLowerCase();
       it.newBlob = blob; it.newName = name; it.newExt = ext; it.fromDocx = true; it._url = null; it.status = 'need';
       const v = checkQuestionText(current, it.qNum, q.text);
-      it.sel = v !== null && v >= TEXT_OK;          // a text mismatch starts unticked
+      // picture-name check: imgbb imageN.png vs the docx picture name — a difference means the
+      // picture would land on the wrong slot (e.g. options shifted by one)
+      it.nameBad = it.targets.some(t => isPlainName(t.old) && isPlainName(name) && imgBase(t.old) !== imgBase(name));
+      it.unclear = !!q.unclear;
+      it.sel = v !== null && v >= TEXT_OK && !it.nameBad && !it.unclear;   // any doubt starts unticked
       found++;
     } else if (!it.newBlob) missing++;
   });
@@ -813,11 +907,14 @@ async function autoOne(file, push) {
     if (v === null) textNone.push(`${g.label} Q${it.qNum}`);
     else { textMin = Math.min(textMin, v); if (v < TEXT_OK) textBad.push(`Q${it.qNum} (${Math.round(v * 100)}%)`); }
   }
+  const unclearQ = [...new Set(touched.flatMap(([g, its]) => its.map(it => byUrl[it.targets[0].old].qNum)))]
+                     .filter(n => byQ[n] && byQ[n].unclear);
+  if (unclearQ.length) textBad.push(...unclearQ.map(n => `Q${n} (picture layout unclear)`));
   const missing = top.open - top.found;
   row.paper = touched.map(([g]) => g.label).join(' + ');
   if (textBad.length || textNone.length) {
     row.status = 'review'; row.key = top.g.key;
-    row.detail = (textBad.length ? `question text does not match for ${[...new Set(textBad)].join(', ')}` : '') +
+    row.detail = (textBad.length ? `check failed for ${[...new Set(textBad)].join(', ')}` : '') +
                  (textNone.length ? `${textBad.length ? ' · ' : ''}no question text to compare for ${[...new Set(textNone)].slice(0, 8).join(', ')}` : '') +
                  ' — not pushed. Open it with Fix → and check those questions.';
     renderAuto(); renderReport(); return;
