@@ -8,12 +8,16 @@ name: Telegram daily notes
 # What goes out on which day is in telegram-notes/schedule.json; PDFs are in telegram-notes/pdf/,
 # chapter content in telegram-notes/src/chapters/. A day with no chapter posts nothing.
 # The website step also catches up any earlier scheduled day that was missed.
+# TSSC-TGNOTES-V2: GitHub starts scheduled runs up to 6 hours late, so each run is started hours early and waits
+# for the posting time. A second run is the backup; posted.json makes sure nothing goes out twice.
 # Uses the same repo secrets as "Telegram post": TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.
 
 on:
   schedule:
-    - cron: '30 12 * * *'   # 6:00 PM IST — website pages + notes PDFs
-    - cron: '0 3 * * *'     # 8:30 AM IST — quiz on yesterday's chapter
+    - cron: '13 8 * * *'    # for 6:00 PM IST — website pages + notes PDFs
+    - cron: '43 11 * * *'   # backup for 6:00 PM IST
+    - cron: '43 22 * * *'   # for 8:30 AM IST — quiz on yesterday's chapter
+    - cron: '23 2 * * *'    # backup for 8:30 AM IST
   workflow_dispatch:
     inputs:
       what:
@@ -35,17 +39,27 @@ on:
         default: false
 
 concurrency:
-  group: telegram-notes
+  group: telegram-notes-${{ github.event_name }}
   cancel-in-progress: false
 
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 320
     permissions:
       contents: write
     steps:
+      - name: Wait for the posting time
+        if: github.event_name == 'schedule'
+        env:
+          AT: ${{ (github.event.schedule == '43 22 * * *' || github.event.schedule == '23 2 * * *') && '03:00' || '12:30' }}
+        run: |
+          left=$(( ( $(date -u -d "$AT" +%s) - $(date -u +%s) + 86400 ) % 86400 ))
+          if [ "$left" -le 18000 ]; then echo "Waiting $left seconds"; sleep "$left"; else echo "Late start, posting now"; fi
+
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Decide what to run
         id: mode
@@ -56,7 +70,7 @@ jobs:
           mode="$TG_MODE"
           if [ -z "$mode" ]; then
             case "$TG_CRON" in
-              '0 3 * * *') mode=quiz ;;
+              '43 22 * * *'|'23 2 * * *') mode=quiz ;;
               *)           mode=notes ;;
             esac
           fi
@@ -91,3 +105,17 @@ jobs:
           TG_SLUG: ${{ github.event.inputs.slug }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: python3 telegram-notes/post.py "${{ steps.mode.outputs.mode }}"
+
+      - name: Remember what was posted
+        if: steps.mode.outputs.mode != 'pages-only'
+        run: |
+          if git diff --quiet -- telegram-notes/posted.json; then echo "Nothing new"; exit 0; fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add telegram-notes/posted.json
+          git commit -qm "Telegram daily notes: posted $(TZ=Asia/Kolkata date +%F)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 8
+          done
+          echo "Push failed"; exit 1

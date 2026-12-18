@@ -1,0 +1,64 @@
+name: Telegram UP Police notes
+
+# TSSC-UPNOTES-TG-V1 - one UP Police SI / Constable notes chapter (PDF) a day on t.me/trickyssc, in the morning.
+# The order, captions and PDFs are in telegram-notes/up/ (queue.json, pdf/); posted.json remembers what went out.
+# GitHub starts scheduled runs up to 6 hours late, so the run is started hours early and waits for 7:15 AM IST.
+# Uses the same repo secrets as "Telegram daily notes": TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.
+
+on:
+  schedule:
+    - cron: '13 21 * * *'   # started early, waits for 7:15 AM IST
+    - cron: '23 1 * * *'    # backup, only if the first did not post
+  workflow_dispatch:
+    inputs:
+      id:
+        description: 'Send this chapter now (blank = the next one)'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Dry run: show it in the log, send nothing'
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: telegram-up-notes-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 320
+    permissions:
+      contents: write
+    steps:
+      - name: Wait for the posting time
+        if: github.event_name == 'schedule'
+        env:
+          AT: '01:45'
+        run: |
+          left=$(( ( $(date -u -d "$AT" +%s) - $(date -u +%s) + 86400 ) % 86400 ))
+          if [ "$left" -le 18000 ]; then echo "Waiting $left seconds"; sleep "$left"; else echo "Late start, posting now"; fi
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Post the chapter
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          UP_ID: ${{ github.event.inputs.id }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: python3 telegram-notes/up/post_up.py
+      - name: Remember what was posted
+        run: |
+          if git diff --quiet -- telegram-notes/up/posted.json; then echo "Nothing new"; exit 0; fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add telegram-notes/up/posted.json
+          git commit -qm "Telegram UP Police notes: posted $(TZ=Asia/Kolkata date +%F)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 8
+          done
+          echo "Push failed"; exit 1

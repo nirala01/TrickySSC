@@ -111,6 +111,10 @@ def pat(ex,l,c=0):
     if ex=='both': return 'UP पुलिस SI और कांस्टेबल, दोनों के लिए'
     return '27 SI पेपर (2021 और 2026)' if l=='hi' else '27 real SI papers (2021 and 2026)'
 HX={'si':'UP पुलिस SI','con':'UP पुलिस कांस्टेबल','both':'UP पुलिस'}
+TG={'hi':('इस अध्याय की PDF चाहिए?','UP पुलिस नोट्स की PDF हमारे Telegram चैनल पर मुफ़्त मिलती है: 19 दिसंबर 2026 से रोज़ एक अध्याय।','Telegram से जुड़ें'),
+'en':('Want this chapter as a PDF?','UP Police notes PDFs are free on our Telegram channel: one chapter a day from 19 December 2026.','Join Telegram'),
+'hub':('Want these notes as PDFs?','Join our Telegram channel for the free PDFs: one chapter a day from 19 December 2026. <span lang="hi">रोज़ एक अध्याय की PDF, मुफ़्त।</span>','Join Telegram')}
+def tg(k): a,b,c=TG[k]; return f'<aside class="tgb"><div><b>{a}</b><p>{b}</p></div><a href="https://t.me/trickyssc" target="_blank" rel="noopener">{c}</a></aside>'
 COUNT={}
 for ex,grp,en,hi,dsc,src,file in LIVE:
     got,refs=sheets(src); n=len(refs); COUNT[file]=(n,list(got))
@@ -136,10 +140,12 @@ for ex,grp,en,hi,dsc,src,file in LIVE:
         main=f'''<div class="np-wrap un" data-f="all" lang="{l}">
   <div class="crumb"><a href="{S}index.html">{w["home"]}</a> &rsaquo; {cr} &rsaquo; {name}</div>
   <header class="unh"><div><h1>{h1}</h1><p>{pat(ex,l,any(x.startswith('C ') for x in refs))}</p></div><div class="big"><b>{n}</b><span>{w["asked"]}</span></div>{sw}</header>
+  {tg(l)}
   <nav class="toc" aria-label="{w["inn"]}"><b>{w["inn"]}</b><ol>{tl}</ol></nav>
   {lg}
   <div class="flt" role="group" aria-label="{w["show"]}"><button value="all" aria-pressed="true">{w["all"]}</button><button value="a" aria-pressed="false">{w["a"]} <i>{na}</i></button><button value="l" aria-pressed="false">{w["l"]} <i>{nl}</i></button></div>
   <article>{b}</article>
+  {tg(l)}
   <section class="cta"><h2>{w["nextt"]}</h2><div>{cta}</div></section>
   <p class="lg foot">{w["upd"]}: {"18 दिसंबर 2026" if l=="hi" else UPD}. {w["err"]} <a href="https://t.me/trickyssc" target="_blank" rel="noopener">t.me/trickyssc</a></p>
 </div>
@@ -159,8 +165,8 @@ def keepold(p):
     t=TPL[p]; i=t.index('<h2',t.index('np-wrap">')); s=[x for x in re.split(r'(?=<h2 )',t[i:t.index('<div id="np-seo-content">')])]
     pick=lambda k:next(x for x in s if k in x[:260])
     return pick('exam pattern')
-FAQ={'si':[('Are these notes free?','Yes. All chapter notes are free to read. Only the mock tests are paid.'),('Are the questions really from UP Police SI papers?','Yes. Every coloured tag names the paper and shift that asked the fact. We used 23 papers of 2021 and 4 papers of March 2026.'),('Are the notes in Hindi?','Law chapters are in Hindi and English. Hindi subject chapters are in Hindi.'),('Do the law notes have the new laws?','Yes. Punishments, seats and section numbers are updated to December 2026, and the old one is shown where old books still print it.')],
-'con':[('Are these notes free?','Yes. All chapter notes are free to read. Only the mock tests are paid.'),('Are the questions really from UP Police papers?','Yes. Every coloured tag names the paper and shift that asked the fact, starting with the six Constable papers of June 2026.'),('Are the notes in Hindi?','Yes, all Constable notes are in Hindi.'),('Why are SI questions included?','The board asks many of the same facts in both exams. Constable questions come first, then the SI ones.')]}
+FAQ={'si':[('Are these notes free?','Yes. All chapter notes are free to read. Only the mock tests are paid.'),('Are the questions really from UP Police SI papers?','Yes. Every coloured tag names the paper and shift that asked the fact. We used 23 papers of 2021 and 4 papers of March 2026.'),('Where can I get the PDF?','On our Telegram channel, t.me/trickyssc. One chapter PDF is posted there every day from 19 December 2026, free.'),('Are the notes in Hindi?','Law chapters are in Hindi and English. Hindi subject chapters are in Hindi.'),('Do the law notes have the new laws?','Yes. Punishments, seats and section numbers are updated to December 2026, and the old one is shown where old books still print it.')],
+'con':[('Are these notes free?','Yes. All chapter notes are free to read. Only the mock tests are paid.'),('Are the questions really from UP Police papers?','Yes. Every coloured tag names the paper and shift that asked the fact, starting with the six Constable papers of June 2026.'),('Where can I get the PDF?','On our Telegram channel, t.me/trickyssc. One chapter PDF is posted there every day from 19 December 2026, free.'),('Are the notes in Hindi?','Yes, all Constable notes are in Hindi.'),('Why are SI questions included?','The board asks many of the same facts in both exams. Constable questions come first, then the SI ones.')]}
 for p in ('si','con'):
     e,eu,hu=EX[p]; mine=[n for n in N if n[0] in(p,'both')]; gs=list(dict.fromkeys(n[1] for n in mine)); live=sum(bool(n[6]) for n in mine)
     secs=''.join(f'<section><h2 id="{g.split()[-1].lower()}">{g} <span>{(lambda c:f"{c} chapter"+"s"*(c>1))(sum(n[1]==g for n in mine))}</span></h2><ul class="ch">{"".join(card(n,p) for n in mine if n[1]==g)}</ul></section>' for g in gs)
@@ -172,6 +178,7 @@ for p in ('si','con'):
     main=f'''<div class="np-wrap un hub">
   <div class="crumb"><a href="{S}index.html">Home</a> &rsaquo; <a href="{S}{eu}">{e}</a> &rsaquo; Notes</div>
   <header class="unh"><div><h1>{e} Notes</h1><p>{sub}</p></div><div class="big"><b>{len(mine)}</b><span>free chapters</span></div></header>
+  {tg('hub')}
   <p class="lg"><span><i class="tg a">14 Mar 26 S1</i> asked in SI 2026</span> <span><i class="tg b">13 Nov 21 S2</i> SI 2021</span> <span><i class="tg c">8 Jun 26 S1</i> Constable 2026</span> <span><i class="tg l">Likely</i> good chance next</span></p>
   {secs}
   <section><h2>Coming next</h2><ul class="nx">{soon}</ul></section>
