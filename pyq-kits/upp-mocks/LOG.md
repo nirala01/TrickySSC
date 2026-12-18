@@ -12,7 +12,7 @@
 - Dedup replaced: 60 L milk-water 7:3, cylinder 7 × 15, HCF 12 / product 2160, मितभाषी, sum of 20 odd numbers, series 9-19-39-79, three bells, work 20/30 days, and others.
 - All maths and reasoning answers re-solved by code; current affairs checked by web search or the site's own current-affairs pages.
 - Current affairs used: Swachh Survekshan 2025-26, IOA President, 20th Asian Games, H5N1 vaccine, Vindhyagiri / Project 17A, Ladakh organic UT, Youth Olympics Dakar, Nobel Peace 2026.
-- Testbook "UP Police Constable Mock Test Series 2026-27": 15 full tests, 150 Q / 300 marks / 120 min, same frame as ours. Full Test 1 was listed for 18 Dec but not open yet, Full Test 2 for 31 Dec. Questions cannot be seen without starting a test, so the level was set from the June 2026 papers only. Compare once Ashish has attempted one.
+- No Testbook comparison: the blueprint was changed the same day to build from the June 2026 papers only. (Their Full Test 1 was not open yet when looked at.)
 
 ## Missing on the site / app (needs Ashish's yes, outside this folder)
 1. Mock uploader for this exam (copy of batch-uploader-sm-mock.html): ids `up-police-constable_tier1_mockN_en/_hi`, 150 Q, +2 / 0, 120 min, 4 subjects mixed, Mock 1–2 free, module `up-police-constable-mocks`, reads `chapterId`.
