@@ -180,14 +180,69 @@ def cmd_write(a):
         if failed: sys.exit(1)
 
 
+# ── verify (read only) ───────────────────────────────────────────────────────
+# Same check as admin-imgbb-fix.html: the docx question text (manifest "qtext") must match
+# the question text in Firestore for every question that got a figure.
+import re, unicodedata
+STOP = set(("the of a an in is to and which that given select figure figures question questions following "
+            "from option options below above are be by for it its as at or this will can if with what on then there their").split())
+def toks(s):
+    s = re.sub(r"\[IMG\][\s\S]*?\[/IMG\]", " ", str(s or ""), flags=re.I)
+    s = re.sub(r"<[^>]*>", " ", s); s = re.sub(r"\[/?[A-Z]{1,6}\]", " ", s); s = re.sub(r"&[a-z]+;", " ", s, flags=re.I)
+    s = unicodedata.normalize("NFC", s.lower())
+    words, w = [], ""
+    for ch in s:
+        if unicodedata.category(ch)[0] in "LMN": w += ch
+        else:
+            if w: words.append(w)
+            w = ""
+    if w: words.append(w)
+    return {x for x in words if (len(x) > 1 or any(c.isdigit() for c in x)) and x not in STOP}
+def is_hindi(s):
+    s = str(s); return sum('\u0900' <= c <= '\u097f' for c in s) > sum(c.isascii() and c.isalpha() for c in s)
+def text_score(a, b):
+    A, B = toks(a), toks(b); m = min(len(A), len(B))
+    return None if not m else len(A & B) / m
+
+def cmd_verify(a):
+    for d in sorted((ROOT / "imgbb-fix").glob("*/manifest.json")):
+        b = d.parent
+        if a.only and b.name not in a.only: continue
+        items = json.loads(d.read_text())
+        qs = {}
+        for i in items:
+            if i.get("qtext"): qs.setdefault((i["doc"], i["qtext"]), i)
+        rows, bad, none = [], 0, 0
+        for (doc, qtext), i in qs.items():
+            r = requests.get(f"{FS}/questions/{doc}", headers=H(), timeout=60)
+            if r.status_code != 200:
+                rows.append({"doc": doc, "q": i["qNum"], "paper": i["paper"], "score": None, "note": f"read {r.status_code}"}); none += 1; continue
+            f = r.json().get("fields", {})
+            txt = (f.get("text") or f.get("question") or {}).get("stringValue", "")
+            if not txt or is_hindi(txt) != is_hindi(qtext):
+                rows.append({"doc": doc, "q": i["qNum"], "paper": i["paper"], "lang": i["lang"], "score": None}); continue
+            v = text_score(qtext, txt)
+            ok = v is not None and v >= 0.5
+            if not ok: bad += 1
+            rows.append({"doc": doc, "q": i["qNum"], "paper": i["paper"], "lang": i["lang"], "score": None if v is None else round(v, 2),
+                         "ok": ok, "firestore": txt[:160], "docx": qtext[:160]})
+        checked = [r for r in rows if r.get("score") is not None]
+        (b / "verify.json").write_text(json.dumps({"checked": len(checked), "mismatch": bad, "rows": rows}, indent=1, ensure_ascii=False))
+        summary(f"## Verify {b.name}\n- {len(checked)} questions compared (English copies), **{bad} with different text**, "
+                f"{len(rows) - len(checked)} Hindi copies not compared (docx is English)")
+        lowest = sorted(checked, key=lambda r: r["score"])[:8]
+        for r in lowest:
+            summary(f"  - {r['paper']} Q{r['q']} {r['lang']}: {int(r['score'] * 100)}% — FS: {r['firestore'][:90]!r} | DOCX: {r['docx'][:90]!r}")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["upload", "wait", "write"])
+    ap.add_argument("cmd", choices=["upload", "wait", "write", "verify"])
     ap.add_argument("--only", default="")
     ap.add_argument("--timeout", type=int, default=1200)
     a = ap.parse_args()
     a.only = {x.strip() for x in a.only.split(",") if x.strip()}
-    {"upload": cmd_upload, "wait": cmd_wait, "write": cmd_write}[a.cmd](a)
+    {"upload": cmd_upload, "wait": cmd_wait, "write": cmd_write, "verify": cmd_verify}[a.cmd](a)
 
 if __name__ == "__main__":
     main()

@@ -16,6 +16,11 @@ on:
       only:
         description: 'Only these batch folders (comma-separated); blank = every batch not done yet'
         default: ''
+      mode:
+        description: 'fix = upload + swap links; verify = only compare question texts (changes nothing)'
+        type: choice
+        options: [fix, verify]
+        default: fix
 
 permissions:
   contents: write
@@ -39,8 +44,13 @@ jobs:
         run: pip install --quiet google-auth requests
 
       - name: Upload the figures
+        if: github.event.inputs.mode != 'verify'
         id: up
         run: python scripts/fix_imgbb_docx.py upload --only "${{ github.event.inputs.only }}"
+
+      - name: Compare question texts (verify)
+        if: github.event.inputs.mode == 'verify'
+        run: python scripts/fix_imgbb_docx.py verify --only "${{ github.event.inputs.only }}"
 
       - name: Publish figs (only if Firebase Storage refused)
         if: steps.up.outputs.fallback == 'true'
@@ -53,6 +63,7 @@ jobs:
           python scripts/fix_imgbb_docx.py wait --only "${{ github.event.inputs.only }}"
 
       - name: Swap the links in Firestore
+        if: github.event.inputs.mode != 'verify'
         run: python scripts/fix_imgbb_docx.py write --only "${{ github.event.inputs.only }}"
 
       - name: Record the result
