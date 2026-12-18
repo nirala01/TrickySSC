@@ -18,6 +18,7 @@ on:
     branches: [main]
     paths:
       - 'flutter_app/**'
+      - '!flutter_app/notes/**' # notes read live from the website: no new app build needed
       - '.github/workflows/build-flutter.yml'
   workflow_dispatch:
     inputs:
