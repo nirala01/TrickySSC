@@ -1,0 +1,66 @@
+# Replaces imgbb figure links with the figures from the papers' own figures docx
+# (TSSC-IMGBB-DOCX-V1). A chat pushes a batch to imgbb-fix/<batch>/ (manifest.json +
+# img/); this uploads the pictures to Firebase Storage and swaps the links in Firestore.
+# A batch that already has result.json is not run again (use "only" to force one).
+#
+# Needs the secret FIREBASE_SERVICE_ACCOUNT.
+
+name: Replace imgbb figures from docx
+
+on:
+  push:
+    branches: [main]
+    paths: ['imgbb-fix/*/manifest.json']
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Only these batch folders (comma-separated); blank = every batch not done yet'
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fix-imgbb-docx
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install
+        run: pip install --quiet google-auth requests
+
+      - name: Upload the figures
+        id: up
+        run: python scripts/fix_imgbb_docx.py upload --only "${{ github.event.inputs.only }}"
+
+      - name: Publish figs (only if Firebase Storage refused)
+        if: steps.up.outputs.fallback == 'true'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A figs
+          git diff --cached --quiet || git commit -q -m "chore: imgbb-fix figures"
+          for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push -q && break; sleep 10; done
+          python scripts/fix_imgbb_docx.py wait --only "${{ github.event.inputs.only }}"
+
+      - name: Swap the links in Firestore
+        run: python scripts/fix_imgbb_docx.py write --only "${{ github.event.inputs.only }}"
+
+      - name: Record the result
+        if: always()
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A imgbb-fix
+          git diff --cached --quiet && exit 0
+          git commit -q -m "chore: imgbb-fix result"
+          for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push -q && exit 0; sleep 10; done
