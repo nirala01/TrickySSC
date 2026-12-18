@@ -35,6 +35,9 @@ Future<Map<String, dynamic>?> _json(String path) async {
   }
 }
 
+/// A JSON file of trickyssc.com (null when it cannot be read).
+Future<Map<String, dynamic>?> siteJson(String path) => _json(path);
+
 class CardScreen extends StatefulWidget {
   final Exam exam;
   final CardDef card;
@@ -317,7 +320,9 @@ Map<String, String>? _noteStyles(dynamic e) {
 class CardNotesScreen extends StatefulWidget {
   final Exam exam;
   final String title, path;
-  const CardNotesScreen({super.key, required this.exam, required this.title, required this.path});
+  /// TSSC-STUDYNOTES-V1: the same notes in English. With it a हिंदी / English switch stands at the top (Hindi first).
+  final String titleEn, pathEn;
+  const CardNotesScreen({super.key, required this.exam, required this.title, required this.path, this.titleEn = '', this.pathEn = ''});
 
   @override
   State<CardNotesScreen> createState() => _CardNotesScreenState();
@@ -326,6 +331,7 @@ class CardNotesScreen extends StatefulWidget {
 class _CardNotesScreenState extends State<CardNotesScreen> {
   List<(String, String)>? _parts; // title, html
   bool _failed = false;
+  int _lang = 0; // 0 = path, 1 = pathEn
 
   @override
   void initState() {
@@ -334,9 +340,13 @@ class _CardNotesScreenState extends State<CardNotesScreen> {
   }
 
   Future<void> _load() async {
-    setState(() => _failed = false);
-    final j = await _json(widget.path);
-    if (!mounted) return;
+    setState(() {
+      _failed = false;
+      _parts = null;
+    });
+    final lang = _lang;
+    final j = await _json(lang == 1 ? widget.pathEn : widget.path);
+    if (!mounted || lang != _lang) return;
     if (j == null) {
       setState(() => _failed = true);
       return;
@@ -354,8 +364,30 @@ class _CardNotesScreenState extends State<CardNotesScreen> {
       exam,
       Scaffold(
         backgroundColor: bgc(const Color(0xFFEEF2FF)),
-        appBar: softAppBar(widget.title),
-        body: _failed
+        appBar: softAppBar(_lang == 1 && widget.titleEn.isNotEmpty ? widget.titleEn : widget.title),
+        body: widget.pathEn.isEmpty
+            ? _content(context, exam, parts)
+            : Column(children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 2),
+                  child: SoftTabs(
+                    items: const [('हिंदी', Icons.translate_rounded), ('English', Icons.translate_rounded)],
+                    index: _lang,
+                    accent: exam.c1,
+                    onTap: (i) {
+                      if (i == _lang) return;
+                      _lang = i;
+                      _load();
+                    },
+                  ),
+                ),
+                Expanded(child: _content(context, exam, parts)),
+              ]),
+      ),
+    );
+  }
+
+  Widget _content(BuildContext context, Exam exam, List<(String, String)>? parts) => _failed
             ? Center(
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                   const Text('Could not load these notes. Check your internet.'),
@@ -383,8 +415,5 @@ class _CardNotesScreenState extends State<CardNotesScreen> {
                           HtmlWidget(darkHtml(p.$2), textStyle: TextStyle(fontSize: 15, height: 1.45, color: fgc(const Color(0xFF1E293B))), customStylesBuilder: _noteStyles),
                         ]),
                       ),
-                  ]),
-      ),
-    );
-  }
+                  ]);
 }

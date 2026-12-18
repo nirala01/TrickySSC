@@ -137,7 +137,8 @@ class PyqTab extends StatefulWidget {
   final Map<String, Map<String, dynamic>> last;
   final bool paid;
   final VoidCallback onReturn; // refresh DONE / Resume after a test
-  const PyqTab({super.key, required this.user, required this.exam, required this.attempted, required this.resume, this.last = const {}, required this.paid, required this.onReturn});
+  final bool sections; // TSSC-STUDYNOTES-V1: start on the first section (Home card "Section-wise PYQs")
+  const PyqTab({super.key, this.sections = false, required this.user, required this.exam, required this.attempted, required this.resume, this.last = const {}, required this.paid, required this.onReturn});
 
   @override
   State<PyqTab> createState() => _PyqTabState();
@@ -156,6 +157,7 @@ class _PyqTabState extends State<PyqTab> {
   @override
   void initState() {
     super.initState();
+    if (widget.sections && _subjects.isNotEmpty) _subject = _subjects.first.$1;
     _load();
     _loadSub();
     _loadSubPaused();

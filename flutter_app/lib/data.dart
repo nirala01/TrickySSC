@@ -365,13 +365,15 @@ class CardDef {
   final PaperDef? list;
   /// TSSC-TOPQ-V1 (app 2.0.217+): one of the app's own screens to open — "topq" = Top Questions.
   /// An older app does not know it and opens [url] instead, so such a card also gives a url.
+  /// TSSC-STUDYNOTES-V1 (app builds from 18 Dec 2026): "notes" = Study Notes, every subject and chapter; needs a
+  /// "list" with "read" (an older app shows that list). "pyqsec" = the PYQs tab with its first section picked.
   final String open;
   /// TSSC-UPP-APP-V1: "mocks" (catalog "place") = the card sits under "Mock tests" (a paid part of the course),
   /// otherwise under "Free practice". A tag with "SOON" in it shows the card as coming soon.
   final String place;
   bool get soon => tag.toUpperCase().contains('SOON');
   const CardDef(this.key, this.title, this.sub, this.icon, this.tag, this.url, this.c1, this.c2, this.details, this.list, [this.open = '', this.place = '']);
-  static const knownScreens = {'topq'};
+  static const knownScreens = {'topq', 'notes', 'pyqsec'};
   static CardDef? fromJson(Map j) {
     final title = '${j['title'] ?? ''}'.trim();
     final list = j['list'] is Map ? PaperDef.fromJson(j['list'] as Map, card: true) : null;

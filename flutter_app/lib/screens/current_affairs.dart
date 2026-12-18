@@ -189,6 +189,7 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
   // TSSC-BOOSTER-V1: railway courses read ca-topics/rrb-booster.json, SSC courses ssc-booster.json; no file = no card
   Future<void> _loadBooster() async {
     final rail = widget.exam.group == 'rrb' || widget.exam.id.startsWith('rrb-');
+    if (!rail && !widget.exam.id.startsWith('ssc-')) return; // neither an SSC nor a railway course (UP Police): no Rank Booster
     final b = CaBooster.from(await _topicJson(rail ? 'rrb-booster' : 'ssc-booster'), rail);
     if (mounted) setState(() => _booster = b);
   }

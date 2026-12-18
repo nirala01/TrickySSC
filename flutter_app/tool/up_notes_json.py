@@ -99,3 +99,31 @@ for d,ls in SETS.items():
         json.dump(js,open(f'{OUT}/{d}/{n}.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
         print(d,n,it['title'],it['sub'],len(js['parts']),'|'.join(p['title'][:14] for p in js['parts'][-2:]),os.path.getsize(f'{OUT}/{d}/{n}.json')//1024,'KB',list(miss.items())[:9])
     json.dump({'items':items},open(f'{OUT}/{d}/index.json','w',encoding='utf8'),ensure_ascii=False,indent=0)
+# Study Notes screen (catalog "open": "notes"): every subject and chapter. n = number of the chapter's practice test; once given it
+# never changes (kept from flutter_app/notes/<exam>/subjects.json, third argument = that folder)
+OLD=sys.argv[3] if len(sys.argv)>3 else ''
+BASE={'Constitution':0,'BNS and BNSS':20,'Human Rights, Police and PIL':40,'Special Acts':100,'General Hindi':200,'General Knowledge':500,'UP GK':600,'Numerical Ability':700,'Reasoning':800}
+for p,d,app in (('si','up-si-notes','up-si'),('con','up-constable-notes','up-constable')):
+    src=json.load(open(f'{P}/subjects-src.json',encoding='utf8'))[p]; num={page:n for n,page in SETS[d]}
+    old={}; of=f'{OLD}/{app}/subjects.json'
+    if OLD and os.path.exists(of): old={(s['en'],c['en']):c['n'] for s in json.load(open(of,encoding='utf8'))['subjects'] for c in s['items']}
+    used=set(old.values()); out=[]
+    for s in src:
+        items=[]
+        for c in s['items']:
+            f=c['f']; hi=num.get(f+'-hi') or (num.get(f) if f else None); n=old.get((s['en'],c['en']))
+            law=bool(f) and f+'-hi' in num; hin=bool(f) and not law and f in num
+            hiN=num[f+'-hi'] if law else next(k for k,v in SETS[d] if v==f) if hin else 0; enN=num[f] if law else 0
+            if n is None:
+                n=hiN or BASE[s['en']]+1
+                while n in used: n+=1
+            used.add(n); it={'n':n,'en':c['en'],'hi':c['hi']}
+            if hiN: it['hiN']=hiN
+            if enN: it['enN']=enN
+            if c['q']: it['sub']=f"{c['q']} asked questions"
+            if f and not hiN: it['url']=f'https://trickyssc.com/{f}.html'
+            items.append(it)
+        out.append({'en':s['en'],'hi':s['hi'],'items':items})
+    ns=[c['n'] for s in out for c in s['items']]; assert len(ns)==len(set(ns))
+    json.dump({'subjects':out},open(f'{OUT}/{d}/subjects.json','w',encoding='utf8'),ensure_ascii=False,indent=0)
+    print(app,len(ns),'chapters',sum(1 for s in out for c in s['items'] if c.get('hiN') or c.get('url')),'ready',[ (s['en'],s['items'][0]['n'],s['items'][-1]['n']) for s in out])

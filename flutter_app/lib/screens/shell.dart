@@ -22,6 +22,7 @@ import 'chapters.dart';
 import 'plans.dart';
 import 'subject_mocks.dart';
 import 'cards.dart';
+import 'study_notes.dart';
 import 'current_affairs.dart';
 import 'report_issue.dart';
 import 'about.dart';
@@ -51,6 +52,9 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   int _tab = 0;
+  bool _pyqSec = false;
+  int _pyqOpen = 0; // raised at each tap, so the first section is picked again
+  // _pyqSec: PYQs tab opened from the Home card "Section-wise PYQs"
   int _seenTab = 0; // the tab the last build showed: a change to 3 is one Dashboard open
 
   /// Dashboard tab opened: the same stamp as the website's dashboard.html (TSSC-DASHVISIT-V1),
@@ -425,6 +429,33 @@ class _AppShellState extends State<AppShell> {
       ));
       return;
     }
+    if (c.open == 'pyqsec') {
+      setState(() {
+        _pyqSec = true;
+        _pyqOpen++;
+        _tab = 4;
+      });
+      return;
+    }
+    if (c.open == 'notes' && list != null && list.read.isNotEmpty) {
+      // TSSC-STUDYNOTES-V1: every subject, then its chapters with notes and practice questions
+      final tier = exam.tierOfTag(list.tag);
+      Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => StudyNotesScreen(
+          exam: exam,
+          title: c.title,
+          list: list,
+          tier: tier,
+          rev: _rev,
+          tests: () => {for (final m in _mocks == null ? const <MockItem>[] : _cardMocks.where((m) => m.tier == tier)) m.n: m},
+          attempted: () => _attempted,
+          resuming: _resuming,
+          onStart: _mockTap,
+          onRetake: _startMock,
+        ),
+      ));
+      return;
+    }
     if (list == null) {
       openWebInApp(c.url); // TSSC-OPEN-V2: inside the app, not in the phone's browser
       return;
@@ -671,7 +702,10 @@ class _AppShellState extends State<AppShell> {
             resuming: _resuming,
             onMocks: () => setState(() => _tab = 2),
             onDashboard: () => setState(() => _tab = 3),
-            onPyq: () => setState(() => _tab = 4),
+            onPyq: () => setState(() {
+              _pyqSec = false;
+              _tab = 4;
+            }),
             onSubjects: () => Navigator.of(context).push(MaterialPageRoute(
               builder: (_) => SubjectMocksScreen(
                 user: widget.user,
@@ -742,6 +776,8 @@ class _AppShellState extends State<AppShell> {
           ),
           DashboardTab(user: widget.user, exam: exam, version: _version, onMocks: () => setState(() => _tab = 2)),
           PyqTab(
+            key: ValueKey('pyq-${exam.id}-$_pyqSec-$_pyqOpen'),
+            sections: _pyqSec,
             user: widget.user,
             exam: exam,
             attempted: _attempted,
@@ -1022,6 +1058,12 @@ class _HomeTab extends StatelessWidget {
           pill: c.soon ? 'Coming soon' : premPill, premium: !c.soon, onOpen: () => onCard(c),
         ),
     ];
+    final caCard = _CourseCard(
+        title: 'Current Affairs', line: 'Daily · topic-wise', ribbon: 'Free',
+        glyph: Icons.newspaper_rounded, tint: const Color(0xFFEAF3DE), ink: const Color(0xFF27500A), mid: const Color(0xFF3B6D11),
+        lines: const ['Read a topic, then attempt a short test on it'],
+        details: dCa, pill: 'Free for everyone', onOpen: onCa,
+      );
     final freeCards = <Widget>[
       if (exam.shows('pyq'))
         _CourseCard(
@@ -1044,13 +1086,7 @@ class _HomeTab extends StatelessWidget {
           lines: const ['See what the exam asks from each topic, and how often'],
           details: dChapPyq, pill: 'Free for everyone', onOpen: onChapterPyq,
         ),
-      if (exam.shows('ca'))
-        _CourseCard(
-          title: 'Current Affairs', line: 'Daily · topic-wise', ribbon: 'Free',
-          glyph: Icons.newspaper_rounded, tint: const Color(0xFFEAF3DE), ink: const Color(0xFF27500A), mid: const Color(0xFF3B6D11),
-          lines: const ['Read a topic, then attempt a short test on it'],
-          details: dCa, pill: 'Free for everyone', onOpen: onCa,
-        ),
+      if (exam.shows('ca') && !exam.pyqSec) caCard,
       // TSSC-CARDS-V1: extra cards from catalog.json (TSSC-UPP-APP-V1: "place": "mocks" ones sit under Mock tests)
       for (final c in exam.cards.where((c) => c.place != 'mocks'))
         _CourseCard(
@@ -1059,6 +1095,8 @@ class _HomeTab extends StatelessWidget {
           lines: c.details.take(2).toList(), details: c.details.isEmpty ? null : c.details,
           pill: c.soon ? 'Coming soon' : (c.tag.toUpperCase() == 'PREMIUM' ? premPill : (c.tag.isEmpty ? '' : 'Free for everyone')), premium: c.tag.toUpperCase() == 'PREMIUM', onOpen: () => onCard(c),
         ),
+      // UP Police: after Study Notes
+      if (exam.shows('ca') && exam.pyqSec) caCard,
     ];
     final aic = exam.id == 'ssc-cgl' && aicCgl.on ? aicCgl : (exam.id == 'ssc-chsl' && aicChsl.on ? aicChsl : null);
     Widget head(String t) => Padding(
