@@ -127,7 +127,6 @@ $('scan').onclick=async()=>{
 };
 
 $('write').onclick=async()=>{
-  if(!confirm('Re-mark '+FIX.length+' attempts without negative marking?')) return;
   $('write').disabled=true; $('scan').disabled=true;
   const log=$('log'); log.textContent='';
   const say=s=>{ log.textContent+=s+'\n'; };
