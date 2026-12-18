@@ -636,6 +636,25 @@ async function adminTrack(sa, pid, b) {
   return json({ ok: true, rows });
 }
 
+// TSSC-SMSBAL-V1 (2026-12-18): POST /admin-sms { idToken } -> the Fast2SMS wallet balance for candidates.html (admins only).
+// Needs the Worker secret FAST2SMS_KEY (the same API key the trickyssc-otp Worker uses). It only reads the balance.
+async function adminSms(env, pid, b) {
+  const c = await verifyIdClaims(b.idToken, pid);
+  if (!c || !c.email_verified || !isAdminEmail(String(c.email || '').toLowerCase())) return json({ ok: false, error: 'admins only' }, 403);
+  const key = String(env.FAST2SMS_KEY || '').trim();
+  if (!key) return json({ ok: false, error: 'no-key' }, 500);
+  try {
+    const r = await fetch('https://www.fast2sms.com/dev/wallet', { method: 'POST', headers: { authorization: key }, signal: AbortSignal.timeout(15000) });
+    const d = await r.json().catch(() => ({}));
+    const raw = String(d.wallet ?? '').replace(/,/g, '').trim();
+    const balance = Number(raw);
+    if (!r.ok || d.return !== true || !raw || !Number.isFinite(balance)) return json({ ok: false, error: 'Fast2SMS error ' + (d.status_code || r.status) }, 502);
+    return json({ ok: true, balance });
+  } catch (e) {
+    return json({ ok: false, error: 'Fast2SMS did not answer' }, 502);
+  }
+}
+
 // ---- POST /rtdn : Google Play's own notifications (Play Console -> Monetisation setup -> Real-time developer
 // notifications -> a Pub/Sub topic whose push subscription points at this URL). (2026-12-03)
 //   * payment confirmed (e.g. a slow UPI payment, the app closed): the pass opens without the app.
@@ -767,7 +786,7 @@ export default {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     if (req.method === 'GET') return json({ ok: true, service: 'trickyssc-play' });
-    if (req.method !== 'POST' || !['/verify', '/quote', '/upgrade-free', '/rtdn', '/track', '/admin-track', '/keep', '/restore'].includes(url.pathname)) return json({ ok: false, error: 'not-found' }, 404);
+    if (req.method !== 'POST' || !['/verify', '/quote', '/upgrade-free', '/rtdn', '/track', '/admin-track', '/admin-sms', '/keep', '/restore'].includes(url.pathname)) return json({ ok: false, error: 'not-found' }, 404);
     try {
       if (!env.GOOGLE_SA_JSON) return json({ ok: false, error: 'not-configured' }, 500);
       const sa = JSON.parse(env.GOOGLE_SA_JSON);
@@ -777,6 +796,7 @@ export default {
       if (url.pathname === '/restore') return keepRestore(sa, b);             // TSSC-STAYIN-V3
       if (url.pathname === '/track') return trackFromApp(sa, pid, b);         // TSSC-PAYTRACK-V1
       if (url.pathname === '/admin-track') return adminTrack(sa, pid, b);     // TSSC-PAYTRACK-V1
+      if (url.pathname === '/admin-sms') return adminSms(env, pid, b);        // TSSC-SMSBAL-V1
       await loadCatalog();
       if (url.pathname !== '/verify' && url.pathname !== '/rtdn') {
         const who = await verifyIdToken(b.idToken, pid);

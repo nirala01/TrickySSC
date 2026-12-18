@@ -333,6 +333,12 @@ body{font-family:'Noto Sans',sans-serif;background:var(--bg);color:var(--text);m
       <div class="stat-label">Avg Score (All)</div>
       <div class="stat-val blue" id="overallAvg">—</div>
     </div>
+    <!-- TSSC-SMSBAL-V1 (2026-12-18): Fast2SMS wallet (login OTPs), read through the trickyssc-play Worker; red below ₹500 -->
+    <div class="stat-card" id="smsBalCard">
+      <div class="stat-label">💬 Fast2SMS Balance</div>
+      <div class="stat-val" id="smsBal">—</div>
+      <div class="stat-sub" id="smsBalSub">—</div>
+    </div>
     <div class="stat-card clickable" tabindex="0" onclick="showDrill('active')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDrill('active');}">
       <div class="stat-label">Active Today</div>
       <div class="stat-val" id="activeToday">—</div>
@@ -959,7 +965,25 @@ function renderLoadGate(msg){
 // Totals come from server-side count aggregations (billed 1 read per 1000 docs)
 // and every "today" number comes from a date-filtered query, so opening the
 // panel reads today's rows instead of the whole database.
+// TSSC-SMSBAL-V1: Fast2SMS wallet card. The API key stays in the Worker; only the balance comes back.
+const SMS_LOW = 500;
+async function loadSmsBalance(){
+  const card = document.getElementById('smsBalCard'), val = document.getElementById('smsBal'), sub = document.getElementById('smsBalSub');
+  const show = (v, note, cls, warn) => { val.textContent = v; val.className = 'stat-val' + (cls ? ' ' + cls : ''); val.style.color = warn ? 'var(--red)' : ''; card.style.borderColor = warn ? 'var(--red)' : ''; sub.textContent = note; };
+  const user = auth.currentUser;
+  if(!user) return;
+  sub.textContent = 'Checking…';
+  try {
+    const res = await fetch('https://trickyssc-play.nirala01.workers.dev/admin-sms', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ idToken: await user.getIdToken() }) });
+    const d = await res.json().catch(() => ({}));
+    if(!res.ok || !d.ok) throw new Error(d.error === 'no-key' ? 'FAST2SMS_KEY not set in Cloudflare' : (d.error || 'HTTP ' + res.status));
+    const low = d.balance < SMS_LOW;
+    show('₹' + d.balance.toLocaleString('en-IN', { maximumFractionDigits: 2 }), low ? '⚠ Low — recharge, or login OTPs will stop' : 'login OTP wallet', low ? '' : 'green', low);
+  } catch(e) { show('—', '⚠ Could not load: ' + (e.message || e), '', false); }
+}
+
 window.loadStats = async () => {
+  loadSmsBalance();
   const stamp = document.getElementById('lastRefresh');
   stamp.textContent = 'Loading stats…';
 
