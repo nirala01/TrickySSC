@@ -115,6 +115,8 @@ TG={'hi':('इस अध्याय की PDF चाहिए?','UP पुल�
 'en':('Want this chapter as a PDF?','UP Police notes PDFs are free on our Telegram channel: one chapter a day from 19 December 2026.','Join Telegram'),
 'hub':('Want these notes as PDFs?','Join our Telegram channel for the free PDFs: one chapter a day from 19 December 2026. <span lang="hi">रोज़ एक अध्याय की PDF, मुफ़्त।</span>','Join Telegram')}
 def tg(k): a,b,c=TG[k]; return f'<aside class="tgb"><div><b>{a}</b><p>{b}</p></div><a href="https://t.me/trickyssc" target="_blank" rel="noopener">{c}</a></aside>'
+TOP={'hi':('नोट्स की PDF चाहिए?','Telegram से जुड़ें, रोज़ एक अध्याय मुफ़्त (19 दिसंबर से)','Telegram से जुड़ें'),'en':('Want the notes PDF?','Join Telegram: one free chapter a day (from 19 December)','Join Telegram')}
+def tgtop(l): a,b,c=TOP[l]; return f'<aside class="tgt"><div><b>{a}</b><p>{b}</p></div><a href="https://t.me/trickyssc" target="_blank" rel="noopener">{c}</a></aside>'
 COUNT={}
 for ex,grp,en,hi,dsc,src,file in LIVE:
     got,refs=sheets(src); n=len(refs); COUNT[file]=(n,list(got))
@@ -138,9 +140,9 @@ for ex,grp,en,hi,dsc,src,file in LIVE:
         tl=''.join(f'<li><a href="#{"practice" if x is None else "p%d"%(i+1)}">{("अभ्यास प्रश्न" if l=="hi" else "Practice questions") if x is None else re.sub(r"^(?:(?:Part |भाग )?[A-Z][:.]|\d+[.]) ?","",x)}</a></li>' for i,x in enumerate(tocn))
         cta=''.join(f'<a href="{S}{u}"><b>{hh if l=="hi" else ee}</b><span>{dh if l=="hi" else de}</span></a>' for ee,hh,u,de,dh in CTA[ex])
         main=f'''<div class="np-wrap un" data-f="all" lang="{l}">
+  {tgtop(l)}
   <div class="crumb"><a href="{S}index.html">{w["home"]}</a> &rsaquo; {cr} &rsaquo; {name}</div>
   <header class="unh"><div><h1>{h1}</h1><p>{pat(ex,l,any(x.startswith('C ') for x in refs))}</p></div><div class="big"><b>{n}</b><span>{w["asked"]}</span></div>{sw}</header>
-  {tg(l)}
   <nav class="toc" aria-label="{w["inn"]}"><b>{w["inn"]}</b><ol>{tl}</ol></nav>
   {lg}
   <div class="flt" role="group" aria-label="{w["show"]}"><button value="all" aria-pressed="true">{w["all"]}</button><button value="a" aria-pressed="false">{w["a"]} <i>{na}</i></button><button value="l" aria-pressed="false">{w["l"]} <i>{nl}</i></button></div>
@@ -176,9 +178,9 @@ for p in ('si','con'):
     title=f'{e} Notes in Hindi, Free | Chapter-Wise with Asked Questions'; desc=(f'Free UP Police SI notes in Hindi and English: Constitution, Special Acts and General Hindi, chapter by chapter, with the paper date of every asked question.' if p=='si' else 'Free UP Police Constable notes in Hindi: Constitution one-liners and General Hindi, chapter by chapter, with the paper date of every asked question.')
     kw=f'{e} notes, {e} notes in Hindi, {e} notes free, '+('UP SI constitution notes, UP SI mool vidhi notes' if p=='si' else 'UP Police Constable GK notes, UP Police Hindi notes')
     main=f'''<div class="np-wrap un hub">
+  {tgtop('en')}
   <div class="crumb"><a href="{S}index.html">Home</a> &rsaquo; <a href="{S}{eu}">{e}</a> &rsaquo; Notes</div>
   <header class="unh"><div><h1>{e} Notes</h1><p>{sub}</p></div><div class="big"><b>{len(mine)}</b><span>free chapters</span></div></header>
-  {tg('hub')}
   <p class="lg"><span><i class="tg a">14 Mar 26 S1</i> asked in SI 2026</span> <span><i class="tg b">13 Nov 21 S2</i> SI 2021</span> <span><i class="tg c">8 Jun 26 S1</i> Constable 2026</span> <span><i class="tg l">Likely</i> good chance next</span></p>
   {secs}
   <section><h2>Coming next</h2><ul class="nx">{soon}</ul></section>

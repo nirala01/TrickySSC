@@ -8,7 +8,8 @@ LAW=['making-of-constitution','union-states-citizenship','fundamental-rights','d
 ACT=['it-act-cyber-crime','environment-wildlife-acts','income-tax','land-acquisition-revenue']
 HIN=['varnamala-sangya-avyay','sandhi-samas-upsarg-pratyay','ling-vachan-karak','vilom-shabd','paryayvachi-anekarthi','ek-shabd-tatsam-tadbhav','muhavare-lokoktiyan','ras-chhand-alankar','vartani-vakya-shuddhi','hindi-sahitya-adikal-ritikal','hindi-sahitya-adhunik-kavya','hindi-sahitya-gadya','hindi-sahitya-puraskar','hindi-boliyan-rajbhasha']
 hin=[(201+i,f'up-police-{x}-notes') for i,x in enumerate(HIN)]
-SETS={'up-si-notes':[(1+i,f'up-police-si-{x}-notes-hi') for i,x in enumerate(LAW)]+[(101+i,f'up-police-si-{x}-notes-hi') for i,x in enumerate(ACT)]+hin+[(301+i,f'up-police-si-{x}-notes') for i,x in enumerate(LAW+ACT)],
+EN_HIN=['Varnamala, Sangya to Avyay','Sandhi, Samas, Upsarg, Pratyay','Ling, Vachan, Karak, Vachya','Vilom and Samshrut Bhinnarthak','Paryayvachi and Anekarthi','Ek Shabd, Tatsam, Tadbhav','Muhavare and Lokoktiyan','Ras, Chhand, Alankar','Vartani and Vakya Shuddhi','Sahitya 1: Adikal to Ritikal','Sahitya 2: Modern Poetry','Sahitya 3: Prose','Sahitya 4: Awards','Sahitya 5: Bhasha and Rajbhasha']
+SETS={'up-si-notes':[(1+i,f'up-police-si-{x}-notes-hi') for i,x in enumerate(LAW)]+[(101+i,f'up-police-si-{x}-notes-hi') for i,x in enumerate(ACT)]+hin+[(301+i,f'up-police-si-{x}-notes') for i,x in enumerate(LAW+ACT)]+[(401+i,f'up-police-{x}-notes') for i,x in enumerate(HIN)],
 'up-constable-notes':[(1,'up-police-constable-constitution-notes')]+hin}
 TC={'a':'#C2500F','b':'#475569','c':'#15803D','l':'#6D28D9'}; BAR={'a':'#FF6B00','b':'#94A3B8','c':'#22C55E','l':'#8B6FD0','':'#CBD5E1'}
 BOX={'key':('#FFF1E6','#B4470B'),'trick':('#E8F1FC','#1F4E9E'),'trap':('#FDECEC','#A3211A'),'ex':('#EAF7EE','#1F6B3F')}
@@ -86,6 +87,10 @@ for d,ls in SETS.items():
     os.makedirs(f'{OUT}/{d}',exist_ok=True); items=[]
     for n,page in ls:
         it,js,s=chapter(page); it['n']=n; items.append(it)
+        if d=='up-si-notes':  # two tabs, Hindi and English: the group is written under each chapter
+            if n<300: it['sub']=('संविधान' if n<100 else 'विशेष अधिनियम' if n<200 else 'सामान्य हिंदी')+' · '+it['sub']
+            elif n<400: it['sub']=('Constitution' if n<313 else 'Special Acts')+' · '+it['sub']
+            else: it['title']=EN_HIN[n-401]; it['sub']='General Hindi (in Hindi) · '+re.search(r'\d+',it['sub'])[0]+' asked questions'
         # nothing may be lost: every word of the web page is in the app copy
         W0=BeautifulSoup(open(f'{P}/{page}.html',encoding='utf8').read(),'html.parser').article
         for x in W0.select('thead,h2,.pq summary b')+[y for y in W0.select('p.lg') if 'टैप' in txt(y) or 'Tap a' in txt(y)]: x.extract()
