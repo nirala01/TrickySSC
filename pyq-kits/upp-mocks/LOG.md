@@ -9,14 +9,17 @@
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
 - Mock 1: GK 38, Hindi 37, maths 33, reasoning 42; 22 figure images (7 questions: 99, 104, 116, 120, 124, 136, 148); answers A39 B37 C37 D37.
-- Dedup replaced: 60 L milk-water 7:3, cylinder 7 × 15, HCF 12 / product 2160, मितभाषी, sum of 20 odd numbers, series 9-19-39-79, three bells, work 20/30 days, and others.
+- Dedup: repeats found while writing were replaced; final check 0 repeats.
 - All maths and reasoning answers re-solved by code; current affairs checked by web search or the site's own current-affairs pages.
-- Current affairs used: Swachh Survekshan 2025-26, IOA President, 20th Asian Games, H5N1 vaccine, Vindhyagiri / Project 17A, Ladakh organic UT, Youth Olympics Dakar, Nobel Peace 2026.
+- Current affairs used are in the private store with the questions.
 - No Testbook comparison: the blueprint was changed the same day to build from the June 2026 papers only. (Their Full Test 1 was not open yet when looked at.)
 
-## Missing on the site / app (needs Ashish's yes, outside this folder)
-1. Mock uploader for this exam (copy of batch-uploader-sm-mock.html): ids `up-police-constable_tier1_mockN_en/_hi`, 150 Q, +2 / 0, 120 min, 4 subjects mixed, Mock 1–2 free, module `up-police-constable-mocks`, reads `chapterId`.
-2. test-upp.html with `?mockId=` finds the mock card but then asks for questions by exam + year, not by mockId → "No Questions Found". It also has no pass check, so a paid mock would open for everyone.
-3. up-police-constable-mock-test.html is still the "Coming soon" page: no mock cards, buy button or EN/HI chooser; it also says 50 sectional mocks (now 200).
-4. update-mock-live.yml does not know this page, so cards would not turn live by themselves.
-5. App: the catalog entry is there and lists mocks from Firebase by itself once the cards are published. Its text still says 50 sectional mocks, and the timing note says Numerical 38 · Reasoning 37 (the mocks have 32–35 and 40–43).
+## 2026-12-18 – uploader, test page, list page, app text (Ashish said yes to all five)
+1. `batch-uploader-upp-mock.html` made: 150 Q, +2 / 0, 120 min, Mock 1–2 free, module `up-police-constable-mocks`, reads `chapterId`.
+2. `test-upp.html?mockId=` opens a mock by its id and checks the pass from Mock 3 on.
+3. `up-police-constable-mock-test.html` is the real list of 50 mocks; a card opens by itself once its mock is uploaded.
+4. `update-mock-live.yml` / `update_mock_live.py` keep that page in step.
+5. App catalog text corrected (200 sectional mocks, Numerical 32–35, Reasoning 40–43).
+
+## 2026-12-18 – mock questions are no longer pushed
+Ashish: mock source files must not go into the public repo. They moved to the private page "UPP mock store" (kit/README.md). Mock 1's files were removed from the repo; they remain in old commits.

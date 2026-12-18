@@ -112,7 +112,8 @@ def lists(t):
 
 def load():
     B = [json.loads(x) for x in gzip.open(BANK, 'rt', encoding='utf-8')]
-    if os.path.exists(MOCKS): B += [json.loads(x) for x in open(MOCKS, encoding='utf-8') if x.strip()]
+    if not os.path.exists(MOCKS): sys.exit('STOP: kit/index/mocks.jsonl is missing, so the earlier mocks would not be checked. Save it from the private page "UPP mock store" first (kit/README.md).')
+    B += [json.loads(x) for x in open(MOCKS, encoding='utf-8') if x.strip()]
     return B
 
 class Index:

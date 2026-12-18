@@ -3,6 +3,16 @@
 Rules: `../BLUEPRINT.md`. What is done: `../LOG.md` (read it first, update it last).
 Run everything from `pyq-kits/upp-mocks/`. Needs: pillow, matplotlib, numpy, scipy, python-docx (and pdftotext only for `dedup.py index`).
 
+## Where the questions live
+
+**Never commit a mock's questions, answers, solutions, figures or CSVs: this repo is public** (Ashish, 18 Dec 2026). `mocks/`, `store/`, `kit/index/mocks.jsonl`, CSVs and docx files are in `.gitignore`.
+They are kept in a private Claude page owned by Ashish, **"UPP mock store"** (its link is in the next-mock prompt; otherwise look for that title among his artifacts):
+
+- `mocks.jsonl` – all finished mocks, for the dedup. Save it to `kit/index/mocks.jsonl` **before** step 2; `dedup.py` stops without it.
+- `mNN.json` – the sources of mock NN. `python3 kit/store.py unpack mNN.json` puts them back in `mocks/mNN/` (Mock 1 is the format example).
+
+Read them with the artifact file tool (`read_file` with `paths`, which saves real files) and add new ones with `publish_files` (mode patch). Never share that page.
+
 ## Steps for mock NN (folder `mocks/mNN`)
 
 1. **Plan.** Template = T((NN − 1) mod 6 + 1), level from the table below. Pick topic counts inside the blueprint ranges.
@@ -15,9 +25,10 @@ Run everything from `pyq-kits/upp-mocks/`. Needs: pillow, matplotlib, numpy, sci
    - `draw.py` → `fig/Qn_stem.png`, `fig/Qn_opt1..4.png` (about 22 images). Look at every figure.
 4. **Re-solve** every maths and reasoning answer in Python, separately from the solution text. Check current affairs by web search.
 5. **Dedup.** `python3 kit/dedup.py check mNN`. REPEAT = replace the question, always. LOOK = replace it, or write why it is a different question in `mocks/mNN/dedup_ok.json`. Then `python3 kit/dedup.py add mNN`.
-6. **Build.** `python3 kit/build_mock.py mNN` → `mocks/mNN/out/`: 4 CSVs + figures docx (not committed).
+6. **Build.** `python3 kit/build_mock.py mNN` → `mocks/mNN/out/`: 4 CSVs + figures docx.
 7. **Check.** `python3 kit/checks.py mNN` must say `checks: none failed`. If a question changes after this, repeat 5–7 (`add` replaces the old rows).
-8. Update `../LOG.md`, commit inside `pyq-kits/upp-mocks/` only, send the CSVs and the docx.
+8. **Store.** `python3 kit/store.py pack mNN`, then add `store/mNN.json` and the new `kit/index/mocks.jsonl` (as `mocks.jsonl`) to the private page.
+9. Update `../LOG.md` (numbers only, no question text), commit inside `pyq-kits/upp-mocks/` only, check `git status` shows no mock file, send the CSVs and the docx.
 
 ## Level of each mock (easy / moderate / hard)
 
@@ -36,10 +47,11 @@ Band A must average 98 / 46 / 6 and rise from its first mock to its last, so it 
 - Files: `up-police-constable-2026-mock-NN-questions-EN.csv` (and questions-HI, solutions-EN, solutions-HI, figures.docx)
 - mockId: `up-police-constable_tier1_mockN_en` / `_hi`. This is the id the app builds for this exam (`mockBase` in `flutter_app/lib/data.dart`: no `tierTag` in the catalog → `tier1`).
 - Subjects: the four names of the PYQ kit. Marking +2 / 0, 120 minutes, Mock 1–2 free (catalog).
-- Do NOT upload these CSVs with `batch-uploader.html`: it only makes previous-year papers, and every mock would get the same paper id and overwrite the last one. A mock uploader for this exam is needed (see LOG.md).
+- Upload with `batch-uploader-upp-mock.html` (all 4 CSVs + the docx). Not with `batch-uploader.html`: it only makes previous-year papers.
+- No Testbook comparison for this series.
 
 ## What the dedup index holds
 
 `index/bank.jsonl.gz` (rebuild with `python3 kit/dedup.py index`): UP Police Constable 2018, 2019, 2024, 2026; UP SI 2021, 2026; SSC MTS 2025; SSC GD mocks 1–60 (the cache keeps the first 160 letters of a question); SSC CGL papers in `pyq/`; solved examples on the chapter pages; RRB NTPC paper PDFs.
-`index/mocks.jsonl`: every UP Police mock added so far.
+`index/mocks.jsonl` (private, not in the repo): every UP Police mock added so far.
 Not in the repo, so not covered: SSC CGL / CHSL / MTS / NTPC / Station Master mocks, the chapter tests and the SSC GD 2026 question text – these exist only in Firebase. The daily current-affairs page quizzes are left out because they are news revision, not tests.
