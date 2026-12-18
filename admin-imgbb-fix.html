@@ -106,6 +106,26 @@
     <div class="muted mono" id="scanText" style="margin:6px 0 0 31px"></div>
   </div>
 
+  <!-- AUTO — drop figures docx files -->
+  <div class="card" id="autoCard">
+    <h2><span class="step-n">⚡</span> Auto fix — drop figures docx files</h2>
+    <p class="hint">Drop one or many figures .docx (mock figure files or full question.docx papers). For each file the page
+      finds its paper, checks every picture name against the imgbb file name (or, for mocks with hashed names, the
+      docx heading and question numbers), then uploads the figures to Firebase and replaces the imgbb links.
+      A file that does not pass every check is not pushed — it shows “needs review”.</p>
+    <div style="margin-left:31px">
+      <div class="drop" id="autoDrop">
+        <div style="font-weight:500;margin-bottom:4px">Drop figures .docx files here (or click to choose several)</div>
+        <div class="muted" style="font-size:12.5px">Scans first if you have not scanned yet.</div>
+        <input type="file" id="autoInput" accept=".docx" multiple style="display:none">
+      </div>
+      <div class="toolbar"><label class="chk"><input type="checkbox" id="autoPush" checked> Push automatically when every check passes</label></div>
+      <div class="tbl-wrap" style="margin-top:12px">
+        <table style="display:none"><thead><tr><th>File</th><th>Paper</th><th>Status</th><th>Checks</th></tr></thead><tbody id="autoBody"></tbody></table>
+      </div>
+    </div>
+  </div>
+
   <!-- STEP 2 — report -->
   <div class="card" id="reportCard" style="display:none">
     <h2><span class="step-n">2</span> Report — papers that still use imgbb</h2>
@@ -149,7 +169,7 @@
       <div class="prog-outer"><div class="prog-inner" id="applyProg"></div></div>
       <div class="tbl-wrap" style="margin-top:12px">
         <table>
-          <thead><tr><th></th><th>Q</th><th>Slot</th><th>Now (imgbb)</th><th>New figure</th><th>Status</th><th></th></tr></thead>
+          <thead><tr><th></th><th>Q</th><th>Slot</th><th>Now (imgbb)</th><th>New figure</th><th>Question text</th><th>Status</th><th></th></tr></thead>
           <tbody id="pBody"></tbody>
         </table>
       </div>
@@ -315,7 +335,7 @@ function addDoc(id, d) {
     const k = qNum + ':' + s.key;
     let it = g.items.get(k);
     if (!it) { it = { qNum, slot: s.key, label: s.label, targets: [], newBlob: null, newName: '', status: 'need', sel: true }; g.items.set(k, it); }
-    it.targets.push({ id, field: s.field, old: v, lang });
+    it.targets.push({ id, field: s.field, old: v, lang, text: String(d.text || d.question || '') });
   }
 }
 
@@ -444,12 +464,17 @@ async function parseFiguresDocx(file) {
     const qm = para.text.match(/^Q\.?\s*(\d+)[.)]?\s*(.*)/i);
     if (qm) {
       if (cur) questions.push(cur);
-      cur = { qNum: parseInt(qm[1]), imgs: {} };
+      cur = { qNum: parseInt(qm[1]), imgs: {}, text: qm[2] || '', _textOpen: true };
       pendingLabel = null;
       para.imgs.forEach((img, i) => { cur.imgs[i === 0 ? 'q' : 'opt' + String.fromCharCode(64 + i)] = img; used.add(img); });
       continue;
     }
     if (!cur) continue;
+    // the question text goes on until the options / figure labels / answer start
+    if (cur._textOpen) {
+      if (para.imgs.length || /^(\(\d\)|\[\s*figure|(figure|option|diagram|image)\s*\d|correct option|answer|solution|explanation|—|-{3})/i.test(para.text)) cur._textOpen = false;
+      else if (para.text && cur.text.length < 400) cur.text += ' ' + para.text;
+    }
     if (/^(Solution|Explanation|Answer)\s*:?$/i.test(para.text)) cur._expectSol = true;
     const optM = para.text.match(/^(?:Diagram|Figure|Option|Image)\s*(\d+)/i);
     const stemM = /^\[\s*figure\s*\]$/i.test(para.text);
@@ -461,6 +486,12 @@ async function parseFiguresDocx(file) {
     }
     const label = optM ? parseInt(optM[1]) : (stemM ? 'stem' : pendingLabel);
     pendingLabel = null;
+    // PYQ "question.docx" style: "(1) [figure] (2) [figure] (3) [figure] (4) [figure]" — the
+    // four option pictures sit in one line, even when the question has no stem picture.
+    if (/^\(1\)/.test(para.text) && para.imgs.length >= 2 && !cur._expectSol) {
+      para.imgs.slice(0, 4).forEach((img, i) => { used.add(img); cur.imgs['opt' + 'ABCD'[i]] = img; });
+      continue;
+    }
     if (cur._expectSol) {
       cur.imgs.sol = para.imgs[0]; used.add(para.imgs[0]); cur._expectSol = false;
       para.imgs.slice(1).forEach(img => { used.add(img); nextFreeOpt(cur, img); });
@@ -526,6 +557,9 @@ function renderPanel() {
       <td><span class="slot">${esc(it.label)}</span><div class="mono muted" style="margin-top:4px">${it.targets.map(t => t.lang.toUpperCase()).join(' + ')}</div></td>
       <td>${thumb(it.targets[0].old, '', it.targets[0].old)}</td>
       <td>${thumb(it.newBlob ? it._url : '', 'no figure yet')}</td>
+      <td>${it.textScore === undefined || !it.fromDocx ? '<span class="muted">—</span>'
+            : it.textScore === null ? '<span class="badge warn">no text</span>'
+            : `<span class="badge ${it.textScore >= TEXT_OK ? 'ok' : 'bad'}">${it.textScore >= TEXT_OK ? 'matches' : 'different'} ${Math.round(it.textScore * 100)}%</span>`}</td>
       <td>${status}</td>
       <td>${it.status === 'done' ? '' : `<button class="sm" onclick="pickFile('${k}')">${it.newBlob ? 'Change' : 'Choose image'}</button>`}</td>
     </tr>`;
@@ -568,7 +602,9 @@ async function loadDocx(file) {
     const blob = name && parsed.blobs[name];
     if (blob) {
       const ext = (name.match(/\.(\w+)$/) || [, 'png'])[1].toLowerCase();
-      it.newBlob = blob; it.newName = name; it.newExt = ext; it.fromDocx = true; it._url = null; it.sel = true; it.status = 'need';
+      it.newBlob = blob; it.newName = name; it.newExt = ext; it.fromDocx = true; it._url = null; it.status = 'need';
+      const v = checkQuestionText(current, it.qNum, q.text);
+      it.sel = v !== null && v >= TEXT_OK;          // a text mismatch starts unticked
       found++;
     } else if (!it.newBlob) missing++;
   });
@@ -592,6 +628,19 @@ window.applyPaper = async () => {
   if (!items.length) return;
   if (!confirm(`Upload ${items.length} figure(s) to Firebase and replace the imgbb links in "${g.label}"?`)) return;
   const btn = document.getElementById('applyBtn'); btn.disabled = true;
+  const r = await pushItems(g, items, (done, total) => {
+    document.getElementById('applyProg').style.width = Math.round(100 * done / total * 0.85) + '%';
+    document.getElementById('applyText').textContent = `uploaded ${done}/${total}`;
+  });
+  if (r.writeError) { btn.disabled = false; renderPanel(); return; }
+  document.getElementById('applyProg').style.width = '100%';
+  document.getElementById('applyText').textContent = `done — ${r.done} figure(s) uploaded, ${r.written} question(s) updated`;
+  renderPanel(); renderReport();
+};
+
+// Upload the new figures of one paper to Storage and swap the links in Firestore.
+// A link that changed since the scan is left alone. Returns {done, failed, written, writeError}.
+async function pushItems(g, items, onProgress) {
   const uid = auth.currentUser.uid;
   log(`── ${g.label}: uploading ${items.length} figure(s)`, 'head');
 
@@ -629,8 +678,7 @@ window.applyPaper = async () => {
       log(`Q${it.qNum} ${it.label}: upload failed — ${e.code || e.message}`, 'err');
       if (/unauthorized|permission/i.test(e.code || e.message)) { log('Storage refused the upload (rules). Stopped.', 'err'); break; }
     }
-    document.getElementById('applyProg').style.width = Math.round(100 * (done + failed) / items.length * 0.85) + '%';
-    document.getElementById('applyText').textContent = `uploaded ${done}/${items.length}`;
+    if (onProgress) onProgress(done + failed, items.length);
   }
 
   // 3. write the new links (only the changed fields)
@@ -644,15 +692,181 @@ window.applyPaper = async () => {
       written += Math.min(400, entries.length - i);
     }
   } catch (e) {
-    log('Firestore write failed: ' + e.message + ' — the figures are uploaded; press the button again to retry.', 'err');
-    btn.disabled = false; renderPanel(); return;
+    log('Firestore write failed: ' + e.message + ' — the figures are uploaded; try again to retry.', 'err');
+    return { done, failed, written, writeError: true };
   }
   for (const it of items) if (it._newUrl && it.status !== 'error') it.status = 'done';
-  document.getElementById('applyProg').style.width = '100%';
-  document.getElementById('applyText').textContent = `done — ${done} figure(s) uploaded, ${written} question(s) updated`;
   log(`${g.label}: ${done} figure(s) uploaded, ${written} question(s) now use Firebase links${failed ? `, ${failed} failed` : ''}.`, failed ? 'warn' : 'ok');
-  renderPanel(); renderReport();
-};
+  return { done, failed, written, writeError: false };
+}
+
+/* ── AUTO: drop many figures docx, each is matched to its paper, checked and pushed ── */
+const autoRows = [];   // {file, status, paper, detail}
+// Question-text check: the docx question and the Firestore question must say the same thing.
+const STOP = new Set(('the of a an in is to and which that given select figure figures question questions following ' +
+  'from option options below above are be by for it its as at or this will can if with what on then there their').split(' '));
+function toks(s) {
+  s = String(s || '').replace(/\[IMG\][\s\S]*?\[\/IMG\]/gi, ' ').replace(/<[^>]*>/g, ' ')
+        .replace(/\[\/?[A-Z]{1,6}\]/g, ' ').replace(/&[a-z]+;/gi, ' ').toLowerCase().normalize('NFC');
+  return new Set((s.match(/[\p{L}\p{M}\p{N}]+/gu) || []).filter(w => (w.length > 1 || /\d/.test(w)) && !STOP.has(w)));
+}
+const isHindiText = s => (String(s).match(/[\u0900-\u097F]/g) || []).length > (String(s).match(/[A-Za-z]/g) || []).length;
+// share of the shorter text's words found in the other one (null = nothing to compare)
+function textScore(a, b) {
+  const A = toks(a), B = toks(b), m = Math.min(A.size, B.size);
+  if (!m) return null;
+  let c = 0; for (const w of A) if (B.has(w)) c++;
+  return c / m;
+}
+const TEXT_OK = 0.5;
+// score one question: docx question text vs the text of every copy of that question (EN/HI)
+// in group g, in the same language as the docx. All figure slots of the question share the score.
+function checkQuestionText(g, qNum, qtext) {
+  const its = [...g.items.values()].filter(it => it.qNum === qNum);
+  const seen = new Set(), sc = [];
+  for (const it of its) for (const t of it.targets) {
+    if (seen.has(t.id) || !t.text || isHindiText(t.text) !== isHindiText(qtext)) continue;
+    seen.add(t.id);
+    const v = textScore(qtext, t.text); if (v !== null) sc.push(v);
+  }
+  const v = sc.length ? Math.min(...sc) : null;
+  its.forEach(it => { it.textScore = v; });
+  return v;
+}
+
+function imgBase(s) { return String(s || '').split('/').pop().replace(/\.\w+$/, '').toLowerCase(); }
+const isPlainName = s => /^image\d+$/.test(imgBase(s));
+
+// How well does this docx fit group g?  Checks every open figure slot of the paper:
+//  found   – the docx has a picture for that question number and slot
+//  nameOk  – the imgbb file is called imageN.png and the docx picture has the same name
+//  nameBad – same check, different name (wrong paper, or the docx was made differently)
+function scoreGroup(g, byQ, titleNum) {
+  const open = [...g.items.values()].filter(it => it.status !== 'done');
+  let found = 0, nameOk = 0, nameBad = 0;
+  for (const it of open) {
+    const name = byQ[it.qNum] && byQ[it.qNum].imgs[it.slot];
+    if (!name) continue;
+    found++;
+    const tails = [...new Set(it.targets.map(t => t.old))].filter(isPlainName);
+    for (const u of tails) { if (imgBase(u) === imgBase(name)) nameOk++; else nameBad++; }
+  }
+  const mockNum = (g.raw.match(/mock[-_]?(\d+)/i) || [])[1];
+  const titleOk = !!(titleNum && mockNum && parseInt(titleNum, 10) === parseInt(mockNum, 10) && g.kind === 'Mock');
+  // the docx heading names a mock number → it can never belong to a different mock, or to a PYQ
+  const titleVeto = !!(titleNum && !titleOk);
+  // the docx must hold every open figure slot of this paper (one may be missing on a big paper):
+  // picture names like image17 often agree by chance between different papers
+  const covered = found === open.length || (open.length >= 10 && found >= open.length - 1);
+  return { g, open: open.length, found, nameOk, nameBad, titleOk, titleVeto, covered };
+}
+
+async function autoOne(file, push) {
+  const row = { file: file.name, status: 'checking', paper: '', detail: '' };
+  autoRows.push(row); renderAuto();
+  let parsed;
+  try { parsed = await parseFiguresDocx(file); }
+  catch (e) { row.status = 'bad'; row.detail = 'could not read the docx: ' + e.message; renderAuto(); return; }
+  const byQ = {}; parsed.questions.forEach(q => { byQ[q.qNum] = q; });
+  const titleNum = ((parsed.title || '').match(/mock\s*(?:test)?\s*[-–#]?\s*0*(\d+)/i) || [])[1];
+  const scores = [...groups.values()].map(g => scoreGroup(g, byQ, titleNum)).filter(s => s.open && s.found);
+  // a paper passes when no picture name disagrees, and either names agree or (hashed names)
+  // the docx heading names this mock and it has a picture for every open slot
+  const pass = scores.filter(s => !s.titleVeto && s.covered && s.nameBad === 0 &&
+                                  ((s.nameOk > 0 && s.nameOk >= s.found) || (s.titleOk && s.found === s.open)));
+  pass.sort((a, b) => b.found / b.open - a.found / a.open || b.nameOk - a.nameOk);
+  if (!pass.length) {
+    const best = scores.sort((a, b) => (b.nameOk - b.nameBad) - (a.nameOk - a.nameBad) || b.found - a.found)[0];
+    row.status = 'review';
+    row.detail = best ? `closest: ${best.g.label} — ${best.found}/${best.open} slots, names ${best.nameOk} same / ${best.nameBad} different. Not pushed — open it with Fix →`
+                      : 'no paper in the report has figures at these question numbers';
+    row.key = best && best.g.key; renderAuto(); return;
+  }
+  // Several papers can pass only when they are copies of each other (same imgbb links).
+  // Two different papers both passing = can't tell which one → leave for review.
+  const top = pass[0];
+  const topUrls = new Set([...top.g.items.values()].flatMap(it => it.targets.map(t => t.old)));
+  const others = pass.slice(1).filter(s => ![...s.g.items.values()].some(it => it.targets.some(t => topUrls.has(t.old))));
+  if (others.length && others[0].nameOk >= top.nameOk) {
+    row.status = 'review'; row.detail = `fits more than one paper (${top.g.label}; ${others[0].g.label}) — open the right one with Fix →`;
+    renderAuto(); return;
+  }
+  // url -> new picture, from the matched paper; then fill every paper holding those same links
+  const byUrl = {};
+  for (const it of top.g.items.values()) {
+    const name = byQ[it.qNum] && byQ[it.qNum].imgs[it.slot];
+    if (name && parsed.blobs[name] && it.status !== 'done') it.targets.forEach(t => { byUrl[t.old] = { blob: parsed.blobs[name], name, qNum: it.qNum }; });
+  }
+  const touched = [];
+  for (const g of groups.values()) {
+    const its = [...g.items.values()].filter(it => it.status !== 'done' && byUrl[it.targets[0].old]);
+    if (!its.length) continue;
+    its.forEach(it => { const n = byUrl[it.targets[0].old]; it.newBlob = n.blob; it.newName = n.name; it.newExt = (n.name.match(/\.(\w+)$/) || [, 'png'])[1].toLowerCase(); it.fromDocx = true; it._url = null; it.sel = true; });
+    touched.push([g, its]);
+  }
+  // question-text check for every slot about to change (also the copies in other papers)
+  const textBad = [], textNone = [];
+  let textMin = 1;
+  for (const [g, its] of touched) for (const it of its) {
+    const q = byQ[byUrl[it.targets[0].old].qNum];
+    const v = checkQuestionText(g, it.qNum, q ? q.text : '');
+    if (v === null) textNone.push(`${g.label} Q${it.qNum}`);
+    else { textMin = Math.min(textMin, v); if (v < TEXT_OK) textBad.push(`Q${it.qNum} (${Math.round(v * 100)}%)`); }
+  }
+  const missing = top.open - top.found;
+  row.paper = touched.map(([g]) => g.label).join(' + ');
+  if (textBad.length || textNone.length) {
+    row.status = 'review'; row.key = top.g.key;
+    row.detail = (textBad.length ? `question text does not match for ${[...new Set(textBad)].join(', ')}` : '') +
+                 (textNone.length ? `${textBad.length ? ' · ' : ''}no question text to compare for ${[...new Set(textNone)].slice(0, 8).join(', ')}` : '') +
+                 ' — not pushed. Open it with Fix → and check those questions.';
+    renderAuto(); renderReport(); return;
+  }
+  row.detail = `${top.found}/${top.open} slots in the docx · ` +
+    (top.nameOk ? `${top.nameOk} picture names checked, all match` : `docx heading "${(parsed.title || '').slice(0, 60)}" names this mock`) +
+    ` · question text matches on every question (lowest ${Math.round(textMin * 100)}%)` +
+    (missing ? ` · ${missing} slot(s) not in the docx — left for Fix →` : '');
+  if (!push) { row.status = 'ready'; renderAuto(); renderReport(); return; }
+  row.status = 'pushing'; renderAuto();
+  let up = 0, wr = 0, bad = false;
+  for (const [g, its] of touched) {
+    const r = await pushItems(g, its, (d, t) => { row.detail2 = `uploading ${g.label}: ${d}/${t}`; renderAuto(); });
+    up += r.done; wr += r.written; if (r.writeError || r.failed) bad = true;
+  }
+  row.status = bad ? 'bad' : 'done';
+  row.detail2 = `${up} figure(s) uploaded, ${wr} question(s) updated`;
+  renderAuto(); renderReport();
+}
+
+function renderAuto() {
+  const el = document.getElementById('autoBody');
+  if (!el) return;
+  const badge = { checking: 'info">checking', ready: 'info">ready', pushing: 'info">pushing…', done: 'ok">pushed ✓', review: 'warn">needs review', bad: 'bad">failed' };
+  el.innerHTML = autoRows.map(r => `<tr>
+    <td class="mono">${esc(r.file)}</td>
+    <td>${esc(r.paper || '—')}</td>
+    <td><span class="badge ${badge[r.status] || 'info">' + esc(r.status)}</span></td>
+    <td class="muted" style="font-size:12px">${esc(r.detail)}${r.detail2 ? '<br>' + esc(r.detail2) : ''}
+      ${r.status === 'review' && r.key ? ` <button class="sm" onclick="openPanel('${esc(r.key)}')">Fix →</button>` : ''}</td></tr>`).join('');
+  document.getElementById('autoCard').querySelector('table').style.display = autoRows.length ? '' : 'none';
+}
+
+async function autoFiles(files) {
+  files = files.filter(f => /\.docx$/i.test(f.name));
+  if (!files.length) return;
+  if (!groups.size) { log('Scanning first…', 'info'); await window.scan(); }
+  const push = document.getElementById('autoPush').checked;
+  for (const f of files) await autoOne(f, push);   // one at a time, so two docx never fight over a paper
+  log(`Auto: ${files.length} docx file(s) handled.`, 'ok');
+}
+{
+  const d = document.getElementById('autoDrop'), inp = document.getElementById('autoInput');
+  d.addEventListener('click', () => inp.click());
+  ['dragenter', 'dragover'].forEach(ev => d.addEventListener(ev, e => { e.preventDefault(); d.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(ev => d.addEventListener(ev, e => { e.preventDefault(); d.classList.remove('over'); }));
+  d.addEventListener('drop', e => autoFiles([...e.dataTransfer.files]));
+  inp.addEventListener('change', () => { autoFiles([...inp.files]); inp.value = ''; });
+}
 </script>
 </body>
 </html>
