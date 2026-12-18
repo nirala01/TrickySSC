@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>UP Police PYQ Rescore · TrickySSC Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- TSSC-UPP-RESCORE-V1 (2026-12-18) — one-time recalculation after negative marking was dropped from every
+     UP Police Constable previous year paper (TSSC-UPP-MARK-V3). Attempts saved while the 2018 / 2019 / 2024
+     papers still cut 0.5 a wrong answer are re-marked as correct x 2:
+       attempts/{id}                     marks, percentage, subjectMarks
+       leaderboards/{paper}/scores/{uid} marks, accuracy, subjectMarks (the first attempt, as the engines keep it)
+       qstats/{paper}.top                the best attempt on the new marks
+       users/{uid}                       avgScore, bestScore
+     Reads only the attempts of exam up-police-constable. Safe to run again: an attempt already on the new
+     marks is skipped. -->
+<style>
+:root{--o:#FF6B00;--bg:#F0F4F8;--t:#0F172A;--m:#64748B;--b:#E2E8F0;}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans',sans-serif;background:var(--bg);color:var(--t);}
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 60px;}
+h1{font-family:'Rajdhani',sans-serif;font-size:1.9rem;margin:0 0 4px;color:var(--o);}
+p.sub{margin:0 0 18px;color:var(--m);font-size:.92rem;line-height:1.55;}
+.card{background:#fff;border:1px solid var(--b);border-radius:14px;padding:16px;margin-bottom:14px;}
+.btn{font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:700;border:0;border-radius:10px;padding:.7rem 1.3rem;cursor:pointer;background:var(--o);color:#fff;}
+.btn.sec{background:#fff;color:var(--o);border:1.5px solid var(--o);}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+#who{font-size:.9rem;color:var(--m);}
+.stat{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0;font-size:.92rem;}
+.stat b{font-size:1.15rem;}
+.tbl{width:100%;border-collapse:collapse;font-size:.85rem;}
+.tbl th,.tbl td{border-bottom:1px solid var(--b);padding:6px 8px;text-align:left;}
+.tbl th{background:#F8FAFC;color:var(--m);font-weight:700;position:sticky;top:0;}
+.scroll{max-height:420px;overflow:auto;border:1px solid var(--b);border-radius:10px;}
+#log{font-size:.9rem;line-height:1.6;white-space:pre-wrap;color:#334155;}
+.ok{color:#15803D;font-weight:700;} .bad{color:#DC2626;font-weight:700;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>UP Police PYQ rescore</h1>
+  <p class="sub">The UP Police Constable previous year papers no longer cut marks for a wrong answer. This page re-marks the
+    attempts that were saved with the old &minus;0.5 (2018, 2019 and 2024 papers) as <b>correct &times; 2</b>, and corrects the
+    rank lists, the Topper row and each student's average and best score to match. Step 1 only reads; step 2 writes.
+    Running it again is safe.</p>
+
+  <div class="card">
+    <div class="row"><button class="btn sec" id="signin">Sign in with Google</button><span id="who">Not signed in</span></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><button class="btn" id="scan" disabled>1. Scan attempts</button><span id="scanMsg" style="color:#64748B;font-size:.9rem"></span></div>
+    <div id="summary"></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><button class="btn" id="write" disabled>2. Recalculate</button></div>
+    <div id="log"></div>
+  </div>
+</div>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import{getFirestore,collection,query,where,getDocsFromServer,getDocFromServer,doc,setDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import{getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+const app=initializeApp({apiKey:"AIzaSyC4kjEYEZ6Zit9su9V5xpUhMd7vLhE90zA",authDomain:"trickyssc-17bb3.firebaseapp.com",projectId:"trickyssc-17bb3",storageBucket:"trickyssc-17bb3.firebasestorage.app",messagingSenderId:"450627057220",appId:"1:450627057220:web:366267bf437d94f20c6e11"});
+const db=getFirestore(app), auth=getAuth(app);
+const ADMIN_EMAILS=['nirala01@gmail.com'];
+const EXAM='up-police-constable', POS=2;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LANG=/([_\-])(hi|en|hindi|english)$/i;
+const r1=v=>Math.round(v*10)/10, r2=v=>Math.round(v*100)/100;
+
+/* Rank-list / stats key of an attempt, as test-upp.html and test-upp-subject.html write it. */
+function keyOf(a){
+  const sk=String(a.subjectKey||'');
+  if(a.testKind==='pyq-subject'&&sk) return String(a.basePaperId||a.mockId||'').replace(LANG,'')+'__'+sk;
+  return String(a.basePaperId||a.paperId||a.mockId||'').replace(LANG,'');
+}
+function when(a){
+  const t=a.timestamp; if(t&&typeof t.toMillis==='function') return t.toMillis();
+  const c=Date.parse(a.clientSubmittedAt||''); return isNaN(c)?0:c;
+}
+/* The attempt on the new marking: null when its numbers cannot be trusted. */
+function remark(a){
+  const correct=Number(a.correct), total=Number(a.total);
+  if(!isFinite(correct)||!isFinite(total)||total<=0) return null;
+  const max=Number(a.maxMarks)>0?Number(a.maxMarks):total*POS;
+  const marks=r2(correct*POS), pct=r1(marks/max*100), sm={};
+  const ss=a.subjectStats&&typeof a.subjectStats==='object'?a.subjectStats:{};
+  Object.keys(ss).forEach(k=>{ sm[k]=r2((Number(ss[k]&&ss[k].correct)||0)*POS); });
+  return {marks,pct,max,sm};
+}
+
+let ALL=[], FIX=[];
+
+$('signin').onclick=async()=>{ try{ await signInWithPopup(auth,new GoogleAuthProvider()); }catch(e){ $('who').textContent='Sign-in failed: '+e.message; } };
+onAuthStateChanged(auth,u=>{
+  const ok=!!u&&!!u.email&&ADMIN_EMAILS.includes(u.email.toLowerCase());
+  $('who').innerHTML=u?(ok?'<span class="ok">Signed in as '+esc(u.email)+'</span>':'<span class="bad">'+esc(u.email)+' is not an admin account</span>'):'Not signed in';
+  $('scan').disabled=!ok;
+});
+
+$('scan').onclick=async()=>{
+  $('scan').disabled=true; $('write').disabled=true; $('summary').innerHTML=''; $('log').textContent='';
+  $('scanMsg').textContent='Reading UP Police Constable attempts…';
+  let snap;
+  try{ snap=await getDocsFromServer(query(collection(db,'attempts'),where('exam','==',EXAM))); }
+  catch(e){ $('scanMsg').innerHTML='<span class="bad">Could not read attempts: '+esc(e.message)+'</span>'; $('scan').disabled=false; return; }
+  ALL=[]; FIX=[];
+  snap.forEach(d=>{ const a=d.data()||{}; const n=remark(a); if(!n) return;
+    const row={id:d.id,a,n,key:keyOf(a),at:when(a),old:Number(a.marks)||0,oldPct:Number(a.percentage)||0};
+    ALL.push(row);
+    if(Math.abs(row.old-n.marks)>0.001) FIX.push(row);   /* saved with the old deduction */
+  });
+  const papers=new Set(FIX.map(r=>r.key)), users=new Set(FIX.map(r=>r.a.uid));
+  $('scanMsg').textContent='';
+  $('summary').innerHTML='<div class="stat"><span>Attempts read <b>'+ALL.length+'</b></span><span>To re-mark <b>'+FIX.length+'</b></span><span>Papers <b>'+papers.size+'</b></span><span>Students <b>'+users.size+'</b></span></div>'
+    +(FIX.length?'<div class="scroll"><table class="tbl"><thead><tr><th>Paper</th><th>Correct</th><th>Wrong</th><th>Old marks</th><th>New marks</th></tr></thead><tbody>'
+      +FIX.slice().sort((x,y)=>x.key<y.key?-1:1).map(r=>'<tr><td>'+esc(r.key||'(no key)')+'</td><td>'+esc(r.a.correct)+'</td><td>'+esc(r.a.wrong)+'</td><td>'+r.old+'</td><td><b>'+r.n.marks+'</b></td></tr>').join('')
+      +'</tbody></table></div>':'<p class="sub" style="margin:0"><span class="ok">Nothing to re-mark.</span> Every saved attempt is already on the new marking.</p>');
+  $('scan').disabled=false; $('write').disabled=!FIX.length;
+};
+
+$('write').onclick=async()=>{
+  if(!confirm('Re-mark '+FIX.length+' attempts without negative marking?')) return;
+  $('write').disabled=true; $('scan').disabled=true;
+  const log=$('log'); log.textContent='';
+  const say=s=>{ log.textContent+=s+'\n'; };
+  let bad=0;
+
+  /* 1. the attempts themselves */
+  let done=0;
+  for(const r of FIX){
+    try{ await setDoc(doc(db,'attempts',r.id),{marks:r.n.marks,percentage:r.n.pct,subjectMarks:r.n.sm,rescoredAt:serverTimestamp(),rescoredFrom:r.old},{merge:true}); done++; }
+    catch(e){ bad++; say('✕ attempt '+r.id+': '+e.message); }
+  }
+  say('✓ attempts re-marked: '+done+' / '+FIX.length);
+
+  /* 2. rank lists: each row is the student's FIRST attempt on that paper */
+  const first={};
+  ALL.forEach(r=>{ if(!r.key||!r.a.uid) return; const k=r.key+'|'+r.a.uid; if(!first[k]||r.at<first[k].at) first[k]=r; });
+  const touched=new Set(FIX.filter(r=>r.key&&r.a.uid).map(r=>r.key+'|'+r.a.uid));
+  let lb=0, lbSkip=0;
+  for(const k of touched){
+    const r=first[k], ref=doc(db,'leaderboards',r.key,'scores',String(r.a.uid));
+    try{
+      const sn=await getDocFromServer(ref);
+      if(!sn.exists()){ lbSkip++; continue; }
+      if(Math.abs((Number(sn.data().marks)||0)-r.n.marks)<0.001){ lbSkip++; continue; }
+      await setDoc(ref,{marks:r.n.marks,maxMarks:r.n.max,accuracy:r.n.pct,subjectMarks:r.n.sm},{merge:true}); lb++;
+    }catch(e){ bad++; say('✕ rank row '+r.key+': '+e.message); }
+  }
+  say('✓ rank rows corrected: '+lb+(lbSkip?' ('+lbSkip+' needed no change)':''));
+
+  /* 3. Topper row: the best attempt of each paper on the new marks (higher marks, then less time) */
+  const best={};
+  ALL.forEach(r=>{ if(!r.key||!Array.isArray(r.a.answers)||!r.a.answers.length) return;
+    const tu=Number(r.a.timeUsed)||0, b=best[r.key];
+    if(!b||r.n.marks>b.m||(r.n.marks===b.m&&tu>0&&tu<b.tu)) best[r.key]={m:r.n.marks,tu,ans:r.a.answers}; });
+  let tp=0;
+  for(const key of new Set(FIX.map(r=>r.key).filter(Boolean))){
+    const b=best[key]; if(!b) continue;
+    const tq={}; b.ans.forEach(x=>{ tq['q'+x.q]=String(x.r||'k')+Math.max(0,Math.round(Number(x.t)||0)); });
+    try{ await setDoc(doc(db,'qstats',key),{top:{m:b.m,tu:b.tu,q:tq,at:serverTimestamp(),src:'rescore'}},{mergeFields:['top']}); tp++; }
+    catch(e){ bad++; say('✕ topper '+key+': '+e.message); }
+  }
+  say('✓ Topper rows rewritten: '+tp);
+
+  /* 4. each student's average and best score */
+  const per={};
+  FIX.forEach(r=>{ const u=String(r.a.uid||''); if(!u) return; const p=per[u]||(per[u]={d:0,best:0}); p.d+=r.n.pct-r.oldPct; p.best=Math.max(p.best,r.n.pct); });
+  let us=0;
+  for(const u of Object.keys(per)){
+    const ref=doc(db,'users',u);
+    try{
+      const sn=await getDocFromServer(ref); if(!sn.exists()) continue;
+      const ud=sn.data(), n=parseInt(ud.totalTests)||0; if(!n) continue;
+      const avg=r1((parseFloat(ud.avgScore)||0)+per[u].d/n), bst=Math.max(parseFloat(ud.bestScore)||0,per[u].best);
+      await setDoc(ref,{avgScore:avg,bestScore:bst},{merge:true}); us++;
+    }catch(e){ bad++; say('✕ student '+u+': '+e.message); }
+  }
+  say('✓ students updated: '+us);
+  say(bad?'\nFinished with '+bad+' failed writes. Press Scan to see what is left.':'\nAll done.');
+  $('scan').disabled=false;
+};
+</script>
+</body>
+</html>
