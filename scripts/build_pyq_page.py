@@ -302,10 +302,10 @@ MOCK_PROMO = r"""
       </a>
       <div class="tsscMP-singles">
         <a class="tsscMP-sg cgl" data-mp-grants="ssc-cgl-mocks" data-mp-addon-if="ssc-chsl-mocks" href="https://trickyssc.com/ssc-cgl-mock-test.html">
-          <span class="n">SSC CGL</span><span class="c">100 mocks</span><span class="c t">50 Tier 1 + 50 Tier 2</span><span class="p">&#8377;49</span>
+          <span class="n">SSC CGL</span><span class="c">150 mocks</span><span class="c t">50 Tier 1 + 100 Tier 2</span><span class="p">&#8377;49</span>
         </a>
         <a class="tsscMP-sg chsl" data-mp-grants="ssc-chsl-mocks" data-mp-addon-if="ssc-cgl-mocks" href="https://trickyssc.com/ssc-chsl-mock-test.html">
-          <span class="n">SSC CHSL</span><span class="c">80 mocks</span><span class="c t">40 Tier 1 + 40 Tier 2</span><span class="p">&#8377;49</span>
+          <span class="n">SSC CHSL</span><span class="c">120 mocks</span><span class="c t">80 Tier 1 + 40 Tier 2</span><span class="p">&#8377;49</span>
         </a>
       </div>
       </div>
