@@ -1,0 +1,183 @@
+"""Makes the website notes pages from the same source files as the PDFs.
+   python3 build_web.py SRC_DIR OUT_DIR    (needs core.py of pyq-kits/up-notes/src on PYTHONPATH)"""
+import sys,os,re,html,io,contextlib,json
+import core
+SRC,OUT=sys.argv[1:3]; ROOT=core.ROOT; S='https://trickyssc.com/'
+UPD='18 December 2026'
+MN={'Mar':'march','मार्च':'march','Jun':'june','जून':'june'}
+# ---------- list of all notes: key, exam, group, English name, Hindi name, what is inside, source, langs, file ----------
+C='Constitution';A='Special Acts';H='General Hindi'
+N=[
+('si',C,'Making of the Constitution','संविधान निर्माण, प्रस्तावना, अनुसूचियाँ','Making, sources, Preamble and 12 schedules','making_constitution','up-police-si-making-of-constitution-notes'),
+('si',C,'Union, States and Citizenship','संघ, राज्य और नागरिकता','Articles 1 to 11, new states','union_states','up-police-si-union-states-citizenship-notes'),
+('si',C,'Fundamental Rights and Writs','मौलिक अधिकार और रिट','Articles 12 to 35, five writs','fundamental_rights','up-police-si-fundamental-rights-notes'),
+('si',C,'Directive Principles and Duties','नीति निदेशक तत्व और मौलिक कर्तव्य','Articles 36 to 51A','dpsp_duties','up-police-si-directive-principles-duties-notes'),
+('si',C,'President, Vice President, Governor','राष्ट्रपति, उपराष्ट्रपति, राज्यपाल','Election, powers, emergency','president','up-police-si-president-governor-notes'),
+('si',C,'Parliament','संसद','Lok Sabha, Rajya Sabha, Bills, Budget, committees','parliament','up-police-si-parliament-notes'),
+('si',C,'Prime Minister, Chief Minister, State Legislature','प्रधानमंत्री, मुख्यमंत्री, राज्य विधानमंडल','Council of Ministers, Vidhan Sabha','pm_cm_legislature','up-police-si-prime-minister-chief-minister-notes'),
+('si',C,'Supreme Court and High Courts','सर्वोच्च और उच्च न्यायालय','Judges, writs, PIL, big cases','supreme_court','up-police-si-supreme-court-high-court-notes'),
+('si',C,'Panchayats and Municipalities','पंचायत और नगरपालिका','73rd and 74th Amendments','panchayats','up-police-si-panchayat-municipality-notes'),
+('si',C,'Centre and State Relations','केंद्र-राज्य संबंध','Three lists, taxes, tribunals','centre_state','up-police-si-centre-state-relations-notes'),
+('si',C,'Elections and Commissions','चुनाव और आयोग','Election Commission, UPSC, CAG','elections_bodies','up-police-si-elections-commissions-notes'),
+('si',C,'Amendments','संविधान संशोधन','1st to 107th Amendment','amendments','up-police-si-constitution-amendments-notes'),
+('si',A,'IT Act and Cyber Crime','आईटी अधिनियम और साइबर अपराध','Sections with today’s punishments','it_act_cyber_crime','up-police-si-it-act-cyber-crime-notes'),
+('si',A,'Environment and Wildlife Acts','पर्यावरण और वन्यजीव अधिनियम','Ten Acts, NGT, conventions','environment_wildlife_acts','up-police-si-environment-wildlife-acts-notes'),
+('si',A,'Income Tax Law and GST','आयकर क़ानून और GST','Old and new section numbers','income_tax_law','up-police-si-income-tax-notes'),
+('si',A,'Land Acquisition and UP Revenue','भूमि अर्जन और UP भू-राजस्व','2013 Act, UP Revenue Code','land_acquisition_revenue','up-police-si-land-acquisition-revenue-notes'),
+('con',C,'Constitution One-Liners','संविधान वन-लाइनर','Asked in Constable, then SI, then likely','constable_constitution_oneliners','up-police-constable-constitution-notes'),
+]
+HS={'Varnamala, Sangya to Avyay': ('hindi_varn_sangya_avyay', 'varnamala-sangya-avyay'), 'Sandhi, Samas, Upsarg, Pratyay': ('hindi_sandhi_samas_upsarg_pratyay', 'sandhi-samas-upsarg-pratyay'), 'Ling, Vachan, Karak, Vachya': ('hindi_ling_vachan_karak', 'ling-vachan-karak'), 'Vilom and Samshrut Bhinnarthak': ('hindi_vilom_samshrut', 'vilom-shabd'), 'Paryayvachi and Anekarthi': ('hindi_paryay_anekarthi', 'paryayvachi-anekarthi'), 'Ek Shabd, Tatsam, Tadbhav': ('hindi_ekshabd_tatsam', 'ek-shabd-tatsam-tadbhav'), 'Muhavare and Lokoktiyan': ('hindi_muhavare_lokokti', 'muhavare-lokoktiyan'), 'Ras, Chhand, Alankar': ('hindi_ras_chhand_alankar', 'ras-chhand-alankar'), 'Vartani and Vakya Shuddhi': ('hindi_vartani_vakya_gadyansh', 'vartani-vakya-shuddhi'), 'Sahitya 1: Adikal to Ritikal': ('hindi_sahitya1_adikal_bhakti_riti', 'hindi-sahitya-adikal-ritikal'), 'Sahitya 2: Modern Poetry': ('hindi_sahitya2_adhunik_kavita', 'hindi-sahitya-adhunik-kavya'), 'Sahitya 3: Prose': ('hindi_sahitya3_gadya', 'hindi-sahitya-gadya'), 'Sahitya 4: Awards': ('hindi_sahitya4_puraskar', 'hindi-sahitya-puraskar'), 'Sahitya 5: Bhasha and Rajbhasha': ('hindi_sahitya5_boli_rajbhasha_patrika', 'hindi-boliyan-rajbhasha')}
+for e,h,d in [('Varnamala, Sangya to Avyay','वर्णमाला, संज्ञा से अव्यय','Parts of speech'),('Sandhi, Samas, Upsarg, Pratyay','संधि, समास, उपसर्ग, प्रत्यय','Word formation'),('Ling, Vachan, Karak, Vachya','लिंग, वचन, कारक, वाच्य, विराम','Grammar rules'),
+ ('Vilom and Samshrut Bhinnarthak','विलोम और समश्रुत भिन्नार्थक','Opposites and word pairs'),('Paryayvachi and Anekarthi','पर्यायवाची और अनेकार्थी','Word lists'),('Ek Shabd, Tatsam, Tadbhav','एक शब्द, तत्सम, तद्भव, देशज','One-word answers'),
+ ('Muhavare and Lokoktiyan','मुहावरे और लोकोक्तियाँ','Idioms and proverbs'),('Ras, Chhand, Alankar','रस, छंद, अलंकार','Rules with examples'),('Vartani and Vakya Shuddhi','वर्तनी, वाक्य शुद्धि, वाक्य भेद','Spelling and sentences'),
+ ('Sahitya 1: Adikal to Ritikal','साहित्य 1: आदिकाल से रीतिकाल','Periods and poets'),('Sahitya 2: Modern Poetry','साहित्य 2: आधुनिक काव्य','Poets and works'),('Sahitya 3: Prose','साहित्य 3: गद्य','Novels, stories, plays'),
+ ('Sahitya 4: Awards','साहित्य 4: पुरस्कार','Jnanpith, Akademi, Vyas'),('Sahitya 5: Bhasha and Rajbhasha','साहित्य 5: बोलियाँ और राजभाषा','Dialects, journals, terms')]: N.append(('both',H,e,h,d,HS[e][0],'up-police-'+HS[e][1]+'-notes'))
+LIVE=[n for n in N if n[6]]
+# ---------- read one sheet through core.pdf ----------
+def sheets(src):
+    got={}; core.LOG.clear(); css=core.CSS; core.pdf=lambda name,h:got.__setitem__('en' if name.endswith('-EN') else 'hi',(h,len({r for _,r,_ in core.LOG})))
+    with contextlib.redirect_stdout(io.StringIO()): exec(compile(open(f'{SRC}/{src}.py',encoding='utf8').read(),src,'exec'),{'__name__':'x'})
+    core.CSS=css; return got,sorted({r for _,r,_ in core.LOG})
+esc=lambda x:html.escape(x,quote=True)
+strip=lambda x:html.unescape(re.sub('<[^>]+>','',x)).strip()
+def link(m):
+    cls,txt=m[1],m[2]; k=re.match(r'(\d+) (\S+) (\d\d) S(\d)$',txt)
+    if k and k[3]=='26' and k[2] in MN:
+        ex='constable' if cls=='c' else 'si'; f=f'pyq/up-police-{ex}-{k[1]}-{MN[k[2]]}-2026-shift-{k[4]}.html'
+        assert os.path.exists(ROOT+'/'+f),f
+        return f'<a class="tg {cls}" href="{S}{f}">{txt}</a>'
+    return m[0]
+def convert(h,l):
+    b=h[h.index('<body'):]; b=b[b.index('>')+1:b.rindex('<div class="end">')]
+    b=re.sub(r'^<div class="mast">.*?</div>(?=\s*<)','',b[b.index('<div class="mast">'):],count=1,flags=re.S) if False else b[re.search(r'<div class="mast">(?:<div class="brand">.*?</div>)?.*?</div>',b,re.S).end():]
+    b=re.sub(r'<p class="lg">.*?</p>','',b,count=1,flags=re.S)
+    b=re.sub(r'<h3>(.*?)</h3>',r'<h4>\1</h4>',b,flags=re.S); b=re.sub(r'<h2[^>]*>(.*?)</h2>',r'<h3>\1</h3>',b,flags=re.S)
+    toc=[]
+    def part(m):
+        nl=' class="nl"' if 'part nl' in m[0][:20] else ''; toc.append(m[1]); return f'<h2{nl} id="p{len(toc)}">{m[1]}</h2>'
+    b=re.sub(r'<div class="part(?: nl)?"[^>]*>(.*?)</div>',part,b,flags=re.S)
+    for x,y in (('How to use this sheet','How to use this chapter'),('यह शीट','यह अध्याय'),('इस शीट','इस अध्याय'),('पिछली शीटों','पिछले अध्यायों'),('शीटों','अध्यायों'),('शीट','अध्याय')): b=b.replace(x,y)
+    b=re.sub(r'<span class="tg ([abcl])">(.*?)</span>',link,b)
+    def row(m):
+        x=m[1]; k='a' if re.search(r'class="tg [abc]"',x) else ('l' if 'class="tg l"' in x else 'o'); return f'<tr class="r{k}">{x}</tr>'
+    b=re.sub(r'<tbody>(.*?)</tbody>',lambda m:'<tbody>'+re.sub(r'<tr>(.*?)</tr>',row,m[1],flags=re.S)+'</tbody>',b,flags=re.S)
+    def tbl(m):
+        n=len(re.findall(r'<th',m[0].split('</thead>')[0])); t='class=t' in m[0] or 'class="t"' in m[0]
+        x=m[0]; h0=re.search(r'<th(?: [^>]*)?>(.*?)</th>',x)[1]
+        if h0 in('Art.','अनु.'): x=re.sub(r'<td class="k">(?=\d)',f'<td class="k"><i class="ap">{h0} </i>',x)
+        x=re.sub(r'<td class="?t"?>((?:(?!</td>).)*)</td>',lambda c:c[0] if re.search(r'class="(?:tg|no)\b',c[1]) or strip(c[1]) in('','–','-') else f'<td>{c[1]}</td>',x,flags=re.S)
+        hs=[strip(y) for y in re.findall(r'<th(?: [^>]*)?>(.*?)</th>',x)]
+        if len(hs)==6 and hs[:3]==hs[3:] or len(hs)==6 and hs[:2]*3==hs: return f'<div class="tw wide d{3 if hs[:3]==hs[3:] else 2}">{x}</div>'
+        return f'<div class="tw {"facts" if t and n in(3,4,5) else "wide"}">{x}</div>'
+    b=re.sub(r'<table>.*?</table>',tbl,b,flags=re.S)
+    b=b.replace('<th></th>','')
+    # practice questions open one by one
+    q=re.findall(r'<div class="q"><b>Q\d+\.</b>\s*(.*?)</div>',b,re.S); a=re.search(r'<div class="ans"><b>.*?</b>\s*(.*?)</div>',b,re.S)
+    if q and a:
+        an=[re.sub(r'^\s*<b>Q\d+\.</b>\s*','',x).strip() for x in a[1].split('&nbsp;|&nbsp;')]; assert len(q)==len(an),(len(q),len(an))
+        new='<div class="pq">'+''.join(f'<details><summary><b>{i+1}.</b> {x}</summary><p>{y}</p></details>' for i,(x,y) in enumerate(zip(q,an)))+'</div>'
+        i=b.index('<div class="q">'); j=b.index(a[0])+len(a[0]); b=b[:i]+new+b[j:]
+    return b,toc
+TPL={k:open(f'{os.path.dirname(os.path.abspath(__file__))}/tpl/up-police-{v}-notes.html',encoding='utf8').read() for k,v in {'si':'si','con':'constable','both':'si'}.items()}
+CSSN=open(os.path.dirname(os.path.abspath(__file__))+'/notes.css',encoding='utf8').read()
+EX={'si':('UP Police SI','up-police-si.html','up-police-si-notes.html'),'con':('UP Police Constable','up-police-constable.html','up-police-constable-notes.html'),'both':('UP Police','','')}
+def shell(ex,lang,title,desc,kw,url,ld,main,alt='',typ='article'):
+    t=TPL[ex]; i=t.index('</head>'); head,body=t[:i],t[i:]
+    head=re.sub(r'<html lang="\w+">',f'<html lang="{lang}">',head)
+    head=re.sub(r'<title>.*?</title>',lambda m:f'<title>{esc(title)}</title>',head)
+    for n,v in (('name="description"',desc),('name="keywords"',kw),('property="og:title"',title),('property="og:description"',desc),('property="og:url"',S+url),('property="og:type"',typ)):
+        head,c=re.subn(rf'<meta {n} content="[^"]*">',lambda m:f'<meta {n} content="{esc(v)}">',head); assert c==1,n
+    head,c=re.subn(r'<link rel="canonical"[^>]*>',f'<link rel="canonical" href="{S}{url}">'+alt,head); assert c==1
+    head=re.sub(r'<script type="application/ld\+json">.*?</script>\s*','',head,flags=re.S)
+    if lang=='hi': head=head.replace('content="en_IN"','content="X"').replace('content="hi_IN"','content="en_IN"').replace('content="X"','content="hi_IN"')
+    k=head.index('<style>'); head=head[:k]+'<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":ld},ensure_ascii=False)+'</script>\n'+head[k:]+f'<style>/* TSSC-UPNOTES-V1 */\n{CSSN}</style>\n'
+    a=body.index('<div class="np-wrap">'); z=body.index('<!-- Nav auth sync'); body=body[:a]+main+'\n\n'+body[z:]
+    open(f'{OUT}/{url}','w',encoding='utf8').write(head+body)
+def crumb(ls): return {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":S+u} for i,(n,u) in enumerate(ls)]}
+W={'en':dict(asked='asked questions',all='All',a='Asked',l='Likely next',show='Show',inn='In this chapter',how='Tags show the latest paper that asked the fact.',o='SI 2026',g='SI 2021',c='Constable 2026',x='×3 = asked 3 times',lk='Not asked yet, good chance',upd='Checked on',home='Home',notes='Notes',nextt='Now practise it',none='No rows of this kind in this table.',top='Back to the top',err='Found a mistake? Tell us on',tap='Tap a question to see its answer.'),
+'hi':dict(asked='पूछे गए प्रश्न',all='सभी',a='पूछे गए',l='संभावित',show='दिखाएँ',inn='इस अध्याय में',how='टैग बताता है कि यह तथ्य सबसे बाद में किस पेपर में पूछा गया।',o='SI 2026',g='SI 2021',c='कांस्टेबल 2026',x='×3 = 3 बार पूछा गया',lk='अभी नहीं पूछा, संभावना अच्छी',upd='जाँच की तिथि',home='होम',notes='नोट्स',nextt='अब अभ्यास करें',none='इस तालिका में ऐसी पंक्ति नहीं।',top='ऊपर जाएँ',err='कोई ग़लती दिखी? हमें बताएँ:',tap='उत्तर देखने के लिए प्रश्न पर टैप करें।')}
+JS="""<script>/* TSSC-UPNOTES-V1: show all / asked / likely rows */
+(function(){var r=document.querySelector('.un'),b=r.querySelectorAll('.flt button');
+function set(k){r.setAttribute('data-f',k);b.forEach(function(x){x.setAttribute('aria-pressed',x.value===k)});
+r.querySelectorAll('.tw').forEach(function(t){var any=k==='all'||t.querySelector(k==='a'?'.ra':'.rl');t.classList.toggle('none',!any)});
+r.querySelectorAll('h3,h4').forEach(function(h){var n=h.nextElementSibling;h.classList.toggle('none',!!(n&&n.classList.contains('none')))});}
+b.forEach(function(x){x.addEventListener('click',function(){set(x.value)})});})();</script>"""
+CTA={'si':[('SI March 2026 papers','SI मार्च 2026 के पेपर','up-police-si-pyq.html','Free, with solutions','मुफ़्त, हल सहित'),('Law and GK questions asked','पूछे गए क़ानून और GK प्रश्न','up-police-si-law-gk-previous-year-questions.html','Only this subject','केवल यही विषय'),('All SI notes','SI के सभी नोट्स','up-police-si-notes.html','Every chapter, free','हर अध्याय, मुफ़्त')],
+'con':[('Constable papers, 2018 to 2026','कांस्टेबल पेपर, 2018 से 2026','up-police-constable-pyq.html','Free, with solutions','मुफ़्त, हल सहित'),('GK questions asked','पूछे गए GK प्रश्न','up-police-constable-gk-previous-year-questions.html','Only this subject','केवल यही विषय'),('All Constable notes','कांस्टेबल के सभी नोट्स','up-police-constable-notes.html','Every chapter, free','हर अध्याय, मुफ़्त')]}
+CTA['both']=[('SI Hindi questions asked','SI में पूछे गए हिंदी प्रश्न','up-police-si-hindi-previous-year-questions.html','',''),CTA['si'][2],CTA['con'][2]]
+def pat(ex,l,c=0):
+    if ex=='si' and c: return '27 SI पेपर और जून 2026 के कांस्टेबल पेपर' if l=='hi' else '27 SI papers and the June 2026 Constable papers'
+    if ex=='con': return 'जून 2026 के 6 कांस्टेबल और 27 SI पेपर'
+    if ex=='both': return 'UP पुलिस SI और कांस्टेबल, दोनों के लिए'
+    return '27 SI पेपर (2021 और 2026)' if l=='hi' else '27 real SI papers (2021 and 2026)'
+HX={'si':'UP पुलिस SI','con':'UP पुलिस कांस्टेबल','both':'UP पुलिस'}
+COUNT={}
+for ex,grp,en,hi,dsc,src,file in LIVE:
+    got,refs=sheets(src); n=len(refs); COUNT[file]=(n,list(got))
+    for l,(h,_) in got.items():
+        two=len(got)>1; url=file+('-hi' if l=='hi' and two else '')+'.html'; w=W[l]; e,eu,hu=EX[ex]
+        b,toc=convert(h,l); name=hi if l=='hi' else en
+        na,nl=len(re.findall('<tr class="ra"',b)),len(re.findall('<tr class="rl"',b))
+        if l=='hi': title=f'{name} नोट्स: {HX[ex]} | {n} पूछे गए प्रश्न'; desc=f'{HX[ex]} के लिए {name} के मुफ़्त नोट्स: {n} पूछे गए प्रश्न पेपर की तारीख़ के साथ, संभावित तथ्य, ट्रिक और अभ्यास प्रश्न।'; h1=f'{name} नोट्स: {HX[ex]}'; kw=f'{name} नोट्स, {e} {en} notes in Hindi, {e} notes'
+        else: title=f'{name} Notes for {e} | {n} Asked Questions'; desc=f'Free {name} notes for {e}: {n} questions really asked, each with its paper date, plus likely facts, tricks and practice questions. In English and Hindi.'; h1=f'{name} Notes for {e}'; kw=f'{e} {name} notes, {e} constitution notes, {name} notes in Hindi'
+        cr=f'<a href="{S}{eu}">{e}</a> &rsaquo; <a href="{S}{hu}">{w["notes"]}</a>' if ex!='both' else f'<a href="{S}up-police-si-notes.html">SI नोट्स</a> &middot; <a href="{S}up-police-constable-notes.html">कांस्टेबल नोट्स</a>'
+        cl=[('Home',''),(e,eu),('Notes',hu),(name,url)] if ex!='both' else [('Home',''),('UP Police SI Notes','up-police-si-notes.html'),(name,url)]
+        alt=''
+        if two:
+            alt=''.join(f'\n<link rel="alternate" hreflang="{x}" href="{S}{file}{s}.html">' for x,s in (('en',''),('hi','-hi'),('x-default','')))
+        sw=f'<a class="lang" href="{S}{file}{"" if l=="hi" else "-hi"}.html" hreflang="{"en" if l=="hi" else "hi"}">{"Read in English" if l=="hi" else "हिंदी में पढ़ें"}</a>' if two else ''
+        lg=f'<p class="lg">{w["how"]} <span><i class="tg a">14 {"मार्च" if l=="hi" else "Mar"} 26 S1</i> {w["o"]}</span> <span><i class="tg b">13 {"नव." if l=="hi" else "Nov"} 21 S2</i> {w["g"]}</span> '+(f'<span><i class="tg c">8 {"जून" if l=="hi" else "Jun"} 26 S1</i> {w["c"]}</span> ' if 'tg c' in b else '')+f'<span><i class="tg l">{"संभावित" if l=="hi" else "Likely"}</i> {w["lk"]}</span> <span>{w["x"]}</span></p>'
+        tocn=[strip(x) for x in toc]
+        if 'class="pq"' in b:
+            m=[x for x in re.finditer(r'<h[34]>(.*?)</h[34]>',b) if x.start()<b.index('class="pq"')][-1:]
+            if m and b.index('class="pq"')-m[0].end()<60: b=b[:m[0].start()]+f'<h2 id="practice">{m[0][1]}</h2><p class="lg">{w["tap"]}</p>'+b[m[0].end():]; tocn.append(None)
+        tl=''.join(f'<li><a href="#{"practice" if x is None else "p%d"%(i+1)}">{("अभ्यास प्रश्न" if l=="hi" else "Practice questions") if x is None else re.sub(r"^(?:(?:Part |भाग )?[A-Z][:.]|\d+[.]) ?","",x)}</a></li>' for i,x in enumerate(tocn))
+        cta=''.join(f'<a href="{S}{u}"><b>{hh if l=="hi" else ee}</b><span>{dh if l=="hi" else de}</span></a>' for ee,hh,u,de,dh in CTA[ex])
+        main=f'''<div class="np-wrap un" data-f="all" lang="{l}">
+  <div class="crumb"><a href="{S}index.html">{w["home"]}</a> &rsaquo; {cr} &rsaquo; {name}</div>
+  <header class="unh"><div><h1>{h1}</h1><p>{pat(ex,l,any(x.startswith('C ') for x in refs))}</p></div><div class="big"><b>{n}</b><span>{w["asked"]}</span></div>{sw}</header>
+  <nav class="toc" aria-label="{w["inn"]}"><b>{w["inn"]}</b><ol>{tl}</ol></nav>
+  {lg}
+  <div class="flt" role="group" aria-label="{w["show"]}"><button value="all" aria-pressed="true">{w["all"]}</button><button value="a" aria-pressed="false">{w["a"]} <i>{na}</i></button><button value="l" aria-pressed="false">{w["l"]} <i>{nl}</i></button></div>
+  <article>{b}</article>
+  <section class="cta"><h2>{w["nextt"]}</h2><div>{cta}</div></section>
+  <p class="lg foot">{w["upd"]}: {"18 दिसंबर 2026" if l=="hi" else UPD}. {w["err"]} <a href="https://t.me/trickyssc" target="_blank" rel="noopener">t.me/trickyssc</a></p>
+</div>
+{JS}'''
+        ld=[{"@type":"Article","headline":h1,"description":desc,"inLanguage":l,"url":S+url,"dateModified":"2026-12-18","isAccessibleForFree":True,"publisher":{"@type":"Organization","name":"TrickySSC","url":S}},crumb(cl)]
+        shell(ex,l,title,desc,kw,url,ld,main,alt); print(url,n,na,nl,len(main))
+# ---------- two hub pages ----------
+SOON={'si':[('BNS & BNSS','3 chapters','भारतीय न्याय संहिता और BNSS'),('Human Rights, Police and PIL','2 chapters','मानव अधिकार, पुलिस, जनहित याचिका'),('More Special Acts','6 chapters','मोटर वाहन, NSA, RTI, POCSO और अन्य'),('UP GK','5 chapters','उत्तर प्रदेश सामान्य ज्ञान')],
+'con':[('One-Line GK','13 chapters','करेंट अफेयर्स, दिवस, पुस्तकें, भूगोल, इतिहास, विज्ञान'),('UP GK','5 chapters','उत्तर प्रदेश सामान्य ज्ञान')]}
+def card(n,p):
+    ex,grp,en,hi,d,src,f=n
+    if f:
+        c,ls=COUNT[f]; bt=(f'<a href="{S}{f}-hi.html">हिंदी</a><a href="{S}{f}.html">English</a>' if len(ls)>1 else f'<a href="{S}{f}.html">हिंदी</a>')
+        return f'<li><div><h3>{en}</h3><p lang="hi">{hi}</p><p>{d}</p></div><div class="go"><span class="cnt"><b>{c}</b> asked</span>{bt}</div></li>'
+    return f'<li class="soon"><div><h3>{en}</h3><p lang="hi">{hi}</p><p>{d}</p></div><div class="go"><span class="cnt">Opening soon</span></div></li>'
+def keepold(p):
+    t=TPL[p]; i=t.index('<h2',t.index('np-wrap">')); s=[x for x in re.split(r'(?=<h2 )',t[i:t.index('<div id="np-seo-content">')])]
+    pick=lambda k:next(x for x in s if k in x[:260])
+    return pick('exam pattern')
+FAQ={'si':[('Are these notes free?','Yes. All chapter notes are free to read. Only the mock tests are paid.'),('Are the questions really from UP Police SI papers?','Yes. Every coloured tag names the paper and shift that asked the fact. We used 23 papers of 2021 and 4 papers of March 2026.'),('Are the notes in Hindi?','Law chapters are in Hindi and English. Hindi subject chapters are in Hindi.'),('Do the law notes have the new laws?','Yes. Punishments, seats and section numbers are updated to December 2026, and the old one is shown where old books still print it.')],
+'con':[('Are these notes free?','Yes. All chapter notes are free to read. Only the mock tests are paid.'),('Are the questions really from UP Police papers?','Yes. Every coloured tag names the paper and shift that asked the fact, starting with the six Constable papers of June 2026.'),('Are the notes in Hindi?','Yes, all Constable notes are in Hindi.'),('Why are SI questions included?','The board asks many of the same facts in both exams. Constable questions come first, then the SI ones.')]}
+for p in ('si','con'):
+    e,eu,hu=EX[p]; mine=[n for n in N if n[0] in(p,'both')]; gs=list(dict.fromkeys(n[1] for n in mine)); live=sum(bool(n[6]) for n in mine)
+    secs=''.join(f'<section><h2 id="{g.split()[-1].lower()}">{g} <span>{(lambda c:f"{c} chapter"+"s"*(c>1))(sum(n[1]==g for n in mine))}</span></h2><ul class="ch">{"".join(card(n,p) for n in mine if n[1]==g)}</ul></section>' for g in gs)
+    soon=''.join(f'<li><b>{a}</b> <span>{b}</span><br><span lang="hi">{c}</span></li>' for a,b,c in SOON[p])
+    faq=''.join(f'<details class="np-faq"><summary>{q}</summary><p>{a}</p></details>' for q,a in FAQ[p])
+    sub='Law, Constitution and Hindi chapters made only from what the SI papers ask.' if p=='si' else 'Constitution and Hindi chapters made from what the Constable papers ask.'
+    title=f'{e} Notes in Hindi, Free | Chapter-Wise with Asked Questions'; desc=(f'Free UP Police SI notes in Hindi and English: Constitution, Special Acts and General Hindi, chapter by chapter, with the paper date of every asked question.' if p=='si' else 'Free UP Police Constable notes in Hindi: Constitution one-liners and General Hindi, chapter by chapter, with the paper date of every asked question.')
+    kw=f'{e} notes, {e} notes in Hindi, {e} notes free, '+('UP SI constitution notes, UP SI mool vidhi notes' if p=='si' else 'UP Police Constable GK notes, UP Police Hindi notes')
+    main=f'''<div class="np-wrap un hub">
+  <div class="crumb"><a href="{S}index.html">Home</a> &rsaquo; <a href="{S}{eu}">{e}</a> &rsaquo; Notes</div>
+  <header class="unh"><div><h1>{e} Notes</h1><p>{sub}</p></div><div class="big"><b>{len(mine)}</b><span>free chapters</span></div></header>
+  <p class="lg"><span><i class="tg a">14 Mar 26 S1</i> asked in SI 2026</span> <span><i class="tg b">13 Nov 21 S2</i> SI 2021</span> <span><i class="tg c">8 Jun 26 S1</i> Constable 2026</span> <span><i class="tg l">Likely</i> good chance next</span></p>
+  {secs}
+  <section><h2>Coming next</h2><ul class="nx">{soon}</ul></section>
+  <section class="cta"><h2>Now practise it</h2><div>{"".join(f'<a href="{S}{u}"><b>{ee}</b><span>{de}</span></a>' for ee,hh,u,de,dh in CTA[p][:2])}<a href="{S}{eu}"><b>{e} page</b><span>Papers, mocks and notes</span></a></div></section>
+  {keepold(p)}
+  <div id="np-seo-content"><h2>Frequently asked questions</h2>{faq}</div>
+</div>'''
+    ld=[{"@type":"CollectionPage","name":f"{e} Notes","description":desc,"url":S+hu,"isAccessibleForFree":True},crumb([('Home',''),(e,eu),('Notes',hu)]),{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ[p]]}]
+    shell(p,'en',title,desc,kw,hu,ld,main,typ='website'); print(hu,len(mine),live)
