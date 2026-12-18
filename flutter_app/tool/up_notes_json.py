@@ -10,7 +10,7 @@ HIN=['varnamala-sangya-avyay','sandhi-samas-upsarg-pratyay','ling-vachan-karak',
 hin=[(201+i,f'up-police-{x}-notes') for i,x in enumerate(HIN)]
 EN_HIN=['Varnamala, Sangya to Avyay','Sandhi, Samas, Upsarg, Pratyay','Ling, Vachan, Karak, Vachya','Vilom and Samshrut Bhinnarthak','Paryayvachi and Anekarthi','Ek Shabd, Tatsam, Tadbhav','Muhavare and Lokoktiyan','Ras, Chhand, Alankar','Vartani and Vakya Shuddhi','Sahitya 1: Adikal to Ritikal','Sahitya 2: Modern Poetry','Sahitya 3: Prose','Sahitya 4: Awards','Sahitya 5: Bhasha and Rajbhasha']
 SETS={'up-si-notes':[(1+i,f'up-police-si-{x}-notes-hi') for i,x in enumerate(LAW)]+[(101+i,f'up-police-si-{x}-notes-hi') for i,x in enumerate(ACT)]+hin+[(301+i,f'up-police-si-{x}-notes') for i,x in enumerate(LAW+ACT)]+[(401+i,f'up-police-{x}-notes') for i,x in enumerate(HIN)],
-'up-constable-notes':[(1,'up-police-constable-constitution-notes')]+hin}
+'up-constable-notes':[(1,'up-police-constable-constitution-notes-hi')]+hin+[(301,'up-police-constable-constitution-notes')]+[(401+i,f'up-police-{x}-notes') for i,x in enumerate(HIN)]}
 TC={'a':'#C2500F','b':'#475569','c':'#15803D','l':'#6D28D9'}; BAR={'a':'#FF6B00','b':'#94A3B8','c':'#22C55E','l':'#8B6FD0','':'#CBD5E1'}
 BOX={'key':('#FFF1E6','#B4470B'),'trick':('#E8F1FC','#1F4E9E'),'trap':('#FDECEC','#A3211A'),'ex':('#EAF7EE','#1F6B3F')}
 def inner(e):
@@ -87,7 +87,7 @@ for d,ls in SETS.items():
     os.makedirs(f'{OUT}/{d}',exist_ok=True); items=[]
     for n,page in ls:
         it,js,s=chapter(page); it['n']=n; items.append(it)
-        if d=='up-si-notes':  # two tabs, Hindi and English: the group is written under each chapter
+        if True:  # two tabs, Hindi and English: the group is written under each chapter
             if n<300: it['sub']=('संविधान' if n<100 else 'विशेष अधिनियम' if n<200 else 'सामान्य हिंदी')+' · '+it['sub']
             elif n<400: it['sub']=('Constitution' if n<313 else 'Special Acts')+' · '+it['sub']
             else: it['title']=EN_HIN[n-401]; it['sub']='General Hindi (in Hindi) · '+re.search(r'\d+',it['sub'])[0]+' asked questions'

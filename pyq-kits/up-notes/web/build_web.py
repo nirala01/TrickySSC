@@ -107,7 +107,7 @@ CTA={'si':[('SI March 2026 papers','SI मार्च 2026 के पेपर'
 CTA['both']=[('SI Hindi questions asked','SI में पूछे गए हिंदी प्रश्न','up-police-si-hindi-previous-year-questions.html','',''),CTA['si'][2],CTA['con'][2]]
 def pat(ex,l,c=0):
     if ex=='si' and c: return '27 SI पेपर और जून 2026 के कांस्टेबल पेपर' if l=='hi' else '27 SI papers and the June 2026 Constable papers'
-    if ex=='con': return 'जून 2026 के 6 कांस्टेबल और 27 SI पेपर'
+    if ex=='con': return 'जून 2026 के 6 कांस्टेबल और 27 SI पेपर' if l=='hi' else '6 Constable papers of June 2026 and 27 SI papers'
     if ex=='both': return 'UP पुलिस SI और कांस्टेबल, दोनों के लिए'
     return '27 SI पेपर (2021 और 2026)' if l=='hi' else '27 real SI papers (2021 and 2026)'
 HX={'si':'UP पुलिस SI','con':'UP पुलिस कांस्टेबल','both':'UP पुलिस'}
@@ -168,14 +168,14 @@ def keepold(p):
     pick=lambda k:next(x for x in s if k in x[:260])
     return pick('exam pattern')
 FAQ={'si':[('Are these notes free?','Yes. All chapter notes are free to read. Only the mock tests are paid.'),('Are the questions really from UP Police SI papers?','Yes. Every coloured tag names the paper and shift that asked the fact. We used 23 papers of 2021 and 4 papers of March 2026.'),('Where can I get the PDF?','On our Telegram channel, t.me/trickyssc. One chapter PDF is posted there every day from 19 December 2026, free.'),('Are the notes in Hindi?','Law chapters are in Hindi and English. Hindi subject chapters are in Hindi.'),('Do the law notes have the new laws?','Yes. Punishments, seats and section numbers are updated to December 2026, and the old one is shown where old books still print it.')],
-'con':[('Are these notes free?','Yes. All chapter notes are free to read. Only the mock tests are paid.'),('Are the questions really from UP Police papers?','Yes. Every coloured tag names the paper and shift that asked the fact, starting with the six Constable papers of June 2026.'),('Where can I get the PDF?','On our Telegram channel, t.me/trickyssc. One chapter PDF is posted there every day from 19 December 2026, free.'),('Are the notes in Hindi?','Yes, all Constable notes are in Hindi.'),('Why are SI questions included?','The board asks many of the same facts in both exams. Constable questions come first, then the SI ones.')]}
+'con':[('Are these notes free?','Yes. All chapter notes are free to read. Only the mock tests are paid.'),('Are the questions really from UP Police papers?','Yes. Every coloured tag names the paper and shift that asked the fact, starting with the six Constable papers of June 2026.'),('Where can I get the PDF?','On our Telegram channel, t.me/trickyssc. One chapter PDF is posted there every day from 19 December 2026, free.'),('Are the notes in Hindi or English?','The Constitution chapter is in Hindi and English. General Hindi chapters are in Hindi.'),('Why are SI questions included?','The board asks many of the same facts in both exams. Constable questions come first, then the SI ones.')]}
 for p in ('si','con'):
     e,eu,hu=EX[p]; mine=[n for n in N if n[0] in(p,'both')]; gs=list(dict.fromkeys(n[1] for n in mine)); live=sum(bool(n[6]) for n in mine)
     secs=''.join(f'<section><h2 id="{g.split()[-1].lower()}">{g} <span>{(lambda c:f"{c} chapter"+"s"*(c>1))(sum(n[1]==g for n in mine))}</span></h2><ul class="ch">{"".join(card(n,p) for n in mine if n[1]==g)}</ul></section>' for g in gs)
     soon=''.join(f'<li><b>{a}</b> <span>{b}</span><br><span lang="hi">{c}</span></li>' for a,b,c in SOON[p])
     faq=''.join(f'<details class="np-faq"><summary>{q}</summary><p>{a}</p></details>' for q,a in FAQ[p])
     sub='Law, Constitution and Hindi chapters made only from what the SI papers ask.' if p=='si' else 'Constitution and Hindi chapters made from what the Constable papers ask.'
-    title=f'{e} Notes in Hindi, Free | Chapter-Wise with Asked Questions'; desc=(f'Free UP Police SI notes in Hindi and English: Constitution, Special Acts and General Hindi, chapter by chapter, with the paper date of every asked question.' if p=='si' else 'Free UP Police Constable notes in Hindi: Constitution one-liners and General Hindi, chapter by chapter, with the paper date of every asked question.')
+    title=f'{e} Notes in Hindi, Free | Chapter-Wise with Asked Questions'; desc=(f'Free UP Police SI notes in Hindi and English: Constitution, Special Acts and General Hindi, chapter by chapter, with the paper date of every asked question.' if p=='si' else 'Free UP Police Constable notes in Hindi and English: Constitution one-liners and General Hindi, chapter by chapter, with the paper date of every asked question.')
     kw=f'{e} notes, {e} notes in Hindi, {e} notes free, '+('UP SI constitution notes, UP SI mool vidhi notes' if p=='si' else 'UP Police Constable GK notes, UP Police Hindi notes')
     main=f'''<div class="np-wrap un hub">
   {tgtop('en')}
