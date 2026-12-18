@@ -143,7 +143,7 @@ How bands B and C get harder (topics and counts never change):
 
 ## 5. Other rules
 
-- Every mock is rooted in the June 2026 papers and compared with Testbook's full tests as they release.
+- Every mock is rooted in the June 2026 papers alone. No Testbook comparison for this series (decided 18 Dec 2026).
 - Strict dedup: no question repeated in any mock, across all mocks, the PYQs and other exams.
 - Current affairs taken from the latest 8–10 months before the mock's release.
 - Solutions: maths and reasoning at least 4 steps; GK 5 points + exam facts; Hindi one note per option + याद रखें.
