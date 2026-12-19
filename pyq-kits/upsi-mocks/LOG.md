@@ -37,3 +37,6 @@ Numbers only. Never write question text here: this repo is public.
 
 Names: files `up-police-si-2026-mock-NN-questions-EN.csv` (questions-HI, solutions-EN, solutions-HI, figures.docx); mockId `up-police-si_tier1_mockN_en` / `_hi`; subjects `General Hindi`, `Basic Law, Constitution & General Knowledge`, `Numerical & Mental Ability`, `Mental Aptitude, IQ & Reasoning`.
 Not tested end to end: no SI mock is uploaded yet, so Mock 1's upload is the first real test of the uploader and the test page.
+
+## 2026-12-19 – "Pass available soon" on locked mocks (Constable and SI)
+Ashish: a paid mock (Mock 3 on) shows its Premium tag and lock, and a tap says "Pass available soon / पास जल्द उपलब्ध होगा" on the mock list pages, the test pages and in the app (catalog key `passSoon`, app builds from 19 Dec 2026). Full Access and All Mocks Pass holders keep their access. A mock that is not uploaded yet still says "Coming soon".

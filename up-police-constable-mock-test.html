@@ -435,7 +435,7 @@
    "name": "Are the UP Police Constable mock tests free?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Mock 1 and Mock 2 are free with a TrickySSC account. Mock 3 onwards will be available soon. मॉक 1 और 2 फ्री हैं; मॉक 3 से आगे के मॉक जल्द उपलब्ध होंगे।"
+    "text": "Mock 1 and Mock 2 are free with a TrickySSC account. The pass for Mock 3 onwards will be available soon. मॉक 1 और 2 फ्री हैं; मॉक 3 से आगे के मॉक का पास जल्द उपलब्ध होगा।"
    }
   },
   {
@@ -909,7 +909,7 @@ margin:0 0 1rem;}
 .tssc-mobile-menu,.mobile-menu{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
 @media (min-width:1101px) and (max-width:1340px){nav.tssc-nav{padding:0 1rem!important;}nav .nav-links>li>a{padding-left:.48rem!important;padding-right:.48rem!important;letter-spacing:.2px!important;font-size:.84rem!important;}}
 </style>
-<style>body.upp-no-pass .mock-card .mc-paid-tag,body.upp-no-pass .mock-card .mc-locktag{display:none!important;}
+<style>/* TSSC-PASSSOON-V1 (19 Dec 2026): a paid mock keeps its Premium tag and lock while no pass is on sale; only the Unlock button is hidden */body.upp-no-pass .mock-card .mc-locktag{display:none!important;}
 body.upp-no-pass .mock-card.locked .mc-lockover .lo-sub{display:block!important;}body:not(.upp-no-pass) .mock-card.locked .mc-lockover .lo-sub{display:none;}</style>
 </head>
 <body class="upp-no-pass">
@@ -1134,7 +1134,7 @@ letter-spacing:.04em;color:#FDE68A;text-shadow:0 1px 4px rgba(0,0,0,.5);margin-t
     <p class="mlb-sub">Each card opens in Hindi or English as soon as its mock is released — <span lang="hi">हर टेस्ट हिंदी और अंग्रेज़ी दोनों में, शुरू करते समय भाषा चुनें।</span></p>
     <div class="mock-explain" id="explain-tier1"><div class="me-col me-practice"><div class="me-h"><span class="me-ico">&#127919;</span>Mock 1&ndash;25 &middot; Exam level</div><p>At the level of the June 2026 papers, starting easy.</p></div><div class="me-col me-chal"><div class="me-h"><span class="me-ico">&#128293;</span>Mock 26&ndash;50 &middot; A step above</div><p>Mock 26&ndash;35 are a little harder than the real paper and Mock 36&ndash;50 are the hardest of the series.</p></div></div>
 
-    <div class="price-note"><span class="pn-tag">&#127915;</span><span class="pn-txt"><b>Mock 1 and Mock 2 are free with a TrickySSC account.</b><br>Mock 3 onwards will be available soon. <span lang="hi">मॉक 1 और 2 फ्री हैं; मॉक 3 से आगे के मॉक जल्द उपलब्ध होंगे।</span></span></div>
+    <div class="price-note"><span class="pn-tag">&#127915;</span><span class="pn-txt"><b>Mock 1 and Mock 2 are free with a TrickySSC account.</b><br>The pass for Mock 3 onwards will be available soon. <span lang="hi">मॉक 1 और 2 फ्री हैं; मॉक 3 से आगे के मॉक का पास जल्द उपलब्ध होगा।</span></span></div>
 
     <div class="search-row">
       <input type="text" id="mockSearch" placeholder="&#128269; Jump to mock number (e.g. 12)" aria-label="Jump to mock number" oninput="filterMocks()">
@@ -2379,7 +2379,7 @@ letter-spacing:.04em;color:#FDE68A;text-shadow:0 1px 4px rgba(0,0,0,.5);margin-t
       </details>
       <details>
         <summary>Are the UP Police Constable mock tests free?</summary>
-        <p>Mock 1 and Mock 2 are free with a TrickySSC account. Mock 3 onwards will be available soon. मॉक 1 और 2 फ्री हैं; मॉक 3 से आगे के मॉक जल्द उपलब्ध होंगे।</p>
+        <p>Mock 1 and Mock 2 are free with a TrickySSC account. The pass for Mock 3 onwards will be available soon. मॉक 1 और 2 फ्री हैं; मॉक 3 से आगे के मॉक का पास जल्द उपलब्ध होगा।</p>
       </details>
       <details>
         <summary>Is there negative marking?</summary>
@@ -3043,9 +3043,9 @@ function money(c) {
    soon, in English and Hindi. If a pass is ever ticked Live in admin-pricing, this stops by itself. */
 function tsscUppWhen(card) {
   const n = card ? card.getAttribute('data-n') : '';
-  return { h: 'Available soon', hh: 'जल्द उपलब्ध होगा', short: 'Available soon',
-    p:  n ? 'UP Police Constable Mock Test ' + n + ' will be available soon.' : 'The UP Police Constable mocks will be available soon.',
-    ph: n ? 'यूपी पुलिस कांस्टेबल मॉक टेस्ट ' + n + ' जल्द उपलब्ध होगा।' : 'यूपी पुलिस कांस्टेबल के मॉक जल्द उपलब्ध होंगे।' };
+  return { h: 'Pass available soon', hh: 'पास जल्द उपलब्ध होगा', short: 'Pass available soon',
+    p:  n ? 'The pass for UP Police Constable Mock Test ' + n + ' will be available soon.' : 'The UP Police Constable pass will be available soon.',
+    ph: n ? 'यूपी पुलिस कांस्टेबल मॉक टेस्ट ' + n + ' का पास जल्द उपलब्ध होगा।' : 'यूपी पुलिस कांस्टेबल का पास जल्द उपलब्ध होगा।' };
 }
 function tsscPreLock(card) {
   if (UPP_PASS_LIVE) return false;
@@ -3850,7 +3850,7 @@ function tsscPaintLockOverlays() {
     const card = o.closest('.mock-card'), t = o.querySelector('.lo-txt'), sub = o.querySelector('.lo-sub'), soon = o.querySelector('.lo-soon');
     const pre = !UPP_PASS_LIVE;
     if (t) t.textContent = pre ? tsscUppWhen(card).short : 'Unlock with UP Police Constable pass';
-    if (sub) sub.textContent = pre ? 'जल्द उपलब्ध होगा' : 'Tap to get all 50 UP Police Constable mocks';
+    if (sub) sub.textContent = pre ? 'पास जल्द उपलब्ध होगा' : 'Tap to get all 50 UP Police Constable mocks';
     if (soon) { soon.style.display = pre ? 'none' : ''; soon.innerHTML = '&#128197; Coming soon &middot; जल्द'; }
   });
   document.querySelectorAll('.mock-card.tssc-owned .mc-lockover')

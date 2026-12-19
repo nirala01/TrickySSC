@@ -1746,7 +1746,7 @@ async function tgAllowed(uid){
   if(!tgNeedsCheck()) return true;
   if(await tgOwns(uid)) return true;
   if(tgReadFailed) tgCard('&#128260;','Could not verify your access','Your connection dropped while we were checking. If you have already unlocked the mocks, nothing is lost &mdash; just try again.','javascript:location.reload()','Try again');
-  else tgCard('&#128274;','Available soon<br><span lang="hi">जल्द उपलब्ध होगा</span>','Mock Test '+UPP_MOCK_N+' will be available soon. Mock 1 and 2 are free.<br><span lang="hi">मॉक टेस्ट '+UPP_MOCK_N+' जल्द उपलब्ध होगा। मॉक 1 और 2 फ्री हैं।</span>',TG_BUY_URL,'See the mocks / मॉक देखें');
+  else tgCard('&#128274;','Pass available soon<br><span lang="hi">पास जल्द उपलब्ध होगा</span>','The pass for Mock Test '+UPP_MOCK_N+' will be available soon. Mock 1 and 2 are free.<br><span lang="hi">मॉक टेस्ट '+UPP_MOCK_N+' का पास जल्द उपलब्ध होगा। मॉक 1 और 2 फ्री हैं।</span>',TG_BUY_URL,'See the mocks / मॉक देखें');
   return false;
 }
 
