@@ -1590,7 +1590,11 @@ const _pq=new URLSearchParams(location.search);
 const TOPQ=(_pq.get('tier')==='top');
 /* TSSC-UPCH-V1 (2026-12-19): &tier=upp / &tier=upsi plays a UP Police Constable / SI chapter test
    (pyq-chapters/upp|upsi/<chapter>.json, keys cwp_ssc_upp_… / cwp_ssc_upsi_…), apart from the SSC tests. */
-const UPX=({upp:{name:'UP Police Constable',hub:'/up-police-constable-chapter-wise-pyq.html'},upsi:{name:'UP Police SI',hub:'/up-police-si-chapter-wise-pyq.html'}})[_pq.get('tier')]||null;
+const UPX=({upp:{name:'UP Police Constable',slug:'up-police-constable',pos:2,hub:'/up-police-constable-chapter-wise-pyq.html'},upsi:{name:'UP Police SI',slug:'up-police-si',pos:2.5,hub:'/up-police-si-chapter-wise-pyq.html'}})[_pq.get('tier')]||null;
+/* TSSC-UPCH-V2 (19 Dec 2026): UP Police tests use the exam's own marking (Constable +2, SI +2.5, no negative marking),
+   open in Hindi unless the link says English, and go back to their own chapter pages (up-police-…-<chapter>-pyq.html). */
+const MK_POS=UPX?UPX.pos:2, MK_NEG=UPX?0:0.5;
+const UP_SUBJ={law:'Law & Constitution',quant:'Numerical & Mental Ability',gk:'General Knowledge',ga:'General Knowledge',hindi:'General Hindi',reasoning:'Mental Aptitude & Reasoning'};
 const EXAM='ssc', TIER=TOPQ?'top':(UPX?_pq.get('tier'):'all'), EXAM_NAME=UPX?UPX.name:'SSC';
 const PYQ_HUB=TOPQ?'/top-questions.html':(UPX?UPX.hub:'/ssc-pyq-chapterwise.html');
 const TOPQ_LABEL=TOPQ?'Top Questions':(UPX?UPX.name+' PYQ':'SSC PYQ');
@@ -1692,7 +1696,7 @@ const SUBJ=qs.get('subject')||subjectFromChapter(CHID);
 // so a Start Level button on a chapter page skips the level chooser.
 const DEEP_LEVEL=1;   /* PYQ chapter tests have no levels */
 const DEEP_TEST=(function(){const n=parseInt(qs.get('test'),10);return (n>=1&&n<=999)?n:0;})();
-const DEEP_LANG=(function(){const l=qs.get('lang');return (l==='en'||l==='hi')?l:'';})();
+const DEEP_LANG=(function(){const l=qs.get('lang');return (l==='en'||l==='hi')?l:((UPX&&!qs.get('review'))?'hi':'');})();
 /* TSSC-REVIEW-V1 (2026-09-10) — `&review=<attemptId>` reopens the solutions of
    a past attempt of this test: questions load as usual, the saved answers log
    is restored and the result/review screen is rendered read-only. */
@@ -1717,7 +1721,8 @@ function cwLbName(lv,tn){ return (cMeta?cMeta.name:'Chapter PYQ')+' · '+TOPQ_LA
       const u=new URL(location.href); u.searchParams.set('review',o.attemptId); if(o.lang) u.searchParams.set('lang',o.lang); location.replace(u.toString()); }
   }catch(e){}
 })();
-const sMeta=subjectMeta(SUBJ);
+const sMeta=(function(m){ return (UPX&&m&&UP_SUBJ[m.v]) ? Object.assign({},m,{l:UP_SUBJ[m.v],short:UP_SUBJ[m.v]}) : m; })(subjectMeta(SUBJ));
+if(UPX) window.TSSC_CW_MK=[MK_POS,MK_NEG];
 const cMeta=chapterMeta(SUBJ,CHID);
 
 
@@ -2140,7 +2145,7 @@ window.launch=async(timed)=>{
   _reportTestId=(CHID||'chapter')+'_L'+lv+'_T'+tn+(useLang==='hi'?'_hi':'_en');
   if(window.cwResetRating) window.cwResetRating();
 
-  const subTxt=(sMeta?sMeta.short:'')+' \u00b7 SSC PYQ (all exams) \u00b7 '+(useLang==='hi'?'\u0939\u093f\u0902\u0926\u0940':'English');
+  const subTxt=(sMeta?sMeta.short:'')+' \u00b7 '+(UPX?UPX.name+' PYQ':'SSC PYQ (all exams)')+' \u00b7 '+(useLang==='hi'?'\u0939\u093f\u0902\u0926\u0940':'English');
   document.getElementById('examTitle').textContent=(cMeta?cMeta.name:'Chapter Test')+' \u00b7 Test '+tn;
   document.getElementById('userName').textContent=subTxt;
   document.getElementById('cwInstrTitle').textContent=(cMeta?cMeta.name:'Chapter Test')+' \u2014 Test '+tn;
@@ -2158,7 +2163,13 @@ window.launch=async(timed)=>{
 
 function cwFillInstr(){
   const n=questions.length;
-  const mx=document.getElementById('cwInstrMax'); if(mx) mx.textContent=(n*2);
+  const mx=document.getElementById('cwInstrMax'); if(mx) mx.textContent=(n*MK_POS);
+  if(UPX){ try{
+    const v=document.querySelectorAll('#cwInstr .instr-mark-val, .instr-marking .instr-mark-val');
+    if(v[0]) v[0].textContent='+'+MK_POS.toFixed(2); if(v[1]) v[1].textContent='0';
+    const d=document.querySelector('.instr-mark-row.wrong .instr-mark-desc'); if(d) d.textContent='No negative marking';
+    const nt=document.querySelector('.instr-marking-note'); if(nt) nt.innerHTML='Total marks = Correct \u00d7 '+MK_POS+' \u00a0\u2022\u00a0 No negative marking \u00a0\u2022\u00a0 Maximum marks: <strong id="cwInstrMax">'+(n*MK_POS)+'</strong>';
+  }catch(e){} }
   const t=document.getElementById('cwInstrTime'); if(!t) return;
   t.innerHTML = CW.timed
     ? '<li>This test has a single <strong>'+CW.mins+'-minute</strong> timer shown at the top.</li>'
@@ -2275,16 +2286,19 @@ window.cwClose=()=>{
    Otherwise resolve the chapter page ourselves — the one remembered from an
    earlier visit, else the standard slug checked with a HEAD request — and
    fall back to the subject hub / chapter list.                            */
-const CW_PAGE_KEY='tsscPyqChPage:'+EXAM+':'+CHID;
+const CW_PAGE_KEY='tsscPyqChPage:'+EXAM+(UPX?'-'+TIER:'')+':'+CHID;
 const CW_PAGE_SLUG_OVERRIDE={};
 function cwReferrerPath(){ try{ const u=new URL(document.referrer); return (u.origin===location.origin)?u.pathname:''; }catch(e){ return ''; } }
-function cwIsChapterPage(path){ return /^\/ssc-[a-z0-9-]+-pyq\.html$/i.test(path||'') && !/^\/ssc-(cgl|chsl|gd|mts|cpo|je|cgl-tier-2|chsl-tier-2)-pyq\.html$/i.test(path||''); }
+function cwIsChapterPage(path){
+  if(UPX) return new RegExp('^/'+UPX.slug+'-[a-z0-9-]+-pyq\\.html$','i').test(path||'');   /* this exam's hub, subject and chapter pages only */
+  return /^\/ssc-[a-z0-9-]+-pyq\.html$/i.test(path||'') && !/^\/ssc-(cgl|chsl|gd|mts|cpo|je|cgl-tier-2|chsl-tier-2)-pyq\.html$/i.test(path||''); }
 (function cwRememberChapterPage(){
   const ref=cwReferrerPath();
   if(CHID && cwIsChapterPage(ref)){ try{ localStorage.setItem(CW_PAGE_KEY, ref); }catch(e){} }
 })();
 function cwChapterPageGuess(){
   if(!CHID) return '';
+  if(UPX){ const s=CHID.replace(/\./g,'-'); return /^[a-z0-9-]+$/.test(s) ? '/'+UPX.slug+'-'+s+'-pyq.html' : ''; }
   const slug=/^(reason|ga|quant|eng)\./.test(CHID)?CHID.replace(/^[a-z_]+\./,''):CHID.replace('.','-');
   return /^[a-z0-9-]+$/.test(slug) ? '/ssc-'+slug+'-pyq.html' : '';
 }
@@ -2454,7 +2468,7 @@ async function saveChapterAttempt(correct,wrong,skip,marks,pct){
      qstats counters the dashboard's "% got it right" / "Avg time" read (TSSC-QSTATS/QTIME shape). */
   try{
     const lbKey=cwLbKey(CW.lv,CW.tn);
-    recordScore({uid, displayName:uname, paperId:lbKey, paperName:cwLbName(CW.lv,CW.tn), marks, maxMarks:questions.length*2, accuracy:pct, subjectMarks:{}, timeUsed:(window._cwTimeUsed||0)}).catch(()=>{});
+    recordScore({uid, displayName:uname, paperId:lbKey, paperName:cwLbName(CW.lv,CW.tn), marks, maxMarks:questions.length*MK_POS, accuracy:pct, subjectMarks:{}, timeUsed:(window._cwTimeUsed||0)}).catch(()=>{});
     const _qs={}; (window._cwAnsLog||[]).forEach(x=>{ const _t=Math.max(0,Math.round(Number(x.t)||0)); _qs['q'+x.q]={a:increment(x.r==='k'?0:1),c:increment(x.r==='c'?1:0),ts:increment(_t),tn:increment(_t>0?1:0)}; });
     (window.__tsscLbFirst||Promise.resolve(true)).then(_f=>_f===false?null:setDoc(doc(db,'qstats',lbKey),{n:increment(1),total:questions.length,updatedAt:serverTimestamp(),q:_qs},{merge:true})).catch(()=>{});
     /* TSSC-TOPPER-V1 — best attempt so far into qstats/{key}.top (see the full-paper engines) */
@@ -2596,8 +2610,8 @@ window.submitTest=async(auto)=>{
   questions.forEach((q,i)=>{ const a=answers[i]; if(!a) skip++; else if(a===q.correct) correct++; else wrong++;
     window._cwAnsLog.push({q:(parseInt(q.qNum,10)||(i+1)),ch:String(q.chapter||CHID||'').trim(),d:String(q.difficulty||'').trim().toLowerCase(),a:a||'',c:String(q.correct||''),r:(!a?'k':(a===q.correct?'c':'w')),t:Math.round((_qtime[i]||0)/1000)}); });
   window._cwTimeUsed=Math.round(Object.values(_qtime).reduce((x,y)=>x+y,0)/1000);
-  const marks=(correct*2-wrong*0.5);
-  const max=questions.length*2;
+  const marks=(correct*MK_POS-wrong*MK_NEG);
+  const max=questions.length*MK_POS;
   const pct= max? Math.round((marks/max)*1000)/10 : 0;
   if(!REVIEW_ID){
     /* TSSC-DAILYLIMIT-V1 — every real submit counts toward the day's limit; a test with
@@ -2620,8 +2634,8 @@ window.submitTest=async(auto)=>{
     +'<div class="result-verdict '+vcls+'" style="display:inline-flex;">'+vmsg+'</div>'
     +(REVIEW_ID?'<div style="font-size:12px;color:#22C55E;margin-top:8px;">\ud83d\udcd6 Reviewing your attempt'+(function(){try{const t=REVIEW_DOC&&(REVIEW_DOC.timestamp&&REVIEW_DOC.timestamp.toDate?REVIEW_DOC.timestamp.toDate():(REVIEW_DOC.clientSubmittedAt?new Date(REVIEW_DOC.clientSubmittedAt):null));return (t&&!isNaN(t))?' of '+t.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';}catch(_){return '';}})()+' \u2014 nothing is saved or counted again.</div>':'')
     +'<div class="stats">'
-      +'<div class="stat"><div class="stat-val" style="color:#22C55E">'+correct+'</div><div class="stat-lbl">Correct<br><span style="font-size:9px;color:#94A3B8;">+2 each</span></div></div>'
-      +'<div class="stat"><div class="stat-val" style="color:#EF4444">'+wrong+'</div><div class="stat-lbl">Wrong<br><span style="font-size:9px;color:#94A3B8;">\u22120.5 each</span></div></div>'
+      +'<div class="stat"><div class="stat-val" style="color:#22C55E">'+correct+'</div><div class="stat-lbl">Correct<br><span style="font-size:9px;color:#94A3B8;">+'+MK_POS+' each</span></div></div>'
+      +'<div class="stat"><div class="stat-val" style="color:#EF4444">'+wrong+'</div><div class="stat-lbl">Wrong<br><span style="font-size:9px;color:#94A3B8;">'+(MK_NEG?'\u2212'+MK_NEG+' each':'no negative')+'</span></div></div>'
       +'<div class="stat"><div class="stat-val" style="color:#EAB308">'+skip+'</div><div class="stat-lbl">Skipped</div></div>'
       +'<div class="stat" style="background:#FFF7ED;border-color:#FED7AA;"><div class="stat-val" style="color:#FF6B00;">'+marks.toFixed(1)+'</div><div class="stat-lbl">Marks</div></div>'
     +'</div>'
@@ -3944,7 +3958,7 @@ init();
     if(lbM==null||!(lbM>0)){ /* no leaderboard score yet: each question on its own */
       its.forEach(function(it){var q=it.getAttribute('data-qn'),pc=pcOf(it),pOk=Math.min(0.97,0.5+pc/100*0.55),u=seed(q+'p');
         var r=u<pOk?'c':(u<pOk+(1-pOk)*0.6?'w':'k');m[q]=r+(r==='k'?0:topTime(it,q));});return m;}
-    var mk=/tier2/i.test(location.pathname)?[3,1]:[2,0.5];
+    var mk=/tier2/i.test(location.pathname)?[3,1]:(window.TSSC_CW_MK||[2,0.5]);
     var sm=LBT.subjectMarks||{},keys=Object.keys(sm),byKind={},plan=[],sum=0,ok=keys.length>1;
     its.forEach(function(it){var k=secKind(it)||'_';(byKind[k]=byKind[k]||[]).push(it);});
     keys.forEach(function(k){var kk=kindOf(k),v=Number(sm[k])||0;sum+=v;if(!kk||!byKind[kk])ok=false;else plan.push([byKind[kk],v]);});
@@ -4113,7 +4127,7 @@ init();
     var vp=visiblePanel(), ci=vp&&cur(vp);
     var h=ring(cnt.correct,all.length,'#22C55E','Correct')+ring(cnt.wrong,all.length,'#EF4444','Incorrect')+ring(cnt.skip,all.length,'#94A3B8','Unattempted');
     var tl='';
-    if(QS){ if(!TOPMAP)TOPMAP=buildTopMap(); var tc={c:0,w:0,k:0}, mk=/tier2/i.test(location.pathname)?[3,1]:[2,0.5];
+    if(QS){ if(!TOPMAP)TOPMAP=buildTopMap(); var tc={c:0,w:0,k:0}, mk=/tier2/i.test(location.pathname)?[3,1]:(window.TSSC_CW_MK||[2,0.5]);
       all.forEach(function(it){var t=String(TOPMAP[it.getAttribute('data-qn')]||'k0').charAt(0);if(tc[t]!=null)tc[t]++;});
       tl='<div class="rvp-topline">👑 Topper: <b>'+(Math.round((tc.c*mk[0]-tc.w*mk[1])*10)/10)+' marks</b> · ✓ '+tc.c+' · ✕ '+tc.w+' · – '+tc.k+'</div>'; }
     h='<div class="rvp-rings">'+h+'</div>'+tl+'<div class="rvp-flt">'
