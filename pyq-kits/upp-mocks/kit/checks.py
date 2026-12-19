@@ -124,7 +124,12 @@ for r in qe:
     n = r['qNum']; optfig = all(re.fullmatch(r'\(figure \d\)', r['option_' + L]) for L in 'ABCD')
     if optfig and not all(f'Q{n}_opt{i}.png' in F for i in range(1, 5)): bad(n, 'option figures missing')
     if '[FIGURE-BASED]' in r['text'] and f'Q{n}_stem.png' not in F: bad(n, 'stem figure missing')
-if not 16 <= len(F) <= 28: bad('figures', len(F), '(about 22 wanted)')
+SOL = {f for f in F if f.endswith('_sol.png')}; QF = F - SOL
+if not 16 <= len(QF) <= 28: bad('question figures', len(QF), '(about 22 wanted)')
+SOLCH = ('quant.mensuration', 'quant.geometry', 'reason.direction-distance', 'reason.seating-arrangement')   # these solutions always carry a figure (from Mock 2 on)
+if mid != 'm01':
+    for r in qe:
+        if r['chapterId'] in SOLCH and f"Q{r['qNum']}_sol.png" not in SOL: bad(r['qNum'], 'solution figure missing', r['chapterId'])
 
-print(mid, '| sections', dict(sec), '| level', dict(d), '| answers', dict(sorted(key.items())), '| figures', len(F), '| blocks', blocks)
+print(mid, '| sections', dict(sec), '| level', dict(d), '| answers', dict(sorted(key.items())), '| question figures', len(QF), '| solution figures', len(SOL), '| blocks', blocks)
 print('ERRORS:' if err else 'checks: none failed'); [print('  -', e) for e in err]; sys.exit(1 if err else 0)

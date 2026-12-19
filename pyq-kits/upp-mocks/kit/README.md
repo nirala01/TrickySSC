@@ -22,7 +22,10 @@ Read them with the artifact file tool (`read_file` with `paths`, which saves rea
    - `meta.py` – subject, chapterId, level, concept; plus `MOCK, TEMPLATE, BAND, UP_GK, CYBER_GST, CA_SCITECH, CA_DEFENCE, VIRAM` (sets of question numbers)
    - `sol_en_*.py`, `sol_hi_*.py` – maths/reasoning at least 4 steps; GK 5 points + `## Exam Facts` (`## अतिरिक्त तथ्य`) + 2 points
    - `hindi_sol.py` – 2 points, one note per option, `याद रखें: …`
-   - `draw.py` → `fig/Qn_stem.png`, `fig/Qn_opt1..4.png` (about 22 images). Look at every figure.
+   - `draw.py` → `fig/Qn_stem.png`, `fig/Qn_opt1..4.png` (about 22 images), and `fig/Qn_sol.png` for solutions. Look at every figure.
+   - **Solution figures:** every mensuration, geometry, direction-distance and seating question has one (`checks.py` stops without it); add one wherever a picture makes the solution clearer (Venn, clock, ranking, speed-distance). Labelled drawing with the given values and the answer, numbers and symbols or both languages, since EN and HI share it.
+   - **Short trick:** every question has one in the `trick` column. In maths and reasoning it must be a real faster way (ratio, options, unit digit, formula shortcut), not the same steps again.
+   - **Difficulty:** every question is tagged easy / moderate / hard in `meta.py`; the totals must match the level table below.
 4. **Re-solve** every maths and reasoning answer in Python, separately from the solution text. Check current affairs by web search.
 5. **Dedup.** `python3 kit/dedup.py check mNN`. REPEAT = replace the question, always. LOOK = replace it, or write why it is a different question in `mocks/mNN/dedup_ok.json`. Then `python3 kit/dedup.py add mNN`.
 6. **Build.** `python3 kit/build_mock.py mNN` → `mocks/mNN/out/`: 4 CSVs + figures docx.

@@ -26,3 +26,6 @@ Ashish: mock source files must not go into the public repo. They moved to the pr
 
 ## 2026-12-19 – no pass for now, 200 sectional tests
 Ashish: no UP Police pass is sold for now. A locked mock (Mock 3 on) says "Available soon / जल्द उपलब्ध होगा" on the list page and the test page. Every UP Police Constable page now says 200 sectional tests, 50 per subject, in English and Hindi. `mock-test.html` and `mock-test-tier2.html` send UP Police mock links to `test-upp.html`.
+
+## 2026-12-19 – solution figures added to the kit
+From Mock 2 on every mensuration, geometry, direction and seating solution carries a figure (`fig/Qn_sol.png`); `figdocx.py` puts it in the docx and `checks.py` stops without it. Difficulty tags and a short trick on every question were already in the kit. Mock 1 has both, but no solution figures yet.

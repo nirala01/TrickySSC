@@ -10,4 +10,5 @@ D = os.path.abspath(f'{KIT}/../mocks/{mid}'); PREFIX = f'up-police-constable-202
 def run(script, *a):
     r = subprocess.run([sys.executable, '-B', f'{PYQ}/{script}', *a]); r.returncode and sys.exit(r.returncode)
 run('build_shift.py', D, PREFIX)
-if os.path.isdir(f'{D}/fig'): run('figdocx.py', D, PREFIX, f'UP Police Constable 2026 Mock Test {num}')
+if os.path.isdir(f'{D}/fig'):      # own copy of figdocx.py: it also carries the solution figures (Qn_sol.png)
+    r = subprocess.run([sys.executable, '-B', f'{KIT}/figdocx.py', D, PREFIX, f'UP Police Constable 2026 Mock Test {num}']); r.returncode and sys.exit(r.returncode)
