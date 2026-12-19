@@ -1743,7 +1743,7 @@ async function tgAllowed(uid){
   if(!tgNeedsCheck()) return true;
   if(await tgOwns(uid)) return true;
   if(tgReadFailed) tgCard('&#128260;','Could not verify your access','Your connection dropped while we were checking. If you have already unlocked the mocks, nothing is lost &mdash; just try again.','javascript:location.reload()','Try again');
-  else tgCard('&#128274;','Mock Test '+UPP_MOCK_N+' is part of Premium','Mock 1 and 2 are free to attempt. The rest of the UP Police Constable mocks open with the pass.',TG_BUY_URL,'See the mocks');
+  else tgCard('&#128274;','Available soon<br><span lang="hi">जल्द उपलब्ध होगा</span>','Mock Test '+UPP_MOCK_N+' will be available soon. Mock 1 and 2 are free.<br><span lang="hi">मॉक टेस्ट '+UPP_MOCK_N+' जल्द उपलब्ध होगा। मॉक 1 और 2 फ्री हैं।</span>',TG_BUY_URL,'See the mocks / मॉक देखें');
   return false;
 }
 
@@ -2066,7 +2066,7 @@ async function loadTest(){
       if(!mockId) allDocs=allDocs.filter(q=>!q.mockId);   /* TSSC-UPP-MOCK-V1: a mock question never opens through a previous-year link */
       console.log('[TrickySSC] Fetched',allDocs.length,'raw docs');
       if(!allDocs.length){
-        document.getElementById('loader').innerHTML=`<div style="text-align:center;padding:2rem;"><div style="font-size:3rem;">📭</div><div style="font-size:1.4rem;font-weight:700;margin:0.5rem 0;">No Questions Found</div><div style="opacity:0.85;margin-bottom:1.5rem;">${mockId?'This mock has not been released yet.':"This paper hasn't been uploaded yet."}</div><a href="javascript:history.back()" style="background:white;color:#FF6B00;font-family:Rajdhani,sans-serif;font-weight:700;padding:0.6rem 1.5rem;border-radius:10px;text-decoration:none;">← Go Back</a></div>`;
+        document.getElementById('loader').innerHTML=`<div style="text-align:center;padding:2rem;"><div style="font-size:3rem;">📭</div><div style="font-size:1.4rem;font-weight:700;margin:0.5rem 0;">No Questions Found</div><div style="opacity:0.85;margin-bottom:1.5rem;">${mockId?'This mock will be available soon.<br>यह मॉक जल्द उपलब्ध होगा।':"This paper hasn't been uploaded yet."}</div><a href="javascript:history.back()" style="background:white;color:#FF6B00;font-family:Rajdhani,sans-serif;font-weight:700;padding:0.6rem 1.5rem;border-radius:10px;text-decoration:none;">← Go Back</a></div>`;
         return;
       }
       qs=filterDocs(allDocs,lang,shift,heldOn);
