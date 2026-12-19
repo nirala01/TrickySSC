@@ -1072,10 +1072,10 @@ html.tssc-dark .rv-diff.easy,body.tssc-dark .rv-diff.easy{color:#4ADE80;}html.ts
 
         <div class="instr-section-title">&#9201; Time &amp; Submission</div>
         <ol class="instr-list">
-          <li>This test is <strong>sectional</strong>. Each section has its own <strong>15-minute</strong> timer shown at the top, along with the active section's name.</li>
-          <li>When a section's timer reaches zero, that section is submitted automatically and you move to the next section. On the final section, the test ends automatically.</li>
-          <li>You can submit a section early using the <strong>Submit Section</strong> button. Once a section is submitted, you <strong>cannot return to it</strong>, and its remaining time is lost. On the last section the button becomes <strong>Submit Test</strong>.</li>
-          <li>You may freely navigate only within the currently active section; other sections stay locked.</li>
+          <li>This test runs on a <strong>single 60-minute timer</strong> for all 80 questions, as in the SSC GD 2026 exam. There is no sectional timing.</li>
+          <li>When the timer reaches zero, the test is submitted automatically.</li>
+          <li>You can finish early with the <strong>Submit Test</strong> button.</li>
+          <li>You may move freely between the four parts and attempt the questions in any order.</li>
         </ol>
 
         <div class="instr-section-title">&#128202; Question Palette</div>
@@ -1465,6 +1465,9 @@ window.__tsscResumeAdapter={
   busy:()=>!!isSubmitting,
   snap:()=>({a:answers,m:markedForReview,q:currentQ,ts:curTS,tr:tsRemaining,sb:tsSubmitted,qt:_qtime}),
   restore:(s)=>{
+    /* TSSC-GD60-V1: a paper left half-way on the old section clocks goes on with the time left in its unfinished sections */
+    if(GD_ONE_CLOCK&&Array.isArray(s.tr)&&s.tr.length>1&&tsRemaining.length===1){ const _o=parseInt(s.ts,10)||0;
+      s=Object.assign({},s,{ts:0,sb:[false],tr:[s.tr.reduce((t,x,i)=>i<_o?t:t+Math.max(0,parseInt(x,10)||0),0)]}); }
     if(!Array.isArray(s.tr)||s.tr.length!==tsRemaining.length) return false;
     const ts=parseInt(s.ts,10)||0; if(ts<0||ts>=s.tr.length) return false;
     const put=()=>{
@@ -1482,6 +1485,10 @@ window.__tsscResumeAdapter={
 };
 
 const SECTION_DUR=15*60; // 15 minutes per section
+/* TSSC-GD60-V1 (2026-12-20) — SSC GD papers: the section tabs stay, on ONE 60-minute clock with free movement, as in
+   the SSC GD 2026 exam. false = the old four 15-minute section clocks (same switch in mock-test.html). */
+const GD_ONE_CLOCK=true;
+function TU(){ return GD_ONE_CLOCK&&questions.length?[{name:'Paper',label:'SSC GD Paper',from:0,to:questions.length-1}]:sections; }
 let curTS=0, tsRemaining=[], tsSubmitted=[];
 const SUBJECT_SHORT={
   'General Intelligence & Reasoning':'Reasoning',
@@ -2336,7 +2343,7 @@ function renderQ(){_qtTick();
 
   // Blur + disable Next on the last question of the section, Prev on the first.
   // (Navigation is locked within the active section, so use its bounds.)
-  const _ts=sections[curTS];
+  const _ts=TU()[curTS];
   const _lo=_ts?_ts.from:0, _hi=_ts?_ts.to:questions.length-1;
   const _nb=document.getElementById('nextBtn');
   if(_nb){ const atEnd=currentQ>=_hi; _nb.disabled=atEnd; _nb.style.opacity=atEnd?'0.4':''; _nb.style.cursor=atEnd?'not-allowed':''; }
@@ -2349,8 +2356,8 @@ function renderQ(){_qtTick();
 
 window.selectOpt=o=>{ if(answers[currentQ]===o) delete answers[currentQ]; else answers[currentQ]=o; renderQ(); };   /* TSSC-EXAMUI-V1: tap again to unselect */
 window.clearResponse=()=>{ if(answers[currentQ]!==undefined){ delete answers[currentQ]; } renderQ(); };
-window.nextQ=()=>{const ts=sections[curTS];const lim=ts?ts.to:questions.length-1;if(currentQ<lim){currentQ++;renderQ();}};
-window.prevQ=()=>{const ts=sections[curTS];const lo=ts?ts.from:0;if(currentQ>lo){currentQ--;renderQ();}};
+window.nextQ=()=>{const ts=TU()[curTS];const lim=ts?ts.to:questions.length-1;if(currentQ<lim){currentQ++;renderQ();}};
+window.prevQ=()=>{const ts=TU()[curTS];const lo=ts?ts.from:0;if(currentQ>lo){currentQ--;renderQ();}};
 window.goQ=i=>{if(!inActiveTS(i))return;currentQ=i;renderQ();};
 window.markForReview=()=>{markedForReview[currentQ]=!markedForReview[currentQ];renderQ();};
 /* TSSC-EDQ-V1: read-only view of the live test for /tssc-eduquity.js (New SSC exam screen) */
@@ -2622,15 +2629,15 @@ function buildSections(){
   });
   if(sections.length===0&&questions.length>0)
     sections=[{name:'',label:'All Questions',from:0,to:questions.length-1}];
-  // Sectional timing: each subject section gets its own 15-min timer
-  tsRemaining=sections.map(()=>SECTION_DUR);
-  tsSubmitted=sections.map(()=>false);
+  // TSSC-GD60-V1: one 60-minute timer for the paper (or 15 minutes per section when GD_ONE_CLOCK is off)
+  tsRemaining=TU().map(()=>GD_ONE_CLOCK?60*60:SECTION_DUR);
+  tsSubmitted=TU().map(()=>false);
   curTS=0;
 }
 
 // True if question index i is inside the currently active (unlocked) section
 function inActiveTS(i){
-  const t=sections[curTS];
+  const t=TU()[curTS];
   return !!t && i>=t.from && i<=t.to;
 }
 
@@ -2740,7 +2747,7 @@ function startTimer(){
     if(t<=120){ if(tw)tw.style.borderColor='#FCA5A5'; if(tEl)tEl.style.color='#DC2626'; }
     else { if(tw)tw.style.borderColor=''; if(tEl)tEl.style.color=''; }
     const nameEl=document.getElementById('secTimerName');
-    if(nameEl) nameEl.textContent=(sections[curTS]?sections[curTS].label:'');
+    if(nameEl) nameEl.textContent=(TU()[curTS]?TU()[curTS].label:'');
     if(t<=0){clearInterval(timerInterval);timerInterval=null;onSectionTimeUp();}
   }
   tick(); // update display immediately, don't wait 1s
@@ -2748,20 +2755,20 @@ function startTimer(){
 }
 
 function onSectionTimeUp(){
-  if(curTS>=sections.length-1){ submitTest(); }
+  if(curTS>=TU().length-1){ submitTest(); }
   else {
-    tsscToast('⏱ Time is up for '+(sections[curTS]?sections[curTS].label:'this section')+'. Moving to the next section.');
+    tsscToast('⏱ Time is up for '+(TU()[curTS]?TU()[curTS].label:'this section')+'. Moving to the next section.');
     advanceSection();
   }
 }
 
 // Lock current section, move to the next one, restart its timer
 function advanceSection(){
-  if(curTS>=sections.length-1){ submitTest(); return; }
+  if(curTS>=TU().length-1){ submitTest(); return; }
   tsSubmitted[curTS]=true;
   if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
   curTS++;
-  currentQ=sections[curTS].from;
+  currentQ=TU()[curTS].from;
   buildGrid();
   renderQ();
   updateSubmitBtn();
@@ -2770,17 +2777,17 @@ function advanceSection(){
 
 window.confirmSubmitSection=()=>{
   if(typeof isSubmitting!=='undefined' && isSubmitting) return;
-  const last=(curTS>=sections.length-1);
+  const last=(curTS>=TU().length-1);
   if(last){
     if(confirm('Submit the test? This ends the exam and you cannot change any answers.')) submitTest();
   } else {
-    const nm=sections[curTS]?sections[curTS].label:'this section';
+    const nm=TU()[curTS]?TU()[curTS].label:'this section';
     if(confirm('Submit '+nm+'? You will NOT be able to return to it, and its remaining time will be lost.')) advanceSection();
   }
 };
 
 function updateSubmitBtn(){
-  const last=(curTS>=sections.length-1);
+  const last=(curTS>=TU().length-1);
   const label=last?'Submit Test ✓':'Submit Section →';
   const b1=document.getElementById('submitSectionBtn');
   const b2=document.getElementById('sidebarSubmitBtn');

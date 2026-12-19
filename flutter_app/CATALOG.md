@@ -23,7 +23,7 @@ so older app versions do not show it half-working.
 
 A course whose pattern is one of the built-in ones needs no `papers`:
 `timing` = `sections` (one clock per subject) / `sessions` (two halves) / `single` (one clock), with `pos`, `neg`, `unitMin`.
-With `sections`, `"fullMin": 60` puts a full mock on one 60-minute clock with free movement between the section tabs (SSC GD, app builds from 20 Dec 2026); `0` goes back to a clock per section. Previous-year papers are not changed by it.
+With `sections`, `"fullMin": 60` puts full mocks and previous-year papers on one 60-minute clock with free movement between the section tabs (SSC GD, app builds from 20 Dec 2026); `0` goes back to a clock per section.
 
 ## 2. Own papers (`"papers"`) - any pattern
 

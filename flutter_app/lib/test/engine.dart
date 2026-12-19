@@ -110,7 +110,7 @@ class Question {
 }
 
 /// A timed unit: a section (CGL, CHSL: 15 min each), an MTS session (45 min) or
-/// the whole paper (NTPC 90 min, SSC GD mocks 60 min).
+/// the whole paper (NTPC 90 min, SSC GD 60 min).
 class Unit {
   final String label;
   final int from;
@@ -170,9 +170,9 @@ class Rules {
     if (def != null) return def!.partOf(q.subjectRaw, q.qNumOr(i + 1))?.neg ?? def!.neg;
     return !(ex?.negS2 ?? false) ? negBase : (q.qNumOr(i + 1) > ex!.split ? negBase : 0);
   }
-  /// TSSC-GD60-V1: a full mock with section tabs on one clock (catalog "fullMin"; SSC GD: 60 minutes).
+  /// TSSC-GD60-V1: a full mock or previous-year paper with section tabs on one clock (catalog "fullMin"; SSC GD: 60 minutes).
   bool get oneClock => ex != null && ex!.fullMin > 0 && ex!.timing == 'sections' && def == null && !tier2 && !paper && !aic &&
-      mockId.startsWith('${ex!.id}_') && !mockId.contains('__') && !isPyqId(mockId);
+      mockId.startsWith('${ex!.id}_') && !mockId.contains('__');
   int get unitSeconds => (ex?.unitMin ?? 15) * 60;
 
   /// True when the parts of a catalog paper do not all carry the paper's own marks.

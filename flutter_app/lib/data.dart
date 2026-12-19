@@ -33,7 +33,7 @@ class Exam {
   final double neg; // marks cut for a wrong answer (Tier 1)
   final String timing; // sections (one clock per subject) | sessions (two halves) | single (one clock)
   final int unitMin; // minutes of one section / session / the whole paper
-  final int fullMin; // TSSC-GD60-V1: sections only: the full MOCK runs on one clock of this many minutes, tabs stay (0 = a clock per section; previous-year papers are not changed)
+  final int fullMin; // TSSC-GD60-V1: sections only: a full mock or previous-year paper runs on one clock of this many minutes, tabs stay (0 = a clock per section)
   final int split; // sessions: Session II starts after this question number
   final bool negS2; // sessions: negative marking in Session II only
   final String timingNote; // extra words after the timing line
