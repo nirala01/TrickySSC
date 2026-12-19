@@ -1,0 +1,38 @@
+# TSSC-UPCH-V1 (19 Dec 2026): rebuilds the UP Police Constable and SI chapter-wise PYQ tests
+# (pyq-chapters/upp, pyq-chapters/upsi) and the chapter lists on
+# up-police-constable-chapter-wise-pyq.html / up-police-si-chapter-wise-pyq.html.
+# Runs only when you press "Run workflow": it reads the UP Police PYQ question docs once
+# (about 15,000 Firestore reads). Run it after uploading new UP Police PYQ papers.
+
+name: Build UP Police chapter-wise PYQ tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-up-pyq-chapters
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build tests and pages
+        run: python scripts/build_up_pyq_chapters.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A pyq-chapters/upp pyq-chapters/upsi up-police-constable-chapter-wise-pyq.html up-police-si-chapter-wise-pyq.html
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -m "chore: rebuild UP Police chapter-wise PYQ tests"
+          git pull --rebase origin main || true
+          git push

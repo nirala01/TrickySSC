@@ -150,6 +150,7 @@ def norm_shift(v):
 
 def norm_exam(v):
     v = str(v or "").strip().lower().replace("_", "-").replace(" ", "-")
+    if v.startswith("up-police"): return ""                             # TSSC-UPCH-V1: UP Police has its own chapter tests (build_up_pyq_chapters.py)
     if v in ("ntpc-ug", "rrb-ntpc-ug", "rrbntpcug", "ntpcug"): return "rrb-ntpc-ug"   # TSSC-NTPCUG-V1
     if v in ("ntpc", "rrb-ntpc", "rrbntpc"): return "rrb-ntpc"          # TSSC-NTPC-PYQ-V1: not an SSC exam — never prefix it
     if v in ("up-police-constable", "upp", "up-police"): return "up-police-constable"   # not an SSC exam — never prefix it

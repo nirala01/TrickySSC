@@ -1201,7 +1201,7 @@ html.tssc-dark .rv-diff.easy,body.tssc-dark .rv-diff.easy{color:#4ADE80;}html.ts
     }
     // No chapter in the URL: there is nothing this page can do, so leave
     // immediately rather than showing the student a dead end.
-    window.PYQ_HUB=(qp.get('tier')==='top')?'/top-questions.html':'/ssc-pyq-chapterwise.html';   /* TSSC-TOPQ-V1 */
+    window.PYQ_HUB=(qp.get('tier')==='top')?'/top-questions.html':(qp.get('tier')==='upp'?'/up-police-constable-chapter-wise-pyq.html':(qp.get('tier')==='upsi'?'/up-police-si-chapter-wise-pyq.html':'/ssc-pyq-chapterwise.html'));   /* TSSC-TOPQ-V1, TSSC-UPCH-V1 */
     if(!qp.get('chapter') && !qp.get('chapterId')){
       location.replace(PYQ_HUB);
       return;
@@ -1588,9 +1588,12 @@ const _pq=new URLSearchParams(location.search);
 /* TSSC-PYQCH-V2: one chapter test holds that chapter's questions from EVERY SSC exam (CGL, CHSL, GD, …) */
 /* TSSC-TOPQ-V1: &tier=top plays a Top Questions test (top-questions/all/<chapter>.json, keys cwp_ssc_top_…) */
 const TOPQ=(_pq.get('tier')==='top');
-const EXAM='ssc', TIER=TOPQ?'top':'all', EXAM_NAME='SSC';
-const PYQ_HUB=TOPQ?'/top-questions.html':'/ssc-pyq-chapterwise.html';
-const TOPQ_LABEL=TOPQ?'Top Questions':'SSC PYQ';
+/* TSSC-UPCH-V1 (2026-12-19): &tier=upp / &tier=upsi plays a UP Police Constable / SI chapter test
+   (pyq-chapters/upp|upsi/<chapter>.json, keys cwp_ssc_upp_… / cwp_ssc_upsi_…), apart from the SSC tests. */
+const UPX=({upp:{name:'UP Police Constable',hub:'/up-police-constable-chapter-wise-pyq.html'},upsi:{name:'UP Police SI',hub:'/up-police-si-chapter-wise-pyq.html'}})[_pq.get('tier')]||null;
+const EXAM='ssc', TIER=TOPQ?'top':(UPX?_pq.get('tier'):'all'), EXAM_NAME=UPX?UPX.name:'SSC';
+const PYQ_HUB=TOPQ?'/top-questions.html':(UPX?UPX.hub:'/ssc-pyq-chapterwise.html');
+const TOPQ_LABEL=TOPQ?'Top Questions':(UPX?UPX.name+' PYQ':'SSC PYQ');
 // Exam -> subjects. `v` is the value STORED by admin-chapterwise; SUBJECT_TO_CANON maps it to the taxonomy key.
 const SUBJECTS=[
   {v:'reasoning',l:'General Intelligence & Reasoning',short:'Reasoning',tier:1,icon:'\uD83E\uDDE0',color:'#8B5CF6'},
@@ -1804,7 +1807,7 @@ async function fetchTest(lv, tn){
   /* One test = one small JSON built by the GitHub Action (pyq-chapters/all/<chapter>.json):
      the ordered question ids of every set of this chapter, with the paper each question came from.
      Exactly the 25 EN docs (+ their Hindi twins) are then read in one batchGet — no collection scans. */
-  const r=await fetch((TOPQ?'/top-questions/all/':'/pyq-chapters/all/')+encodeURIComponent(CHID)+'.json',{cache:'no-store'});
+  const r=await fetch((TOPQ?'/top-questions/all/':(UPX?'/pyq-chapters/'+TIER+'/':'/pyq-chapters/all/'))+encodeURIComponent(CHID)+'.json',{cache:'no-store'});
   if(!r.ok) throw new Error('No PYQ test list for this chapter yet (HTTP '+r.status+')');
   PYQ_SET=await r.json();
   const set=(PYQ_SET.sets||[]).find(x=>Number(x.n)===Number(tn));
@@ -1845,8 +1848,8 @@ async function init(){
     '<span class="here">'+sMeta.short+'</span><span class="sep">/</span>'+
     '<span class="here">'+cMeta.name+'</span>';
   document.getElementById('chTitle').textContent=cMeta.name;
-  document.getElementById('chSub').innerHTML='<b style="color:'+sMeta.color+'">'+sMeta.l+'</b> · '+(TOPQ?'Top Questions for last moment revision · SSC &amp; Railway PYQs':'SSC CGL · CHSL · GD previous year questions, chapter-wise');
-  document.title=TOPQ?(cMeta.name+' Top Questions Test '+DEEP_TEST+' – Last Moment Revision | TrickySSC'):(cMeta.name+' PYQ Test '+DEEP_TEST+' – SSC Chapter-wise PYQ | TrickySSC');
+  document.getElementById('chSub').innerHTML='<b style="color:'+sMeta.color+'">'+sMeta.l+'</b> · '+(TOPQ?'Top Questions for last moment revision · SSC &amp; Railway PYQs':(UPX?UPX.name+' previous year questions, chapter-wise':'SSC CGL · CHSL · GD previous year questions, chapter-wise'));
+  document.title=TOPQ?(cMeta.name+' Top Questions Test '+DEEP_TEST+' – Last Moment Revision | TrickySSC'):(cMeta.name+' PYQ Test '+DEEP_TEST+' – '+(UPX?UPX.name:'SSC')+' Chapter-wise PYQ | TrickySSC');
 
   /* ── ONE TEST, ONE QUERY ───────────────────────────────────────────────
      This page plays a single test. The chapter page already decided which one,
@@ -2433,7 +2436,7 @@ async function saveChapterAttempt(correct,wrong,skip,marks,pct){
     uid,
     type:'pyq-chapter', src:TOPQ?'top':'pyq', tier:TIER,
     exam:EXAM,
-    examName:(cMeta?cMeta.name:'Chapter PYQ')+(TOPQ?' (Top Questions)':' (PYQ)'),
+    examName:(cMeta?cMeta.name:'Chapter PYQ')+(TOPQ?' (Top Questions)':(UPX?' ('+UPX.name+' PYQ)':' (PYQ)')),
     subject:SUBJ,                         // form key: quant / gk / reasoning ...
     chapter:CHID, chapterId:CHID,
     chapterName:(cMeta?cMeta.name:''),
@@ -2478,6 +2481,7 @@ async function saveChapterAttempt(correct,wrong,skip,marks,pct){
 const CWO_H='https://trickyssc.com/';
 function cwRenderMockOffer(){
   const box=document.getElementById('cwMockOffer'); if(!box) return;
+  if(UPX){ box.innerHTML='<div class="cwo"><div class="cwo-head"><h3 class="cwo-title">Chapter done. Now try a <span>full mock</span></h3><p class="cwo-sub">Mock 1 and 2 of '+UPX.name+' are free. <span lang="hi">मॉक 1 और 2 फ्री हैं।</span></p><a class="cwo-go" href="'+CWO_H+UPX.hub.replace('/','').replace('chapter-wise-pyq','mock-test')+'">See '+UPX.name+' mocks &rarr;</a></div></div>'; return; }   /* TSSC-UPCH-V1: no SSC plans on a UP Police test */
   const H=CWO_H;
   box.innerHTML=
     '<div class="cwo"><div class="cwo-head"><span class="cwo-eyebrow">MOCK TEST SERIES &amp; PLANS</span>'
