@@ -126,10 +126,9 @@ for r in qe:
     if '[FIGURE-BASED]' in r['text'] and f'Q{n}_stem.png' not in F: bad(n, 'stem figure missing')
 SOL = {f for f in F if f.endswith('_sol.png')}; QF = F - SOL
 if not 16 <= len(QF) <= 28: bad('question figures', len(QF), '(about 22 wanted)')
-SOLCH = ('quant.mensuration', 'quant.geometry', 'reason.direction-distance', 'reason.seating-arrangement')   # these solutions always carry a figure (from Mock 2 on)
-if mid != 'm01':
-    for r in qe:
-        if r['chapterId'] in SOLCH and f"Q{r['qNum']}_sol.png" not in SOL: bad(r['qNum'], 'solution figure missing', r['chapterId'])
+SOLCH = ('quant.mensuration', 'quant.geometry', 'reason.direction-distance', 'reason.seating-arrangement')   # these solutions always carry a figure
+for r in qe:
+    if r['chapterId'] in SOLCH and f"Q{r['qNum']}_sol.png" not in SOL: bad(r['qNum'], 'solution figure missing', r['chapterId'])
 
 print(mid, '| sections', dict(sec), '| level', dict(d), '| answers', dict(sorted(key.items())), '| question figures', len(QF), '| solution figures', len(SOL), '| blocks', blocks)
 print('ERRORS:' if err else 'checks: none failed'); [print('  -', e) for e in err]; sys.exit(1 if err else 0)
