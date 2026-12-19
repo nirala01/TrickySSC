@@ -1,0 +1,309 @@
+[Q51]
+S Number the letters ¦ अक्षरों को क्रम दें
+G Q E F O E E U H U R O M O U Y O B Z I S W - vowels are A, E, I, O, U (Y is a consonant). ¦ G Q E F O E E U H U R O M O U Y O B Z I S W - स्वर A, E, I, O, U हैं (Y व्यंजन है)।
+S Check each vowel ¦ प्रत्येक स्वर जाँचें
+Look for the pattern consonant – vowel – vowel. ¦ व्यंजन – स्वर – स्वर का पैटर्न खोजें।
+S Matches ¦ मिलान
+F O E (O fits) and M O U (O fits); every other vowel fails one side. ¦ F O E (O सही) और M O U (O सही); बाकी हर स्वर किसी एक ओर से असफल है।
+S Count ¦ गिनती
+Total = 2. ¦ कुल = 2।
+T Scan for the 3-letter window consonant-vowel-vowel. ¦ व्यंजन-स्वर-स्वर की 3-अक्षरी खिड़की खोजें।
+
+[Q52]
+S Pattern to find ¦ खोजने का पैटर्न
+vowel – consonant – consonant, counting the middle consonant. ¦ स्वर – व्यंजन – व्यंजन, बीच के व्यंजन को गिनें।
+S Scan the series ¦ शृंखला देखें
+K I F R I Z O K U F U I I F U K Y X A B ¦ K I F R I Z O K U F U I I F U K Y X A B
+S Matches ¦ मिलान
+I F R (F fits) and U K Y (K fits; Y is a consonant). Z, K, F after a vowel are followed by vowels, so they fail. ¦ I F R (F सही) और U K Y (K सही; Y व्यंजन है)। स्वर के बाद आने वाले Z, K, F के बाद स्वर है, अतः वे असफल हैं।
+S Count ¦ गिनती
+Total = 2. ¦ कुल = 2।
+T Treat Y as a consonant in these series. ¦ इन शृंखलाओं में Y को व्यंजन मानें।
+
+[Q53]
+S First letters ¦ पहले अक्षर
+D, I, N, S → +5 each, so the next is X. ¦ D, I, N, S → हर बार +5, अतः अगला X।
+S Second letters ¦ दूसरे अक्षर
+W, S, O, K → −4 each, so the next is G. ¦ W, S, O, K → हर बार −4, अतः अगला G।
+S Third letters ¦ तीसरे अक्षर
+F, G, H, I → +1 each, so the next is J. ¦ F, G, H, I → हर बार +1, अतः अगला J।
+S Answer ¦ उत्तर
+XGJ. ¦ XGJ।
+T Break each term into positions and track each column. ¦ हर पद को स्थानों में तोड़कर हर स्तंभ अलग देखें।
+
+[Q54]
+S Fixed positions (1 = top) ¦ निश्चित स्थान (1 = सबसे ऊपर)
+Three above G ⇒ G = 4; five above C ⇒ C = 6; two between D and C ⇒ D = 3. ¦ G के ऊपर तीन ⇒ G = 4; C के ऊपर पाँच ⇒ C = 6; D और C के बीच दो ⇒ D = 3।
+S Place B and E ¦ B और E रखें
+Free places: 1, 2, 5, 7. E just below B needs two adjacent free places: B = 1, E = 2. ¦ खाली स्थान: 1, 2, 5, 7। B के ठीक नीचे E के लिए दो लगातार खाली स्थान चाहिए: B = 1, E = 2।
+S Place A and F ¦ A और F रखें
+A is not at the bottom ⇒ A = 5, F = 7. Order: B, E, D, G, A, C, F. ¦ A सबसे नीचे नहीं ⇒ A = 5, F = 7। क्रम: B, E, D, G, A, C, F।
+S Answer ¦ उत्तर
+The box immediately above F is C. ¦ F के ठीक ऊपर C है।
+T Fill the "only n above" clues first - they give exact places. ¦ पहले "केवल n ऊपर" वाले संकेत भरें - वे सटीक स्थान देते हैं।
+
+[Q55]
+S Cases for G ¦ G के लिए स्थितियाँ
+G is on 2 or 6. Two between G and M ⇒ (G 2, M 5) or (G 6, M 3). ¦ G मंज़िल 2 या 6 पर। G और M के बीच दो ⇒ (G 2, M 5) या (G 6, M 3)।
+S Test G = 2 ¦ G = 2 जाँचें
+E is odd and not 1 ⇒ E = 3 (5 is M); then L = 2, which is G's floor - not possible. ¦ E विषम और 1 नहीं ⇒ E = 3 (5 पर M); तब L = 2, जो G की मंज़िल है - संभव नहीं।
+S Test G = 6 ¦ G = 6 जाँचें
+M = 3, so E = 5, L = 4, F = 2 (two between E and F), H = 1. ¦ M = 3, अतः E = 5, L = 4, F = 2 (E और F के बीच दो), H = 1।
+S Answer ¦ उत्तर
+Between H (1) and L (4): F and M = 2 people. ¦ H (1) और L (4) के बीच: F और M = 2 व्यक्ति।
+T Discard a case as soon as two people need one floor. ¦ जैसे ही दो व्यक्तियों को एक मंज़िल चाहिए, वह स्थिति छोड़ दें।
+
+[Q56]
+S Place Y ¦ Y रखें
+Three above Y ⇒ Y = 4 (1 = top). ¦ Y के ऊपर तीन ⇒ Y = 4 (1 = सबसे ऊपर)।
+S Place B and G ¦ B और G रखें
+One between B and Y ⇒ B = 2 or 6. Three between B and G with G above Y ⇒ B = 6, G = 2; T = 3. ¦ B और Y के बीच एक ⇒ B = 2 या 6। B और G के बीच तीन, G, Y के ऊपर ⇒ B = 6, G = 2; T = 3।
+S Remaining boxes ¦ शेष डिब्बे
+Places 1, 5, 7 for F, H, R. R not next to B (5 or 7) ⇒ R = 1; F above H ⇒ F = 5, H = 7. ¦ स्थान 1, 5, 7 पर F, H, R। R, B के पास नहीं (5 या 7) ⇒ R = 1; F, H के ऊपर ⇒ F = 5, H = 7।
+S Answer ¦ उत्तर
+Below Y: F, B, H = 3 boxes. ¦ Y के नीचे: F, B, H = 3 डिब्बे।
+T With 7 boxes and Y at 4, there are 3 below whatever the rest is. ¦ 7 डिब्बों में Y स्थान 4 पर हो तो उसके नीचे हमेशा 3 डिब्बे होंगे।
+
+[Q57]
+S Common letters ¦ उभयनिष्ठ अक्षर
+MINT and TIME share M, I, T. ¦ MINT और TIME में M, I, T उभयनिष्ठ हैं।
+S Common digits ¦ उभयनिष्ठ अंक
+2674 and 6827 share 2, 6, 7. ¦ 2674 और 6827 में 2, 6, 7 उभयनिष्ठ हैं।
+S Leftovers ¦ शेष
+MINT has N left with 4; TIME has E left with 8. ¦ MINT में N के साथ 4 बचता है; TIME में E के साथ 8 बचता है।
+S Answer ¦ उत्तर
+Code for E = 8. ¦ E का कूट = 8।
+T Cancel the common letters and digits; the odd ones pair up. ¦ उभयनिष्ठ अक्षर और अंक काट दें; बचे हुए आपस में जुड़ते हैं।
+
+[Q58]
+S Rule ¦ नियम
+Vowel → next letter; consonant → previous letter. ¦ स्वर → अगला अक्षर; व्यंजन → पिछला अक्षर।
+S Change each word ¦ प्रत्येक शब्द बदलें
+ABS → BAR; DON → CPM; WER → VFQ; FIR → EJQ. ¦ ABS → BAR; DON → CPM; WER → VFQ; FIR → EJQ।
+S Look for vowels ¦ स्वर खोजें
+BAR has A, EJQ has E; CPM and VFQ have none. ¦ BAR में A, EJQ में E है; CPM और VFQ में कोई नहीं।
+S Answer ¦ उत्तर
+Two clusters have no vowel. ¦ दो अक्षर-समूहों में कोई स्वर नहीं है।
+T Only B, F, J, P, V can turn into vowels (B→A, F→E, J→I, P→O, V→U). ¦ केवल B, F, J, P, V ही स्वर बन सकते हैं (B→A, F→E, J→I, P→O, V→U)।
+
+[Q59]
+S Rule ¦ नियम
+Vowel → next letter; consonant → previous letter. ¦ स्वर → अगला अक्षर; व्यंजन → पिछला अक्षर।
+S Change each word ¦ प्रत्येक शब्द बदलें
+FED → EFC; BAT → ABS; RIB → QJA; TOP → SPO. ¦ FED → EFC; BAT → ABS; RIB → QJA; TOP → SPO।
+S Look for vowels ¦ स्वर खोजें
+Each cluster has a vowel: E, A, A, O. ¦ हर समूह में एक स्वर है: E, A, A, O।
+S Answer ¦ उत्तर
+None of the clusters is without a vowel. ¦ कोई भी समूह स्वर-रहित नहीं है।
+T Every word here has F, B or P, which turn into vowels. ¦ यहाँ हर शब्द में F, B या P है, जो स्वर बन जाते हैं।
+
+[Q60]
+S Change each letter ¦ प्रत्येक अक्षर बदलें
+S→R, A→B, E→F, N→M, C→B, H→G, Y→X. ¦ S→R, A→B, E→F, N→M, C→B, H→G, Y→X।
+S New group ¦ नया समूह
+R B F M B G X. ¦ R B F M B G X।
+S Count repeats ¦ दोहराव गिनें
+Only B appears twice. ¦ केवल B दो बार आता है।
+S Answer ¦ उत्तर
+One letter. ¦ एक अक्षर।
+T A (+1) and C (−1) both land on B. ¦ A (+1) और C (−1) दोनों B पर पहुँचते हैं।
+
+[Q61]
+S Parents of R and N ¦ R और N के माता-पिता
+R is C's daughter; N is R's brother; T is N's father. ¦ R, C की पुत्री है; N, R का भाई है; T, N का पिता है।
+S Gender of C ¦ C का लिंग
+Since T is the father, C is the mother of R and N. ¦ T पिता है, अतः C, R और N की माता है।
+S L's place ¦ L का स्थान
+L is C's brother, i.e. the brother of N's mother. ¦ L, C का भाई है, अर्थात N की माता का भाई।
+S Answer ¦ उत्तर
+L is N's mother's brother (maternal uncle). ¦ L, N की माता का भाई (मामा) है।
+T Two parents of one child: if one is the father, the other is the mother. ¦ एक बच्चे के दो माता-पिता: एक पिता हो तो दूसरा माता।
+
+[Q62]
+S Apply the rule ¦ नियम लगाएँ
+Odd +1, even −2: 6→4, 2→0, 4→2, 7→8, 5→6, 1→2, 8→6. ¦ विषम +1, सम −2: 6→4, 2→0, 4→2, 7→8, 5→6, 1→2, 8→6।
+S New number ¦ नई संख्या
+4028626. ¦ 4028626।
+S Pick the digits ¦ अंक चुनें
+Second from left = 0; second from right = 2. ¦ बाएँ से दूसरा = 0; दाएँ से दूसरा = 2।
+S Sum ¦ योग
+0 + 2 = 2. ¦ 0 + 2 = 2।
+T Change only the two digits you need: 2→0 and 1→2. ¦ केवल ज़रूरी दो अंक बदलें: 2→0 और 1→2।
+
+[Q63]
+S Differences ¦ अंतर
+239 − 211 = 28, 253 − 239 = 14, 281 − 253 = 28, 295 − 281 = 14, 323 − 295 = 28. ¦ 239 − 211 = 28, 253 − 239 = 14, 281 − 253 = 28, 295 − 281 = 14, 323 − 295 = 28।
+S Pattern ¦ पैटर्न
+The differences alternate +28, +14. ¦ अंतर बारी-बारी से +28, +14 हैं।
+S Next term ¦ अगला पद
+323 + 14 = 337. ¦ 323 + 14 = 337।
+T Alternating differences - continue the cycle. ¦ बारी-बारी अंतर - चक्र जारी रखें।
+
+[Q64]
+S Find the rule ¦ नियम खोजें
+2 × 4 + 2 = 10; 4 × 4 + 2 = 18. ¦ 2 × 4 + 2 = 10; 4 × 4 + 2 = 18।
+S Apply to 45 ¦ 45 पर लगाएँ
+45 × 4 + 2 = 180 + 2. ¦ 45 × 4 + 2 = 180 + 2।
+S Answer ¦ उत्तर
+182. ¦ 182।
+T Two pairs: difference 8 for input gap 2 ⇒ multiplier 4. ¦ दो युग्म: इनपुट अंतर 2 पर आउटपुट अंतर 8 ⇒ गुणक 4।
+
+[Q65]
+S Test the first pair ¦ पहला युग्म जाँचें
+63 − 42 = 21. ¦ 63 − 42 = 21।
+S Test the second pair ¦ दूसरा युग्म जाँचें
+84 − 42 = 42. The same rule fits. ¦ 84 − 42 = 42। वही नियम लागू होता है।
+S Apply ¦ लागू करें
+105 − 42 = 63. ¦ 105 − 42 = 63।
+T Division fails (63÷3, 84÷2 differ), so try a fixed subtraction. ¦ भाग काम नहीं करता (63÷3, 84÷2 भिन्न), तो स्थिर घटाव आज़माएँ।
+
+[Q66]
+S Interchange the signs ¦ चिह्न बदलें
+6 × 5 − 10 ÷ 2 + 5 ¦ 6 × 5 − 10 ÷ 2 + 5
+S Division and multiplication ¦ भाग और गुणा
+30 − 5 + 5. ¦ 30 − 5 + 5।
+S Answer ¦ उत्तर
+30. ¦ 30।
+T Rewrite the full expression before solving. ¦ हल करने से पहले पूरा व्यंजक नए चिह्नों से लिखें।
+
+[Q67]
+S Interchange the signs ¦ चिह्न बदलें
+26 + 27 ÷ 3 × 5 − 33 ¦ 26 + 27 ÷ 3 × 5 − 33
+S Division and multiplication (left to right) ¦ भाग और गुणा (बाएँ से दाएँ)
+27 ÷ 3 = 9; 9 × 5 = 45. ¦ 27 ÷ 3 = 9; 9 × 5 = 45।
+S Addition and subtraction ¦ जोड़ और घटाव
+26 + 45 − 33 = 38. ¦ 26 + 45 − 33 = 38।
+T ÷ and × have equal priority - solve them from left to right. ¦ ÷ और × की प्राथमिकता बराबर है - बाएँ से दाएँ हल करें।
+
+[Q68]
+S Pattern in the first pair ¦ पहले युग्म का पैटर्न
+A→I, J→R, M→U: each letter +8. ¦ A→I, J→R, M→U: हर अक्षर +8।
+S Confirm with the second pair ¦ दूसरे युग्म से पुष्टि
+O→W, T→B (wrap), P→X: +8. ¦ O→W, T→B (चक्र), P→X: +8।
+S Test the choices ¦ विकल्प जाँचें
+BIL → JQT: B+8 = J, I+8 = Q, L+8 = T. It fits. ¦ BIL → JQT: B+8 = J, I+8 = Q, L+8 = T। यह सही बैठता है।
+T Check only the first letter of each choice to rule most out. ¦ अधिकतर विकल्प हटाने के लिए हर विकल्प का पहला अक्षर ही जाँचें।
+
+[Q69]
+S First step ¦ पहला चरण
+SHOW → HSOW: the first two letters swap. ¦ SHOW → HSOW: पहले दो अक्षर आपस में बदलते हैं।
+S Second step ¦ दूसरा चरण
+HSOW → HSWO: the last two letters swap. ¦ HSOW → HSWO: अंतिम दो अक्षर आपस में बदलते हैं।
+S Test ¦ जाँच
+ZEAL → EZAL → EZLA follows both steps; the others break one of them. ¦ ZEAL → EZAL → EZLA दोनों चरणों का पालन करता है; बाकी किसी चरण को तोड़ते हैं।
+T Swap 1-2, then swap 3-4. ¦ 1-2 बदलें, फिर 3-4 बदलें।
+
+[Q70]
+S Find the shift ¦ बदलाव खोजें
+X→A, Y→B, M→P, E→H: each +3. ¦ X→A, Y→B, M→P, E→H: हर अक्षर +3।
+S Confirm ¦ पुष्टि
+L→O, F→I, H→K, U→X: +3. ¦ L→O, F→I, H→K, U→X: +3।
+S Apply to INGV ¦ INGV पर लगाएँ
+I→L, N→Q, G→J, V→Y = LQJY. ¦ I→L, N→Q, G→J, V→Y = LQJY।
+T +3 means skip two letters. ¦ +3 का अर्थ है दो अक्षर छोड़ना।
+
+[Q71]
+S Pattern in a group pair ¦ समूह युग्म का पैटर्न
+OM - LJ: O−2 = M, L−2 = J, and O−3 = L. ¦ OM - LJ: O−2 = M, L−2 = J, और O−3 = L।
+S Check the others ¦ अन्य जाँचें
+RP - OM and TR - QO follow the same −2, −3 steps. ¦ RP - OM और TR - QO भी −2, −3 के चरण मानते हैं।
+S Odd pair ¦ असंगत युग्म
+MK - HY: H−2 = F, not Y, and M−5 = H. It breaks the pattern. ¦ MK - HY: H−2 = F, Y नहीं, और M−5 = H। यह पैटर्न तोड़ता है।
+T Check the gap inside each cluster first. ¦ पहले हर समूह के अंदर का अंतर देखें।
+
+[Q72]
+S Pattern ¦ पैटर्न
+RS − WX: each cluster has consecutive letters, and the second starts 5 after the first. ¦ RS − WX: हर समूह में लगातार अक्षर हैं, और दूसरा पहले से 5 आगे शुरू होता है।
+S Check ¦ जाँच
+AB − FG and VW − AB (V+5 = A after wrap) fit. ¦ AB − FG और VW − AB (चक्र के बाद V+5 = A) सही बैठते हैं।
+S Odd pair ¦ असंगत युग्म
+EF − IM: I is only 4 after E, and IM is not consecutive. ¦ EF − IM: I, E से केवल 4 आगे है, और IM लगातार नहीं हैं।
+T Consecutive-letter clusters: spot the one with a gap. ¦ लगातार अक्षरों वाले समूह: अंतराल वाला खोजें।
+
+[Q73]
+S Original order ¦ मूल क्रम
+D O U C E L Y ¦ D O U C E L Y
+S Alphabetical order ¦ वर्णमाला क्रम
+C D E L O U Y ¦ C D E L O U Y
+S Compare position by position ¦ स्थान-दर-स्थान तुलना
+Only the 7th letter Y stays in place. ¦ केवल 7वाँ अक्षर Y अपने स्थान पर रहता है।
+S Answer ¦ उत्तर
+One letter. ¦ एक अक्षर।
+T Write the sorted word under the original and match column by column. ¦ क्रमबद्ध शब्द को मूल के नीचे लिखकर स्तंभवार मिलान करें।
+
+[Q74]
+S East-west movement ¦ पूर्व-पश्चिम गति
+East 51, then west 56 (after two right turns), then east 5: net 51 − 56 + 5 = 0. ¦ पूर्व 51, फिर पश्चिम 56 (दो दाएँ मोड़ के बाद), फिर पूर्व 5: कुल 51 − 56 + 5 = 0।
+S North-south movement ¦ उत्तर-दक्षिण गति
+South 56 (first right from east), then north 65: net 9 km north. ¦ दक्षिण 56 (पूर्व से पहला दायाँ मोड़), फिर उत्तर 65: कुल 9 km उत्तर।
+S Position of P ¦ P की स्थिति
+P is 9 km due north of A. ¦ P, A से ठीक 9 km उत्तर में है।
+S Way back ¦ वापसी
+He must drive 9 km to the south. ¦ उसे 9 km दक्षिण की ओर चलाना होगा।
+T Right turns from east go E → S → W → N → E. ¦ पूर्व से दाएँ मोड़: पूर्व → दक्षिण → पश्चिम → उत्तर → पूर्व।
+
+[Q75]
+S Ends ¦ छोर
+Four between O and Q in a row of six ⇒ they are at the two ends. ¦ छह की पंक्ति में O और Q के बीच चार ⇒ वे दोनों छोरों पर हैं।
+S Place Q and C ¦ Q और C रखें
+C is immediately left of Q, so Q = 6, O = 1, C = 5. ¦ C, Q के ठीक बाएँ है, अतः Q = 6, O = 1, C = 5।
+S Place E, P, D ¦ E, P, D रखें
+One between C and E ⇒ E = 3. P left of D ⇒ P = 2, D = 4. Row: O P E D C Q. ¦ C और E के बीच एक ⇒ E = 3। P, D के बाएँ ⇒ P = 2, D = 4। पंक्ति: O P E D C Q।
+S Answer ¦ उत्तर
+Between P and D: E = 1 person. ¦ P और D के बीच: E = 1 व्यक्ति।
+T Gap of n−2 people means the two sit at the ends. ¦ n−2 व्यक्तियों का अंतर हो तो दोनों छोरों पर बैठते हैं।
+
+[Q76]
+S Place T ¦ T रखें
+Two to the left of T ⇒ T = 3. ¦ T के बाएँ दो ⇒ T = 3।
+S Place Y and J ¦ Y और J रखें
+Three between them, neither at an end ⇒ places 2 and 6. ¦ उनके बीच तीन, कोई छोर पर नहीं ⇒ स्थान 2 और 6।
+S Test Y = 6 ¦ Y = 6 जाँचें
+C = 5, J = 2; free places 1, 4, 7 have no two adjacent seats for D-R - fails. ¦ C = 5, J = 2; खाली स्थान 1, 4, 7 में D-R के लिए दो लगातार स्थान नहीं - असफल।
+S Y = 2 works ¦ Y = 2 सही है
+C = 1, Y = 2, T = 3, D = 4, R = 5, J = 6, V = 7. ¦ C = 1, Y = 2, T = 3, D = 4, R = 5, J = 6, V = 7।
+S Answer ¦ उत्तर
+Five people sit to the left of J. ¦ J के बाएँ पाँच व्यक्ति बैठे हैं।
+T A pair that must sit together needs two adjacent free seats. ¦ साथ बैठने वाले युग्म को दो लगातार खाली स्थान चाहिए।
+
+[Q77]
+S Decode ¦ कूट खोलें
+In 'S # M', S is M's son; in 'M − H', M is H's wife. ¦ 'S # M' में S, M का पुत्र है; 'M − H' में M, H की पत्नी है।
+S Continue ¦ आगे
+In 'H @ Y', H is Y's father; in 'Y % U', Y is U's brother. ¦ 'H @ Y' में H, Y का पिता है; 'Y % U' में Y, U का भाई है।
+S Link ¦ जोड़ें
+S, Y and U are all children of H and M; S is male. ¦ S, Y और U सभी H और M की संतान हैं; S पुरुष है।
+S Answer ¦ उत्तर
+Hence S is U's brother. ¦ अतः S, U का भाई है।
+T Draw the tree left to right as you decode. ¦ कूट खोलते हुए बाएँ से दाएँ वंश-वृक्ष बनाएँ।
+
+[Q78]
+S Pattern ¦ पैटर्न
+symbol – number – symbol. ¦ प्रतीक – संख्या – प्रतीक।
+S Scan ¦ देखें
+5 # 7 @ 2 % 8 & 4 $ 3 ! 9 * 6: symbols and numbers alternate. ¦ 5 # 7 @ 2 % 8 & 4 $ 3 ! 9 * 6: प्रतीक और संख्याएँ बारी-बारी से हैं।
+S Count ¦ गिनती
+7, 2, 8, 4, 3, 9 fit; 5 (first) and 6 (last) do not. Total = 6. ¦ 7, 2, 8, 4, 3, 9 सही; 5 (पहला) और 6 (अंतिम) नहीं। कुल = 6।
+T Alternating series: all numbers except the two ends. ¦ बारी-बारी शृंखला: दोनों छोर छोड़कर सभी संख्याएँ।
+
+[Q79]
+S Combine the statements ¦ कथनों को जोड़ें
+All vines are stars + no star is a rug ⇒ no vine is a rug. ¦ सभी बेलें तारे हैं + कोई तारा गलीचा नहीं ⇒ कोई बेल गलीचा नहीं।
+S Conclusion I ¦ निष्कर्ष I
+"No rug is a vine" is the converse of "no vine is a rug" - it follows. ¦ "कोई गलीचा बेल नहीं" - "कोई बेल गलीचा नहीं" का विलोम है - अनुसरण करता है।
+S Conclusion II ¦ निष्कर्ष II
+"Some rugs are vines" contradicts this - it does not follow. ¦ "कुछ गलीचे बेलें हैं" इसके विपरीत है - अनुसरण नहीं करता।
+S Answer ¦ उत्तर
+Only conclusion I follows. ¦ केवल निष्कर्ष I अनुसरण करता है।
+T All + No = No (and the "No" can be reversed). ¦ सभी + कोई नहीं = कोई नहीं (और "कोई नहीं" को उलटा जा सकता है)।
+
+[Q80]
+S Combine the statements ¦ कथनों को जोड़ें
+All bags are purses + no purse is a suitcase ⇒ no bag is a suitcase. ¦ सभी बैग पर्स हैं + कोई पर्स सूटकेस नहीं ⇒ कोई बैग सूटकेस नहीं।
+S Conclusion I ¦ निष्कर्ष I
+It is exactly the derived result - follows. ¦ यह ठीक निकाला गया परिणाम है - अनुसरण करता है।
+S Conclusion II ¦ निष्कर्ष II
+"Some suitcases are purses" goes against "no purse is a suitcase" - does not follow. ¦ "कुछ सूटकेस पर्स हैं", "कोई पर्स सूटकेस नहीं" के विपरीत है - अनुसरण नहीं करता।
+S Answer ¦ उत्तर
+Only conclusion I follows. ¦ केवल निष्कर्ष I अनुसरण करता है।
+T All + No = No. ¦ सभी + कोई नहीं = कोई नहीं।

@@ -1,0 +1,27 @@
+# RRB Group D 2025 PYQ kit (Level-1)
+
+100 questions, +1 / −1/3, 90 minutes, exam `rrb-group-d`, tier `tier1`, year `2025` for every shift of the cycle (so the site lists them together as "RRB Group D 2025"); heldOn is the real date.
+Subjects in the CSVs, exactly, same on EN and HI files: Mathematics (25) / General Intelligence & Reasoning (30) / General Science (25) / General Awareness & Current Affairs (20). Each question takes its subject from the paper's own section. The paper's own question order is kept (the Blackbook papers print Science 1-25, Maths 26-50, Reasoning 51-80, GA 81-100).
+Prefix: `rrb-group-d-2025-DD-mon-shift-N`.
+
+## Sets
+| Folder | Date | Shift | Prefix | Status |
+|---|---|---|---|---|
+| set01 | 03 Aug 2026 (9:00-10:30) | 1 | rrb-group-d-2025-03-aug-shift-1 | DONE (100/100) |
+| set02 | 03 Aug 2026 (12:45-2:15) | 2 | rrb-group-d-2025-03-aug-shift-2 | PDF received 19 Dec 2026 |
+| set03 | 03 Aug 2026 (4:30-6:00) | 3 | rrb-group-d-2025-03-aug-shift-3 | PDF received 19 Dec 2026 |
+
+Source: Blackbook app PDFs ("RRB Group D 2025 Level-1 (CEN 09/2025) - 48 Papers - QMaths"), English only; the ticks are Blackbook's key, not the board's. These are papers of the CEN 09/2025 cycle held from 3 Aug 2026, not of CEN 08/2024 (27 Nov 2025 - 16 Jan 2026).
+**Uploader:** `metaFromPrefix` reads year 2025 from the prefix, so heldOn comes out as 2025-MM-DD. In step 2 of batch-uploader.html set heldOn to the real date (2026-08-03 for set01-03).
+
+## Commands (from this folder)
+`python3 kit/checks_src.py setNN`, `python3 kit/build_shift.py setNN PREFIX`, `python3 kit/checks.py setNN PREFIX` (must print "errors: none"), `python3 setNN/figs.py` (figures), `python3 kit/figdocx.py setNN PREFIX "title"`.
+
+## Format
+`src_*.txt`: `[Qn]`, `EN:`, `HI:` (`||` = new line in the stem), `A:`-`D:` as `english | hindi` (one text = both), `ANS:`, `META: section;chapterId;difficulty;concept` with section M / R / S / G and chapterId from kit/valid_chapters.txt (quant.* for M, reason.* for R, ga.* for S and G).
+`sol_*.txt`: every line `English ¦ Hindi`. Maths / Reasoning: `S step title` then body lines, at least 3 steps, then `T trick`. Science / GK: `- point` x3+, `F exam fact` x2+, `T trick`. Never name an option by its letter in a solution (checks.py catches "option A" / "विकल्प A"); build_shift.py adds the verdict line. A body line must not start with "S ", "T ", "F " or "- " (it would be read as a marker; write "Hence S is ..." instead).
+Figures in `setNN/fig`: `Qn_stem.png` (question, with `[FIGURE-BASED] ` at the start of EN and HI), `Qn_opt1..4.png`, `Qn_sol.png` (solution figure; required for quant.mensuration, quant.geometry and reason.direction-distance). tools/solfig.py draws pies, solids, sectors and direction paths; tools/cutlib.py cuts figures from page PNGs.
+tools/digital (from the UPSI kit) is for digital response sheets, if any come.
+
+## Doubtful keys
+- set01: no key changed. Q93 stem: "in 2026" dropped (SACHET was built earlier; 2026 is only the news date). Q11 (sulphide ores: Zn, Fe, Pb in the middle; Cu, also a sulphide ore, is lower). Q12 (key A is the best of four loose statements). GA Q81-Q100 checked against news reports (Q85 Mumbai 17 Feb 2026, Q87 London 26 Oct 2026, Q88 Alcaraz, Q89 TARA 7 May 2026, Q90 TVK 108 seats, Q99 MP Sports Dept); Q82, Q84, Q91, Q92, Q95, Q98 kept as Blackbook's key.
