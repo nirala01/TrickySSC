@@ -3,8 +3,9 @@
 | Mock | Template | Level (E/M/H) | Built | Dedup | CSVs + checks | Uploaded |
 |---|---|---|---|---|---|---|
 | 1 | T1 | 105/41/4 | 2026-12-18 | 0 repeats, 14 looked at and kept, added to the index | passed | not yet |
+| 2 | T2 | 105/41/4 | 2026-12-19 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 2** – template T2 (Mixed part → Hindi → GK → Numerical core → Mixed rest), level 105/41/4.
+**Next: Mock 3** – template T3 (GK → Mixed → Hindi → Numerical core), level 105/41/4.
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -29,3 +30,9 @@ Ashish: no UP Police pass is sold for now. A locked mock (Mock 3 on) says "Avail
 
 ## 2026-12-19 – solution figures added to the kit
 From Mock 2 on every mensuration, geometry, direction and seating solution carries a figure (`fig/Qn_sol.png`); `figdocx.py` puts it in the docx and `checks.py` stops without it. Difficulty tags and a short trick on every question were already in the kit. Mock 1 got its 14 solution figures the same day (`draw_sol.py` in its private source file shows the drawing style); only its figures docx changed.
+
+## 2026-12-19 – Mock 2
+- GK 38, Hindi 37, maths 33, reasoning 42; 23 question figure images (8 questions), 21 solution figures; answers A37 B38 C38 D37.
+- Dedup: 13 repeats and 5 near matches found while writing were replaced; final check 0 repeats, 9 looked at and kept.
+- All maths and reasoning answers re-solved (code, and figure questions by eye); 7 current affairs facts (July–December 2026) checked by web search.
+- Sources and the new index are in the private store (`m02.json`, `mocks.jsonl`).
