@@ -149,8 +149,8 @@ for ex,grp,en,hi,dsc,src,file in LIVE:
         if ex=='con': b=noSI(b,l); toc=[noSI(x,l) for x in toc]
         name=hi if l=='hi' else en
         na,nl=len(re.findall('<tr class="ra"',b)),len(re.findall('<tr class="rl"',b))
-        if l=='hi': title=f'{name} नोट्स: {HX[ex]} | {n} पूछे गए प्रश्न'; desc=f'{HX[ex]} के लिए {name} के मुफ़्त नोट्स: {n} पूछे गए प्रश्न पेपर की तारीख़ के साथ, संभावित तथ्य, ट्रिक और अभ्यास प्रश्न।'; h1=f'{name} नोट्स: {HX[ex]}'; kw=f'{name} नोट्स, {e} {en} notes in Hindi, {e} notes'
-        else: title=f'{name} Notes for {e} | {n} Asked Questions'; desc=f'Free {name} notes for {e}: {n} questions really asked, each with its paper date, plus likely facts, tricks and practice questions. In English and Hindi.'; h1=f'{name} Notes for {e}'; kw=f'{e} {name} notes, {e} constitution notes, {name} notes in Hindi'
+        if l=='hi': title=f'{name} नोट्स: {HX[ex]} | {n} पूछे गए प्रश्न'; desc=f'{HX[ex]} के लिए {name} के मुफ़्त नोट्स: {n} पूछे गए प्रश्न पेपर की तारीख़ के साथ, संभावित तथ्य और ट्रिक।'; h1=f'{name} नोट्स: {HX[ex]}'; kw=f'{name} नोट्स, {e} {en} notes in Hindi, {e} notes'
+        else: title=f'{name} Notes for {e} | {n} Asked Questions'; desc=f'Free {name} notes for {e}: {n} questions really asked, each with its paper date, plus likely facts and tricks. In English and Hindi.'; h1=f'{name} Notes for {e}'; kw=f'{e} {name} notes, {e} constitution notes, {name} notes in Hindi'
         cr=f'<a href="{S}{eu}">{e}</a> &rsaquo; <a href="{S}{hu}">{w["notes"]}</a>' if ex!='both' else f'<a href="{S}up-police-si-notes.html">SI नोट्स</a> &middot; <a href="{S}up-police-constable-notes.html">कांस्टेबल नोट्स</a>'
         cl=[('Home',''),(e,eu),('Notes',hu),(name,url)] if ex!='both' else [('Home',''),('UP Police SI Notes','up-police-si-notes.html'),(name,url)]
         alt=''
@@ -163,7 +163,8 @@ for ex,grp,en,hi,dsc,src,file in LIVE:
         tocn=[strip(x) for x in toc]
         if 'class="pq"' in b:
             m=[x for x in re.finditer(r'<h[34]>(.*?)</h[34]>',b) if x.start()<b.index('class="pq"')][-1:]
-            if m and b.index('class="pq"')-m[0].end()<60: b=b[:m[0].start()]+f'<h2 id="practice">{m[0][1]}</h2><p class="lg">{w["tap"]}</p>'+b[m[0].end():]; tocn.append(None)
+            i=b.index('<div class="pq">'); j=b.index('</details></div>',i)+len('</details></div>')
+            b=b[:m[0].start() if m and i-m[0].end()<60 else i]+b[j:]   # no practice questions in study notes (18 Dec 2026)
         tl=''.join(f'<li><a href="#{"practice" if x is None else "p%d"%(i+1)}">{("अभ्यास प्रश्न" if l=="hi" else "Practice questions") if x is None else re.sub(r"^(?:(?:Part |भाग )?[A-Z][:.]|\d+[.]) ?","",x)}</a></li>' for i,x in enumerate(tocn))
         cta=''.join(f'<a href="{S}{u}"><b>{hh if l=="hi" else ee}</b><span>{dh if l=="hi" else de}</span></a>' for ee,hh,u,de,dh in CTA[ex])
         main=f'''<div class="np-wrap un" data-f="all" lang="{l}">
@@ -181,7 +182,7 @@ for ex,grp,en,hi,dsc,src,file in LIVE:
 {JS}'''
         ld=[{"@type":"Article","headline":h1,"description":desc,"inLanguage":l,"url":S+url,"dateModified":"2026-12-18","isAccessibleForFree":True,"publisher":{"@type":"Organization","name":"TrickySSC","url":S}},crumb(cl)]
         shell(ex,l,title,desc,kw,url,ld,main,alt); print(url,n,na,nl,len(main))
-# ---------- two hub pages: every subject, every chapter = Notes + Practice questions ----------
+# ---------- two hub pages: every subject, every chapter = Notes ----------
 # a chapter is (English name, Hindi name, notes file or '', practice page or ''); a notes file with -hi has both languages
 def live(exs,grp): return [(n[2],n[3],n[6],'') for n in N if n[0] in exs and n[1]==grp]
 PRACTICE={}  # notes file or English name -> practice page; filled when Duet's questions are checked
@@ -204,7 +205,7 @@ def chap(i,c):
     else: nb='<span class="nb off">Notes soon</span>'
     u=f'{S}{f}{"-hi" if two else ""}.html'; ttl=f'<b>{en}</b><span lang="hi">{hi}</span>'
     cnt=f'<em>{COUNT[f][0]} asked questions</em>' if f in COUNT else ''
-    pb=f'<a class="pb" href="{S}{pr}">Practice questions</a>' if pr else '<span class="pb off">Practice questions soon</span>'
+    pb=''   # no practice questions in study notes (18 Dec 2026); practice is in the paid chapter-wise mocks
     return f'<li><i>{i}</i>'+(f'<a class="ct" href="{u}">{ttl}{cnt}</a>' if f else f'<div class="ct">{ttl}</div>')+f'<div class="bt">{nb}{pb}</div></li>'
 def keepold(p):
     t=TPL[p]; i=t.index('<h2',t.index('np-wrap">')); s=[x for x in re.split(r'(?=<h2 )',t[i:t.index('<div id="np-seo-content">')])]
@@ -218,7 +219,7 @@ for p in ('si','con'):
     jump=''.join(f'<a href="#{k}">{en}</a>' for k,en,hi,cs in subs)
     secs=''.join(f'<details class="sub" id="{k}"{" open" if n==0 else ""}><summary><span><b>{en}</b><span lang="hi">{hi}</span></span><em>{sum(bool(c[2]) for c in cs)} of {len(cs)} notes ready</em></summary><ol class="chl">{"".join(chap(i+1,c) for i,c in enumerate(cs))}</ol></details>' for n,(k,en,hi,cs) in enumerate(subs))
     faq=''.join(f'<details class="np-faq"><summary>{q}</summary><p>{a}</p></details>' for q,a in FAQ[p])
-    sub='Every subject, chapter by chapter. Open a chapter for its notes or its practice questions.'
+    sub='Every subject, chapter by chapter. Open a chapter to read its notes.'
     title=f'{e} Notes in Hindi, Free | Chapter-Wise with Asked Questions'; desc=(f'Free UP Police SI notes in Hindi and English: Constitution, Special Acts and General Hindi, chapter by chapter, with the paper date of every asked question.' if p=='si' else 'Free UP Police Constable notes in Hindi and English: the full Constitution, one-liners for revision and General Hindi, chapter by chapter, with every asked fact marked.')
     kw=f'{e} notes, {e} notes in Hindi, {e} notes free, '+('UP SI constitution notes, UP SI mool vidhi notes' if p=='si' else 'UP Police Constable GK notes, UP Police Hindi notes')
     main=f'''<div class="np-wrap un hub">
