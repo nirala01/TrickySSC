@@ -540,13 +540,88 @@ window.addEventListener('scroll',function(){tt.classList.toggle('on',window.scro
 tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
 })();
 
+/* TSSC-CAHUB-LANG-V1 (19 Dec 2026): English / हिंदी on this page. English by default for SSC and Railway;
+   the UP Police Constable and SI pages link here with ?lang=hi, so they open in Hindi.
+   ?lang=hi|en wins, then the choice kept in this browser (same key as the topic pages), then English.
+   Every section link carries the choice, so a section opens in the same language. */
 (function(){
 var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-function lab(m){var p=m.split('-');return MN[+p[1]-1]+' '+p[0];}
+var MH=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+var LANG=(function(){var q=new URLSearchParams(location.search).get('lang');if(q==='hi'||q==='en')return q;try{var v=localStorage.getItem('tssc_ca_lang');if(v==='hi'||v==='en')return v;}catch(e){}return 'en';})();
+var WIN=null;
+function lab(m){var p=m.split('-');return (LANG==='hi'?MH:MN)[+p[1]-1]+' '+p[0];}
+var HI={
+ 'Topic-wise current affairs · ':'टॉपिक-वार करेंट अफेयर्स · ',
+ 'Topic-wise Current Affairs 2026 for <em>SSC &amp; Railway Exams</em>':'टॉपिक-वार करेंट अफेयर्स 2026 <em>SSC, रेलवे और UP पुलिस परीक्षाओं के लिए</em>',
+ 'A whole year of current affairs, sorted into the sections SSC actually asks from. Read one section month by month, then attempt its practice tests.':'पूरे साल के करेंट अफेयर्स, उन्हीं हिस्सों में बँटे जिनसे परीक्षा में प्रश्न आते हैं। एक हिस्सा महीने-दर-महीने पढ़ें, फिर उसके अभ्यास टेस्ट दें।',
+ 'Months':'महीने','Sections':'टॉपिक','Practice MCQs':'अभ्यास प्रश्न','Notes are free':'नोट्स फ्री',
+ '⚡ Reading today\'s news?':'⚡ आज की खबरें पढ़नी हैं?',
+ 'Daily current affairs – one page per day':'रोज़ के करेंट अफेयर्स – हर दिन का एक पेज',
+ 'For the latest days, use the daily pages. Topic-wise notes are added month by month.':'ताज़ा दिनों के लिए रोज़ के पेज देखें। टॉपिक-वार नोट्स हर महीने जुड़ते हैं।',
+ 'Daily CA →':'रोज़ के CA →',
+ 'Monthly sections · ':'मासिक टॉपिक · ',
+ 'Each section has notes for every month, newest first, and its own practice tests.':'हर टॉपिक में हर महीने के नोट्स हैं (नया महीना पहले) और उसके अपने अभ्यास टेस्ट।',
+ 'Economic Survey and Budget':'आर्थिक सर्वेक्षण और बजट',
+ 'One page each with the key highlights, and 50 practice questions per page.':'दोनों का एक-एक पेज, मुख्य बातों और 50 अभ्यास प्रश्नों के साथ।',
+ 'International':'अंतरराष्ट्रीय','National':'राष्ट्रीय','Economic':'आर्थिक','Science and Technology':'विज्ञान एवं प्रौद्योगिकी','Sports Affairs':'खेल',
+ 'Awards and Honours':'पुरस्कार एवं सम्मान','Conferences, Meetings, Fairs, Festivals and Exhibitions':'सम्मेलन, बैठकें, मेले, उत्सव एवं प्रदर्शनियाँ',
+ 'Election and Appointments':'चुनाव एवं नियुक्तियाँ','Campaigns, Operations and Military Exercises':'अभियान, ऑपरेशन एवं सैन्य अभ्यास','Important Days':'महत्वपूर्ण दिवस',
+ 'Economic Survey':'आर्थिक सर्वेक्षण','Budget 2026':'बजट 2026',
+ "World events, summits, treaties, global indices and India's foreign relations.":'विश्व की घटनाएँ, शिखर सम्मेलन, संधियाँ, वैश्विक सूचकांक और भारत के विदेश संबंध।',
+ 'Government schemes, new laws, policy decisions, firsts and national events.':'सरकारी योजनाएँ, नए कानून, नीतिगत फैसले, पहली बार की घटनाएँ और राष्ट्रीय घटनाएँ।',
+ 'RBI decisions, banking, trade deals, economic reports and key projects.':'RBI के फैसले, बैंकिंग, व्यापार समझौते, आर्थिक रिपोर्ट और प्रमुख परियोजनाएँ।',
+ 'ISRO and space missions, defence tech, AI, health and new discoveries.':'ISRO और अंतरिक्ष मिशन, रक्षा तकनीक, AI, स्वास्थ्य और नई खोजें।',
+ 'Tournaments, winners, venues, records and firsts in Indian sport.':'टूर्नामेंट, विजेता, स्थल, रिकॉर्ड और भारतीय खेलों में पहली बार।',
+ 'National and international awards, winners and the bodies that give them.':'राष्ट्रीय और अंतरराष्ट्रीय पुरस्कार, विजेता और उन्हें देने वाली संस्थाएँ।',
+ 'Summits, meetings, fairs, festivals and exhibitions with hosts and themes.':'शिखर सम्मेलन, बैठकें, मेले, उत्सव और प्रदर्शनियाँ, मेज़बान और थीम के साथ।',
+ 'New heads of institutions, constitutional posts, elections and resignations.':'संस्थाओं के नए प्रमुख, संवैधानिक पद, चुनाव और इस्तीफे।',
+ 'Joint exercises, operations, campaigns and defence inductions.':'संयुक्त अभ्यास, ऑपरेशन, अभियान और रक्षा में नए शामिल उपकरण।',
+ 'National and international days with their 2026 themes.':'राष्ट्रीय और अंतरराष्ट्रीय दिवस, उनकी 2026 की थीम के साथ।',
+ 'Economic Survey highlights: growth, inflation, sectors and key numbers asked in exams.':'आर्थिक सर्वेक्षण की मुख्य बातें: विकास दर, महँगाई, क्षेत्र और परीक्षा में पूछे जाने वाले आँकड़े।',
+ 'Union Budget 2026 highlights: taxes, allocations, schemes and announcements.':'केंद्रीय बजट 2026 की मुख्य बातें: कर, आवंटन, योजनाएँ और घोषणाएँ।'
+};
+var SEL='.hero .eyebrow, .hero h1, .hero .lede, .stat span, .feat .k, .feat h2, .feat p, .feat .go, main .sec-h, main .sec-p, .tcard b, .tcard p, .tcard .meta';
+function texts(){
+  Array.prototype.forEach.call(document.querySelectorAll(SEL),function(el){
+    if(!el.hasAttribute('data-en')){
+      var w=el.querySelector('.js-win'); var h=el.innerHTML;
+      if(w) h=h.replace(w.outerHTML,'');
+      el.setAttribute('data-en',h.trim()===h?h:h);
+    }
+    var en=el.getAttribute('data-en'), w2=el.querySelector('.js-win');
+    var out=en;
+    if(LANG==='hi'){
+      if(HI[en]!==undefined) out=HI[en];
+      else if(HI[en.trim()]!==undefined) out=HI[en.trim()];
+      else if(/^Notes \+ \d+ MCQs · \d+ tests?$/.test(en)) out=en.replace(/^Notes \+ (\d+) MCQs · (\d+) tests?$/,'नोट्स + $1 प्रश्न · $2 टेस्ट');
+    }
+    if(w2){ el.innerHTML=out; el.appendChild(w2); } else el.innerHTML=out;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.tcard, .feat'),function(a){
+    var u=(a.getAttribute('href')||'').replace(/[?&]lang=(en|hi)/,''); if(!u) return;
+    a.setAttribute('href',u+(u.indexOf('?')>-1?'&':'?')+'lang='+LANG);
+  });
+  if(WIN&&WIN.length){
+    var t=lab(WIN[0])+(LANG==='hi'?' से ':' to ')+lab(WIN[WIN.length-1]);
+    Array.prototype.forEach.call(document.querySelectorAll('.js-win'),function(el){el.textContent=t;});
+  }
+  document.documentElement.lang=LANG==='hi'?'hi':'en';
+  var bar=document.getElementById('caHubLang');
+  if(!bar){
+    bar=document.createElement('div'); bar.id='caHubLang'; bar.setAttribute('role','group'); bar.setAttribute('aria-label','Language');
+    bar.style.cssText='display:flex;gap:8px;margin:14px 0 0;flex-wrap:wrap';
+    var lede=document.querySelector('.hero .lede'); if(lede) lede.parentNode.insertBefore(bar,lede.nextSibling);
+  }
+  bar.innerHTML=[['hi','हिंदी'],['en','English']].map(function(l){
+    var on=l[0]===LANG;
+    return '<button type="button" data-l="'+l[0]+'" aria-pressed="'+on+'" style="font:inherit;font-weight:700;cursor:pointer;padding:6px 18px;border-radius:999px;border:1.5px solid #6D28D9;'+(on?'background:#6D28D9;color:#fff':'background:#fff;color:#6D28D9')+'">'+l[1]+'</button>';
+  }).join('');
+  Array.prototype.forEach.call(bar.querySelectorAll('button'),function(b){b.onclick=function(){LANG=b.getAttribute('data-l');try{localStorage.setItem('tssc_ca_lang',LANG);}catch(e){}texts();};});
+}
+texts();
 fetch('ca-topics/index.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   var w=j.months||[]; if(!w.length) return;
-  var t=lab(w[0])+' to '+lab(w[w.length-1]);
-  Array.prototype.forEach.call(document.querySelectorAll('.js-win'),function(el){el.textContent=t;});
+  WIN=w; texts();
   document.getElementById('stMonths').textContent=w.length;
 }).catch(function(){});
 })();
