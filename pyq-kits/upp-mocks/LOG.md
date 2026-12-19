@@ -4,8 +4,9 @@
 |---|---|---|---|---|---|---|
 | 1 | T1 | 105/41/4 | 2026-12-18 | 0 repeats, 14 looked at and kept, added to the index | passed | not yet |
 | 2 | T2 | 105/41/4 | 2026-12-19 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
+| 3 | T3 | 105/41/4 | 2026-12-19 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 3** – template T3 (GK → Mixed → Hindi → Numerical core), level 105/41/4.
+**Next: Mock 4** – template T4 (Mixed → Hindi → GK → Numerical core), level 105/41/4.
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -36,3 +37,10 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Dedup: 13 repeats and 5 near matches found while writing were replaced; final check 0 repeats, 9 looked at and kept.
 - All maths and reasoning answers re-solved (code, and figure questions by eye); 7 current affairs facts (July–December 2026) checked by web search.
 - Sources and the new index are in the private store (`m02.json`, `mocks.jsonl`).
+
+## 2026-12-19 – Mock 3
+- GK 38, Hindi 37, maths 33, reasoning 42; 22 question figure images (7 questions), 21 solution figures; answers A38 B37 C37 D38.
+- Dedup: 18 questions replaced while writing (repeats and near matches); final check 0 repeats, 10 looked at and kept.
+- All maths and reasoning answers re-solved (64 by code, 11 by eye); 7 current affairs facts (October–December 2026) and the 2026 award question checked by web search.
+- `dedup.py` made stricter: a bilingual answer now also matches a bank that has one language only, and ँ/ं and dotted/undotted Hindi letters count as one spelling. Re-checked with it, Mock 2 has one real repeat (Q71, same fact as an SSC GD mock question); to be replaced before Mock 2 is uploaded if Ashish agrees.
+- Sources and the new index are in the private store (`m03.json`, `mocks.jsonl`).

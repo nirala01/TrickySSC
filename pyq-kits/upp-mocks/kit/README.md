@@ -16,7 +16,7 @@ Read them with the artifact file tool (`read_file` with `paths`, which saves rea
 ## Steps for mock NN (folder `mocks/mNN`)
 
 1. **Plan.** Template = T((NN − 1) mod 6 + 1), level from the table below. Pick topic counts inside the blueprint ranges.
-2. **Check ideas first.** `python3 kit/dedup.py find "fact or question" "another"` shows the nearest questions already used. Do this for GK facts, Hindi words and reasoning source words before writing.
+2. **Check ideas first.** `python3 kit/dedup.py find "fact or question" "another"` shows the nearest questions already used. Do this for GK facts, Hindi words and reasoning source words before writing. The match is by words, so also read the weaker hits: the same fact in other words scores only 0.2–0.5.
 3. **Write** (same format as `pyq-kits/upp2026/sN`):
    - `src_a.txt`, `src_b.txt`, `src_c.txt` – `[Qn]`, `EN:`/`HI:` (General Hindi: `H:` only), `A:`–`D:` as `English | हिंदी`, `ANS:`
    - `meta.py` – subject, chapterId, level, concept; plus `MOCK, TEMPLATE, BAND, UP_GK, CYBER_GST, CA_SCITECH, CA_DEFENCE, VIRAM` (sets of question numbers)

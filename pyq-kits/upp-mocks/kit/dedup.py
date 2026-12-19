@@ -101,10 +101,11 @@ STOP = set('''the a an of in is are was were to and or for on by with from at as
 given find value if then will would than has have had he she they his her their each all one two most correct option select choose identify statement statements
 word words number numbers letter letters series question answer below using same not any into out only after before between also been can does do did
 है हैं का के की को में से पर और या ने यह वह इस उस जो तो ही भी एक किस कौन क्या कौन-सा कौन-सी कौन-से कौन सा सी से निम्नलिखित निम्न दिए गए गई गया शब्द वाक्य सही चयन कीजिए करें ज्ञात
-लिए होता होती होते था थी थे किया जाता इनमें विकल्प रहा रही कितने कितनी कब कहाँ कि हो अर्थ नहीं'''.split())
-def toks(t): return [w for w in re.findall(r"[a-z]+|[\u0900-\u097F]+|\d+(?:\.\d+)?", t.lower().replace(',', '')) if w not in STOP]
+लिए होता होती होते था थी थे किया जाता इनमें विकल्प रहा रही कितने कितनी कब कहाँ कि हो अर्थ नहीं'''.replace('\u0901', '\u0902').replace('\u093c', '').split())
+def fold(t): return t.replace('\u0901', '\u0902').replace('\u093c', '')      # झाँसी / झांसी, पढ़ / पढ are one spelling
+def toks(t): return [w for w in re.findall(r"[a-z]+|[\u0900-\u097F]+|\d+(?:\.\d+)?", fold(t.lower()).replace(',', '')) if w not in STOP]
 def nums(t): return sorted(re.findall(r'\d+(?:\.\d+)?', re.sub(r'(?<=\d),(?=\d)', '', t)))
-def norm(t): return re.sub(r'[\W_]+', '', t.lower())
+def norm(t): return re.sub(r'[\W_]+', '', fold(t.lower()))
 def caps(t): return {w for w in re.findall(r'\b[A-Z]{4,}\b', t)} - {'NOTE', 'STATEMENTS', 'CANNOT', 'ONLY', 'CORRECT', 'NEITHER', 'EITHER', 'BOTH'}
 def lists(t):
     """number / letter series inside a question: longest comma run"""
@@ -152,8 +153,10 @@ def verdict(r, b, sim):
         if sim > .86: return 'LOOK', 'almost the same wording'
         return None
     # GK and Hindi: the fact is the question
-    so = {norm(x) for x in r['o']} & {norm(x) for x in b['o'] if x}
-    ans_r = norm(r['a']); has = ans_r and (ans_r == norm(b['a']) or (not b['a'] and ans_r in {norm(x) for x in b['o']}) or (len(ans_r) > 4 and any(ans_r.split('|')[0] in norm(x) for x in b['o'])))
+    parts = lambda x: {p for p in map(norm, x.split(' | ')) if p}                          # "Article 40 | अनुच्छेद 40" must also match a bank that has one language only
+    so = [1 for x in r['o'] if parts(x) & {p for y in b['o'] for p in parts(y)}]
+    ar, ab = parts(r['a']), parts(b['a']); ob = {p for y in b['o'] for p in parts(y)}
+    has = bool(ar) and (bool(ar & ab) or (not b['a'] and (bool(ar & ob) or any(len(p) > 4 and p in q for p in ar for q in ob))))
     if has and sim > .62: return 'REPEAT', 'same fact, same answer'
     if sim > .80 or (has and sim > .40) or (len(so) >= 3 and sim > .35): return 'LOOK', 'close: ' + ('same answer' if has else 'same wording')
     return None
