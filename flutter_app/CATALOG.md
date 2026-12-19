@@ -187,3 +187,7 @@ Test ids are `<exam id>_sec_mock<N>_<en|hi>`; every tab counts from 1 and has it
 
 `"trial": [ {course}, ... ]` - written like any course. Only the admin accounts see them, and older apps, the
 payment Worker and the website never read the key. Move the course into `"exams"` when it is ready.
+
+## passSoon (TSSC-PASSSOON-V1, app builds from 19 Dec 2026)
+
+`"passSoon": true` on a course means no pass is on sale for it yet. A locked mock then says "Pass available soon / पास जल्द उपलब्ध होगा" instead of "This mock is locked". Full Access holders are not affected. Remove the key when the course's pass goes on sale. Older app versions ignore it and keep the old words.

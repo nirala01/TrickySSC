@@ -60,6 +60,9 @@ class Exam {
   final String play; // Play product id of the pass ('' = made from the pass key)
   /// TSSC-UGHOLD-V1: until this time (ISO, catalog key "holdUntil") the paid mocks open only with Full Access.
   final String holdUntil;
+  /// TSSC-PASSSOON-V1 (catalog key "passSoon"): no pass is on sale for this course yet, so a locked mock says
+  /// "Pass available soon" in English and Hindi instead of "This mock is locked".
+  final bool passSoon;
   /// TSSC-MOCKYEARS-V1: the mock series by year (catalog key "mockYears"), oldest first. Empty = no year tabs.
   final List<MockYear> mockYears;
   /// TSSC-LEVELS-V1: Selection Level / Topper Level inside a year's series (catalog key "mockLevels"). Empty = no levels.
@@ -157,6 +160,7 @@ class Exam {
       this.passName = '',
       this.play = '',
       this.holdUntil = '',
+      this.passSoon = false,
       this.mockYears = const [],
       this.mockLevels = const [],
       this.papers = const [],
@@ -233,6 +237,7 @@ class Exam {
       passName: str('passName', b?.passName ?? ''),
       play: str('play', b?.play ?? ''),
       holdUntil: str('holdUntil', b?.holdUntil ?? ''),
+      passSoon: flag('passSoon', b?.passSoon ?? false),
       mockLevels: j['mockLevels'] is List ? [for (final x in j['mockLevels'] as List) if (x is Map && MockLevel.fromJson(x) != null) MockLevel.fromJson(x)!] : (b?.mockLevels ?? const []),
       mockYears: j['mockYears'] is List ? [for (final x in j['mockYears'] as List) if (x is Map && MockYear.fromJson(x) != null) MockYear.fromJson(x)!] : (b?.mockYears ?? const []),
       // "papers" = the course's only lists (apps from 2.0.162); "extraPapers" = lists added beside the built-in one

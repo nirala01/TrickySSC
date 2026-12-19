@@ -332,7 +332,7 @@ class _AppShellState extends State<AppShell> {
       _say('Available by ${widget.exam.holdDay}. Your ${widget.exam.name} pass opens these mocks on ${widget.exam.holdDay}.');
       return;
     }
-    if (!sellInApp) return _showLocked(); // TSSC-WEBONLY-V1
+    if (!sellInApp || widget.exam.passSoon) return _showLocked(); // TSSC-WEBONLY-V1, TSSC-PASSSOON-V1
     Billing.I.showBuySheet(context, widget.exam);
   }
 
@@ -351,10 +351,17 @@ class _AppShellState extends State<AppShell> {
             Row(children: [
               Icon(Icons.lock_outline_rounded, size: 26, color: fgc(const Color(0xFF475569))),
               const SizedBox(width: 10),
-              Expanded(child: Text('This mock is locked', style: baloo(21, color: fgc(exam.ink)))),
+              Expanded(child: Text(exam.passSoon ? 'Pass available soon' : 'This mock is locked', style: baloo(21, color: fgc(exam.ink)))),
             ]),
+            if (exam.passSoon) ...[
+              const SizedBox(height: 4),
+              Text('पास जल्द उपलब्ध होगा', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: fgc(exam.ink))),
+            ],
             const SizedBox(height: 10),
-            Text('Your account does not have access to it yet. Mocks 1 to ${exam.free} of ${exam.name} are open for everyone.',
+            Text(
+                exam.passSoon
+                    ? 'The ${exam.name} pass will be available soon. Mocks 1 to ${exam.free} are open for everyone.\n${exam.name} का पास जल्द उपलब्ध होगा। मॉक 1 से ${exam.free} सबके लिए खुले हैं।'
+                    : 'Your account does not have access to it yet. Mocks 1 to ${exam.free} of ${exam.name} are open for everyone.',
                 style: TextStyle(fontSize: 15, height: 1.45, color: fgc(const Color(0xFF334155)))),
             const SizedBox(height: 8),
             Text('Already have access? Make sure you are signed in with the same account, then tap Refresh access.',
