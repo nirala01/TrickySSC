@@ -41,6 +41,6 @@ Not tested end to end: no SI mock is uploaded yet, so Mock 1's upload is the fir
 ## 2026-12-19 – "Pass available soon" on locked mocks (Constable and SI)
 Ashish: a paid mock (Mock 3 on) shows its Premium tag and lock, and a tap says "Pass available soon / पास जल्द उपलब्ध होगा" on the mock list pages, the test pages and in the app (catalog key `passSoon`, app builds from 19 Dec 2026). Full Access and All Mocks Pass holders keep their access. A mock that is not uploaded yet still says "Coming soon".
 
-## 19 Dec 2026 (evening): chapter-wise mocks removed
+## 19 Dec 2026 (evening): chapter-wise mocks stay
 
-Ashish asked to remove chapter-wise mocks from SI and Constable. The card is off both course pages and the app (catalog v44), the nav chip is off every UP Police page, and `up-police-si-chapter-wise-test.html` / `up-police-constable-chapter-wise-test.html` now redirect to the course pages (out of the sitemap). Section 7 of BLUEPRINT.md (chapter-wise) is not being built unless he asks again. Chapter-wise PYQs stay.
+Ashish asked to remove chapter-wise mocks from SI and Constable, then cancelled it ("abort") before the website change was pushed. Nothing changed on the website. The app card was off for about 20 minutes (catalog v44) and is back (v45). Section 7 of BLUEPRINT.md stands.
