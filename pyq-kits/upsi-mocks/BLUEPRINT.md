@@ -218,4 +218,9 @@ Separate tests with their own questions — never a full mock cut into sections.
 - Chapters follow the PYQ chapter list (`pyq-kits/upsi/kit/valid_chapters.txt`), the same list as the chapter-wise PYQs and the notes.
 - Source: Ashish gives a PDF for a chapter where he has one (he decides this when the chapter work starts); where there is none, the questions are written from the PYQs and the syllabus.
 - Levels inside each chapter: first tests at March 2026 level, last tests at 2021 level.
-- Constable will have chapter-wise mocks too, sold separately. Proposed, not yet confirmed: chapters common to both exams (Numerical, Reasoning, most Hindi grammar, base-level GK) are one test shown in both courses, marked "Common for Constable and SI", with the attempt carried across; SI-only (Constitution, special Acts, BNS/BNSS, the harder last tests) and Constable-only (awards, books, important days, UP GK) stay separate.
+- Constable will have chapter-wise mocks too, sold separately. Confirmed by Ashish on 19 Dec 2026: chapters common to both exams are ONE test shown in both courses.
+  - Common: Numerical, Reasoning, most Hindi grammar, base-level GK. Marked "Common for Constable and SI" on the list and the course page; an attempt in one course shows as done, with the same score, in the other.
+  - SI only: Constitution, special Acts, BNS/BNSS, and the harder last tests of each common chapter (2021 level).
+  - Constable only: awards, books, important days, UP GK, Constable-style Hindi literature.
+  - Dedup: a shared test is one test in two courses, not a repeated question, so it is allowed. The strict rule stays for everything else (full mocks, sectionals, PYQs, and between different chapter tests).
+  - The combo price stays below the two courses added together, and the pages say that common chapters are shared.
