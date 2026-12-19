@@ -436,6 +436,13 @@ class _AppShellState extends State<AppShell> {
       ));
       return;
     }
+    if (c.open == 'chpyq' && c.dir.isNotEmpty) {
+      // TSSC-UPCH-APP-V1: this course's own chapter-wise PYQs, inside the app
+      Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => ChapterPyqScreen(user: widget.user, exam: exam, paid: _owned.isNotEmpty, attempted: _attempted, onReturn: _afterTest, folder: c.dir),
+      ));
+      return;
+    }
     if (c.open == 'pyqsec') {
       setState(() {
         _pyqSec = true;
@@ -1065,11 +1072,23 @@ class _HomeTab extends StatelessWidget {
           pill: c.soon ? 'Coming soon' : premPill, premium: !c.soon, onOpen: () => onCard(c),
         ),
     ];
+    // TSSC-UPSYNC-V1 (19 Dec 2026): UP Police courses match their website pages: yearly current affairs
+    // (Hindi first), UP current affairs coming soon, and the two headings say Paid / Free.
+    final upCourse = exam.group == 'up';
     final caCard = _CourseCard(
-        title: 'Current Affairs', line: 'Daily · topic-wise', ribbon: 'Free',
+        title: 'Current Affairs', line: upCourse ? 'Yearly · Jan–Nov 2026 (वार्षिक)' : 'Daily · topic-wise', ribbon: 'Free',
         glyph: Icons.newspaper_rounded, tint: const Color(0xFFEAF3DE), ink: const Color(0xFF27500A), mid: const Color(0xFF3B6D11),
-        lines: const ['Read a topic, then attempt a short test on it'],
-        details: dCa, pill: 'Free for everyone', onOpen: onCa,
+        lines: upCourse ? const ['Yearly current affairs, topic by topic · हिंदी + English', 'UP current affairs · coming soon (जल्द)'] : const ['Read a topic, then attempt a short test on it'],
+        details: upCourse
+            ? const [
+                'Yearly current affairs, January to November 2026, topic by topic (वार्षिक करेंट अफेयर्स).',
+                'Read a topic, then attempt a short test on it.',
+                'Opens in हिंदी; switch to English any time.',
+                'UP current affairs: coming soon (UP करेंट अफेयर्स जल्द).',
+                'Free for everyone.',
+              ]
+            : dCa,
+        pill: 'Free for everyone', onOpen: onCa,
       );
     final freeCards = <Widget>[
       if (exam.shows('pyq'))
@@ -1141,9 +1160,9 @@ class _HomeTab extends StatelessWidget {
             const SizedBox(width: 8),
             stat('Attempted ›', num(done), const Color(0xFFC21A55), Icons.track_changes_rounded, onDashboard),
           ]),
-          head('Mock tests'),
+          head(upCourse ? 'Paid · Mock tests' : 'Mock tests'),
           ...mockCards,
-          if (freeCards.isNotEmpty) head('Free practice'),
+          if (freeCards.isNotEmpty) head(upCourse ? 'Free · Papers, notes & current affairs' : 'Free practice'),
           ...freeCards,
           if (aic != null) ...[
             head('Weekly challenge'),

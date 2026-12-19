@@ -824,8 +824,11 @@ Future<Paper> _loadChapterAttemptPaper(Map<String, dynamic> a) async {
     return loadChapterTest(chapterId: cid, chapterName: name.isEmpty ? 'Chapter test' : name, subject: subject, level: lv, testNum: tn, lang: lang);
   }
   final top = a['tier'] == 'top' || a['src'] == 'top';
+  // TSSC-UPCH-APP-V1: a course's own chapter-wise PYQs (tier "upp" / "upsi") live in pyq-chapters/<tier>/
+  final t0 = s0(a['tier']);
+  final folder = !top && t0.isNotEmpty && t0 != 'all' && RegExp(r'^[a-z0-9]+$').hasMatch(t0) ? t0 : '';
   final base = top ? 'https://trickyssc.com/top-questions/' : 'https://trickyssc.com/pyq-chapters/';
-  final r = await http.get(Uri.parse('${base}all/${Uri.encodeComponent(cid)}.json?t=${DateTime.now().millisecondsSinceEpoch ~/ 600000}'));
+  final r = await http.get(Uri.parse('$base${folder.isEmpty ? 'all' : folder}/${Uri.encodeComponent(cid)}.json?t=${DateTime.now().millisecondsSinceEpoch ~/ 600000}'));
   if (r.statusCode != 200) throw 'http';
   final j = jsonDecode(utf8.decode(r.bodyBytes)) as Map;
   List<PyqRef>? refs;
@@ -836,7 +839,7 @@ Future<Paper> _loadChapterAttemptPaper(Map<String, dynamic> a) async {
     }
   }
   if (refs == null || refs.isEmpty) throw 'This test is not available just now.';
-  return loadChapterPyqTest(chapterId: cid, chapterName: name.isEmpty ? 'Chapter PYQ' : name, subject: subject, testNum: tn, refs: refs, lang: lang, top: top);
+  return loadChapterPyqTest(chapterId: cid, chapterName: name.isEmpty ? 'Chapter PYQ' : name, subject: subject, testNum: tn, refs: refs, lang: lang, top: top, folder: folder);
 }
 
 Future<void> openAttemptSolutions(BuildContext context, Exam exam, Map<String, dynamic> a, {int? openQ}) async {

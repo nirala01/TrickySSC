@@ -75,13 +75,19 @@ Future<Map<String, dynamic>?> _topicJson(String name) async {
 //   notes  trickyssc.com/ca-topics/hi/<id>.json   (same shape as the English file)
 //   daily  trickyssc.com/ca-archive/hi/DD-MM-YYYY.html
 // The reader's last choice is kept on the phone and used on every current affairs screen.
-const _caLangKey = 'ca_lang';
+// TSSC-UPSYNC-V1 (19 Dec 2026): UP Police courses keep their own choice and start in Hindi; every other course is
+// as before (English first). [caScope] is set by the course's Current affairs screen when it opens.
+String caScope = '';
+String get _caLangKey => caScope == 'up' ? 'ca_lang_up' : 'ca_lang';
 
 Future<String> caLangGet() async {
+  final up = caScope == 'up';
   try {
-    return (await SharedPreferences.getInstance()).getString(_caLangKey) == 'hi' ? 'hi' : 'en';
+    final v = (await SharedPreferences.getInstance()).getString(_caLangKey);
+    if (up) return v == 'en' ? 'en' : 'hi';
+    return v == 'hi' ? 'hi' : 'en';
   } catch (_) {
-    return 'en';
+    return up ? 'hi' : 'en';
   }
 }
 
@@ -137,6 +143,21 @@ const _defaultTopics = [
   CaTopic('ca.budget', 'Budget 2026'),
 ];
 
+const _topicHi = {
+  'ca.international': 'अंतरराष्ट्रीय',
+  'ca.national': 'राष्ट्रीय',
+  'ca.economic': 'आर्थिक',
+  'ca.science-tech': 'विज्ञान एवं प्रौद्योगिकी',
+  'ca.sports': 'खेल',
+  'ca.awards': 'पुरस्कार एवं सम्मान',
+  'ca.conferences': 'सम्मेलन, बैठकें, मेले, उत्सव एवं प्रदर्शनियाँ',
+  'ca.appointments': 'चुनाव एवं नियुक्तियाँ',
+  'ca.military': 'अभियान, ऑपरेशन एवं सैन्य अभ्यास',
+  'ca.important-days': 'महत्वपूर्ण दिवस',
+  'ca.economic-survey': 'आर्थिक सर्वेक्षण',
+  'ca.budget': 'बजट 2026',
+};
+
 const _topicColors = [Color(0xFF4F46E5), Color(0xFFEA580C), Color(0xFF047857), Color(0xFF7C3AED), Color(0xFF0369A1), Color(0xFFBE185D)];
 
 IconData _topicIcon(CaTopic t) {
@@ -174,9 +195,19 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
   String _period = _defaultPeriod;
   List<String> _window = const []; // months asked in the tests; empty = all
 
+  bool get _up => widget.exam.group == 'up';
+  String _lang = 'en';
+
   @override
   void initState() {
     super.initState();
+    caScope = _up ? 'up' : '';
+    if (_up) {
+      _lang = 'hi';
+      caLangGet().then((l) {
+        if (mounted) setState(() => _lang = l);
+      });
+    }
     _load();
   }
 
@@ -239,7 +270,13 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => CaDayScreen(exam: widget.exam, file: d.$1, date: d.$2)));
   }
 
-  void _read(CaTopic t) => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CaTopicNotesScreen(exam: widget.exam, topic: t, period: _period)));
+  void _read(CaTopic t) async {
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => CaTopicNotesScreen(exam: widget.exam, topic: t, period: _period)));
+    if (_up && mounted) {
+      final l = await caLangGet(); // the reader may have switched language inside the notes
+      if (mounted) setState(() => _lang = l);
+    }
+  }
 
   void _test(CaTopic t) => Navigator.of(context).push(MaterialPageRoute(
         builder: (_) => CaTopicTestsScreen(user: widget.user, exam: widget.exam, topic: t, period: _period, window: _window, paid: widget.paid || hasLivePass, attempted: widget.attempted, onReturn: widget.onReturn),
@@ -258,11 +295,17 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
           child: RefreshIndicator(
             onRefresh: _load,
             child: ListView(padding: EdgeInsets.fromLTRB(14, 10, 14, 18 + MediaQuery.of(context).padding.bottom), children: [
-              _dailyCard(),
+              if (_up)
+                caLangSwitch(exam, _lang, (l) {
+                  setState(() => _lang = l);
+                  caLangSet(l);
+                })
+              else
+                _dailyCard(),
               if (_booster != null) ...[const SizedBox(height: 12), _boosterCard(_booster!)],
               Padding(
-                padding: const EdgeInsets.fromLTRB(4, 20, 4, 2),
-                child: Text('Topic-wise current affairs', style: baloo(21)),
+                padding: EdgeInsets.fromLTRB(4, _up ? 4 : 20, 4, 2),
+                child: Text(_up ? (_lang == 'hi' ? 'वार्षिक करेंट अफेयर्स' : 'Yearly current affairs') : 'Topic-wise current affairs', style: baloo(21)),
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
@@ -273,10 +316,38 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
                 ]),
               ),
               for (var i = 0; i < _topics.length; i++) _topicCard(i, _topics[i]),
+              if (_up) _upSoonCard(),
             ]),
           ),
         ),
       ),
+    );
+  }
+
+  // UP current affairs: not ready yet (same words as the website page)
+  Widget _upSoonCard() {
+    final hi = _lang == 'hi';
+    return Container(
+      margin: const EdgeInsets.only(top: 4),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(22),
+        gradient: const LinearGradient(colors: [Color(0xFF1E3A8A), Color(0xFF3B82F6)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+          decoration: BoxDecoration(color: const Color(0xFFFEF3C7), borderRadius: BorderRadius.circular(20)),
+          child: Text(hi ? '⏳ जल्द आ रहा है' : '⏳ COMING SOON', style: const TextStyle(color: Color(0xFFB45309), fontSize: 12.5, fontWeight: FontWeight.w900)),
+        ),
+        const SizedBox(height: 8),
+        Text(hi ? 'यूपी वार्षिक करेंट अफेयर्स' : 'UP yearly current affairs', style: baloo(20, color: Colors.white)),
+        const SizedBox(height: 4),
+        Text(
+          hi ? 'उत्तर प्रदेश के पूरे साल के करेंट अफेयर्स, ${widget.exam.name} परीक्षा के लिए एक जगह। हिंदी और अंग्रेज़ी में, फ्री।' : 'The whole year of Uttar Pradesh current affairs in one place, made for the ${widget.exam.name} exam. In Hindi and English, free.',
+          style: const TextStyle(color: Color(0xF2FFFFFF), fontSize: 14, fontWeight: FontWeight.w600, height: 1.4),
+        ),
+      ]),
     );
   }
 
@@ -390,7 +461,7 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(t.name, style: baloo(18, height: 1.2)),
+              Text(_up && _lang == 'hi' ? (_topicHi[t.id] ?? t.name) : t.name, style: baloo(18, height: 1.2)),
               const SizedBox(height: 2),
               Text(_period, style: TextStyle(fontSize: 13, color: fgc(softMuted), fontWeight: FontWeight.w600)),
             ]),
@@ -403,7 +474,7 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
               onPressed: () => _read(t),
               style: OutlinedButton.styleFrom(foregroundColor: fgc(c), side: BorderSide(color: lnc(c), width: 1.4), minimumSize: const Size.fromHeight(42)),
               icon: const Icon(Icons.menu_book, size: 18),
-              label: const Text('Read here', style: TextStyle(fontWeight: FontWeight.w800)),
+              label: Text(_up && _lang == 'hi' ? 'यहाँ पढ़ें' : 'Read here', style: const TextStyle(fontWeight: FontWeight.w800)),
             ),
           ),
           const SizedBox(width: 10),
@@ -412,7 +483,7 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
               onPressed: () => _test(t),
               style: FilledButton.styleFrom(backgroundColor: bgc(c), foregroundColor: Colors.white, minimumSize: const Size.fromHeight(42)),
               icon: const Icon(Icons.quiz, size: 18),
-              label: const Text('Attempt test', style: TextStyle(fontWeight: FontWeight.w800)),
+              label: Text(_up && _lang == 'hi' ? 'टेस्ट दें' : 'Attempt test', style: const TextStyle(fontWeight: FontWeight.w800)),
             ),
           ),
         ]),
@@ -693,6 +764,7 @@ class _CaTopicTestsScreenState extends State<CaTopicTestsScreen> {
   Future<void> _open(CaTest t) async {
     final exam = widget.exam, pool = _pool!;
     var lang = t.en.isNotEmpty ? 'en' : 'hi';
+    final upFirst = caScope == 'up'; // UP Police: हिंदी first
     final saved = _paused[cwLbKey(pool.keyId, 1, t.num)];
     if (saved != null) {
       lang = saved[0];
@@ -708,8 +780,8 @@ class _CaTopicTestsScreenState extends State<CaTopicTestsScreen> {
               Text('${widget.topic.name} · Test ${t.num}', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: fgc(exam.ink))),
               const SizedBox(height: 12),
               Row(children: [
-                for (final l in const [('en', 'English'), ('hi', 'हिंदी')]) ...[
-                  if (l.$1 == 'hi') const SizedBox(width: 10),
+                for (final (li, l) in (upFirst ? const [('hi', 'हिंदी'), ('en', 'English')] : const [('en', 'English'), ('hi', 'हिंदी')]).indexed) ...[
+                  if (li == 1) const SizedBox(width: 10),
                   Expanded(
                     child: FilledButton(
                       onPressed: () => Navigator.pop(c, l.$1),

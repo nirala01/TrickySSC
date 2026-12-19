@@ -191,3 +191,11 @@ payment Worker and the website never read the key. Move the course into `"exams"
 ## passSoon (TSSC-PASSSOON-V1, app builds from 19 Dec 2026)
 
 `"passSoon": true` on a course means no pass is on sale for it yet. A locked mock then says "Pass available soon / पास जल्द उपलब्ध होगा" instead of "This mock is locked". Full Access holders are not affected. Remove the key when the course's pass goes on sale. Older app versions ignore it and keep the old words.
+
+## A course's own chapter-wise PYQs (TSSC-UPCH-APP-V1, app builds from 19 Dec 2026)
+
+A card with `"open": "chpyq"` and `"dir": "upp"` opens the Chapter PYQs screens on `trickyssc.com/pyq-chapters/upp/` (`index.json` and one `<chapter>.json` each, built by the "Build UP Police chapter-wise PYQs" workflow). Results use the same keys as the website (`cwp_ssc_upp_…`). Give a `url` too: an older app opens that page instead.
+
+## UP Police courses (`"group": "up"`) (TSSC-UPSYNC-V1, app builds from 19 Dec 2026)
+
+The Home headings read "Paid · Mock tests" and "Free · Papers, notes & current affairs", as on the website. Current Affairs shows the yearly topic-wise current affairs only (no daily card), starts in Hindi with its own language choice, and ends with a "UP yearly current affairs · coming soon" card. Other courses are unchanged.

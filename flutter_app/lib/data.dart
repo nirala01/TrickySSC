@@ -376,9 +376,12 @@ class CardDef {
   /// TSSC-UPP-APP-V1: "mocks" (catalog "place") = the card sits under "Mock tests" (a paid part of the course),
   /// otherwise under "Free practice". A tag with "SOON" in it shows the card as coming soon.
   final String place;
+  /// TSSC-UPCH-APP-V1 (app builds from 19 Dec 2026): with "open": "chpyq" — the folder under trickyssc.com/pyq-chapters/
+  /// that holds this course's own chapter-wise PYQs ("upp", "upsi"). An older app opens [url] instead.
+  final String dir;
   bool get soon => tag.toUpperCase().contains('SOON');
-  const CardDef(this.key, this.title, this.sub, this.icon, this.tag, this.url, this.c1, this.c2, this.details, this.list, [this.open = '', this.place = '']);
-  static const knownScreens = {'topq', 'notes', 'pyqsec'};
+  const CardDef(this.key, this.title, this.sub, this.icon, this.tag, this.url, this.c1, this.c2, this.details, this.list, [this.open = '', this.place = '', this.dir = '']);
+  static const knownScreens = {'topq', 'notes', 'pyqsec', 'chpyq'};
   static CardDef? fromJson(Map j) {
     final title = '${j['title'] ?? ''}'.trim();
     final list = j['list'] is Map ? PaperDef.fromJson(j['list'] as Map, card: true) : null;
@@ -391,7 +394,7 @@ class CardDef {
     }
 
     return CardDef('${j['key'] ?? list?.tag ?? title}', title, '${j['sub'] ?? ''}', '${j['icon'] ?? 'star'}', '${j['tag'] ?? ''}'.trim(), url, col('c1', const Color(0xFFF59E0B)), col('c2', const Color(0xFFB45309)),
-        j['details'] is List ? [for (final x in j['details'] as List) '$x'] : const [], list, open, '${j['place'] ?? ''}'.trim());
+        j['details'] is List ? [for (final x in j['details'] as List) '$x'] : const [], list, open, '${j['place'] ?? ''}'.trim(), RegExp(r'^[a-z0-9]+$').hasMatch('${j['dir'] ?? ''}') ? '${j['dir']}' : '');
   }
 }
 

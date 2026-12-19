@@ -20,6 +20,10 @@ import '../ui/soft_list.dart';
 const _pyqBase = 'https://trickyssc.com/pyq-chapters/';
 const _topBase = 'https://trickyssc.com/top-questions/';
 String _base(bool top) => top ? _topBase : _pyqBase;
+// TSSC-UPCH-APP-V1 (19 Dec 2026): a course's own chapter-wise PYQs (UP Police Constable "upp", UP Police SI "upsi").
+// Same screens on trickyssc.com/pyq-chapters/<folder>/ : index.json and <chapter>.json; keys cwp_ssc_<folder>_…
+String _dirOf(bool top, String folder) => top ? '${_topBase}all/' : (folder.isEmpty ? '${_pyqBase}all/' : '$_pyqBase$folder/');
+const _upSubjects = {'ga': 'General Knowledge', 'hindi': 'General Hindi', 'law': 'Law & Constitution', 'quant': 'Numerical & Mental Ability', 'reasoning': 'Mental Aptitude & Reasoning'};
 const _groupName = {'mist': '😵 Most Mistaken', 'tough': '🔥 Toughest', 'time': '⏱️ Time-taking', 'cover': '🧩 Every Type Covered'};
 const _groupLine = {
   'mist': 'Most students who tried these got them wrong.',
@@ -35,6 +39,7 @@ const _subjects = [
   ('ga', 'General Awareness', 'news'),
   ('computer', 'Computer', 'clip'),
   ('hindi', 'Hindi', 'paper'),
+  ('law', 'Law & Constitution', 'book'),
 ];
 
 const _tagFg = [Color(0xFF1D4ED8), Color(0xFFBE185D), Color(0xFF15803D)];
@@ -49,9 +54,9 @@ class _Ch {
   _Ch(this.id, this.name, this.subject, this.count, this.tests, this.hi, this.exams);
 }
 
-Future<Map<String, List<_Ch>>> _loadIndex({bool force = false, bool top = false}) async {
+Future<Map<String, List<_Ch>>> _loadIndex({bool force = false, bool top = false, String folder = ''}) async {
   final prefs = await SharedPreferences.getInstance();
-  final key = top ? 'tssc_topq_index' : 'tssc_pyqch_index';
+  final key = top ? 'tssc_topq_index' : (folder.isEmpty ? 'tssc_pyqch_index' : 'tssc_pyqch_index_$folder');
   String? body;
   if (!force) {
     try {
@@ -60,7 +65,7 @@ Future<Map<String, List<_Ch>>> _loadIndex({bool force = false, bool top = false}
     } catch (_) {}
   }
   if (body == null) {
-    final r = await http.get(Uri.parse('${_base(top)}index.json?t=${DateTime.now().millisecondsSinceEpoch ~/ 600000}'));
+    final r = await http.get(Uri.parse('${folder.isEmpty || top ? _base(top) : '$_pyqBase$folder/'}index.json?t=${DateTime.now().millisecondsSinceEpoch ~/ 600000}'));
     if (r.statusCode != 200) throw 'http';
     body = utf8.decode(r.bodyBytes);
     await prefs.setString(key, jsonEncode({'at': DateTime.now().millisecondsSinceEpoch, 'b': body}));
@@ -70,7 +75,7 @@ Future<Map<String, List<_Ch>>> _loadIndex({bool force = false, bool top = false}
   (j['subjects'] as Map? ?? {}).forEach((k, v) {
     out['$k'] = [
       for (final c in (v as List))
-        _Ch('${c['id']}', '${c['name']}', '$k', (c['count'] as num? ?? 0).toInt(), (c['tests'] as num? ?? 0).toInt(), c['hi'] == true,
+        _Ch('${c['id']}', '${c['name']}', '$k', (c['count'] as num? ?? 0).toInt(), (c['tests'] as num? ?? 0).toInt(), c['hi'] == true || folder.isNotEmpty,
             Map<String, int>.from(((c['exams'] as Map?) ?? {}).map((a, b) => MapEntry('$a', (b as num).toInt()))))
     ];
   });
@@ -86,7 +91,8 @@ class ChapterPyqScreen extends StatefulWidget {
   final Set<String> attempted;
   final VoidCallback onReturn;
   final bool top;
-  const ChapterPyqScreen({super.key, required this.user, required this.exam, required this.paid, required this.attempted, required this.onReturn, this.top = false});
+  final String folder;
+  const ChapterPyqScreen({super.key, required this.user, required this.exam, required this.paid, required this.attempted, required this.onReturn, this.top = false, this.folder = ''});
 
   @override
   State<ChapterPyqScreen> createState() => _ChapterPyqScreenState();
@@ -105,7 +111,7 @@ class _ChapterPyqScreenState extends State<ChapterPyqScreen> {
   Future<void> _load({bool force = false}) async {
     setState(() => _failed = false);
     try {
-      final i = await _loadIndex(force: force, top: widget.top);
+      final i = await _loadIndex(force: force, top: widget.top, folder: widget.folder);
       if (mounted) setState(() => _idx = i);
     } catch (_) {
       if (mounted) setState(() => _failed = true);
@@ -120,7 +126,7 @@ class _ChapterPyqScreenState extends State<ChapterPyqScreen> {
       context,
       exam,
       Scaffold(
-        appBar: widget.top ? softAppBar('Top Questions', sub: 'Last moment revision · SSC & Railway PYQs') : softAppBar('Chapter PYQs', sub: 'Previous Year Questions by Chapter'),
+        appBar: widget.top ? softAppBar('Top Questions', sub: 'Last moment revision · SSC & Railway PYQs') : softAppBar('Chapter PYQs', sub: widget.folder.isEmpty ? 'Previous Year Questions by Chapter' : '${exam.name} · previous year questions'),
         body: _failed
             ? Center(
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -147,7 +153,7 @@ class _ChapterPyqScreenState extends State<ChapterPyqScreen> {
                           progress: 1,
                           sub: widget.top
                               ? 'The PYQs students get wrong most — every question type of each chapter covered'
-                              : 'Real questions from CGL, CHSL, GD, MTS and NTPC, chapter by chapter',
+                              : (widget.folder.isEmpty ? 'Real questions from CGL, CHSL, GD, MTS and NTPC, chapter by chapter' : 'Real ${exam.name} questions, chapter by chapter · हिंदी + English'),
                           accent: exam.c1,
                         );
                       }),
@@ -155,7 +161,8 @@ class _ChapterPyqScreenState extends State<ChapterPyqScreen> {
                       for (var si = 0; si < _subjects.length; si++)
                         if ((idx[_subjects[si].$1] ?? const []).isNotEmpty)
                           Builder(builder: (_) {
-                            final s = _subjects[si];
+                            final s0 = _subjects[si];
+                            final s = widget.folder.isEmpty ? s0 : (s0.$1, _upSubjects[s0.$1] ?? s0.$2, s0.$3);
                             final list = idx[s.$1]!;
                             final tests = list.fold<int>(0, (a, c) => a + c.tests);
                             return SubjectCard(
@@ -164,7 +171,7 @@ class _ChapterPyqScreenState extends State<ChapterPyqScreen> {
                               tone: si,
                               line: SubjectCounts(list.length, tests),
                               onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                                builder: (_) => _ChaptersScreen(user: widget.user, exam: exam, title: s.$2, chapters: list, paid: widget.paid || hasLivePass, attempted: widget.attempted, onReturn: widget.onReturn, top: widget.top),
+                                builder: (_) => _ChaptersScreen(user: widget.user, exam: exam, title: s.$2, chapters: list, paid: widget.paid || hasLivePass, attempted: widget.attempted, onReturn: widget.onReturn, top: widget.top, folder: widget.folder),
                               )),
                             );
                           }),
@@ -186,7 +193,8 @@ class _ChaptersScreen extends StatelessWidget {
   final Set<String> attempted;
   final VoidCallback onReturn;
   final bool top;
-  const _ChaptersScreen({required this.user, required this.exam, required this.title, required this.chapters, required this.paid, required this.attempted, required this.onReturn, this.top = false});
+  final String folder;
+  const _ChaptersScreen({required this.user, required this.exam, required this.title, required this.chapters, required this.paid, required this.attempted, required this.onReturn, this.top = false, this.folder = ''});
 
   @override
   Widget build(BuildContext context) {
@@ -207,7 +215,7 @@ class _ChaptersScreen extends StatelessWidget {
           onTap: c.tests == 0
               ? () {}
               : () => Navigator.of(context).push(MaterialPageRoute(
-                    builder: (_) => _TestsScreen(user: user, exam: exam, ch: c, paid: paid || hasLivePass, attempted: attempted, onReturn: onReturn, top: top),
+                    builder: (_) => _TestsScreen(user: user, exam: exam, ch: c, paid: paid || hasLivePass, attempted: attempted, onReturn: onReturn, top: top, folder: folder),
                   )),
         );
     return examTheme(
@@ -237,7 +245,8 @@ class _TestsScreen extends StatefulWidget {
   final Set<String> attempted;
   final VoidCallback onReturn;
   final bool top;
-  const _TestsScreen({required this.user, required this.exam, required this.ch, required this.paid, required this.attempted, required this.onReturn, this.top = false});
+  final String folder;
+  const _TestsScreen({required this.user, required this.exam, required this.ch, required this.paid, required this.attempted, required this.onReturn, this.top = false, this.folder = ''});
 
   @override
   State<_TestsScreen> createState() => _TestsScreenState();
@@ -263,7 +272,7 @@ class _TestsScreenState extends State<_TestsScreen> {
   Future<void> _load() async {
     setState(() => _failed = false);
     try {
-      final r = await http.get(Uri.parse('${_base(widget.top)}all/${Uri.encodeComponent(widget.ch.id)}.json?t=${DateTime.now().millisecondsSinceEpoch ~/ 600000}'));
+      final r = await http.get(Uri.parse('${_dirOf(widget.top, widget.folder)}${Uri.encodeComponent(widget.ch.id)}.json?t=${DateTime.now().millisecondsSinceEpoch ~/ 600000}'));
       if (r.statusCode != 200) throw 'http';
       final j = jsonDecode(utf8.decode(r.bodyBytes)) as Map;
       final sets = <(int, List<PyqRef>)>[
@@ -282,11 +291,12 @@ class _TestsScreenState extends State<_TestsScreen> {
     }
   }
 
-  String _key(int n) => 'cwp_ssc_${widget.top ? 'top' : 'all'}_${widget.ch.id.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '')}_T$n';
+  String _key(int n) => 'cwp_ssc_${widget.top ? 'top' : (widget.folder.isEmpty ? 'all' : widget.folder)}_${widget.ch.id.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '')}_T$n';
 
   Future<void> _open(int n, List<PyqRef> refs) async {
     final exam = widget.exam, ch = widget.ch;
     var lang = 'en';
+    final upFirst = widget.folder.isNotEmpty; // UP Police: हिंदी first
     final saved = _paused[_key(n)];
     if (saved != null) {
       lang = saved[0];
@@ -302,7 +312,7 @@ class _TestsScreenState extends State<_TestsScreen> {
               Text('${ch.name} · Test $n', style: baloo(18)),
               const SizedBox(height: 12),
               Row(children: [
-                for (final l in const [('en', 'English'), ('hi', 'हिंदी')]) ...[
+                for (final (li, l) in (upFirst ? const [('hi', 'हिंदी'), ('en', 'English')] : const [('en', 'English'), ('hi', 'हिंदी')]).indexed) ...[
                   Expanded(
                     child: FilledButton(
                       onPressed: () => Navigator.pop(c, l.$1),
@@ -310,7 +320,7 @@ class _TestsScreenState extends State<_TestsScreen> {
                       child: Text(l.$2, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                     ),
                   ),
-                  if (l.$1 == 'en') const SizedBox(width: 10),
+                  if (li == 0) const SizedBox(width: 10),
                 ],
               ]),
             ]),
@@ -328,7 +338,7 @@ class _TestsScreenState extends State<_TestsScreen> {
         lang: lang,
         paid: widget.paid || hasLivePass,
         title: '${ch.name} · ${widget.top ? 'Top Questions' : 'PYQ'} Test $n',
-        loader: () => loadChapterPyqTest(chapterId: ch.id, chapterName: ch.name, subject: ch.subject, testNum: n, refs: refs, lang: lang, top: widget.top),
+        loader: () => loadChapterPyqTest(chapterId: ch.id, chapterName: ch.name, subject: ch.subject, testNum: n, refs: refs, lang: lang, top: widget.top, folder: widget.folder),
       ),
     ));
     widget.onReturn();
