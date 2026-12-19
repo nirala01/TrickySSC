@@ -904,6 +904,7 @@ window.aicHeldNotice=function(held){
       <div class="side-title" data-pg="analysis">Test Analysis</div>
       <div class="side-scope" id="sideScope"></div>
       <div class="side-sub" id="sideSub">Scores, rank and analysis</div>
+      <a class="side-back" data-pg="analysis" id="anBackSide" href="dashboard.html" style="display:none;">← Back to tests</a>
       <a class="side-back" data-pg="analysis" href="dashboard.html">← My Dashboard</a>
     </div>
     <nav class="side-nav" id="sideNav" aria-label="Sections">
@@ -935,7 +936,7 @@ window.aicHeldNotice=function(held){
         <span class="head-scope"><label class="scope-pick" id="scopePick" style="display:none;"><select class="cat-sel" id="scopeSel" aria-label="Choose what to analyse"></select></label></span>
         <a class="hbtn" data-pg="dashboard" href="rank.html">Leaderboard</a>
         <a class="hbtn solid" data-pg="dashboard" href="https://trickyssc.com/ssc-cgl-pyq.html">Attempt a PYQ →</a>
-        <a class="hbtn keep an-back" data-pg="analysis" href="dashboard.html">← Dashboard</a>
+        <a class="hbtn keep an-back" data-pg="analysis" id="anBack" href="dashboard.html">← Dashboard</a>
       </div>
     </div>
 
@@ -2088,6 +2089,37 @@ function renderScopeSel(){
   wrap.style.display='';
   sel.onchange=()=>{ SCOPE=sel.value; PERF_SEL=''; paintTop(); renderAll(); const a=scopeAtt()[0]; const k=a?lbKey(a):''; if(OWNED&&k&&!LB[k]) fetchRanks([a]).then(()=>{ renderAll(); paintTableRanks(); }).catch(()=>{}); };
 }
+/* TSSC-BACKTESTS-V1 (19 Dec 2026): on the analysis page the back button goes to the list of tests this
+   attempt came from (the mock list, the PYQ papers, the chapter page ...) instead of the dashboard.
+   An attempt whose list is not known keeps the Dashboard button. */
+function listUrl(a){
+  if(!a) return '';
+  const ex=String(a.exam||''), id=String(a.mockId||a.paperId||'');
+  const am=id.match(/^ssc-(cgl|chsl)_aic_mock/i); if(am) return am[1].toLowerCase()==='chsl'?'ssc-chsl-tier-1-all-india-challenge-mock.html':'ssc-cgl-tier-2-all-india-challenge-mock.html';
+  if(a.type==='pyq-chapter'){
+    const cid=String(a.chapterId||a.chapter||''), t=String(a.tier||'');
+    if(t==='top'||a.src==='top') return 'top-questions.html';
+    const up=t==='upp'?'up-police-constable':(t==='upsi'?'up-police-si':'');
+    if(up) return /^[a-z0-9.-]+$/.test(cid)&&cid.indexOf('.')>0 ? up+'-'+cid.replace(/\./g,'-')+'-pyq.html' : up+'-chapter-wise-pyq.html';
+    if(!/^[a-z_]+\.[a-z0-9-]+$/.test(cid)) return 'ssc-pyq-chapterwise.html';
+    const pre=cid.split('.')[0], rest=cid.slice(pre.length+1);
+    return 'ssc-'+(/^(reason|ga|quant|eng)$/.test(pre)?rest:pre.replace(/_/g,'-')+'-'+rest)+'-pyq.html';
+  }
+  if(a.type==='chapterwise') return /^ca\./.test(String(a.chapterId||a.chapter||'')) ? 'current-affairs-topic-wise.html' : 'ssc-cgl-chapterwise.html';
+  const MOCK={'ssc-cgl':'ssc-cgl-mock-test.html','ssc-chsl':'ssc-chsl-mock-test.html','ssc-gd':'ssc-gd-mock-test.html','ssc-mts':'ssc-mts-mock-test.html','rrb-ntpc':'rrb-ntpc-mock-test.html','rrb-ntpc-ug':'rrb-ntpc-ug-mock-test.html','rrb-sm':'rrb-station-master-mock-test.html','up-police-constable':'up-police-constable-mock-test.html','up-police-si':'up-police-si-mock-test.html'};
+  const PYQ={'ssc-cgl':'ssc-cgl-pyq.html','ssc-chsl':'ssc-chsl-pyq.html','ssc-gd':'ssc-gd-pyq.html','ssc-mts':'ssc-mts.html','rrb-ntpc':'rrb-ntpc-pyq.html','rrb-ntpc-ug':'rrb-ntpc-ug-pyq.html','rrb-sm':'rrb-station-master-pyq.html','up-police-constable':'up-police-constable-pyq.html','up-police-si':'up-police-si-pyq.html'};
+  if(isMock(a)){ if(isTier2(a)&&(ex==='ssc-cgl'||ex==='ssc-chsl')) return ex+'-tier-2-mock-test.html'; return MOCK[ex]||''; }
+  if(a.type&&a.type!=='pyq'&&a.type!=='PYQ') return '';            /* current affairs, revision and other kinds: Dashboard */
+  if(isTier2(a)&&ex==='ssc-cgl') return 'ssc-cgl-tier-2-pyq.html';
+  return PYQ[ex]||'';
+}
+function paintBack(){
+  if(PAGE!=='analysis') return;
+  let u=''; try{ u=listUrl(cur()); }catch(e){ u=''; }
+  const b=document.getElementById('anBack'), s2=document.getElementById('anBackSide');
+  if(b){ b.href=u||'dashboard.html'; b.textContent=u?'← Back to tests':'← Dashboard'; }
+  if(s2){ s2.href=u||'dashboard.html'; s2.style.display=u?'':'none'; }
+}
 function testUrl(a){
   /* TSSC-AICREVIEW-V1: an All India Challenge paper (CGL Tier 2 or CHSL Tier 1) runs on the challenge engine, so its solutions and re-attempt open there too */
   { const _am=String(a.mockId||a.paperId||'').match(/^ssc-(cgl|chsl)_aic_mock(\d+)_(en|hi)$/i); if(_am){ const _ch=_am[1].toLowerCase()==='chsl'; return 'mock-test-tier2.html?exam='+(_ch?'ssc-chsl':'ssc-cgl')+'&tier='+(_ch?'tier1':'tier2')+'&series='+_am[2]+'&lang='+_am[3].toLowerCase()+'&mockId='+encodeURIComponent(a.mockId||a.paperId); } }
@@ -2270,6 +2302,7 @@ function lostBreakdown(a){
 
 /* ───────── render everything ───────── */
 function renderAll(){
+  paintBack();   /* TSSC-BACKTESTS-V1 */
   const full=scopeAtt();   /* TSSC-DASHSCOPE-V1: every card is computed over the selected scope only */
   if(!full.length) return;
   if(!OWNED){
