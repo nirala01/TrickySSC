@@ -203,7 +203,8 @@ def _setup(exam):
         for i, nq in enumerate(ch["sizes"], 1):
             h = B.test_href(ch["id"], i)
             out.append(f'<div class="tt" data-ch="{ch["id"]}" data-n="{i}" data-href="{h}"><span class="tt-n">Test {i}</span><span class="tt-q">{nq} questions</span>'
-                       f'<a class="tt-go tt-hi" data-lang="hi" href="{h}&lang=hi">हिंदी &rarr;</a><a class="tt-go" data-lang="en" href="{h}&lang=en">English &rarr;</a></div>')
+                       f'<a class="tt-go tt-hi" data-lang="hi" href="{h}&lang=hi">हिंदी &rarr;</a>'
+                       + ("" if ch["id"].startswith("hindi.") else f'<a class="tt-go" data-lang="en" href="{h}&lang=en">English &rarr;</a>') + '</div>')   # General Hindi is asked in Hindi only
         return '<div class="test-grid">' + "".join(out) + "</div>"
     B.tiles = tiles
     def nav():

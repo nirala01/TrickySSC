@@ -209,7 +209,7 @@ class _ChaptersScreen extends StatelessWidget {
             for (final (k, e) in (c.exams.entries.toList()..sort((a, b) => b.value.compareTo(a.value))).take(3).indexed)
               SoftTag('${_examShort[e.key] ?? e.key} ${e.value}', _tagFg[k % 3], _tagBg[k % 3]),
           ],
-          meta: '${c.count} ${top ? 'top questions' : 'questions'}${c.hi ? ' · EN, हिंदी' : ''}',
+          meta: '${c.count} ${top ? 'top questions' : 'questions'}${c.id.startsWith('hindi.') ? ' · हिंदी' : (c.hi ? ' · EN, हिंदी' : '')}',
           action: c.tests > 0 ? 'Open' : null,
           accent: exam.c1,
           onTap: c.tests == 0
@@ -297,9 +297,13 @@ class _TestsScreenState extends State<_TestsScreen> {
     final exam = widget.exam, ch = widget.ch;
     var lang = 'en';
     final upFirst = widget.folder.isNotEmpty; // UP Police: हिंदी first
+    // General Hindi is asked in Hindi only: no language choice (both papers carry the same Hindi text)
+    final hindiOnly = ch.subject == 'hindi' || ch.id.startsWith('hindi.');
     final saved = _paused[_key(n)];
     if (saved != null) {
       lang = saved[0];
+    } else if (hindiOnly && refs.any((r) => r.hi.isNotEmpty)) {
+      lang = 'hi';
     } else if (ch.hi && refs.any((r) => r.hi.isNotEmpty)) {
       final picked = await showModalBottomSheet<String>(
         context: context,

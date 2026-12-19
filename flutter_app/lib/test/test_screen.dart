@@ -934,7 +934,8 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
   bool get _langSection =>
       p.chapter?.subject == 'english' || canonSubject(q.subjectRaw) == 'English' || RegExp(r'hindi|हिंदी|हिन्दी', caseSensitive: false).hasMatch(q.subjectRaw);
 
-  bool get _langBtn => _hiTest || (!_noTwin && !_langSection);
+  // a General Hindi chapter test (hindi.*) is Hindi only: no language button
+  bool get _langBtn => !(p.chapter?.chapterId.startsWith('hindi.') ?? false) && (_hiTest || (!_noTwin && !_langSection));
 
   Future<Map<int, Question>?> _loadHindi() async {
     final ch = p.chapter;
