@@ -1,0 +1,297 @@
+[Q51]
+S Pattern ¦ पैटर्न
+odd – odd – even, counting the middle odd digit. ¦ विषम – विषम – सम, बीच के विषम अंक को गिनें।
+S Scan the series ¦ शृंखला देखें
+9 1 3 (1 fails: 3 after it is odd); 1 3 6 (3 fits); 9 7 2 (7 fits); 5 3 4 (3 fits); 1 5 6 (5 fits). ¦ 9 1 3 (1 के बाद 3 विषम - असफल); 1 3 6 (3 सही); 9 7 2 (7 सही); 5 3 4 (3 सही); 1 5 6 (5 सही)।
+S Count ¦ गिनती
+3, 7, 3 and 5 - four digits. ¦ 3, 7, 3 और 5 - चार अंक।
+T First mark all odd-odd pairs, then check the next digit. ¦ पहले सभी विषम-विषम युग्म चिह्नित करें, फिर अगला अंक देखें।
+
+[Q52]
+S Pattern ¦ पैटर्न
+consonant – consonant – vowel, counting the middle consonant. ¦ व्यंजन – व्यंजन – स्वर, बीच के व्यंजन को गिनें।
+S Find consonant pairs ¦ व्यंजन युग्म खोजें
+Pairs: D H (then A), S H (then I), P P (then E), R Q (end). ¦ युग्म: D H (फिर A), S H (फिर I); P P (फिर E), R Q (अंत)।
+S Check the next letter ¦ अगला अक्षर जाँचें
+H in "D H A", H in "S H I" and the second P in "P P E" fit. ¦ "D H A" में H, "S H I" में H और "P P E" में दूसरा P सही हैं।
+S Count ¦ गिनती
+Three consonants. ¦ तीन व्यंजन।
+T Most letters here alternate with vowels; look only where two consonants meet. ¦ यहाँ अधिकतर अक्षर स्वरों के साथ बारी-बारी हैं; केवल वहाँ देखें जहाँ दो व्यंजन मिलते हैं।
+
+[Q53]
+S Pattern ¦ पैटर्न
+consonant – vowel – consonant. ¦ व्यंजन – स्वर – व्यंजन।
+S Vowels in the series ¦ शृंखला के स्वर
+R O F, F A J, J E Z, Z U O, U O (end). ¦ R O F, F A J, J E Z, Z U O, U O (अंत)।
+S Check ¦ जाँच
+O (R_F), A (F_J), E (J_Z) fit; U is followed by a vowel; the last O has nothing after it. ¦ O (R_F), A (F_J), E (J_Z) सही; U के बाद स्वर है; अंतिम O के बाद कुछ नहीं।
+S Count ¦ गिनती
+Three vowels. ¦ तीन स्वर।
+T Only five vowels appear - check each one. ¦ केवल पाँच स्वर हैं - हर एक जाँचें।
+
+[Q54]
+S First letters ¦ पहले अक्षर
+E, H, K, N → +3, so Q. ¦ E, H, K, N → +3, अतः Q।
+S Second letters ¦ दूसरे अक्षर
+M, O, Q, S → +2, so U. ¦ M, O, Q, S → +2, अतः U।
+S Third letters ¦ तीसरे अक्षर
+C, D, E, F → +1, so G. ¦ C, D, E, F → +1, अतः G।
+S Answer ¦ उत्तर
+QUG. ¦ QUG।
+T Column-wise steps +3, +2, +1. ¦ स्तंभवार चरण +3, +2, +1।
+
+[Q55]
+S Fix B and G ¦ B और G तय करें
+Days 1 (Mon) to 7 (Sun). Four before B ⇒ B = 5 (Fri). G = 2 (Tue). ¦ दिन 1 (सोम) से 7 (रवि)। B से पहले चार ⇒ B = 5 (शुक्र)। G = 2 (मंगल)।
+S Place P and L ¦ P और L रखें
+Free days 1, 3, 4, 6, 7. L just after P and not Thursday: (3, 4) puts L on Thursday, so P = 6, L = 7. ¦ खाली दिन 1, 3, 4, 6, 7। L, P के ठीक बाद और गुरुवार नहीं: (3, 4) में L गुरुवार पर, अतः P = 6, L = 7।
+S Place N, V, C ¦ N, V, C रखें
+Days 1, 3, 4 remain; N not after V and C not before V ⇒ N = 1, V = 3, C = 4. ¦ दिन 1, 3, 4 बचे; N, V के बाद नहीं और C, V से पहले नहीं ⇒ N = 1, V = 3, C = 4।
+S Answer ¦ उत्तर
+Between N (Mon) and B (Fri): G, V, C = 3 people. ¦ N (सोम) और B (शुक्र) के बीच: G, V, C = 3 व्यक्ति।
+T "Only four before" fixes the 5th day straight away. ¦ "केवल चार पहले" से पाँचवाँ दिन तुरंत तय होता है।
+
+[Q56]
+S Fix C, E, I ¦ C, E, I तय करें
+C = 5 (Fri); two between E and C ⇒ E = 2; four between I and E ⇒ I = 7. ¦ C = 5 (शुक्र); E और C के बीच दो ⇒ E = 2; I और E के बीच चार ⇒ I = 7।
+S Place R and A ¦ R और A रखें
+Free days 1, 3, 4, 6; A just after R ⇒ R = 3, A = 4. ¦ खाली दिन 1, 3, 4, 6; R के ठीक बाद A ⇒ R = 3, A = 4।
+S Place N and T ¦ N और T रखें
+N is not on Monday ⇒ N = 6, T = 1. ¦ N सोमवार को नहीं ⇒ N = 6, T = 1।
+S Answer ¦ उत्तर
+Between T (Mon) and N (Sat): E, R, A, C = 4 people. ¦ T (सोम) और N (शनि) के बीच: E, R, A, C = 4 व्यक्ति।
+T Same frame as the earlier day puzzles: fix the given day, then count gaps. ¦ पिछली दिन-पहेलियों जैसा ढाँचा: दिया दिन तय करें, फिर अंतर गिनें।
+
+[Q57]
+S Fix Y and D ¦ Y और D तय करें
+Number seats 0-6 in the direction of each person's right. Y = 0; two between from Y's right ⇒ D = 3. ¦ सीटों को हर व्यक्ति के दाएँ की दिशा में 0-6 क्रमांक दें। Y = 0; Y के दाएँ से दो बीच में ⇒ D = 3।
+S Place T and R ¦ T और R रखें
+D is immediately right of T ⇒ T = 2. Three between from T's right ⇒ R = 6. ¦ D, T के ठीक दाएँ ⇒ T = 2। T के दाएँ से तीन बीच में ⇒ R = 6।
+S Place J, V, C ¦ J, V, C रखें
+Seats 1, 4, 5 remain; V immediately right of J ⇒ J = 4, V = 5, C = 1. ¦ सीटें 1, 4, 5 बचीं; V, J के ठीक दाएँ ⇒ J = 4, V = 5, C = 1।
+S Answer ¦ उत्तर
+From T's right: D, J, then V - 2 people between. ¦ T के दाएँ से: D, J, फिर V - बीच में 2 व्यक्ति।
+T Facing the centre, keep one direction as "right" and number seats along it. ¦ केंद्र की ओर मुख हो तो एक दिशा को "दायाँ" मानकर उसी क्रम में सीटें गिनें।
+
+[Q58]
+S Place O and P ¦ O और P रखें
+Seats 0-5 along each person's right. O = 0; P third to the right ⇒ P = 3. ¦ हर व्यक्ति के दाएँ की दिशा में सीटें 0-5। O = 0; दाएँ तीसरा ⇒ P = 3।
+S Place D ¦ D रखें
+Three between O and D from O's left ⇒ D is fourth to the left = seat 2. ¦ O के बाएँ से तीन बीच में ⇒ D बाएँ चौथा = सीट 2।
+S Place E, C, Q ¦ E, C, Q रखें
+Seats 1, 4, 5 remain; C immediately right of E ⇒ E = 4, C = 5; Q = 1. ¦ सीटें 1, 4, 5 बचीं; C, E के ठीक दाएँ ⇒ E = 4, C = 5; Q = 1।
+S Answer ¦ उत्तर
+From E's right: C, O, then Q - 2 people between. ¦ E के दाएँ से: C, O, फिर Q - बीच में 2 व्यक्ति।
+T In a circle of 6, "fourth to the left" equals "second to the right". ¦ 6 के वृत्त में "बाएँ चौथा" = "दाएँ दूसरा"।
+
+[Q59]
+S Cases for G and D ¦ G और D की स्थितियाँ
+G odd, not 5 ⇒ 1 or 3; G + D = 5 ⇒ (G 1, D 4) or (G 3, D 2). ¦ G विषम, 5 नहीं ⇒ 1 या 3; G + D = 5 ⇒ (G 1, D 4) या (G 3, D 2)।
+S Use D and H ¦ D और H का प्रयोग
+Three between D and H: D = 4 gives no floor; D = 2 gives H = 6. So G = 3. ¦ D और H के बीच तीन: D = 4 पर कोई मंज़िल नहीं; D = 2 पर H = 6। अतः G = 3।
+S Place F and S ¦ F और S रखें
+Floors 1, 4, 5 remain; S just above F ⇒ F = 4, S = 5; A = 1. ¦ मंज़िलें 1, 4, 5 बचीं; S, F के ठीक ऊपर ⇒ F = 4, S = 5; A = 1।
+S Answer ¦ उत्तर
+G + F = 3 + 4 = 7. ¦ G + F = 3 + 4 = 7।
+T In 6 floors, "three between" allows only pairs (1, 5) and (2, 6). ¦ 6 मंज़िलों में "तीन बीच में" से केवल (1, 5) और (2, 6) संभव हैं।
+
+[Q60]
+S Shift every letter by +1 ¦ हर अक्षर +1 करें
+BUN → CVO; PET → QFU. ¦ BUN → CVO; PET → QFU।
+S Remaining words ¦ शेष शब्द
+COG → DPH; DAI → EBJ. ¦ COG → DPH; DAI → EBJ।
+S Look for vowels ¦ स्वर खोजें
+CVO has O, QFU has U, EBJ has E; only DPH has none. ¦ CVO में O, QFU में U, EBJ में E; केवल DPH में कोई नहीं।
+S Answer ¦ उत्तर
+One word. ¦ एक शब्द।
+T Vowels appear only from D, H, N and T (+1 gives E, I, O, U). ¦ स्वर केवल D, H, N और T से बनते हैं (+1 से E, I, O, U)।
+
+[Q61]
+S Rule ¦ नियम
+Vowel → next letter; consonant → previous letter. ¦ स्वर → अगला अक्षर; व्यंजन → पिछला अक्षर।
+S Change each letter ¦ प्रत्येक अक्षर बदलें
+B→A, R→Q, I→J, S→R, A→B, N→M, T→S. ¦ B→A, R→Q, I→J, S→R, A→B, N→M, T→S।
+S New group ¦ नया समूह
+A Q J R B M S - all different. ¦ A Q J R B M S - सभी भिन्न।
+S Answer ¦ उत्तर
+No letter appears twice. ¦ कोई अक्षर दो बार नहीं आता।
+T Watch for pairs like R and S: R→Q but S→R; still no repeat here. ¦ R और S जैसे युग्मों पर ध्यान दें: R→Q पर S→R; यहाँ फिर भी दोहराव नहीं।
+
+[Q62]
+S Parents of the daughter ¦ पुत्री के माता-पिता
+E is the mother of the daughter, and E is the wife of L, so L is her father. ¦ E पुत्री की माता है, और E, L की पत्नी है, अतः L उसका पिता है।
+S N and L ¦ N और L
+N is L's sister. ¦ N, L की बहन है।
+S Answer ¦ उत्तर
+N is the daughter's father's sister (paternal aunt). ¦ N, पुत्री के पिता की बहन (बुआ) है।
+T The detail "N is the mother of K" is not needed. ¦ "N, K की माता है" - यह जानकारी आवश्यक नहीं।
+
+[Q63]
+S Apply the rule ¦ नियम लगाएँ
+Even +1, odd −1: 8→9, 1→0, 2→3, 3→2, 4→5, 7→6, 6→7, 9→8, 5→4. ¦ सम +1, विषम −1: 8→9, 1→0, 2→3, 3→2, 4→5, 7→6, 6→7, 9→8, 5→4।
+S New number ¦ नई संख्या
+903256784. ¦ 903256784।
+S Odd digits ¦ विषम अंक
+9, 3, 5, 7 ⇒ sum 24. ¦ 9, 3, 5, 7 ⇒ योग 24।
+T The new odd digits are just the old even digits + 1: 9 + 3 + 5 + 7. ¦ नए विषम अंक पुराने सम अंक + 1 ही हैं: 9 + 3 + 5 + 7।
+
+[Q64]
+S Largest number ¦ सबसे बड़ी संख्या
+736 - second digit 3. ¦ 736 - दूसरा अंक 3।
+S Smallest number ¦ सबसे छोटी संख्या
+275 - first digit 2. ¦ 275 - पहला अंक 2।
+S Difference ¦ अंतर
+3 − 2 = 1. ¦ 3 − 2 = 1।
+T Compare first digits to find largest and smallest at once. ¦ सबसे बड़ी-छोटी के लिए पहले अंकों की तुलना करें।
+
+[Q65]
+S Apply the rule ¦ नियम लगाएँ
+Odd +1, even −2: 5→6, 7→8, 8→6, 3→4, 6→4, 1→2, 4→2. ¦ विषम +1, सम −2: 5→6, 7→8, 8→6, 3→4, 6→4, 1→2, 4→2।
+S New number ¦ नई संख्या
+6864422. ¦ 6864422।
+S Highest and lowest ¦ सबसे बड़ा और छोटा
+8 − 2 = 6. ¦ 8 − 2 = 6।
+T Change every digit carefully; one slip changes the extremes. ¦ हर अंक सावधानी से बदलें; एक भूल से चरम मान बदल जाते हैं।
+
+[Q66]
+S Differences ¦ अंतर
+76 − 67 = 9, 94 − 76 = 18, 121 − 94 = 27, 157 − 121 = 36. ¦ 76 − 67 = 9, 94 − 76 = 18, 121 − 94 = 27, 157 − 121 = 36।
+S Pattern ¦ पैटर्न
+Differences are 9 × 1, 9 × 2, 9 × 3, 9 × 4; next is 9 × 5 = 45. ¦ अंतर 9 × 1, 9 × 2, 9 × 3, 9 × 4 हैं; अगला 9 × 5 = 45।
+S Next term ¦ अगला पद
+157 + 45 = 202. ¦ 157 + 45 = 202।
+T Differences in a table of 9. ¦ अंतर 9 के पहाड़े में।
+
+[Q67]
+S First set ¦ पहला समूह
+8 × 4 = 32, 32 × 4 = 128, 128 × 4 = 512. ¦ 8 × 4 = 32, 32 × 4 = 128, 128 × 4 = 512।
+S Second set ¦ दूसरा समूह
+2 × 4 = 8, 8 × 4 = 32, 32 × 4 = 128. ¦ 2 × 4 = 8, 8 × 4 = 32, 32 × 4 = 128।
+S Test ¦ जाँच
+3 → 12 → 48 → 192 is ×4 each time; the others break. ¦ 3 → 12 → 48 → 192 हर बार ×4 है; बाकी टूटते हैं।
+T Check the last step: only 48 × 4 = 192 fits. ¦ अंतिम चरण जाँचें: केवल 48 × 4 = 192 सही।
+
+[Q68]
+S First set ¦ पहला समूह
+13 × 2 = 26, 26 + 4 = 30, 30 × 2 = 60. ¦ 13 × 2 = 26, 26 + 4 = 30, 30 × 2 = 60।
+S Second set ¦ दूसरा समूह
+3 × 2 = 6, 6 + 4 = 10, 10 × 2 = 20. ¦ 3 × 2 = 6, 6 + 4 = 10, 10 × 2 = 20।
+S Test ¦ जाँच
+4 × 2 = 8, 8 + 4 = 12, 12 × 2 = 24 - fits. ¦ 4 × 2 = 8, 8 + 4 = 12, 12 × 2 = 24 - सही।
+T Steps ×2, +4, ×2. ¦ चरण ×2, +4, ×2।
+
+[Q69]
+S Interchange the signs ¦ चिह्न बदलें
+9 + 34 − 38 ÷ 18 × 27. ¦ 9 + 34 − 38 ÷ 18 × 27।
+S Division then multiplication ¦ पहले भाग फिर गुणा
+\( 38 \div 18 \times 27 = \dfrac{38 \times 27}{18} = 57 \). ¦ \( 38 \div 18 \times 27 = \dfrac{38 \times 27}{18} = 57 \)।
+S Addition and subtraction ¦ जोड़ और घटाव
+9 + 34 − 57 = −14. ¦ 9 + 34 − 57 = −14।
+T 27/18 = 1.5, so 38 × 1.5 = 57. ¦ 27/18 = 1.5, अतः 38 × 1.5 = 57।
+
+[Q70]
+S Right pair ¦ दायाँ युग्म
+Try +5: V→A, X→C, Z→E ⇒ % = ACE. ¦ +5 आज़माएँ: V→A, X→C, Z→E ⇒ % = ACE।
+S Left pair ¦ बायाँ युग्म
+# + 5 = WYA ⇒ # = RTV (R→W, T→Y, V→A). ¦ # + 5 = WYA ⇒ # = RTV (R→W, T→Y, V→A)।
+S Match ¦ मिलान
+RTV with ACE is the matching choice. ¦ RTV और ACE वाला विकल्प सही है।
+T Work backward from WYA by −5. ¦ WYA से −5 पीछे चलें।
+
+[Q71]
+S Find the shift ¦ बदलाव खोजें
+Y→A, F→H, Q→S, C→E: each +2. ¦ Y→A, F→H, Q→S, C→E: हर अक्षर +2।
+S Confirm ¦ पुष्टि
+X→Z, V→X, K→M, J→L: +2. ¦ X→Z, V→X, K→M, J→L: +2।
+S Apply ¦ लागू करें
+W→Y, N→P, A→C, P→R = YPCR. ¦ W→Y, N→P, A→C, P→R = YPCR।
+T +2 skips one letter each time. ¦ +2 हर बार एक अक्षर छोड़ता है।
+
+[Q72]
+S Pattern ¦ पैटर्न
+B→I, I→P, K→R: each +7. ¦ B→I, I→P, K→R: हर अक्षर +7।
+S Confirm ¦ पुष्टि
+E→L, A→H, T→A (wrap): +7. ¦ E→L, A→H, T→A (चक्र): +7।
+S Test ¦ जाँच
+P→W, I→P, C→J: +7 - fits. ¦ P→W, I→P, C→J: +7 - सही।
+T +7 is the same as −19. ¦ +7, −19 के समान है।
+
+[Q73]
+S Pattern ¦ पैटर्न
+QNL: Q−3 = N, N−2 = L. ¦ QNL: Q−3 = N, N−2 = L।
+S Check ¦ जाँच
+AXV (A−3 = X, X−2 = V) and YVT (Y−3 = V, V−2 = T) fit. ¦ AXV (A−3 = X, X−2 = V) और YVT (Y−3 = V, V−2 = T) सही।
+S Odd one ¦ असंगत
+VSP: S−3 = P, not S−2. ¦ VSP: S−3 = P है, S−2 नहीं।
+T Check the second gap - that is where the odd one differs. ¦ दूसरा अंतर जाँचें - वहीं असंगत भिन्न है।
+
+[Q74]
+S Pattern ¦ पैटर्न
+DCF: D−1 = C, C+3 = F. ¦ DCF: D−1 = C, C+3 = F।
+S Check ¦ जाँच
+WVY (W−1 = V, V+3 = Y) and BAD (B−1 = A, A+3 = D) fit. ¦ WVY (W−1 = V, V+3 = Y) और BAD (B−1 = A, A+3 = D) सही।
+S Odd one ¦ असंगत
+AAC: A to A is 0, and A+2 = C. ¦ AAC: A से A अंतर 0 है, और A+2 = C।
+T A repeated letter usually signals the odd one. ¦ दोहराया अक्षर प्रायः असंगत का संकेत होता है।
+
+[Q75]
+S Shift by +1 ¦ +1 करें
+E→F, U→V, C→D, H→I, R→S, A→B, D→E. ¦ E→F, U→V, C→D, H→I, R→S, A→B, D→E।
+S Sort ¦ क्रम लगाएँ
+B D E F I S V. ¦ B D E F I S V।
+S Count from the right ¦ दाएँ से गिनें
+V (1), S (2), I (3), F (4). ¦ V (1), S (2), I (3), F (4)।
+S Answer ¦ उत्तर
+F. ¦ F।
+T With 7 letters, 4th from right = 4th from left. ¦ 7 अक्षरों में दाएँ से चौथा = बाएँ से चौथा।
+
+[Q76]
+S Directions ¦ दिशाएँ
+North 22, left → west 24, left → south 38, left → east 41, left → north 16. ¦ उत्तर 22, बाएँ → पश्चिम 24, बाएँ → दक्षिण 38, बाएँ → पूर्व 41, बाएँ → उत्तर 16।
+S East-west total ¦ पूर्व-पश्चिम योग
+−24 + 41 = 17 km east of A. ¦ −24 + 41 = A से 17 km पूर्व।
+S North-south total ¦ उत्तर-दक्षिण योग
+22 − 38 + 16 = 0. ¦ 22 − 38 + 16 = 0।
+S Answer ¦ उत्तर
+P is 17 km east of A; he must drive 17 km to the west. ¦ P, A से 17 km पूर्व में है; उसे 17 km पश्चिम की ओर चलाना होगा।
+T Left turns from north go N → W → S → E → N. ¦ उत्तर से बाएँ मोड़: उत्तर → पश्चिम → दक्षिण → पूर्व → उत्तर।
+
+[Q77]
+S Directions ¦ दिशाएँ
+West 29, left → south 11, left → east 46, left → north 36, left → west 5, left → south 9, right → west 12. ¦ पश्चिम 29, बाएँ → दक्षिण 11, बाएँ → पूर्व 46, बाएँ → उत्तर 36, बाएँ → पश्चिम 5, बाएँ → दक्षिण 9, दाएँ → पश्चिम 12।
+S East-west total ¦ पूर्व-पश्चिम योग
+−29 + 46 − 5 − 12 = 0. ¦ −29 + 46 − 5 − 12 = 0।
+S North-south total ¦ उत्तर-दक्षिण योग
+−11 + 36 − 9 = 16 km north of A. ¦ −11 + 36 − 9 = A से 16 km उत्तर।
+S Answer ¦ उत्तर
+He must drive 16 km to the south. ¦ उसे 16 km दक्षिण की ओर चलाना होगा।
+T Keep two running totals (E-W and N-S) instead of drawing every leg. ¦ हर भाग बनाने के बजाय दो चलते योग (पूर्व-पश्चिम और उत्तर-दक्षिण) रखें।
+
+[Q78]
+S Decode ¦ कूट खोलें
+'L + G': L is G's mother. 'G # P': G is P's daughter. ¦ 'L + G': L, G की माता है। 'G # P': G, P की पुत्री है।
+S Continue ¦ आगे
+'P % Q': P is Q's father. 'Q + K': Q is K's mother. 'K × Z': K is Z's wife. ¦ 'P % Q': P, Q का पिता है। 'Q + K': Q, K की माता है। 'K × Z': K, Z की पत्नी है।
+S Link ¦ जोड़ें
+G and Q are both children of P and L; Q is a mother, so G's sister. K (a wife, so female) is Q's daughter. ¦ G और Q दोनों P और L की संतान हैं; Q माता है, अतः G की बहन। K (पत्नी, अतः स्त्री) Q की पुत्री है।
+S Answer ¦ उत्तर
+K is G's sister's daughter. ¦ K, G की बहन की पुत्री है।
+T Use "mother" and "wife" to fix genders. ¦ लिंग तय करने के लिए "माता" और "पत्नी" का प्रयोग करें।
+
+[Q79]
+S Statement I ¦ कथन I
+V is shorter than only one stick, and V < N, so N is that one: N is the tallest. ¦ V केवल एक छड़ी से छोटी है, और V < N, अतः वह N है: N सबसे ऊँची है।
+S Statement II ¦ कथन II
+D > H tells nothing about the tallest. ¦ D > H से सबसे ऊँची के बारे में कुछ पता नहीं चलता।
+S Answer ¦ उत्तर
+Statement I alone is sufficient; II is not. ¦ केवल कथन I पर्याप्त है; II नहीं।
+T "Shorter than only one" + who is taller = the tallest. ¦ "केवल एक से छोटा" + कौन ऊँचा = सबसे ऊँचा।
+
+[Q80]
+S Statement I ¦ कथन I
+F is shorter than only one pole, and F < T, so T is the tallest. ¦ F केवल एक खंभे से छोटा है, और F < T, अतः T सबसे ऊँचा है।
+S Statement II ¦ कथन II
+U > R alone says nothing about the tallest. ¦ केवल U > R से सबसे ऊँचे के बारे में कुछ नहीं पता चलता।
+S Answer ¦ उत्तर
+Statement I alone is sufficient; II alone is not. ¦ केवल कथन I पर्याप्त है; अकेला II नहीं।
+T Same logic as the previous stick question. ¦ पिछले छड़ी वाले प्रश्न जैसा ही तर्क।
