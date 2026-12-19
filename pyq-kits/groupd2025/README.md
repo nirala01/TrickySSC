@@ -8,7 +8,7 @@ Prefix: `rrb-group-d-2025-DD-mon-shift-N`.
 | Folder | Date | Shift | Prefix | Status |
 |---|---|---|---|---|
 | set01 | 03 Aug 2026 (9:00-10:30) | 1 | rrb-group-d-2025-03-aug-shift-1 | DONE (100/100) |
-| set02 | 03 Aug 2026 (12:45-2:15) | 2 | rrb-group-d-2025-03-aug-shift-2 | PDF received 19 Dec 2026 |
+| set02 | 03 Aug 2026 (12:45-2:15) | 2 | rrb-group-d-2025-03-aug-shift-2 | DONE (100/100) |
 | set03 | 03 Aug 2026 (4:30-6:00) | 3 | rrb-group-d-2025-03-aug-shift-3 | PDF received 19 Dec 2026 |
 
 Source: Blackbook app PDFs ("RRB Group D 2025 Level-1 (CEN 09/2025) - 48 Papers - QMaths"), English only; the ticks are Blackbook's key, not the board's. These are papers of the CEN 09/2025 cycle held from 3 Aug 2026, not of CEN 08/2024 (27 Nov 2025 - 16 Jan 2026).
@@ -25,3 +25,4 @@ tools/digital (from the UPSI kit) is for digital response sheets, if any come.
 
 ## Doubtful keys
 - set01: no key changed. Q93 stem: "in 2026" dropped (SACHET was built earlier; 2026 is only the news date). Q11 (sulphide ores: Zn, Fe, Pb in the middle; Cu, also a sulphide ore, is lower). Q12 (key A is the best of four loose statements). GA Q81-Q100 checked against news reports (Q85 Mumbai 17 Feb 2026, Q87 London 26 Oct 2026, Q88 Alcaraz, Q89 TARA 7 May 2026, Q90 TVK 108 seats, Q99 MP Sports Dept); Q82, Q84, Q91, Q92, Q95, Q98 kept as Blackbook's key.
+- set02: no key changed. The PDF text layer puts the tick of Q62 and Q66 on the wrong line (it reads A); the page image ticks B (306, 310), which our solving confirms. Q89 printed "Operation Parhar" (Punjab Police's Operation Prahaar against gangs). Q84 (Gurindervir 10.09 s, 23 May 2026), Q85 (Sabalenka), Q93 (WB Annapurna Yojana, 3 June 2026), Q100 (Jesse Jackson, 17 Feb 2026) checked against news reports; Q81, Q86, Q88, Q92, Q94, Q98 kept as Blackbook's key.

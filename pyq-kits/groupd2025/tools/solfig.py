@@ -88,3 +88,28 @@ def path(out, pts, lbls, start='A', end='P', back=None, sides=None, soff=(-3, 3)
     ax.text(nx, ny + 0.04 * span, 'N', ha='center', fontsize=12)
     ax.set_xlim(min(xs) - 0.2 * span, max(xs) + 0.3 * span); ax.set_ylim(min(ys) - 0.12 * span, max(ys) + 0.2 * span)
     fig.savefig(out, dpi=150, bbox_inches='tight', pad_inches=0.15, facecolor='white'); plt.close(fig); print(out)
+
+def hbar(out, labels, values, title, xmax=60, step=20):
+    fig, ax = plt.subplots(figsize=(6.4, 3.8))
+    b = ax.barh(labels, values, color='#4f81bd', height=0.45)
+    for r, v in zip(b, values): ax.text(v + 1, r.get_y() + r.get_height() / 2, str(v), va='center', fontsize=10)
+    ax.set_xlim(0, xmax); ax.set_xticks(range(0, xmax + 1, step)); ax.grid(axis='x', color='#999', lw=0.6); ax.set_axisbelow(True)
+    ax.set_title(title, fontsize=13, fontweight='bold')
+    for s in ('top', 'right'): ax.spines[s].set_visible(False)
+    fig.savefig(out, dpi=150, bbox_inches='tight', pad_inches=0.15, facecolor='white'); plt.close(fig); print(out)
+def cone(ax, x, r, h, rl, ll, hl=None):
+    e = 0.3 * r
+    ax.add_patch(Polygon([(x - r, 0), (x + r, 0), (x, h)], fc=FILL, ec='none'))
+    ax.add_patch(Ellipse((x, 0), 2 * r, 2 * e, fc=FILL, ec='black', lw=1.3))
+    ax.plot([x - r, x, x + r], [0, h, 0], 'k', lw=1.3)
+    ax.plot([x, x + r], [0, 0], color=BLUE, lw=1.2); note(ax, x + r / 2, -0.25, rl, 11, BLUE)
+    note(ax, x + r / 2 + 0.55, h / 2 + 0.1, ll, 11, BLUE)
+    if hl: ax.plot([x, x], [0, h], color=BLUE, lw=1, ls='--'); note(ax, x - 0.35, h / 2, hl, 11, BLUE)
+def tower(ax, H, d1, d2, s, a1, a2, hl, dl):
+    ax.plot([-0.3, d2 * s + 0.5], [0, 0], 'k', lw=1.2)
+    ax.add_patch(Rectangle((-0.25, 0), 0.25, H * s, fc='#e8e8e8', ec='black'))
+    for d, a in ((d1, a1), (d2, a2)):
+        ax.plot([0, d * s], [H * s, 0], color=BLUE, lw=1.1); ax.plot(d * s, 0, 'o', color='#c0392b')
+        note(ax, d * s, -0.3, a, 10)
+    ax.plot([0, d2 * s + 0.3], [H * s, H * s], 'k', lw=0.8, ls='--')
+    note(ax, -1.3, H * s / 2, hl, 11, BLUE); dim(ax, d1 * s, -0.75, d2 * s, -0.75, dl, off=(0, -0.3))
