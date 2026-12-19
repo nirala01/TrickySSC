@@ -109,8 +109,8 @@ class Question {
   }
 }
 
-/// A timed unit: a section (CGL, CHSL, GD: 15 min each), an MTS session (45 min) or
-/// the whole NTPC paper (90 min).
+/// A timed unit: a section (CGL, CHSL: 15 min each), an MTS session (45 min) or
+/// the whole paper (NTPC 90 min, SSC GD mocks 60 min).
 class Unit {
   final String label;
   final int from;
@@ -170,6 +170,9 @@ class Rules {
     if (def != null) return def!.partOf(q.subjectRaw, q.qNumOr(i + 1))?.neg ?? def!.neg;
     return !(ex?.negS2 ?? false) ? negBase : (q.qNumOr(i + 1) > ex!.split ? negBase : 0);
   }
+  /// TSSC-GD60-V1: a full mock with section tabs on one clock (catalog "fullMin"; SSC GD: 60 minutes).
+  bool get oneClock => ex != null && ex!.fullMin > 0 && ex!.timing == 'sections' && def == null && !tier2 && !paper && !aic &&
+      mockId.startsWith('${ex!.id}_') && !mockId.contains('__') && !isPyqId(mockId);
   int get unitSeconds => (ex?.unitMin ?? 15) * 60;
 
   /// True when the parts of a catalog paper do not all carry the paper's own marks.
@@ -205,6 +208,7 @@ class Rules {
     if (tier2) return 'Section I (Maths + Reasoning) 60 min, Section II (English + GA) 60 min, Section III (Computer) 15 min. Move freely inside the open section.';
     final note = (ex?.timingNote ?? '').isEmpty ? '' : ' ${ex!.timingNote}';
     final min = ex?.unitMin ?? 15;
+    if (oneClock) return 'One paper on a single ${ex!.fullMin}-minute clock. Move freely between the sections.$note';
     if (ntpc) return 'One paper on a single $min-minute clock.$note';
     if (mts) return 'Two sessions of $min minutes each.$note';
     return '$units sections of $min minutes each. When a section ends it is submitted and the next one opens.$note';
@@ -749,6 +753,8 @@ Future<Paper> loadPaper(String mockId, String lang, {String? partD, String title
         ..add(Section('All Questions', 0, qs.length - 1));
     }
     units.add(Unit('${rules.ex!.name} Paper', 0, qs.length - 1));
+  } else if (rules.oneClock) {
+    units.add(Unit('${rules.ex!.name} Paper', 0, qs.length - 1, rules.ex!.fullMin * 60));
   } else {
     for (final s in sections) {
       units.add(Unit(s.label, s.from, s.to));

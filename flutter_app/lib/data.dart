@@ -33,6 +33,7 @@ class Exam {
   final double neg; // marks cut for a wrong answer (Tier 1)
   final String timing; // sections (one clock per subject) | sessions (two halves) | single (one clock)
   final int unitMin; // minutes of one section / session / the whole paper
+  final int fullMin; // TSSC-GD60-V1: sections only: the full MOCK runs on one clock of this many minutes, tabs stay (0 = a clock per section; previous-year papers are not changed)
   final int split; // sessions: Session II starts after this question number
   final bool negS2; // sessions: negative marking in Session II only
   final String timingNote; // extra words after the timing line
@@ -141,6 +142,7 @@ class Exam {
       this.neg = 0.5,
       this.timing = 'sections',
       this.unitMin = 15,
+      this.fullMin = 0,
       this.split = 0,
       this.negS2 = false,
       this.timingNote = '',
@@ -218,6 +220,7 @@ class Exam {
       neg: dec('neg', b?.neg ?? 0.5),
       timing: str('timing', b?.timing ?? 'sections'),
       unitMin: whole('unitMin', b?.unitMin ?? 15),
+      fullMin: whole('fullMin', b?.fullMin ?? 0),
       split: whole('split', b?.split ?? 0),
       negS2: flag('negS2', b?.negS2 ?? false),
       timingNote: str('timingNote', b?.timingNote ?? ''),
@@ -576,6 +579,7 @@ const List<Exam> _builtIn = [
       passName: 'SSC MTS Mock Test Series'),
   Exam('gd', 'ssc-gd', 'SSC GD', 'Constable', '🛡️', 'ssc-gd-mocks', '60 mocks', 2, Color(0xFF0F766E), Color(0xFF2DD4BF), '80 Qs · 60 min', false,
       neg: 0.25,
+      fullMin: 60,
       maths: true,
       partD: true,
       bands: {'reasoning': [1, 20], 'gk': [21, 40], 'quant': [41, 60], 'english': [61, 80]},

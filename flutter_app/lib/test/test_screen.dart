@@ -65,6 +65,11 @@ class _TestFlowState extends State<TestFlow> {
         p.aic = widget.aic;
       }
       await ExamUi.load(); // TSSC-EDQ-V1
+      // TSSC-GD60-V1: a mock paused on the old 15-minute section clocks goes on with the time left in its unfinished sections
+      if (s != null && p.rules.oneClock && p.units.length == 1 && s.remaining.length > 1) {
+        s.remaining = [[for (var i = 0; i < s.remaining.length; i++) if (i >= s.unit) s.remaining[i]].fold(0, (a, b) => a + b)];
+        s.unit = 0;
+      }
       // TSSC-T2TIMING-V1: a CGL Tier 2 mock paused under the old three-section timing cannot be resumed
       // on the five timed parts: the saved state is dropped and the paper starts fresh
       final stale = s != null && s.remaining.length != p.units.length;
@@ -815,7 +820,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
     _qStart = DateTime.now();
   }
 
-  String get _unitWord => p.rules.aicParts ? 'part' : (p.rules.ntpc ? 'test' : (p.rules.mts ? 'session' : 'section'));
+  String get _unitWord => p.rules.aicParts ? 'part' : (p.rules.ntpc || p.rules.oneClock ? 'test' : (p.rules.mts ? 'session' : 'section'));
   bool get _lastUnit => pr.unit >= p.units.length - 1;
 
   void _unitTimeUp() {
