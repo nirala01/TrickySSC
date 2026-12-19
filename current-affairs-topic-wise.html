@@ -540,19 +540,30 @@ window.addEventListener('scroll',function(){tt.classList.toggle('on',window.scro
 tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
 })();
 
-/* TSSC-CAHUB-LANG-V1 (19 Dec 2026): English / हिंदी on this page. English by default for SSC and Railway;
-   the UP Police Constable and SI pages link here with ?lang=hi, so they open in Hindi.
-   ?lang=hi|en wins, then the choice kept in this browser (same key as the topic pages), then English.
+/* TSSC-CAHUB-LANG-V1 (19 Dec 2026): for UP Police students only (?src=up): English / हिंदी switch, Hindi by default
+   (?lang= wins, then the choice kept in this browser). Section links carry the language and src=up.
    Every section link carries the choice, so a section opens in the same language. */
 (function(){
 var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+/* Only UP Police students (links from the UP Police pages carry ?src=up) get the switch and Hindi.
+   Everyone else sees the page exactly as before. */
+if(new URLSearchParams(location.search).get('src')!=='up'){
+  fetch('ca-topics/index.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+    var w=j.months||[]; if(!w.length) return;
+    var lb=function(m){var p=m.split('-');return MN[+p[1]-1]+' '+p[0];};
+    var t=lb(w[0])+' to '+lb(w[w.length-1]);
+    Array.prototype.forEach.call(document.querySelectorAll('.js-win'),function(el){el.textContent=t;});
+    document.getElementById('stMonths').textContent=w.length;
+  }).catch(function(){});
+  return;
+}
 var MH=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
-var LANG=(function(){var q=new URLSearchParams(location.search).get('lang');if(q==='hi'||q==='en')return q;try{var v=localStorage.getItem('tssc_ca_lang');if(v==='hi'||v==='en')return v;}catch(e){}return 'en';})();
+var LANG=(function(){var q=new URLSearchParams(location.search).get('lang');if(q==='hi'||q==='en')return q;try{var v=localStorage.getItem('tssc_ca_lang');if(v==='hi'||v==='en')return v;}catch(e){}return 'hi';})();
 var WIN=null;
 function lab(m){var p=m.split('-');return (LANG==='hi'?MH:MN)[+p[1]-1]+' '+p[0];}
 var HI={
  'Topic-wise current affairs · ':'टॉपिक-वार करेंट अफेयर्स · ',
- 'Topic-wise Current Affairs 2026 for <em>SSC &amp; Railway Exams</em>':'टॉपिक-वार करेंट अफेयर्स 2026 <em>SSC, रेलवे और UP पुलिस परीक्षाओं के लिए</em>',
+ 'Topic-wise Current Affairs 2026 for <em>SSC &amp; Railway Exams</em>':'टॉपिक-वार करेंट अफेयर्स 2026 <em>UP पुलिस कांस्टेबल और SI परीक्षा के लिए</em>',
  'A whole year of current affairs, sorted into the sections SSC actually asks from. Read one section month by month, then attempt its practice tests.':'पूरे साल के करेंट अफेयर्स, उन्हीं हिस्सों में बँटे जिनसे परीक्षा में प्रश्न आते हैं। एक हिस्सा महीने-दर-महीने पढ़ें, फिर उसके अभ्यास टेस्ट दें।',
  'Months':'महीने','Sections':'टॉपिक','Practice MCQs':'अभ्यास प्रश्न','Notes are free':'नोट्स फ्री',
  '⚡ Reading today\'s news?':'⚡ आज की खबरें पढ़नी हैं?',
@@ -599,7 +610,7 @@ function texts(){
   });
   Array.prototype.forEach.call(document.querySelectorAll('.tcard, .feat'),function(a){
     var u=(a.getAttribute('href')||'').replace(/[?&]lang=(en|hi)/,''); if(!u) return;
-    a.setAttribute('href',u+(u.indexOf('?')>-1?'&':'?')+'lang='+LANG);
+    a.setAttribute('href',u+(u.indexOf('?')>-1?'&':'?')+'lang='+LANG+(/current-affairs\.html/.test(u)?'':'&src=up'));
   });
   if(WIN&&WIN.length){
     var t=lab(WIN[0])+(LANG==='hi'?' से ':' to ')+lab(WIN[WIN.length-1]);
