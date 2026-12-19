@@ -35,7 +35,7 @@ import argparse, json, os, re, sys, urllib.request
 PROJECT = "trickyssc-17bb3"
 API_KEY = "AIzaSyC4kjEYEZ6Zit9su9V5xpUhMd7vLhE90zA"   # public web key, same as the pages use
 COLLECTION = "mock_tests"
-NAME_RE = re.compile(r"(ssc-[a-z]+|rrb-ntpc-ug|rrb-ntpc|rrb-sm|up-police-constable)_(tier[12]|cbt1|paper[23])_mock(\d+)", re.I)   # TSSC-T2PAPER-V1: CGL Paper II / III ids are ssc-cgl_paper2_mockN / ssc-cgl_paper3_mockN   # TSSC-NTPC-MOCKLIVE-V1: NTPC ids are rrb-ntpc_cbt1_mockN
+NAME_RE = re.compile(r"(ssc-[a-z]+|rrb-ntpc-ug|rrb-ntpc|rrb-sm|up-police-constable|up-police-si)_(tier[12]|cbt1|paper[23])_mock(\d+)", re.I)   # TSSC-T2PAPER-V1: CGL Paper II / III ids are ssc-cgl_paper2_mockN / ssc-cgl_paper3_mockN   # TSSC-NTPC-MOCKLIVE-V1: NTPC ids are rrb-ntpc_cbt1_mockN
 
 # (exam, tier) -> pages that carry that series' cards
 SERIES = {
@@ -65,6 +65,8 @@ SERIES = {
                             "rrb-station-master-logical-capability-mock-test.html", "rrb-station-master-mental-reasoning-mock-test.html"],
     # TSSC-UPP-MOCK-V1: UP Police Constable full mocks, one paper stored as tier1; cards are data-mock="up-police-constable_tier1_mockN"
     ("up-police-constable", "tier1"): ["up-police-constable-mock-test.html"],
+    # TSSC-UPSI-MOCK-V1: UP Police SI full mocks, same layout; cards are data-mock="up-police-si_tier1_mockN"
+    ("up-police-si", "tier1"): ["up-police-si-mock-test.html"],
 }
 # pages that show the "N Live" status bar for an exam's tiers
 BAR_PAGES = {
@@ -83,6 +85,7 @@ BAR_PAGES = {
                  "rrb-station-master-maths-science-mock-test.html", "rrb-station-master-data-interpretation-mock-test.html",
                  "rrb-station-master-logical-capability-mock-test.html", "rrb-station-master-mental-reasoning-mock-test.html"],
     "up-police-constable": ["up-police-constable-mock-test.html"],
+    "up-police-si": ["up-police-si-mock-test.html"],
 }
 ALL_PAGES = sorted({p for v in SERIES.values() for p in v})
 
@@ -101,7 +104,7 @@ PAID_TAG = ('\n  <div class="mc-lock mc-paid-tag">'
             '\n  <button class="mc-locktag" type="button" '
             'aria-label="Premium mock — unlock to attempt">'
             '<i>&#128274;</i>Unlock</button>')
-FREE_UPTO = {"ssc-cgl": 4, "ssc-chsl": 2, "ssc-gd": 2, "ssc-mts": 2, "rrb-ntpc": 3, "rrb-ntpc-ug": 3, "rrb-sm": 3, "up-police-constable": 2}   # TSSC-NTPC-MOCKLIVE-V1: NTPC Mock 1-3 free   # TSSC-MTS-MOCK-V1: MTS Mock 1-2 free   # TSSC-GDFREE-V1: GD Mock 1-2 free (all free till 7 Nov 2026, then the Rs 49 pass)
+FREE_UPTO = {"ssc-cgl": 4, "ssc-chsl": 2, "ssc-gd": 2, "ssc-mts": 2, "rrb-ntpc": 3, "rrb-ntpc-ug": 3, "rrb-sm": 3, "up-police-constable": 2, "up-police-si": 2}   # TSSC-NTPC-MOCKLIVE-V1: NTPC Mock 1-3 free   # TSSC-MTS-MOCK-V1: MTS Mock 1-2 free   # TSSC-GDFREE-V1: GD Mock 1-2 free (all free till 7 Nov 2026, then the Rs 49 pass)
 
 
 # ----------------------------------------------------------------- Firestore

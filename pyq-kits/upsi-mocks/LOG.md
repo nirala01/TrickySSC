@@ -25,3 +25,15 @@ Numbers only. Never write question text here: this repo is public.
 
 ## 2026-12-19 – all Constable chapter tests in SI
 - Ashish: make all Constable (chapter tests) available in SI also. SI = every Constable chapter test + SI-only tests; nothing is Constable-only (blueprint section 7).
+
+## 2026-12-19 – site pages for the SI mocks (Ashish said yes)
+1. `up-police-si-mock-test.html` is the real list of 50 mocks (160 Q, 400 marks, 120 min; Mock 1–2 free; later ones "Available soon / जल्द उपलब्ध होगा"). A card opens by itself once its mock is uploaded.
+2. `batch-uploader-upsi-mock.html` made: 160 Q, four sections of 40, +2.5 / 0, 120 min, Mock 1–2 free, module `up-police-si-mocks`, reads `chapterId`.
+3. `test-upsi.html?mockId=` opens a mock by its id and checks the pass from Mock 3 on; sections and the 35% / 50% check come from the subject names, as on the PYQs.
+4. `update_mock_live.py` / `update-mock-live.yml` keep the SI mock page in step.
+5. Four sectional pages (coming soon): `up-police-si-{hindi,law-gk,numerical-ability,reasoning}-mock-test.html`; the hub `up-police-si-sectional-mock-test.html` links to them.
+6. `mock-test.html`, `mock-test-tier2.html`, `test-upp.html` send an SI mock link to `test-upsi.html`.
+7. Chapter-wise page, SI hub FAQ, app catalog sectional card (200 mocks, 40 Q, 30 min) and sitemap updated.
+
+Names: files `up-police-si-2026-mock-NN-questions-EN.csv` (questions-HI, solutions-EN, solutions-HI, figures.docx); mockId `up-police-si_tier1_mockN_en` / `_hi`; subjects `General Hindi`, `Basic Law, Constitution & General Knowledge`, `Numerical & Mental Ability`, `Mental Aptitude, IQ & Reasoning`.
+Not tested end to end: no SI mock is uploaded yet, so Mock 1's upload is the first real test of the uploader and the test page.

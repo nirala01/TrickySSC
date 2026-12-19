@@ -1558,6 +1558,11 @@ const params=new URLSearchParams(window.location.search);
 const mockId=params.get('mockId');
 if(/^ssc-(cgl|chsl)_aic_mock\d+/i.test(mockId||'')){ location.replace('/mock-test-tier2.html'+location.search); throw new Error('All India Challenge papers open in mock-test-tier2.html'); }   /* TSSC-AIC-V1: the challenge paper has its own gate (dates, registration, one attempt) — never open it in another player */
 
+/* TSSC-UPSI-MOCK-V1 (2026-12-19) — this page also runs the UP Police SI full mocks:
+   mockId up-police-si_tier1_mockN_<lang>. Any other series' mock goes to its own player, which has its own pass check. */
+const UPP_MOCK_N=(()=>{ const m=/^up-police-si_tier1_mock(\d{1,3})_(en|hi)$/.exec(mockId||''); return m?parseInt(m[1],10):0; })();
+if(mockId&&!UPP_MOCK_N){ location.replace(/^up-police-constable_/i.test(mockId)?'/test-upp.html'+location.search:/^up-police/i.test(mockId)?'/up-police-si-mock-test.html':'/mock-test.html'+location.search); throw new Error('Not a UP Police SI mock'); }
+
 /* TSSC:PYQ-MOCKOFFER (TSSC-PYQCARDS-V1, 2026-11-02) — once a previous-year paper is finished, show the mock
    series and their rates (same banner as chapter tests). Ownership is NOT used to hide anything: it is read
    fresh from Firestore (entitlements/{uid}) only when a plan is clicked, and the click is routed accordingly
@@ -1699,6 +1704,52 @@ function getStoredUser(){
   return null;
 }
 
+/* ===========================================================================
+   TSSC-UPSI-MOCK-V1 — pass check for the UP Police SI mocks (ported from mock-test.html,
+   TSSC-TESTGATE-V3). Mock 1-2 are free; Mock 3 on needs the pass 'up-police-si-mocks',
+   Full Access or All Access, read fresh from entitlements/{uid}. It fails closed: no pass, or a
+   read that fails three times, never loads the questions. Previous year papers are never checked.
+=========================================================================== */
+const TG_MODULE='up-police-si-mocks', TG_FREE_UP_TO=2, TG_BUY_URL='up-police-si-mock-test.html';
+let tgReadFailed=false, tgGateShown=false;
+function tgNeedsCheck(){ return UPP_MOCK_N>TG_FREE_UP_TO; }
+function tgGrantActive(g){
+  if(!g||g.active!==true) return false;
+  const e=g.expiresAt; if(!e) return true;
+  const ms=e.toDate?e.toDate().getTime():(e.seconds?e.seconds*1000:Date.parse(e));
+  return !isFinite(ms)||ms>Date.now();
+}
+async function tgOwns(uid){
+  tgReadFailed=false;
+  for(let i=0;i<3;i++){
+    try{
+      const snap=await getDoc(doc(db,'entitlements',uid));
+      const d=snap.exists()?(snap.data()||{}):{}, m=d.modules||{};
+      return tgGrantActive(d.allAccess)||tgGrantActive(m[TG_MODULE])||tgGrantActive(m['all-mocks']);
+    }catch(e){
+      console.warn('[gate] entitlement read failed (attempt '+(i+1)+' of 3):',e.message);
+      if(i<2) await new Promise(r=>setTimeout(r,600*(i+1)));
+    }
+  }
+  tgReadFailed=true; return false;
+}
+function tgCard(icon,head,text,href,btn){
+  tgGateShown=true;
+  const loader=document.getElementById('loader'); if(!loader){ location.href=TG_BUY_URL; return; }
+  loader.innerHTML='<div style="text-align:center;padding:2rem;max-width:340px;"><div style="font-size:3rem;margin-bottom:1rem;">'+icon+'</div>'
+    +'<div style="font-family:\'Rajdhani\',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:0.6rem;">'+head+'</div>'
+    +'<div style="font-size:0.9rem;opacity:0.9;line-height:1.65;margin-bottom:1.5rem;">'+text+'</div>'
+    +'<a href="'+href+'" style="display:inline-block;background:white;color:#FF6B00;font-family:\'Rajdhani\',sans-serif;font-weight:700;font-size:1rem;padding:0.7rem 2rem;border-radius:10px;text-decoration:none;margin-bottom:1rem;">'+btn+' &rarr;</a><br>'
+    +'<a href="'+TG_BUY_URL+'" style="font-size:0.82rem;opacity:0.75;color:white;">&larr; Back to mock tests</a></div>';
+}
+async function tgAllowed(uid){
+  if(!tgNeedsCheck()) return true;
+  if(await tgOwns(uid)) return true;
+  if(tgReadFailed) tgCard('&#128260;','Could not verify your access','Your connection dropped while we were checking. If you have already unlocked the mocks, nothing is lost &mdash; just try again.','javascript:location.reload()','Try again');
+  else tgCard('&#128274;','Available soon<br><span lang="hi">जल्द उपलब्ध होगा</span>','Mock Test '+UPP_MOCK_N+' will be available soon. Mock 1 and 2 are free.<br><span lang="hi">मॉक टेस्ट '+UPP_MOCK_N+' जल्द उपलब्ध होगा। मॉक 1 और 2 फ्री हैं।</span>',TG_BUY_URL,'See the mocks / मॉक देखें');
+  return false;
+}
+
 async function startTest(user){
   if(testStarted)return;
   testStarted=true;
@@ -1751,7 +1802,7 @@ function _isBackNav(){
 
 // Try localStorage IMMEDIATELY — no waiting
 const storedUser=getStoredUser();
-if(storedUser){
+if(storedUser&&!tgNeedsCheck()){   /* TSSC-UPSI-MOCK-V1: a paid mock waits for the real sign-in and the pass check */
   setLoaderMsg('Loading questions...');
   startTest({uid:storedUser.uid,displayName:storedUser.name||'Student'});
   // Note: startTest sets testStarted=true as its first sync action, preventing the race
@@ -1763,9 +1814,10 @@ onAuthStateChanged(auth,async user=>{
   if(user){
     const ex=getStoredUser()||{};
     localStorage.setItem('tssc_user',JSON.stringify({...ex,uid:user.uid,name:user.displayName||ex.name||'Student'}));
+    if(tgNeedsCheck()){ setLoaderMsg('Checking your access...'); if(!(await tgAllowed(user.uid))||testStarted) return; }   /* TSSC-UPSI-MOCK-V1 */
     setLoaderMsg('Loading questions...');
     startTest({uid:user.uid,displayName:user.displayName||'Student'});
-  } else if(!storedUser){
+  } else if(!storedUser||tgNeedsCheck()){
     tsscRequestLogin();                                 /* TSSC-LOGINMODAL-V1 */
   }
 });
@@ -1792,7 +1844,7 @@ function tsscRequestLogin(tries){
 
 // Show login button after 4s if still stuck
 setTimeout(()=>{
-  if(testStarted)return;
+  if(testStarted||tgGateShown||(auth.currentUser&&tgNeedsCheck()))return;   /* TSSC-UPSI-MOCK-V1: never replace the lock screen or a running pass check */
   showLoginPrompt();
 },4000);
 function showLoginPrompt(){
@@ -1976,24 +2028,25 @@ async function loadTest(){
       let allDocs=[];
 
       // ── Fast path: fetch by paperId — run SDK + REST in parallel, first wins ──
-      if(paperId && !mockId){
+      const _fpKey=mockId?'mockId':'paperId', _fpVal=mockId||paperId;   /* TSSC-UPSI-MOCK-V1: a mock is read by its mockId, a previous year paper by its paperId */
+      if(_fpVal){
         try{
-          setLoaderMsg('Loading paper...');
+          setLoaderMsg(mockId?'Loading mock...':'Loading paper...');
           const _url=`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents:runQuery?key=${APIKEY}`;
-          const _body={structuredQuery:{from:[{collectionId:'questions'}],where:{fieldFilter:{field:{fieldPath:'paperId'},op:'EQUAL',value:{stringValue:paperId}}}}};
+          const _body={structuredQuery:{from:[{collectionId:'questions'}],where:{fieldFilter:{field:{fieldPath:_fpKey},op:'EQUAL',value:{stringValue:_fpVal}}}}};
           const TO=8000;
           const ft=(p)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),TO))]);
 
           const [r1,r2] = await Promise.allSettled([
-            ft(getDocs(query(collection(db,'questions'),where('paperId','==',paperId)))).then(snap=>{
+            ft(getDocs(query(collection(db,'questions'),where(_fpKey,'==',_fpVal)))).then(snap=>{
               if(!snap.size) throw new Error('SDK: 0 docs');
               const d=[];snap.forEach(x=>d.push({id:x.id,...x.data()}));
-              console.log('[TrickySSC] paperId SDK:',d.length);return d;
+              console.log('[TrickySSC] '+_fpKey+' SDK:',d.length);return d;
             }),
             ft(fetch(_url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(_body)})).then(async r=>{
               const d=fromRest(await r.json());
               if(!d.length) throw new Error('REST: 0 docs');
-              console.log('[TrickySSC] paperId REST:',d.length);return d;
+              console.log('[TrickySSC] '+_fpKey+' REST:',d.length);return d;
             })
           ]);
 
@@ -2004,24 +2057,19 @@ async function loadTest(){
         }catch(e){ console.warn('paperId fetch error:',e.message); allDocs=[]; }
       }
 
-      if(allDocs.length===0 && mockId){
-        // mock path
-        try{
-          const snap=await getDoc(doc(db,'mock_tests',mockId));
-          if(snap.exists()){
-            mockMeta=snap.data();
-            exam=mockMeta.exam;
-            const yv=String(mockMeta.yearValue||mockMeta.seriesNum||'');
-            allDocs=await fetchByYearSDK(exam,yv,'')||await fetchByYearREST(exam,yv,'');
-          }
-        }catch(e){console.warn('mock fetch failed',e);}
+      if(mockId){
+        /* TSSC-UPSI-MOCK-V1: the card gives the title; the questions never fall back to exam + year */
+        exam='up-police-si';
+        try{ const snap=await Promise.race([getDoc(doc(db,'mock_tests',mockId)),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),5000))]); if(snap.exists()) mockMeta=snap.data(); }catch(e){console.warn('mock card failed',e.message);}
+        if(!mockMeta) mockMeta={title:'UP Police SI — Mock Test '+UPP_MOCK_N};
       } else if(allDocs.length===0 && (year||mNum)){
         const yv=year||mNum;
         allDocs=await fetchByYearSDK(exam,yv,heldOn)||await fetchByYearREST(exam,yv,heldOn);
       }
+      if(!mockId) allDocs=allDocs.filter(q=>!q.mockId);   /* TSSC-UPSI-MOCK-V1: a mock question never opens through a previous-year link */
       console.log('[TrickySSC] Fetched',allDocs.length,'raw docs');
       if(!allDocs.length){
-        document.getElementById('loader').innerHTML=`<div style="text-align:center;padding:2rem;"><div style="font-size:3rem;">📭</div><div style="font-size:1.4rem;font-weight:700;margin:0.5rem 0;">No Questions Found</div><div style="opacity:0.85;margin-bottom:1.5rem;">This paper hasn't been uploaded yet.</div><a href="javascript:history.back()" style="background:white;color:#FF6B00;font-family:Rajdhani,sans-serif;font-weight:700;padding:0.6rem 1.5rem;border-radius:10px;text-decoration:none;">← Go Back</a></div>`;
+        document.getElementById('loader').innerHTML=`<div style="text-align:center;padding:2rem;"><div style="font-size:3rem;">📭</div><div style="font-size:1.4rem;font-weight:700;margin:0.5rem 0;">No Questions Found</div><div style="opacity:0.85;margin-bottom:1.5rem;">${mockId?'This mock will be available soon.<br>यह मॉक जल्द उपलब्ध होगा।':"This paper hasn't been uploaded yet."}</div><a href="javascript:history.back()" style="background:white;color:#FF6B00;font-family:Rajdhani,sans-serif;font-weight:700;padding:0.6rem 1.5rem;border-radius:10px;text-decoration:none;">← Go Back</a></div>`;
         return;
       }
       qs=filterDocs(allDocs,lang,shift,heldOn);
@@ -2076,7 +2124,8 @@ async function loadTest(){
     // competes for bandwidth on mobile). Instead stash what we'd need and
     // fetch only the first time the user taps "View in English".
     enQMap={};showEnglishQ={};enMapLoaded=false;enMapLoading=false;enFetchParams=null;
-    if((lang==='hi'||TSSC_EN2HI()) && !mockId){
+    if(mockId){ enFetchParams={exam,year:'',mNum:'',heldOn:'',shift:'',paperId:'',mockId}; }   /* TSSC-UPSI-MOCK-V1 */
+    else if(lang==='hi'||TSSC_EN2HI()){
       // Backfill from the loaded Hindi docs so the English fetch can still run
       // when the test was opened via paperId only (no exam/year/shift in the URL).
       const q0=questions.find(q=>q.exam||q.year||q.heldOn||q.paperId)||questions[0]||{};
@@ -2538,6 +2587,11 @@ async function ensureEnglishMap(){
   const {exam,year,mNum,heldOn,shift,paperId}=enFetchParams;
   try{
     let enDocs=[];
+    if(enFetchParams.mockId){   /* TSSC-UPSI-MOCK-V1: the English twin of a mock is the same id ending _en */
+      const _en=enFetchParams.mockId.replace(/_hi$/,'_en');
+      try{ enDocs=await _enRest('mockId',_en); }catch(_){}
+      if(!enDocs.length){ const snap=await getDocs(query(collection(db,'questions'),where('mockId','==',_en))); snap.forEach(d=>enDocs.push({id:d.id,...d.data()})); }
+    }
     const _isHi=q=>{let l=(q.language||'').trim().toLowerCase();return l==='hi'||l==='hindi'||l==='हिंदी'||l==='हिन्दी';};
     if(paperId){
       // The English paper may sit at _en, _english, a "-en" variant, or even the
@@ -2556,7 +2610,7 @@ async function ensureEnglishMap(){
       }
     }
     // Fallback: fetch by exam+year (+heldOn/shift) and keep the English docs.
-    if(!enDocs.length){
+    if(!enDocs.length&&!enFetchParams.mockId){
       let yv=year||mNum;
       if(!yv){ const ym=String(paperId||'').match(/(20\d{2})/); if(ym) yv=ym[1]; }   // derive year from the paperId
       if(yv){

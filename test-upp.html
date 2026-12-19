@@ -1558,7 +1558,7 @@ if(/^ssc-(cgl|chsl)_aic_mock\d+/i.test(mockId||'')){ location.replace('/mock-tes
 /* TSSC-UPP-MOCK-V1 (2026-12-18) — this page also runs the UP Police Constable full mocks:
    mockId up-police-constable_tier1_mockN_<lang>. Any other series' mock goes to its own player, which has its own pass check. */
 const UPP_MOCK_N=(()=>{ const m=/^up-police-constable_tier1_mock(\d{1,3})_(en|hi)$/.exec(mockId||''); return m?parseInt(m[1],10):0; })();
-if(mockId&&!UPP_MOCK_N){ location.replace(/^up-police/i.test(mockId)?'/up-police-constable-mock-test.html':'/mock-test.html'+location.search); throw new Error('Not a UP Police Constable mock'); }
+if(mockId&&!UPP_MOCK_N){ location.replace(/^up-police-si_/i.test(mockId)?'/test-upsi.html'+location.search:/^up-police/i.test(mockId)?'/up-police-constable-mock-test.html':'/mock-test.html'+location.search); throw new Error('Not a UP Police Constable mock'); }
 
 /* TSSC:PYQ-MOCKOFFER (TSSC-PYQCARDS-V1, 2026-11-02) — once a previous-year paper is finished, show the mock
    series and their rates (same banner as chapter tests). Ownership is NOT used to hide anything: it is read

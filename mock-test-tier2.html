@@ -1565,7 +1565,7 @@ const params=new URLSearchParams(window.location.search);
 })();
 // Support both ?mockId=<firestoreId>  AND  legacy ?exam=ssc-cgl&year=1
 const mockId=params.get('mockId');
-if(/^up-police-/i.test(mockId||'')){ location.replace('/test-upp.html'+location.search); throw new Error('UP Police mocks open in test-upp.html'); }   /* TSSC-UPP-MOCK-V1: that page has their access check - this one would apply another exam's free limit */
+if(/^up-police-/i.test(mockId||'')){ location.replace((/^up-police-si_/i.test(mockId)?'/test-upsi.html':'/test-upp.html')+location.search); throw new Error('UP Police mocks open in test-upp.html / test-upsi.html'); }   /* TSSC-UPP-MOCK-V1: that page has their access check - this one would apply another exam's free limit */
 const _reportTestId = mockId || params.get('paperId') || '';   // module-scope id for reports/ratings
 let exam=params.get('exam');
 const year=params.get('year');
