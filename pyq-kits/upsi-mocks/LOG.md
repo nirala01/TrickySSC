@@ -22,3 +22,6 @@ Numbers only. Never write question text here: this repo is public.
 
 ## 2026-12-19 – shared chapter tests
 - Ashish: yes, a chapter common to Constable and SI is one test shown in both courses (blueprint section 7). The Constable blueprint gets the same note when the chapter work starts.
+
+## 2026-12-19 – all Constable chapter tests in SI
+- Ashish: make all Constable (chapter tests) available in SI also. SI = every Constable chapter test + SI-only tests; nothing is Constable-only (blueprint section 7).
