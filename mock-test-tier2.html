@@ -1565,6 +1565,7 @@ const params=new URLSearchParams(window.location.search);
 })();
 // Support both ?mockId=<firestoreId>  AND  legacy ?exam=ssc-cgl&year=1
 const mockId=params.get('mockId');
+if(/^rrb-group-d_/i.test(mockId||'')){ location.replace('/test-rrbgd.html'+location.search); throw new Error('RRB Group D mocks open in test-rrbgd.html'); }   /* TSSC-RRBGD-V1: that page has their access check, clock and marking (full and sectional mocks) */
 if(/^up-police-/i.test(mockId||'')){ location.replace((/^up-police-si_/i.test(mockId)?'/test-upsi.html':'/test-upp.html')+location.search); throw new Error('UP Police mocks open in test-upp.html / test-upsi.html'); }   /* TSSC-UPP-MOCK-V1: that page has their access check - this one would apply another exam's free limit */
 const _reportTestId = mockId || params.get('paperId') || '';   // module-scope id for reports/ratings
 let exam=params.get('exam');

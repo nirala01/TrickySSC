@@ -682,7 +682,7 @@ const MOCK_COURSES = [
   { key:'upsi',     label:'UP Police SI',                  re:/^up-police-si_/i,        module:'up-police-si-mocks' }
 ];
 const COURSE_BY_KEY = Object.fromEntries(MOCK_COURSES.map(c => [c.key, c]));
-const COURSE_EXAM_FALLBACK = { 'ssc-cgl':'cgl-t1', 'ssc-chsl':'chsl-t1', 'ssc-gd':'gd', 'ssc-mts':'mts', 'ssc-cpo':'cpo', 'rrb-ntpc':'ntpc', 'rrb-ntpc-ug':'ntpc-ug', 'rrb-sm':'sm', 'up-police-constable':'upp', 'up-police-si':'upsi' };
+const COURSE_EXAM_FALLBACK = { 'ssc-cgl':'cgl-t1', 'ssc-chsl':'chsl-t1', 'ssc-gd':'gd', 'ssc-mts':'mts', 'ssc-cpo':'cpo', 'rrb-ntpc':'ntpc', 'rrb-ntpc-ug':'ntpc-ug', 'rrb-sm':'sm', 'up-police-constable':'upp', 'up-police-si':'upsi', 'rrb-group-d':'groupd' };
 
 function mockCourse(a){
   const id = String(a.baseMockId || a.mockId || '').trim();

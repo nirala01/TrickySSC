@@ -35,7 +35,7 @@ import argparse, json, os, re, sys, urllib.request
 PROJECT = "trickyssc-17bb3"
 API_KEY = "AIzaSyC4kjEYEZ6Zit9su9V5xpUhMd7vLhE90zA"   # public web key, same as the pages use
 COLLECTION = "mock_tests"
-NAME_RE = re.compile(r"(ssc-[a-z]+|rrb-ntpc-ug|rrb-ntpc|rrb-sm|up-police-constable|up-police-si)_(tier[12]|cbt1|paper[23])_mock(\d+)", re.I)   # TSSC-T2PAPER-V1: CGL Paper II / III ids are ssc-cgl_paper2_mockN / ssc-cgl_paper3_mockN   # TSSC-NTPC-MOCKLIVE-V1: NTPC ids are rrb-ntpc_cbt1_mockN
+NAME_RE = re.compile(r"(ssc-[a-z]+|rrb-ntpc-ug|rrb-ntpc|rrb-sm|rrb-group-d|up-police-constable|up-police-si)_(tier[12]|cbt1|paper[23]|sec)_mock(\d+)", re.I)   # TSSC-T2PAPER-V1: CGL Paper II / III ids are ssc-cgl_paper2_mockN / ssc-cgl_paper3_mockN   # TSSC-NTPC-MOCKLIVE-V1: NTPC ids are rrb-ntpc_cbt1_mockN
 
 # (exam, tier) -> pages that carry that series' cards
 SERIES = {
@@ -67,7 +67,17 @@ SERIES = {
     ("up-police-constable", "tier1"): ["up-police-constable-mock-test.html"],
     # TSSC-UPSI-MOCK-V1: UP Police SI full mocks, same layout; cards are data-mock="up-police-si_tier1_mockN"
     ("up-police-si", "tier1"): ["up-police-si-mock-test.html"],
+    # TSSC-RRBGD-V1: RRB Group D. Full mocks are stored as cbt1 (cards data-mock="rrb-group-d_cbt1_mockN"). The sectional mocks
+    # are separate tests stored as tier "sec" with one running number (cards data-mock="rrb-group-d_sec_mockN"): each subject
+    # page carries its own 25 numbers (SEC_PAGE_RANGE below).
+    ("rrb-group-d", "tier1"): ["rrb-group-d-mock-test.html"],
+    ("rrb-group-d", "sec"):   ["rrb-group-d-maths-mock-test.html", "rrb-group-d-reasoning-mock-test.html",
+                               "rrb-group-d-general-science-mock-test.html", "rrb-group-d-gk-mock-test.html"],
 }
+# TSSC-RRBGD-V1: a "sec" page lists only these stored numbers; test 1 of each block of SEC_BLOCK is the free one
+SEC_PAGE_RANGE = {"rrb-group-d-maths-mock-test.html": (1, 25), "rrb-group-d-reasoning-mock-test.html": (26, 50),
+                  "rrb-group-d-general-science-mock-test.html": (51, 75), "rrb-group-d-gk-mock-test.html": (76, 100)}
+SEC_BLOCK = 25
 # pages that show the "N Live" status bar for an exam's tiers
 BAR_PAGES = {
     "ssc-cgl":  ["ssc-cgl-mock-test.html", "ssc-cgl-tier-2-mock-test.html",
@@ -86,6 +96,7 @@ BAR_PAGES = {
                  "rrb-station-master-logical-capability-mock-test.html", "rrb-station-master-mental-reasoning-mock-test.html"],
     "up-police-constable": ["up-police-constable-mock-test.html"],
     "up-police-si": ["up-police-si-mock-test.html"],
+    "rrb-group-d": ["rrb-group-d-mock-test.html"],   # the sectional pages carry their own bar (see run)
 }
 ALL_PAGES = sorted({p for v in SERIES.values() for p in v})
 
@@ -104,7 +115,7 @@ PAID_TAG = ('\n  <div class="mc-lock mc-paid-tag">'
             '\n  <button class="mc-locktag" type="button" '
             'aria-label="Premium mock — unlock to attempt">'
             '<i>&#128274;</i>Unlock</button>')
-FREE_UPTO = {"ssc-cgl": 4, "ssc-chsl": 2, "ssc-gd": 2, "ssc-mts": 2, "rrb-ntpc": 3, "rrb-ntpc-ug": 3, "rrb-sm": 3, "up-police-constable": 2, "up-police-si": 2}   # TSSC-NTPC-MOCKLIVE-V1: NTPC Mock 1-3 free   # TSSC-MTS-MOCK-V1: MTS Mock 1-2 free   # TSSC-GDFREE-V1: GD Mock 1-2 free (all free till 7 Nov 2026, then the Rs 49 pass)
+FREE_UPTO = {"ssc-cgl": 4, "ssc-chsl": 2, "ssc-gd": 2, "ssc-mts": 2, "rrb-ntpc": 3, "rrb-ntpc-ug": 3, "rrb-sm": 3, "up-police-constable": 2, "up-police-si": 2, "rrb-group-d": 3}   # TSSC-NTPC-MOCKLIVE-V1: NTPC Mock 1-3 free   # TSSC-MTS-MOCK-V1: MTS Mock 1-2 free   # TSSC-GDFREE-V1: GD Mock 1-2 free (all free till 7 Nov 2026, then the Rs 49 pass)
 
 
 # ----------------------------------------------------------------- Firestore
@@ -144,7 +155,7 @@ def fetch_published():
                 n = int(float(n))
             except (TypeError, ValueError):
                 continue
-            tier = tier if tier in ("tier2", "paper2", "paper3") else "tier1"   # TSSC-T2PAPER-V1
+            tier = tier if tier in ("tier2", "paper2", "paper3", "sec") else "tier1"   # TSSC-T2PAPER-V1   # TSSC-RRBGD-V1: sectional mocks keep their own tier
             out.setdefault((exam.lower(), tier), set()).add(n)
         token = data.get("nextPageToken")
         pages += 1
@@ -159,13 +170,13 @@ def fetch_published():
 
 
 # --------------------------------------------------------------------- pages
-CARD_TIER = {"rrb-ntpc": "cbt1", "rrb-ntpc-ug": "cbt1", "rrb-sm": "cbt1"}   # TSSC-NTPC-MOCKLIVE-V1: the tier word used in an exam's card ids
+CARD_TIER = {"rrb-ntpc": "cbt1", "rrb-ntpc-ug": "cbt1", "rrb-sm": "cbt1", "rrb-group-d": "cbt1"}   # TSSC-NTPC-MOCKLIVE-V1: the tier word used in an exam's card ids
 
 
 def flip_cards(s, exam, tier, nums):
     """Turn locked cards of this series into live ones where published."""
     flipped = []
-    prefix = "%s_%s_mock" % (exam, CARD_TIER.get(exam, tier))
+    prefix = "%s_%s_mock" % (exam, CARD_TIER.get(exam, tier) if tier == "tier1" else tier)   # TSSC-RRBGD-V1: "sec" keeps its own word
 
     def repl(m):
         attrs = m.group("attrs")
@@ -178,7 +189,8 @@ def flip_cards(s, exam, tier, nums):
         body = LOCK.sub("", m.group("body"))
         if not BADGE.search(body):
             free_upto = 1 if tier.startswith("paper") else FREE_UPTO.get(exam, 0)   # TSSC-T2PAPER-V1: Mock 1 free
-            body += FREE_TAG if n <= free_upto else PAID_TAG
+            is_free = ((n - 1) % SEC_BLOCK == 0) if tier == "sec" else (n <= free_upto)   # TSSC-RRBGD-V1: test 1 of each subject
+            body += FREE_TAG if is_free else PAID_TAG
         flipped.append(n)
         return '<div class="mock-card live resolved"%s>%s\n</div>' % (attrs, body)
 
@@ -233,6 +245,13 @@ def run(published, dry):
                 print("   %-32s %s %s: flipped %s" % (p, exam, tier, sorted(flipped)))
         # refresher numbers (31-40) are date-gated on CHSL, so leave them out of the count
         count = len([n for n in nums if not (exam == "ssc-chsl" and n >= 31)])
+        if tier == "sec":   # TSSC-RRBGD-V1: each subject page shows the count of its own numbers
+            for p in pages:
+                lo, hi = SEC_PAGE_RANGE.get(p, (1, 10 ** 6))
+                c = len([n for n in nums if lo <= n <= hi])
+                if c:
+                    texts[p] = set_bar(texts[p], tier, c)
+            continue
         for p in BAR_PAGES.get(exam, []):
             texts[p] = set_bar(texts[p], tier, count)
         if (exam, tier) == ("ssc-cgl", "tier1"):
