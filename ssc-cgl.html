@@ -1209,6 +1209,20 @@
 .pyq-attempt-btn.done{ background:#fff;color:#FF6B00;border:1.5px solid #FFD0A8;box-shadow:0 1px 4px rgba(0,0,0,0.06); }
 .pyq-attempt-btn:hover{ opacity:0.9; }
 .pyq-attempt-btn:active{ transform:scale(0.97); }
+/* TSSC-PYQSOL-V1 — Solutions / Analysis links shown beside Re-attempt on an attempted paper */
+.pyq-sol-btn{ display:inline-flex;align-items:center;justify-content:center;gap:0.3rem;text-decoration:none;cursor:pointer;
+  border-radius:9px;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.82rem;letter-spacing:0.2px;white-space:nowrap;
+  padding:0.5rem 0.85rem;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.06);transition:opacity .15s,transform .12s;
+  -webkit-tap-highlight-color:transparent; }
+.pyq-sol-btn.sol{ color:#0D9488;border:1.5px solid #5EEAD4; }
+.pyq-sol-btn.an{ color:#4F46E5;border:1.5px solid #C7D2FE; }
+.pyq-sol-btn:hover{ opacity:0.85; }
+.pyq-sol-btn:active{ transform:scale(0.97); }
+.pyq-mock-btns{ display:flex;align-items:center;gap:0.4rem;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end; }
+@media (max-width:560px){
+  .pyq-btns .pyq-sol-btn{ flex:1 1 0 !important;min-width:0 !important;padding:0.6rem 0 !important;font-size:0.8rem !important; }
+  .pyq-btns .pyq-lang-btn.done{ font-size:0.8rem !important; }
+}
 
 /* ── Date emphasis (bold, like the shift label) ── */
 .pyq-date{ font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.9rem;color:#334155;letter-spacing:0.2px; }
@@ -2113,6 +2127,34 @@
        Sets of identifiers the current user has already attempted.
        Seeded instantly from localStorage; enriched from Firestore. */
     window.__attempted = window.__attempted || { papers:new Set(), mocks:new Set(), ready:false };
+    /* TSSC-PYQSOL-V1 — latest attempt of each paper / mock, so an attempted row can link to its
+       solutions (engine ?review=<attemptId>) and its analysis (test-analysis.html?id=<attemptId>).
+       last = newest attempt; sol = newest attempt that carries saved answers (needed to reopen solutions). */
+    window.__attempted.last = window.__attempted.last || {};
+    window.__attempted.sol  = window.__attempted.sol  || {};
+    function _noteAttempt(key, a, docId){
+      if(!key || !docId) return;
+      const ts=a.timestamp;
+      const t=(ts&&ts.toMillis)?ts.toMillis():(ts&&ts.seconds?ts.seconds*1000:(Date.parse(a.clientSubmittedAt||'')||0));
+      const L=window.__attempted.last, S=window.__attempted.sol;
+      if(!L[key] || t>=L[key].t) L[key]={id:String(docId),t:t};
+      if(Array.isArray(a.answers) && a.answers.length && (!S[key] || t>=S[key].t)) S[key]={id:String(docId),t:t};
+    }
+    /* cands = [{key: paperId|mockId, url: engine url of that language}] → the two links (or '' if none) */
+    window.__solBtns = function(cands){
+      const A=window.__attempted; if(!A) return '';
+      let sol=null, last=null;
+      (cands||[]).forEach(c=>{
+        if(!c || !c.key) return;
+        const s=A.sol[c.key], l=A.last[c.key];
+        if(s && c.url && (!sol || s.t>sol.t)) sol={id:s.id,t:s.t,url:c.url};
+        if(l && (!last || l.t>last.t)) last={id:l.id,t:l.t};
+      });
+      let h='';
+      if(sol)  h+=`<a class="pyq-sol-btn sol" title="See your answers and the step-by-step solutions" href="${sol.url+(sol.url.indexOf('?')>=0?'&':'?')+'review='+encodeURIComponent(sol.id)}">📖 Solutions</a>`;
+      if(last) h+=`<a class="pyq-sol-btn an" title="Score, rank and section-wise analysis of your attempt" href="test-analysis.html?id=${encodeURIComponent(last.id)}">📊 Analysis</a>`;
+      return h;
+    };
     function _loadLocalAttempts(){
       try{
         const seen=JSON.parse(localStorage.getItem('tssc_attempted')||'{}');
@@ -2125,7 +2167,7 @@
     _loadLocalAttempts();
 
     // Pull attempts from Firestore for cross-device status (best-effort, cached)
-    async function _syncAttemptsFromCloud(uid){
+    async function _syncAttemptsFromCloud(uid,_force){
       if(!uid) return;
       const _ck='tssc_attempts_'+uid, _ttl=10*60*1000; // 10-min session cache
       // Seed instantly from cache so pills show without waiting on the network
@@ -2133,7 +2175,12 @@
         const _c=sessionStorage.getItem(_ck);
         if(_c){
           const _o=JSON.parse(_c);
-          if(_o && Array.isArray(_o.p) && Array.isArray(_o.m)){
+          /* TSSC-PYQSOL-V1: an older cache has no link ids, and a test finished after it was written is missing from it → read again */
+          const _hp=new Set(_o&&Array.isArray(_o.p)?_o.p:[]), _hm=new Set(_o&&Array.isArray(_o.m)?_o.m:[]);
+          const _okCache=!!(_o && _o.l && _o.s) && !_force
+            && [...window.__attempted.papers].every(id=>_hp.has(id)) && [...window.__attempted.mocks].every(id=>_hm.has(id));
+          if(_okCache && Array.isArray(_o.p) && Array.isArray(_o.m)){
+            Object.assign(window.__attempted.last,_o.l); Object.assign(window.__attempted.sol,_o.s);
             _o.p.forEach(id=>window.__attempted.papers.add(id));
             _o.m.forEach(id=>window.__attempted.mocks.add(id));
             window.__attempted.ready=true;
@@ -2150,12 +2197,15 @@
           const a=d.data()||{};
           if(a.paperId) window.__attempted.papers.add(a.paperId);
           if(a.mockId)  window.__attempted.mocks.add(a.mockId);
+          _noteAttempt(a.paperId,a,d.id); _noteAttempt(a.mockId,a,d.id);   /* TSSC-PYQSOL-V1 */
         });
         try{
           sessionStorage.setItem(_ck,JSON.stringify({
             ts:Date.now(),
             p:[...window.__attempted.papers],
-            m:[...window.__attempted.mocks]
+            m:[...window.__attempted.mocks],
+            l:window.__attempted.last, s:window.__attempted.sol,
+            r:window.__attempted.sol   /* same shape mock-list.html caches under this key */
           }));
         }catch(e){}
       }catch(e){ console.warn('[TrickySSC] attempt sync failed:',e.message); }
@@ -2164,7 +2214,9 @@
       try{ if(window.__rerenderPYQ) window.__rerenderPYQ(); }catch(e){}
       try{ if(window.__rerenderMocks) window.__rerenderMocks(); }catch(e){}
     }
-    onAuthStateChanged(_auth, u=>{ if(u) _syncAttemptsFromCloud(u.uid); });
+    onAuthStateChanged(_auth, u=>{ window.__solUid=u?u.uid:null; if(u) _syncAttemptsFromCloud(u.uid); });
+    /* TSSC-PYQSOL-V1: Back from a just-finished test (page restored from the back/forward cache) → re-read so the new links show */
+    window.addEventListener('pageshow', e=>{ if(e && e.persisted && window.__solUid){ _loadLocalAttempts(); _syncAttemptsFromCloud(window.__solUid,true); } });
 
     // Single status pill markup — flips label by attempted state
     window.attemptPill = function(isDone){
@@ -2326,7 +2378,8 @@
           const pickId = (EXAM+'-'+tierId+'-'+year+'-'+key).replace(/[^a-zA-Z0-9_-]/g,'_');
           const pickTitle = 'SSC CGL '+tierLabel+' '+year+(shift?(' · '+shift):'')+(dateLabel?(' · '+dateLabel):'');
           window.__langPick[pickId] = { en:urlEn, hi:urlHi, title:pickTitle, done:isDone };
-          const btns = `<button class="pyq-lang-btn pyq-attempt-btn ${isDone?'done':'todo'}" onclick="window.openLangChooser('${pickId}')">${isDone?'↻ Re-attempt':'▶ Attempt Test'}</button>`;
+          const btns = `<button class="pyq-lang-btn pyq-attempt-btn ${isDone?'done':'todo'}" onclick="window.openLangChooser('${pickId}')">${isDone?'↻ Re-attempt':'▶ Attempt Test'}</button>`
+            + (isDone ? window.__solBtns(Object.values(grp.variants).map(v=>({key:v.paperId, url:_mkUrl(v)}))) : '');   /* TSSC-PYQSOL-V1 */
 
           html += `
             <div class="pyq-row" style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.85rem 1.1rem;${borderBottom}background:white;transition:background 0.15s;"
@@ -2653,6 +2706,7 @@
             }
             const btns = isFree
               ? `<button class="pyq-attempt-btn ${isDone?'done':'todo'}" onclick="window.openLangChooser('${_mockPickId}')">${isDone?'↻ Re-attempt':'▶ Attempt Test'}</button>`
+                + (isDone ? window.__solBtns([{key:t.id, url:"test.html?mockId="+t.id+"&lang="+((t.language||'')==='hi'?'hi':'en')}]) : '')   /* TSSC-PYQSOL-V1 */
               : `<button onclick="alert('This test requires a subscription.')"
                   style="background:#F1F5F9;color:#94A3B8;border:1px solid #E2E8F0;cursor:not-allowed;padding:0.5rem 1.2rem;border-radius:8px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.85rem;">
                   Locked
@@ -2666,7 +2720,7 @@
                   <div style="font-size:0.75rem;color:#718096;margin-top:0.1rem;display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;"><span>📝 ${t.totalQuestions||0} Questions · ${t.duration||60} Min · ${t.totalMarks||200} Marks</span>${pill}</div>
                 </div>
               </div>
-              ${btns}
+              <div class="pyq-mock-btns">${btns}</div>
             </div>`;
           });
           html+='</div>';

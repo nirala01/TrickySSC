@@ -431,3 +431,20 @@
 
   window.tsscTheme = { set: setPref, get: pref, dark: function () { return active; } };
 })();
+
+/* TSSC-PYQSOL-V1 (2026-12-20) — this is the one script every page loads, so it also brings in
+   /tssc-pyq-sol.js, which gives every attempted test in every list its "Solutions" and "Analysis"
+   links beside Re-attempt. Not on the test screens, the dashboard / analysis pages or admin pages. */
+(function () {
+  try {
+    if (window.__tsscPyqSol || window.self !== window.top) return;
+    var p = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    if (/^(admin|content-admin|reports-admin|question-uploader|test|mock-test|chapterwise-test|pyq-chapter-test|ai-|dashboard|login|app-login|my-revision|rank|candidates)/.test(p)) return;
+    window.__tsscPyqSol = 1;
+    var s = document.createElement('script');
+    s.type = 'module';
+    s.src = '/tssc-pyq-sol.js?v=1';
+    (document.head || document.documentElement).appendChild(s);
+  } catch (e) {}
+})();
+
