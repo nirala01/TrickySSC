@@ -1,0 +1,284 @@
+[Q51]
+S Pattern to find ¦ खोजा जाने वाला क्रम
+even - odd - odd ¦ सम - विषम - विषम
+S Search the series ¦ शृंखला में खोजें
+4 7 3 and 6 9 5 ¦ 4 7 3 और 6 9 5
+S Count ¦ गिनें
+2
+T Look only at places where two odd digits are together: 7 3 1 and 9 5 3. ¦ केवल वहाँ देखें जहाँ दो विषम अंक साथ हैं: 7 3 1 और 9 5 3।
+
+[Q52]
+S First letters ¦ पहले अक्षर
+V, Y, B, E → H
+S Second letters ¦ दूसरे अक्षर
+U, X, A, D → G
+S Third letters ¦ तीसरे अक्षर
+X, A, D, G → J
+S Answer ¦ उत्तर
+HGJ ¦ HGJ
+T X + 3 goes past Z and lands on A. ¦ X + 3 करने पर Z के बाद A आता है।
+
+[Q53]
+S Two cases for R ¦ R के दो मामले
+R = Monday, V = Thursday, Q = Friday, U = Wednesday ¦ R = सोमवार, V = गुरुवार, Q = शुक्रवार, U = बुधवार
+R = Wednesday, V = Saturday, Q = Sunday, U = Monday ¦ R = बुधवार, V = शनिवार, Q = रविवार, U = सोमवार
+S Test the first case ¦ पहला मामला जाँचें
+P, T = Saturday, Sunday and S = Tuesday: three between P and S. Wrong. ¦ P, T = शनिवार, रविवार और S = मंगलवार: P और S के बीच तीन। ग़लत।
+S Test the second case ¦ दूसरा मामला जाँचें
+P, T = Thursday, Friday and S = Tuesday: one between. Right. ¦ P, T = गुरुवार, शुक्रवार और S = मंगलवार: बीच में एक। सही।
+T Monday to Sunday: U, S, R, P, T, V, Q. ¦ सोमवार से रविवार: U, S, R, P, T, V, Q।
+
+[Q54]
+S Place Q, I and Z ¦ Q, I और Z रखें
+Q = 0, counting to the right I = 1; Z is fourth to the left of I ⇒ Z = 4. ¦ Q = 0, दाईं ओर गिनने पर I = 1; Z, I के बाईं ओर चौथा है ⇒ Z = 4।
+S Place K ¦ K को रखें
+Three between Q and K ⇒ K = 3, as 4 is taken. ¦ Q और K के बीच तीन ⇒ K = 3, क्योंकि 4 भरा है।
+S Place J and P ¦ J और P रखें
+Only 5 and 6 are free side by side ⇒ J = 5, P = 6. ¦ केवल 5 और 6 साथ-साथ खाली हैं ⇒ J = 5, P = 6।
+S From the right of J to Q ¦ J के दाईं ओर से Q तक
+Only P comes in between: one ¦ बीच में केवल P आता है: एक
+T To the right: Q, I, R, K, Z, J, P. ¦ दाईं ओर: Q, I, R, K, Z, J, P।
+
+[Q55]
+S Place F, V and K ¦ F, V और K रखें
+Two above F ⇒ F = 4; V = 6; two between K and F ⇒ K = 1 ¦ F के ऊपर दो ⇒ F = 4; V = 6; K और F के बीच दो ⇒ K = 1
+S Place D and B ¦ D और B रखें
+Only 2 and 3 are free together ⇒ D = 2, B = 3. ¦ केवल 2 और 3 साथ खाली हैं ⇒ D = 2, B = 3।
+S Place E ¦ E को रखें
+E = 5, just above F: none between ¦ E = 5, F के ठीक ऊपर: बीच में कोई नहीं
+T Top to bottom: V, E, F, B, D, K. ¦ ऊपर से नीचे: V, E, F, B, D, K।
+
+[Q56]
+S Pattern to find ¦ खोजा जाने वाला क्रम
+consonant - consonant - consonant ¦ व्यंजन - व्यंजन - व्यंजन
+S Groups of consonants ¦ व्यंजनों के समूह
+V L, B K, C H R, X, S W, J H, C L ¦ V L, B K, C H R, X, S W, J H, C L
+S Count ¦ गिनें
+Only C H R has three: 1 ¦ केवल C H R में तीन हैं: 1
+T A group of three consonants gives one middle letter. ¦ तीन व्यंजनों के समूह से एक बीच का अक्षर मिलता है।
+
+[Q57]
+S Change each word ¦ प्रत्येक शब्द बदलें
+OPE → POF, HER → GFQ ¦ OPE → POF, HER → GFQ
+KID → JJC, SKY → RJX ¦ KID → JJC, SKY → RJX
+S Find the vowels ¦ स्वर खोजें
+Only POF has a vowel, O. ¦ केवल POF में स्वर O है।
+S Count ¦ गिनें
+GFQ, JJC, RJX: three ¦ GFQ, JJC, RJX: तीन
+T Only B, F, J, P, V turn into vowels; here just one P. ¦ केवल B, F, J, P, V स्वर बनते हैं; यहाँ केवल एक P है।
+
+[Q58]
+S Change each word ¦ प्रत्येक शब्द बदलें
+BOX → CPY, TUG → UVH ¦ BOX → CPY, TUG → UVH
+PAN → QBO, SEW → TFX ¦ PAN → QBO, SEW → TFX
+S Find the vowels ¦ स्वर खोजें
+UVH has U, QBO has O. ¦ UVH में U, QBO में O है।
+S Count ¦ गिनें
+CPY and TFX: two ¦ CPY और TFX: दो
+T Only Z, D, H, N, T become vowels at +1. ¦ +1 करने पर केवल Z, D, H, N, T स्वर बनते हैं।
+
+[Q59]
+S Change the letters ¦ अक्षर बदलें
+Q → P, U → V, A → B, L → K, I → J, T → S, Y → X ¦ Q → P, U → V, A → B, L → K, I → J, T → S, Y → X
+S New group ¦ नया समूह
+PVBKJSX ¦ PVBKJSX
+S Second from the left ¦ बाएँ से दूसरा
+V
+T The order does not change, so work only on the second letter, U. ¦ क्रम नहीं बदलता, अतः केवल दूसरे अक्षर U पर काम करें।
+
+[Q60]
+S Relation of F with H ¦ F का H से संबंध
+G and H are brother and sister, so F is the father of H too. ¦ G और H भाई-बहन हैं, अतः F, H का भी पिता है।
+S Relation of H with I ¦ H का I से संबंध
+H is the mother of I. ¦ H, I की माँ है।
+S Answer ¦ उत्तर
+So F is the mother's father of I. ¦ F, I की माँ का पिता है।
+T In one word: maternal grandfather (nana). ¦ एक शब्द में: नाना।
+
+[Q61]
+S Differences ¦ अंतर
+4, 9, 16, 25
+S Next difference ¦ अगला अंतर
+6² = 36
+S Next term ¦ अगला पद
+152 + 36 = 188
+T 2², 3², 4², 5², 6². ¦ 2², 3², 4², 5², 6²।
+
+[Q62]
+S Directions ¦ दिशाएँ
+West 26, north 15, east 32, south 21, west 6 ¦ पश्चिम 26, उत्तर 15, पूर्व 32, दक्षिण 21, पश्चिम 6
+S East and west ¦ पूर्व और पश्चिम
+32 − 26 − 6 = 0
+S North and south ¦ उत्तर और दक्षिण
+21 − 15 = 6 km south of A ¦ 21 − 15 = 6 km, A के दक्षिण में
+S Way back ¦ वापसी का मार्ग
+6 km to the north ¦ उत्तर की ओर 6 km
+T More south than north, so the way back is north. ¦ दक्षिण अधिक है, अतः वापसी उत्तर की ओर।
+
+[Q63]
+S Find the multiplier ¦ गुणक खोजें
+(199 − 154) ÷ (21 − 16) = 45 ÷ 5 = 9
+S Find the number added ¦ जोड़ी गई संख्या खोजें
+21 × 9 = 189, 199 − 189 = 10
+S Apply it ¦ इसे लागू करें
+19 × 9 + 10 = 171 + 10 = 181
+T 171 is the trap: it is 19 × 9 without + 10. ¦ 171 जाल है: यह + 10 के बिना 19 × 9 है।
+
+[Q64]
+S First pair ¦ पहला युग्म
+17 × 4 = 68
+S Second pair ¦ दूसरा युग्म
+29 × 4 = 116
+S Apply it ¦ इसे लागू करें
+41 × 4 = 164
+T The last digit must be 4, since 1 × 4 = 4. ¦ अंतिम अंक 4 होना चाहिए, क्योंकि 1 × 4 = 4।
+
+[Q65]
+S Use reverse places ¦ उलटे स्थान लें
+A = 26, B = 25, ..., Z = 1
+KBNY: 16 + 25 + 13 + 2 = 56; RBXU: 9 + 25 + 3 + 6 = 43 ¦ KBNY: 16 + 25 + 13 + 2 = 56; RBXU: 9 + 25 + 3 + 6 = 43
+S Rule ¦ नियम
+56 − 13 = 43, 43 − 13 = 30
+S Add for WIJM ¦ WIJM के लिए जोड़ें
+4 + 18 + 17 + 14 = 53
+S Answer ¦ उत्तर
+53 − 13 = 40
+T Normal places give 52 → 43 and 65 → 30: one falls as the other rises, so use reverse places. ¦ सीधे स्थानों से 52 → 43 और 65 → 30: एक बढ़ने पर दूसरा घटता है, अतः उलटे स्थान लें।
+
+[Q66]
+S New digits ¦ नए अंक
+1→2, 5→6, 3→4, 7→8, 2→0, 4→2, 6→4
+S New number ¦ नई संख्या
+2648024
+S Difference ¦ अंतर
+8 − 0 = 8
+T The biggest odd digit 7 and the smallest even digit 2 decide the answer. ¦ सबसे बड़ा विषम अंक 7 और सबसे छोटा सम अंक 2 उत्तर तय करते हैं।
+
+[Q67]
+S New digits ¦ नए अंक
+5→7, 2→0, 1→3, 8→6, 3→5, 4→2, 7→9, 5→7
+S New number ¦ नई संख्या
+70365297
+S Difference ¦ अंतर
+9 − 0 = 9
+T 7 + 2 = 9 and 2 − 2 = 0: the two ends at once. ¦ 7 + 2 = 9 और 2 − 2 = 0: दोनों सिरे तुरंत मिल गए।
+
+[Q68]
+S Change the signs ¦ चिह्न बदलें
+35 ÷ 5 × 7 + 11 − 9
+S Multiply and divide ¦ गुणा और भाग करें
+7 × 7 = 49
+S Add and subtract ¦ जोड़ें और घटाएँ
+49 + 11 − 9 = 51
+T +11 − 9 = +2, so 49 + 2. ¦ +11 − 9 = +2, अतः 49 + 2।
+
+[Q69]
+S First pair ¦ पहला युग्म
+A − 2 = Y, C − 2 = A, E − 2 = C, G − 2 = E
+S Second pair ¦ दूसरा युग्म
+R − 2 = P, T − 2 = R, V − 2 = T, X − 2 = V
+S Apply it ¦ इसे लागू करें
+M − 2 = K, O − 2 = M, Q − 2 = O, S − 2 = Q
+S Answer ¦ उत्तर
+KMOQ ¦ KMOQ
+T The letters must rise by 2 all along: K, M, O, Q. ¦ अक्षर लगातार 2 से बढ़ने चाहिए: K, M, O, Q।
+
+[Q70]
+S Test RUX ¦ RUX जाँचें
+R + 2 = T, U − 2 = S, X + 2 = Z
+S Use it on JGD ¦ इसे JGD पर लगाएँ
+J + 2 = L, G − 2 = E, D + 2 = F
+S Match ¦ मिलान करें
+RUX and LEF come together in one choice only. ¦ RUX और LEF केवल एक विकल्प में साथ हैं।
+T Start from what is the same in most choices: RUX. ¦ अधिकांश विकल्पों में जो समान है वहीं से शुरू करें: RUX।
+
+[Q71]
+S First triad ¦ पहला त्रिक
+M + 8 = U, U + 8 = C; Q + 8 = Y, Y + 8 = G
+S Second triad ¦ दूसरा त्रिक
+TX-BF-JN: T + 8 = B, B + 8 = J; X + 8 = F, F + 8 = N ¦ TX-BF-JN: T + 8 = B, B + 8 = J; X + 8 = F, F + 8 = N
+S Continue AE - IM ¦ AE - IM को आगे बढ़ाएँ
+I + 8 = Q, M + 8 = U: QU
+T Inside each pair the gap is +4: Q + 4 = U. ¦ प्रत्येक युग्म के भीतर अंतर +4 है: Q + 4 = U।
+
+[Q72]
+S Check KO - SY and AE - IO ¦ KO - SY और AE - IO जाँचें
+K + 4 = O, S + 6 = Y; A + 4 = E, I + 6 = O ¦ KO - SY: K + 4 = O, S + 6 = Y; AE - IO: A + 4 = E, I + 6 = O
+S Check SW - AG ¦ SW - AG जाँचें
+A + 6 = G and S + 4 = W ¦ SW - AG: S + 4 = W, A + 6 = G
+S The different one ¦ भिन्न वाला
+C + 4 = G, K + 5 = P ¦ CG - KP: C + 4 = G, K + 5 = P
+T First pairs are all +4; only the second pair decides. ¦ पहले युग्म सभी +4 हैं; केवल दूसरा युग्म निर्णय करता है।
+
+[Q73]
+S Check MQ - PT and KO - NR ¦ MQ - PT और KO - NR जाँचें
+M + 3 = P, Q + 3 = T; K + 3 = N, O + 3 = R
+S Check BF - EI ¦ BF - EI जाँचें
+B + 3 = E, F + 3 = I
+S The different one ¦ भिन्न वाला
+J + 4 = N, O + 3 = R ¦ JO - NR: J + 4 = N, O + 3 = R
+T Inside each cluster the gap is +4; JO has +5. ¦ प्रत्येक समूह के भीतर अंतर +4 है; JO में +5 है।
+
+[Q74]
+S Formula ¦ सूत्र
+Total = rank from top + rank from bottom − 1 ¦ कुल = ऊपर से स्थान + नीचे से स्थान − 1
+S Put the values ¦ मान रखें
+45 + 81 − 1
+S Total ¦ कुल
+125
+T Uday is counted twice, so subtract 1. ¦ उदय दो बार गिना जाता है, अतः 1 घटाएँ।
+
+[Q75]
+S Each letter −1 ¦ प्रत्येक अक्षर −1
+D → C, R → Q, O → N, U → T, G → F, H → G, T → S ¦ D → C, R → Q, O → N, U → T, G → F, H → G, T → S
+S Arrange ¦ क्रम में लगाएँ
+C F G N Q S T
+S Fifth from the right ¦ दाएँ से पाँचवाँ
+T, S, Q, N, G: the fifth letter is G ¦ T, S, Q, N, G: पाँचवाँ अक्षर G है
+T Arrange first (D G H O R T U), take the fifth from the right, H, and then −1 = G. ¦ पहले क्रम में लगाएँ (D G H O R T U), दाएँ से पाँचवाँ H लें, फिर −1 = G।
+
+[Q76]
+S Place D, A and F ¦ D, A और F रखें
+D = 5; only A between ⇒ A = 4, F = 3 ¦ D = 5; बीच में केवल A ⇒ A = 4, F = 3
+S Place B and C ¦ B और C रखें
+Only 1 and 2 are free together ⇒ B = 1, C = 2. ¦ केवल 1 और 2 साथ खाली हैं ⇒ B = 1, C = 2।
+S Place the rest ¦ शेष को रखें
+E = 6; the left end is B ¦ E = 6; बायाँ छोर B है
+T Left to right: B, C, F, A, D, E. ¦ बाएँ से दाएँ: B, C, F, A, D, E।
+
+[Q77]
+S Decode step by step ¦ चरणवार विकोडित करें
+P is the brother of Q, and Q is the daughter of R. ¦ P, Q का भाई है और Q, R की पुत्री है।
+R is the husband of S, and S is the daughter of T. ¦ R, S का पति है और S, T की पुत्री है।
+S Join the links ¦ संबंध जोड़ें
+P is the son of R and S. ¦ P, R और S का पुत्र है।
+S Answer ¦ उत्तर
+As S is the daughter of T, P is the daughter's son of T. ¦ चूँकि S, T की पुत्री है, अतः P, T की पुत्री का पुत्र है।
+T The sign just before T tells the side: here a daughter. ¦ T से ठीक पहले का चिह्न पक्ष बताता है: यहाँ पुत्री।
+
+[Q78]
+S Pattern to find ¦ खोजा जाने वाला क्रम
+letter - letter - symbol ¦ अक्षर - अक्षर - प्रतीक
+S Search the series ¦ शृंखला में खोजें
+C X #, C J *, F N @ ¦ C X #, C J *, F N @
+S Count ¦ गिनें
+3
+T Just count the pairs of letters standing together: CX, CJ, FN. ¦ केवल साथ खड़े अक्षरों के जोड़े गिनें: CX, CJ, FN।
+
+[Q79]
+S Common word ¦ उभयनिष्ठ शब्द
+‘good’ is in both. ¦ ‘good’ दोनों में है।
+S Common code ¦ उभयनिष्ठ कूट
+yb
+S Match ¦ मिलान करें
+So ‘good’ = yb ¦ अतः ‘good’ = yb
+T One word common, one code common: match them. ¦ एक शब्द समान, एक कूट समान: इन्हें मिलाएँ।
+
+[Q80]
+S Common word ¦ उभयनिष्ठ शब्द
+‘down’ is in both. ¦ ‘down’ दोनों में है।
+S Common code ¦ उभयनिष्ठ कूट
+np
+S Match ¦ मिलान करें
+So ‘down’ = np ¦ अतः ‘down’ = np
+T The order of the codes does not matter. ¦ कूटों का क्रम महत्वपूर्ण नहीं है।
