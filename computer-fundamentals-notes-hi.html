@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<script src="/tssc-dark.js"></script><!-- TSSC-DARK-V1: dark mode (Off by default) -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>कंप्यूटर की मूल बातें — SSC CGL के लिए ट्रिकी नोट्स, ट्रिक्स और अभ्यास | TrickySSC</title>
+<meta name="description" content="SSC CGL, CHSL और MTS के लिए कंप्यूटर की मूल बातें नोट्स: इतिहास, पाँच पीढ़ियाँ, CPU और डिवाइस, मेमोरी और इकाइयाँ, संख्या पद्धतियाँ, सॉफ़्टवेयर और पूर्ण रूप।">
+<link rel="canonical" href="https://trickyssc.com/computer-fundamentals-notes-hi.html">
+<link rel="alternate" hreflang="en" href="https://trickyssc.com/computer-fundamentals-notes.html">
+<link rel="alternate" hreflang="hi" href="https://trickyssc.com/computer-fundamentals-notes-hi.html">
+<link rel="alternate" hreflang="x-default" href="https://trickyssc.com/computer-fundamentals-notes.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TrickySSC">
+<meta property="og:title" content="कंप्यूटर की मूल बातें — SSC CGL के लिए ट्रिकी नोट्स, ट्रिक्स और अभ्यास">
+<meta property="og:description" content="SSC CGL, CHSL और MTS के लिए कंप्यूटर की मूल बातें नोट्स: इतिहास, पाँच पीढ़ियाँ, CPU और डिवाइस, मेमोरी और इकाइयाँ, संख्या पद्धतियाँ, सॉफ़्टवेयर और पूर्ण रूप।">
+<meta property="og:url" content="https://trickyssc.com/computer-fundamentals-notes-hi.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3MMDNVBJQN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3MMDNVBJQN');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "कंप्यूटर की मूल बातें — SSC CGL के लिए ट्रिकी नोट्स, ट्रिक्स और अभ्यास", "description": "SSC CGL, CHSL और MTS के लिए कंप्यूटर की मूल बातें नोट्स: इतिहास, पाँच पीढ़ियाँ, CPU और डिवाइस, मेमोरी और इकाइयाँ, संख्या पद्धतियाँ, सॉफ़्टवेयर और पूर्ण रूप।", "inLanguage": "hi", "url": "https://trickyssc.com/computer-fundamentals-notes-hi.html", "publisher": {"@type": "Organization", "name": "TrickySSC", "url": "https://trickyssc.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://trickyssc.com/"}, {"@type": "ListItem", "position": 2, "name": "Study Notes", "item": "https://trickyssc.com/study-notes.html"}, {"@type": "ListItem", "position": 3, "name": "SSC CGL Notes", "item": "https://trickyssc.com/ssc-cgl-study-notes.html"}, {"@type": "ListItem", "position": 4, "name": "कंप्यूटर की मूल बातें", "item": "https://trickyssc.com/computer-fundamentals-notes-hi.html"}]}]}</script>
+<!-- TSSC-TGNOTES-V1: built from telegram-notes/src/chapters -->
+<style>
+:root{--navy:#1f3a68;--ink:#1c2733;--soft:#5a6675;--line:#e3e8ef;--bg:#f7f9fc;
+--green:#eaf7ee;--green-b:#2e7d4f;--cream:#fdf6e3;--cream-b:#b8860b;--blue:#eaf2fb;--blue-b:#1f5fa9;--lilac:#f2eefc;--lilac-b:#6b4fbb;--red:#fdeeee;--red-b:#b3261e;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 60px}
+header.mast{background:var(--navy);color:#fff;padding:26px 18px}
+header.mast .inner{max-width:860px;margin:0 auto}
+header.mast h1{margin:0 0 6px;font-size:26px;line-height:1.3}
+header.mast p{margin:0;opacity:.9;font-size:14.5px}
+.langbar{max-width:860px;margin:0 auto;padding:0 0 10px;font-size:14px}
+.langbar a{color:#fff;text-decoration:underline}
+.crumb{font-size:13px;opacity:.85;margin-bottom:6px}.crumb a{color:#fff}
+.badge{display:inline-block;background:#ffb347;color:#3b2500;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:100px;padding:2px 10px;margin-bottom:8px}
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:22px 0}
+nav.toc h2{margin:0 0 8px;font-size:16px;color:var(--navy)}
+nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:26px;font-size:14.5px}
+nav.toc a{color:var(--ink);text-decoration:none}
+nav.toc a:hover{text-decoration:underline}
+h2.sec{background:var(--navy);color:#fff;font-size:18px;margin:30px 0 12px;padding:9px 14px;border-radius:6px}
+h3{color:var(--navy);font-size:16.5px;margin:20px 0 8px;border-bottom:1px solid var(--line);padding-bottom:5px}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:5px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f8;color:var(--navy);font-weight:600}
+.tw{overflow-x:auto}
+.box{border-left:4px solid;border-radius:6px;padding:12px 14px;margin:14px 0}
+.ex{background:var(--green);border-color:var(--green-b)}
+.def{background:var(--cream);border-color:var(--cream-b)}
+.hook{background:var(--blue);border-color:var(--blue-b)}
+.why{background:var(--lilac);border-color:var(--lilac-b)}
+.trap{background:var(--red);border-color:var(--red-b)}
+.box b.t{display:block;margin-bottom:4px;font-size:13.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--soft)}
+.f{font-family:"DejaVu Sans",Cambria,Georgia,serif}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0 6px}
+.tile{display:block;background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:8px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.tile b{display:block;color:var(--navy);margin-bottom:3px}
+.tile span{font-size:14px;color:var(--soft)}
+details.pq{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}
+details.pq summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details.pq p{margin:8px 0 2px;color:var(--green-b)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;font-size:14px;color:var(--soft)}
+@media(max-width:640px){nav.toc ol{columns:1}body{font-size:16px}table{font-size:14px}th,td{padding:7px 8px}}
+@media print{header.mast{background:#fff;color:var(--navy)}.langbar,.crumb,.tiles,nav.toc{display:none}h2.sec{background:#fff;color:var(--navy);border:1px solid var(--navy)}}
+
+.tn h2{background:var(--navy);color:#fff;font-size:19px;padding:9px 14px;border-radius:8px;margin:30px 0 12px}
+.tn h3{color:var(--navy);font-size:17px;margin:20px 0 6px}
+.tn table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;font-size:15px}
+.tn th,.tn td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tn th{background:var(--navy);color:#fff}
+.tn tr:nth-child(even) td{background:#f4f7fb}
+.tn .box{border-left:4px solid;border-radius:8px;padding:10px 14px;margin:12px 0}
+.tn .box .t{display:block;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}
+.tn .key{background:#fff3ea;border-color:#F26B1D}.tn .key .t{color:#c2500f}
+.tn .trick{background:var(--blue);border-color:var(--blue-b)}.tn .trick .t{color:var(--blue-b)}
+.tn .ex{background:var(--green);border-color:var(--green-b)}.tn .ex .t{color:var(--green-b)}
+.tn .trap{background:var(--red);border-color:var(--red-b)}.tn .trap .t{color:var(--red-b)}
+.tn .fig{text-align:center;margin:10px 0;overflow-x:auto}.tn .fig svg{max-width:100%;height:auto}
+.tn .f{font-family:Consolas,monospace}
+.tn .steps{counter-reset:s;list-style:none;padding-left:0}
+.tn .steps li{counter-increment:s;padding-left:34px;position:relative;margin:7px 0}
+.tn .steps li:before{content:counter(s);position:absolute;left:0;top:2px;background:#F26B1D;color:#fff;font-weight:700;border-radius:50%;width:23px;height:23px;text-align:center;font-size:13px;line-height:23px}
+.tn .q{margin:9px 0}.tn .ans{background:#eef2f8;border-radius:8px;padding:10px 14px;margin-top:12px}
+.pdfbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-left:4px solid #F26B1D;border-radius:8px;padding:12px 14px;margin:18px 0}
+.pdfbox b{flex:1 1 220px}
+.pdfbox a{background:#F26B1D;color:#fff;text-decoration:none;font-weight:700;border-radius:6px;padding:7px 14px;font-size:14px}
+.pdfbox a.tg{background:#229ED9}
+@media(max-width:640px){.tn table{font-size:13.5px}.tn th,.tn td{padding:6px 7px}}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="langbar"><a href="computer-fundamentals-notes.html">Read in English →</a></div>
+  <div class="inner">
+    <div class="crumb"><a href="/index.html">होम</a> › <a href="/study-notes.html">स्टडी नोट्स</a> › <a href="/ssc-cgl-study-notes.html">SSC CGL नोट्स</a></div>
+    <span class="badge">ट्रिकी नोट्स</span>
+    <h1>कंप्यूटर की मूल बातें</h1>
+    <p>इतिहास, पाँच पीढ़ियाँ, CPU और डिवाइस, मेमोरी और इकाइयाँ, संख्या पद्धतियाँ, सॉफ़्टवेयर और पूर्ण रूप · कंप्यूटर ज्ञान</p>
+  </div>
+</header>
+
+<div class="wrap">
+<!-- TSSC-TGNOTES-PDF --><div class="pdfbox"><b>📘 ये ट्रिकी नोट्स PDF में डाउनलोड कीजिए</b><a href="/telegram-notes/pdf/computer-fundamentals-en.pdf" download>English PDF</a><a href="/telegram-notes/pdf/computer-fundamentals-hi.pdf" download>हिंदी PDF</a><a class="tg" href="https://t.me/trickyssc" target="_blank" rel="noopener">टेलीग्राम पर रोज़ के नोट्स</a></div>
+<div class="tn">
+
+<div class="box key"><span class="t">CGL में कहाँ आता है</span>कंप्यूटर ज्ञान CGL Tier 2 में क्वालिफ़ाइंग मॉड्यूल है और दूसरी SSC परीक्षाओं के GK में भी आता है। मूल बातें (इतिहास, पीढ़ियाँ, हार्डवेयर, मेमोरी इकाइयाँ, संख्या पद्धतियाँ) सबसे आसान अंक देती हैं।</div>
+
+<h2>1. इतिहास एक तालिका में</h2>
+<table><tr><th>नाम / मशीन</th><th>ऐसे याद रखें</th></tr><tr><td>अबेकस</td><td>सबसे पुराना गणना यंत्र</td></tr><tr><td>चार्ल्स बैबेज</td><td><b>कंप्यूटर के जनक</b> — डिफ़रेंस इंजन और एनालिटिकल इंजन की रूपरेखा बनाई</td></tr><tr><td>एडा लवलेस</td><td><b>पहली कंप्यूटर प्रोग्रामर</b> (एनालिटिकल इंजन के लिए प्रोग्राम लिखे)</td></tr><tr><td>ENIAC (1946)</td><td>पहला सामान्य-उद्देश्य <b>इलेक्ट्रॉनिक डिजिटल</b> कंप्यूटर — वैक्यूम ट्यूब से बना</td></tr><tr><td>Intel 4004 (1971)</td><td>पहला व्यावसायिक माइक्रोप्रोसेसर</td></tr><tr><td>PARAM 8000 (1991)</td><td>भारत का पहला सुपरकंप्यूटर, <b>C-DAC</b> द्वारा निर्मित</td></tr></table>
+
+<h2>2. पाँच पीढ़ियाँ</h2>
+<table><tr><th>पीढ़ी</th><th>अवधि</th><th>मुख्य तकनीक</th></tr><tr><td>पहली</td><td>1940–1956</td><td><b>वैक्यूम ट्यूब</b>; मशीन भाषा; बहुत बड़े, गर्म, महँगे (ENIAC, UNIVAC)</td></tr><tr><td>दूसरी</td><td>1956–1963</td><td><b>ट्रांज़िस्टर</b>; असेंबली भाषा; छोटे और तेज़</td></tr><tr><td>तीसरी</td><td>1964–1971</td><td><b>इंटीग्रेटेड सर्किट (IC)</b>; कीबोर्ड, मॉनिटर और ऑपरेटिंग सिस्टम</td></tr><tr><td>चौथी</td><td>1971–वर्तमान</td><td><b>माइक्रोप्रोसेसर</b> (VLSI); पर्सनल कंप्यूटर</td></tr><tr><td>पाँचवीं</td><td>वर्तमान और आगे</td><td><b>कृत्रिम बुद्धिमत्ता (AI)</b> (ULSI); प्राकृतिक भाषा प्रसंस्करण</td></tr></table>
+<div class="box trick"><span class="t">याद रखने की ट्रिक — 'V T I M A'</span><b>V</b>acuum tube → <b>T</b>ransistor → <b>I</b>C → <b>M</b>icroprocessor → <b>A</b>I। 'Very Tired Indians Make Apps.'</div>
+
+<h2>3. कंप्यूटर के भाग</h2>
+<ul><li><b>CPU</b> ('मस्तिष्क') = <b>ALU</b> (अंकगणितीय तर्क इकाई — गणना और तुलना) + <b>CU</b> (नियंत्रण इकाई — सभी कार्यों का संचालन) + <b>रजिस्टर</b> (छोटी, सबसे तेज़ मेमोरी)।</li><li><b>इनपुट डिवाइस</b>: कीबोर्ड, माउस, स्कैनर, जॉयस्टिक, लाइट पेन, माइक्रोफ़ोन, बारकोड रीडर, <b>MICR</b> (बैंक के चेक), <b>OCR</b> (छपा पाठ पढ़ता है), <b>OMR</b> (चिह्नित उत्तर-पत्रक पढ़ता है)।</li><li><b>आउटपुट डिवाइस</b>: मॉनिटर (VDU), प्रिंटर, प्लॉटर (बड़े चित्र), स्पीकर, प्रोजेक्टर।</li><li><b>टच स्क्रीन</b> इनपुट और आउटपुट दोनों का काम करती है।</li></ul>
+
+<h2>4. मेमोरी</h2>
+<table><tr><th>प्रकार</th><th>मुख्य तथ्य</th></tr><tr><td>रजिस्टर</td><td>CPU के अंदर — <b>सबसे तेज़</b> मेमोरी</td></tr><tr><td>कैश</td><td>CPU और RAM के बीच; <b>SRAM</b> से बनी; बार-बार उपयोग होने वाला डेटा रखती है</td></tr><tr><td>RAM</td><td>मुख्य मेमोरी; <b>अस्थायी (volatile)</b> — बिजली जाते ही डेटा मिट जाता है। DRAM को रिफ़्रेश करना पड़ता है, SRAM को नहीं</td></tr><tr><td>ROM</td><td><b>स्थायी (non-volatile)</b>; स्टार्ट-अप निर्देश (BIOS) रखती है। PROM (एक बार लिखें), EPROM (<b>UV प्रकाश</b> से मिटती है), EEPROM (<b>विद्युत</b> से मिटती है)</td></tr><tr><td>द्वितीयक</td><td>हार्ड डिस्क, SSD, पेन ड्राइव, CD/DVD — स्थायी, धीमी, अधिक क्षमता</td></tr></table>
+<div class="box trick"><span class="t">गति का क्रम</span>रजिस्टर &gt; कैश &gt; RAM &gt; द्वितीयक मेमोरी। प्रति बाइट लागत इसी क्रम में घटती है; क्षमता बढ़ती है।</div>
+
+<h2>5. मेमोरी इकाइयाँ</h2>
+<table><tr><th>इकाई</th><th>बराबर</th></tr><tr><td>1 निबल</td><td>4 बिट</td></tr><tr><td>1 बाइट</td><td>8 बिट</td></tr><tr><td>1 KB (किलोबाइट)</td><td>1024 बाइट</td></tr><tr><td>1 MB (मेगाबाइट)</td><td>1024 KB</td></tr><tr><td>1 GB (गीगाबाइट)</td><td>1024 MB</td></tr><tr><td>1 TB (टेराबाइट)</td><td>1024 GB</td></tr><tr><td>1 PB (पेटाबाइट)</td><td>1024 TB</td></tr><tr><td>इसके बाद</td><td>EB (एक्सा) → ZB (ज़ेटा) → YB (योटा)</td></tr></table>
+<div class="box trick"><span class="t">क्रम याद रखें</span><b>K M G T P E Z Y</b> — 'King Mohan Gives Tea; Prince Eats Zero Yoghurt.'</div>
+
+<h2>6. संख्या पद्धतियाँ</h2>
+<table><tr><th>पद्धति</th><th>आधार</th><th>अंक</th></tr><tr><td>बाइनरी (द्विआधारी)</td><td>2</td><td>0, 1</td></tr><tr><td>ऑक्टल</td><td>8</td><td>0–7</td></tr><tr><td>डेसिमल (दशमलव)</td><td>10</td><td>0–9</td></tr><tr><td>हेक्साडेसिमल</td><td>16</td><td>0–9 और A–F (A = 10 … F = 15)</td></tr></table>
+<ul><li>दशमलव → बाइनरी: 2 से भाग देते रहिए और शेषफल नीचे से ऊपर पढ़िए।</li><li>बाइनरी → दशमलव: हर 1 के लिए स्थानीय मान 1, 2, 4, 8, 16 … जोड़िए।</li><li>1 ऑक्टल अंक = 3 बाइनरी बिट; 1 हेक्स अंक = 4 बाइनरी बिट।</li></ul>
+<div class="box ex"><span class="t">रूपांतरण</span>(25)₁₀ = 16 + 8 + 1 → <b>(11001)₂</b> · (1011)₂ = 8 + 2 + 1 = <b>11</b> · (2F)₁₆ = 2 × 16 + 15 = <b>47</b> · (17)₈ = 8 + 7 = <b>15</b></div>
+
+<h2>7. सॉफ़्टवेयर और भाषाएँ</h2>
+<ul><li><b>सिस्टम सॉफ़्टवेयर</b>: ऑपरेटिंग सिस्टम, डिवाइस ड्राइवर, यूटिलिटी। <b>एप्लिकेशन सॉफ़्टवेयर</b>: MS Word, ब्राउज़र, Tally, गेम।</li><li><b>कंपाइलर</b> पूरा प्रोग्राम एक साथ अनुवाद करता है; <b>इंटरप्रेटर</b> पंक्ति-दर-पंक्ति; <b>असेंबलर</b> असेंबली भाषा को मशीन कोड में बदलता है।</li><li>निम्न-स्तरीय भाषाएँ: मशीन भाषा (0 और 1), असेंबली (ADD, MOV जैसे संक्षिप्त शब्द)। उच्च-स्तरीय: C, C++, Java, Python।</li></ul>
+
+<h2>8. बार-बार पूछे जाने वाले पूर्ण रूप</h2>
+<table><tr><th>संक्षिप्त</th><th>पूर्ण रूप</th><th>संक्षिप्त</th><th>पूर्ण रूप</th></tr><tr><td>ALU</td><td>Arithmetic Logic Unit</td><td>BIOS</td><td>Basic Input Output System</td></tr><tr><td>MICR</td><td>Magnetic Ink Character Recognition</td><td>OCR</td><td>Optical Character Recognition</td></tr><tr><td>OMR</td><td>Optical Mark Recognition</td><td>USB</td><td>Universal Serial Bus</td></tr><tr><td>VDU</td><td>Visual Display Unit</td><td>CD-ROM</td><td>Compact Disc Read-Only Memory</td></tr><tr><td>DVD</td><td>Digital Versatile Disc</td><td>GUI</td><td>Graphical User Interface</td></tr></table>
+
+<h2>अभ्यास प्रश्न</h2>
+<div class="q"><b>Q1.</b> कंप्यूटर के जनक किसे कहा जाता है?</div><div class="q"><b>Q2.</b> एक निबल में कितने बिट होते हैं?</div><div class="q"><b>Q3.</b> 13 का बाइनरी रूप क्या है?</div><div class="q"><b>Q4.</b> प्रतियोगी परीक्षाओं की उत्तर-पुस्तिकाएँ पढ़ने के लिए कौन-सा डिवाइस प्रयोग होता है?</div><div class="q"><b>Q5.</b> बिजली बंद होने पर कौन-सी मेमोरी अपना डेटा खो देती है?</div><div class="q"><b>Q6.</b> कौन-सा अनुवादक पूरा प्रोग्राम एक साथ बदलता है?</div><div class="q"><b>Q7.</b> (1A)₁₆ का दशमलव मान क्या है?</div><div class="ans"><b>उत्तर:</b> <b>Q1.</b> चार्ल्स बैबेज &nbsp;|&nbsp; <b>Q2.</b> 4 &nbsp;|&nbsp; <b>Q3.</b> 1101 &nbsp;|&nbsp; <b>Q4.</b> OMR &nbsp;|&nbsp; <b>Q5.</b> RAM &nbsp;|&nbsp; <b>Q6.</b> कंपाइलर &nbsp;|&nbsp; <b>Q7.</b> 26</div>
+
+</div>
+
+<h2 class="sec">इस अध्याय का अभ्यास कीजिए</h2>
+<div class="tiles"><a class="tile" href="ssc-cgl-computer-fundamentals-questions.html"><b>चैप्टर टेस्ट</b><span>कंप्यूटर की मूल बातें — लेवल 1 और लेवल 2, हल सहित</span></a><a class="tile" href="ssc-cgl-study-notes.html#computer"><b>सभी स्टडी नोट्स</b><span>SSC CGL के सभी अध्याय</span></a><a class="tile" href="ssc-cgl-pyq.html"><b>CGL पिछले वर्ष</b><span>असली प्रश्न, शिफ्ट-दर-शिफ्ट</span></a><a class="tile" href="ssc-cgl-mock-test.html"><b>पूरे मॉक टेस्ट</b><span>समय के दबाव में अभ्यास</span></a></div>
+
+<footer>
+  <p>TrickySSC — निःशुल्क SSC परीक्षा तैयारी। SSC CGL, CHSL, CPO और MTS के लिए कंप्यूटर की मूल बातें।</p>
+  <p><a href="computer-fundamentals-notes.html">Read these notes in English</a></p>
+</footer>
+
+</div>
+<script src="/tssc-getapp.js" defer></script>
+</body>
+</html>
