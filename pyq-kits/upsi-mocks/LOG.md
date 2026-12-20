@@ -5,8 +5,16 @@ Numbers only. Never write question text here: this repo is public.
 | Mock | Template | Level (E/M/H) | Built | Dedup | CSVs + checks | Uploaded |
 |---|---|---|---|---|---|---|
 | 1 | T1 | 108/44/8 | 2026-12-19 | 0 repeats, 23 looked at and kept, added to the index | passed | not yet |
+| 2 | T2 | 108/44/8 | 2026-12-20 | 0 repeats, 18 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 2** – template T2 (14 March 2026 Shift 2), level 108/44/8.
+**Next: Mock 3** – template T3 (15 March 2026 Shift 1), level 108/44/8. T3 has only 1 classification question in Section 4; the blueprint wants 2.
+
+## 2026-12-20 – Mock 2
+- Mock 2: Hindi 40, law 24 + GK 16, maths 25 + reasoning 15, reasoning 31 + maths 9; every topic at the same place as in the real shift; hard by section 2 / 5 / 0 / 1; answers A40 B40 C40 D40.
+- 22 question images on 10 questions, 22 solution figures.
+- Dedup against 22,702 questions: 7 repeats found in the first check were replaced, 3 near questions too; final check 0 repeats, 18 kept with a written reason.
+- Maths and reasoning re-solved: 71 by code, 9 figure and blood-relation questions by eye. 2 current affairs facts (October and November 2026) and the 2026 changes in law (income tax, number of Supreme Court judges) checked by web search.
+- Format notes for the next mocks: at most one $ sign in a field (so not as a coded symbol), and every worded option of Section 2 needs its Hindi, names like IRDAI too.
 
 ## 2026-12-19 – kit + Mock 1
 - Kit made: build_mock.py, checks.py (topic ranges tested on the four real shifts), dedup.py, store.py, figdocx.py, figlib.py, README.md. Private page "UPSI mock store" made for the sources.
