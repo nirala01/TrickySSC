@@ -19,9 +19,12 @@ Prefix: `rrb-group-d-2025-DD-mon-shift-N`.
 | set10 | 06 Aug 2026 (9:00-10:30) | 1 | rrb-group-d-2025-06-aug-shift-1 | DONE (100/100) |
 | set11 | 06 Aug 2026 (12:45-2:15) | 2 | rrb-group-d-2025-06-aug-shift-2 | DONE (100/100) |
 | set12 | 06 Aug 2026 (4:30-6:00) | 3 | rrb-group-d-2025-06-aug-shift-3 | DONE (100/100) |
+| set13 | 09 Aug 2026 (9:00-10:30) | 1 | rrb-group-d-2025-09-aug-shift-1 | DONE (100/100) |
+| set14 | 09 Aug 2026 (12:45-2:15) | 2 | rrb-group-d-2025-09-aug-shift-2 | DONE (100/100) |
+| set15 | 09 Aug 2026 (4:30-6:00) | 3 | rrb-group-d-2025-09-aug-shift-3 | DONE (100/100) |
 
 Source: Blackbook app PDFs ("RRB Group D 2025 Level-1 (CEN 09/2025) - 48 Papers - QMaths"), English only; the ticks are Blackbook's key, not the board's. These are papers of the CEN 09/2025 cycle held from 3 Aug 2026, not of CEN 08/2024 (27 Nov 2025 - 16 Jan 2026).
-**Uploader:** `metaFromPrefix` reads year 2025 from the prefix, so heldOn comes out as 2025-MM-DD. In step 2 of batch-uploader.html set heldOn to the real date (2026-08-03 for set01-03, 2026-08-04 for set04-06, 2026-08-05 for set07-09, 2026-08-06 for set10-12).
+**Uploader:** `metaFromPrefix` reads year 2025 from the prefix, so heldOn comes out as 2025-MM-DD. In step 2 of batch-uploader.html set heldOn to the real date (2026-08-03 for set01-03, 2026-08-04 for set04-06, 2026-08-05 for set07-09, 2026-08-06 for set10-12, 2026-08-09 for set13-15).
 
 ## Commands (from this folder)
 `python3 kit/checks_src.py setNN`, `python3 kit/build_shift.py setNN PREFIX`, `python3 kit/checks.py setNN PREFIX` (must print "errors: none"), `python3 setNN/figs.py` (figures), `python3 kit/figdocx.py setNN PREFIX "title"`.
@@ -49,6 +52,10 @@ tools/digital (from the UPSI kit) is for digital response sheets, if any come.
 - set11: no key changed. Q1: "always greater" is the best of the four (protium has A = Z; said in the solution). Q43: the printed class chart adds up to 90% only; "Others 10%" was added in the redrawn figure (the answer does not use it). Q50: sin + cos = √3 is not possible for a real angle; kept as an algebra question, said in the trick. GA checked: Q82, Q83, Q87, Q92, Q96, Q97, Q98, Q99; Q93 (livelihood) is Blackbook's key, the guidelines' release was checked but not this point; the rest kept as Blackbook's key.
 - set12: no key changed. Q86 stem reworded (he went in June 2025 and stayed 18 days, into July). Q90 stem: "26th" dropped. GA checked: Q82, Q91, Q94, Q98, Q99; the rest kept as Blackbook's key.
 - set10-12: every tick was read from the green box in the page, and all Maths and Reasoning questions were solved and agree with it.
+- set13: no key changed. Q48 is cut off at the right edge of the page; the full text was read from the image inside the PDF. Q33: z = 0.697, nearest choice 0.69. Q10: Protista is right for Haeckel's three kingdoms (said in the solution). Q56 stem: grammar. GA checked against official and news reports: Q83, Q87, Q92, Q94, Q97, Q98, Q99, Q100; the rest kept as Blackbook's key.
+- set14: no key changed. Q20 stem: "homogeneous mixture" added, because a colloid (also a choice) passes through ordinary filter paper too. Q97 stem: Egypt was named host in May 2026 (the event was in October). Q98: the ice leg was in Ladakh, the snow leg at Gulmarg, J&K (said in the solution). GA checked: Q83, Q85, Q94, Q95, Q97, Q98, Q100; the rest kept as Blackbook's key.
+- set15: no key changed. Q81 stem: "2026 operational expansion" changed to the launch date 29 October 2024. Q84 stem: "In February 2026" dropped (the 15 companies were already named in 2025). Q86 stem: "was/will be" and the year dropped. Q100 stem: "In a historic first" changed to "In a rare move" (Sofia hosted it in 1985). Q23: at ground level the trade winds blow towards the equator; the key is about heating (said in the solution). GA checked: Q84, Q85, Q87, Q88, Q90, Q91; the rest kept as Blackbook's key.
+- set13-15: every tick was read from the green box in the page, and all Maths and Reasoning questions were solved and agree with it.
 
 ## Next
-Sets 01-03 are the three 03 Aug 2026 shifts, sets 04-06 the three 04 Aug 2026 shifts sets 07-09 the three 05 Aug 2026 shifts and sets 10-12 the three 06 Aug 2026 shifts. One chat can take three PDFs (one day) at a time; the next set is set13. The source collection has 48 papers; the next set needs its PDF attached in a new chat (PDFs are not kept in the repo). Before trusting a tick, check the page image wherever an option wraps to two lines: the text layer often puts the tick on the wrong option.
+Sets 01-03 are the three 03 Aug 2026 shifts, sets 04-06 the three 04 Aug 2026 shifts sets 07-09 the three 05 Aug 2026 shifts, sets 10-12 the three 06 Aug 2026 shifts and sets 13-15 the three 09 Aug 2026 shifts. One chat can take three PDFs (one day) at a time; the next set is set16. The source collection has 48 papers; the next set needs its PDF attached in a new chat (PDFs are not kept in the repo). Before trusting a tick, check the page image wherever an option wraps to two lines: the text layer often puts the tick on the wrong option.
