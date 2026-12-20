@@ -1,0 +1,40 @@
+# RRB Group D 2024 PYQ kit (Level-1)
+
+100 questions, +1 / −1/3, 90 minutes, exam `rrb-group-d`, tier `tier1`, year `2024` for every shift of the cycle (so the site lists them together as "RRB Group D 2024"); heldOn is the real date (27 Nov 2025 to 16 Jan 2026).
+Subjects in the CSVs, exactly, same on EN and HI files: Mathematics (25) / General Intelligence & Reasoning (30) / General Science (25) / General Awareness & Current Affairs (20). Each question takes its subject from the paper's own section. The paper's own question order is kept (the Blackbook papers print Science 1-25, Maths 26-50, Reasoning 51-80, GA 81-100).
+Prefix: `rrb-group-d-2024-DD-mon-shift-N`.
+
+## Sets
+The set number is the one printed in the first line of the Blackbook PDF ("RRB Level-1 2024 Set N"), three shifts a day: sets 01-03 = 27 Nov 2025, 04-06 = 28 Nov 2025, 07-09 = 1 Dec 2025, and so on. Papers may come in any order; add the row in its place.
+
+| Folder | Date | Shift | Prefix | heldOn for the uploader | Status |
+|---|---|---|---|---|---|
+| set01 | 27 Nov 2025 (9:00-10:30) | 1 | rrb-group-d-2024-27-nov-shift-1 | 2025-11-27 | DONE (100/100) |
+| set04 | 28 Nov 2025 (9:00-10:30) | 1 | rrb-group-d-2024-28-nov-shift-1 | 2025-11-28 | DONE (100/100) |
+| set07 | 01 Dec 2025 (9:00-10:30) | 1 | rrb-group-d-2024-01-dec-shift-1 | 2025-12-01 | DONE (100/100) |
+
+Source: Blackbook app PDFs ("RRB Group D 2024 Level-1 (CEN 08/2024) - English - 101 Papers - QMaths"), English only, so the Hindi is written by us. The ticks are Blackbook's key. These are papers of the CEN 08/2024 cycle, not of CEN 09/2025 (kit groupd2025).
+**Uploader:** `metaFromPrefix` reads year 2024 from the prefix, so heldOn comes out as 2024-MM-DD. In step 2 of batch-uploader.html set heldOn to the real date in the table above (2025-11-DD, 2025-12-DD or 2026-01-DD).
+**Current affairs** are checked as on the exam date, not today. A question that also came in a groupd2025 set is kept, because this is a real paper.
+
+## Commands (from this folder)
+`python3 kit/checks_src.py setNN`, `python3 kit/build_shift.py setNN PREFIX`, `python3 kit/checks.py setNN PREFIX` (must print "errors: none"), `python3 setNN/figs.py` (figures), `python3 kit/figdocx.py setNN PREFIX "title"`.
+
+## Format
+`src_*.txt`: `[Qn]`, `EN:`, `HI:` (`||` = new line in the stem), `A:`-`D:` as `english | hindi` (one text = both), `ANS:`, `META: section;chapterId;difficulty;concept` with section M / R / S / G and chapterId from kit/valid_chapters.txt (quant.* for M, reason.* for R, ga.* for S and G).
+`sol_*.txt`: every line `English ¦ Hindi`. Maths / Reasoning: `S step title` then body lines, at least 3 steps, then `T trick`. Science / GK: `- point` x3+, `F exam fact` x2+, `T trick`. Never name an option by its letter in a solution (checks.py catches "option A" / "विकल्प A"); build_shift.py adds the verdict line. A body line must not start with "S ", "T ", "F " or "- " (it would be read as a marker; write "Hence S is ..." instead).
+Figures in `setNN/fig`: `Qn_stem.png` (question, with `[FIGURE-BASED] ` at the start of EN and HI), `Qn_opt1..4.png`, `Qn_sol.png` (solution figure; required for quant.mensuration, quant.geometry and reason.direction-distance). tools/solfig.py draws pies, solids, sectors and direction paths; tools/cutlib.py cuts figures from page PNGs.
+tools/blackbook: key.py (ticks from the green boxes), ext.py (English stems and options) and comp.py (joins them with the Hindi and solutions you write in WORKDIR/hiN_a..d.txt and writes src_/sol_ files); run them in this order, usage is at the top of each file. Maths set as pictures comes out empty: read the page image and give it with EN: and O:.
+tools/digital (from the UPSI kit) is for digital response sheets, if any come.
+
+## Doubtful keys
+- set01: one key changed: Q84 (source A, Sahitya Akademi Yuva Puraskar; the award for children's books is the Bal Sahitya Puraskar, C). Its stem: 22 languages corrected to 24 (Sahitya Akademi's own count). Q46, Q48, Q49, Q50 stems and Q47, Q48 choices are pictures; read from the page. Q48 stem: "θ is acute" added. Q16 stem reworded (a metal "lies" in the middle of the series). Q88 stem: "besides Gukesh" dropped (he got the Khel Ratna, not the Arjuna Award). Q89 stem: a college's students set it, January 2025 (from the college's press release; not found on the Guinness site). Q95 stem: Sigachi Industries named. Q100 stem: "On 24 May" changed to "In May" (the judgment is of 23 May 2025). Q85: the judgment of 16 May was recalled on 18 November 2025, before the exam; the question is about the May order, so the key stays (said in the solution). Q2, Q5, Q12, Q21, Q31, Q33, Q38, Q39, Q45, Q58, Q64, Q66, Q67, Q94 and Q98 stems: grammar / wording. GA checked against official and news reports: Q82, Q84, Q85, Q89, Q100; the rest agree with what we know or are kept as Blackbook's key.
+- set04: no key changed. Q45, Q46, Q48, Q49 stems, the fraction in Q47 and Q45, Q50 choices are pictures; read from the page. Q65 choice C: "gi" corrected to "gj" (the code in the stem). Q88 choice D: "Abu Dhabi" (a city) changed to United Arab Emirates. Q89 stem: "released in January 2025" changed to "launched in March 2025" (launched in Chennai that month). Q99 stem: "hosted" changed to "presented" (The Times of India group organised it, Air India was the presenting sponsor). Q85 stem: "individual" insurance products (group policies still carry GST); other insurers adopted the rates too, the key is about HDFC Life's announcement. Q91 stem: what the portal is for was added. Q100 stem: wording (nine TDF deep-tech projects; the DIA-CoE projects are separate). Q25: compressing a gas also shows the spaces; the key is the textbook activity (said in the solution). Q15, Q20, Q23, Q35, Q64, Q66, Q70, Q72, Q83 and Q95 stems: grammar / wording. GA checked: Q82, Q84, Q85, Q86, Q89, Q97, Q99, Q100; the rest agree with what we know or are kept as Blackbook's key.
+- set07: no key changed. Q47, Q48 stems and Q49 choices are pictures; read from the page. Q48 choices: the printed "x2" is x². Q50 and Q80 tables written as lines (the code table of Q80 is a picture). Q93 stem: "over 1.5 million participants" corrected (the record session at Visakhapatnam had 3 lakh people; Guinness 300,105). Q95 stem: May corrected to June 2025 (12 June). Q16: in neutral atoms the number of electrons also differs; it can be the same in ions, so the key stays (said in the solution). Q10: ttRr would also fit, but it is not a choice (said in the solution). Q25 stem: "carbon compounds" changed to "fuels" (charcoal is not a compound). Q40 stem: "each year" added. Q90 stem: past tense. Q98 stem: "Indian" record. Q100 stem reworded (he asked this of the citizens). Choices: "Uttar Prasesh" and "Bhartiya" corrected (Q97, Q92). Q1, Q7, Q17, Q33, Q39, Q41, Q42, Q45, Q51, Q52, Q57, Q61, Q64, Q73, Q79, Q84, Q86 and Q94 stems: grammar / wording. GA checked: Q81, Q93, Q95, Q96, Q97, Q100; the rest agree with what we know or are kept as Blackbook's key.
+- set01, set04, set07: every tick was read from the green box in the page, and all Maths and Reasoning questions were solved (arithmetic, seating, box, path and series ones also by a script) and agree with it. A stray code number printed after some stems (e.g. "?7076") was removed. set04 Q71 and set07 Q73 are the same question, as printed.
+
+## What differs from the 2025 kit
+kit/checks.py checks year 2024. tools/blackbook/comp.py: stray code numbers after a stem are dropped, directions / conclusions / ordinals in the choices get their Hindi by themselves, and {TRI}, {SETN}, {LN}, {FAR}, {KIN} were added to the repeated Hindi instructions. tools/solfig.py: `bshift` in path().
+
+## Next
+set02 (27 Nov 2025, 12:45) and set03 (4:30), then set05, set06, set08, set09 and set10 onwards. One chat can take three PDFs at a time, of one day or not. The source collection has 101 papers; PDFs are not kept in the repo. Before trusting a tick, check the page image wherever an option wraps to two lines: the text layer often puts the tick on the wrong option.
