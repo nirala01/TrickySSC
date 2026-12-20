@@ -215,7 +215,7 @@ class _CardScreenState extends State<CardScreen> {
       final isDone = isAttempted(widget.attempted(), exam, m);
       final state = !open ? RowState.locked : (resume ? RowState.progress : (isDone ? RowState.done : RowState.todo));
       final a = last[mockBase(exam, m)];
-      final parts = list.meta.split(' · ');
+      final parts = list.metaOf(n).split(' · '); // TSSC-TABMIN-V1
       return TestRow(
         tags: tags,
         title: title,
@@ -294,7 +294,7 @@ class _CardScreenState extends State<CardScreen> {
 /// The icon of a tab, from its name.
 IconData cardTabIcon(String name) {
   final s = name.toLowerCase();
-  if (s.contains('quant') || s.contains('math')) return Icons.calculate_outlined;
+  if (s.contains('quant') || s.contains('math') || s.contains('numerical')) return Icons.calculate_outlined;
   if (s.contains('reason')) return Icons.psychology_alt_outlined;
   if (s.contains('english') || s.contains('hindi')) return Icons.translate_rounded;
   if (s.contains('gk') || s.contains('general') || s.contains('aware') || s.contains('affairs')) return Icons.public_rounded;

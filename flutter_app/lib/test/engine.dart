@@ -152,6 +152,9 @@ class Rules {
         paper = mockId.contains('_paper2_') || mockId.contains('_paper3_'),
         def = ex?.paperOfId(mockId);
 
+  /// TSSC-TABMIN-V1: minutes of this test on one clock: its tab's own number in a card list, else the paper's.
+  int get defMin => def == null ? 0 : def!.minOf(int.tryParse(RegExp(r'_mock(\d+)').firstMatch(mockId)?.group(1) ?? '') ?? 0);
+
   static String _n(double v) => v == v.roundToDouble() ? '${v.round()}' : ((v * 3 - 1).abs() < 1e-9 ? '1/3' : v.toStringAsFixed(2));
 
   double get pos => def?.pos ?? (tier2 ? 3 : (ex?.pos ?? 2));
@@ -200,7 +203,7 @@ class Rules {
         return '${d.parts.length} separately timed parts, in order: ${[for (final p in d.parts) '${p.name} ${p.min > 0 ? p.min : d.min} min'].join(', ')}. You cannot go back to a finished part.';
       }
       if (d.timing == 'sections') return '$units sections of ${d.min} minutes each. When a section ends it is submitted and the next one opens.';
-      return 'One paper on a single ${d.min}-minute clock. Move freely between the parts.';
+      return 'One paper on a single $defMin-minute clock. Move freely between the parts.';
     }
     if (paper) return 'One paper on a single 2-hour clock. Move freely between the parts.';
     if (aic && !aicParts) return 'New SSC CHSL 2026 timing. Four separately timed parts of 15 minutes each, in order: English, Reasoning, Maths, General Awareness. You cannot go back to a finished part.';
@@ -683,7 +686,7 @@ Future<Paper> loadPaper(String mockId, String lang, {String? partD, String title
         units.add(Unit(s.label, s.from, s.to, def.min * 60));
       }
     } else {
-      units.add(Unit('${def.name} paper', 0, qs.length - 1, def.min * 60));
+      units.add(Unit('${def.name} paper', 0, qs.length - 1, rules.defMin * 60)); // TSSC-TABMIN-V1: a tab's own minutes
     }
   } else if (rules.aicParts) {
     // CGL Tier 2 All India Challenge: every part on its own clock, in paper order, no going back

@@ -2000,7 +2000,7 @@ function _tsscPN(a){
   const e = String((a&&a.exam)||'');
   if (/^rrb-(ntpc|ntpc-ug|sm|group-d)$/.test(e)) return {pos:1, neg:1/3};
   if (e==='up-police-si') return {pos:2.5, neg:0};   /* TSSC-UPSI-PYQ-V1 */
-  if (e==='up-police-constable') return {pos:2, neg:(parseInt(a.year,10)>=2026)?0:0.5};   /* the June 2026 exam had no negative marking */
+  if (e==='up-police-constable') return {pos:2, neg:0};   /* TSSC-UPP-SEC-V1: no negative marking on any UP Police Constable test, mock or paper (decided 18 Dec 2026) */
   if (isPaper23(a)) return {pos:2, neg:0.5};   /* SSC CGL Tier II Paper II (Statistics) and Paper III (Finance): 100 Qs, 200 marks */
   if (e==='ssc-mts') return {pos:3, neg:1};
   if (e==='ssc-gd') return {pos:2, neg:0.25};
@@ -2108,6 +2108,7 @@ function listUrl(a){
   if(a.type==='chapterwise') return /^ca\./.test(String(a.chapterId||a.chapter||'')) ? 'current-affairs-topic-wise.html' : 'ssc-cgl-chapterwise.html';
   const MOCK={'ssc-cgl':'ssc-cgl-mock-test.html','ssc-chsl':'ssc-chsl-mock-test.html','ssc-gd':'ssc-gd-mock-test.html','ssc-mts':'ssc-mts-mock-test.html','rrb-ntpc':'rrb-ntpc-mock-test.html','rrb-ntpc-ug':'rrb-ntpc-ug-mock-test.html','rrb-sm':'rrb-station-master-mock-test.html','up-police-constable':'up-police-constable-mock-test.html','up-police-si':'up-police-si-mock-test.html','rrb-group-d':'rrb-group-d-mock-test.html'};
   const PYQ={'ssc-cgl':'ssc-cgl-pyq.html','ssc-chsl':'ssc-chsl-pyq.html','ssc-gd':'ssc-gd-pyq.html','ssc-mts':'ssc-mts.html','rrb-ntpc':'rrb-ntpc-pyq.html','rrb-ntpc-ug':'rrb-ntpc-ug-pyq.html','rrb-sm':'rrb-station-master-pyq.html','up-police-constable':'up-police-constable-pyq.html','up-police-si':'up-police-si-pyq.html','rrb-group-d':'rrb-group-d-pyq.html'};
+  { const _us=id.match(/^up-police-constable_sec_mock(\d+)/i); if(_us) return 'up-police-constable-'+(['gk','hindi','numerical-ability','reasoning'][Math.floor((parseInt(_us[1],10)-1)/50)]||'gk')+'-mock-test.html'; }   /* TSSC-UPP-SEC-V1 */
   if(isMock(a)){ if(isTier2(a)&&(ex==='ssc-cgl'||ex==='ssc-chsl')) return ex+'-tier-2-mock-test.html'; return MOCK[ex]||''; }
   if(a.type&&a.type!=='pyq'&&a.type!=='PYQ') return '';            /* current affairs, revision and other kinds: Dashboard */
   if(isTier2(a)&&ex==='ssc-cgl') return 'ssc-cgl-tier-2-pyq.html';

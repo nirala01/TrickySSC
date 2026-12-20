@@ -2044,7 +2044,7 @@ function _tsscPN(a){
   const e = String((a&&a.exam)||'');
   if (/^rrb-(ntpc|ntpc-ug|sm|group-d)$/.test(e)) return {pos:1, neg:1/3};
   if (e==='up-police-si') return {pos:2.5, neg:0};   /* TSSC-UPSI-PYQ-V1 */
-  if (e==='up-police-constable') return {pos:2, neg:(parseInt(a.year,10)>=2026)?0:0.5};   /* the June 2026 exam had no negative marking */
+  if (e==='up-police-constable') return {pos:2, neg:0};   /* TSSC-UPP-SEC-V1: no negative marking on any UP Police Constable test, mock or paper (decided 18 Dec 2026) */
   if (isPaper23(a)) return {pos:2, neg:0.5};   /* SSC CGL Tier II Paper II (Statistics) and Paper III (Finance): 100 Qs, 200 marks */
   if (e==='ssc-mts') return {pos:3, neg:1};
   if (e==='ssc-gd') return {pos:2, neg:0.25};

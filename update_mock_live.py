@@ -73,11 +73,16 @@ SERIES = {
     ("rrb-group-d", "tier1"): ["rrb-group-d-mock-test.html"],
     ("rrb-group-d", "sec"):   ["rrb-group-d-maths-mock-test.html", "rrb-group-d-reasoning-mock-test.html",
                                "rrb-group-d-general-science-mock-test.html", "rrb-group-d-gk-mock-test.html"],
+    # TSSC-UPP-SEC-V1: UP Police Constable sectional mocks, 50 a subject, same one-running-number rule (cards data-mock="up-police-constable_sec_mockN")
+    ("up-police-constable", "sec"): ["up-police-constable-gk-mock-test.html", "up-police-constable-hindi-mock-test.html",
+                                     "up-police-constable-numerical-ability-mock-test.html", "up-police-constable-reasoning-mock-test.html"],
 }
 # TSSC-RRBGD-V1: a "sec" page lists only these stored numbers; test 1 of each block of SEC_BLOCK is the free one
 SEC_PAGE_RANGE = {"rrb-group-d-maths-mock-test.html": (1, 25), "rrb-group-d-reasoning-mock-test.html": (26, 50),
-                  "rrb-group-d-general-science-mock-test.html": (51, 75), "rrb-group-d-gk-mock-test.html": (76, 100)}
-SEC_BLOCK = 25
+                  "rrb-group-d-general-science-mock-test.html": (51, 75), "rrb-group-d-gk-mock-test.html": (76, 100),
+                  "up-police-constable-gk-mock-test.html": (1, 50), "up-police-constable-hindi-mock-test.html": (51, 100),
+                  "up-police-constable-numerical-ability-mock-test.html": (101, 150), "up-police-constable-reasoning-mock-test.html": (151, 200)}
+SEC_BLOCK = {"rrb-group-d": 25, "up-police-constable": 50}   # tests in each subject's block
 # pages that show the "N Live" status bar for an exam's tiers
 BAR_PAGES = {
     "ssc-cgl":  ["ssc-cgl-mock-test.html", "ssc-cgl-tier-2-mock-test.html",
@@ -189,7 +194,7 @@ def flip_cards(s, exam, tier, nums):
         body = LOCK.sub("", m.group("body"))
         if not BADGE.search(body):
             free_upto = 1 if tier.startswith("paper") else FREE_UPTO.get(exam, 0)   # TSSC-T2PAPER-V1: Mock 1 free
-            is_free = ((n - 1) % SEC_BLOCK == 0) if tier == "sec" else (n <= free_upto)   # TSSC-RRBGD-V1: test 1 of each subject
+            is_free = ((n - 1) % SEC_BLOCK.get(exam, 25) == 0) if tier == "sec" else (n <= free_upto)   # TSSC-RRBGD-V1: test 1 of each subject
             body += FREE_TAG if is_free else PAID_TAG
         flipped.append(n)
         return '<div class="mock-card live resolved"%s>%s\n</div>' % (attrs, body)

@@ -851,6 +851,7 @@ function markingOf(group){
   if(ex==='ssc-mts') return {pos:3, neg:q=>q>40?1:0, line:'+3 for a correct answer, −1 for a wrong answer in Session II questions only'};
   if(ex==='ssc-gd') return {pos:2, neg:()=>0.25, line:'+2 for a correct answer, −0.25 for a wrong answer'};
   if(ex==='up-police-si') return {pos:2.5, neg:()=>0, line:'+2.5 for a correct answer, no negative marking'};   /* TSSC-UPSI-PYQ-V1 */
+  if(ex==='up-police-constable') return {pos:2, neg:()=>0, line:'+2 for a correct answer, no negative marking'};   /* TSSC-UPP-SEC-V1 */
   if(/^rrb/.test(ex)) return {pos:1, neg:()=>1/3, line:'+1 for a correct answer, −1/3 for a wrong answer'};
   return {pos:2, neg:()=>0.5, line:'+2 for a correct answer, −0.5 for a wrong answer'};
 }

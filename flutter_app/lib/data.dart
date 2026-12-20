@@ -308,15 +308,31 @@ class PaperDef {
   /// read = a folder on trickyssc.com with the notes of the items ("Read here"): <read>/index.json =
   /// {"items": [{"n": 1, "title": "Percentage shortcuts", "sub": "..."}]} and <read>/<n>.json = {"parts": [{"title", "html"}]}.
   final List<(String, int, int)> tabs;
+  /// TSSC-TABMIN-V1 (app builds from 20 Dec 2026): a tab may carry its own question count and minutes, by tab order:
+  /// {"name": "GK", "from": 1, "to": 50, "qs": 38, "min": 30}. Left out = the list's own qs / min.
+  final List<(int, int)> tabQsMin;
   final String read;
   const PaperDef(this.tag, this.name, this.sub, this.timing, this.qs, this.min, this.free, this.pos, this.neg, this.parts,
-      {this.soon = '', this.levels = const [], this.card = false, this.item = 'Mock', this.tabs = const [], this.read = ''});
+      {this.soon = '', this.levels = const [], this.card = false, this.item = 'Mock', this.tabs = const [], this.tabQsMin = const [], this.read = ''});
   (String, int, int)? tabOf(int n) {
     for (final t in tabs) {
       if (n >= t.$2 && n <= t.$3) return t;
     }
     return null;
   }
+  /// Minutes / questions of stored test [n]: its tab's own number, else the list's.
+  int minOf(int n) => _own(n)?.$2 ?? min;
+  int qsOf(int n) => _own(n)?.$1 ?? qs;
+  (int, int)? _own(int n) {
+    for (var i = 0; i < tabs.length && i < tabQsMin.length; i++) {
+      if (n >= tabs[i].$2 && n <= tabs[i].$3) return (tabQsMin[i].$1 > 0 ? tabQsMin[i].$1 : qs, tabQsMin[i].$2 > 0 ? tabQsMin[i].$2 : min);
+    }
+    return null;
+  }
+
+  /// "38 Qs · 30 min" of stored test [n].
+  String metaOf(int n) => _own(n) == null ? meta : [if (qsOf(n) > 0) '${qsOf(n)} Qs', if (minOf(n) > 0) '${minOf(n)} min'].join(' · ');
+
   /// First stored number of the tab a test is in (1 without tabs).
   int tabStart(int n) => tabOf(n)?.$2 ?? 1;
   /// "Quant " in a test name when the list has tabs.
@@ -350,6 +366,9 @@ class PaperDef {
         card: card,
         tabs: card && j['tabs'] is List
             ? [for (final x in j['tabs'] as List) if (x is Map && '${x['name'] ?? ''}'.trim().isNotEmpty && x['from'] is num) ('${x['name']}'.trim(), (x['from'] as num).toInt(), x['to'] is num ? (x['to'] as num).toInt() : 1 << 30)]
+            : const [],
+        tabQsMin: card && j['tabs'] is List
+            ? [for (final x in j['tabs'] as List) if (x is Map && '${x['name'] ?? ''}'.trim().isNotEmpty && x['from'] is num) (x['qs'] is num ? (x['qs'] as num).toInt() : 0, x['min'] is num ? (x['min'] as num).toInt() : 0)]
             : const [],
         read: card && RegExp(r'^[a-z0-9][a-z0-9/_-]*$').hasMatch('${j['read'] ?? ''}') ? '${j['read']}' : '',
         item: '${j['item'] ?? ''}'.trim().isEmpty ? (card ? 'Set' : 'Mock') : '${j['item']}'.trim(),

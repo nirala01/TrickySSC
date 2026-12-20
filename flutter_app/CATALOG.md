@@ -95,7 +95,7 @@ A new card on a course's Home screen, with no app update. Inside the course entr
 
 | key | meaning |
 |---|---|
-| `tabs` | the list in parts, like the website page: `[{"name": "Quant", "from": 1, "to": 100}, {"name": "Reasoning", "from": 101, "to": 200}]`. `from` / `to` are stored test numbers; every tab shows its own Set 01, 02 ... and its own free ones |
+| `tabs` | the list in parts, like the website page: `[{"name": "Quant", "from": 1, "to": 100}, {"name": "Reasoning", "from": 101, "to": 200}]`. `from` / `to` are stored test numbers; every tab shows its own Set 01, 02 ... and its own free ones. A tab may add its own `"qs"` and `"min"` (app builds from 20 Dec 2026, TSSC-TABMIN-V1): `{"name": "GK", "from": 1, "to": 50, "qs": 38, "min": 30}`; an older app uses the list's `min` for every tab |
 | `read` | a folder on trickyssc.com with notes, e.g. `"read": "app-cards/toptricks"`. Each item then has **Read here** beside **Attempt test** |
 
 Notes files (plain files in the repo, no app update):
