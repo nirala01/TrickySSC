@@ -398,6 +398,8 @@ function buildMockId(m, lang) {
 }
 
 function defaultTitle(m) {
+  const n = parseInt(m.mockNum);   /* TSSC-SM-TOPPER-V1: stored Mock 101-125 = Topper Level Mock 1-25 */
+  if (n >= 101) return `RRB Station Master — Topper Level Mock ${n - 100}`;
   return `RRB Station Master — Mock Test ${m.mockNum}`;   /* TSSC-SM-MOCK-V1 */
 }
 

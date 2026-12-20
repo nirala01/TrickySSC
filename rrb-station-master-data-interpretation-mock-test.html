@@ -4804,7 +4804,7 @@ function paintUpsell(up, lead, cat, upgraded) {
     const reg = (window.TSSC_PRICING && window.TSSC_PRICING.bestFor) ? window.TSSC_PRICING.bestFor(cat, CFG.module) : null;
     box.innerHTML =
       '<span class="mbp-up-h">\u2705 You already hold a TrickySSC mock series</span>' +
-      'So you get all <b>100 RRB Station Master mocks</b> for just <b>\u20b9' + lead.price + '</b>' +
+      'So you get all <b>125 RRB Station Master mocks</b> for just <b>\u20b9' + lead.price + '</b>' +
       (reg && reg.price > lead.price ? ' instead of <s>\u20b9' + reg.price + '</s>' : '') + ', for a full year.' +
       '<button type="button" class="mbp-up-go" id="mbpUpGo">Pay \u20b9' + lead.price + ' for RRB Station Master &rarr;</button>' +
       '<span class="mbp-up-f">Special price for TrickySSC students.</span>';
@@ -4825,7 +4825,7 @@ function paintUpsell(up, lead, cat, upgraded) {
   const apart = other ? lead.price + other.price : 0;
   box.innerHTML =
     '<span class="mbp-up-h">🚆 Applying for RRB NTPC Graduate too?</span>' +
-    '<b>₹' + up.price + '</b> gets you all <b>100 RRB Station Master mocks</b> <b>and</b> the ' +
+    '<b>₹' + up.price + '</b> gets you all <b>125 RRB Station Master mocks</b> <b>and</b> the ' +
     '<b>' + up.label + '</b> for a year, in one payment' +
     (apart > up.price ? ', instead of <s>₹' + apart + '</s> for the two separately.' : '.') +
     '<button type="button" class="mbp-up-go" id="mbpUpGo">Choose the ₹' + up.price +
@@ -5331,7 +5331,7 @@ function tsscPaintLockOverlays() {
     o.className = 'mc-lockover';
     o.innerHTML = '<div class="lo-ico">\u{1F512}</div>'
                 + '<div class="lo-txt">Unlock with RRB Station Master pass</div>'
-                + '<div class="lo-sub">Tap to get all 100 Station Master mocks</div>'
+                + '<div class="lo-sub">Tap to get all 125 Station Master mocks</div>'
                 + '<div class="lo-soon">&#128197; Available by 10 Dec</div>';   /* TSSC-GD-SOON-V1 */
     card.appendChild(o);
   });
@@ -5340,7 +5340,7 @@ function tsscPaintLockOverlays() {
     const card = o.closest('.mock-card'), t = o.querySelector('.lo-txt'), sub = o.querySelector('.lo-sub'), soon = o.querySelector('.lo-soon');
     const pre = !SM_PASS_LIVE;
     if (t) t.textContent = pre ? tsscSmWhen(card).short : 'Unlock with RRB Station Master pass';
-    if (sub) sub.textContent = pre ? 'RRB Station Master pass opens then' : 'Tap to get all 100 Station Master mocks';
+    if (sub) sub.textContent = pre ? 'RRB Station Master pass opens then' : 'Tap to get all 125 Station Master mocks';
     if (soon) { soon.style.display = pre ? 'none' : ''; soon.innerHTML = '&#128197; Available by 10 Dec'; }
   });
   document.querySelectorAll('.mock-card.tssc-owned .mc-lockover')
