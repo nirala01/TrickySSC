@@ -20,8 +20,8 @@ def dim(ax, x0, y0, x1, y1, t, off=(0, 0), size=11):
     ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle='<->', mutation_scale=12, lw=1, color=BLUE))
     note(ax, (x0 + x1) / 2 + off[0], (y0 + y1) / 2 + off[1], t, size, BLUE)
 
-def pie(out, parts, title=None):
-    cols = ['#8EA9DB', '#F4B183', '#BFBFBF', '#FFD966', '#9DC3E6', '#A9D18E', '#C9A0DC', '#F8CBAD']
+def pie(out, parts, title=None, cols=None):
+    cols = cols or ['#8EA9DB', '#F4B183', '#BFBFBF', '#FFD966', '#9DC3E6', '#A9D18E', '#C9A0DC', '#F8CBAD']
     fig, ax = plt.subplots(figsize=(6.4, 3.6))
     w, _ = ax.pie([v for _, v in parts], colors=cols[:len(parts)], startangle=90, counterclock=False,
                   wedgeprops={'edgecolor': 'white', 'linewidth': 1})
