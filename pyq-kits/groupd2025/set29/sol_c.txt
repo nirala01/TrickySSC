@@ -1,0 +1,283 @@
+[Q51]
+S What to look for ¦ क्या खोजना है
+An even digit with an odd digit on both sides ¦ ऐसा सम अंक जिसके दोनों ओर विषम अंक हो
+S Find the matches ¦ मेल खोजें
+9 2 7, 7 6 5 and 3 2 5 ¦ 9 2 7, 7 6 5 और 3 2 5
+S Count ¦ गिनती
+Three ¦ तीन
+T Skip every place where two even digits stand together (8 2, 8 6 4 2 8). ¦ जहाँ दो सम अंक साथ हैं (8 2, 8 6 4 2 8) वे स्थान छोड़ दें।
+
+[Q52]
+S What to look for ¦ क्या खोजना है
+An odd digit with an even digit on both sides ¦ ऐसा विषम अंक जिसके दोनों ओर सम अंक हो
+S Find the matches ¦ मेल खोजें
+Only 2 3 8 fits ¦ केवल 2 3 8 ठीक है
+S Count ¦ गिनती
+One ¦ एक
+T The odd digit must stand alone: 3 7 1, 9 7 1 3, 5 3 and 1 9 are groups, so they fail. ¦ विषम अंक अकेला होना चाहिए: 3 7 1, 9 7 1 3, 5 3 और 1 9 समूह हैं, अतः नहीं चलेंगे।
+
+[Q53]
+S Arrange in ascending order ¦ आरोही क्रम में लगाएँ
+1 2 3 4 6 7 9
+S Pick the two digits ¦ दोनों अंक चुनें
+Second from the left is 2; second from the right is 7 ¦ बाएँ से दूसरा 2; दाएँ से दूसरा 7
+S Add ¦ जोड़ें
+2 + 7 = 9
+T Second smallest + second largest = 2 + 7. ¦ दूसरा सबसे छोटा + दूसरा सबसे बड़ा = 2 + 7।
+
+[Q54]
+S Change each digit ¦ प्रत्येक अंक बदलें
+5 → 4, 8 → 9, 9 → 8, 1 → 0, 6 → 7, 3 → 2, 2 → 3
+S New number ¦ नई संख्या
+4980723
+S Difference ¦ अंतर
+Largest 9, smallest 0: 9 − 0 = 9 ¦ सबसे बड़ा 9, सबसे छोटा 0: 9 − 0 = 9
+T 8 becomes 9 and 1 becomes 0, the two extremes. ¦ 8 से 9 और 1 से 0, दोनों चरम अंक।
+
+[Q55]
+S Fix W, E, P and B ¦ W, E, P और B रखें
+Going to the left: W _ _ E B _ P ¦ बाईं ओर चलने पर: W _ _ E B _ P
+S Place the one three seats before B ¦ B से तीन स्थान पहले वाला व्यक्ति
+From the left of T, two people and then B: W T _ E B _ P ¦ T के बाएँ से दो लोग, फिर B: W T _ E B _ P
+S Fill the last two seats ¦ अंतिम दो स्थान भरें
+D sits next to E, because S cannot: W T D E B S P ¦ E के पास D बैठता है, क्योंकि S नहीं बैठ सकता: W T D E B S P
+S From the right of D to W ¦ D के दाएँ से W तक
+Right is backwards in the list: T, then W; one person ¦ दायाँ सूची में पीछे की ओर है: T, फिर W; एक व्यक्ति
+T Left order W T D E B S P; between W and D there is only T. ¦ बाईं ओर का क्रम W T D E B S P; W और D के बीच केवल T है।
+
+[Q56]
+S Top two places ¦ ऊपर के दो स्थान
+Only Q is above I: Q first, I second ¦ I के ऊपर केवल Q: Q पहला, I दूसरा
+S Bottom places ¦ नीचे के स्थान
+Only S is below J: J sixth, S seventh ¦ J के नीचे केवल S: J छठा, S सातवाँ
+S Place R, K and the last box ¦ R, K और अंतिम बक्सा रखें
+R fifth, K fourth, and T third ¦ R पाँचवाँ, K चौथा, और T तीसरा
+S Count between R and Q ¦ R और Q के बीच गिनें
+Places 2, 3 and 4: three boxes ¦ स्थान 2, 3 और 4: तीन बक्से
+T From the top: Q I T K R J S. ¦ ऊपर से: Q I T K R J S।
+
+[Q57]
+S Top two floors ¦ ऊपर की दो मंज़िलें
+Given S = 5, and G is above it: G = 6 ¦ दिया है S = 5, और G उसके ऊपर है: G = 6
+S Bottom two floors ¦ नीचे की दो मंज़िलें
+Only Y is below H: Y = 1, H = 2 ¦ H के नीचे केवल Y: Y = 1, H = 2
+S Place P and A ¦ P और A रखें
+P is on the even floor left, 4; so A = 3 ¦ P बची हुई सम मंज़िल 4 पर; अतः A = 3
+S Count below A ¦ A के नीचे गिनें
+Floors 1 and 2: two people ¦ मंज़िल 1 और 2: दो लोग
+T From the top: G S P A H Y. ¦ ऊपर से: G S P A H Y।
+
+[Q58]
+S First letters ¦ पहले अक्षर
+Each moves +8: S, A, I, Q, next Y ¦ प्रत्येक +8: S, A, I, Q, अगला Y
+S Second letters ¦ दूसरे अक्षर
+H, P, X, F: +8 each, next N ¦ H, P, X, F: प्रत्येक +8, अगला N
+S Third letters ¦ तीसरे अक्षर
+R, Z, H, P: +8 each, next X ¦ R, Z, H, P: प्रत्येक +8, अगला X
+T Q + 8 = Y and P + 8 = X: only YNX starts with Y and ends with X. ¦ Q + 8 = Y और P + 8 = X: केवल YNX, Y से शुरू और X पर समाप्त होता है।
+
+[Q59]
+S First letter ¦ पहला अक्षर
+Q + 3 = T and H + 3 = K, so L + 3 = O ¦ Q + 3 = T और H + 3 = K, अतः L + 3 = O
+S Second letter ¦ दूसरा अक्षर
+P − 4 = L and G − 4 = C, so K − 4 = G ¦ P − 4 = L और G − 4 = C, अतः K − 4 = G
+S Number ¦ संख्या
+5 − 11 = −6 and 9 − 11 = −2, so 19 − 11 = 8 ¦ 5 − 11 = −6 और 9 − 11 = −2, अतः 19 − 11 = 8
+T The number alone decides it: 19 − 11 = 8. ¦ केवल संख्या से उत्तर मिल जाता है: 19 − 11 = 8।
+
+[Q60]
+S First letter ¦ पहला अक्षर
+Third word from the right is SAT; its third letter is T (20) ¦ दाएँ से तीसरा शब्द SAT है; उसका तीसरा अक्षर T (20) है
+S Second letter ¦ दूसरा अक्षर
+First word from the left is EYE; its second letter is Y, the 25th letter ¦ बाएँ से पहला शब्द EYE है; उसका दूसरा अक्षर Y, 25वाँ अक्षर है
+S Letters in between ¦ बीच के अक्षर
+25 − 20 − 1 = 4 (U, V, W, X)
+T Between = difference of positions − 1. ¦ बीच के अक्षर = स्थानों का अंतर − 1।
+
+[Q61]
+S First letter ¦ पहला अक्षर
+First word from the left is TOFU; its fourth letter is U (21) ¦ बाएँ से पहला शब्द TOFU है; उसका चौथा अक्षर U (21) है
+S Second letter ¦ दूसरा अक्षर
+First word from the right is ZERO; its first letter is Z (26) ¦ दाएँ से पहला शब्द ZERO है; उसका पहला अक्षर Z (26) है
+S Letters in between ¦ बीच के अक्षर
+26 − 21 − 1 = 4 (V, W, X, Y)
+T Between = difference of positions − 1. ¦ बीच के अक्षर = स्थानों का अंतर − 1।
+
+[Q62]
+S Vowels move +1 ¦ स्वर +1
+A → B, I → J (twice), E → F ¦ A → B, I → J (दो बार), E → F
+S Consonants move −2 ¦ व्यंजन −2
+M → K, G → E, N → L, F → D, R → P, S → Q
+S New group ¦ नया समूह
+K B E L J D J F P Q
+S Count ¦ गिनती
+J comes twice ¦ J दो बार आता है
+T The word has two I's, and both become J. ¦ शब्द में दो I हैं, और दोनों J बनते हैं।
+
+[Q63]
+S Find the differences ¦ अंतर ज्ञात करें
+14, 22, 30, 38
+S Pattern ¦ पैटर्न
+Each difference is 8 more than the one before, so the next is 46 ¦ प्रत्येक अंतर पिछले से 8 अधिक है, अतः अगला 46
+S Next term ¦ अगला पद
+111 + 46 = 157
+T Second differences are all 8. ¦ द्वितीय अंतर सभी 8 हैं।
+
+[Q64]
+S Test the first pair ¦ पहले युग्म की जाँच
+57 × 3 = 171, 171 + 2 = 173
+S Test the second pair ¦ दूसरे युग्म की जाँच
+65 × 3 = 195, 195 + 2 = 197
+S Apply to 49 ¦ 49 पर लागू करें
+49 × 3 + 2 = 149
+T A gap of 8 gives a gap of 24, so × 3; 49 is 8 less than 57, so 173 − 24 = 149. ¦ 8 के अंतर पर 24 का अंतर, अतः × 3; 49, 57 से 8 कम है, अतः 173 − 24 = 149।
+
+[Q65]
+S Test the first pair ¦ पहले युग्म की जाँच
+33 × 4 = 132, 132 + 4 = 136
+S Test the second pair ¦ दूसरे युग्म की जाँच
+28 × 4 = 112, 112 + 4 = 116
+S Apply to 18 ¦ 18 पर लागू करें
+18 × 4 + 4 = 76
+T Same as (n + 1) × 4: 19 × 4 = 76. ¦ यह (n + 1) × 4 के समान है: 19 × 4 = 76।
+
+[Q66]
+S First to second word ¦ पहले से दूसरा शब्द
+The 2nd and 4th letters change places: BUNK → BKNU, POUR → PRUO ¦ दूसरा और चौथा अक्षर स्थान बदलते हैं: BUNK → BKNU, POUR → PRUO
+S Second to third word ¦ दूसरे से तीसरा शब्द
+The first letter goes to the end: BKNU → KNUB, PRUO → RUOP ¦ पहला अक्षर अंत में जाता है: BKNU → KNUB, PRUO → RUOP
+S Test DEAR ¦ DEAR की जाँच
+DEAR → DRAE → RAED ¦ DEAR → DRAE → RAED
+T The third word must end with the first letter of the first word: RAED ends in D. ¦ तीसरा शब्द पहले शब्द के पहले अक्षर पर समाप्त होना चाहिए: RAED, D पर समाप्त होता है।
+
+[Q67]
+S Join each choice with the question ¦ प्रत्येक विकल्प को प्रश्न से जोड़ें
+The step from GOT to # must equal the step from % to SFM. ¦ GOT से # का कदम और % से SFM का कदम समान होना चाहिए।
+S Test JRW ¦ JRW की जाँच
+G + 3 = J, O + 3 = R, T + 3 = W
+S Test PCJ ¦ PCJ की जाँच
+P + 3 = S, C + 3 = F, J + 3 = M
+S Result ¦ परिणाम
+# = JRW, % = PCJ ¦ # = JRW, % = PCJ
+T SFM − 3 = PCJ, and only one choice has both JRW and PCJ. ¦ SFM − 3 = PCJ, और केवल एक विकल्प में JRW और PCJ दोनों हैं।
+
+[Q68]
+S Test ZDC and WAZ ¦ ZDC और WAZ की जाँच
+Z + 4 = D, D − 1 = C; W + 4 = A, A − 1 = Z
+S Test XBA ¦ XBA की जाँच
+X + 4 = B, B − 1 = A
+S Test EJH ¦ EJH की जाँच
+E + 5 = J, J − 2 = H: the steps are different ¦ E + 5 = J, J − 2 = H: कदम अलग हैं
+T In three clusters the last letter comes just before the middle one; in EJH there is a gap. ¦ तीन समूहों में अंतिम अक्षर मध्य अक्षर से ठीक पहले है; EJH में अंतर है।
+
+[Q69]
+S Test QS - VX and MO - RT ¦ QS - VX और MO - RT की जाँच
+Q + 5 = V, S + 5 = X; M + 5 = R, O + 5 = T
+S Test EG - JL ¦ EG - JL की जाँच
+E + 5 = J, G + 5 = L
+S Test IK - NQ ¦ IK - NQ की जाँच
+I + 5 = N, but K + 5 = P, not Q ¦ I + 5 = N, पर K + 5 = P, Q नहीं
+T Each pair keeps a gap of one letter (Q_S, V_X); N_Q has a gap of two. ¦ प्रत्येक युग्म में एक अक्षर का अंतर रहता है (Q_S, V_X); N_Q में दो का अंतर है।
+
+[Q70]
+S Tripti from the left ¦ बाएँ से तृप्ति
+54 − 17 + 1 = 38th ¦ 54 − 17 + 1 = 38वीं
+S Positions ¦ स्थान
+Aruna 18th, Tripti 38th ¦ अरुणा 18वीं, तृप्ति 38वीं
+S People in between ¦ बीच के लोग
+38 − 18 − 1 = 19
+T 54 − (18 + 17) = 19. ¦ 54 − (18 + 17) = 19।
+
+[Q71]
+S Arrange the letters ¦ अक्षर व्यवस्थित करें
+A G I K N N Y
+S Pick the two letters ¦ दोनों अक्षर चुनें
+First from the left is A (1); fourth from the right is K (11) ¦ बाएँ से पहला A (1); दाएँ से चौथा K (11)
+S Letters in between ¦ बीच के अक्षर
+11 − 1 − 1 = 9
+T Seven letters: the fourth from the right is also the fourth from the left. ¦ सात अक्षर: दाएँ से चौथा, बाएँ से भी चौथा है।
+
+[Q72]
+S Ends of the row ¦ पंक्ति के छोर
+Five people between P and T: they are at seats 1 and 7 ¦ P और T के बीच पाँच लोग: वे स्थान 1 और 7 पर हैं
+S Place W ¦ W रखें
+W is just left of T, so the right end is T: P = 1, W = 6 ¦ W, T के ठीक बाएँ है, अतः दायाँ छोर T है: P = 1, W = 6
+S Place Q ¦ Q रखें
+One person between W and Q: Q = 4 ¦ W और Q के बीच एक व्यक्ति: Q = 4
+S Fill seats 2, 3 and 5 ¦ स्थान 2, 3 और 5 भरें
+They sit in the order V, S, U: seat 3 is S ¦ वे V, S, U के क्रम में बैठते हैं: स्थान 3 पर S
+T Row: P V S Q U W T. ¦ पंक्ति: P V S Q U W T।
+
+[Q73]
+S Decode ¦ कूट खोलें
+M is the brother of E, E is the son of W, W is the wife of P, P is the father of K ¦ M, E का भाई है; E, W का पुत्र है; W, P की पत्नी है; P, K का पिता है
+S Parents ¦ माता-पिता
+W and P are the parents of E, M and K ¦ W और P, E, M और K के माता-पिता हैं
+S M and K ¦ M और K
+M is a male child of the same parents, so M is the brother of K ¦ M उन्हीं माता-पिता की पुरुष संतान है, अतः M, K का भाई है
+T M, E and K are all children of P and W. ¦ M, E और K सभी P और W की संतान हैं।
+
+[Q74]
+S Decode ¦ कूट खोलें
+Cori is the mother of Ashley, Ashley is the wife of Shana, Shana is the father of Jess, Jess is the brother of Marsha ¦ Cori, Ashley की माँ है; Ashley, Shana की पत्नी है; Shana, Jess का पिता है; Jess, Marsha का भाई है
+S Parents of Marsha ¦ Marsha के माता-पिता
+Father Shana and mother Ashley ¦ पिता Shana और माँ Ashley
+S Cori and Marsha ¦ Cori और Marsha
+Cori is the mother of Ashley, so she is the mother's mother of Marsha ¦ Cori, Ashley की माँ है, अतः वह Marsha की माँ की माँ है
+T Chain from Marsha: mother Ashley → her mother Cori. ¦ Marsha से शृंखला: माँ Ashley → उसकी माँ Cori।
+
+[Q75]
+S What to look for ¦ क्या खोजना है
+A symbol with a letter just before it and a number just after it ¦ ऐसा प्रतीक जिसके ठीक पहले अक्षर और ठीक बाद संख्या हो
+S Symbols after a letter ¦ अक्षर के बाद वाले प्रतीक
+J @ and N * and H $ ¦ J @ और N * और H $
+S What follows them ¦ उनके बाद क्या है
+After @ and * comes a letter, and $ is the last one: none fits ¦ @ और * के बाद अक्षर है, और $ अंतिम है: कोई ठीक नहीं
+T The symbols #, %, & and ! come after numbers, so they are out at once. ¦ प्रतीक #, %, & और ! संख्याओं के बाद हैं, अतः तुरंत बाहर।
+
+[Q76]
+S Put the signs ¦ चिह्न रखें
+80 ÷ 10 × 3 + 12 − 7
+S Divide and multiply ¦ भाग और गुणा
+80 ÷ 10 = 8, 8 × 3 = 24
+S Add and subtract ¦ जोड़ और घटाव
+24 + 12 − 7 = 29
+T 24 + 5 = 29. ¦ 24 + 5 = 29।
+
+[Q77]
+S Statement I alone ¦ केवल कथन I
+Going to the left: Bari, _, Cona, Amu, _ ; Dinu and Ess are not fixed ¦ बाईं ओर चलने पर: बारी, _, कोना, अमू, _ ; दीनू और एस तय नहीं
+S Statement II alone ¦ केवल कथन II
+Going to the left: Ess, _, Amu, Dinu, _ ; Bari and Cona are not fixed ¦ बाईं ओर चलने पर: एस, _, अमू, दीनू, _ ; बारी और कोना तय नहीं
+S Both together ¦ दोनों मिलाकर
+Dinu is just left of Amu, so the order is Bari, Ess, Cona, Amu, Dinu ¦ दीनू, अमू के ठीक बाएँ है, अतः क्रम बारी, एस, कोना, अमू, दीनू है
+S Answer to the question ¦ प्रश्न का उत्तर
+Ess is to the immediate right of Cona, found only with both statements ¦ कोना के ठीक दाएँ एस है, जो केवल दोनों कथनों से मिलता है
+T Each statement leaves two seats open; together they close them. ¦ प्रत्येक कथन दो स्थान खुले छोड़ता है; दोनों मिलकर उन्हें भर देते हैं।
+
+[Q78]
+S Statement I alone ¦ केवल कथन I
+V > H > Y; nothing about D and N ¦ V > H > Y; D और N के बारे में कुछ नहीं
+S Statement II alone ¦ केवल कथन II
+D > N; nothing about V, H and Y ¦ D > N; V, H और Y के बारे में कुछ नहीं
+S Both together ¦ दोनों मिलाकर
+The tallest may be V or D; the two chains are not linked ¦ सबसे लंबी V या D हो सकती है; दोनों शृंखलाएँ जुड़ी नहीं हैं
+T Two separate chains with no common stick cannot give one tallest. ¦ बिना उभयनिष्ठ छड़ी की दो अलग शृंखलाओं से एक सबसे लंबी नहीं मिलती।
+
+[Q79]
+S Statement I alone ¦ केवल कथन I
+N > Y; nothing about the other three ¦ N > Y; अन्य तीन के बारे में कुछ नहीं
+S Statement II alone ¦ केवल कथन II
+D > N; nothing about the other three ¦ D > N; अन्य तीन के बारे में कुछ नहीं
+S Both together ¦ दोनों मिलाकर
+D > N > Y, but V and H are not placed, so the tallest may be D, V or H ¦ D > N > Y, पर V और H का स्थान नहीं पता, अतः सबसे लंबी D, V या H हो सकती है
+T Two sticks are never mentioned, so the top place stays open. ¦ दो छड़ियों का कहीं उल्लेख नहीं, अतः शीर्ष स्थान खुला रहता है।
+
+[Q80]
+S Common word ¦ उभयनिष्ठ शब्द
+'mistakes' is in both sentences ¦ 'mistakes' दोनों वाक्यों में है
+S Common code ¦ उभयनिष्ठ कूट
+'ht' is in both codes ¦ 'ht' दोनों कूटों में है
+S Result ¦ परिणाम
+mistakes = ht ¦ mistakes = ht
+T One common word, one common code. ¦ एक उभयनिष्ठ शब्द, एक उभयनिष्ठ कूट।

@@ -1,0 +1,299 @@
+[Q51]
+S Place B and P ¦ B और P रखें
+Only P comes after B: B = Saturday, P = Sunday ¦ B के बाद केवल P है: B = शनिवार, P = रविवार
+S Place Q and R ¦ Q और R रखें
+Three people in between: Q = Tuesday, R = Wednesday ¦ बीच में तीन लोग: Q = मंगलवार, R = बुधवार
+S Place C, D and A ¦ C, D और A रखें
+Days left are Monday, Thursday and Friday, in the order C, D, A ¦ शेष दिन सोमवार, गुरुवार और शुक्रवार हैं, क्रम C, D, A
+S Count after Q ¦ Q के बाद गिनें
+Wednesday to Sunday: 5 people ¦ बुधवार से रविवार: 5 लोग
+T Order: C Q R D A B P. ¦ क्रम: C Q R D A B P।
+
+[Q52]
+S Place R and V ¦ R और V रखें
+R = Thursday; two people in between, so V = Monday or Sunday ¦ R = गुरुवार; बीच में दो लोग, अतः V = सोमवार या रविवार
+S Place U ¦ U रखें
+V on Monday gives U on Friday; V on Sunday gives U on Wednesday ¦ V सोमवार को हो तो U शुक्रवार को; V रविवार को हो तो U बुधवार को
+S Reject V on Sunday ¦ V रविवार को अस्वीकार
+Q and P would get Monday and Tuesday, but Q cannot be on Monday ¦ Q और P को सोमवार और मंगलवार मिलते, पर Q सोमवार को नहीं हो सकता
+S Final order ¦ अंतिम क्रम
+V Q P R U T S; between V and P there is only Q ¦ V Q P R U T S; V और P के बीच केवल Q है
+T Order: V Q P R U T S. ¦ क्रम: V Q P R U T S।
+
+[Q53]
+S Father of Y ¦ Y का पिता
+X is the father of Y ¦ X, Y का पिता है
+S Brother of X ¦ X का भाई
+W is the brother of X, so W is the father's brother of Y ¦ W, X का भाई है, अतः W, Y के पिता का भाई है
+S Wife of W ¦ W की पत्नी
+V is the wife of W, so V is the wife of the father's brother of Y ¦ V, W की पत्नी है, अतः V, Y के पिता के भाई की पत्नी है
+T Read from the end: Y → father X → his brother W → his wife V. ¦ अंत से पढ़ें: Y → पिता X → उसका भाई W → उसकी पत्नी V।
+
+[Q54]
+S Fix D, A and E ¦ D, A और E रखें
+Going to the left: D A E ¦ बाईं ओर चलने पर: D A E
+S Add the fourth person ¦ चौथा व्यक्ति जोड़ें
+D is just left of F, so going to the left: F D A E _ _ _ ¦ D, F के ठीक बाएँ है, अतः बाईं ओर चलने पर: F D A E _ _ _
+S Place G, C and B ¦ G, C और B रखें
+G is second to the right of F, and C is not next to F: F D A E C G B ¦ G, F के दाएँ से दूसरा है और C, F के पास नहीं है: F D A E C G B
+S Immediate right of F ¦ F के ठीक दाएँ
+It is the last name of the list: B ¦ यह सूची का अंतिम नाम है: B
+T Left order F D A E C G B; the right neighbour of the first is the last. ¦ बाईं ओर का क्रम F D A E C G B; पहले का दायाँ पड़ोसी अंतिम है।
+
+[Q55]
+S Fix J, Q and Z ¦ J, Q और Z रखें
+Going to the left: J Q _ Z _ _ _ ¦ बाईं ओर चलने पर: J Q _ Z _ _ _
+S Place R and K ¦ R और K रखें
+R is next to both Z and K: J Q _ Z R K _ ¦ R, Z और K दोनों के पास है: J Q _ Z R K _
+S Place P and I ¦ P और I रखें
+P is not next to Z: J Q I Z R K P ¦ P, Z के पास नहीं है: J Q I Z R K P
+S Third to the right of I ¦ I के दाएँ से तीसरा
+Right is backwards in the list: Q, J, then P ¦ दायाँ सूची में पीछे की ओर है: Q, J, फिर P
+T Left order J Q I Z R K P; from I go back three places. ¦ बाईं ओर का क्रम J Q I Z R K P; I से तीन स्थान पीछे जाएँ।
+
+[Q56]
+S Place P, G and the lowest floor ¦ P, G और सबसे निचली मंज़िल
+P = 6, G = 2, and the one below G is on floor 1: S = 1 ¦ P = 6, G = 2, और G से नीचे वाला मंज़िल 1 पर: S = 1
+S Place A and Y ¦ A और Y रखें
+A is on an even floor: 4; Y is on an odd floor other than 5: 3 ¦ A सम मंज़िल पर: 4; Y, 5 के अलावा विषम मंज़िल पर: 3
+S Place H ¦ H रखें
+H = 5
+S Count between H and G ¦ H और G के बीच गिनें
+Floors 3 and 4: two people ¦ मंज़िल 3 और 4: दो लोग
+T From the top: P H A Y G S. ¦ ऊपर से: P H A Y G S।
+
+[Q57]
+S First letters ¦ पहले अक्षर
+L, I, F, C: −3 each, next Z ¦ L, I, F, C: प्रत्येक −3, अगला Z
+S Second letters ¦ दूसरे अक्षर
+R, O, L, I: −3 each, next F ¦ R, O, L, I: प्रत्येक −3, अगला F
+S Third letters ¦ तीसरे अक्षर
+M, J, G, D: −3 each, next A ¦ M, J, G, D: प्रत्येक −3, अगला A
+T After C comes Z (going back 3), and the last letter is A: ZFA. ¦ C के बाद Z (3 पीछे) और अंतिम अक्षर A: ZFA।
+
+[Q58]
+S Common letters ¦ उभयनिष्ठ अक्षर
+T, I and N are in both words ¦ T, I और N दोनों शब्दों में हैं
+S Common digits ¦ उभयनिष्ठ अंक
+7, 6 and 1 are in both codes ¦ 7, 6 और 1 दोनों कूटों में हैं
+S Letter left in ANTI ¦ ANTI में बचा अक्षर
+The digit left in 7618 is 8, so A = 8 ¦ 7618 में बचा अंक 8 है, अतः A = 8
+T Cancel the common three; what is left pairs up: Y = 2, A = 8. ¦ उभयनिष्ठ तीन हटाएँ; जो बचे वे जोड़े हैं: Y = 2, A = 8।
+
+[Q59]
+S Common letters ¦ उभयनिष्ठ अक्षर
+T, A and N are in both words ¦ T, A और N दोनों शब्दों में हैं
+S Common digits ¦ उभयनिष्ठ अंक
+9, 5 and 6 are in both codes ¦ 9, 5 और 6 दोनों कूटों में हैं
+S Letter left in AUNT ¦ AUNT में बचा अक्षर
+The digit left in 6579 is 7, so U = 7 ¦ 6579 में बचा अंक 7 है, अतः U = 7
+T Cancel the common three: K = 3, U = 7. ¦ उभयनिष्ठ तीन हटाएँ: K = 3, U = 7।
+
+[Q60]
+S Change TRY and MAT ¦ TRY और MAT बदलें
+TRY → VTA, MAT → OCV ¦ TRY → VTA, MAT → OCV
+S Change CAN and JUG ¦ CAN और JUG बदलें
+CAN → ECP, JUG → LWI ¦ CAN → ECP, JUG → LWI
+S Count the vowels ¦ स्वर गिनें
+VTA has A, OCV has O, ECP has E, LWI has I: one vowel each ¦ VTA में A, OCV में O, ECP में E, LWI में I: प्रत्येक में एक स्वर
+S Result ¦ परिणाम
+No word has more than one vowel ¦ किसी शब्द में एक से अधिक स्वर नहीं
+T Only Y, M, C and G become vowels (A, O, E, I), one in each word. ¦ केवल Y, M, C और G स्वर (A, O, E, I) बनते हैं, प्रत्येक शब्द में एक।
+
+[Q61]
+S Vowels move +1 ¦ स्वर +1
+E → F (three times), O → P ¦ E → F (तीन बार), O → P
+S Consonants move −2 ¦ व्यंजन −2
+D → B, C → A, N → L, G → E, S → Q, T → R, D → B
+S New group ¦ नया समूह
+B F A P L E F Q R F B
+S Count ¦ गिनती
+B comes twice, and the letter from E comes three times ¦ B दो बार आता है, और E से बना अक्षर तीन बार आता है
+T Two D's give two B's; three E's give three of the next letter. ¦ दो D से दो B; तीन E से अगला अक्षर तीन बार।
+
+[Q62]
+S Vowels move +2 ¦ स्वर +2
+O → Q, U → W, E → G
+S Consonants move −1 ¦ व्यंजन −1
+M → L, R → Q, N → M, D → C
+S New group ¦ नया समूह
+L Q W Q M G C
+S Count ¦ गिनती
+Q comes twice ¦ Q दो बार आता है
+T O + 2 and R − 1 both give Q. ¦ O + 2 और R − 1 दोनों Q देते हैं।
+
+[Q63]
+S Change RUG and DOF ¦ RUG और DOF बदलें
+RUG → QVF, DOF → CPE ¦ RUG → QVF, DOF → CPE
+S Change AMP and DIM ¦ AMP और DIM बदलें
+AMP → BLO, DIM → CJL ¦ AMP → BLO, DIM → CJL
+S Look for vowels ¦ स्वर देखें
+CPE has E and BLO has O; QVF and CJL have none ¦ CPE में E और BLO में O है; QVF और CJL में कोई नहीं
+S Result ¦ परिणाम
+Two clusters have no vowel ¦ दो समूहों में कोई स्वर नहीं
+T A new vowel comes only from B, F, J, P, V (one step back): F in DOF and P in AMP. ¦ नया स्वर केवल B, F, J, P, V से (एक पीछे) बनता है: DOF का F और AMP का P।
+
+[Q64]
+S Find the differences ¦ अंतर ज्ञात करें
+205 − 181 = 24, 181 − 157 = 24, 157 − 133 = 24, 133 − 109 = 24
+S Pattern ¦ पैटर्न
+Each term is 24 less than the one before ¦ प्रत्येक पद पिछले से 24 कम है
+S Next term ¦ अगला पद
+109 − 24 = 85
+T Last digits go 5, 1, 7, 3, 9, 5. ¦ अंतिम अंक 5, 1, 7, 3, 9, 5 चलते हैं।
+
+[Q65]
+S Test the first pair ¦ पहले युग्म की जाँच
+35 × 8 = 280, 280 + 3 = 283
+S Test the second pair ¦ दूसरे युग्म की जाँच
+27 × 8 = 216, 216 + 3 = 219
+S Apply to 41 ¦ 41 पर लागू करें
+41 × 8 + 3 = 331
+T The gap 283 − 219 = 64 for a gap of 8 shows × 8. ¦ 8 के अंतर पर 283 − 219 = 64 का अंतर × 8 बताता है।
+
+[Q66]
+S First set ¦ पहला समुच्चय
+24 + 8 = 32, 32 + 10 = 42, 42 + 12 = 54
+S Second set ¦ दूसरा समुच्चय
+33 + 8 = 41, 41 + 10 = 51, 51 + 12 = 63
+S Test the choices ¦ विकल्पों की जाँच
+34 + 8 = 42, 42 + 10 = 52, 52 + 12 = 64
+T The last number is 30 more than the first: 34 and 64. ¦ अंतिम संख्या पहली से 30 अधिक है: 34 और 64।
+
+[Q67]
+S Change the signs ¦ चिह्न बदलें
+8 × 4 + 38 − 49 ÷ 7
+S Multiply and divide ¦ गुणा और भाग
+32 + 38 − 7
+S Add and subtract ¦ जोड़ और घटाव
+70 − 7 = 63
+T Change all four signs first, then use BODMAS. ¦ पहले चारों चिह्न बदलें, फिर BODMAS लगाएँ।
+
+[Q68]
+S Change the signs ¦ चिह्न बदलें
+77 × 11 − 225 ÷ 5 + 126
+S Multiply and divide ¦ गुणा और भाग
+847 − 45 + 126
+S Add and subtract ¦ जोड़ और घटाव
+802 + 126 = 928
+T 77 × 11 = 847 (write 7, 7 + 7, 7 with carry). ¦ 77 × 11 = 847 (7, 7 + 7, 7 हासिल के साथ)।
+
+[Q69]
+S Join each choice with the question ¦ प्रत्येक विकल्प को प्रश्न से जोड़ें
+The step from # to LMN must equal the step from STU to %. ¦ # से LMN का कदम और STU से % का कदम समान होना चाहिए।
+S Test IJK ¦ IJK की जाँच
+I + 3 = L, J + 3 = M, K + 3 = N
+S Test VWX ¦ VWX की जाँच
+Here also each letter moves 3 ahead: STU → VWX ¦ यहाँ भी प्रत्येक अक्षर 3 आगे जाता है: STU → VWX
+S Result ¦ परिणाम
+# = IJK, % = VWX ¦ # = IJK, % = VWX
+T Three letters in a row move to the next three in a row. ¦ लगातार तीन अक्षर अगले लगातार तीन अक्षरों पर जाते हैं।
+
+[Q70]
+S Join each choice with the question ¦ प्रत्येक विकल्प को प्रश्न से जोड़ें
+The step from # to LNJ must equal the step from SUQ to %. ¦ # से LNJ का कदम और SUQ से % का कदम समान होना चाहिए।
+S Test IKG ¦ IKG की जाँच
+I + 3 = L, K + 3 = N, G + 3 = J
+S Test VXT ¦ VXT की जाँच
+Here also each letter moves 3 ahead: SUQ → VXT ¦ यहाँ भी प्रत्येक अक्षर 3 आगे जाता है: SUQ → VXT
+S Result ¦ परिणाम
+# = IKG, % = VXT ¦ # = IKG, % = VXT
+T Both pairs keep the shape (middle letter biggest, last smallest) and move +3. ¦ दोनों युग्म आकार वही रखते हैं (मध्य अक्षर सबसे बड़ा, अंतिम सबसे छोटा) और +3 चलते हैं।
+
+[Q71]
+S Join each choice with the question ¦ प्रत्येक विकल्प को प्रश्न से जोड़ें
+The step from # to PLQ must equal the step from LHM to %. ¦ # से PLQ का कदम और LHM से % का कदम समान होना चाहिए।
+S Test SOT ¦ SOT की जाँच
+Each letter moves 3 back: SOT → PLQ ¦ प्रत्येक अक्षर 3 पीछे जाता है: SOT → PLQ
+S Test IEJ ¦ IEJ की जाँच
+L − 3 = I, H − 3 = E, M − 3 = J
+S Result ¦ परिणाम
+# = SOT, % = IEJ ¦ # = SOT, % = IEJ
+T LHM − 3 must end in J; only IEJ does. ¦ LHM − 3 का अंत J पर होना चाहिए; केवल IEJ ऐसा है।
+
+[Q72]
+S First letters ¦ पहले अक्षर
+H + 9 = Q, C + 9 = L, V + 9 = E (after Z go on from A) ¦ H + 9 = Q, C + 9 = L, V + 9 = E (Z के बाद A से आगे)
+S Second letters ¦ दूसरे अक्षर
+X − 1 = W, S − 1 = R, L − 1 = K
+S Test TJ-EI ¦ TJ-EI की जाँच
+J − 1 = I fits, but T + 9 = C, not E ¦ J − 1 = I ठीक है, पर T + 9 = C, E नहीं
+T Only the first letter needs a check: T + 9 is C. ¦ केवल पहले अक्षर की जाँच चाहिए: T + 9 = C।
+
+[Q73]
+S Test OL - NK ¦ OL - NK की जाँच
+O − 1 = N, L − 1 = K
+S Test FC - EB and MJ - LI ¦ FC - EB और MJ - LI की जाँच
+Both fit: F − 1 = E, C − 1 = B and M − 1 = L, J − 1 = I ¦ दोनों ठीक: F − 1 = E, C − 1 = B और M − 1 = L, J − 1 = I
+S Test TQ - SO ¦ TQ - SO की जाँच
+The first letter moves 1 back, but Q − 1 = P, not O ¦ पहला अक्षर 1 पीछे जाता है, पर Q − 1 = P, O नहीं
+T In three pairs both letters step back by 1; in TQ - SO the second steps back by 2. ¦ तीन युग्मों में दोनों अक्षर 1 पीछे जाते हैं; TQ - SO में दूसरा 2 पीछे जाता है।
+
+[Q74]
+S North and south ¦ उत्तर और दक्षिण
+6 north, 10 south, 4 north: 6 − 10 + 4 = 0 ¦ 6 उत्तर, 10 दक्षिण, 4 उत्तर: 6 − 10 + 4 = 0
+S East and west ¦ पूर्व और पश्चिम
+8 west, 12 east: 4 km east of A ¦ 8 पश्चिम, 12 पूर्व: A से 4 km पूर्व
+S Way back ¦ वापसी
+B is 4 km east of A, so she must drive 4 km towards the west ¦ B, A से 4 km पूर्व है, अतः उसे पश्चिम की ओर 4 km चलना होगा
+T Add north-south and east-west separately; go back the opposite way. ¦ उत्तर-दक्षिण और पूर्व-पश्चिम अलग-अलग जोड़ें; वापसी विपरीत दिशा में।
+
+[Q75]
+S Decode ¦ कूट खोलें
+D is the daughter of Y, Y is the father of R, R is the wife of B, B is the brother of G ¦ D, Y की पुत्री है; Y, R का पिता है; R, B की पत्नी है; B, G का भाई है
+S D and R ¦ D और R
+Both are daughters of Y, so D is the sister of R ¦ दोनों Y की पुत्रियाँ हैं, अतः D, R की बहन है
+S R and G ¦ R और G
+R is the wife of B, the brother of G ¦ R, G के भाई B की पत्नी है
+S D and G ¦ D और G
+D is the sister of the wife of G's brother ¦ D, G के भाई की पत्नी की बहन है
+T Chain from G: brother B → his wife R → her sister D. ¦ G से शृंखला: भाई B → उसकी पत्नी R → उसकी बहन D।
+
+[Q76]
+S What to look for ¦ क्या खोजना है
+A symbol with a letter just before it and a symbol just after it ¦ ऐसा प्रतीक जिसके ठीक पहले अक्षर और ठीक बाद प्रतीक हो
+S First match ¦ पहला मेल
+M % & : the symbol % ¦ M % & : प्रतीक %
+S Second match ¦ दूसरा मेल
+H # * : the symbol # ¦ H # * : प्रतीक #
+S Count ¦ गिनती
+Two (π, β, ÷, Ω and = are followed by a letter) ¦ दो (π, β, ÷, Ω और = के बाद अक्षर है)
+T Look only where two symbols stand side by side after a letter. ¦ केवल वहाँ देखें जहाँ अक्षर के बाद दो प्रतीक साथ-साथ हैं।
+
+[Q77]
+S What to look for ¦ क्या खोजना है
+A symbol with a number on both sides ¦ ऐसा प्रतीक जिसके दोनों ओर संख्या हो
+S Check after each number ¦ प्रत्येक संख्या के बाद जाँच
+5 * 1 fits; 4 $ ^ and 8 & & do not ¦ 5 * 1 ठीक है; 4 $ ^ और 8 & & नहीं
+S Count ¦ गिनती
+One ¦ एक
+T There are only five numbers; a symbol can sit between two of them only at 5 * 1. ¦ केवल पाँच संख्याएँ हैं; दो संख्याओं के बीच प्रतीक केवल 5 * 1 में है।
+
+[Q78]
+S What to look for ¦ क्या खोजना है
+A symbol with a symbol just before it and a letter just after it ¦ ऐसा प्रतीक जिसके ठीक पहले प्रतीक और ठीक बाद अक्षर हो
+S First match ¦ पहला मेल
+€ > K : the symbol > ¦ € > K : प्रतीक >
+S Second match ¦ दूसरा मेल
+@ $ U : the symbol $ ¦ @ $ U : प्रतीक $
+S Count ¦ गिनती
+Two ¦ दो
+T Symbols stand side by side only twice: € > and @ $. ¦ प्रतीक केवल दो बार साथ-साथ हैं: € > और @ $।
+
+[Q79]
+S Put the signs ¦ चिह्न रखें
+201 − 400 ÷ 5 × 2 + 31
+S Divide and multiply ¦ भाग और गुणा
+400 ÷ 5 = 80, 80 × 2 = 160
+S Add and subtract ¦ जोड़ और घटाव
+201 − 160 + 31 = 72
+T 201 + 31 = 232, and 232 − 160 = 72. ¦ 201 + 31 = 232, और 232 − 160 = 72।
+
+[Q80]
+S Draw the diagram ¦ आरेख बनाएँ
+The apple circle lies inside the fruit circle; the sweet circle cuts the fruit circle ¦ सेब का वृत्त फल के वृत्त के भीतर है; मीठे का वृत्त फल के वृत्त को काटता है
+S Conclusion I ¦ निष्कर्ष I
+The sweet fruits may lie outside the apples, so it is not certain ¦ मीठे फल सेबों के बाहर हो सकते हैं, अतः यह निश्चित नहीं
+S Conclusion II ¦ निष्कर्ष II
+Nothing says that every sweet thing is an apple, so it does not follow ¦ कहीं नहीं कहा गया कि हर मीठी वस्तु सेब है, अतः अनुसरण नहीं करता
+T All + Some gives no sure conclusion about the first and last terms. ¦ सभी + कुछ से पहले और अंतिम पद के बारे में कोई निश्चित निष्कर्ष नहीं मिलता।

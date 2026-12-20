@@ -1,0 +1,283 @@
+[Q51]
+S What to look for ¦ क्या खोजना है
+An odd number with an odd number just before it and an even number just after it ¦ ऐसी विषम संख्या जिसके ठीक पहले विषम और ठीक बाद सम संख्या हो
+S Find the matches ¦ मेल खोजें
+5 1 6, 3 5 2, 5 5 8 and 3 5 8 ¦ 5 1 6, 3 5 2, 5 5 8 और 3 5 8
+S Count ¦ गिनती
+Four ¦ चार
+T Take every run of odd numbers and look at its last member: 5 1, 5 3 5, 5 5 and 3 5 give one each. ¦ विषम संख्याओं के प्रत्येक समूह का अंतिम सदस्य देखें: 5 1, 5 3 5, 5 5 और 3 5 से एक-एक।
+
+[Q52]
+S Arrange in descending order ¦ अवरोही क्रम में लगाएँ
+9 8 6 5 4 3 2
+S Compare with 8 5 3 9 2 6 4 ¦ 8 5 3 9 2 6 4 से तुलना
+8-9, 5-8, 3-6, 9-5, 2-4, 6-3, 4-2: no place has the same digit ¦ 8-9, 5-8, 3-6, 9-5, 2-4, 6-3, 4-2: किसी स्थान पर समान अंक नहीं
+S Count ¦ गिनती
+None ¦ कोई नहीं
+T Write the two numbers one below the other and compare place by place. ¦ दोनों संख्याएँ एक के नीचे एक लिखकर स्थान-दर-स्थान तुलना करें।
+
+[Q53]
+S West to east line ¦ पश्चिम से पूर्व की रेखा
+X, Y and A lie on one line, with X in the west and A in the east ¦ X, Y और A एक रेखा पर हैं, X पश्चिम में और A पूर्व में
+S Place L ¦ L रखें
+L is to the north of X, so it is above the west end of the line ¦ L, X के उत्तर में है, अतः यह रेखा के पश्चिमी सिरे के ऊपर है
+S L from A ¦ A से L
+L is to the north and to the west of A, so north-west ¦ L, A के उत्तर और पश्चिम में है, अतः उत्तर-पश्चिम
+T L is north-west of Y, and A is still farther east, so L stays north-west. ¦ L, Y के उत्तर-पश्चिम में है और A और भी पूर्व में है, अतः L उत्तर-पश्चिम में ही रहता है।
+
+[Q54]
+S Fix D and B ¦ D और B रखें
+Going to the left: D _ B _ _ _ ¦ बाईं ओर चलने पर: D _ B _ _ _
+S Place the neighbours ¦ पड़ोसी रखें
+B is just right of F, and C is next to F: D _ B F C _ ¦ B, F के ठीक दाएँ है, और C, F के पास है: D _ B F C _
+S Place A and E ¦ A और E रखें
+A is second to the left of E: D A B F C E ¦ A, E के बाएँ से दूसरा है: D A B F C E
+S A from F ¦ F से A
+Going right (backwards) from F: B, then A; second to the right ¦ F से दाएँ (पीछे) चलने पर: B, फिर A; दाएँ से दूसरा
+T Left order D A B F C E; A is two places before F. ¦ बाईं ओर का क्रम D A B F C E; A, F से दो स्थान पहले है।
+
+[Q55]
+S Fix E and B ¦ E और B रखें
+B is the third person to the right of E; going to the left: E _ _ _ B _ _ ¦ B, E के दाएँ से तीसरा व्यक्ति है; बाईं ओर चलने पर: E _ _ _ B _ _
+S Place the two with fixed gaps ¦ निश्चित अंतर वाले दो व्यक्ति रखें
+Three seats from B, other than E: E S _ _ B _ _ ; four seats from E, other than B: E S _ W B _ _ ¦ B से तीन स्थान दूर, E के अलावा: E S _ _ B _ _ ; E से चार स्थान दूर, B के अलावा: E S _ W B _ _
+S Place the last three ¦ अंतिम तीन रखें
+D is just left of T, so they take the last two seats: E S P W B T D ¦ D, T के ठीक बाएँ है, अतः वे अंतिम दो स्थान लेते हैं: E S P W B T D
+S From the left of P to E ¦ P के बाएँ से E तक
+W, B, T, D: four people ¦ W, B, T, D: चार लोग
+T Left order E S P W B T D. ¦ बाईं ओर का क्रम E S P W B T D।
+
+[Q56]
+S Place I, D and C (from the top) ¦ I, D और C रखें (ऊपर से)
+I fifth, D second, C fourth ¦ I पाँचवाँ, D दूसरा, C चौथा
+S Place G and E ¦ G और E रखें
+They need two places together: G sixth, E seventh ¦ इन्हें साथ-साथ दो स्थान चाहिए: G छठा, E सातवाँ
+S Place B and H ¦ B और H रखें
+B first, H third ¦ B पहला, H तीसरा
+S Count between B and G ¦ B और G के बीच गिनें
+Places 2 to 5: four boxes ¦ स्थान 2 से 5: चार बक्से
+T From the top: B D H C I G E. ¦ ऊपर से: B D H C I G E।
+
+[Q57]
+S Place A, C and the lowest floor ¦ A, C और सबसे निचली मंज़िल
+A = 6, C = 2, and the one below C is on floor 1: T = 1 ¦ A = 6, C = 2, और C से नीचे वाला मंज़िल 1 पर: T = 1
+S Place the even and odd floors ¦ सम और विषम मंज़िलें
+Even floor left is 4: S = 4; odd floor other than 5 is 3: B = 3 ¦ बची सम मंज़िल 4: S = 4; 5 के अलावा विषम मंज़िल 3: B = 3
+S Place D ¦ D रखें
+D = 5
+S Count between D and C ¦ D और C के बीच गिनें
+Floors 3 and 4: two people ¦ मंज़िल 3 और 4: दो लोग
+T From the top: A D S B C T. ¦ ऊपर से: A D S B C T।
+
+[Q58]
+S Place D and B ¦ D और B रखें
+D = 1, and two people in between: B = 4 ¦ D = 1, और बीच में दो लोग: B = 4
+S Top two floors ¦ ऊपर की दो मंज़िलें
+Only A is above T: A = 6, T = 5 ¦ T के ऊपर केवल A: A = 6, T = 5
+S Floors 2 and 3 ¦ मंज़िल 2 और 3
+Even floor left is 2: S = 2, so C = 3 ¦ बची सम मंज़िल 2: S = 2, अतः C = 3
+S Count between C and A ¦ C और A के बीच गिनें
+Floors 4 and 5: two people ¦ मंज़िल 4 और 5: दो लोग
+T From the top: A T B C S D. ¦ ऊपर से: A T B C S D।
+
+[Q59]
+S First letters ¦ पहले अक्षर
+E, I, M, Q: +4 each, next U ¦ E, I, M, Q: प्रत्येक +4, अगला U
+S Second letters ¦ दूसरे अक्षर
+N, S, X, C: +5 each, next H ¦ N, S, X, C: प्रत्येक +5, अगला H
+S Third letters ¦ तीसरे अक्षर
+D, H, L, P: +4 each, next T ¦ D, H, L, P: प्रत्येक +4, अगला T
+T Q + 4 = U: only UHT starts with U. ¦ Q + 4 = U: केवल UHT, U से शुरू होता है।
+
+[Q60]
+S Common letters ¦ उभयनिष्ठ अक्षर
+The letters S, K and I are in both words ¦ अक्षर S, K और I दोनों शब्दों में हैं
+S Common digits ¦ उभयनिष्ठ अंक
+2, 3 and 8 are in both codes ¦ 2, 3 और 8 दोनों कूटों में हैं
+S Letter left in DISK ¦ DISK में बचा अक्षर
+The digit left in 9823 is 9, so D = 9 ¦ 9823 में बचा अंक 9 है, अतः D = 9
+T Cancel the common three: N = 1, D = 9. ¦ उभयनिष्ठ तीन हटाएँ: N = 1, D = 9।
+
+[Q61]
+S First letter ¦ पहला अक्षर
+Second word from the left is KID; its third letter is D (4) ¦ बाएँ से दूसरा शब्द KID है; उसका तीसरा अक्षर D (4) है
+S Second letter ¦ दूसरा अक्षर
+Second word from the right is TOM; its third letter is M (13) ¦ दाएँ से दूसरा शब्द TOM है; उसका तीसरा अक्षर M (13) है
+S Letters in between ¦ बीच के अक्षर
+13 − 4 − 1 = 8
+T Between = difference of positions − 1. ¦ बीच के अक्षर = स्थानों का अंतर − 1।
+
+[Q62]
+S First letter ¦ पहला अक्षर
+First word from the right is JUG; its second letter is U (21) ¦ दाएँ से पहला शब्द JUG है; उसका दूसरा अक्षर U (21) है
+S Second letter ¦ दूसरा अक्षर
+First word from the left is TRY; its third letter is Y (25) ¦ बाएँ से पहला शब्द TRY है; उसका तीसरा अक्षर Y (25) है
+S Letters in between ¦ बीच के अक्षर
+25 − 21 − 1 = 3 (V, W, X)
+T Between = difference of positions − 1. ¦ बीच के अक्षर = स्थानों का अंतर − 1।
+
+[Q63]
+S Third letter of the word ¦ शब्द का तीसरा अक्षर
+C O N: the third letter is N ¦ C O N: तीसरा अक्षर N है
+S Its type ¦ इसका प्रकार
+N is a consonant, so it moves one step ahead ¦ N व्यंजन है, अतः यह एक कदम आगे जाता है
+S New letter ¦ नया अक्षर
+N + 1 = O
+T Whole word: D N O W D S U; only the third letter is needed. ¦ पूरा शब्द: D N O W D S U; केवल तीसरा अक्षर चाहिए।
+
+[Q64]
+S Find the pattern ¦ पैटर्न ज्ञात करें
+1 × 2 = 2, 2 × 3 = 6, 6 × 4 = 24, 24 × 5 = 120
+S Next multiplier ¦ अगला गुणक
+6
+S Next term ¦ अगला पद
+120 × 6 = 720
+T These are the factorials: 1!, 2!, 3!, 4!, 5!, 6!. ¦ ये क्रमगुणित हैं: 1!, 2!, 3!, 4!, 5!, 6!।
+
+[Q65]
+S Test the first pair ¦ पहले युग्म की जाँच
+14 × 4 = 56, 56 − 4 = 52
+S Test the second pair ¦ दूसरे युग्म की जाँच
+18 × 4 = 72, 72 − 4 = 68
+S Apply to 13 ¦ 13 पर लागू करें
+13 × 4 − 4 = 48
+T Same as (n − 1) × 4: 12 × 4 = 48. ¦ यह (n − 1) × 4 के समान है: 12 × 4 = 48।
+
+[Q66]
+S Test the first pair ¦ पहले युग्म की जाँच
+29 × 7 = 203, 203 + 3 = 206
+S Test the second pair ¦ दूसरे युग्म की जाँच
+35 × 7 = 245, 245 + 3 = 248
+S Apply to 44 ¦ 44 पर लागू करें
+44 × 7 + 3 = 311
+T A gap of 6 gives a gap of 42, so × 7. ¦ 6 के अंतर पर 42 का अंतर, अतः × 7।
+
+[Q67]
+S First pair ¦ पहला युग्म
+V + 2 = X, Y + 2 = A, U + 2 = W
+S Second pair ¦ दूसरा युग्म
+R + 2 = T, U + 2 = W, Q + 2 = S
+S Test XAW−ZCY ¦ XAW−ZCY की जाँच
+X + 2 = Z, A + 2 = C, W + 2 = Y
+T Every letter jumps one letter: +2. ¦ प्रत्येक अक्षर एक अक्षर छोड़कर जाता है: +2।
+
+[Q68]
+S Join each choice with the question ¦ प्रत्येक विकल्प को प्रश्न से जोड़ें
+The step from # to LPY must equal the step from DWF to %. ¦ # से LPY का कदम और DWF से % का कदम समान होना चाहिए।
+S Test KQX ¦ KQX की जाँच
+K + 1 = L, Q − 1 = P, X + 1 = Y
+S Test EVG ¦ EVG की जाँच
+D + 1 = E, W − 1 = V, F + 1 = G
+S Result ¦ परिणाम
+# = KQX, % = EVG ¦ # = KQX, % = EVG
+T With MQZ the first step is −1, −1, −1 but DWF → EVG is +1, −1, +1, so only KQX fits. ¦ MQZ में पहला कदम −1, −1, −1 है पर DWF → EVG में +1, −1, +1, अतः केवल KQX ठीक है।
+
+[Q69]
+S First pair ¦ पहला युग्म
+H − 10 = X, K − 10 = A, C − 10 = S, N − 10 = D
+S Second pair ¦ दूसरा युग्म
+Here also each letter goes 10 back: TWOZ → JMEP ¦ यहाँ भी प्रत्येक अक्षर 10 पीछे जाता है: TWOZ → JMEP
+S Apply to PSKV ¦ PSKV पर लागू करें
+P − 10 = F, and the others give I, A, L: FIAL ¦ P − 10 = F, और अन्य से I, A, L मिलते हैं: FIAL
+T Going 10 back is the same as going 16 ahead. ¦ 10 पीछे जाना, 16 आगे जाने के समान है।
+
+[Q70]
+S Test RW - UZ ¦ RW - UZ की जाँच
+R + 3 = U, W + 3 = Z
+S Test OT - RW and QV - TY ¦ OT - RW और QV - TY की जाँच
+O + 3 = R, T + 3 = W; Q + 3 = T, V + 3 = Y
+S Test YN - LL ¦ YN - LL की जाँच
+Y + 3 = B, not L, so it is different ¦ Y + 3 = B, L नहीं, अतः यह भिन्न है
+T In three pairs both letters move 3 ahead. ¦ तीन युग्मों में दोनों अक्षर 3 आगे जाते हैं।
+
+[Q71]
+S Test BEG and RUW ¦ BEG और RUW की जाँच
+B + 3 = E, E + 2 = G; R + 3 = U, U + 2 = W
+S Test KNP ¦ KNP की जाँच
+K + 3 = N, N + 2 = P
+S Test HLN ¦ HLN की जाँच
+H + 4 = L, L + 2 = N: the first step is 4 ¦ H + 4 = L, L + 2 = N: पहला कदम 4 है
+T Only the first gap needs a check: H to L is 4. ¦ केवल पहला अंतर जाँचना है: H से L, 4 है।
+
+[Q72]
+S Arrange the letters ¦ अक्षर व्यवस्थित करें
+B E I L N P R S T U
+S Compare with B L U E P R I N T S ¦ B L U E P R I N T S से तुलना
+Place 1 has B in both and place 9 has T in both ¦ स्थान 1 पर दोनों में B और स्थान 9 पर दोनों में T है
+S Count ¦ गिनती
+Two ¦ दो
+T B is the smallest letter and is already first; check the others one by one. ¦ B सबसे छोटा अक्षर है और पहले से पहला है; अन्य एक-एक करके जाँचें।
+
+[Q73]
+S East and west ¦ पूर्व और पश्चिम
+18 east, 27 west, 9 east: 18 − 27 + 9 = 0 ¦ 18 पूर्व, 27 पश्चिम, 9 पूर्व: 18 − 27 + 9 = 0
+S North and south ¦ उत्तर और दक्षिण
+13 south, 23 north: 10 km north of A ¦ 13 दक्षिण, 23 उत्तर: A से 10 km उत्तर
+S Way back ¦ वापसी
+P is 10 km north of A, so he must drive 10 km to the south ¦ P, A से 10 km उत्तर है, अतः उन्हें दक्षिण की ओर 10 km चलना होगा
+T Add east-west and north-south separately; go back the opposite way. ¦ पूर्व-पश्चिम और उत्तर-दक्षिण अलग-अलग जोड़ें; वापसी विपरीत दिशा में।
+
+[Q74]
+S Decode ¦ कूट खोलें
+M is the son of E, E is the father of W, W is the brother of P, P is the wife of K ¦ M, E का पुत्र है; E, W का पिता है; W, P का भाई है; P, K की पत्नी है
+S Children of E ¦ E की संतान
+M, W and P are all children of E ¦ M, W और P सभी E की संतान हैं
+S M and P ¦ M और P
+M is a son of E, so M is the brother of P ¦ M, E का पुत्र है, अतः M, P का भाई है
+T K is only the husband of P and is not needed. ¦ K केवल P का पति है और उसकी आवश्यकता नहीं।
+
+[Q75]
+S Decode ¦ कूट खोलें
+Shreya is the brother of Fahaan, Fahaan is the mother of Palak, Palak is the wife of Bhanu, Bhanu is the father of Kavita ¦ Shreya, Fahaan का भाई है; Fahaan, Palak की माँ है; Palak, Bhanu की पत्नी है; Bhanu, Kavita का पिता है
+S Mother of Kavita ¦ Kavita की माँ
+Palak, the wife of Bhanu ¦ Palak, जो Bhanu की पत्नी है
+S Mother's mother ¦ माँ की माँ
+Fahaan is the mother of Palak ¦ Fahaan, Palak की माँ है
+S Shreya and Kavita ¦ Shreya और Kavita
+Shreya is the brother of Fahaan, so the mother's mother's brother ¦ Shreya, Fahaan का भाई है, अतः माँ की माँ का भाई
+T Chain from Kavita: mother Palak → her mother Fahaan → her brother Shreya. ¦ Kavita से शृंखला: माँ Palak → उसकी माँ Fahaan → उसका भाई Shreya।
+
+[Q76]
+S Drop the letters ¦ अक्षर हटाएँ
+@ + % @ ? < @ & % = € @ &
+S Count from the right ¦ दाएँ से गिनें
+&, @, €, =, %, &
+S Sixth from the right ¦ दाएँ से छठा
+&
+T Count the symbols from the right end of the series itself and skip the letters. ¦ शृंखला के दाएँ छोर से ही प्रतीक गिनें और अक्षर छोड़ते जाएँ।
+
+[Q77]
+S Drop the numbers ¦ संख्याएँ हटाएँ
+A & P % @ T & K R # E Ω C D
+S Count from the left ¦ बाएँ से गिनें
+A, &, P, %, @, T, &
+S Seventh from the left ¦ बाएँ से सातवाँ
+&
+T Count from the left end of the series itself and skip the numbers. ¦ शृंखला के बाएँ छोर से ही गिनें और संख्याएँ छोड़ते जाएँ।
+
+[Q78]
+S Put the signs ¦ चिह्न रखें
+30 + 20 ÷ 5
+S Divide first ¦ पहले भाग
+20 ÷ 5 = 4
+S Add ¦ जोड़ें
+30 + 4 = 34
+T Division before addition, so not 50 ÷ 5. ¦ जोड़ से पहले भाग, अतः 50 ÷ 5 नहीं।
+
+[Q79]
+S Put the signs ¦ चिह्न रखें
+124 − 48 + 56 ÷ 4 × 3
+S Divide and multiply ¦ भाग और गुणा
+56 ÷ 4 = 14, 14 × 3 = 42
+S Add and subtract ¦ जोड़ और घटाव
+124 − 48 + 42 = 118
+T 124 − 48 = 76, and 76 + 42 = 118. ¦ 124 − 48 = 76, और 76 + 42 = 118।
+
+[Q80]
+S Draw the diagram ¦ आरेख बनाएँ
+The apple circle lies inside both the mango circle and the pen circle ¦ सेब का वृत्त आम के वृत्त और कलम के वृत्त, दोनों के भीतर है
+S Conclusion I ¦ निष्कर्ष I
+The apples are mangoes and pens at the same time, so some mangoes are pens: it follows ¦ सेब एक साथ आम भी हैं और कलम भी, अतः कुछ आम कलम हैं: अनुसरण करता है
+S Conclusion II ¦ निष्कर्ष II
+There may be pens that are not apples, so it does not follow ¦ ऐसी कलमें हो सकती हैं जो सेब नहीं हैं, अतः अनुसरण नहीं करता
+T 'All A are B' never gives 'All B are A'. ¦ 'सभी A, B हैं' से 'सभी B, A हैं' कभी नहीं मिलता।
