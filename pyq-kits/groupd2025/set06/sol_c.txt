@@ -1,0 +1,281 @@
+[Q51]
+S Fix D, Y, G and X ¦ D, Y, G और X तय करें
+Count from the top: D = 1, Y = 4 (two between), G = 3 (one between), X = 6 (four between). ¦ ऊपर से गिनें: D = 1, Y = 4 (बीच में दो), G = 3 (बीच में एक), X = 6 (बीच में चार)।
+S Place E and F ¦ E और F रखें
+E is just below Y ⇒ E = 5; the place left is 2 ⇒ F = 2. ¦ E, Y के ठीक नीचे ⇒ E = 5; बचा स्थान 2 ⇒ F = 2।
+S Count ¦ गिनती
+Between F (2) and X (6) are G, Y and E - three boxes. ¦ F (2) और X (6) के बीच G, Y और E हैं - तीन बक्से।
+T Top to bottom: D, F, G, Y, E, X. ¦ ऊपर से नीचे: D, F, G, Y, E, X।
+
+[Q52]
+S Floors of S and F ¦ S और F की मंज़िलें
+Only 4 × 5 = 20 is possible up to floor 6. ¦ मंज़िल 6 तक केवल 4 × 5 = 20 संभव है।
+S Use A ¦ A का उपयोग
+Three people between S and A: from 4 it would be floor 0 or 8, so S = 5, A = 1 and F = 4. ¦ S और A के बीच तीन व्यक्ति: 4 से मंज़िल 0 या 8 आती है, अतः S = 5, A = 1 और F = 4।
+S Place D, G and H ¦ D, G और H रखें
+Floors 2, 3, 6 are left; D is just below G ⇒ D = 2, G = 3, H = 6. ¦ मंज़िल 2, 3, 6 बचीं; D, G के ठीक नीचे ⇒ D = 2, G = 3, H = 6।
+S Count ¦ गिनती
+A and D live below G - two people. ¦ G के नीचे A और D रहते हैं - दो व्यक्ति।
+T People below a floor = floor number − 1 = 3 − 1 = 2. ¦ किसी मंज़िल के नीचे के व्यक्ति = मंज़िल संख्या − 1 = 3 − 1 = 2।
+
+[Q53]
+S First letters ¦ पहले अक्षर
+B, E, H, K → +3, so N. ¦ B, E, H, K → +3, अतः N।
+S Second letters ¦ दूसरे अक्षर
+L, Q, V, A → +5, so F. ¦ L, Q, V, A → +5, अतः F।
+S Third letters ¦ तीसरे अक्षर
+Q, P, O, N → −1, so M. ¦ Q, P, O, N → −1, अतः M।
+S Answer ¦ उत्तर
+NFM ¦ NFM
+T Only one choice starts with N. ¦ केवल एक विकल्प N से शुरू होता है।
+
+[Q54]
+S Pattern ¦ पैटर्न
+consonant – consonant – vowel, counting the middle consonant. ¦ व्यंजन – व्यंजन – स्वर, बीच के व्यंजन को गिनें।
+S Look before each vowel ¦ हर स्वर से पहले देखें
+Y U (nothing before Y), Z M U fits, V G I fits; the other vowels follow a vowel. ¦ Y U (Y से पहले कुछ नहीं), Z M U सही, V G I सही; अन्य स्वर किसी स्वर के बाद हैं।
+S Count ¦ गिनती
+M and G - two consonants. ¦ M और G - दो व्यंजन।
+T Y is a consonant here; vowels are only A, E, I, O, U. ¦ यहाँ Y व्यंजन है; स्वर केवल A, E, I, O, U हैं।
+
+[Q55]
+S Pattern ¦ पैटर्न
+vowel – vowel – consonant, counting the middle vowel. ¦ स्वर – स्वर – व्यंजन, बीच के स्वर को गिनें।
+S Find vowels that stand together ¦ साथ खड़े स्वर खोजें
+Only A I E stand together. ¦ केवल A I E साथ में हैं।
+S Check I and E ¦ I और E जाँचें
+I is followed by the vowel E (fails); E has I before and P after (fits). ¦ I के बाद स्वर E है (असफल); E से पहले I और बाद में P (सही)।
+S Count ¦ गिनती
+One vowel. ¦ एक स्वर।
+T In a group of vowels only the last one can fit. ¦ स्वरों के समूह में केवल अंतिम स्वर ही सही हो सकता है।
+
+[Q56]
+S Parents of K ¦ K के माता-पिता
+N is the mother and Z, her husband, is the father of K. ¦ N माता है और उसका पति Z, K का पिता है।
+S Mother of Z ¦ Z की माता
+Q is the mother of Z. ¦ Q, Z की माता है।
+S Combine ¦ जोड़ें
+So Q is K's father's mother. ¦ अतः Q, K के पिता की माता है।
+T Father's mother = paternal grandmother (Dadi). ¦ पिता की माता = दादी।
+
+[Q57]
+S Change each digit ¦ प्रत्येक अंक बदलें
+1→2, 7→8, 4→2, 2→0, 6→4, 8→6, 3→4
+S New number ¦ नई संख्या
+2 8 2 0 4 6 4
+S Repeated digits ¦ दोहराए गए अंक
+2 and 4 appear twice - two digits. ¦ 2 और 4 दो-दो बार आते हैं - दो अंक।
+T Every new digit is even, so check only 0, 2, 4, 6, 8. ¦ हर नया अंक सम है, अतः केवल 0, 2, 4, 6, 8 जाँचें।
+
+[Q58]
+S Lowest number ¦ सबसे छोटी संख्या
+294, first digit 2. ¦ 294, पहला अंक 2।
+S Highest number ¦ सबसे बड़ी संख्या
+912, third digit 2. ¦ 912, तीसरा अंक 2।
+S Sum ¦ योग
+2 + 2 = 4
+T Compare only the first digits to find the lowest and the highest. ¦ सबसे छोटी और बड़ी संख्या के लिए केवल पहले अंकों की तुलना करें।
+
+[Q59]
+S Highest number ¦ सबसे बड़ी संख्या
+762, first digit 7. ¦ 762, पहला अंक 7।
+S Lowest number ¦ सबसे छोटी संख्या
+197, first digit 1. ¦ 197, पहला अंक 1।
+S Subtract ¦ घटाएँ
+7 − 1 = 6
+T Largest first digit − smallest first digit. ¦ सबसे बड़ा पहला अंक − सबसे छोटा पहला अंक।
+
+[Q60]
+S Differences ¦ अंतर
+8, 16, 24, 32
+S Pattern ¦ पैटर्न
+Each difference grows by 8, so the next is 40. ¦ हर अंतर 8 से बढ़ता है, अतः अगला 40।
+S Next term ¦ अगला पद
+296 + 40 = 336
+T Table of 8 in the gaps. ¦ अंतरों में 8 का पहाड़ा।
+
+[Q61]
+S Find the rule ¦ नियम खोजें
+68 ÷ 2 = 34
+S Check with the second pair ¦ दूसरे युग्म से जाँचें
+84 ÷ 2 = 42
+S Apply ¦ लागू करें
+56 ÷ 2 = 28
+T The second number is half of the first. ¦ दूसरी संख्या पहली की आधी है।
+
+[Q62]
+S Find the rule ¦ नियम खोजें
+5² + 2 = 27
+S Check with the second pair ¦ दूसरे युग्म से जाँचें
+7² + 2 = 51
+S Check the choices ¦ विकल्प जाँचें
+1² + 2 = 3 fits; 9² + 2 = 83 (not 85), 3² + 2 = 11 (not 12). ¦ 1² + 2 = 3 सही; 9² + 2 = 83 (85 नहीं), 3² + 2 = 11 (12 नहीं)।
+T 27 and 51 are 2 more than 25 and 49. ¦ 27 और 51, 25 और 49 से 2 अधिक हैं।
+
+[Q63]
+S Replace the signs ¦ चिह्न बदलें
+88 ÷ 4 − 7 × 2 + 6
+S Divide and multiply ¦ भाग और गुणा
+22 − 14 + 6
+S Answer ¦ उत्तर
+14
+T Do ÷ and × before − and +. ¦ − और + से पहले ÷ और × करें।
+
+[Q64]
+S Interchange the signs ¦ चिह्न आपस में बदलें
+15 + 2 × 48 ÷ 24 − 24
+S Multiply and divide ¦ गुणा और भाग
+2 × 48 ÷ 24 = 4
+S Answer ¦ उत्तर
+15 + 4 − 24 = −5
+T 48 ÷ 24 = 2 first, then 2 × 2 = 4. ¦ पहले 48 ÷ 24 = 2, फिर 2 × 2 = 4।
+
+[Q65]
+S First pair ¦ पहला युग्म
+R → U +3, J → H −2, P → R +2. ¦ R → U +3, J → H −2, P → R +2।
+S Second pair ¦ दूसरा युग्म
+M → P +3, L → J −2, M → O +2. ¦ M → P +3, L → J −2, M → O +2।
+S Check the choices ¦ विकल्प जाँचें
+J → M +3, V → T −2, I → K +2, so JVI : MTK fits. ¦ J → M +3, V → T −2, I → K +2, अतः JVI : MTK सही है।
+T The first letter is +3 in all choices; check the second and the third. ¦ सभी विकल्पों में पहला अक्षर +3 है; दूसरा और तीसरा जाँचें।
+
+[Q66]
+S Letters ¦ अक्षर
+D → J and J → P are +6; P → V and M → S are +6. ¦ D → J और J → P में +6; P → V और M → S में +6।
+S Numbers ¦ संख्याएँ
+14 → 16 and 11 → 13 are +2. ¦ 14 → 16 और 11 → 13 में +2।
+S Apply ¦ लागू करें
+H + 6 = N, F + 6 = L, 17 + 2 = 19 ⇒ NL 19. ¦ H + 6 = N, F + 6 = L, 17 + 2 = 19 ⇒ NL 19।
+T The number 19 is in only one choice. ¦ संख्या 19 केवल एक विकल्प में है।
+
+[Q67]
+S First pair ¦ पहला युग्म
+O → J, G → B, R → M, U → P: each letter moves −5. ¦ O → J, G → B, R → M, U → P: हर अक्षर −5।
+S Second pair ¦ दूसरा युग्म
+Z → U, E → Z, K → F, P → K: again −5. ¦ Z → U, E → Z, K → F, P → K: फिर −5।
+S Apply ¦ लागू करें
+Letters F → A, W → R, L → G, A → V ⇒ ARGV. ¦ अक्षर F → A, W → R, L → G, A → V ⇒ ARGV।
+T The first letter A alone gives the answer. ¦ केवल पहला अक्षर A ही उत्तर दे देता है।
+
+[Q68]
+S Steps in IGD and GEB ¦ IGD और GEB में चरण
+I → G −2, G → D −3; G → E −2, E → B −3. ¦ I → G −2, G → D −3; G → E −2, E → B −3।
+S Steps in OMJ ¦ OMJ में चरण
+O → M −2, M → J −3. ¦ O → M −2, M → J −3।
+S Odd cluster ¦ असंगत समूह
+QPL: Q → P −1, P → L −4, so it does not belong to the group. ¦ QPL: Q → P −1, P → L −4, अतः यह समूह से संबंधित नहीं है।
+T Q and P are neighbours; no other cluster starts with neighbours. ¦ Q और P पड़ोसी हैं; कोई अन्य समूह पड़ोसी अक्षरों से शुरू नहीं होता।
+
+[Q69]
+S Steps in EH - KN ¦ EH - KN में चरण
+E → H +3, H → K +3, K → N +3. ¦ E → H +3, H → K +3, K → N +3।
+S Other pairs ¦ अन्य युग्म
+PS - VY and GJ - MP also have +3, +3, +3. ¦ PS - VY और GJ - MP में भी +3, +3, +3।
+S Odd pair ¦ असंगत युग्म
+IL - NT: +3, +2, +6, so it is different. ¦ IL - NT: +3, +2, +6, अतः यह भिन्न है।
+T IL should be followed by OR. ¦ IL के बाद OR आना चाहिए था।
+
+[Q70]
+S Formula ¦ सूत्र
+Total = rank from top + rank from bottom − 1. ¦ कुल = ऊपर से स्थान + नीचे से स्थान − 1।
+S Put the values ¦ मान रखें
+21 + 25 − 1
+S Answer ¦ उत्तर
+45 students. ¦ 45 विद्यार्थी।
+T Subtract 1 because the same person is counted twice. ¦ 1 घटाएँ क्योंकि वही व्यक्ति दो बार गिना जाता है।
+
+[Q71]
+S Alphabetical order ¦ वर्णमाला क्रम
+C E E F I L N O R T
+S Pick the letters ¦ अक्षर चुनें
+Fifth from the left = I; third from the right = O. ¦ बाएँ से पाँचवाँ = I; दाएँ से तीसरा = O।
+S Letters between I and O ¦ I और O के बीच के अक्षर
+J, K, L, M, N - five letters. ¦ J, K, L, M, N - पाँच अक्षर।
+T O = 15, I = 9: 15 − 9 − 1 = 5. ¦ O = 15, I = 9: 15 − 9 − 1 = 5।
+
+[Q72]
+S Locate the letter ¦ अक्षर पहचानें
+C O L L A G E: the fifth letter from the right is the first L. ¦ C O L L A G E: दाएँ से पाँचवाँ अक्षर पहला L है।
+S Apply the rule ¦ नियम लगाएँ
+L is a consonant, so it becomes the previous letter, K. ¦ L व्यंजन है, अतः यह पिछले अक्षर K में बदलता है।
+S Full word check ¦ पूरे शब्द से जाँच
+COLLAGE → B P K K B F F; fifth from the right is K. ¦ COLLAGE → B P K K B F F; दाएँ से पाँचवाँ K है।
+T In 7 letters, 5th from the right = 3rd from the left. ¦ 7 अक्षरों में दाएँ से 5वाँ = बाएँ से तीसरा।
+
+[Q73]
+S Fix P, D and C ¦ P, D और C तय करें
+P = 6; three between P and D ⇒ D = 2; two between D and C ⇒ C = 5. ¦ P = 6; P और D के बीच तीन ⇒ D = 2; D और C के बीच दो ⇒ C = 5।
+S Place E and O ¦ E और O रखें
+Places 1, 3, 4 are left; E is second to the left of O ⇒ E = 1, O = 3. ¦ स्थान 1, 3, 4 बचे; E, O के बाईं ओर दूसरा ⇒ E = 1, O = 3।
+S Place Q and count ¦ Q रखें और गिनें
+Q = 4. Between E (1) and Q (4) are D and O - two people. ¦ Q = 4। E (1) और Q (4) के बीच D और O हैं - दो व्यक्ति।
+T Order: E, D, O, Q, C, P. ¦ क्रम: E, D, O, Q, C, P।
+
+[Q74]
+S Fix J, Y and H ¦ J, Y और H तय करें
+J = 3; three between J and Y ⇒ Y = 7; H is second to the right of J ⇒ H = 5. ¦ J = 3; J और Y के बीच तीन ⇒ Y = 7; H, J के दाईं ओर दूसरा ⇒ H = 5।
+S Place L ¦ L रखें
+Two between H (5) and L ⇒ L = 2 (8 does not exist). ¦ H (5) और L के बीच दो ⇒ L = 2 (8वाँ स्थान नहीं है)।
+S Place the rest ¦ शेष को रखें
+Order T, S, D in places 1, 4, 6. ¦ क्रम T, S, D स्थान 1, 4, 6 पर।
+S Count ¦ गिनती
+Only T sits to the left of L - one person. ¦ L के बाईं ओर केवल T बैठा है - एक व्यक्ति।
+T Once L = 2 is found, the answer is 2 − 1 = 1. ¦ L = 2 मिलते ही उत्तर 2 − 1 = 1।
+
+[Q75]
+S Decode S, M and H ¦ S, M और H को समझें
+Here S is the son of M and M is the father of H ⇒ S and H are children of M. ¦ यहाँ S, M का पुत्र है और M, H का पिता है ⇒ S और H, M की संतान हैं।
+S Decode H, Y and U ¦ H, Y और U को समझें
+H is the brother of Y and Y is the wife of U ⇒ Y is also a child of M. ¦ H, Y का भाई है और Y, U की पत्नी है ⇒ Y भी M की संतान है।
+S Combine ¦ जोड़ें
+Hence S is the brother of Y, that is U's wife's brother. ¦ अतः S, Y का भाई है, अर्थात U की पत्नी का भाई।
+T Wife's brother = brother-in-law (Sala). ¦ पत्नी का भाई = साला।
+
+[Q76]
+S Drop the symbols ¦ प्रतीक हटाएँ
+4 2 5 9 8 3 6 1 5 7 5 9
+S Count from the right ¦ दाएँ से गिनें
+9, 5, 7, 5, 1, 6, 3
+S Answer ¦ उत्तर
+The seventh from the right is 3. ¦ दाएँ से सातवाँ 3 है।
+T Count directly from the right, skipping the symbols. ¦ प्रतीक छोड़ते हुए सीधे दाएँ से गिनें।
+
+[Q77]
+S Statement I ¦ कथन I
+D > R > C; nothing about Z and Y. ¦ D > R > C; Z और Y के बारे में कुछ नहीं।
+S Statement II ¦ कथन II
+Z > Y; nothing about D, R and C. ¦ Z > Y; D, R और C के बारे में कुछ नहीं।
+S Both together ¦ दोनों मिलाकर
+D and Z are never compared, so the tallest can be either of them. ¦ D और Z की तुलना नहीं दी गई, अतः सबसे ऊँचा इनमें से कोई भी हो सकता है।
+S Conclusion ¦ निष्कर्ष
+Even together the statements are not sufficient. ¦ दोनों कथन मिलकर भी पर्याप्त नहीं हैं।
+T Two chains with no common pole = no full order. ¦ बिना समान खंभे की दो शृंखलाएँ = पूरा क्रम नहीं।
+
+[Q78]
+S Statement I ¦ कथन I
+D > H > N; V and Y are unknown. ¦ D > H > N; V और Y अज्ञात।
+S Statement II ¦ कथन II
+V > N > Y; D and H are unknown. ¦ V > N > Y; D और H अज्ञात।
+S Both together ¦ दोनों मिलाकर
+Both D and V are above N, but D and V are not compared. ¦ D और V दोनों N से ऊँची हैं, परंतु D और V की तुलना नहीं है।
+S Conclusion ¦ निष्कर्ष
+The tallest can be D or V, so the data is not sufficient. ¦ सबसे ऊँची D या V हो सकती है, अतः आँकड़े पर्याप्त नहीं।
+T Compare the two toppers: D and V. If not linked, not sufficient. ¦ दोनों शीर्ष छड़ियाँ D और V देखें। यदि संबंध नहीं, तो पर्याप्त नहीं।
+
+[Q79]
+S Check conclusion I ¦ निष्कर्ष I जाँचें
+"Some moons are stars" and "some moons are white" may be different moons, so whites and stars need not meet. ¦ "कुछ चंद्रमा तारे" और "कुछ चंद्रमा सफ़ेद" अलग-अलग चंद्रमा हो सकते हैं, अतः सफ़ेद और तारे का मिलना आवश्यक नहीं।
+S Check conclusion II ¦ निष्कर्ष II जाँचें
+"Some moons are white" converts to "some whites are moons", so it follows. ¦ "कुछ चंद्रमा सफ़ेद हैं" का विलोम "कुछ सफ़ेद चंद्रमा हैं" है, अतः यह अनुसरण करता है।
+S Result ¦ परिणाम
+Only the second conclusion follows. ¦ केवल दूसरा निष्कर्ष अनुसरण करता है।
+T Some + Some gives no link between the other two terms. ¦ कुछ + कुछ से शेष दो पदों में कोई संबंध नहीं मिलता।
+
+[Q80]
+S Common word ¦ समान शब्द
+'shines' is in both phrases. ¦ दोनों वाक्यांशों में 'shines' है।
+S Common code ¦ समान कूट
+'lo' is in both codes. ¦ दोनों कूटों में 'lo' है।
+S Answer ¦ उत्तर
+shines = lo ¦ shines = lo
+T Match what repeats in both lines. ¦ दोनों पंक्तियों में जो दोहराए, उसे मिलाएँ।
