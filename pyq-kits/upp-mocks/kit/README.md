@@ -45,6 +45,28 @@ Band A must average 98 / 46 / 6 and rise from its first mock to its last, so it 
 | 26–35 | 80 | 58 | 12 |
 | 36–50 | 70 | 64 | 16 |
 
+## Sectional sets (sNN)
+
+A set is built exactly like a full mock: same steps, format, checks, dedup and private store. Only these things differ:
+
+- Folder `mocks/sNN`, set number 01–50. All commands take `sNN` in place of `mNN` (`build_mock.py s01`, `checks.py s01`, `dedup.py check s01`, `dedup.py add s01`, `store.py pack s01`).
+- 150 **new** questions, grouped by subject (no template order): General Knowledge Q1–38, General Hindi Q39–75, Numerical Q76–109, Reasoning Q110–150. Never a full mock cut into sections.
+- Topic counts: blueprint section 3 with Numerical exactly 34 and Reasoning exactly 41.
+- Level = the full-mock row of the same number, shared out so that each subject is right by itself (easy / moderate / hard):
+
+| Sets | GK (38) | Hindi (37) | Numerical (34) | Reasoning (41) | Total |
+|---|---|---|---|---|---|
+| 1–8 | 27/10/1 | 26/10/1 | 24/9/1 | 28/12/1 | 105/41/4 |
+| 9–17 | 25/12/1 | 24/11/2 | 22/11/1 | 27/12/2 | 98/46/6 |
+| 18–25 | 23/13/2 | 22/13/2 | 21/11/2 | 25/14/2 | 91/51/8 |
+| 26–35 | 20/15/3 | 20/14/3 | 18/13/3 | 22/16/3 | 80/58/12 |
+| 36–50 | 18/16/4 | 17/16/4 | 16/14/4 | 19/18/4 | 70/64/16 |
+
+- Inside each subject the questions are mixed by topic and the four answers are spread evenly, because each subject is a test of its own. No question may mention another question's number: they are renumbered on upload.
+- `meta.py` needs no `TEMPLATE`; the other sets of question numbers stay.
+- Files: `up-police-constable-2026-sec-set-NN-questions-EN.csv` (and the rest). Drop all five in `batch-uploader-upp-mock.html`: it splits the set into 4 tests.
+- Ids: `up-police-constable_sec_mockN_en` / `_hi`, one running number: N = set number for GK, +50 Hindi, +100 Numerical, +150 Reasoning. Students see Test 1–50 in every subject. Times 30 / 30 / 27 / 33 minutes, +2 / 0. Test 1 of every subject is free.
+
 ## Names
 
 - Files: `up-police-constable-2026-mock-NN-questions-EN.csv` (and questions-HI, solutions-EN, solutions-HI, figures.docx)

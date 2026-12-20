@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Fails (exit 1) if a built mock breaks BLUEPRINT.md.   usage: python3 kit/checks.py mNN"""
+"""Fails (exit 1) if a built mock breaks BLUEPRINT.md.   usage: python3 kit/checks.py mNN  (full mock)  |  sNN  (sectional set)"""
 import sys; sys.dont_write_bytecode = True
 import csv, os, re, importlib.util
 from collections import Counter
-KIT = os.path.dirname(os.path.abspath(__file__)); mid = sys.argv[1]; num = int(mid[1:])
-D = os.path.abspath(f'{KIT}/../mocks/{mid}'); P = f'up-police-constable-2026-mock-{num:02d}'
+KIT = os.path.dirname(os.path.abspath(__file__)); mid = sys.argv[1]; num = int(mid[1:]); SEC = mid[0] == 's'
+D = os.path.abspath(f'{KIT}/../mocks/{mid}'); P = f'up-police-constable-2026-{"sec-set" if SEC else "mock"}-{num:02d}'
 sp = importlib.util.spec_from_file_location('meta', f'{D}/meta.py'); meta = importlib.util.module_from_spec(sp); sp.loader.exec_module(meta); M = meta.M
 err = []; bad = lambda *a: err.append(' '.join(map(str, a)))
 def rd(k): return list(csv.DictReader(open(f'{D}/out/{P}-{k}.csv', encoding='utf-8-sig')))
@@ -14,7 +14,8 @@ qe, qh, se, sh = rd('questions-EN'), rd('questions-HI'), rd('solutions-EN'), rd(
 for k, r in (('questions-EN', qe), ('questions-HI', qh), ('solutions-EN', se), ('solutions-HI', sh)):
     if [int(x['qNum']) for x in r] != list(range(1, 151)): bad(k, 'is not Q1-150')
 sec = Counter(v[0] for v in M.values())
-for s, lo, hi in (('G', 38, 38), ('H', 37, 37), ('N', 32, 35), ('R', 40, 43)):
+SETQ = {'G': (1, 38), 'H': (39, 75), 'N': (76, 109), 'R': (110, 150)}      # a sectional set: one block per subject, the uploader cuts it here
+for s, lo, hi in (('G', 38, 38), ('H', 37, 37), ('N', 34, 34), ('R', 41, 41)) if SEC else (('G', 38, 38), ('H', 37, 37), ('N', 32, 35), ('R', 40, 43)):
     if not lo <= sec[s] <= hi: bad('section', s, sec[s], f'not in {lo}-{hi}')
 
 # ---- 2. topics (BLUEPRINT section 3) ----
@@ -51,10 +52,15 @@ for name, (ids, lo, hi) in T.items():
 for nm, lo, hi in (('UP_GK', 1, 3), ('CYBER_GST', 1, 2), ('CA_SCITECH', 1, 1), ('CA_DEFENCE', 0, 1), ('VIRAM', 1, 2)):
     if not lo <= len(getattr(meta, nm)) <= hi: bad(nm, len(getattr(meta, nm)), f'not in {lo}-{hi}')
 
+if SEC:
+    for s, (a, b) in SETQ.items():
+        off = [n for n in range(a, b + 1) if M[n][0] != s]
+        if off: bad('set: not', s, 'inside its block', a, b, off)
+
 # ---- 3. section order of the template ----  C = the 19-question numerical core, X = mixed maths + reasoning
 ORDER = {'T1': 'CGHX', 'T2': 'XHGCX', 'T3': 'GXHC', 'T4': 'XHGC', 'T5': 'HXGCX', 'T6': 'HCXGX'}
 tpl = f'T{(num - 1) % 6 + 1}'
-if getattr(meta, 'TEMPLATE', tpl) != tpl: bad('template should be', tpl)
+if not SEC and getattr(meta, 'TEMPLATE', tpl) != tpl: bad('template should be', tpl)
 runs = []
 for n in range(1, 151):
     s = M[n][0]
@@ -69,20 +75,37 @@ while i < len(runs):
         if blocks and blocks[-1][0] == 'X': blocks[-1] = ('X', blocks[-1][1] + k)
         else: blocks.append(('X', k))
     i += 1
-if ''.join(b[0] for b in blocks) != ORDER[tpl]: bad('section order', blocks, 'expected', ORDER[tpl])
-if core != 1 or not 19 <= max((b[1] for b in blocks if b[0] == 'C'), default=0) <= 21: bad('numerical core is not one block of 19', blocks)
-if sum(b[1] for b in blocks if b[0] == 'G') != 38 or sum(b[1] for b in blocks if b[0] == 'H') != 37: bad('GK or Hindi is split', blocks)
+if SEC: blocks = 'GHNR grouped'
+elif ''.join(b[0] for b in blocks) != ORDER[tpl]: bad('section order', blocks, 'expected', ORDER[tpl])
+if not SEC and (core != 1 or not 19 <= max((b[1] for b in blocks if b[0] == 'C'), default=0) <= 21): bad('numerical core is not one block of 19', blocks)
+if not SEC and (sum(b[1] for b in blocks if b[0] == 'G') != 38 or sum(b[1] for b in blocks if b[0] == 'H') != 37): bad('GK or Hindi is split', blocks)
 
 # ---- 4. difficulty ---- Band A averages exactly 98/46/6 over mocks 1-25 and rises in three steps, as BLUEPRINT section 4 asks
 LEVEL = [(1, 8, 105, 41, 4), (9, 17, 98, 46, 6), (18, 25, 91, 51, 8), (26, 35, 80, 58, 12), (36, 50, 70, 64, 16)]
 d = Counter(v[2] for v in M.values()); want = next(x[2:] for x in LEVEL if x[0] <= num <= x[1])
 if (d['easy'], d['moderate'], d['hard']) != want: bad('difficulty', dict(d), 'expected easy/moderate/hard', want)
 
+# a sectional set: the same totals, shared out between the four subjects (README, "Sectional sets")
+SETLEVEL = [(1, 8, dict(G=(27, 10, 1), H=(26, 10, 1), N=(24, 9, 1), R=(28, 12, 1))), (9, 17, dict(G=(25, 12, 1), H=(24, 11, 2), N=(22, 11, 1), R=(27, 12, 2))),
+            (18, 25, dict(G=(23, 13, 2), H=(22, 13, 2), N=(21, 11, 2), R=(25, 14, 2))), (26, 35, dict(G=(20, 15, 3), H=(20, 14, 3), N=(18, 13, 3), R=(22, 16, 3))),
+            (36, 50, dict(G=(18, 16, 4), H=(17, 16, 4), N=(16, 14, 4), R=(19, 18, 4)))]
+if SEC:
+    for s, w in next(x[2] for x in SETLEVEL if x[0] <= num <= x[1]).items():
+        c = Counter(v[2] for v in M.values() if v[0] == s)
+        if (c['easy'], c['moderate'], c['hard']) != w: bad('difficulty of', s, dict(c), 'expected', w)
+
 # ---- 5. answers ----
 key = Counter(r['correct'] for r in qe)
 for L in 'ABCD':
     if not 30 <= key[L] <= 45: bad('answer', L, 'used', key[L], 'times (30-45 wanted)')
 ks = ''.join(r['correct'] for r in qe)
+if SEC:      # every subject is a test of its own
+    for s, (a, b) in SETQ.items():
+        c = Counter(ks[a - 1:b])
+        for L in 'ABCD':
+            if not 6 <= c[L] <= 14: bad('answers of', s, L, c[L], 'times (6-14 wanted)')
+    for r in qe:      # questions are renumbered on upload, so none may point to another one
+        if re.search(r'\bQ\.?\s?\d+|question (?:no\.?|number) ?\d+|प्रश्न (?:सं\.?|संख्या) ?\d+', r['text']): bad(r['qNum'], 'points to another question by number')
 if re.search(r'(.)\1\1\1', ks): bad('the same answer four times in a row')
 
 # ---- 6. every row ----

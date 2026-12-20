@@ -2,7 +2,7 @@
 """Pack / unpack a mock's source files for the private store (a private Claude page; see README).
 Mock questions and answers are never committed to this public repo.
 
-  python3 kit/store.py pack mNN        mocks/mNN -> store/mNN.json (text files only; figures are redrawn by draw.py)
+  python3 kit/store.py pack mNN        (sNN for a sectional set) mocks/mNN -> store/mNN.json (text files only; figures are redrawn by draw.py)
   python3 kit/store.py unpack FILE     store file mNN.json -> mocks/mNN/
 """
 import json, os, sys
@@ -19,7 +19,7 @@ def pack(m):
 
 def unpack(path):
     o = json.load(open(path, encoding='utf-8')); m = o['mock']
-    assert m[0] == 'm' and m[1:].isdigit(), 'bad mock name'
+    assert m[0] in 'ms' and m[1:].isdigit(), 'bad mock name'
     d = f'{ROOT}/mocks/{m}'; os.makedirs(d, exist_ok=True)
     for f, t in o['files'].items():
         assert os.path.basename(f) == f and f.endswith(OKEXT), f

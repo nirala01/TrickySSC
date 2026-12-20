@@ -2,6 +2,7 @@
 """Strict dedup for the UP Police Constable mocks.
 
   python3 kit/dedup.py index            rebuild kit/index/bank.jsonl.gz from the question banks in the repo
+  (mNN = full mock, sNN = sectional set: both go through the same index)
   python3 kit/dedup.py check mNN        compare mocks/mNN with the bank, with every mock already added, and with itself
   python3 kit/dedup.py add mNN          (only after a clean check) put mocks/mNN into kit/index/mocks.jsonl
   python3 kit/dedup.py find "text"      nearest questions in the bank to a piece of text (use it while writing)

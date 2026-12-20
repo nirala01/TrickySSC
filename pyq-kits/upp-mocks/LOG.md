@@ -8,6 +8,14 @@
 
 **Next: Mock 4** – template T4 (Mixed → Hindi → GK → Numerical core), level 105/41/4.
 
+## Sectional sets (one set = 4 sectional tests)
+
+| Set | Tests (ids) | Level (E/M/H) | Built | Dedup | CSVs + checks | Uploaded |
+|---|---|---|---|---|---|---|
+| 1 | GK 1, Hindi 51, Numerical 101, Reasoning 151 | 105/41/4 | 2026-12-19 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
+
+**Next set: Sectional Set 2** (`s02`, ids 2 / 52 / 102 / 152), level 105/41/4.
+
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
 - Mock 1: GK 38, Hindi 37, maths 33, reasoning 42; 22 figure images (7 questions: 99, 104, 116, 120, 124, 136, 148); answers A39 B37 C37 D37.
@@ -44,3 +52,16 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All maths and reasoning answers re-solved (64 by code, 11 by eye); 7 current affairs facts (October–December 2026) and the 2026 award question checked by web search.
 - `dedup.py` made stricter: a bilingual answer now also matches a bank that has one language only, and ँ/ं and dotted/undotted Hindi letters count as one spelling. Re-checked with it, Mock 2 has one real repeat (Q71, same fact as an SSC GD mock question); to be replaced before Mock 2 is uploaded if Ashish agrees.
 - Sources and the new index are in the private store (`m03.json`, `mocks.jsonl`).
+
+## 2026-12-19 – sectional series started (Ashish said yes to the website, uploader, app and Test 1 free)
+1. Ids `up-police-constable_sec_mockN_en` / `_hi`: GK 1–50, Hindi 51–100, Numerical 101–150, Reasoning 151–200. Rules in kit/README.md, "Sectional sets".
+2. `batch-uploader-upp-mock.html` splits one set (4 CSVs + docx) into 4 tests with their own question count and time; `test-upp.html` opens them by id; the four list pages have 50 cards each and open by themselves (`update_mock_live.py`); the app card has four tabs.
+3. UP Police Constable marks show no negative marking on the dashboard, test analysis and My Revision pages.
+4. Kit: `build_mock.py`, `checks.py`, `dedup.py` and `store.py` accept `sNN`.
+
+## 2026-12-19 – Sectional Set 1
+- GK 38, Hindi 37, Numerical 34, Reasoning 41; 22 question figure images (7 questions), 18 solution figures; answers A40 B38 C36 D36.
+- Dedup: 12 repeats and 13 near matches found after writing were replaced; final check 0 repeats against 22,392 questions, 11 looked at and kept.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); 7 current affairs facts (October–December 2026) checked by web search.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 0 errors.
+- Sources and the new index are in the private store (`s01.json`, `mocks.jsonl`).
