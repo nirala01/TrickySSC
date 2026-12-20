@@ -1668,8 +1668,9 @@ class _MocksTab extends StatelessWidget {
         LevelTabs(
           topper: top,
           topNew: lv.topNew,
-          selSub: lv.sectSame ? (exam.hasSubjectMocks && tier <= 2 ? 'Full + Sectional (same papers)' : 'Full mocks') : '${lv.sel > 0 ? lv.sel : yearList.where((m) => m.n < lv.topper).length} full mocks',
-          topSub: lv.sectSame ? 'Full mocks only' : '${lv.top > 0 ? lv.top : yearList.where((m) => m.n >= lv.topper).length} full mocks',
+          // TSSC-LVCOUNT-V1: both tabs say how many mocks the level has
+          selSub: lv.sectSame ? '${lv.sel > 0 ? lv.sel : yearList.where((m) => m.n < lv.topper).length} mocks · ${exam.hasSubjectMocks && tier <= 2 ? 'Full + Sectional (same papers)' : 'Full mocks'}' : '${lv.sel > 0 ? lv.sel : yearList.where((m) => m.n < lv.topper).length} full mocks',
+          topSub: lv.sectSame ? '${lv.top > 0 ? lv.top : yearList.where((m) => m.n >= lv.topper).length} mocks · Full mocks only' : '${lv.top > 0 ? lv.top : yearList.where((m) => m.n >= lv.topper).length} full mocks',
           onPick: onLevel,
         ),
       if (lvTotal > 0)

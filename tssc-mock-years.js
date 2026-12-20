@@ -150,8 +150,8 @@
       if (s.tabs) {
         var same = d.sect !== 'separate';
         h += '<div class="tssc-my-lv">' +
-          '<button type="button" class="sel' + (s.top_ ? '' : ' on') + '" data-lv="sel"><b>Selection Level</b><span>' + (same ? 'Full + Sectional (same papers)' : (d.sel || s.sel.length) + ' full mocks') + '</span></button>' +
-          '<button type="button" class="top' + (s.top_ ? ' on' : '') + '" data-lv="top"><b>Topper Level' + (d.topNew !== false ? ' <em class="tssc-my-new">&#9733; NEW</em>' : '') + '</b><span>' + (same ? 'Full mocks only' : (d.top || s.top.length) + ' full mocks') + '</span></button></div>';
+          '<button type="button" class="sel' + (s.top_ ? '' : ' on') + '" data-lv="sel"><b>Selection Level</b><span>' + (same ? (d.sel || s.sel.length) + ' mocks &middot; Full + Sectional (same papers)' : (d.sel || s.sel.length) + ' full mocks') + '</span></button>' +   /* TSSC-LVCOUNT-V1 (2026-12-21): the number of mocks on both tabs */
+          '<button type="button" class="top' + (s.top_ ? ' on' : '') + '" data-lv="top"><b>Topper Level' + (d.topNew !== false ? ' <em class="tssc-my-new">&#9733; NEW</em>' : '') + '</b><span>' + (same ? (d.top || s.top.length) + ' mocks &middot; Full mocks only' : (d.top || s.top.length) + ' full mocks') + '</span></button></div>';
       }
       var total = d ? (s.top_ ? d.top : d.sel) : 0;
       if (total > 0) {
