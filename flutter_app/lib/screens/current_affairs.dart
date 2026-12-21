@@ -214,7 +214,88 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
   CaBooster? _booster;
 
   Future<void> _load() async {
-    await Future.wait([_loadLatest(), _loadTopics(), _loadBooster()]);
+    await Future.wait([_loadLatest(), _loadTopics(), _loadBooster(), _loadSets()]);
+  }
+
+  // TSSC-CASETS-V1: more current affairs sets with no app update (UP current affairs, a yearly special, anything new).
+  //   trickyssc.com/ca-topics/sets.json   {"sets": [{"file": "up-ca", "groups": ["up"], "exams": ["ssc-cgl"]}]}
+  //     groups / exams = the courses that see the set (both left out = every course)
+  //   trickyssc.com/ca-topics/<file>.json  {title, titleHi, sub, subHi, period, months, about, aboutHi,
+  //                                         sections: [{id, name, nameHi, ready}]}
+  //     a section is a normal topic: notes in ca-topics/<id>.json (Hindi: ca-topics/hi/<id>.json), questions with chapterId = <id>
+  List<Map<String, dynamic>> _sets = const [];
+
+  Future<void> _loadSets() async {
+    final j = await _topicJson('sets');
+    final out = <Map<String, dynamic>>[];
+    for (final s in (j?['sets'] as List? ?? const [])) {
+      if (s is! Map) continue;
+      final file = '${s['file'] ?? ''}';
+      final groups = [for (final x in (s['groups'] as List? ?? const [])) '$x'], exams = [for (final x in (s['exams'] as List? ?? const [])) '$x'];
+      final mine = (groups.isEmpty && exams.isEmpty) || groups.contains(widget.exam.group) || exams.contains(widget.exam.id);
+      if (file.isEmpty || !mine) continue;
+      final m = await _topicJson(file);
+      if (m != null && CaBooster.from(m, false) != null) out.add(m);
+    }
+    if (mounted) setState(() => _sets = out);
+  }
+
+  // the set in the language chosen on this screen (Hindi names are used only where the file gives them)
+  CaBooster? _setOf(Map<String, dynamic> m) {
+    if (_lang != 'hi') return CaBooster.from({...m, 'title': m['title'] ?? 'Current affairs', 'sub': m['sub'] ?? ''}, false);
+    String pick(String k) => '${m['${k}Hi'] ?? ''}'.trim().isNotEmpty ? '${m['${k}Hi']}' : '${m[k] ?? ''}';
+    return CaBooster.from({
+      ...m,
+      'title': pick('title').isEmpty ? 'करेंट अफेयर्स' : pick('title'),
+      'sub': pick('sub'),
+      'about': pick('about'),
+      'sections': [
+        for (final s in (m['sections'] as List? ?? const []))
+          if (s is Map) {...s, 'name': '${s['nameHi'] ?? ''}'.trim().isNotEmpty ? s['nameHi'] : s['name']},
+      ],
+    }, false);
+  }
+
+  Widget _setCard(Map<String, dynamic> m) {
+    final b = _setOf(m);
+    if (b == null) return const SizedBox.shrink();
+    final hi = _lang == 'hi';
+    final ready = b.sections.where((s) => s.$2).length;
+    return Container(
+      margin: const EdgeInsets.only(top: 4, bottom: 8),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(22),
+        gradient: const LinearGradient(colors: [Color(0xFF1E3A8A), Color(0xFF3B82F6)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(b.title, style: baloo(20, color: Colors.white)),
+        if (b.sub.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          Text(b.sub, style: const TextStyle(color: Color(0xF2FFFFFF), fontSize: 14, fontWeight: FontWeight.w600, height: 1.4)),
+        ],
+        const SizedBox(height: 2),
+        Text(
+          ready == 0 ? (hi ? 'जल्द आ रहा है' : 'Coming soon') : '${b.period}${b.period.isEmpty ? '' : ' · '}${hi ? '$ready खंड तैयार' : '$ready of ${b.sections.length} sections ready'}',
+          style: const TextStyle(color: Color(0xDDFFFFFF), fontSize: 13, fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 12),
+        FilledButton.icon(
+          onPressed: () async {
+            await Navigator.of(context).push(MaterialPageRoute(
+              builder: (_) => CaBoosterScreen(user: widget.user, exam: widget.exam, booster: b, paid: widget.paid || hasLivePass, attempted: widget.attempted, onReturn: widget.onReturn),
+            ));
+            if (_up && mounted) {
+              final l = await caLangGet();
+              if (mounted) setState(() => _lang = l);
+            }
+          },
+          style: FilledButton.styleFrom(backgroundColor: bgc(Colors.white), foregroundColor: fgc(const Color(0xFF1E3A8A)), minimumSize: const Size.fromHeight(44)),
+          icon: const Icon(Icons.menu_book, size: 18),
+          label: Text(hi ? 'खोलें' : 'Open', style: const TextStyle(fontWeight: FontWeight.w800)),
+        ),
+      ]),
+    );
   }
 
   // TSSC-BOOSTER-V1: railway courses read ca-topics/rrb-booster.json, SSC courses ssc-booster.json; no file = no card
@@ -316,7 +397,8 @@ class _CurrentAffairsScreenState extends State<CurrentAffairsScreen> {
                 ]),
               ),
               for (var i = 0; i < _topics.length; i++) _topicCard(i, _topics[i]),
-              if (_up) _upSoonCard(),
+              for (final m in _sets) _setCard(m),
+              if (_up && _sets.isEmpty) _upSoonCard(), // until sets.json gives UP a set of its own
             ]),
           ),
         ),
@@ -621,6 +703,13 @@ class CaBoosterScreen extends StatelessWidget {
         body: Container(
           decoration: softBg,
           child: ListView(padding: EdgeInsets.fromLTRB(14, 10, 14, 18 + MediaQuery.of(context).padding.bottom), children: [
+            if (b.diff.isEmpty && b.about.isNotEmpty)
+              Container(
+                padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                decoration: softCard(glow: const Color(0xFF1E3A8A)),
+                child: Text(b.about, style: TextStyle(fontSize: 14, height: 1.4, color: fgc(softMuted), fontWeight: FontWeight.w600)),
+              ),
+            if (b.diff.isNotEmpty)
             Container(
               padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
               decoration: softCard(glow: const Color(0xFFB45309)),

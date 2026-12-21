@@ -200,3 +200,35 @@ A card with `"open": "chpyq"` and `"dir": "upp"` opens the Chapter PYQs screens 
 ## UP Police courses (`"group": "up"`) (TSSC-UPSYNC-V1, app builds from 19 Dec 2026)
 
 The Home headings read "Paid · Mock tests" and "Free · Papers, notes & current affairs", as on the website. Current Affairs shows the yearly topic-wise current affairs only (no daily card), starts in Hindi with its own language choice, and ends with a "UP yearly current affairs · coming soon" card. Other courses are unchanged.
+
+## New content with no app update: where each kind goes (21 Dec 2026)
+
+| What you make | Where it goes | App update |
+|---|---|---|
+| A new month in the yearly current affairs (December) | add the month to `ca-topics/index.json` (`months`) and to each topic's notes file; questions with that month | none |
+| A new current affairs set (UP current affairs, a yearly special) | `ca-topics/sets.json` + one file per set, see below | none, in app builds from 21 Dec 2026 (TSSC-CASETS-V1) |
+| New notes chapters, a new subject or section | `flutter_app/notes/<course>/subjects.json` + `<n>.json` (made by `tool/up_notes_json.py`) | none |
+| A new set of tests on Home | a card in `catalog.json` (`cards`, section 4) | none |
+| Notes beside tests | `read` folder of the card (section 4) | none |
+| A page of the website | a card with `url` | none |
+| A whole new course | `catalog.json` (sections 1 to 6) | none |
+
+### Current affairs sets (TSSC-CASETS-V1)
+
+`ca-topics/sets.json`:
+
+```json
+{"sets": [{"file": "up-ca", "groups": ["up"]}]}
+```
+
+`groups` / `exams` = the courses that see the set (both left out = every course). `ca-topics/up-ca.json`:
+
+```json
+{"title": "UP yearly current affairs", "titleHi": "यूपी वार्षिक करेंट अफेयर्स",
+ "sub": "Uttar Pradesh, January to December 2026", "subHi": "उत्तर प्रदेश, जनवरी से दिसंबर 2026",
+ "period": "Jan to Dec 2026", "months": ["2026-01", "2026-12"], "about": "", "aboutHi": "",
+ "sections": [{"id": "upca.schemes", "name": "Schemes", "nameHi": "योजनाएँ", "ready": true}]}
+```
+
+Each section is a normal topic: notes in `ca-topics/<id>.json` (Hindi in `ca-topics/hi/<id>.json`), questions uploaded as chapter-test rows with `chapterId` = the id and `year` = the month. `ready: false` shows the section as coming soon.
+The set shows as a card at the end of the Current Affairs screen. For UP Police it takes the place of the "coming soon" card. An app older than 21 Dec 2026 does not show sets.
