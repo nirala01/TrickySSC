@@ -1191,11 +1191,11 @@ const FU_TEMPLATES = {
       'The Station Master paper is new this year, with no General Awareness and long data sets, so practising on the real pattern matters more than ever. You have seen the 3 free mocks.',
       'P.S. Preparing for NTPC or SSC exams too? The All Mocks Pass opens CGL, CHSL, GD, MTS, NTPC and Station Master together for Rs 99.') },
   all: { label: '7. All Mocks Pass — did not pay', key: 'all-mocks', page: 'ssc-cgl-mock-test.html?pass=all',
-    sub: '{name}, 550 mocks for Rs 99',
+    sub: '{name}, 575 mocks for Rs 99',
     body: 'Hi {name},\n\n' + FU_OPEN + 'We saw you opened the All Mocks Pass but did not finish unlocking it.\n\n' +
       'One pass, everything:\n' +
-      '- SSC CGL (150), CHSL (120), GD (60), MTS (60), RRB NTPC (60) and RRB Station Master (100): 550 full-length mocks\n' +
-      '- NEW: Topper Level mocks in SSC CGL Tier II (40) and SSC CHSL Tier I (30), harder papers for a top rank\n' +
+      '- SSC CGL (150), CHSL (120), GD (60), MTS (60), RRB NTPC (60) and RRB Station Master (125): 575 full-length mocks\n' +
+      '- NEW: Topper Level mocks in SSC CGL Tier II (40), SSC CHSL Tier I (30) and RRB Station Master (25), harder papers for a top rank\n' +
       '- English and Hindi, with detailed solutions\n' +
       '- One payment of Rs 99 for a full year\n\n' +
       'That is under 20 paise a mock. The syllabus of these exams overlaps heavily, so every mock you take helps in all of them, and you never pay again for another exam.\n\n' +
@@ -1236,7 +1236,7 @@ const FU_TEMPLATES = {
     sub: 'Welcome to TrickySSC, {name}. All 6 mock series are open for you',
     body: 'Hi {name},\n\n' +
       'Welcome to TrickySSC, and thank you for your purchase. Your All Mocks Pass is now active and valid till {valid}.\n\n' +
-      'Everything is open for you: SSC CGL, CHSL, GD, MTS, RRB NTPC and RRB Station Master, 550 full-length mocks in all.\n\n' +
+      'Everything is open for you: SSC CGL, CHSL, GD, MTS, RRB NTPC and RRB Station Master, 575 full-length mocks in all.\n\n' +
       'NEW: SSC CGL Tier II and SSC CHSL Tier I now have Topper Level mocks too, harder papers for a top rank. Do the Selection Level mocks first, then move up.\n\n' +
       FU_WELCOME_TIPS +
       '- Pick your main exam and start with Mock 1 today, with the timer on\n' +
@@ -1765,14 +1765,12 @@ function autoCandidates() {
   });
   INTENTS.forEach(i => {                                         /* popup / Razorpay, no order */
     if (withOrders.has(i.uid) || i.stage === 'paid' || !fuWants(i) || i.review || isGoogleReview(i.email, {})) return;
+    if (i.stage === 'locked-app') return;   /* TSSC-LOCKTAP-V3 (Ashish, 21 Dec 2026): a locked tap in the app is NEVER mailed automatically; he mails or WhatsApps these students himself from the buttons */
     out.push({ rec: i, last: i.lastAt || 0 });
   });
   return out.filter(c => {
     /* TSSC-AUTOMAIL-V2 — one mail per drop: skip if mailed AFTER their last activity */
     const who = fuPerson(c.rec), m = (FU_SENT[who] || {}).ml;
-    /* TSSC-LOCKTAP-V2: a locked tap in the app is mailed automatically too (Ashish, 21 Dec 2026), but a student
-       who keeps tapping locked tests gets at most one automatic mail in 7 days, not one after every tap */
-    if (c.rec.stage === 'locked-app' && m && now - m < 7 * 86400000) return false;
     return who && String(c.rec.email || '').trim() && c.last && now - c.last <= AUTO_WINDOW && c.last > autoSince() &&
            !(m && m >= c.last) && !(AUTO_SKIP[who] && AUTO_SKIP[who] >= c.last);
   });
