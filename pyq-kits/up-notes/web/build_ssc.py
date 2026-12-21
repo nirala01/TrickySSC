@@ -161,7 +161,7 @@ def update_root(root):
                      '    <div class="s-foot"></div>\n  </details>') + s[a:]
     put('finance', [en_only('📒', 'Finance and Accounts for SSC AAO (Paper III)', 'financial-accounting')],
         'Only what the SSC CGL Tier 2 Paper III (AAO) Finance and Accounts syllabus asks. <a href="/ssc-cgl-finance-economics-chapter-wise-test.html">Finance chapter tests &rarr;</a>')
-    for sec, n in (('computer', 23), ('finance', 8)):   # one page each, counted by its chapters
+    for sec, n in (('computer', 23), ('finance', 9)):   # one page each, counted by its chapters
         a = s.index(f'id="{sec}"'); b = s.index('</details>', a)
         s = s[:a] + re.sub(r'<span class="s-count">[^<]*</span>', f'<span class="s-count">{n} chapters</span>', s[a:b], count=1) + s[b:]
     s = re.sub(r'<details class="subj" id="(\w+)" open>', r'<details class="subj" id="\1">', s)

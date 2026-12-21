@@ -201,17 +201,18 @@ if __name__ == '__main__':
             ('Depreciation', '14', None),
             ('Valuation of Inventories', '13', None),
             ('Bills of Exchange and Promissory Notes', '16', {'16.4'}),
+            ('Self-Balancing Ledgers', 'SBL', None),     # not in the PDF: written for the AAO syllabus (sbl_chapter.html)
             ('Formula Sheet', 'A', {'A.1', 'A.4'})]
     ch = []
     for t, no, keep in plan:
-        c = dict(byno[no])
+        c = {'title': t, 'html': open(f'{HERE}/sbl_chapter.html', encoding='utf8').read()} if no == 'SBL' else dict(byno[no])
         if keep: c['html'] = secs(c['html'], keep)
         assert c['html'], (t, no)
         n = len(ch) + 1; k = iter(range(1, 999))     # sections numbered by the new chapter: 4.1, 4.2 ...
         c['html'] = re.sub(r'<h3>[\dA-Z]+\.\d+', lambda m: f'<h3>{n}.{next(k)}', c['html'])
         ch.append((t, prep(c, True)))
-    made.append(page('financial-accounting', 'en', 'Financial Accounting', 'SSC CGL Tier 2 Paper III (AAO) · Finance and Accounts · 8 chapters and a formula sheet', ch,
-                     'finance', cta_kind='finance', desc='Free Financial Accounting notes for SSC CGL Tier 2 Paper III (AAO): concepts, journal to trial balance, rectification, BRS, final accounts, NPOs, appropriation account, depreciation, inventories and bills of exchange.'))
+    made.append(page('financial-accounting', 'en', 'Financial Accounting', 'SSC CGL Tier 2 Paper III (AAO) · Finance and Accounts · 9 chapters and a formula sheet', ch,
+                     'finance', cta_kind='finance', desc='Free Financial Accounting notes for SSC CGL Tier 2 Paper III (AAO): concepts, journal to trial balance, rectification, BRS, final accounts, NPOs, appropriation account, depreciation, inventories, bills of exchange and self-balancing ledgers.'))
     # Indian Polity: the 12 Constitution chapters on one page
     pol = [x for x in GKL if x[1].startswith('polity-')]
     for l in ('en', 'hi'):
