@@ -216,7 +216,7 @@ CHAPTER = {
           "hi": "BODMAS, चिह्नों के लिए अक्षर, चिह्नों की अदला-बदली, * से संतुलन, परिभाषित संक्रियाएँ, पैटर्न समीकरण और लुप्त संख्या — नियम, जाल, हल उदाहरण और अभ्यास"},
   "en": EN, "hi": HI,
   "test": "ssc-cgl-mathematical-operations-questions.html",
-  "notes": "mathematical-operations-notes.html", "hub": {"section": "reasoning", "name": "Mathematical Operations", "icon": "➗"},
+  "notes": "mathematical-operations-notes.html", "hub": {"section": "reasoning", "name": "Mathematical Operations & Missing Number", "icon": "➗"},
   "caption": {
     "en": ["Rewrite ALL signs first, then calculate",
            "÷ and × are equal: go left to right",

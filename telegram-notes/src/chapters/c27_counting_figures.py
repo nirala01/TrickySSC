@@ -258,7 +258,7 @@ CHAPTER = {
           "hi": "जाल में वर्ग, एक बिंदु से त्रिभुज, विकर्णों वाले वर्ग, आयत, कागज़ मोड़ना और छिपी आकृतियाँ — नियम, जाल, हल उदाहरण और अभ्यास"},
   "en": EN, "hi": HI,
   "test": "ssc-cgl-paper-folding-embedded-figures-questions.html",
-  "notes": "counting-figures-notes.html", "hub": {"section": "reasoning", "name": "Counting Figures", "icon": "🔺"},
+  "notes": "counting-figures-notes.html", "hub": {"section": "reasoning", "name": "Counting Figures, Paper Folding & Embedded Figures", "icon": "🔺"},
   "caption": {
     "en": ["Count by size: smallest first, then 2, 3… pieces",
            "n × n grid squares = 1² + 2² + … + n²",

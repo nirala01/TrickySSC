@@ -3,7 +3,7 @@
 Each chapter module in chapters/ defines CHAPTER = {slug, subject, title, sub, en, hi, quiz, caption}.
 Rendering uses headless Chrome (Playwright) so Hindi (Devanagari) shapes correctly.
 """
-import math, html
+import math, html, re
 
 ORANGE = "#F26B1D"; NAVY = "#1F2A44"; GREY = "#5a6675"
 
@@ -71,7 +71,7 @@ def page_html(ch, lang):
 <style>{CSS}</style></head><body class="{lang}{dense}">
 <div class="mast"><div class="brand">TRICKY SSC</div><h1>{t}</h1><p>{sub}</p>
 <p style="margin-top:3px">{subj} · {exams}</p><span class="tag">{tag}</span></div>
-{ch[lang]}
+{ssc_clean(ch[lang])}
 <div class="end">{end}</div>
 </body></html>"""
 
@@ -486,3 +486,24 @@ def svg_letter_pairs(word, pairs, label="", w=520, gap=44):
         s.append(f'<rect x="{x-16}" y="{top}" width="32" height="26" rx="4" fill="#eaf2fb" stroke="{NAVY}"/>' + _t(x, top + 18, c, 13, NAVY, True))
         s.append(_t(x, top + 42, ord(c.upper()) - 64, 10.5, ORANGE, True))
     return _svg(w, top + 50, "".join(s))
+
+
+# ---------- TSSC-SSCCLEAN-V1 (21 Dec 2026) ----------
+# Some reasoning chapters were written for the UP Police courses too. The SSC study-notes pages and the
+# daily SSC Telegram PDFs show them with every UP Police SI / Constable mention taken out; the UP Police
+# notes pages (pyq-kits/up-notes) still read the full text.
+_UP_LINE = re.compile(r'<b>UP (?:Police|पुलिस) (?:Constable|SI|कांस्टेबल):</b>.*?[.।](?:\s+|(?=</div>))(?=<b>|[A-Zअ-ह]|</div>)', re.S)
+_UP_SWAP = [
+    (" (UP SI favourite)", ""), (" (UP SI में खूब)", ""), (" (UP SI)", ""),
+    ("<li>In UP Police papers series questions come in bulk (about 7). Do all of them in one go — they are the quickest marks in reasoning.</li>", ""),
+    ("<li>UP पुलिस के पेपर में श्रेणी के प्रश्न थोक में आते हैं (लगभग 7)। इन्हें एक साथ हल कीजिए — तर्कशक्ति के सबसे तेज़ अंक यहीं हैं।</li>", ""),
+    ("they repeat in UP Police papers", "they repeat in exams"), ("UP पुलिस पेपर में बार-बार आती है", "परीक्षाओं में बार-बार आती है"),
+    ("UP SI figures: letters", "In figure questions, letters"), ("UP SI की आकृतियाँ: ", "आकृति वाले प्रश्न: "),
+    ("UP SI often uses", "Some papers use"), ("UP SI अक्सर", "कुछ पेपर"),
+    ("UP SI figures often add", "Some figures add"), ("UP SI की आकृतियों में अक्सर", "कुछ आकृतियों में"),
+]
+def ssc_clean(html_text):
+    t = _UP_LINE.sub("", html_text)
+    for a, b in _UP_SWAP:
+        t = t.replace(a, b)
+    return t

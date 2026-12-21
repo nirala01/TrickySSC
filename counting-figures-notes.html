@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/tssc-dark.js"></script><!-- TSSC-DARK-V1: dark mode (Off by default) -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counting Figures — Tricky Notes, Tricks &amp; Practice for SSC CGL | TrickySSC</title>
+<meta name="description" content="Counting Figures notes for SSC CGL, CHSL and MTS: squares in grids, triangles from one point, squares with diagonals, rectangles, paper folding and embedded figures — rules, traps, solved examples and practice.">
+<link rel="canonical" href="https://trickyssc.com/counting-figures-notes.html">
+<link rel="alternate" hreflang="en" href="https://trickyssc.com/counting-figures-notes.html">
+<link rel="alternate" hreflang="hi" href="https://trickyssc.com/counting-figures-notes-hi.html">
+<link rel="alternate" hreflang="x-default" href="https://trickyssc.com/counting-figures-notes.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TrickySSC">
+<meta property="og:title" content="Counting Figures — Tricky Notes, Tricks &amp; Practice for SSC CGL">
+<meta property="og:description" content="Counting Figures notes for SSC CGL, CHSL and MTS: squares in grids, triangles from one point, squares with diagonals, rectangles, paper folding and embedded figures — rules, traps, solved examples and practice.">
+<meta property="og:url" content="https://trickyssc.com/counting-figures-notes.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3MMDNVBJQN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3MMDNVBJQN');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Counting Figures — Tricky Notes, Tricks & Practice for SSC CGL", "description": "Counting Figures notes for SSC CGL, CHSL and MTS: squares in grids, triangles from one point, squares with diagonals, rectangles, paper folding and embedded figures — rules, traps, solved examples and practice.", "inLanguage": "en", "url": "https://trickyssc.com/counting-figures-notes.html", "publisher": {"@type": "Organization", "name": "TrickySSC", "url": "https://trickyssc.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://trickyssc.com/"}, {"@type": "ListItem", "position": 2, "name": "Study Notes", "item": "https://trickyssc.com/study-notes.html"}, {"@type": "ListItem", "position": 3, "name": "SSC CGL Notes", "item": "https://trickyssc.com/ssc-cgl-study-notes.html"}, {"@type": "ListItem", "position": 4, "name": "Counting Figures", "item": "https://trickyssc.com/counting-figures-notes.html"}]}]}</script>
+<!-- TSSC-TGNOTES-V1: built from telegram-notes/src/chapters -->
+<style>
+:root{--navy:#1f3a68;--ink:#1c2733;--soft:#5a6675;--line:#e3e8ef;--bg:#f7f9fc;
+--green:#eaf7ee;--green-b:#2e7d4f;--cream:#fdf6e3;--cream-b:#b8860b;--blue:#eaf2fb;--blue-b:#1f5fa9;--lilac:#f2eefc;--lilac-b:#6b4fbb;--red:#fdeeee;--red-b:#b3261e;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 60px}
+header.mast{background:var(--navy);color:#fff;padding:26px 18px}
+header.mast .inner{max-width:860px;margin:0 auto}
+header.mast h1{margin:0 0 6px;font-size:26px;line-height:1.3}
+header.mast p{margin:0;opacity:.9;font-size:14.5px}
+.langbar{max-width:860px;margin:0 auto;padding:0 0 10px;font-size:14px}
+.langbar a{color:#fff;text-decoration:underline}
+.crumb{font-size:13px;opacity:.85;margin-bottom:6px}.crumb a{color:#fff}
+.badge{display:inline-block;background:#ffb347;color:#3b2500;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:100px;padding:2px 10px;margin-bottom:8px}
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:22px 0}
+nav.toc h2{margin:0 0 8px;font-size:16px;color:var(--navy)}
+nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:26px;font-size:14.5px}
+nav.toc a{color:var(--ink);text-decoration:none}
+nav.toc a:hover{text-decoration:underline}
+h2.sec{background:var(--navy);color:#fff;font-size:18px;margin:30px 0 12px;padding:9px 14px;border-radius:6px}
+h3{color:var(--navy);font-size:16.5px;margin:20px 0 8px;border-bottom:1px solid var(--line);padding-bottom:5px}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:5px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f8;color:var(--navy);font-weight:600}
+.tw{overflow-x:auto}
+.box{border-left:4px solid;border-radius:6px;padding:12px 14px;margin:14px 0}
+.ex{background:var(--green);border-color:var(--green-b)}
+.def{background:var(--cream);border-color:var(--cream-b)}
+.hook{background:var(--blue);border-color:var(--blue-b)}
+.why{background:var(--lilac);border-color:var(--lilac-b)}
+.trap{background:var(--red);border-color:var(--red-b)}
+.box b.t{display:block;margin-bottom:4px;font-size:13.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--soft)}
+.f{font-family:"DejaVu Sans",Cambria,Georgia,serif}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0 6px}
+.tile{display:block;background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:8px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.tile b{display:block;color:var(--navy);margin-bottom:3px}
+.tile span{font-size:14px;color:var(--soft)}
+details.pq{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}
+details.pq summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details.pq p{margin:8px 0 2px;color:var(--green-b)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;font-size:14px;color:var(--soft)}
+@media(max-width:640px){nav.toc ol{columns:1}body{font-size:16px}table{font-size:14px}th,td{padding:7px 8px}}
+@media print{header.mast{background:#fff;color:var(--navy)}.langbar,.crumb,.tiles,nav.toc{display:none}h2.sec{background:#fff;color:var(--navy);border:1px solid var(--navy)}}
+
+.tn h2{background:var(--navy);color:#fff;font-size:19px;padding:9px 14px;border-radius:8px;margin:30px 0 12px}
+.tn h3{color:var(--navy);font-size:17px;margin:20px 0 6px}
+.tn table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;font-size:15px}
+.tn th,.tn td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tn th{background:var(--navy);color:#fff}
+.tn tr:nth-child(even) td{background:#f4f7fb}
+.tn .box{border-left:4px solid;border-radius:8px;padding:10px 14px;margin:12px 0}
+.tn .box .t{display:block;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}
+.tn .key{background:#fff3ea;border-color:#F26B1D}.tn .key .t{color:#c2500f}
+.tn .trick{background:var(--blue);border-color:var(--blue-b)}.tn .trick .t{color:var(--blue-b)}
+.tn .ex{background:var(--green);border-color:var(--green-b)}.tn .ex .t{color:var(--green-b)}
+.tn .trap{background:var(--red);border-color:var(--red-b)}.tn .trap .t{color:var(--red-b)}
+.tn .fig{text-align:center;margin:10px 0;overflow-x:auto}.tn .fig svg{max-width:100%;height:auto}
+.tn .f{font-family:Consolas,monospace}
+.tn .steps{counter-reset:s;list-style:none;padding-left:0}
+.tn .steps li{counter-increment:s;padding-left:34px;position:relative;margin:7px 0}
+.tn .steps li:before{content:counter(s);position:absolute;left:0;top:2px;background:#F26B1D;color:#fff;font-weight:700;border-radius:50%;width:23px;height:23px;text-align:center;font-size:13px;line-height:23px}
+.tn .q{margin:9px 0}.tn .ans{background:#eef2f8;border-radius:8px;padding:10px 14px;margin-top:12px}
+.pdfbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-left:4px solid #F26B1D;border-radius:8px;padding:12px 14px;margin:18px 0}
+.pdfbox b{flex:1 1 220px}
+.pdfbox a{background:#F26B1D;color:#fff;text-decoration:none;font-weight:700;border-radius:6px;padding:7px 14px;font-size:14px}
+.pdfbox a.tg{background:#229ED9}
+@media(max-width:640px){.tn table{font-size:13.5px}.tn th,.tn td{padding:6px 7px}}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="langbar"><a href="counting-figures-notes-hi.html">हिन्दी में पढ़ें →</a></div>
+  <div class="inner">
+    <div class="crumb"><a href="/index.html">Home</a> › <a href="/study-notes.html">Study Notes</a> › <a href="/ssc-cgl-study-notes.html">SSC CGL Notes</a></div>
+    <span class="badge">Tricky Notes</span>
+    <h1>Counting Figures</h1>
+    <p>Squares in grids, triangles from one point, squares with diagonals, rectangles, paper folding and embedded figures — rules, traps, solved examples and practice · General Intelligence & Reasoning</p>
+  </div>
+</header>
+
+<div class="wrap">
+<!-- TSSC-TGNOTES-PDF --><div class="pdfbox"><b>📘 Download these Tricky Notes as PDF</b><a href="/telegram-notes/pdf/counting-figures-en.pdf" download>English PDF</a><a href="/telegram-notes/pdf/counting-figures-hi.pdf" download>हिंदी PDF</a><a class="tg" href="https://t.me/trickyssc" target="_blank" rel="noopener">Daily notes on Telegram</a></div>
+<div class="tn">
+
+<div class="box key"><span class="t">Where it comes</span><b>SSC CGL / CHSL:</b> about 1 question in a Tier 1 shift — count triangles or squares, or a paper-folding / embedded-figure picture. Target time: <b>30–60 seconds per question</b>.</div>
+
+<h2>1. The golden method: count by size</h2>
+<ol class="steps"><li>Name every point where lines meet (in your head or with tiny letters).</li><li>Count the <b>smallest</b> pieces first.</li><li>Then shapes made of <b>2 pieces</b>, then 3, 4… up to the whole figure.</li><li>Add the counts. Never count by looking 'all over' — you will miss or double-count.</li></ol>
+<div class="box trap"><span class="t">Trap</span>A shape must have straight sides that are really drawn. Two pieces that only touch at a corner do not make a bigger shape.</div>
+
+<h2>2. Type 1 — Squares in a grid</h2>
+<div class="fig"><svg width="520" height="142" viewBox="0 0 520 142" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, Noto Sans Devanagari, sans-serif"><line x1="208.0" y1="10.0" x2="312.0" y2="10.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="208.0" y1="36.0" x2="312.0" y2="36.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="208.0" y1="62.0" x2="312.0" y2="62.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="208.0" y1="88.0" x2="312.0" y2="88.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="208.0" y1="114.0" x2="312.0" y2="114.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="208.0" y1="10.0" x2="208.0" y2="114.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="234.0" y1="10.0" x2="234.0" y2="114.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="260.0" y1="10.0" x2="260.0" y2="114.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="286.0" y1="10.0" x2="286.0" y2="114.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="312.0" y1="10.0" x2="312.0" y2="114.0" stroke="#1F2A44" stroke-width="2.2"/><text x="260.0" y="136" font-size="11" text-anchor="middle" fill="#5a6675">4 × 4 grid</text></svg></div>
+<table><tr><th>n × n grid</th><th>2 × 2</th><th>3 × 3</th><th>4 × 4</th><th>5 × 5</th><th>8 × 8 (chessboard)</th></tr><tr><td>Squares = 1² + 2² + … + n²</td><td>5</td><td>14</td><td>30</td><td>55</td><td>204</td></tr><tr><td>Rectangles = [n(n+1)/2]²</td><td>9</td><td>36</td><td>100</td><td>225</td><td>1296</td></tr></table>
+<ul><li>n × n grid: squares = 1² + 2² + … + n² (4 × 4 → 16 + 9 + 4 + 1 = 30).</li><li>m × n grid (m &lt; n): squares = m·n + (m−1)(n−1) + (m−2)(n−2) + … (3 × 4 → 12 + 6 + 2 = 20).</li><li>Rectangles in an m × n grid = C(m+1, 2) × C(n+1, 2) — this count includes the squares.</li><li>Some figures add extra lines or small squares to a grid: count the grid by the formula, then add the extra squares one size at a time.</li></ul>
+
+<h2>3. Type 2 — Triangles with lines from one top point</h2>
+<div class="fig"><svg width="520" height="170" viewBox="0 0 520 170" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, Noto Sans Devanagari, sans-serif"><line x1="260.0" y1="10.0" x2="172.0" y2="142.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="260.0" y1="10.0" x2="348.0" y2="142.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="172.0" y1="142.0" x2="348.0" y2="142.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="260.0" y1="10.0" x2="216.0" y2="142.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="260.0" y1="10.0" x2="260.0" y2="142.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="260.0" y1="10.0" x2="304.0" y2="142.0" stroke="#1F2A44" stroke-width="2.2"/><text x="260.0" y="164" font-size="11" text-anchor="middle" fill="#5a6675">3 lines from the top → base in 4 parts</text></svg></div>
+<ul><li>If the base is cut into n parts by lines from the top point, triangles = n(n + 1)/2. Here n = 4 → 10.</li><li>If h horizontal lines also cross all the slanting lines, multiply by (h + 1): 10 × 2 = 20.</li><li>Same rule for lines from one corner of a square or rectangle fan.</li></ul>
+
+<h2>4. Type 3 — Squares with diagonals and inner shapes</h2>
+<div class="fig"><svg width="520" height="124" viewBox="0 0 520 124" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, Noto Sans Devanagari, sans-serif"><line x1="208.0" y1="10.0" x2="312.0" y2="10.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="312.0" y1="10.0" x2="312.0" y2="114.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="312.0" y1="114.0" x2="208.0" y2="114.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="208.0" y1="114.0" x2="208.0" y2="10.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="208.0" y1="10.0" x2="312.0" y2="114.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="312.0" y1="10.0" x2="208.0" y2="114.0" stroke="#1F2A44" stroke-width="2.2"/></svg></div>
+<ul><li>Square with both diagonals: 4 small + 4 half-square triangles = <b>8</b>.</li><li>Square with both diagonals and both middle lines: <b>16</b> triangles.</li><li>Triangle with its three medians (lines from each corner to the middle of the opposite side): <b>16</b> triangles.</li><li>For any new figure, use the count-by-size method and write the totals in a small table.</li></ul>
+
+<h2>5. Type 4 — Rectangles, lines and cubes</h2>
+<ul><li><b>Rectangles</b>: choose 2 vertical lines and 2 horizontal lines → C(vertical, 2) × C(horizontal, 2).</li><li><b>Straight lines</b>: count horizontal, vertical and slanting lines separately; a line that runs straight through several points counts once.</li><li><b>Cubes in a stack</b>: count layer by layer from the top; include hidden cubes that must be there to support the ones you see.</li></ul>
+
+<h2>6. Type 5 — Paper folding and punching</h2>
+<ul><li>Each fold doubles the layers, so one punch makes 2, 4, 8… holes after 1, 2, 3 folds.</li><li>Unfold step by step: every hole is copied as a mirror image across the fold line.</li><li>A punch exactly on a fold line makes one hole that opens into a bigger (double) hole.</li></ul>
+
+<h2>7. Type 6 — Embedded (hidden) figures</h2>
+<ul><li>The given small figure appears inside one option <b>exactly as it is</b> — same size, same turn (not mirrored, not rotated unless the question allows).</li><li>Look for its most unusual part (a sharp corner, a curve, a long line) and search for that first.</li></ul>
+
+<h2>Common traps</h2>
+<table><tr><th>Trap</th><th>How to avoid it</th></tr><tr><td>Missing the big shapes</td><td>Count up to the whole figure</td></tr><tr><td>Counting the same shape twice</td><td>Count each size once, in order</td></tr><tr><td>Rectangles vs squares</td><td>Rectangle formula includes the squares</td></tr><tr><td>Apex rule with horizontal lines</td><td>Multiply by (number of horizontal lines + 1)</td></tr><tr><td>Embedded figure turned</td><td>It must appear in the same position</td></tr></table>
+
+<h2>Solved examples</h2>
+<div class="keep"><div class="box key"><span class="t">Example 1 — Squares in a 4 × 4 grid</span>How many squares are there in the 4 × 4 grid above?</div>
+<p>1 × 1: 16, 2 × 2: 9, 3 × 3: 4, 4 × 4: 1 → <b>30</b>.</p></div>
+<div class="keep"><div class="box key"><span class="t">Example 2 — Squares in a 3 × 4 grid</span>How many squares are there in this figure?</div>
+<div class="fig"><svg width="520" height="92" viewBox="0 0 520 92" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, Noto Sans Devanagari, sans-serif"><line x1="212.0" y1="10.0" x2="308.0" y2="10.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="212.0" y1="34.0" x2="308.0" y2="34.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="212.0" y1="58.0" x2="308.0" y2="58.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="212.0" y1="82.0" x2="308.0" y2="82.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="212.0" y1="10.0" x2="212.0" y2="82.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="236.0" y1="10.0" x2="236.0" y2="82.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="260.0" y1="10.0" x2="260.0" y2="82.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="284.0" y1="10.0" x2="284.0" y2="82.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="308.0" y1="10.0" x2="308.0" y2="82.0" stroke="#1F2A44" stroke-width="2.2"/></svg></div>
+<p>1 × 1: 12, 2 × 2: 2 × 3 = 6, 3 × 3: 1 × 2 = 2 → <b>20</b>.</p></div>
+<div class="keep"><div class="box key"><span class="t">Example 3 — Triangles from the top</span>How many triangles are there in the figure in section 3?</div>
+<p>The base is in 4 parts → 4 × 5 / 2 = <b>10</b>.</p></div>
+<div class="keep"><div class="box key"><span class="t">Example 4 — With a horizontal line</span>How many triangles are there in this figure?</div>
+<div class="fig"><svg width="520" height="152" viewBox="0 0 520 152" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, Noto Sans Devanagari, sans-serif"><line x1="260.0" y1="10.0" x2="172.0" y2="142.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="260.0" y1="10.0" x2="348.0" y2="142.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="172.0" y1="142.0" x2="348.0" y2="142.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="260.0" y1="10.0" x2="216.0" y2="142.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="260.0" y1="10.0" x2="260.0" y2="142.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="260.0" y1="10.0" x2="304.0" y2="142.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="216.0" y1="76.0" x2="304.0" y2="76.0" stroke="#1F2A44" stroke-width="2.2"/></svg></div>
+<p>10 triangles reach the base and 10 reach the horizontal line → 10 × 2 = <b>20</b>.</p></div>
+<div class="keep"><div class="box key"><span class="t">Example 5 — Square with diagonals</span>How many triangles are there in the square with both diagonals (section 4)?</div>
+<p>4 smallest triangles + 4 triangles made of 2 pieces (half the square) = <b>8</b>.</p></div>
+<div class="keep"><div class="box key"><span class="t">Example 6 — Square, inner diamond and diagonals</span>How many triangles are there in this figure?</div>
+<div class="fig"><svg width="520" height="132" viewBox="0 0 520 132" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, Noto Sans Devanagari, sans-serif"><line x1="204.0" y1="10.0" x2="316.0" y2="10.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="316.0" y1="10.0" x2="316.0" y2="122.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="316.0" y1="122.0" x2="204.0" y2="122.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="204.0" y1="122.0" x2="204.0" y2="10.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="260.0" y1="10.0" x2="316.0" y2="66.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="316.0" y1="66.0" x2="260.0" y2="122.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="260.0" y1="122.0" x2="204.0" y2="66.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="204.0" y1="66.0" x2="260.0" y2="10.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="204.0" y1="10.0" x2="316.0" y2="122.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="316.0" y1="10.0" x2="204.0" y2="122.0" stroke="#1F2A44" stroke-width="2.2"/></svg></div>
+<p>Smallest corner triangles: 8. Pieces of the diamond: 4. Quarter-square triangles (2 corner pieces + 1 diamond piece): 4. Half-square triangles: 4. Total = 8 + 4 + 4 + 4 = <b>20</b>.</p></div>
+<div class="keep"><div class="box key"><span class="t">Example 7 — Rectangles</span>How many rectangles (squares included) are there in a 2 × 3 grid?</div>
+<div class="fig"><svg width="520" height="80" viewBox="0 0 520 80" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, Noto Sans Devanagari, sans-serif"><line x1="215.0" y1="10.0" x2="305.0" y2="10.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="215.0" y1="40.0" x2="305.0" y2="40.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="215.0" y1="70.0" x2="305.0" y2="70.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="215.0" y1="10.0" x2="215.0" y2="70.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="245.0" y1="10.0" x2="245.0" y2="70.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="275.0" y1="10.0" x2="275.0" y2="70.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="305.0" y1="10.0" x2="305.0" y2="70.0" stroke="#1F2A44" stroke-width="2.2"/></svg></div>
+<p>3 horizontal lines and 4 vertical lines → C(3, 2) × C(4, 2) = 3 × 6 = <b>18</b> (8 of them are squares).</p></div>
+<div class="keep"><div class="box key"><span class="t">Example 8 — Paper folding</span>A square sheet is folded in half and then in half again. One hole is punched through all layers. How many holes are there when it is opened?</div>
+<p>Two folds → 4 layers → <b>4</b> holes, placed as mirror images across both fold lines.</p></div>
+
+<h2 class="pb" style="break-before:page">Practice questions</h2>
+<div class="q"><b>Q1.</b> How many squares are there in a 5 × 5 grid?</div><div class="q"><b>Q2.</b> How many squares and how many rectangles are there on a chessboard (8 × 8)?</div><div class="q"><b>Q3.</b> A triangle has 5 lines drawn from its top point to the base. How many triangles are there?</div><div class="q"><b>Q4.</b> In the same triangle, 2 horizontal lines cross all the slanting lines. How many triangles now?</div><div class="q"><b>Q5.</b> How many triangles are there in a triangle with its three medians?<div class="fig"><svg width="520" height="128" viewBox="0 0 520 128" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, Noto Sans Devanagari, sans-serif"><line x1="188.0" y1="118.0" x2="332.0" y2="118.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="332.0" y1="118.0" x2="260.0" y2="10.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="260.0" y1="10.0" x2="188.0" y2="118.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="188.0" y1="118.0" x2="296.0" y2="64.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="332.0" y1="118.0" x2="224.0" y2="64.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="260.0" y1="10.0" x2="260.0" y2="118.0" stroke="#1F2A44" stroke-width="2.2"/></svg></div></div><div class="q"><b>Q6.</b> How many triangles are there in this square (diagonals and middle lines)?<div class="fig"><svg width="520" height="116" viewBox="0 0 520 116" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, Noto Sans Devanagari, sans-serif"><line x1="212.0" y1="10.0" x2="308.0" y2="10.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="308.0" y1="10.0" x2="308.0" y2="106.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="308.0" y1="106.0" x2="212.0" y2="106.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="212.0" y1="106.0" x2="212.0" y2="10.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="212.0" y1="10.0" x2="308.0" y2="106.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="308.0" y1="10.0" x2="212.0" y2="106.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="260.0" y1="10.0" x2="260.0" y2="106.0" stroke="#1F2A44" stroke-width="2.2"/><line x1="212.0" y1="58.0" x2="308.0" y2="58.0" stroke="#1F2A44" stroke-width="2.2"/></svg></div></div><div class="q"><b>Q7.</b> How many triangles are formed when only one diagonal is drawn in a square?</div><div class="q"><b>Q8.</b> A square sheet is folded once along a diagonal and one hole is punched in the folded triangle. How many holes are there when it is opened?</div><div class="q"><b>Q9.</b> How many rectangles are there in a 3 × 3 grid?</div><div class="q"><b>Q10.</b> How many squares are there in a 2 × 5 grid?</div><div class="ans"><b>Answers:</b> <b>Q1.</b> 55 &nbsp;|&nbsp; <b>Q2.</b> 204 squares, 1296 rectangles &nbsp;|&nbsp; <b>Q3.</b> 21 (base in 6 parts) &nbsp;|&nbsp; <b>Q4.</b> 63 (21 × 3) &nbsp;|&nbsp; <b>Q5.</b> 16 &nbsp;|&nbsp; <b>Q6.</b> 16 &nbsp;|&nbsp; <b>Q7.</b> 2 &nbsp;|&nbsp; <b>Q8.</b> 2 &nbsp;|&nbsp; <b>Q9.</b> 36 &nbsp;|&nbsp; <b>Q10.</b> 14 (10 + 4)</div>
+
+<h2>Time strategy</h2>
+<ul><li>Formula figures (grids, apex fans): 15–20 seconds.</li><li>Mixed figures: 45–60 seconds with the count-by-size table; if the figure is very busy, mark it and return.</li><li>Check that your answer is among the options — if not, you missed a size group.</li></ul>
+
+</div>
+
+<h2 class="sec">Practise this chapter</h2>
+<div class="tiles"><a class="tile" href="ssc-cgl-paper-folding-embedded-figures-questions.html"><b>Chapter tests</b><span>Counting Figures — Level 1 and Level 2, with solutions</span></a><a class="tile" href="ssc-cgl-study-notes.html#reasoning"><b>All study notes</b><span>Every SSC CGL chapter</span></a><a class="tile" href="ssc-cgl-pyq.html"><b>CGL previous years</b><span>Real questions, shift by shift</span></a><a class="tile" href="ssc-cgl-mock-test.html"><b>Full mock tests</b><span>Practise it under time pressure</span></a></div>
+
+<footer>
+  <p>TrickySSC — free SSC exam preparation. Tricky Notes of Counting Figures for SSC CGL, CHSL, CPO and MTS.</p>
+  <p><a href="counting-figures-notes-hi.html">यही नोट्स हिन्दी में पढ़ें</a></p>
+</footer>
+
+</div>
+<script src="/tssc-getapp.js" defer></script>
+</body>
+</html>

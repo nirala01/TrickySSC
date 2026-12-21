@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/tssc-dark.js"></script><!-- TSSC-DARK-V1: dark mode (Off by default) -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venn Diagram — Tricky Notes, Tricks &amp; Practice for SSC CGL | TrickySSC</title>
+<meta name="description" content="Venn Diagram notes for SSC CGL, CHSL and MTS: choosing the diagram for three classes, reading regions, two-set and three-set numbers — rules, traps, solved examples and practice.">
+<link rel="canonical" href="https://trickyssc.com/venn-diagram-notes.html">
+<link rel="alternate" hreflang="en" href="https://trickyssc.com/venn-diagram-notes.html">
+<link rel="alternate" hreflang="hi" href="https://trickyssc.com/venn-diagram-notes-hi.html">
+<link rel="alternate" hreflang="x-default" href="https://trickyssc.com/venn-diagram-notes.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TrickySSC">
+<meta property="og:title" content="Venn Diagram — Tricky Notes, Tricks &amp; Practice for SSC CGL">
+<meta property="og:description" content="Venn Diagram notes for SSC CGL, CHSL and MTS: choosing the diagram for three classes, reading regions, two-set and three-set numbers — rules, traps, solved examples and practice.">
+<meta property="og:url" content="https://trickyssc.com/venn-diagram-notes.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3MMDNVBJQN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3MMDNVBJQN');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Venn Diagram — Tricky Notes, Tricks & Practice for SSC CGL", "description": "Venn Diagram notes for SSC CGL, CHSL and MTS: choosing the diagram for three classes, reading regions, two-set and three-set numbers — rules, traps, solved examples and practice.", "inLanguage": "en", "url": "https://trickyssc.com/venn-diagram-notes.html", "publisher": {"@type": "Organization", "name": "TrickySSC", "url": "https://trickyssc.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://trickyssc.com/"}, {"@type": "ListItem", "position": 2, "name": "Study Notes", "item": "https://trickyssc.com/study-notes.html"}, {"@type": "ListItem", "position": 3, "name": "SSC CGL Notes", "item": "https://trickyssc.com/ssc-cgl-study-notes.html"}, {"@type": "ListItem", "position": 4, "name": "Venn Diagram", "item": "https://trickyssc.com/venn-diagram-notes.html"}]}]}</script>
+<!-- TSSC-TGNOTES-V1: built from telegram-notes/src/chapters -->
+<style>
+:root{--navy:#1f3a68;--ink:#1c2733;--soft:#5a6675;--line:#e3e8ef;--bg:#f7f9fc;
+--green:#eaf7ee;--green-b:#2e7d4f;--cream:#fdf6e3;--cream-b:#b8860b;--blue:#eaf2fb;--blue-b:#1f5fa9;--lilac:#f2eefc;--lilac-b:#6b4fbb;--red:#fdeeee;--red-b:#b3261e;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.65;font-size:16.5px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 60px}
+header.mast{background:var(--navy);color:#fff;padding:26px 18px}
+header.mast .inner{max-width:860px;margin:0 auto}
+header.mast h1{margin:0 0 6px;font-size:26px;line-height:1.3}
+header.mast p{margin:0;opacity:.9;font-size:14.5px}
+.langbar{max-width:860px;margin:0 auto;padding:0 0 10px;font-size:14px}
+.langbar a{color:#fff;text-decoration:underline}
+.crumb{font-size:13px;opacity:.85;margin-bottom:6px}.crumb a{color:#fff}
+.badge{display:inline-block;background:#ffb347;color:#3b2500;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:100px;padding:2px 10px;margin-bottom:8px}
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:22px 0}
+nav.toc h2{margin:0 0 8px;font-size:16px;color:var(--navy)}
+nav.toc ol{margin:0;padding-left:20px;columns:2;column-gap:26px;font-size:14.5px}
+nav.toc a{color:var(--ink);text-decoration:none}
+nav.toc a:hover{text-decoration:underline}
+h2.sec{background:var(--navy);color:#fff;font-size:18px;margin:30px 0 12px;padding:9px 14px;border-radius:6px}
+h3{color:var(--navy);font-size:16.5px;margin:20px 0 8px;border-bottom:1px solid var(--line);padding-bottom:5px}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:5px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f8;color:var(--navy);font-weight:600}
+.tw{overflow-x:auto}
+.box{border-left:4px solid;border-radius:6px;padding:12px 14px;margin:14px 0}
+.ex{background:var(--green);border-color:var(--green-b)}
+.def{background:var(--cream);border-color:var(--cream-b)}
+.hook{background:var(--blue);border-color:var(--blue-b)}
+.why{background:var(--lilac);border-color:var(--lilac-b)}
+.trap{background:var(--red);border-color:var(--red-b)}
+.box b.t{display:block;margin-bottom:4px;font-size:13.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--soft)}
+.f{font-family:"DejaVu Sans",Cambria,Georgia,serif}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0 6px}
+.tile{display:block;background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:8px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.tile b{display:block;color:var(--navy);margin-bottom:3px}
+.tile span{font-size:14px;color:var(--soft)}
+details.pq{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}
+details.pq summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details.pq p{margin:8px 0 2px;color:var(--green-b)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;font-size:14px;color:var(--soft)}
+@media(max-width:640px){nav.toc ol{columns:1}body{font-size:16px}table{font-size:14px}th,td{padding:7px 8px}}
+@media print{header.mast{background:#fff;color:var(--navy)}.langbar,.crumb,.tiles,nav.toc{display:none}h2.sec{background:#fff;color:var(--navy);border:1px solid var(--navy)}}
+
+.tn h2{background:var(--navy);color:#fff;font-size:19px;padding:9px 14px;border-radius:8px;margin:30px 0 12px}
+.tn h3{color:var(--navy);font-size:17px;margin:20px 0 6px}
+.tn table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;font-size:15px}
+.tn th,.tn td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tn th{background:var(--navy);color:#fff}
+.tn tr:nth-child(even) td{background:#f4f7fb}
+.tn .box{border-left:4px solid;border-radius:8px;padding:10px 14px;margin:12px 0}
+.tn .box .t{display:block;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}
+.tn .key{background:#fff3ea;border-color:#F26B1D}.tn .key .t{color:#c2500f}
+.tn .trick{background:var(--blue);border-color:var(--blue-b)}.tn .trick .t{color:var(--blue-b)}
+.tn .ex{background:var(--green);border-color:var(--green-b)}.tn .ex .t{color:var(--green-b)}
+.tn .trap{background:var(--red);border-color:var(--red-b)}.tn .trap .t{color:var(--red-b)}
+.tn .fig{text-align:center;margin:10px 0;overflow-x:auto}.tn .fig svg{max-width:100%;height:auto}
+.tn .f{font-family:Consolas,monospace}
+.tn .steps{counter-reset:s;list-style:none;padding-left:0}
+.tn .steps li{counter-increment:s;padding-left:34px;position:relative;margin:7px 0}
+.tn .steps li:before{content:counter(s);position:absolute;left:0;top:2px;background:#F26B1D;color:#fff;font-weight:700;border-radius:50%;width:23px;height:23px;text-align:center;font-size:13px;line-height:23px}
+.tn .q{margin:9px 0}.tn .ans{background:#eef2f8;border-radius:8px;padding:10px 14px;margin-top:12px}
+.pdfbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-left:4px solid #F26B1D;border-radius:8px;padding:12px 14px;margin:18px 0}
+.pdfbox b{flex:1 1 220px}
+.pdfbox a{background:#F26B1D;color:#fff;text-decoration:none;font-weight:700;border-radius:6px;padding:7px 14px;font-size:14px}
+.pdfbox a.tg{background:#229ED9}
+@media(max-width:640px){.tn table{font-size:13.5px}.tn th,.tn td{padding:6px 7px}}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="langbar"><a href="venn-diagram-notes-hi.html">हिन्दी में पढ़ें →</a></div>
+  <div class="inner">
+    <div class="crumb"><a href="/index.html">Home</a> › <a href="/study-notes.html">Study Notes</a> › <a href="/ssc-cgl-study-notes.html">SSC CGL Notes</a></div>
+    <span class="badge">Tricky Notes</span>
+    <h1>Venn Diagram</h1>
+    <p>Choosing the diagram for three classes, reading regions, two-set and three-set numbers — rules, traps, solved examples and practice · General Intelligence & Reasoning</p>
+  </div>
+</header>
+
+<div class="wrap">
+<!-- TSSC-TGNOTES-PDF --><div class="pdfbox"><b>📘 Download these Tricky Notes as PDF</b><a href="/telegram-notes/pdf/venn-diagram-en.pdf" download>English PDF</a><a href="/telegram-notes/pdf/venn-diagram-hi.pdf" download>हिंदी PDF</a><a class="tg" href="https://t.me/trickyssc" target="_blank" rel="noopener">Daily notes on Telegram</a></div>
+<div class="tn">
+
+<div class="box key"><span class="t">Where it comes</span><b>SSC CGL / CHSL:</b> 1 question in most Tier 1 shifts — choose the diagram that shows three classes, or read a number from a drawn diagram. Target time: <b>20–40 seconds per question</b>.</div>
+
+<h2>1. Type 1 — Choose the diagram for three classes</h2>
+<div class="fig"><svg width="540" height="186" viewBox="0 0 540 186" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, Noto Sans Devanagari, sans-serif"><circle cx="70" cy="92" r="58" fill="#1f5fa9" fill-opacity="0.16" stroke="#1f5fa9" stroke-width="1.8"/><circle cx="70" cy="100" r="38" fill="#2e7d4f" fill-opacity="0.16" stroke="#2e7d4f" stroke-width="1.8"/><circle cx="70" cy="108" r="18" fill="#F26B1D" fill-opacity="0.16" stroke="#F26B1D" stroke-width="1.8"/><circle cx="178" cy="96" r="28" fill="#1f5fa9" fill-opacity="0.16" stroke="#1f5fa9" stroke-width="1.8"/><circle cx="238" cy="96" r="28" fill="#2e7d4f" fill-opacity="0.16" stroke="#2e7d4f" stroke-width="1.8"/><circle cx="208" cy="120" r="24" fill="#F26B1D" fill-opacity="0.16" stroke="#F26B1D" stroke-width="1.8"/><circle cx="320" cy="96" r="42" fill="#1f5fa9" fill-opacity="0.16" stroke="#1f5fa9" stroke-width="1.8"/><circle cx="320" cy="110" r="18" fill="#F26B1D" fill-opacity="0.16" stroke="#F26B1D" stroke-width="1.8"/><circle cx="386" cy="96" r="20" fill="#2e7d4f" fill-opacity="0.16" stroke="#2e7d4f" stroke-width="1.8"/><circle cx="468" cy="96" r="46" fill="#1f5fa9" fill-opacity="0.16" stroke="#1f5fa9" stroke-width="1.8"/><circle cx="448" cy="108" r="16" fill="#F26B1D" fill-opacity="0.16" stroke="#F26B1D" stroke-width="1.8"/><circle cx="490" cy="108" r="16" fill="#2e7d4f" fill-opacity="0.16" stroke="#2e7d4f" stroke-width="1.8"/><text x="70" y="48" font-size="10.5" text-anchor="middle" fill="#1f5fa9" font-weight="700">World</text><text x="70" y="76" font-size="10" text-anchor="middle" fill="#2e7d4f" font-weight="700">India</text><text x="70" y="112" font-size="9" text-anchor="middle" fill="#F26B1D" font-weight="700">Haryana</text><text x="70" y="176" font-size="11" text-anchor="middle" fill="#5a6675" font-weight="700">(1)</text><text x="170" y="84" font-size="10" text-anchor="middle" fill="#1f5fa9" font-weight="700">Men</text><text x="246" y="84" font-size="10" text-anchor="middle" fill="#2e7d4f" font-weight="700">Women</text><text x="208" y="132" font-size="9.5" text-anchor="middle" fill="#F26B1D" font-weight="700">Doctors</text><text x="208" y="176" font-size="11" text-anchor="middle" fill="#5a6675" font-weight="700">(2)</text><text x="320" y="80" font-size="10" text-anchor="middle" fill="#1f5fa9" font-weight="700">Fruits</text><text x="320" y="114" font-size="8.5" text-anchor="middle" fill="#F26B1D" font-weight="700">Mango</text><text x="386" y="100" font-size="8.5" text-anchor="middle" fill="#2e7d4f" font-weight="700">Veg.</text><text x="350" y="176" font-size="11" text-anchor="middle" fill="#5a6675" font-weight="700">(3)</text><text x="468" y="74" font-size="10" text-anchor="middle" fill="#1f5fa9" font-weight="700">Stationery</text><text x="448" y="112" font-size="9" text-anchor="middle" fill="#F26B1D" font-weight="700">Pen</text><text x="490" y="112" font-size="8.5" text-anchor="middle" fill="#2e7d4f" font-weight="700">Pencil</text><text x="468" y="176" font-size="11" text-anchor="middle" fill="#5a6675" font-weight="700">(4)</text></svg></div>
+<ul><li><b>(1) One inside another</b>: every Haryana place is in India, every Indian place is in the World.</li><li><b>(2) Two separate, one overlapping both</b>: men and women never overlap; some men and some women are doctors.</li><li><b>(3) One inside, one separate</b>: every mango is a fruit; no vegetable is a fruit here.</li><li><b>(4) Two separate inside one</b>: pens and pencils are different, both are stationery.</li><li>Other shapes: three separate circles (Tiger, Rose, Iron), three overlapping (Teachers, Women, Mothers), a chain where A overlaps B and B overlaps C but A and C are separate.</li></ul>
+<ol class="steps"><li>Take the classes two at a time and ask: inside, overlapping or separate?</li><li>Start with the biggest class and place the others in it.</li><li>Check with a real example: 'Can a woman be a doctor? Yes → overlap.'</li></ol>
+<div class="box trap"><span class="t">Trap</span>'Some' is enough for an overlap. Some mothers are teachers → the circles overlap. Don't draw one inside the other unless <b>every</b> member belongs.</div>
+
+<h2>2. Type 2 — Read a region in a drawn diagram</h2>
+<div class="fig"><svg width="520" height="250" viewBox="0 0 520 250" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, Noto Sans Devanagari, sans-serif"><circle cx="215" cy="92" r="68" fill="#F26B1D" fill-opacity="0.16" stroke="#F26B1D" stroke-width="1.8"/><text x="120" y="40" font-size="11.5" text-anchor="middle" fill="#F26B1D" font-weight="700">Singers</text><circle cx="305" cy="92" r="68" fill="#1f5fa9" fill-opacity="0.16" stroke="#1f5fa9" stroke-width="1.8"/><text x="400" y="40" font-size="11.5" text-anchor="middle" fill="#1f5fa9" font-weight="700">Dancers</text><circle cx="260" cy="168" r="68" fill="#2e7d4f" fill-opacity="0.16" stroke="#2e7d4f" stroke-width="1.8"/><text x="380" y="236" font-size="11.5" text-anchor="middle" fill="#2e7d4f" font-weight="700">Actors</text><text x="170" y="84" font-size="12.5" text-anchor="middle" fill="#1F2A44" font-weight="700">12</text><text x="350" y="84" font-size="12.5" text-anchor="middle" fill="#1F2A44" font-weight="700">9</text><text x="260" y="218" font-size="12.5" text-anchor="middle" fill="#1F2A44" font-weight="700">7</text><text x="260" y="74" font-size="12.5" text-anchor="middle" fill="#1F2A44" font-weight="700">5</text><text x="208" y="154" font-size="12.5" text-anchor="middle" fill="#1F2A44" font-weight="700">4</text><text x="312" y="154" font-size="12.5" text-anchor="middle" fill="#1F2A44" font-weight="700">3</text><text x="260" y="126" font-size="12.5" text-anchor="middle" fill="#1F2A44" font-weight="700">2</text></svg></div>
+<table><tr><th>Region asked</th><th>Where it is</th><th>Number</th></tr><tr><td>Only singers</td><td>Inside Singers, outside the other two</td><td>12</td></tr><tr><td>Singers and dancers but not actors</td><td>Overlap of Singers and Dancers, outside Actors</td><td>5</td></tr><tr><td>All three</td><td>Centre</td><td>2</td></tr><tr><td>Dancers who are not singers</td><td>Dancers minus the Singers part</td><td>9 + 3 = 12</td></tr><tr><td>Exactly two activities</td><td>The three 'two-only' regions</td><td>5 + 4 + 3 = 12</td></tr><tr><td>Only one activity</td><td>The three 'only' regions</td><td>12 + 9 + 7 = 28</td></tr></table>
+<ul><li>Read the question word by word: 'only', 'but not', 'and' each changes the region.</li><li>For 'X but not Y': stay inside X, step outside Y; the third shape can be either unless stated.</li><li>Some papers use a triangle, a circle, a square and a rectangle in place of circles — the reading is the same.</li></ul>
+<div class="box ex"><span class="t">From the figure</span>How many are actors? 7 + 4 + 3 + 2 = <b>16</b>. How many are singers and actors but not dancers? <b>4</b>.</div>
+
+<h2>3. Type 3 — Two-set numbers</h2>
+<div class="fig"><svg width="520" height="160" viewBox="0 0 520 160" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, Noto Sans Devanagari, sans-serif"><circle cx="215" cy="86" r="66" fill="#F26B1D" fill-opacity="0.16" stroke="#F26B1D" stroke-width="1.8"/><text x="160" y="22" font-size="11.5" text-anchor="middle" fill="#F26B1D" font-weight="700">A</text><circle cx="305" cy="86" r="66" fill="#1f5fa9" fill-opacity="0.16" stroke="#1f5fa9" stroke-width="1.8"/><text x="360" y="22" font-size="11.5" text-anchor="middle" fill="#1f5fa9" font-weight="700">B</text><text x="180" y="90" font-size="11" text-anchor="middle" fill="#F26B1D" font-weight="700">only A</text><text x="260" y="90" font-size="11" text-anchor="middle" fill="#1F2A44" font-weight="700">both</text><text x="340" y="90" font-size="11" text-anchor="middle" fill="#1f5fa9" font-weight="700">only B</text></svg></div>
+<ul><li><b>n(A or B) = n(A) + n(B) − n(both)</b>.</li><li>Only A = n(A) − n(both). Neither = Total − n(A or B).</li><li>If everyone takes at least one: both = n(A) + n(B) − Total.</li><li>'B but not A' is the same as 'only B'.</li></ul>
+<div class="box trick"><span class="t">Quick check</span>60 students, 35 Hindi, 30 English, all take at least one → both = 35 + 30 − 60 = <b>5</b>.</div>
+
+<h2>4. Type 4 — Three-set numbers</h2>
+<ul><li><b>n(at least one) = A + B + C − (A∩B) − (B∩C) − (A∩C) + (A∩B∩C)</b>.</li><li>Only A = A − (A∩B) − (A∩C) + (A∩B∩C).</li><li>Exactly two = (sum of pair overlaps) − 3 × (all three).</li><li>Fastest method: fill the diagram from the centre outwards — all three first, then the 'two-only' regions, then the 'only' regions.</li></ul>
+
+<h2>Common traps</h2>
+<table><tr><th>Trap</th><th>How to avoid it</th></tr><tr><td>'Some' drawn as inside</td><td>Some = overlap; all = inside</td></tr><tr><td>'X and Y' read as 'X and Y only'</td><td>Without 'only', the centre is included</td></tr><tr><td>Pair overlap includes the centre</td><td>Subtract the centre to get 'two-only'</td></tr><tr><td>Neither forgotten</td><td>Total − (at least one)</td></tr><tr><td>Shapes other than circles</td><td>Name each shape before reading regions</td></tr></table>
+
+<h2>Solved examples</h2>
+<div class="keep"><div class="box key"><span class="t">Example 1 — Diagram for classes</span>Which diagram shows India, Haryana and World?</div>
+<p>Haryana is inside India, India is inside the World → <b>three circles one inside another</b> (figure 1).</p></div>
+<div class="keep"><div class="box key"><span class="t">Example 2 — Diagram for classes</span>Which diagram shows Doctors, Men and Women?</div>
+<p>Men and Women are separate; Doctors overlap both → <b>figure 2</b>.</p></div>
+<div class="keep"><div class="box key"><span class="t">Example 3 — Diagram for classes</span>Which diagram shows Fruits, Mangoes and Vegetables?</div>
+<p>Mangoes inside Fruits, Vegetables separate → <b>figure 3</b>.</p></div>
+<div class="keep"><div class="box key"><span class="t">Example 4 — Region</span>In the Singers–Dancers–Actors diagram, which number shows people who are singers and dancers but not actors?</div>
+<p>Overlap of Singers and Dancers, outside Actors → <b>5</b>.</p></div>
+<div class="keep"><div class="box key"><span class="t">Example 5 — Count from a diagram</span>In the same diagram, how many people do only one activity?</div>
+<p>12 + 9 + 7 = <b>28</b>.</p></div>
+<div class="keep"><div class="box key"><span class="t">Example 6 — Two sets</span>In a class of 50, every student studies Hindi or English or both. 22 study only Hindi and 18 study English but not Hindi. How many study both?</div>
+<p>50 − 22 − 18 = <b>10</b>.</p></div>
+<div class="keep"><div class="box key"><span class="t">Example 7 — Three sets</span>Of 100 people, 45 like tea, 40 coffee and 35 milk; 15 like tea and coffee, 12 coffee and milk, 10 tea and milk, and 5 like all three. How many like none?</div>
+<p>At least one = 45 + 40 + 35 − 15 − 12 − 10 + 5 = 88. None = 100 − 88 = <b>12</b>.</p></div>
+<div class="keep"><div class="box key"><span class="t">Example 8 — Neither</span>250 students: 120 prepare for JEE, 150 for NEET and 40 for both. How many prepare for neither?</div>
+<p>Either = 120 + 150 − 40 = 230. Neither = 250 − 230 = <b>20</b>.</p></div>
+
+<h2 class="pb">Practice questions</h2>
+<div class="q"><b>Q1.</b> Which diagram best shows Teachers, Women and Mothers?</div><div class="q"><b>Q2.</b> Which diagram best shows Pen, Pencil and Stationery?</div><div class="q"><b>Q3.</b> Which diagram best shows Moon, Sun and Stars?</div><div class="q"><b>Q4.</b> In the Singers–Dancers–Actors diagram, how many are only singers?</div><div class="q"><b>Q5.</b> In the same diagram, how many do exactly two activities?</div><div class="q"><b>Q6.</b> In the same diagram, how many dancers are not actors?</div><div class="q"><b>Q7.</b> In a group of 60, 35 speak Hindi and 30 speak English; everyone speaks at least one. How many speak both?</div><div class="q"><b>Q8.</b> 120 people: 70 like cricket, 50 football, 20 both. How many like neither?</div><div class="q"><b>Q9.</b> 30 play cricket, 25 hockey, 20 football; 10 play cricket and hockey, 8 hockey and football, 6 cricket and football, 4 all three. How many play exactly one game?</div><div class="q"><b>Q10.</b> Which diagram best shows Animals, Cats and Dogs?</div><div class="ans"><b>Answers:</b> <b>Q1.</b> Three overlapping circles &nbsp;|&nbsp; <b>Q2.</b> Two separate circles inside one &nbsp;|&nbsp; <b>Q3.</b> Sun inside Stars, Moon separate &nbsp;|&nbsp; <b>Q4.</b> 12 &nbsp;|&nbsp; <b>Q5.</b> 12 (5 + 4 + 3) &nbsp;|&nbsp; <b>Q6.</b> 14 (9 + 5) &nbsp;|&nbsp; <b>Q7.</b> 5 &nbsp;|&nbsp; <b>Q8.</b> 20 &nbsp;|&nbsp; <b>Q9.</b> 39 (18 + 11 + 10) &nbsp;|&nbsp; <b>Q10.</b> Two separate circles inside one</div>
+
+<h2>Time strategy</h2>
+<ul><li>Diagram-choice questions: 15–20 seconds — decide each pair (inside / overlap / separate) and match the picture.</li><li>Region questions: put your finger on each shape named; 'only' and 'but not' are the words that decide the answer.</li><li>Number questions: draw the diagram and fill from the centre; never add the pair numbers directly.</li></ul>
+
+</div>
+
+<h2 class="sec">Practise this chapter</h2>
+<div class="tiles"><a class="tile" href="ssc-cgl-venn-diagram-questions.html"><b>Chapter tests</b><span>Venn Diagram — Level 1 and Level 2, with solutions</span></a><a class="tile" href="ssc-cgl-study-notes.html#reasoning"><b>All study notes</b><span>Every SSC CGL chapter</span></a><a class="tile" href="ssc-cgl-pyq.html"><b>CGL previous years</b><span>Real questions, shift by shift</span></a><a class="tile" href="ssc-cgl-mock-test.html"><b>Full mock tests</b><span>Practise it under time pressure</span></a></div>
+
+<footer>
+  <p>TrickySSC — free SSC exam preparation. Tricky Notes of Venn Diagram for SSC CGL, CHSL, CPO and MTS.</p>
+  <p><a href="venn-diagram-notes-hi.html">यही नोट्स हिन्दी में पढ़ें</a></p>
+</footer>
+
+</div>
+<script src="/tssc-getapp.js" defer></script>
+</body>
+</html>

@@ -7,7 +7,7 @@ publish(root, slug)  -> builds <slug>-notes.html and <slug>-notes-hi.html from t
 Pure Python (no Chrome needed), so it runs inside GitHub Actions.
 """
 import os, re, json, html as H, datetime
-from lib import SUBJECT_LABEL
+from lib import SUBJECT_LABEL, ssc_clean
 
 SITE = "https://trickyssc.com/"
 PDF_URL = "/telegram-notes/pdf/{slug}-{lang}.pdf"
@@ -78,7 +78,8 @@ def pdf_box(slug, lang):
             f'<a class="tg" href="https://t.me/trickyssc" target="_blank" rel="noopener">{x["tg"]}</a></div>')
 
 
-def page(root, ch, lang):
+def page(root, ch, lang, clean=True):
+    """clean=False keeps the UP Police lines (pyq-kits/up-notes builds its own pages from this)."""
     x = TXT[lang]; slug = ch["slug"]
     name = f"{slug}-notes{'-hi' if lang == 'hi' else ''}.html"
     other = f"{slug}-notes{x['other']}.html"
@@ -139,7 +140,7 @@ def page(root, ch, lang):
 <div class="wrap">
 {pdf_box(slug, lang)}
 <div class="tn">
-{ch[lang]}
+{ssc_clean(ch[lang]) if clean else ch[lang]}
 </div>
 
 <h2 class="sec">{x["practise"]}</h2>

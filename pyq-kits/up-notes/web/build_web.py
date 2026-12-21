@@ -235,7 +235,7 @@ import up_notes_json as APP, webpages
 TD=f'{OUT}/_tricky'; os.makedirs(TD,exist_ok=True); shutil.copy(f'{ROOT}/ages-notes.html',TD)
 for m in sorted(glob.glob(ROOT+'/telegram-notes/src/chapters/c*.py')):
     ch=importlib.import_module('chapters.'+os.path.basename(m)[:-3]).CHAPTER
-    if ch.get('hub'): webpages.page(TD,ch,'en'); webpages.page(TD,ch,'hi')
+    if ch.get('hub'): webpages.page(TD,ch,'en',clean=False); webpages.page(TD,ch,'hi',clean=False)
 APP.P=OUT; TRK={}
 def site(*ls):
     o=[]
