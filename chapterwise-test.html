@@ -1679,7 +1679,19 @@ const SUBJ=qs.get('subject')||'';
 const CHID=qs.get('chapter')||qs.get('chapterId')||'';
 // Optional &level=1|2 — deep-links straight to that level's test grid,
 // so a Start Level button on a chapter page skips the level chooser.
-const DEEP_LEVEL=(function(){const n=parseInt(qs.get('level'),10);return (n>=1&&n<=2)?n:0;})();
+/* TSSC-UPCW-V1 (21 Dec 2026): ?up=con|si = opened from a UP Police chapter-wise test page.
+   Level 1 only, no negative marking (Constable +2, SI +2.5), 20 minutes, its own leaderboard,
+   back links to the UP page. Without ?up nothing on this page changes. */
+const UPX=(function(){const u=qs.get('up'),e=qs.get('exam');return (u==='con'||u==='si')?u:(e==='up-police-constable'?'con':(e==='up-police-si'?'si':''));})();   /* the dashboard's Re-attempt / Solutions links carry only exam= */
+const UP_EXAM=UPX?('up-police-'+(UPX==='si'?'si':'constable')):'';
+const CW_POS=UPX==='si'?2.5:2, CW_NEG=UPX?0:0.5, CW_MINS=UPX?20:15;
+const UP_NAME=UPX==='si'?'UP Police SI':'UP Police Constable';
+const UP_HUB=UPX?('/up-police-'+(UPX==='si'?'si':'constable')+'-chapter-wise-test.html'):'';
+const UP_ROW=(function(){const r=qs.get('row')||'';return /^ch-[a-z0-9-]+$/.test(r)?r:'';})();
+const CW_BROWSE=UPX?('<a href="'+UP_HUB+'" style="color:var(--saffron,#FF6B00);font-weight:700;">Browse '+UP_NAME+' chapters &rarr;</a>')
+  :'<a href="/ssc-cgl-chapterwise.html" style="color:var(--saffron,#FF6B00);font-weight:700;">Browse SSC CGL chapters &rarr;</a>';
+window.__cwMk=[CW_POS,CW_NEG];
+const DEEP_LEVEL=(function(){if(UPX)return 1;const n=parseInt(qs.get('level'),10);return (n>=1&&n<=2)?n:0;})();
 const DEEP_TEST=(function(){const n=parseInt(qs.get('test'),10);return (n>=1&&n<=20)?n:0;})();
 const DEEP_LANG=(function(){const l=qs.get('lang');return (l==='en'||l==='hi')?l:'';})();
 /* TSSC-REVIEW-V1 (2026-09-10) — `&review=<attemptId>` reopens the solutions of
@@ -1692,8 +1704,8 @@ let REVIEW_DOC=null;
    together like every other paper): cw_<chapterId stripped>_L<level>_T<test>.
    Written by recordScore() from leaderboard.js at submit, read by rank.html
    (?paper=<key>) and by the dashboard's rank / topper / time cards.         */
-function cwLbKey(lv,tn){ return 'cw_'+String(CHID||'chapter').replace(/[^a-zA-Z0-9]/g,'')+'_L'+(lv||1)+'_T'+(tn||1); }
-function cwLbName(lv,tn){ return (cMeta?cMeta.name:'Chapter test')+' · Level '+(lv||1)+' · Test '+(tn||1); }
+function cwLbKey(lv,tn){ return 'cw_'+String(CHID||'chapter').replace(/[^a-zA-Z0-9]/g,'')+'_L'+(lv||1)+'_T'+(tn||1)+(UPX?'_UP'+UPX.toUpperCase():''); }
+function cwLbName(lv,tn){ return (cMeta?cMeta.name:'Chapter test')+(UPX?' · '+UP_NAME:' · Level '+(lv||1))+' · Test '+(tn||1); }
 /* Coming BACK from rank.html reloads this page (Firebase blocks bfcache), which
    would drop the student on the instructions screen. If the last submit on this
    very test was noted in sessionStorage, reopen it in review mode instead.  */
@@ -1828,6 +1840,19 @@ async function init(){
   document.getElementById('chTitle').textContent=cMeta.name;
   document.getElementById('chSub').innerHTML='<b style="color:'+sMeta.color+'">'+sMeta.l+'</b> · SSC CGL chapter-wise practice';
   document.title=cMeta.name+' – SSC CGL Chapter-wise Test | TrickySSC';
+  if(UPX){ try{   /* TSSC-UPCW-V1: UP Police names, links and marking on the header and the instructions */
+    document.getElementById('crumb').innerHTML=
+      '<a href="https://trickyssc.com/index.html">Home</a><span class="sep">/</span>'+
+      '<a href="https://trickyssc.com/up-police-'+(UPX==='si'?'si':'constable')+'.html">'+UP_NAME+'</a><span class="sep">/</span>'+
+      '<a href="'+cwHubPage()+'">Chapter-wise tests</a><span class="sep">/</span>'+
+      '<span class="here">'+cMeta.name+'</span>';
+    document.getElementById('chSub').innerHTML='<b style="color:'+sMeta.color+'">'+sMeta.l+'</b> · '+UP_NAME+' chapter-wise test · no negative marking';
+    document.title=cMeta.name+' – '+UP_NAME+' Chapter-wise Test | TrickySSC';
+    const c=document.querySelector('.instr-mark-row.correct .instr-mark-val'), w=document.querySelector('.instr-mark-row.wrong .instr-mark-val'),
+          wd=document.querySelector('.instr-mark-row.wrong .instr-mark-desc'), nt=document.querySelector('.instr-marking-note'), mx=document.getElementById('cwInstrMax');
+    if(c) c.textContent='+'+CW_POS.toFixed(2); if(w) w.textContent='0'; if(wd) wd.textContent='No negative marking';
+    if(nt&&mx){ nt.textContent='Total marks = Correct \u00d7 '+CW_POS+' (no negative marking) \u2022 Maximum marks: '; nt.appendChild(mx); }
+  }catch(_){} }
 
   /* ── ONE TEST, ONE QUERY ───────────────────────────────────────────────
      This page plays a single test. The chapter page already decided which one,
@@ -1837,7 +1862,7 @@ async function init(){
   if(!DEEP_LEVEL || !DEEP_TEST){
     // Bare chapter link (old bookmark or shared URL) — send them to the page
     // that lists the tests instead of showing a chooser here.
-    location.replace('/ssc-cgl-chapterwise.html');
+    location.replace(UPX?cwHubPage():'/ssc-cgl-chapterwise.html');
     return;
   }
 
@@ -1854,7 +1879,7 @@ async function init(){
          '<div style="margin-top:0.6rem;font-size:0.85rem;color:#64748B;">'+
          (pack.read||0)+' documents matched the chapter, level and test number; '+
          (pack.wrongMeta||0)+' of them were not tagged type "chapterwise" for exam '+EXAM+'.</div>'+
-         '<div style="margin-top:0.6rem;"><a href="/ssc-cgl-chapterwise.html" style="color:var(--saffron,#FF6B00);font-weight:700;">Browse SSC CGL chapters &rarr;</a></div>');
+         '<div style="margin-top:0.6rem;">'+CW_BROWSE+'</div>');
     return;
   }
   S.cur = pack;
@@ -1880,7 +1905,7 @@ async function init(){
   }catch(err){
     fail('Could not open this test.<div style="margin-top:0.6rem;font-size:0.85rem;color:#64748B;">'+
          (err && err.message ? err.message : String(err)) +
-         '</div><div style="margin-top:0.6rem;"><a href="/ssc-cgl-chapterwise.html" style="color:var(--saffron,#FF6B00);font-weight:700;">Browse SSC CGL chapters &rarr;</a></div>');
+         '</div><div style="margin-top:0.6rem;">'+CW_BROWSE+'</div>');
     return;
   }
   setTimeout(function(){
@@ -1889,7 +1914,7 @@ async function init(){
     if(sc && sc.style.display!=='block'){
       fail('Loaded '+S.cur.en.length+' English and '+S.cur.hi.length+' Hindi questions for Level '+
            DEEP_LEVEL+' Test '+DEEP_TEST+', but the start screen did not open.'+
-           '<div style="margin-top:0.6rem;"><a href="/ssc-cgl-chapterwise.html" style="color:var(--saffron,#FF6B00);font-weight:700;">Browse SSC CGL chapters &rarr;</a></div>');
+           '<div style="margin-top:0.6rem;">'+CW_BROWSE+'</div>');
     }
   }, 400);
 }
@@ -1941,7 +1966,7 @@ window.__tsscResumeAdapter={
 let currentUser=null;
 let authReady=false;          // true once onAuthStateChanged has fired at least once
 let exam='ssc-cgl',year='',mockMeta=null,_reportTestId='';
-const CW={lv:null,tn:null,lang:'en',timed:false,mins:15};
+const CW={lv:null,tn:null,lang:'en',timed:false,mins:CW_MINS};
 const cwEl=()=>document.getElementById('cwPlayer');
 /* ── TSSC-PRACTICE-V1: untimed practice mode ── */
 let pracSeen={};   // question index -> true once View Solution was tapped (answer locked)
@@ -2075,7 +2100,7 @@ function pracPaint(){
   document.querySelectorAll('.legend').forEach(function(el){ el.innerHTML=lg; });
 }
 window.cwSetTimed=(t)=>{
-  CW.timed=!!t; CW.mins=15;
+  CW.timed=!!t; CW.mins=CW_MINS;
   const bT=document.getElementById('cwModeTimed'), bF=document.getElementById('cwModeFree');
   if(bT) bT.classList.toggle('on', !!t);
   if(bF) bF.classList.toggle('on', !t);
@@ -2097,7 +2122,7 @@ window.launch=async(timed)=>{
                   ' — check that level, testNum and qNum are stored as numbers and type is "chapterwise".');
     return;
   }
-  CW.lv=lv; CW.tn=tn; CW.lang=useLang; CW.timed=!!timed; CW.mins=15;
+  CW.lv=lv; CW.tn=tn; CW.lang=useLang; CW.timed=!!timed; CW.mins=CW_MINS;
   const _bT=document.getElementById('cwModeTimed'), _bF=document.getElementById('cwModeFree');
   if(_bT) _bT.classList.toggle('on', CW.timed);
   if(_bF) _bF.classList.toggle('on', !CW.timed);
@@ -2119,7 +2144,7 @@ window.launch=async(timed)=>{
   _reportTestId=(CHID||'chapter')+'_L'+lv+'_T'+tn+(useLang==='hi'?'_hi':'_en');
   if(window.cwResetRating) window.cwResetRating();
 
-  const subTxt='Level '+lv+' \u00b7 '+(sMeta?sMeta.short:'')+' \u00b7 SSC CGL \u00b7 '+(useLang==='hi'?'\u0939\u093f\u0902\u0926\u0940':'English');
+  const subTxt=(UPX?'':'Level '+lv+' \u00b7 ')+(sMeta?sMeta.short:'')+' \u00b7 '+(UPX?UP_NAME:'SSC CGL')+' \u00b7 '+(useLang==='hi'?'\u0939\u093f\u0902\u0926\u0940':'English');
   document.getElementById('examTitle').textContent=(cMeta?cMeta.name:'Chapter Test')+' \u00b7 Test '+tn;
   document.getElementById('userName').textContent=subTxt;
   document.getElementById('cwInstrTitle').textContent=(cMeta?cMeta.name:'Chapter Test')+' \u2014 Test '+tn;
@@ -2137,7 +2162,7 @@ window.launch=async(timed)=>{
 
 function cwFillInstr(){
   const n=questions.length;
-  const mx=document.getElementById('cwInstrMax'); if(mx) mx.textContent=(n*2);
+  const mx=document.getElementById('cwInstrMax'); if(mx) mx.textContent=(n*CW_POS);
   const t=document.getElementById('cwInstrTime'); if(!t) return;
   t.innerHTML = CW.timed
     ? '<li>This test has a single <strong>'+CW.mins+'-minute</strong> timer shown at the top.</li>'
@@ -2268,7 +2293,7 @@ function cwChapterPageGuess(){
   const slug=CW_PAGE_SLUG_OVERRIDE[CHID] || CHID.replace(/^[a-z_]+\./,'');
   return /^[a-z0-9-]+$/.test(slug) ? '/ssc-cgl-'+slug+'-questions.html' : '';
 }
-function cwHubPage(){ return SUBJ==='quant' ? '/ssc-cgl-quant-chapter-wise-test.html' : '/ssc-cgl-chapterwise.html'; }
+function cwHubPage(){ if(UPX) return UP_HUB+'#'+(UP_ROW||(SUBJ==='quant'?'s3':'s4')); return SUBJ==='quant' ? '/ssc-cgl-quant-chapter-wise-test.html' : '/ssc-cgl-chapterwise.html'; }
 function cwUrlExists(u){
   return new Promise(res=>{
     let done=false; const fin=v=>{ if(!done){ done=true; res(v); } };
@@ -2280,6 +2305,7 @@ function cwUrlExists(u){
   });
 }
 async function cwGoToChapterPage(){
+  if(UPX){ location.href=cwHubPage(); return; }   /* TSSC-UPCW-V1 */
   const ref=cwReferrerPath();
   if(!REVIEW_ID && cwIsChapterPage(ref) && history.length>1){ history.back(); return; }
   let target='';
@@ -2411,11 +2437,11 @@ async function saveChapterAttempt(correct,wrong,skip,marks,pct){
   }
   if(!uid) return;                        // anonymous — nothing to attribute
   const chKey=String(CHID||'chapter').replace(/[^a-zA-Z0-9]/g,'');
-  const attemptId='cw_'+uid+'_'+chKey+'_L'+CW.lv+'_T'+CW.tn+'_'+CW.lang;
+  const attemptId='cw_'+uid+'_'+chKey+'_L'+CW.lv+'_T'+CW.tn+'_'+CW.lang+(UPX?'_up'+UPX:'');   /* TSSC-UPCW-V1: UP attempts kept apart from SSC ones */
   const attempt={
     uid,
     type:'chapterwise',
-    exam:EXAM,                            // 'ssc-cgl'
+    exam:(UP_EXAM||EXAM),                 // 'ssc-cgl'; the UP Police exam id when opened from a UP page (TSSC-UPCW-V1)
     examName:(cMeta?cMeta.name:'Chapter Test'),
     subject:SUBJ,                         // form key: quant / gk / reasoning ...
     chapter:CHID, chapterId:CHID,
@@ -2427,6 +2453,7 @@ async function saveChapterAttempt(correct,wrong,skip,marks,pct){
     name:uname, email:uemail, phone:uphone,
     answers:(window._cwAnsLog||[]), timeUsed:(window._cwTimeUsed||0), analyticsV:1,   // TSSC-ANSWERS-V1
     lbKey:cwLbKey(CW.lv,CW.tn),                                                       // TSSC-CWRANK-V1
+    ...(UPX?{up:UPX,course:UP_NAME,maxMarks:questions.length*CW_POS}:{}),             // TSSC-UPCW-V1
     timestamp:serverTimestamp(),
     clientSubmittedAt:new Date().toISOString()
   };
@@ -2434,7 +2461,7 @@ async function saveChapterAttempt(correct,wrong,skip,marks,pct){
      qstats counters the dashboard's "% got it right" / "Avg time" read (TSSC-QSTATS/QTIME shape). */
   try{
     const lbKey=cwLbKey(CW.lv,CW.tn);
-    recordScore({uid, displayName:uname, paperId:lbKey, paperName:cwLbName(CW.lv,CW.tn), marks, maxMarks:questions.length*2, accuracy:pct, subjectMarks:{}, timeUsed:(window._cwTimeUsed||0)}).catch(()=>{});
+    recordScore({uid, displayName:uname, paperId:lbKey, paperName:cwLbName(CW.lv,CW.tn), marks, maxMarks:questions.length*CW_POS, accuracy:pct, subjectMarks:{}, timeUsed:(window._cwTimeUsed||0)}).catch(()=>{});
     const _qs={}; (window._cwAnsLog||[]).forEach(x=>{ const _t=Math.max(0,Math.round(Number(x.t)||0)); _qs['q'+x.q]={a:increment(x.r==='k'?0:1),c:increment(x.r==='c'?1:0),ts:increment(_t),tn:increment(_t>0?1:0)}; });
     (window.__tsscLbFirst||Promise.resolve(true)).then(_f=>_f===false?null:setDoc(doc(db,'qstats',lbKey),{n:increment(1),total:questions.length,updatedAt:serverTimestamp(),q:_qs},{merge:true})).catch(()=>{});
     /* TSSC-TOPPER-V1 — best attempt so far into qstats/{key}.top (see the full-paper engines) */
@@ -2575,8 +2602,8 @@ window.submitTest=async(auto)=>{
   questions.forEach((q,i)=>{ const a=answers[i]; if(!a) skip++; else if(a===q.correct) correct++; else wrong++;
     window._cwAnsLog.push({q:(parseInt(q.qNum,10)||(i+1)),ch:String(q.chapter||CHID||'').trim(),d:String(q.difficulty||'').trim().toLowerCase(),a:a||'',c:String(q.correct||''),r:(!a?'k':(a===q.correct?'c':'w')),t:Math.round((_qtime[i]||0)/1000)}); });
   window._cwTimeUsed=Math.round(Object.values(_qtime).reduce((x,y)=>x+y,0)/1000);
-  const marks=(correct*2-wrong*0.5);
-  const max=questions.length*2;
+  const marks=(correct*CW_POS-wrong*CW_NEG);
+  const max=questions.length*CW_POS;
   const pct= max? Math.round((marks/max)*1000)/10 : 0;
   if(!REVIEW_ID){
     /* TSSC-DAILYLIMIT-V1 — every real submit counts toward the day's limit; a test with
@@ -2599,8 +2626,8 @@ window.submitTest=async(auto)=>{
     +'<div class="result-verdict '+vcls+'" style="display:inline-flex;">'+vmsg+'</div>'
     +(REVIEW_ID?'<div style="font-size:12px;color:#22C55E;margin-top:8px;">\ud83d\udcd6 Reviewing your attempt'+(function(){try{const t=REVIEW_DOC&&(REVIEW_DOC.timestamp&&REVIEW_DOC.timestamp.toDate?REVIEW_DOC.timestamp.toDate():(REVIEW_DOC.clientSubmittedAt?new Date(REVIEW_DOC.clientSubmittedAt):null));return (t&&!isNaN(t))?' of '+t.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';}catch(_){return '';}})()+' \u2014 nothing is saved or counted again.</div>':'')
     +'<div class="stats">'
-      +'<div class="stat"><div class="stat-val" style="color:#22C55E">'+correct+'</div><div class="stat-lbl">Correct<br><span style="font-size:9px;color:#94A3B8;">+2 each</span></div></div>'
-      +'<div class="stat"><div class="stat-val" style="color:#EF4444">'+wrong+'</div><div class="stat-lbl">Wrong<br><span style="font-size:9px;color:#94A3B8;">\u22120.5 each</span></div></div>'
+      +'<div class="stat"><div class="stat-val" style="color:#22C55E">'+correct+'</div><div class="stat-lbl">Correct<br><span style="font-size:9px;color:#94A3B8;">+'+CW_POS+' each</span></div></div>'
+      +'<div class="stat"><div class="stat-val" style="color:#EF4444">'+wrong+'</div><div class="stat-lbl">Wrong<br><span style="font-size:9px;color:#94A3B8;">'+(CW_NEG?'\u2212'+CW_NEG+' each':'no negative')+'</span></div></div>'
       +'<div class="stat"><div class="stat-val" style="color:#EAB308">'+skip+'</div><div class="stat-lbl">Skipped</div></div>'
       +'<div class="stat" style="background:#FFF7ED;border-color:#FED7AA;"><div class="stat-val" style="color:#FF6B00;">'+marks.toFixed(1)+'</div><div class="stat-lbl">Marks</div></div>'
     +'</div>'
@@ -2611,7 +2638,7 @@ window.submitTest=async(auto)=>{
       +'<button class="cw-res-done" onclick="location.href=\'test-analysis.html\'">\ud83d\udcca Analyse your performance here</button>'
     +'</div>'
     +'</div>';
-  try{ const _pb=document.getElementById('cwMockOffer'); if(_pb) _pb.innerHTML=''; if(window.tsscResultPass) window.tsscResultPass({isMock:false,exam:exam,readEnt:cwReadEntitlement}); }catch(e){}   /* TSSC-RESULTPASS-V1: plans moved from under the result to a once-a-day popup */
+  try{ const _pb=document.getElementById('cwMockOffer'); if(_pb) _pb.innerHTML=''; if(window.tsscResultPass&&!UPX) window.tsscResultPass({isMock:false,exam:exam,readEnt:cwReadEntitlement}); }catch(e){}   /* TSSC-RESULTPASS-V1: plans moved from under the result to a once-a-day popup */
   document.getElementById('testScreen').style.display='none';
   document.body.classList.remove('tssc-practice');
   document.getElementById('resultScreen').style.display='block';
@@ -3923,7 +3950,7 @@ init();
     if(lbM==null||!(lbM>0)){ /* no leaderboard score yet: each question on its own */
       its.forEach(function(it){var q=it.getAttribute('data-qn'),pc=pcOf(it),pOk=Math.min(0.97,0.5+pc/100*0.55),u=seed(q+'p');
         var r=u<pOk?'c':(u<pOk+(1-pOk)*0.6?'w':'k');m[q]=r+(r==='k'?0:topTime(it,q));});return m;}
-    var mk=/tier2/i.test(location.pathname)?[3,1]:[2,0.5];
+    var mk=window.__cwMk||(/tier2/i.test(location.pathname)?[3,1]:[2,0.5]);
     var sm=LBT.subjectMarks||{},keys=Object.keys(sm),byKind={},plan=[],sum=0,ok=keys.length>1;
     its.forEach(function(it){var k=secKind(it)||'_';(byKind[k]=byKind[k]||[]).push(it);});
     keys.forEach(function(k){var kk=kindOf(k),v=Number(sm[k])||0;sum+=v;if(!kk||!byKind[kk])ok=false;else plan.push([byKind[kk],v]);});
@@ -4092,7 +4119,7 @@ init();
     var vp=visiblePanel(), ci=vp&&cur(vp);
     var h=ring(cnt.correct,all.length,'#22C55E','Correct')+ring(cnt.wrong,all.length,'#EF4444','Incorrect')+ring(cnt.skip,all.length,'#94A3B8','Unattempted');
     var tl='';
-    if(QS){ if(!TOPMAP)TOPMAP=buildTopMap(); var tc={c:0,w:0,k:0}, mk=/tier2/i.test(location.pathname)?[3,1]:[2,0.5];
+    if(QS){ if(!TOPMAP)TOPMAP=buildTopMap(); var tc={c:0,w:0,k:0}, mk=window.__cwMk||(/tier2/i.test(location.pathname)?[3,1]:[2,0.5]);
       all.forEach(function(it){var t=String(TOPMAP[it.getAttribute('data-qn')]||'k0').charAt(0);if(tc[t]!=null)tc[t]++;});
       tl='<div class="rvp-topline">👑 Topper: <b>'+(Math.round((tc.c*mk[0]-tc.w*mk[1])*10)/10)+' marks</b> · ✓ '+tc.c+' · ✕ '+tc.w+' · – '+tc.k+'</div>'; }
     h='<div class="rvp-rings">'+h+'</div>'+tl+'<div class="rvp-flt">'

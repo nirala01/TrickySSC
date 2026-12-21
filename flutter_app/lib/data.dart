@@ -403,7 +403,7 @@ class CardDef {
   final String dir;
   bool get soon => tag.toUpperCase().contains('SOON');
   const CardDef(this.key, this.title, this.sub, this.icon, this.tag, this.url, this.c1, this.c2, this.details, this.list, [this.open = '', this.place = '', this.dir = '']);
-  static const knownScreens = {'topq', 'notes', 'pyqsec', 'chpyq'};
+  static const knownScreens = {'topq', 'notes', 'pyqsec', 'chpyq', 'chmock'};
   static CardDef? fromJson(Map j) {
     final title = '${j['title'] ?? ''}'.trim();
     final list = j['list'] is Map ? PaperDef.fromJson(j['list'] as Map, card: true) : null;

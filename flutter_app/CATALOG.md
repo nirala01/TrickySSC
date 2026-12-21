@@ -232,3 +232,13 @@ The Home headings read "Paid · Mock tests" and "Free · Papers, notes & current
 
 Each section is a normal topic: notes in `ca-topics/<id>.json` (Hindi in `ca-topics/hi/<id>.json`), questions uploaded as chapter-test rows with `chapterId` = the id and `year` = the month. `ready: false` shows the section as coming soon.
 The set shows as a card at the end of the Current Affairs screen. For UP Police it takes the place of the "coming soon" card. An app older than 21 Dec 2026 does not show sets.
+
+### Chapter-wise tests of a course by exam section (TSSC-UPCW-V1, app builds from 21 Dec 2026)
+
+A card with `"open": "chmock"` and `"dir": "up-constable"` opens the section-wise chapter list read from
+`trickyssc.com/chapter-tests/up-constable.json` (written by `pyq-kits/up-notes/web/build_web.py`, never by hand).
+Each chapter row lists the chapter ids of the chapter-test bank it uses (`ids`); a row with no ids shows SOON.
+Only Level 1 tests are shown, marked the course's way (UP Police: +2 Constable / +2.5 SI, no negative, 20 minutes),
+and saved as that course's own attempts (`exam` = the course id, `up` = con / si, key ends `_UPCON` / `_UPSI`).
+To give a chapter its tests later: add its ids to `CWX` in `build_web.py`, rebuild, push. No app update.
+An older app shows the card's `list.soon` line instead.

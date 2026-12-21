@@ -821,7 +821,7 @@ Future<Paper> _loadChapterAttemptPaper(Map<String, dynamic> a) async {
   name = name.replaceAll(RegExp(r'\s*\((PYQ|Top Questions)\)\s*$'), '').trim();
   if (a['type'] != 'pyq-chapter') {
     final lv = int.tryParse(s0(a['level'])) ?? 1;
-    return loadChapterTest(chapterId: cid, chapterName: name.isEmpty ? 'Chapter test' : name, subject: subject, level: lv, testNum: tn, lang: lang);
+    return loadChapterTest(chapterId: cid, chapterName: name.isEmpty ? 'Chapter test' : name, subject: subject, level: lv, testNum: tn, lang: lang, up: upOfAttempt(a));
   }
   final top = a['tier'] == 'top' || a['src'] == 'top';
   // TSSC-UPCH-APP-V1: a course's own chapter-wise PYQs (tier "upp" / "upsi") live in pyq-chapters/<tier>/

@@ -1,0 +1,146 @@
+<style>
+/* TSSC-UPCW-V1 — Level 1 maths and reasoning tests under their chapter rows */
+.upch-b{font:800 0.82rem Rajdhani,sans-serif;letter-spacing:0.02em;color:#fff;background:#FF6B00;border:0;border-radius:999px;padding:0.32rem 0.8rem;white-space:nowrap;cursor:pointer;}
+.upch-b[disabled]{background:none;color:#64748B;font:600 0.8rem Inter,sans-serif;padding:0;cursor:default;}
+.upch-p{flex:0 0 100%;margin:0.5rem 0 0.2rem;}
+.upch-p[hidden]{display:none;}
+.upch-i{font-size:0.8rem;color:#475569;margin:0 0 0.5rem;}
+.upch-g{font:800 0.8rem Rajdhani,sans-serif;letter-spacing:0.05em;text-transform:uppercase;color:#1F2A44;margin:0.7rem 0 0.35rem;}
+.upch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0.5rem;}
+.upch-tt{border:1px solid #DDE4EE;border-radius:10px;padding:0.55rem 0.6rem;background:#F8FAFC;display:flex;flex-direction:column;gap:0.35rem;}
+.upch-tt.done{background:#F0FDF4;border-color:#BBF7D0;}
+.upch-tt b{font:800 0.95rem Rajdhani,sans-serif;color:#1A202C;}
+.upch-tt small{font-size:0.72rem;color:#64748B;}
+.upch-tt .ok{font:800 0.68rem Rajdhani,sans-serif;color:#15803D;letter-spacing:0.04em;}
+.upch-tt a{display:block;text-align:center;text-decoration:none;font:800 0.8rem Rajdhani,sans-serif;border-radius:8px;padding:0.38rem 0.3rem;}
+.upch-tt a.go{background:#FF6B00;color:#fff;}
+.upch-tt a.hi{background:#fff;color:#C2500F;border:1.5px solid #FFD0AE;font-family:Hind,sans-serif;font-weight:700;}
+.upch-tt a.re{background:#fff;color:#C2500F;border:1.5px solid #FFD0AE;}
+.upch-tt a.sol{background:#fff;color:#0D9488;border:1.5px solid #5EEAD4;}
+.upch-tt a.an{background:#fff;color:#4F46E5;border:1.5px solid #C7D2FE;}
+.upch-e{font-size:0.82rem;color:#B45309;}
+</style>
+<script>
+/* TSSC-UPCW-V1 (21 Dec 2026) — the maths and reasoning chapter tests already in the bank
+   (questions: type chapterwise, Level 1) shown under each UP chapter row. Counts are one
+   COUNT query per chapter, run when a group is opened, cached 6 hours; the test list of a
+   chapter is read when its button is tapped. Tests open in chapterwise-test.html?up=…,
+   which marks them the UP way (no negative marking). */
+(function(){
+  var UP='__UP__', UPEX='__UPEX__';
+  var BASE='https://firestore.googleapis.com/v1/projects/trickyssc-17bb3/databases/(default)/documents:';
+  var KEY='AIzaSyC4kjEYEZ6Zit9su9V5xpUhMd7vLhE90zA', TTL=6*3600*1000;
+  function eq(p,v){ return {fieldFilter:{field:{fieldPath:p},op:'EQUAL',value:(typeof v==='number')?{integerValue:String(v)}:{stringValue:v}}}; }
+  function post(ep,body){ return fetch(BASE+ep+'?key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }); }
+  function cget(k){ try{ var c=JSON.parse(localStorage.getItem(k)||'null'); if(c&&(Date.now()-c.t)<TTL) return c.v; }catch(e){} return null; }
+  function cset(k,v){ try{ localStorage.setItem(k,JSON.stringify({t:Date.now(),v:v})); }catch(e){} }
+  function ids(li){ return (li.getAttribute('data-cw')||'').split(',').filter(Boolean).map(function(s){ var p=s.split('|'); return {id:p[0],name:p[1]||''}; }); }
+  function norm(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,''); }
+
+  function count(id){
+    var c=cget('tsscUpChCnt:'+id); if(c!==null) return Promise.resolve(c);
+    var s=cget('tsscChCounts:'+id); if(s&&typeof s[1]==='number') return Promise.resolve(s[1]);
+    return post('runAggregationQuery',{structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'questions'}],where:{compositeFilter:{op:'AND',filters:[
+      eq('chapterId',id),eq('level',1),eq('language','en'),eq('qNum',1)]}}},aggregations:[{alias:'n',count:{}}]}})
+      .then(function(j){ var row=(j||[]).find(function(x){return x&&x.result;}); var f=row&&row.result.aggregateFields; var n=f?parseInt(f.n.integerValue,10):0; cset('tsscUpChCnt:'+id,n); return n; });
+  }
+  function paintRow(li){
+    if(li.dataset.cnt) return; li.dataset.cnt='1';
+    var b=li.querySelector('.upch-b');
+    Promise.all(ids(li).map(function(x){ return count(x.id); })).then(function(a){
+      var n=a.reduce(function(x,y){return x+y;},0);
+      if(n>0){ b.disabled=false; b.textContent=n+' test'+(n===1?'':'s')+' \u25BE'; }
+      else { b.textContent='Tests soon'; }
+    }).catch(function(){ b.disabled=false; b.textContent='Tests \u25BE'; });   /* count failed: the list itself may still load */
+  }
+  function paintGroup(d){ var rows=[].slice.call(d.querySelectorAll('li[data-cw]')), i=0;
+    (function next(){ var part=rows.slice(i,i+6); i+=6; if(!part.length) return; part.forEach(paintRow); setTimeout(next,250); })(); }
+
+  function tests(id){
+    var ck='tsscChTests:'+id+':1', hit=cget(ck); if(hit) return Promise.resolve(hit);
+    return post('runQuery',{structuredQuery:{from:[{collectionId:'questions'}],where:{compositeFilter:{op:'AND',filters:[
+      eq('exam','ssc-cgl'),eq('type','chapterwise'),eq('chapterId',id),eq('level',1),eq('qNum',1)]}},
+      select:{fields:[{fieldPath:'testNum'},{fieldPath:'language'}]}}}).then(function(j){
+        var t={}; (j||[]).forEach(function(r){ var f=r&&r.document&&r.document.fields; if(!f) return;
+          var tn=parseInt((f.testNum&&(f.testNum.integerValue||f.testNum.stringValue))||0,10); if(!tn) return;
+          (t[tn]=t[tn]||{en:0,hi:0})[(f.language&&f.language.stringValue==='hi')?'hi':'en']=1; });
+        if(Object.keys(t).length) cset(ck,t); return t; });
+  }
+  var ATT={};   /* '<chapter stripped>|<test>' -> {last:{id,lang,t}, sol:{id,lang,t}} — this student's own UP attempts */
+  function href(li,id,tn,lang){ return '/chapterwise-test.html?exam='+UPEX+'&up='+UP+'&subject='+li.getAttribute('data-sub')+'&chapter='+encodeURIComponent(id)+'&level=1&test='+tn+'&lang='+lang+'&row='+li.id; }
+  function tile(li,id,tn,t){
+    var a=ATT[norm(id)+'|'+tn], h='<b>Test '+tn+'</b>';
+    if(a){
+      h+='<span class="ok">\u2713 ATTEMPTED</span>';
+      h+='<a class="re" href="'+href(li,id,tn,a.last.lang)+'">Re-attempt</a>';
+      if(a.sol) h+='<a class="sol" href="'+href(li,id,tn,a.sol.lang)+'&review='+encodeURIComponent(a.sol.id)+'">Solutions</a>';
+      h+='<a class="an" href="/test-analysis.html?id='+encodeURIComponent(a.last.id)+'">Analysis</a>';
+    } else {
+      h+='<small>25 questions</small>';
+      if(t.en) h+='<a class="go" href="'+href(li,id,tn,'en')+'">English &rarr;</a>';
+      if(t.hi) h+='<a class="hi" href="'+href(li,id,tn,'hi')+'">\u0939\u093f\u0902\u0926\u0940 &rarr;</a>';
+    }
+    return '<div class="upch-tt'+(a?' done':'')+'">'+h+'</div>';
+  }
+  function render(li){
+    var p=li.querySelector('.upch-p'), L=li._tests; if(!L) return;
+    var many=L.filter(function(x){return Object.keys(x.t).length;}).length>1, h='<p class="upch-i">25 questions &middot; 20 minutes &middot; +'+(UP==='si'?'2.5':'2')+' for a correct answer &middot; no negative marking</p>';
+    L.forEach(function(x){ var nums=Object.keys(x.t).map(Number).sort(function(a,b){return a-b;}); if(!nums.length) return;
+      if(many&&x.name) h+='<div class="upch-g">'+x.name+'</div>';
+      h+='<div class="upch-grid">'+nums.map(function(tn){ return tile(li,x.id,tn,x.t[tn]); }).join('')+'</div>'; });
+    if(!L.some(function(x){return Object.keys(x.t).length;})) h='<p class="upch-e">No tests in this chapter yet.</p>';
+    p.innerHTML=h;
+  }
+  function openRow(li){
+    var p=li.querySelector('.upch-p'); if(!p.hidden){ p.hidden=true; return; }
+    p.hidden=false; if(li._tests){ render(li); return; }
+    p.innerHTML='<p class="upch-i">Loading tests\u2026</p>';
+    Promise.all(ids(li).map(function(x){ return tests(x.id).then(function(t){ return {id:x.id,name:x.name,t:t}; }); }))
+      .then(function(L){ li._tests=L; render(li); })
+      .catch(function(){ p.innerHTML='<p class="upch-e">Could not load the tests. Check your internet and tap again.</p>'; });
+  }
+  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.upch-b'); if(b&&!b.disabled) openRow(b.closest('li')); });
+  [].forEach.call(document.querySelectorAll('details'),function(d){ if(!d.querySelector('li[data-cw]')) return;
+    d.addEventListener('toggle',function(){ if(d.open) paintGroup(d); }); if(d.open) paintGroup(d); });
+  /* back from a test: the player returns to #ch-<row> — open its group and its tests */
+  function fromHash(){ var li=/^#ch-[a-z0-9-]+$/.test(location.hash)&&document.getElementById(location.hash.slice(1)); if(!li||!li.getAttribute('data-cw')) return;
+    var d=li.closest('details'); if(d&&!d.open) d.open=true; paintRow(li); if(li.querySelector('.upch-p').hidden) openRow(li); setTimeout(function(){ li.scrollIntoView({block:'start'}); },60); }
+  window.addEventListener('hashchange',fromHash); fromHash();
+  window.tsscUpChAttempts=function(rows){ ATT={};
+    (rows||[]).forEach(function(a){ if(a.exam!==UPEX||a.type!=='chapterwise'||parseInt(a.lv,10)!==1) return;
+      var k=norm(a.c)+'|'+a.tn, e=ATT[k]||(ATT[k]={});
+      if(!e.last||a.ts>=e.last.t) e.last={id:a.id,lang:a.lang,t:a.ts};
+      if(a.rev&&(!e.sol||a.ts>=e.sol.t)) e.sol={id:a.id,lang:a.lang,t:a.ts}; });
+    [].forEach.call(document.querySelectorAll('li[data-cw]'),function(li){ if(li._tests&&!li.querySelector('.upch-p').hidden) render(li); });
+  };
+})();
+</script>
+<script type="module">
+/* TSSC-UPCW-V1 — this student's own attempts (one uid-filtered read, cached 10 minutes), so an
+   attempted test shows Re-attempt, Solutions and Analysis. Signed-out visitors see plain tiles. */
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+const CFG={apiKey:"AIzaSyC4kjEYEZ6Zit9su9V5xpUhMd7vLhE90zA",authDomain:"trickyssc-17bb3.firebaseapp.com",projectId:"trickyssc-17bb3",storageBucket:"trickyssc-17bb3.firebasestorage.app",messagingSenderId:"450627057220",appId:"__APPID__"};
+const app=getApps().length?getApps()[0]:initializeApp(CFG);
+const val=f=>!f?'':(f.stringValue!==undefined?f.stringValue:(f.integerValue!==undefined?f.integerValue:''));
+onAuthStateChanged(getAuth(app), async user=>{
+  if(!user){ window.tsscUpChAttempts([]); return; }
+  const ck='tsscUpChAtt:'+user.uid;
+  try{ const c=JSON.parse(localStorage.getItem(ck)||'null'); if(c&&Date.now()-c.t<10*60*1000&&!/^#ch-/.test(location.hash)){ window.tsscUpChAttempts(c.v); return; } }catch(e){}
+  try{
+    const token=await user.getIdToken();
+    const r=await fetch('https://firestore.googleapis.com/v1/projects/'+CFG.projectId+'/databases/(default)/documents:runQuery?key='+CFG.apiKey,
+      {method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({structuredQuery:{
+        from:[{collectionId:'attempts'}],where:{fieldFilter:{field:{fieldPath:'uid'},op:'EQUAL',value:{stringValue:user.uid}}},
+        select:{fields:['chapterId','level','testNum','language','type','exam','analyticsV','timestamp'].map(f=>({fieldPath:f}))},limit:800}})});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const rows=[];
+    (await r.json()||[]).forEach(x=>{ const d=x&&x.document; if(!d||!d.fields) return; const f=d.fields;
+      if(val(f.type)!=='chapterwise'||!/^up-police-/.test(val(f.exam))) return;
+      rows.push({id:d.name.split('/').pop(),c:val(f.chapterId),lv:val(f.level),tn:parseInt(val(f.testNum),10)||0,lang:val(f.language)==='hi'?'hi':'en',
+                 exam:val(f.exam),type:'chapterwise',rev:!!f.analyticsV,ts:(f.timestamp&&f.timestamp.timestampValue)||''}); });
+    try{ localStorage.setItem(ck,JSON.stringify({t:Date.now(),v:rows})); }catch(e){}
+    window.tsscUpChAttempts(rows);
+  }catch(e){ window.tsscUpChAttempts([]); }
+});
+</script>

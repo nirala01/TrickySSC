@@ -18,6 +18,7 @@ import 'pyq.dart';
 import 'chapter_pyq.dart';
 import 'dash/logic.dart';
 import 'dash/pages.dart';
+import 'course_chapter_tests.dart';
 import 'chapters.dart';
 import 'plans.dart';
 import 'subject_mocks.dart';
@@ -443,6 +444,13 @@ class _AppShellState extends State<AppShell> {
       // TSSC-UPCH-APP-V1: this course's own chapter-wise PYQs, inside the app
       Navigator.of(context).push(MaterialPageRoute(
         builder: (_) => ChapterPyqScreen(user: widget.user, exam: exam, paid: _owned.isNotEmpty, attempted: _attempted, onReturn: _afterTest, folder: c.dir),
+      ));
+      return;
+    }
+    if (c.open == 'chmock' && c.dir.isNotEmpty) {
+      // TSSC-UPCW-V1: this course's chapter-wise tests by exam section (chapter-tests/<dir>.json), inside the app
+      Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => CourseChapterTestsScreen(user: widget.user, exam: exam, dir: c.dir, title: c.title, paid: _owned.isNotEmpty, attempted: _attempted, onReturn: _afterTest),
       ));
       return;
     }

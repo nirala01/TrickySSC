@@ -112,6 +112,14 @@ Map<String, List<String>> chapterListsFor(Exam e) => {
         ]
     };
 
+/// TSSC-UPCW-V1: the subject of a bank chapter shown inside another course (its key goes into the saved attempt).
+ChSubject chSubjectOf(String key) {
+  for (final s in _subjects) {
+    if (s.key == key) return s;
+  }
+  return ChSubject(key, key, '', Icons.menu_book, const Color(0xFF334155), const Color(0xFF94A3B8));
+}
+
 /// Opens the tests of one chapter (the "Practice" button of the chapter analysis).
 Future<void> openChapterPractice(BuildContext context, User user, Exam exam, String chapterId) async {
   ChSubject? sub;
@@ -128,7 +136,7 @@ Future<void> openChapterPractice(BuildContext context, User user, Exam exam, Str
   } catch (_) {}
   final s0 = sub;
   await nav.push(MaterialPageRoute(
-    builder: (_) => ChapterTestsScreen(user: user, exam: exam, subject: s0, chapter: ChChapter(chapterId, chapterNames[chapterId] ?? chapterId, ''), paid: owned.isNotEmpty, attempted: attempted, onReturn: () {}),
+    builder: (_) => ChapterTestsScreen(user: user, exam: exam, subject: s0, chapter: ChChapter(chapterId, chapterNames[chapterId] ?? chapterId, ''), paid: owned.isNotEmpty, attempted: attempted, up: exam.id == 'up-police-si' ? 'si' : (exam.id == 'up-police-constable' ? 'con' : ''), onReturn: () {}),
   ));
 }
 
@@ -364,7 +372,9 @@ class ChapterTestsScreen extends StatefulWidget {
   final bool paid;
   final Set<String> attempted;
   final VoidCallback onReturn;
-  const ChapterTestsScreen({super.key, required this.user, required this.exam, required this.subject, required this.chapter, required this.paid, required this.attempted, required this.onReturn});
+  /// TSSC-UPCW-V1: 'con' / 'si' = opened inside a UP Police course: Level 1 only, that course's marks (no negative), 20 minutes, own attempts.
+  final String up;
+  const ChapterTestsScreen({super.key, required this.user, required this.exam, required this.subject, required this.chapter, required this.paid, required this.attempted, required this.onReturn, this.up = ''});
 
   @override
   State<ChapterTestsScreen> createState() => _ChapterTestsScreenState();
@@ -400,7 +410,7 @@ class _ChapterTestsScreenState extends State<ChapterTestsScreen> {
       for (final d in snap.docs) {
         final m = d.data();
         final lv = int.tryParse('${m['level'] ?? ''}') ?? 0, tn = int.tryParse('${m['testNum'] ?? ''}') ?? 0;
-        if (lv == 0 || tn == 0) continue;
+        if (lv == 0 || tn == 0 || (widget.up.isNotEmpty && lv != 1)) continue;
         by.putIfAbsent(lv, () => {}).putIfAbsent(tn, () => {}).add((m['language'] ?? m['lang']) == 'hi' ? 'hi' : 'en');
       }
       if (mounted) setState(() => _by = by);
@@ -412,7 +422,7 @@ class _ChapterTestsScreenState extends State<ChapterTestsScreen> {
   Future<void> _open(int lv, int tn, Set<String> langs) async {
     final exam = widget.exam;
     var lang = langs.contains('en') ? 'en' : 'hi';
-    final saved = _paused[cwLbKey(widget.chapter.id, lv, tn)];
+    final saved = _paused[cwLbKey(widget.chapter.id, lv, tn, widget.up)];
     if (saved != null) {
       lang = saved[0]; // resume in the language it was started in
     } else if (langs.length > 1) {
@@ -455,11 +465,11 @@ class _ChapterTestsScreenState extends State<ChapterTestsScreen> {
       builder: (_) => TestFlow(
         user: widget.user,
         exam: exam,
-        mockId: '${cwLbKey(ch.id, lv, tn)}_$lang',
+        mockId: '${cwLbKey(ch.id, lv, tn, widget.up)}_$lang',
         lang: lang,
         paid: widget.paid || hasLivePass,
         title: '${ch.name} · Test $tn',
-        loader: () => loadChapterTest(chapterId: ch.id, chapterName: ch.name, subject: widget.subject.key, level: lv, testNum: tn, lang: lang),
+        loader: () => loadChapterTest(chapterId: ch.id, chapterName: ch.name, subject: widget.subject.key, level: lv, testNum: tn, lang: lang, up: widget.up),
       ),
     ));
     widget.onReturn();
@@ -472,13 +482,14 @@ class _ChapterTestsScreenState extends State<ChapterTestsScreen> {
   Widget build(BuildContext context) {
     final exam = widget.exam, ch = widget.chapter;
     final by = _by;
-    const levels = [(1, 'SSC CGL level'), (2, 'Above SSC CGL level')];
+    final up = widget.up;
+    final levels = up.isNotEmpty ? const [(1, 'Exam level tests')] : const [(1, 'SSC CGL level'), (2, 'Above SSC CGL level')];
     final total = by == null ? 0 : by.values.fold<int>(0, (t, m) => t + m.length);
     var done = 0;
     if (by != null) {
       by.forEach((lv, m) {
         for (final tn in m.keys) {
-          if (_attempted.contains(cwLbKey(ch.id, lv, tn))) done++;
+          if (_attempted.contains(cwLbKey(ch.id, lv, tn, up))) done++;
         }
       });
     }
@@ -494,7 +505,7 @@ class _ChapterTestsScreenState extends State<ChapterTestsScreen> {
       else if (by == null)
         const Padding(padding: EdgeInsets.all(40), child: Center(child: CircularProgressIndicator()))
       else ...[
-        SoftSummary(icon: 'book', title: '$done of $total done', progress: total == 0 ? 0 : done / total, sub: '25 questions each · 15 min or untimed · FREE', accent: exam.c1),
+        SoftSummary(icon: 'book', title: '$done of $total done', progress: total == 0 ? 0 : done / total, sub: up.isNotEmpty ? '25 questions each · 20 min or untimed · no negative marking · FREE' : '25 questions each · 15 min or untimed · FREE', accent: exam.c1),
         const SizedBox(height: 6),
         if (by.isEmpty) const Padding(padding: EdgeInsets.all(30), child: Center(child: Text('No tests in this chapter yet.'))),
         for (final lv in levels)
@@ -502,8 +513,8 @@ class _ChapterTestsScreenState extends State<ChapterTestsScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 12, 4, 8),
               child: Row(children: [
-                SoftTag('LEVEL ${lv.$1}', Colors.white, lv.$1 == 1 ? const Color(0xFF059669) : const Color(0xFFDC2626)),
-                const SizedBox(width: 8),
+                if (up.isEmpty) SoftTag('LEVEL ${lv.$1}', Colors.white, lv.$1 == 1 ? const Color(0xFF059669) : const Color(0xFFDC2626)),
+                if (up.isEmpty) const SizedBox(width: 8),
                 Expanded(child: Text(lv.$2, style: baloo(17))),
                 Text('${by[lv.$1]!.length} tests', style: TextStyle(fontSize: 13, color: fgc(softMuted), fontWeight: FontWeight.w700)),
               ]),
@@ -519,8 +530,8 @@ class _ChapterTestsScreenState extends State<ChapterTestsScreen> {
                 for (final tn in (by[lv.$1]!.keys.toList()..sort()))
                   Builder(builder: (_) {
                     final langs = by[lv.$1]![tn]!;
-                    final isDone = _attempted.contains(cwLbKey(ch.id, lv.$1, tn));
-                    final isPaused = _paused.containsKey(cwLbKey(ch.id, lv.$1, tn));
+                    final isDone = _attempted.contains(cwLbKey(ch.id, lv.$1, tn, up));
+                    final isPaused = _paused.containsKey(cwLbKey(ch.id, lv.$1, tn, up));
                     return Material(
                       color: Colors.transparent,
                       child: Ink(

@@ -353,6 +353,22 @@ json.dump({p:[{'en':en,'hi':hi,'sec':n,'secEn':sen,'secHi':shi,'items':[{'en':c[
 # ---------- chapter-wise test pages: the same sections, groups and chapters as the notes (21 Dec 2026) ----------
 # every chapter row has id="ch-<notes file or name>"; when a chapter's tests are uploaded they are listed in that row
 H2S="font-family:'Rajdhani',sans-serif;font-weight:800;font-size:1.25rem;color:#1A202C;margin:1.6rem 0 0.7rem;"
+# TSSC-UPCW-V1: the maths and reasoning chapter tests already in the bank (SSC chapter tests,
+# Level 1) shown under the matching UP chapter row. slug -> [(chapterId, name shown when a row has several)]
+CWX={'number-letter-series':[('reason.series','')],
+ 'analogy':[('reason.analogy-word','Word analogy'),('reason.analogy-letter','Letter analogy'),('reason.analogy-number','Number analogy'),('reason.analogy-number-set','Number set analogy'),('reason.analogy-mixed','Mixed analogy')],
+ 'classification':[('reason.classification-word','Word odd one out'),('reason.classification-letter','Letter odd one out'),('reason.classification-number','Number odd one out'),('reason.classification-number-pair','Number pair odd one out'),('reason.classification-mixed','Mixed odd one out')],
+ 'mathematical-operations':[('reason.mathematical-operations','Mathematical operations'),('reason.missing-number','Missing number')],
+ 'ranking-order':[('reason.ranking-arrangement','')],
+ 'seating-arrangement':[('reason.seating-arrangement','Seating arrangement'),('reason.puzzle','Puzzle')],
+ 'mirror-water-image':[('reason.mirror-image','')],
+ 'figure-series':[('reason.figure-series','Figure series'),('reason.paper-folding','Paper folding and cutting')],
+ 'cube-dice':[('reason.dice','')],
+ 'square-cube-root':[('quant.square-cube-root','Square and cube root'),('quant.simplification','Simplification')]}
+for _s in 'coding-decoding word-formation blood-relation direction-distance calendar-clock venn-diagram syllogism statement-conclusion'.split(): CWX[_s]=[('reason.'+_s,'')]
+for _s in 'number-system lcm-hcf decimal-fraction percentage ratio-proportion average ages profit-loss discount simple-interest compound-interest partnership mixture-alligation time-work pipe-cistern time-speed-distance boat-stream mensuration data-interpretation series-ap-gp probability statistics'.split(): CWX[_s]=[('quant.'+_s,'')]
+def cw_of(f):
+    m=re.match(r'up-police-(.+)-notes$',f or ''); return CWX.get(m[1]) if m else None
 def tests_block(p):
     o=f'<!-- TSSC-UPCH-SECTIONS -->\n  <h2 style="{H2S}">Chapters, section by section <span lang="hi" style="font:500 0.95rem Hind,sans-serif;color:#64748B;">खंड-वार अध्याय</span></h2>\n'
     o+='  <p style="font-size:0.92rem;color:#4A5568;line-height:1.6;margin:0 0 0.8rem;">The tests follow the four sections of the written exam. Open a section to see its chapters; each chapter has its notes and its tests. <span lang="hi">टेस्ट लिखित परीक्षा के चारों खंडों के क्रम में हैं। हर अध्याय के सामने उसके नोट्स और टेस्ट हैं।</span></p>\n'
@@ -364,11 +380,30 @@ def tests_block(p):
             for i,c in enumerate(cs,1):
                 two=c[2] and (c[2] in TRK or len(COUNT.get(c[2],(0,[0]))[1])>1)
                 nt=f'<a href="{S}{c[2]}{"-hi" if two else ""}.html" style="font-size:0.82rem;font-weight:700;color:#C2500F;text-decoration:none;border:1.5px solid #FFD0AE;border-radius:999px;padding:0.2rem 0.7rem;white-space:nowrap;">Notes</a>' if c[2] else ''
-                rows+=f'<li id="ch-{c[2] or re.sub(r"[^a-z0-9]+","-",c[0].lower())}" style="display:flex;gap:0.6rem;align-items:center;padding:0.6rem 0.9rem;border-top:1px solid #E6EBF2;"><span style="font-weight:700;color:#C2500F;min-width:1.5rem;">{i}</span><span style="flex:1;min-width:0;"><b style="display:block;font-size:0.98rem;color:#1A202C;">{c[0]}</b><span lang="hi" style="font-size:0.88rem;color:#475569;">{c[1]}</span></span>{nt}<span class="upch-t" style="font-size:0.8rem;font-weight:600;color:#64748B;white-space:nowrap;">Tests soon</span></li>'
+                cw=cw_of(c[2])
+                dc=f'data-sub="{"quant" if cw[0][0].startswith("quant") else "reasoning"}" data-cw="{",".join(a+"|"+b for a,b in cw)}"' if cw else ''
+                tb='<button type="button" class="upch-b" disabled>Tests…</button><div class="upch-p" hidden></div>' if cw else '<span class="upch-t" style="font-size:0.8rem;font-weight:600;color:#64748B;white-space:nowrap;">Tests soon</span>'
+                rows+=f'<li id="ch-{c[2] or re.sub(r"[^a-z0-9]+","-",c[0].lower())}" {dc} style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;padding:0.6rem 0.9rem;border-top:1px solid #E6EBF2;"><span style="font-weight:700;color:#C2500F;min-width:1.5rem;">{i}</span><span style="flex:1;min-width:0;"><b style="display:block;font-size:0.98rem;color:#1A202C;">{c[0]}</b><span lang="hi" style="font-size:0.88rem;color:#475569;">{c[1]}</span></span>{nt}{tb}</li>'
             o+=f'  <details id="{k}" style="background:#fff;border:1px solid #DDE4EE;border-radius:12px;margin:0.5rem 0;overflow:hidden;"><summary style="cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:0.8rem 1rem;background:#1F2A44;color:#fff;"><span><b style="display:block;font:800 1.08rem/1.25 Rajdhani,Hind,sans-serif;">{gen}</b><span lang="hi" style="font-size:0.88rem;color:#CBD5E1;">{ghi}</span></span><span style="font-size:0.84rem;color:#FFD9BF;white-space:nowrap;">{len(cs)} chapters</span></summary><ol style="list-style:none;margin:0;padding:0;">{rows}</ol></details>\n'
-    return o+'  <!-- /TSSC-UPCH-SECTIONS -->\n  '
+    js=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'upch_tests.html'),encoding='utf8').read().replace('__UP__',p).replace('__UPEX__','up-police-si' if p=='si' else 'up-police-constable').replace('__APPID__','1:450627057220:web:366267bf437d94f20c6e11')
+    return o+js+'  <!-- /TSSC-UPCH-SECTIONS -->\n  '
 for p,fn in (('con','up-police-constable-chapter-wise-test.html'),('si','up-police-si-chapter-wise-test.html')):
     t=open(f'{ROOT}/{fn}',encoding='utf8').read()
     if '<!-- TSSC-UPCH-SECTIONS -->' in t: a=t.index('<!-- TSSC-UPCH-SECTIONS -->'); b=t.index('<!-- /TSSC-UPCH-SECTIONS -->')+len('<!-- /TSSC-UPCH-SECTIONS -->\n  ')
     else: a=t.rindex('<h2',0,t.index('>Chapters covered</h2>')); b=t.index('<h2',a+10)
     open(f'{OUT}/{fn}','w',encoding='utf8').write(t[:a]+tests_block(p)+t[b:]); print(fn,'sections written')
+# TSSC-UPCW-V1: the same section -> chapter -> tests list for the app (trickyssc.com/chapter-tests/<dir>.json,
+# read by flutter_app/lib/screens/course_chapter_tests.dart), so a chapter gets its tests with no app update
+import json as _json
+os.makedirs(f'{OUT}/chapter-tests',exist_ok=True)
+for p,d in (('con','up-constable'),('si','up-si')):
+    secs=[]
+    for n,en,hi,meta,gs,note in SECS[p]:
+        chs=[]
+        for k,gen,ghi,cs in gs:
+            for c in cs:
+                cw=cw_of(c[2]) or []
+                chs.append({'g':gen if len(gs)>1 else '','en':c[0],'hi':c[1],'sub':('quant' if cw[0][0].startswith('quant') else 'reasoning') if cw else '','ids':[[a_,b_] for a_,b_ in cw]})
+        secs.append({'n':n,'en':en,'hi':hi,'chapters':chs})
+    open(f'{OUT}/chapter-tests/{d}.json','w',encoding='utf8').write(_json.dumps({'up':p,'sections':secs},ensure_ascii=False,separators=(',',':')))
+    print('chapter-tests',d,sum(len(s['chapters']) for s in secs),'chapters,',sum(1 for s in secs for c in s['chapters'] if c['ids']),'with tests')

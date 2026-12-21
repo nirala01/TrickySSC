@@ -71,6 +71,9 @@ def build_index():
         add([dict(id=f'GDmock/{os.path.basename(f)[4:6]} Q{q["q"]}', ch='', t=clean(q['t']), h='', o=[clean(x) for x in q['o']], a='') for q in json.load(open(f, encoding='utf-8'))], 'SSC GD mocks')
     for f in sorted(glob.glob(f'{REPO}/mock-cache/gd/*_hi.json')):    # Part D of the Hindi paper = Hindi questions
         add([dict(id=f'GDmock/{os.path.basename(f)[4:6]}hi Q{q["q"]}', ch='', t=clean(q['t']), h='', o=[clean(x) for x in q['o']], a='') for q in json.load(open(f, encoding='utf-8')) if q['q'] > 60], 'SSC GD mocks')
+    for f in sorted(glob.glob(f'{REPO}/mock-cache/chapter-tests/*.json')):   # maths and reasoning chapter tests (also shown in the UP Police courses)
+        c = os.path.basename(f)[:-5]
+        add([dict(id=f'CW {c} L{q["l"]} T{q["t"]} Q{q["q"]}', ch=c, t=clean(q['x']), h='', o=[clean(x) for x in q['o']], a='') for q in json.load(open(f, encoding='utf-8'))], 'Chapter tests (maths, reasoning)')
     for f in sorted(glob.glob(f'{REPO}/pyq/ssc-*.html')):          # UP Police pages there are already read from their src files
         s = open(f, encoding='utf-8').read(); tag = os.path.basename(f)[:-5]; rs = []
         for art in re.findall(r'<article class="pyq-q">(.*?)</article>', s, re.S):

@@ -138,6 +138,8 @@ class Rules {
   final bool aicParts; // the CGL Tier 2 one: Tier 2 marking, five separately timed parts (CHSL: four 15-minute parts)
   /// TSSC-OPENCAT-V1: the paper's pattern when it is written in catalog.json ("papers"): marking and clock come from it.
   final PaperDef? def;
+  /// TSSC-UPCW-V1: a bank chapter test taken inside a UP Police course carries that course's marks (no negative marking).
+  double? chPos, chNeg;
   Rules(String mockId) : this._(mockId, examOfPaper(mockId));
   /// TSSC-REVISION-V1: a practice mock made from My Revision. [tier] is tier1 / tier2 / paper2 / paper3, so the
   /// marking is the one of that exam; nothing of it is saved as an attempt.
@@ -157,8 +159,9 @@ class Rules {
 
   static String _n(double v) => v == v.roundToDouble() ? '${v.round()}' : ((v * 3 - 1).abs() < 1e-9 ? '1/3' : v.toStringAsFixed(2));
 
-  double get pos => def?.pos ?? (tier2 ? 3 : (ex?.pos ?? 2));
+  double get pos => chPos ?? def?.pos ?? (tier2 ? 3 : (ex?.pos ?? 2));
   double get negBase {
+    if (chNeg != null) return chNeg!;
     // TSSC-UPP-APP-V1: a previous-year paper of a year written in catalog "pyqNeg" keeps that year's marking
     final py = ex?.pyqNeg ?? const <String, double>{};
     if (def == null && py.isNotEmpty && isPyqId(mockId)) {
@@ -196,7 +199,7 @@ class Rules {
   String timingLine(int units) {
     if (mockId.contains('__') && isPyqId(mockId)) return 'One subject section of the paper on its own clock. Submit when you are done or when time runs out.';
     if (mockId.contains('__')) return 'One subject section of the mock on its own clock. Submit when you are done or when time runs out.';
-    if (mockId.startsWith('cw_') || mockId.startsWith('cwp_')) return 'One chapter test of 25 questions. Choose a 15-minute clock or untimed practice below. In untimed practice, View Solution shows the answer and solution at once.';
+    if (mockId.startsWith('cw_') || mockId.startsWith('cwp_')) return 'One chapter test of 25 questions. Choose a ${chNeg != null ? 20 : 15}-minute clock or untimed practice below. In untimed practice, View Solution shows the answer and solution at once.';
     if (def != null) {
       final d = def!;
       if (d.timing == 'parts' && d.parts.isNotEmpty) {
@@ -266,11 +269,13 @@ class ChapterInfo {
   final bool top; // TSSC-TOPQ-V1: a Top Questions test (website: pyq-chapter-test.html?tier=top) — keys cwp_ssc_top_…
   /// TSSC-UPCH-APP-V1: a course's own chapter-wise PYQs (pyq-chapters/<folder>/, e.g. "upp", "upsi") — keys cwp_ssc_<folder>_…
   final String folder;
-  ChapterInfo(this.chapterId, this.chapterName, this.subject, this.level, this.testNum, this.lang, this.en, {this.pyq = false, this.hi = const {}, this.hiLoader, this.top = false, this.folder = ''});
+  /// TSSC-UPCW-V1: 'con' / 'si' when a bank chapter test is taken inside a UP Police course.
+  final String up;
+  ChapterInfo(this.chapterId, this.chapterName, this.subject, this.level, this.testNum, this.lang, this.en, {this.pyq = false, this.hi = const {}, this.hiLoader, this.top = false, this.folder = '', this.up = ''});
   String get _key => chapterId.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '');
   String get pyqTier => folder.isNotEmpty ? folder : (top ? 'top' : 'all');
-  String get lbKey => pyq ? 'cwp_ssc_${pyqTier}_${_key}_T$testNum' : cwLbKey(chapterId, level, testNum);
-  String get lbName => pyq ? '$chapterName · ${top ? 'Top Questions' : (folder.isNotEmpty ? 'PYQ' : 'SSC PYQ')} · Test $testNum' : '$chapterName · Level $level · Test $testNum';
+  String get lbKey => pyq ? 'cwp_ssc_${pyqTier}_${_key}_T$testNum' : cwLbKey(chapterId, level, testNum, up);
+  String get lbName => pyq ? '$chapterName · ${top ? 'Top Questions' : (folder.isNotEmpty ? 'PYQ' : 'SSC PYQ')} · Test $testNum' : (up.isNotEmpty ? '$chapterName · ${upExamName(up)} · Test $testNum' : '$chapterName · Level $level · Test $testNum');
 }
 
 /// One question of a chapter-wise PYQ test: its EN / HI document ids and the paper it came from.
@@ -318,9 +323,19 @@ Future<Paper> loadChapterPyqTest({required String chapterId, required String cha
   return p;
 }
 
-String cwLbKey(String chapterId, int level, int testNum) => 'cw_${chapterId.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '')}_L${level}_T$testNum';
+/// [up] ('con' / 'si', TSSC-UPCW-V1): the same test taken inside a UP Police course has its own key, attempts and leaderboard.
+String cwLbKey(String chapterId, int level, int testNum, [String up = '']) => 'cw_${chapterId.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '')}_L${level}_T$testNum${up.isEmpty ? '' : '_UP${up.toUpperCase()}'}';
+String upExamId(String up) => up == 'si' ? 'up-police-si' : 'up-police-constable';
+String upExamName(String up) => up == 'si' ? 'UP Police SI' : 'UP Police Constable';
+/// 'con' / 'si' for an attempt saved from a UP Police course, else ''.
+String upOfAttempt(Map a) {
+  final u = '${a['up'] ?? ''}';
+  if (u == 'con' || u == 'si') return u;
+  final e = '${a['exam'] ?? ''}';
+  return a['type'] == 'chapterwise' ? (e == 'up-police-si' ? 'si' : (e == 'up-police-constable' ? 'con' : '')) : '';
+}
 
-Future<Paper> loadChapterTest({required String chapterId, required String chapterName, required String subject, required int level, required int testNum, required String lang}) async {
+Future<Paper> loadChapterTest({required String chapterId, required String chapterName, required String subject, required int level, required int testNum, required String lang, String up = ''}) async {
   final col = FirebaseFirestore.instance.collection('questions');
   var snap = await col.where('chapterId', isEqualTo: chapterId).where('level', isEqualTo: level).where('testNum', isEqualTo: testNum).get();
   if (snap.docs.isEmpty) {
@@ -337,10 +352,14 @@ Future<Paper> loadChapterTest({required String chapterId, required String chapte
   final useLang = (lang == 'hi' && hi.isNotEmpty) || en.isEmpty ? 'hi' : 'en';
   final qs = useLang == 'hi' ? hi : en;
   if (qs.isEmpty) throw 'This test has no questions yet.';
-  final id = '${cwLbKey(chapterId, level, testNum)}_$useLang';
+  final id = '${cwLbKey(chapterId, level, testNum, up)}_$useLang';
   final rules = Rules(id);
-  final p = Paper(rules, qs, [Section(chapterName, 0, qs.length - 1)], [Unit(chapterName, 0, qs.length - 1, 15 * 60)], '$chapterName · Level $level · Test $testNum', '');
-  p.chapter = ChapterInfo(chapterId, chapterName, subject, level, testNum, useLang, {for (final q in en) q.qNumOr(0): q}, hi: {for (final q in hi) q.qNumOr(0): q});
+  if (up.isNotEmpty) {
+    rules.chPos = up == 'si' ? 2.5 : 2;
+    rules.chNeg = 0;
+  }
+  final p = Paper(rules, qs, [Section(chapterName, 0, qs.length - 1)], [Unit(chapterName, 0, qs.length - 1, (up.isEmpty ? 15 : 20) * 60)], up.isEmpty ? '$chapterName · Level $level · Test $testNum' : '$chapterName · Test $testNum', '');
+  p.chapter = ChapterInfo(chapterId, chapterName, subject, level, testNum, useLang, {for (final q in en) q.qNumOr(0): q}, hi: {for (final q in hi) q.qNumOr(0): q}, up: up);
   return p;
 }
 
@@ -1070,7 +1089,7 @@ Future<void> saveResult(User u, Exam exam, Paper p, Progress pr, Result r) async
   final attemptId = ch != null
       ? (ch.pyq
           ? 'cwp_${u.uid}_ssc_${ch.pyqTier}_${ch.chapterId.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '')}_T${ch.testNum}_${ch.lang}'
-          : 'cw_${u.uid}_${ch.chapterId.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '')}_L${ch.level}_T${ch.testNum}_${ch.lang}')
+          : 'cw_${u.uid}_${ch.chapterId.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '')}_L${ch.level}_T${ch.testNum}_${ch.lang}${ch.up.isEmpty ? '' : '_up${ch.up}'}')
       : '${u.uid}_${exam.id}_${year.isEmpty ? 'na' : year}_${DateTime.now().millisecondsSinceEpoch}';
   final payload = ch != null
       ? <String, dynamic>{
@@ -1078,7 +1097,10 @@ Future<void> saveResult(User u, Exam exam, Paper p, Progress pr, Result r) async
           'type': ch.pyq ? 'pyq-chapter' : 'chapterwise',
           if (ch.pyq) 'src': ch.top ? 'top' : 'pyq',
           if (ch.pyq) 'tier': ch.pyqTier,
-          'exam': ch.pyq ? 'ssc' : 'ssc-cgl',
+          'exam': ch.pyq ? 'ssc' : (ch.up.isNotEmpty ? upExamId(ch.up) : 'ssc-cgl'),
+          if (ch.up.isNotEmpty) 'up': ch.up,
+          if (ch.up.isNotEmpty) 'course': upExamName(ch.up),
+          if (ch.up.isNotEmpty) 'maxMarks': r.total * p.rules.pos,
           'examName': ch.pyq ? '${ch.chapterName} (${ch.top ? 'Top Questions' : 'PYQ'})' : ch.chapterName,
           'subject': ch.subject,
           'chapter': ch.chapterId,

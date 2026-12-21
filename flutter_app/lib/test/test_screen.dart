@@ -294,7 +294,7 @@ class _TestFlowState extends State<TestFlow> {
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(14)),
               child: Row(children: [
-                for (final t in const [(true, 'Timed · 15 min'), (false, 'Untimed practice')])
+                for (final t in [(true, 'Timed · ${p.totalSecs ~/ 60} min'), (false, 'Untimed practice')])
                   Expanded(
                     child: Material(
                       color: bgc(_timed == t.$1 ? exam.c1 : Colors.transparent),

@@ -1,0 +1,89 @@
+# TSSC-UPCW-V1 (21 Dec 2026): saves a short outline of every maths and reasoning chapter test
+# (chapter, level, test, question number, start of the question text and options: no answers, no solutions)
+# to mock-cache/chapter-tests/, so the mock dedup (pyq-kits/*-mocks/kit/dedup.py) can see them. These tests
+# now also show inside the UP Police courses, so a new mock must not repeat their questions.
+# Runs once when this file is pushed, and by hand from the Actions tab after new chapter tests are uploaded.
+# Reads the English rows only: about one Firestore read per question.
+name: Export chapter test outlines
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/export-chapter-tests.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: export-chapter-tests
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the chapter tests from Firestore
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          KEY = 'AIzaSyC4kjEYEZ6Zit9su9V5xpUhMd7vLhE90zA'; PROJ = 'trickyssc-17bb3'
+          URL = f'https://firestore.googleapis.com/v1/projects/{PROJ}/databases/(default)/documents:runQuery?key={KEY}'
+          def val(v):
+              if v is None: return None
+              for k in ('stringValue', 'booleanValue', 'doubleValue'):
+                  if k in v: return v[k]
+              if 'integerValue' in v: return int(v['integerValue'])
+              if 'mapValue' in v: return {k: val(x) for k, x in v['mapValue'].get('fields', {}).items()}
+              if 'arrayValue' in v: return [val(x) for x in v['arrayValue'].get('values', [])]
+              return None
+          def opts(f):      # options are stored as option_A..D, optionA..D, or one "options" map / list
+              o = f.get('options')
+              if isinstance(o, list): return [clean(x, 40) for x in o[:4]]
+              if not isinstance(o, dict): o = {}
+              return [clean(f.get('option_' + x) or f.get('option' + x) or o.get(x) or o.get(x.lower()), 40) for x in 'ABCD']
+          def clean(s, n):
+              s = re.sub(r'<[^>]+>', ' ', str(s or '')); s = re.sub(r'\s+', ' ', s).strip()
+              return s[:n]
+          def eq(p, v): return {'fieldFilter': {'field': {'fieldPath': p}, 'op': 'EQUAL', 'value': {'stringValue': v}}}
+          ids = []
+          for page in ('ssc-cgl-quant-chapter-wise-test.html', 'ssc-cgl-reasoning-chapter-wise-test.html'):
+              for c in re.findall(r'data-chapter="([a-z]+\.[a-z0-9-]+)"', open(page, encoding='utf-8').read()):
+                  if c not in ids: ids.append(c)
+          os.makedirs('mock-cache/chapter-tests', exist_ok=True)
+          total = 0
+          for cid in ids:
+              body = json.dumps({'structuredQuery': {'from': [{'collectionId': 'questions'}],
+                     'where': {'compositeFilter': {'op': 'AND', 'filters': [eq('exam', 'ssc-cgl'), eq('type', 'chapterwise'), eq('chapterId', cid), eq('language', 'en')]}}}}).encode()
+              req = urllib.request.Request(URL, data=body, headers={'Content-Type': 'application/json'})
+              rows = json.load(urllib.request.urlopen(req, timeout=120))
+              out = []
+              for r in rows:
+                  if 'document' not in r: continue
+                  f = {k: val(v) for k, v in r['document'].get('fields', {}).items()}
+                  n = lambda x: int(str(f.get(x) or 0)) if str(f.get(x) or '').isdigit() else 0
+                  out.append({'l': n('level'), 't': n('testNum'), 'q': n('qNum'), 'x': clean(f.get('text') or f.get('question'), 160),
+                              'o': opts(f), 'fig': bool(f.get('imageUrl'))})
+              out.sort(key=lambda x: (x['l'], x['t'], x['q']))
+              with open(f'mock-cache/chapter-tests/{cid}.json', 'w', encoding='utf-8') as fh:
+                  json.dump(out, fh, ensure_ascii=False, separators=(',', ':'))
+              tests = {}
+              for x in out: tests.setdefault(x['l'], set()).add(x['t'])
+              print(cid, len(out), 'questions ·', ' · '.join(f'Level {l}: {len(t)} tests' for l, t in sorted(tests.items())))
+              total += len(out)
+          print('total', total)
+          PY
+      - name: Commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mock-cache/chapter-tests
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "chore: export chapter test outlines [skip ci]"
+          for i in 1 2 3; do
+            if git push; then echo "pushed on attempt $i"; exit 0; fi
+            git pull --rebase --autostash origin main
+          done
+          echo "::error::could not push after 3 attempts"; exit 1
