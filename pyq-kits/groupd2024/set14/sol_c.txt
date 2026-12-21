@@ -1,0 +1,269 @@
+[Q51]
+S Decode ¦ डिकोड करें
+P father of Q; Q sister of C; C mother of D; D brother of E ¦ P, Q का पिता; Q, C की बहन; C, D की माता; D, E का भाई
+S Link ¦ संबंध
+Q and C are sisters, so P is the father of C ¦ Q और C बहनें हैं, अतः P, C का पिता है
+S Relation ¦ संबंध
+C is the mother of E, so P is E's mother's father ¦ C, E की माता है, अतः P, E की माता का पिता है
+T Father of the mother = nana. ¦ माता के पिता = नाना।
+
+[Q52]
+S Fix X and C ¦ X और C निश्चित करें
+C is 4th to the right of X, that is 3rd to the left of X ¦ C, X के दाईं ओर चौथा, अर्थात X के बाईं ओर तीसरा
+S Place B, A, W ¦ B, A, W को बैठाएँ
+A sits between B and W; trying the seats gives, to the left of X: X Y D C W A B ¦ A, B और W के बीच है; स्थान जाँचने पर X से बाईं ओर: X Y D C W A B
+S Check ¦ जाँच
+Y to W: two in between (D, C); B to D going left: X, Y, then D ¦ Y से W: बीच में दो (D, C); B से बाईं ओर: X, Y, फिर D
+T From A going left: B, X, Y, D, then C, so 4 people. ¦ A से बाईं ओर: B, X, Y, D, फिर C, अतः 4 व्यक्ति।
+
+[Q53]
+S Change each digit ¦ प्रत्येक अंक बदलें
+6→4, 4→2, 3→4, 7→8, 5→6, 8→6, 5→6
+S New number ¦ नई संख्या
+4248666
+S Repeated digits ¦ दोहराए अंक
+4 (twice) and 6 (three times): two digits ¦ 4 (दो बार) और 6 (तीन बार): दो अंक
+T Count digits, not how many times. ¦ अंक गिनें, कितनी बार यह नहीं।
+
+[Q54]
+S Rule ¦ नियम
+Total = top rank + bottom rank − 1 ¦ कुल = ऊपर से स्थान + नीचे से स्थान − 1
+S Put values ¦ मान रखें
+45 + 27 − 1
+S Total ¦ कुल
+71
+T Naksh is counted twice. ¦ नक्ष दो बार गिना गया है।
+
+[Q55]
+S Inside each cluster ¦ प्रत्येक समूह के अंदर
+AE (+4), HJ (+2); TX (+4), AC (+2); EI (+4), LN (+2); OS (+4), WY (+2): all same ¦ AE (+4), HJ (+2); TX (+4), AC (+2); EI (+4), LN (+2); OS (+4), WY (+2): सभी समान
+S Between the clusters ¦ समूहों के बीच
+E to H +3; X to A +3; I to L +3 ¦ E से H +3; X से A +3; I से L +3
+S Odd one ¦ भिन्न
+From S to W it is +4, so OS – WY is different ¦ S से W +4, अतः OS – WY भिन्न है
+T Check the gap from the last letter of the first cluster to the first letter of the second. ¦ पहले समूह के अंतिम अक्षर से दूसरे समूह के पहले अक्षर तक का अंतर देखें।
+
+[Q56]
+S Change each digit ¦ प्रत्येक अंक बदलें
+3→4, 6→4, 7→8, 4→2, 1→2, 8→6, 5→6
+S New number ¦ नई संख्या
+4482266
+S Repeated digits ¦ दोहराए अंक
+4, 2 and 6 each come twice: three digits ¦ 4, 2 और 6 प्रत्येक दो बार: तीन अंक
+T Write the new number before counting. ¦ गिनने से पहले नई संख्या लिखें।
+
+[Q57]
+S Pattern ¦ पैटर्न
+Even, odd (counted), even ¦ सम, विषम (गिनें), सम
+S Find them ¦ खोजें
+8 7 2 → 7; 8 9 4 → 9 ¦ 8 7 2 → 7; 8 9 4 → 9
+S Count ¦ गिनती
+2
+T Look for a single odd number between two even numbers. ¦ दो सम संख्याओं के बीच अकेली विषम संख्या खोजें।
+
+[Q58]
+S First letters ¦ पहले अक्षर
+Letters T V X Z B (+2, Z to B goes round) ¦ अक्षर T V X Z B (+2, Z से B चक्र में)
+S Other letters ¦ अन्य अक्षर
+I K M O Q (+2); U W Y A C (+2) ¦ I K M O Q (+2); U W Y A C (+2)
+S Number ¦ संख्या
+20, 21, 22, 23, 24, so BQC 24 ¦ 20, 21, 22, 23, 24, अतः BQC 24
+T +2 on every letter, +1 on the number. ¦ प्रत्येक अक्षर पर +2, संख्या पर +1।
+
+[Q59]
+S Pattern ¦ पैटर्न
+Number, symbol (counted), symbol ¦ संख्या, प्रतीक (गिनें), प्रतीक
+S Find them ¦ खोजें
+7 € $ → €; 5 $ & → $; 8 $ © → $ ¦ 7 € $ → €; 5 $ & → $; 8 $ © → $
+S Count ¦ गिनती
+3
+T Start at every number and look at the next two places. ¦ प्रत्येक संख्या से शुरू करके अगले दो स्थान देखें।
+
+[Q60]
+S New number ¦ नई संख्या
+1234569
+S The two digits ¦ दोनों अंक
+Second from the left 2, second from the right 6 ¦ बाएँ से दूसरा 2, दाएँ से दूसरा 6
+S Sum ¦ योग
+2 + 6 = 8
+T Second from the right is the second largest digit. ¦ दाएँ से दूसरा अंक दूसरा सबसे बड़ा अंक है।
+
+[Q61]
+S Rule ¦ नियम
+12 × 20 = 240; 10 × 15 = 150
+S Test ¦ जाँच
+9 × 20 = 180
+S Others fail ¦ अन्य असफल
+8 × 15 = 120, 15 × 16 = 240, not 90, 100 or 225 ¦ 8 × 15 = 120, 15 × 16 = 240, 90, 100 या 225 नहीं
+T Middle = first × last. ¦ बीच की = पहली × अंतिम।
+
+[Q62]
+S First letters ¦ पहले अक्षर
+C F I L O (+3) ¦ C F I L O (+3)
+S Second letters ¦ दूसरे अक्षर
+C D E F G (+1) ¦ C D E F G (+1)
+S Third letters ¦ तीसरे अक्षर
+P N L J H (−2), so LFJ ¦ P N L J H (−2), अतः LFJ
+T +3, +1, −2 by position. ¦ स्थान के अनुसार +3, +1, −2।
+
+[Q63]
+S Pattern ¦ पैटर्न
+QR − MN: Q − 4 = M, R − 4 = N ¦ QR − MN: Q − 4 = M, R − 4 = N
+S Check ¦ जाँच
+NO − JK and LM − HI also go −4, −4 ¦ NO − JK और LM − HI भी −4, −4
+S Odd one ¦ भिन्न
+HJ − DL: H − 4 = D but J + 2 = L ¦ HJ − DL: H − 4 = D किंतु J + 2 = L
+T In the group both letters are consecutive and shift together. ¦ समूह में दोनों अक्षर क्रमागत हैं और साथ खिसकते हैं।
+
+[Q64]
+S Differences ¦ अंतर
++2, +4, +6, +8
+S Next difference ¦ अगला अंतर
++10
+S Term ¦ पद
+913 + 10 = 923
+T Even numbers added in order. ¦ क्रम से सम संख्याएँ जोड़ी जा रही हैं।
+
+[Q65]
+S Differences ¦ अंतर
+Each term is 24 more ¦ प्रत्येक पद 24 अधिक
+S Next term ¦ अगला पद
+123 + 24
+S Answer ¦ उत्तर
+147
+T Constant gap series. ¦ समान अंतर की शृंखला।
+
+[Q66]
+S Common letters ¦ उभयनिष्ठ अक्षर
+O, V, E are in both words ¦ O, V, E दोनों शब्दों में हैं
+S Common digits ¦ उभयनिष्ठ अंक
+4, 8, 1 are in both codes ¦ 4, 8, 1 दोनों कूटों में हैं
+S Leftover ¦ शेष
+MOVE leaves M = 7; OVER leaves R = 3 ¦ MOVE में M = 7; OVER में R = 3
+T Cancel what is common. ¦ जो उभयनिष्ठ है उसे हटाएँ।
+
+[Q67]
+S Some + All ¦ कुछ + सभी
+Some hair are nails and all nails are teeth ¦ कुछ बाल नाखून हैं और सभी नाखून दाँत हैं
+S Conclusion (I) ¦ निष्कर्ष (I)
+The hair that are nails are teeth, so some hair are teeth: follows ¦ जो बाल नाखून हैं वे दाँत भी हैं, अतः कुछ बाल दाँत हैं: अनुसरण करता है
+S Conclusion (II) ¦ निष्कर्ष (II)
+Teeth may be more than nails: does not follow ¦ दाँत नाखूनों से अधिक हो सकते हैं: अनुसरण नहीं करता
+T Some + All = Some. ¦ कुछ + सभी = कुछ।
+
+[Q68]
+S Directions ¦ दिशाएँ
+13 S, 4 W, 14 N, 9 E, 1 S ¦ 13 द, 4 प, 14 उ, 9 पू, 1 द
+S Net movement ¦ शुद्ध गति
+North-south: −13 + 14 − 1 = 0; east-west: −4 + 9 = 5 km east ¦ उत्तर-दक्षिण: −13 + 14 − 1 = 0; पूर्व-पश्चिम: −4 + 9 = 5 km पूर्व
+S Way back ¦ वापसी
+P is 5 km east of A, so 5 km to the west ¦ P, A से 5 km पूर्व में है, अतः 5 km पश्चिम की ओर
+T Right turns from south: S, W, N, E, S. ¦ दक्षिण से दाएँ मोड़: द, प, उ, पू, द।
+
+[Q69]
+S Runs of odd numbers ¦ विषम संख्याओं के क्रम
+3 5; 9 7; 7; 1; 7; 5 5; 3 5 5; 9; 3 3 ¦ 3 5; 9 7; 7; 1; 7; 5 5; 3 5 5; 9; 3 3
+S Needed ¦ आवश्यक
+A run of at least three odd numbers ¦ कम से कम तीन विषम संख्याओं का क्रम
+S Count ¦ गिनती
+Only 3 5 5 → the middle 5: one ¦ केवल 3 5 5 → बीच का 5: एक
+T k odd in a row give k − 2. ¦ लगातार k विषम से k − 2।
+
+[Q70]
+S Pattern ¦ पैटर्न
+M + 4 = Q, O + 4 = S, S + 4 = W ¦ M + 4 = Q, O + 4 = S, S + 4 = W
+S Check ¦ जाँच
+R + 4 = V, T + 4 = X, X + 4 = B
+S Answer ¦ उत्तर
+KMQ − OQU: K + 4 = O, M + 4 = Q, Q + 4 = U ¦ KMQ − OQU: K + 4 = O, M + 4 = Q, Q + 4 = U
+T Every letter +4. ¦ प्रत्येक अक्षर +4।
+
+[Q71]
+S Runs of odd numbers ¦ विषम संख्याओं के क्रम
+9 3 7 1 1 1 9 (7 numbers); 9 5; 5 3; 1 9 9 1 9 5 (6 numbers); 5 ¦ 9 3 7 1 1 1 9 (7 संख्याएँ); 9 5; 5 3; 1 9 9 1 9 5 (6 संख्याएँ); 5
+S Middle numbers ¦ बीच की संख्याएँ
+7 − 2 = 5 and 6 − 2 = 4 ¦ 7 − 2 = 5 और 6 − 2 = 4
+S Count ¦ गिनती
+5 + 4 = 9
+T k odd in a row give k − 2. ¦ लगातार k विषम से k − 2।
+
+[Q72]
+S Pattern ¦ पैटर्न
+Every letter goes back by 1 ¦ प्रत्येक अक्षर 1 पीछे
+S Test ¦ जाँच
+BCD − ABC: B − 1 = A, C − 1 = B, D − 1 = C ¦ BCD − ABC: B − 1 = A, C − 1 = B, D − 1 = C
+S Others fail ¦ अन्य असफल
+BBB would give AAA, not ZAB or ABC ¦ BBB से AAA बनता, ZAB या ABC नहीं
+T Each letter −1. ¦ प्रत्येक अक्षर −1।
+
+[Q73]
+S Fixed boxes, counted from the top ¦ निश्चित डिब्बे, ऊपर से गिनकर
+Q 2nd, S 5th, P 4th ¦ Q दूसरा, S पाँचवाँ, P चौथा
+S R over N ¦ N के ऊपर R
+Free places 1, 3, 6, 7; R and N together only at 6 and 7 ¦ खाली स्थान 1, 3, 6, 7; R और N साथ केवल 6 और 7 पर
+S M and O ¦ M और O
+O below M, so M 1st, O 3rd: M Q O P S R N ¦ O, M के नीचे, अतः M पहला, O तीसरा: M Q O P S R N
+T Between places 1 and 6 there are 4 boxes. ¦ स्थान 1 और 6 के बीच 4 डिब्बे हैं।
+
+[Q74]
+S Draw it ¦ आरेख बनाएँ
+Goats inside lions, lions inside dogs ¦ बकरियाँ शेरों के अंदर, शेर कुत्तों के अंदर
+S Conclusion (I) ¦ निष्कर्ष (I)
+Dogs are the biggest set, so not all dogs are goats ¦ कुत्ते सबसे बड़ा समूह है, अतः सभी कुत्ते बकरियाँ नहीं
+S Conclusion (II) ¦ निष्कर्ष (II)
+All goats are lions, so some lions are goats: follows ¦ सभी बकरियाँ शेर हैं, अतः कुछ शेर बकरियाँ हैं: अनुसरण करता है
+T "All A are B" always gives "Some B are A". ¦ "सभी A, B हैं" से सदा "कुछ B, A हैं" मिलता है।
+
+[Q75]
+S First letters ¦ पहले अक्षर
+W − 4 = S, S − 4 = O ¦ W − 4 = S, S − 4 = O
+S Second letters ¦ दूसरे अक्षर
+P − 4 = L, L + 6 = R (same in TM-PI-LO) ¦ P − 4 = L, L + 6 = R (TM-PI-LO में भी यही)
+S Test ¦ जाँच
+QJ-MF-IL: Q − 4 = M, M − 4 = I; J − 4 = F, F + 6 = L ¦ QJ-MF-IL: Q − 4 = M, M − 4 = I; J − 4 = F, F + 6 = L
+T −4, −4 and −4, +6. ¦ −4, −4 और −4, +6।
+
+[Q76]
+S Directions ¦ दिशाएँ
+44 S, 42 E, 51 N, 56 W, 7 S ¦ 44 द, 42 पू, 51 उ, 56 प, 7 द
+S Net movement ¦ शुद्ध गति
+North-south: −44 + 51 − 7 = 0; east-west: 42 − 56 = 14 km west ¦ उत्तर-दक्षिण: −44 + 51 − 7 = 0; पूर्व-पश्चिम: 42 − 56 = 14 km पश्चिम
+S Way back ¦ वापसी
+P is 14 km west of A, so 14 km to the east ¦ P, A से 14 km पश्चिम में है, अतः 14 km पूर्व की ओर
+T Left turns from south: S, E, N, W, S. ¦ दक्षिण से बाएँ मोड़: द, पू, उ, प, द।
+
+[Q77]
+S Differences ¦ अंतर
++2, +3, +5
+S Pattern ¦ पैटर्न
+Prime numbers: next +7, then +11 ¦ अभाज्य संख्याएँ: अगला +7, फिर +11
+S Term ¦ पद
+21 + 7 = 28; check 28 + 11 = 39 ¦ 21 + 7 = 28; जाँच 28 + 11 = 39
+T Differences are primes 2, 3, 5, 7, 11. ¦ अंतर अभाज्य संख्याएँ 2, 3, 5, 7, 11।
+
+[Q78]
+S A and B ¦ A और B
+Two between them: places (1, 4) or (2, 5) ¦ बीच में दो: स्थान (1, 4) या (2, 5)
+S E ¦ E
+E is two to the left of A, so A cannot be 1 or 2; A at 5, B at 2, E at 3 ¦ E, A से दो स्थान बाएँ, अतः A 1 या 2 पर नहीं; A 5वें, B 2रे, E 3रे
+S D ¦ D
+B is between D and E, so D at 1: D B E C A ¦ B, D और E के बीच, अतः D पहले: D B E C A
+T Start from the condition that fixes A. ¦ A को निश्चित करने वाली शर्त से शुरू करें।
+
+[Q79]
+S C, E and P ¦ C, E और P
+E is 5th to the right of C = 2nd to the left of C; P is 3rd to the right of C = 4th to the left ¦ E, C के दाईं ओर पाँचवाँ = बाईं ओर दूसरा; P, C के दाईं ओर तीसरा = बाईं ओर चौथा
+S Q, B, F ¦ Q, B, F
+Q is between E and P (3rd left of C); B is 3rd left of F, so F 5th and B 1st to the left of C ¦ Q, E और P के बीच (C के बाईं ओर तीसरा); B, F के बाईं ओर तीसरा, अतः F पाँचवाँ और B पहला
+S Order ¦ क्रम
+To the left from C: C B E Q P F A ¦ C से बाईं ओर: C B E Q P F A
+T From A going right: F, P, then Q, so 2 people. ¦ A से दाईं ओर: F, P, फिर Q, अतः 2 व्यक्ति।
+
+[Q80]
+S Plain codes ¦ सीधे कूट
+% = T, 5 = Y, * = G, & = F, 9 = B ¦ % = T, 5 = Y, * = G, & = F, 9 = B
+S Check the conditions ¦ शर्तें जाँचें
+(i) first % is a symbol and last 9 is a perfect square: applies; (ii) second 5 is a number: no; (iii) fourth & is not a number: no ¦ (i) पहला % प्रतीक और अंतिम 9 पूर्ण वर्ग: लागू; (ii) दूसरा 5 संख्या: नहीं; (iii) चौथा & संख्या नहीं: नहीं
+S Apply (i) ¦ (i) लागू करें
+Swap the first and last codes: B Y G F T ¦ पहला और अंतिम कूट बदलें: B Y G F T
+T Check every condition before writing the codes. ¦ कूट लिखने से पहले हर शर्त जाँचें।

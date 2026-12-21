@@ -1,0 +1,269 @@
+[Q51]
+S Given order ¦ दिया गया क्रम
+426, 125, 357, 489, 627
+S Ascending order ¦ आरोही क्रम
+125, 357, 426, 489, 627
+S Compare ¦ तुलना
+489 (4th) and 627 (5th) stay: two numbers ¦ 489 (चौथा) और 627 (पाँचवाँ) अपने स्थान पर: दो संख्याएँ
+T Compare place by place. ¦ स्थान-दर-स्थान तुलना करें।
+
+[Q52]
+S Pattern ¦ पैटर्न
+Y + 7 = F, C + 7 = J, E + 7 = L ¦ Y + 7 = F, C + 7 = J, E + 7 = L
+S Check ¦ जाँच
+L + 7 = S, P + 7 = W, R + 7 = Y
+S Answer ¦ उत्तर
+TXZ − AEG: T + 7 = A, X + 7 = E, Z + 7 = G ¦ TXZ − AEG: T + 7 = A, X + 7 = E, Z + 7 = G
+T Every letter +7. ¦ प्रत्येक अक्षर +7।
+
+[Q53]
+S Directions ¦ दिशाएँ
+10 S, 4 W, 14 N, 8 E, 4 S ¦ 10 द, 4 प, 14 उ, 8 पू, 4 द
+S Net movement ¦ शुद्ध गति
+North-south: −10 + 14 − 4 = 0; east-west: −4 + 8 = 4 km east ¦ उत्तर-दक्षिण: −10 + 14 − 4 = 0; पूर्व-पश्चिम: −4 + 8 = 4 km पूर्व
+S Way back ¦ वापसी
+P is 4 km east of A, so 4 km to the west ¦ P, A से 4 km पूर्व में है, अतः 4 km पश्चिम की ओर
+T Right turns from south: S, W, N, E, S. ¦ दक्षिण से दाएँ मोड़: द, प, उ, पू, द।
+
+[Q54]
+S Pattern ¦ पैटर्न
+OL − HM: O − 3 = L, L − 4 = H, H + 5 = M ¦ OL − HM: O − 3 = L, L − 4 = H, H + 5 = M
+S Check ¦ जाँच
+RO − KP and LI − EJ also go −3, −4, +5 ¦ RO − KP और LI − EJ भी −3, −4, +5
+S Odd one ¦ भिन्न
+IF − BH: I − 3 = F, F − 4 = B, but B + 6 = H ¦ IF − BH: I − 3 = F, F − 4 = B, किंतु B + 6 = H
+T Last letter = first letter − 2 in the group (O → M, R → P, L → J). ¦ समूह में अंतिम अक्षर = पहला अक्षर − 2 (O → M, R → P, L → J)।
+
+[Q55]
+S Runs of odd digits ¦ विषम अंकों के क्रम
+1; 7 3; 5 3; 1 5 9; 7 1; 3 1
+S Needed ¦ आवश्यक
+A run of at least three odd digits ¦ कम से कम तीन विषम अंकों का क्रम
+S Count ¦ गिनती
+Only 1 5 9 → 5: one ¦ केवल 1 5 9 → 5: एक
+T k odd in a row give k − 2. ¦ लगातार k विषम से k − 2।
+
+[Q56]
+S Decode ¦ डिकोड करें
+Here L is the wife of M, M the father of N, N the mother of O, O the sister of P ¦ यहाँ L, M की पत्नी; M, N का पिता; N, O की माता; O, P की बहन
+S Link ¦ संबंध
+L is the mother of N; N is the mother of O and P ¦ L, N की माता है; N, O और P की माता है
+S Relation ¦ संबंध
+So L is P's mother's mother ¦ अतः L, P की माता की माता है
+T Mother of the mother = nani. ¦ माता की माता = नानी।
+
+[Q57]
+S Differences ¦ अंतर
++2, +4, +6, +8
+S Next difference ¦ अगला अंतर
++10
+S Term ¦ पद
+841 + 10 = 851
+T Even numbers added in order. ¦ क्रम से सम संख्याएँ जोड़ी जा रही हैं।
+
+[Q58]
+S Differences ¦ अंतर
++9, +7, +5
+S Pattern ¦ पैटर्न
+Next +3, then +1 ¦ अगला +3, फिर +1
+S Term ¦ पद
+325 + 3 = 328; check 328 + 1 = 329 ¦ 325 + 3 = 328; जाँच 328 + 1 = 329
+T The gap falls by 2 each time. ¦ अंतर हर बार 2 घटता है।
+
+[Q59]
+S C and W ¦ C और W
+C is 3rd from the left; W is 4 places away, so W at 7 ¦ C बाएँ से तीसरा; W चार स्थान दूर, अतः W सातवाँ
+S X and D, A ¦ X और D, A
+X at 5; D and A together fit only at 1 and 2 ¦ X पाँचवाँ; D और A साथ केवल 1 और 2 पर
+S Y and B ¦ Y और B
+Places 4 and 6 left; Y is not next to W, so Y at 4, B at 6: D A C Y X B W ¦ स्थान 4 और 6 बचे; Y, W के पास नहीं, अतः Y चौथा, B छठा: D A C Y X B W
+T Only W is to the right of B. ¦ B के दाईं ओर केवल W है।
+
+[Q60]
+S Pattern ¦ पैटर्न
+Number, symbol (counted), number ¦ संख्या, प्रतीक (गिनें), संख्या
+S Find them ¦ खोजें
+5 % 3 and 5 @ 6 ¦ 5 % 3 और 5 @ 6
+S Count ¦ गिनती
+2
+T Skip symbols that stand next to another symbol. ¦ जो प्रतीक दूसरे प्रतीक के पास हैं, उन्हें छोड़ दें।
+
+[Q61]
+S Pattern ¦ पैटर्न
+DJF: D + 6 = J, J − 4 = F ¦ DJF: D + 6 = J, J − 4 = F
+S Check ¦ जाँच
+MSO and PVR also go +6, −4 ¦ MSO और PVR भी +6, −4
+S Odd one ¦ भिन्न
+BHE: B + 6 = H, H − 3 = E ¦ BHE: B + 6 = H, H − 3 = E
+T First to last is +2 in the group. ¦ समूह में पहले से अंतिम +2।
+
+[Q62]
+S Find the rule ¦ नियम खोजें
+6² − 15 = 36 − 15 = 21; 47² − 12 = 2209 − 12 = 2197
+S Test ¦ जाँच
+30² − 13 = 900 − 13 = 887
+S Others fail ¦ अन्य असफल
+26² − 12 = 664, 34² − 25 = 1131, 35² − 9 = 1216: each is 1 more than given ¦ 26² − 12 = 664, 34² − 25 = 1131, 35² − 9 = 1216: प्रत्येक दी गई संख्या से 1 अधिक
+T Middle = first² − third. ¦ बीच की = पहली² − तीसरी।
+
+[Q63]
+S Statements ¦ कथन
+Both are "No" statements with rings in the middle ¦ दोनों "कोई नहीं" कथन हैं, बीच में अँगूठी
+S Dolls and lamps ¦ गुड़िया और लैंप
+Nothing links dolls and lamps directly ¦ गुड़िया और लैंप का कोई सीधा संबंध नहीं
+S Conclusions ¦ निष्कर्ष
+Neither "all dolls are lamps" nor "no lamps are dolls" is certain ¦ न "सभी गुड़ियाँ लैंप हैं" निश्चित है, न "कोई लैंप गुड़िया नहीं"
+T Two negatives give no definite conclusion. ¦ दो नकारात्मक कथनों से कोई निश्चित निष्कर्ष नहीं।
+
+[Q64]
+S Replace the signs ¦ चिह्न बदलें
+20 × 6 + 4 − 60 ÷ 15
+S Multiply and divide ¦ गुणा और भाग
+20 × 6 = 120; 60 ÷ 15 = 4
+S Result ¦ परिणाम
+120 + 4 − 4 = 120
+T Replace all signs at once, then BODMAS. ¦ सभी चिह्न एक साथ बदलें, फिर BODMAS।
+
+[Q65]
+S Common letters ¦ उभयनिष्ठ अक्षर
+O, U, R are in both words ¦ O, U, R दोनों शब्दों में हैं
+S Common digits ¦ उभयनिष्ठ अंक
+5, 8, 2 are in both codes ¦ 5, 8, 2 दोनों कूटों में हैं
+S Leftover ¦ शेष
+FOUR leaves F = 1; ROUT leaves T = 6 ¦ FOUR में F = 1; ROUT में T = 6
+T Cancel common letters and digits. ¦ उभयनिष्ठ अक्षर और अंक हटाएँ।
+
+[Q66]
+S Common word ¦ उभयनिष्ठ शब्द
+‘star’ is in both sentences ¦ ‘star’ दोनों वाक्यों में है
+S Common code ¦ उभयनिष्ठ कूट
+‘vn’ is in both codes ¦ ‘vn’ दोनों कूटों में है
+S Code ¦ कूट
+star = vn ¦ star = vn
+T Common word ↔ common code. ¦ उभयनिष्ठ शब्द ↔ उभयनिष्ठ कूट।
+
+[Q67]
+S Differences ¦ अंतर
+12, 24, 36, 48
+S Next difference ¦ अगला अंतर
+60
+S Term ¦ पद
+131 + 60 = 191
+T Differences are 12 × 1, 2, 3, 4, 5. ¦ अंतर 12 × 1, 2, 3, 4, 5 हैं।
+
+[Q68]
+S Pattern ¦ पैटर्न
+Even, odd (counted), even ¦ सम, विषम (गिनें), सम
+S Find them ¦ खोजें
+6 5 6 and 6 9 6 ¦ 6 5 6 और 6 9 6
+S Count ¦ गिनती
+2
+T Look for a single odd digit between two even digits. ¦ दो सम अंकों के बीच अकेला विषम अंक खोजें।
+
+[Q69]
+S Top part ¦ ऊपरी भाग
+P at 1, O at 2, Q at 3, R at 4 ¦ P पहला, O दूसरा, Q तीसरा, R चौथा
+S Bottom part ¦ निचला भाग
+N at 7, S at 6 ¦ N सातवाँ, S छठा
+S M ¦ M
+M at 5: P O Q R M S N ¦ M पाँचवाँ: P O Q R M S N
+T Between M (5) and N (7) only S. ¦ M (5) और N (7) के बीच केवल S।
+
+[Q70]
+S Conclusion (II) ¦ निष्कर्ष (II)
+"Some kites are balloons" turns into "some balloons are kites": follows ¦ "कुछ पतंगें गुब्बारे हैं" से "कुछ गुब्बारे पतंगें हैं": अनुसरण करता है
+S Conclusion (I) ¦ निष्कर्ष (I)
+Kites and planes are not directly linked ¦ पतंगों और विमानों का सीधा संबंध नहीं
+S Result ¦ परिणाम
+Only (II) follows ¦ केवल (II) अनुसरण करता है
+T "Some" can be reversed. ¦ "कुछ" को उलटा जा सकता है।
+
+[Q71]
+S First letter ¦ पहला अक्षर
+M + 5 = R, I + 5 = N
+S Second letter ¦ दूसरा अक्षर
+R + 3 = U, B + 3 = E
+S Number ¦ संख्या
+8 − 18 = −10, 12 − 18 = −6; so US 1 → ZV −17 ¦ 8 − 18 = −10, 12 − 18 = −6; अतः US 1 → ZV −17
+T +5, +3, −18. ¦ +5, +3, −18।
+
+[Q72]
+S Rule ¦ नियम
+Total = top rank + bottom rank − 1 ¦ कुल = ऊपर से स्थान + नीचे से स्थान − 1
+S Put values ¦ मान रखें
+4 + 18 − 1
+S Total ¦ कुल
+21
+T Sahana is counted twice. ¦ सहाना दो बार गिनी गई है।
+
+[Q73]
+S After interchange ¦ बदलने के बाद
+25 + 33 ÷ 44 × 24 − 39
+S Divide and multiply ¦ भाग और गुणा
+33 ÷ 44 = 0.75; 0.75 × 24 = 18
+S Result ¦ परिणाम
+25 + 18 − 39 = 4
+T 33/44 = 3/4, and 3/4 of 24 is 18. ¦ 33/44 = 3/4, और 24 का 3/4 = 18।
+
+[Q74]
+S Around G ¦ G के आस-पास
+E is to the right of G = 6th to the left of G; C is 3rd to the left of G ¦ E, G के दाईं ओर = G के बाईं ओर छठा; C, G के बाईं ओर तीसरा
+S D and A ¦ D और A
+E is 2nd to the left of D, so D is 4th to the left of G; D is 3rd to the left of A, so A is 1st ¦ E, D के बाईं ओर दूसरा, अतः D, G के बाईं ओर चौथा; D, A के बाईं ओर तीसरा, अतः A पहला
+S F and B ¦ F और B
+Then F next to C at 2nd, B at 5th: to the left from G: G A F C D B E ¦ F, C के पास दूसरा, B पाँचवाँ: G से बाईं ओर: G A F C D B E
+T From G going left: A, F, C, D, then B, so 4 people. ¦ G से बाईं ओर: A, F, C, D, फिर B, अतः 4 व्यक्ति।
+
+[Q75]
+S Directions ¦ दिशाएँ
+71 E, 48 N, 81 W, 89 S, 10 E ¦ 71 पू, 48 उ, 81 प, 89 द, 10 पू
+S Net movement ¦ शुद्ध गति
+East-west: 71 − 81 + 10 = 0; north-south: 48 − 89 = 41 km south ¦ पूर्व-पश्चिम: 71 − 81 + 10 = 0; उत्तर-दक्षिण: 48 − 89 = 41 km दक्षिण
+S Way back ¦ वापसी
+P is 41 km south of A, so 41 km to the north ¦ P, A से 41 km दक्षिण में है, अतः 41 km उत्तर की ओर
+T Left turns from east: E, N, W, S, E. ¦ पूर्व से बाएँ मोड़: पू, उ, प, द, पू।
+
+[Q76]
+S First to second ¦ पहले से दूसरा
+The first two letters swap: ACNE → CANE ¦ पहले दो अक्षर आपस में बदलते हैं: ACNE → CANE
+S Third ¦ तीसरा
+The third is the first word reversed: ACNE → ENCA ¦ तीसरा पहले शब्द का उल्टा है: ACNE → ENCA
+S Test ¦ जाँच
+LADY → ALDY, and LADY reversed is YDAL ¦ LADY → ALDY, और LADY का उल्टा YDAL
+T Swap the first two; then reverse the original. ¦ पहले दो बदलें; फिर मूल शब्द उलटें।
+
+[Q77]
+S B, A, Y ¦ B, A, Y
+B at 7 (right end); A two places away at 4; Y right of A at 5 ¦ B सातवाँ (दायाँ छोर); A बीच में दो छोड़कर चौथा; Y, A के दाईं ओर पाँचवाँ
+S W ¦ W
+Three between W and Y, so W at 1 ¦ W और Y के बीच तीन, अतः W पहला
+S D, X, C ¦ D, X, C
+D X together at 2, 3; C at 6: W D X A Y C B ¦ D X साथ 2, 3 पर; C छठा: W D X A Y C B
+T Between X (3) and C (6): A and Y. ¦ X (3) और C (6) के बीच: A और Y।
+
+[Q78]
+S Letters ¦ अक्षर
+Each letter goes back 1: S R Q P O, G F E D C, N M L K J ¦ प्रत्येक अक्षर 1 पीछे: S R Q P O, G F E D C, N M L K J
+S Number ¦ संख्या
+5, 7, 9, 11, 13
+S Next term ¦ अगला पद
+OCJ 13 ¦ OCJ 13
+T −1 for letters, +2 for numbers. ¦ अक्षरों में −1, संख्याओं में +2।
+
+[Q79]
+S New number ¦ नई संख्या
+98765421
+S The two digits ¦ दोनों अंक
+Third from the left 7, second from the right 2 ¦ बाएँ से तीसरा 7, दाएँ से दूसरा 2
+S Product ¦ गुणनफल
+7 × 2 = 14
+T 3 is missing in the number, so write it carefully. ¦ संख्या में 3 नहीं है, अतः ध्यान से लिखें।
+
+[Q80]
+S First letters ¦ पहले अक्षर
+V T R P N (−2) ¦ V T R P N (−2)
+S Second letters ¦ दूसरे अक्षर
+M K I G E (−2) ¦ M K I G E (−2)
+S Third letters ¦ तीसरे अक्षर
+Q O M K I (−2), so NEI ¦ Q O M K I (−2), अतः NEI
+T Every letter −2. ¦ प्रत्येक अक्षर −2।

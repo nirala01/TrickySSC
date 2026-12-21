@@ -1,0 +1,269 @@
+[Q51]
+S Differences ¦ अंतर
+7 − 5 = 2, 11 − 7 = 4, 19 − 11 = 8
+S Pattern ¦ पैटर्न
+The difference doubles: next 16, then 32 ¦ अंतर दोगुना होता है: अगला 16, फिर 32
+S Missing term ¦ लुप्त पद
+19 + 16 = 35; check 35 + 32 = 67 ¦ 19 + 16 = 35; जाँच 35 + 32 = 67
+T Each term = 2 × previous − 3. ¦ प्रत्येक पद = 2 × पिछला − 3।
+
+[Q52]
+S Look for three odd numbers in a row ¦ लगातार तीन विषम संख्याएँ खोजें
+The middle one of each such run is counted ¦ ऐसे प्रत्येक क्रम की बीच वाली संख्या गिनी जाती है
+S Runs ¦ क्रम
+1 1 9 → 1; 1 5 3 1 1 → 5, 3, 1; 5 9 3 9 5 5 → 9, 3, 9, 5; 9 3 1 → 3 ¦ 1 1 9 → 1; 1 5 3 1 1 → 5, 3, 1; 5 9 3 9 5 5 → 9, 3, 9, 5; 9 3 1 → 3
+S Count ¦ गिनती
+1 + 3 + 4 + 1 = 9
+T In a run of k odd numbers, k − 2 numbers qualify. ¦ k विषम संख्याओं के क्रम में k − 2 संख्याएँ शर्त पूरी करती हैं।
+
+[Q53]
+S Replace the letters ¦ अक्षरों को बदलें
+12 + 16 × 15 ÷ 8 − 14
+S Multiply and divide ¦ गुणा और भाग
+16 × 15 = 240; 240 ÷ 8 = 30
+S Add and subtract ¦ जोड़ और घटाव
+12 + 30 − 14 = 28
+T BODMAS after replacing. ¦ बदलने के बाद BODMAS।
+
+[Q54]
+S New first digits ¦ नए पहले अंक
+458 → 6, 569 → 7, 248 → 4, 671 → 8, 349 → 5
+S Divide by the second digit ¦ दूसरे अंक से भाग दें
+6/5, 7/6, 4/4, 8/7, 5/4
+S Count ¦ गिनती
+Only 4/4 divides exactly: one number (248) ¦ केवल 4/4 पूर्णतः विभाज्य: एक संख्या (248)
+T Only the second digit changes nothing; check first + 2 against it. ¦ दूसरा अंक नहीं बदलता; पहले अंक + 2 को उससे जाँचें।
+
+[Q55]
+S Fixed places ¦ निश्चित स्थान
+D at 3, E at 5 ¦ D तीसरे, E पाँचवें
+S Place B ¦ B का स्थान
+B is between A and D; places 4 and 2 are free, so B at 2 and A at 1 ¦ B, A और D के बीच है; स्थान 4 और 2 खाली हैं, अतः B दूसरे और A पहले स्थान पर
+S Row ¦ पंक्ति
+A B D C E, so A is at the left end ¦ A B D C E, अतः बाएँ छोर पर A
+T If B were at 4, A would have to be at 5, which is E's place. ¦ यदि B चौथे हो तो A को पाँचवें बैठना होगा, जो E का स्थान है।
+
+[Q56]
+S East-west ¦ पूर्व-पश्चिम
+Left from south is east: 5 km east, then right from north is east: 6 km east; total 11 km east ¦ दक्षिण से बाएँ = पूर्व: 5 km पूर्व, फिर उत्तर से दाएँ = पूर्व: 6 km पूर्व; कुल 11 km पूर्व
+S North-south ¦ उत्तर-दक्षिण
+11 km south, 4 km north, 7 km north: net 0 ¦ 11 km दक्षिण, 4 km उत्तर, 7 km उत्तर: शुद्ध 0
+S Way back ¦ वापसी
+P is 11 km east of A, so he must go 11 km west ¦ P, A से 11 km पूर्व में है, अतः 11 km पश्चिम जाना होगा
+T Add each axis separately. ¦ प्रत्येक अक्ष को अलग-अलग जोड़ें।
+
+[Q57]
+S Common word ¦ उभयनिष्ठ शब्द
+‘queen’ is in both sentences ¦ ‘queen’ दोनों वाक्यों में है
+S Common code ¦ उभयनिष्ठ कूट
+‘ng’ is in both codes ¦ ‘ng’ दोनों कूटों में है
+S Code ¦ कूट
+queen = ng ¦ queen = ng
+T Common word ↔ common code. ¦ उभयनिष्ठ शब्द ↔ उभयनिष्ठ कूट।
+
+[Q58]
+S Common letters ¦ उभयनिष्ठ अक्षर
+O, U, T are in both words ¦ O, U, T दोनों शब्दों में हैं
+S Common digits ¦ उभयनिष्ठ अंक
+1, 5, 6 are in both codes ¦ 1, 5, 6 दोनों कूटों में हैं
+S Leftover ¦ शेष
+ROUT leaves R = 2; AUTO leaves A = 4 ¦ ROUT में R = 2 बचता है; AUTO में A = 4 बचता है
+T Cancel common letters and digits; what is left pairs up. ¦ उभयनिष्ठ अक्षर और अंक हटाएँ; जो बचे वे जोड़ा बनाते हैं।
+
+[Q59]
+S Directions ¦ दिशाएँ
+9 N, 6 E, 14 S, 9 W, 5 N ¦ 9 उ, 6 पू, 14 द, 9 प, 5 उ
+S Net movement ¦ शुद्ध गति
+North-south: 9 − 14 + 5 = 0; east-west: 6 − 9 = 3 km west ¦ उत्तर-दक्षिण: 9 − 14 + 5 = 0; पूर्व-पश्चिम: 6 − 9 = 3 km पश्चिम
+S Way back ¦ वापसी
+P is 3 km west of A, so 3 km to the east ¦ P, A से 3 km पश्चिम में है, अतः 3 km पूर्व की ओर
+T Four right turns from north: N, E, S, W, N. ¦ उत्तर से चार बार दाएँ: उ, पू, द, प, उ।
+
+[Q60]
+S Replace the letters ¦ अक्षरों को बदलें
+8 − 14 ÷ 2 + 3 × 9
+S Divide and multiply ¦ भाग और गुणा
+14 ÷ 2 = 7; 3 × 9 = 27
+S Result ¦ परिणाम
+8 − 7 + 27 = 28
+T Do ÷ and × before + and −. ¦ + और − से पहले ÷ और ×।
+
+[Q61]
+S Differences ¦ अंतर
+Each term is 14 less ¦ प्रत्येक पद 14 कम है
+S Next term ¦ अगला पद
+57 − 14
+S Answer ¦ उत्तर
+43
+T Constant gap series. ¦ समान अंतर की शृंखला।
+
+[Q62]
+S Fixed boxes, counted from the top ¦ निश्चित डिब्बे, ऊपर से गिनकर
+J at 2, I at 5, K at 4 (K cannot be at 0) ¦ J दूसरे, I पाँचवें, K चौथे (K शून्य पर नहीं हो सकता)
+S B over C ¦ C के ऊपर B
+Free places 1, 3, 6, 7; B and C together only at 6 and 7 ¦ खाली स्थान 1, 3, 6, 7; B और C साथ केवल 6 और 7 पर
+S A and D ¦ A और D
+D below A, so A at 1, D at 3; order A J D K I B C ¦ D, A के नीचे, अतः A पहले, D तीसरे; क्रम A J D K I B C
+T Between places 1 and 6 there are 4 boxes. ¦ स्थान 1 और 6 के बीच 4 डिब्बे हैं।
+
+[Q63]
+S Pattern in the pairs ¦ युग्मों में पैटर्न
+CZ − AX: C − 2 = A, Z − 2 = X ¦ CZ − AX: C − 2 = A, Z − 2 = X
+S Check the others ¦ अन्य की जाँच
+DA − BY and GD − EB also go −2, −2 ¦ DA − BY और GD − EB भी −2, −2
+S Odd one ¦ भिन्न
+CZ − ZZ: C to Z is −3, Z to Z is 0 ¦ CZ − ZZ: C से Z −3, Z से Z 0
+T Write the gap of each letter. ¦ प्रत्येक अक्षर का अंतर लिखें।
+
+[Q64]
+S First letter ¦ पहला अक्षर
+K + 3 = N, B + 3 = E
+S Second letter ¦ दूसरा अक्षर
+P − 4 = L, L − 4 = H
+S Number ¦ संख्या
+15 − 8 = 7, 5 − 8 = −3; so RP 18 → UL 10 ¦ 15 − 8 = 7, 5 − 8 = −3; अतः RP 18 → UL 10
+T +3, −4, −8. ¦ +3, −4, −8।
+
+[Q65]
+S After interchange ¦ बदलने के बाद
+312 ÷ 6 − 5 × 32 + 300
+S Divide and multiply ¦ भाग और गुणा
+312 ÷ 6 = 52; 5 × 32 = 160
+S Result ¦ परिणाम
+52 − 160 + 300 = 192
+T Swap first, then BODMAS. ¦ पहले बदलें, फिर BODMAS।
+
+[Q66]
+S Pattern ¦ पैटर्न
+Odd, odd (counted), even ¦ विषम, विषम (गिनें), सम
+S Find them ¦ खोजें
+5 1 3 8 → 3; 5 1 6 → 1; 1 9 2 → 9; 5 9 4 → 9; 3 1 2 → 1 ¦ 5 1 3 8 → 3; 5 1 6 → 1; 1 9 2 → 9; 5 9 4 → 9; 3 1 2 → 1
+S Count ¦ गिनती
+5
+T It is the last odd number of each odd run, if the run has at least two odd numbers. ¦ यह कम से कम दो विषम संख्याओं वाले क्रम की अंतिम विषम संख्या है।
+
+[Q67]
+S Pattern ¦ पैटर्न
+LNT: L + 2 = N, N + 6 = T ¦ LNT: L + 2 = N, N + 6 = T
+S Check ¦ जाँच
+DFL and ACI also go +2, +6 ¦ DFL और ACI भी +2, +6
+S Odd one ¦ भिन्न
+FHM: F + 2 = H, H + 5 = M ¦ FHM: F + 2 = H, H + 5 = M
+T First to last gap: 8 in all except FHM (7). ¦ पहले से अंतिम का अंतर: FHM (7) को छोड़कर सभी में 8।
+
+[Q68]
+S First letter ¦ पहला अक्षर
+Letter S + 3 = V, N + 3 = Q ¦ अक्षर S + 3 = V, N + 3 = Q
+S Second letter ¦ दूसरा अक्षर
+G + 1 = H, M + 1 = N
+S Number ¦ संख्या
+11 − 17 = −6, 19 − 17 = 2; so ON 2 → RO −15 ¦ 11 − 17 = −6, 19 − 17 = 2; अतः ON 2 → RO −15
+T +3, +1, −17. ¦ +3, +1, −17।
+
+[Q69]
+S Place Y and N ¦ Y और N को बैठाएँ
+Y is 2nd to the left of P; Y is to the immediate right of N, so N is 3rd to the left of P ¦ Y, P के बाईं ओर दूसरा; Y, N के ठीक दाईं ओर, अतः N, P के बाईं ओर तीसरा
+S Place W and O ¦ W और O को बैठाएँ
+W is 3rd to the left of N, i.e. 6th to the left of P; counting left from O, two people come before P, so O is 4th to the left of P ¦ W, N के बाईं ओर तीसरा, अर्थात P के बाईं ओर छठा; O से बाईं ओर गिनने पर P से पहले दो व्यक्ति, अतः O, P के बाईं ओर चौथा
+S Place X and M ¦ X और M को बैठाएँ
+To the left of P: P _ Y N O _ W; X is not next to W, so X is 1st and M 5th to the left of P ¦ P से बाईं ओर: P _ Y N O _ W; X, W के पास नहीं, अतः X पहला और M पाँचवाँ
+T Order to the left: P X Y N O M W; going right from M: O, N, Y. ¦ बाईं ओर क्रम: P X Y N O M W; M से दाईं ओर: O, N, Y।
+
+[Q70]
+S Draw it ¦ आरेख बनाएँ
+The fruits circle is inside both candies and sprouts ¦ फल का वृत्त कैंडी और अंकुर दोनों के अंदर है
+S Conclusion (I) ¦ निष्कर्ष (I)
+Fruits are both candies and sprouts, so some candies are sprouts: follows ¦ फल कैंडी भी हैं और अंकुर भी, अतः कुछ कैंडी अंकुर हैं: अनुसरण करता है
+S Conclusion (II) ¦ निष्कर्ष (II)
+Sprouts may be more than fruits, so not certain ¦ अंकुर फलों से अधिक हो सकते हैं, अतः निश्चित नहीं
+T Two "All" with the same subject give "Some" between the predicates. ¦ एक ही उद्देश्य वाले दो "सभी" से विधेयों के बीच "कुछ" मिलता है।
+
+[Q71]
+S Look at each symbol ¦ प्रत्येक प्रतीक देखें
+$ 9 $ → 9 qualifies ¦ $ 9 $ → 9 शर्त पूरी करता है
+S Others ¦ अन्य
+£ 5 1, £ 9 3, # 8 8: the next item is a number ¦ £ 5 1, £ 9 3, # 8 8: अगला भी संख्या है
+S Count ¦ गिनती
+1
+T Look only at symbol-number-symbol. ¦ केवल प्रतीक-संख्या-प्रतीक देखें।
+
+[Q72]
+S First letter ¦ पहला अक्षर
+P + 3 = S, Q + 3 = T
+S Second letter ¦ दूसरा अक्षर
+O − 2 = M, W − 2 = U
+S Number ¦ संख्या
+8 − 13 = −5, 12 − 13 = −1; so CJ 18 → FH 5 ¦ 8 − 13 = −5, 12 − 13 = −1; अतः CJ 18 → FH 5
+T +3, −2, −13. ¦ +3, −2, −13।
+
+[Q73]
+S Decode ¦ डिकोड करें
+Here T is the sister of K, K the brother of S, S the husband of U, U the mother of J ¦ यहाँ T, K की बहन; K, S का भाई; S, U का पति; U, J की माता
+S Link ¦ संबंध
+Hence S is the father of J; T and K are sister and brother of S ¦ अतः S, J का पिता है; T और K, S की बहन और भाई हैं
+S Relation ¦ संबंध
+So T is J's father's sister ¦ अतः T, J के पिता की बहन है
+T Sister of the father = bua. ¦ पिता की बहन = बुआ।
+
+[Q74]
+S Rule ¦ नियम
+Total = top rank + bottom rank − 1 ¦ कुल = ऊपर से स्थान + नीचे से स्थान − 1
+S Put values ¦ मान रखें
+54 + 18 − 1
+S Total ¦ कुल
+71
+T Roshan is counted twice, so subtract 1. ¦ रोशन दो बार गिना गया, अतः 1 घटाएँ।
+
+[Q75]
+S Letters ¦ अक्षर
+Each letter goes back 4: U Q M I E, X T P L H, Z V R N J ¦ प्रत्येक अक्षर 4 पीछे: U Q M I E, X T P L H, Z V R N J
+S Number ¦ संख्या
+79, 77, 75, 73, 71
+S Next term ¦ अगला पद
+EHJ 71 ¦ EHJ 71
+T −4 for letters, −2 for numbers. ¦ अक्षरों में −4, संख्याओं में −2।
+
+[Q76]
+S Some + All ¦ कुछ + सभी
+Some teachers are writers and all writers are professionals, so some teachers are professionals ¦ कुछ शिक्षक लेखक और सभी लेखक पेशेवर, अतः कुछ शिक्षक पेशेवर
+S Conclusion (I) ¦ निष्कर्ष (I)
+Some professionals are teachers: follows ¦ कुछ पेशेवर शिक्षक हैं: अनुसरण करता है
+S Conclusion (II) ¦ निष्कर्ष (II)
+Teachers who are not writers may not be professionals: does not follow ¦ जो शिक्षक लेखक नहीं, वे पेशेवर न भी हों: अनुसरण नहीं करता
+T Some + All = Some. ¦ कुछ + सभी = कुछ।
+
+[Q77]
+S Differences ¦ अंतर
+−2, −4, −6, −8
+S Next difference ¦ अगला अंतर
+−10
+S Term ¦ पद
+512 − 10 = 502
+T Even numbers subtracted in order. ¦ क्रम से सम संख्याएँ घटाई जा रही हैं।
+
+[Q78]
+S Find the rule ¦ नियम खोजें
+16 × 2 − 3 = 29; 25 × 2 − 3 = 47
+S Test the choices ¦ विकल्प जाँचें
+62 × 2 − 3 = 121
+S Others fail ¦ अन्य असफल
+84 → 165, 95 → 187, 78 → 153, not the given numbers ¦ 84 → 165, 95 → 187, 78 → 153, दी गई संख्याएँ नहीं
+T Second = 2 × first − 3. ¦ दूसरी = 2 × पहली − 3।
+
+[Q79]
+S First letters ¦ पहले अक्षर
+P N L J H (−2) ¦ P N L J H (−2)
+S Second letters ¦ दूसरे अक्षर
+P Q R S T (+1) ¦ P Q R S T (+1)
+S Third letters ¦ तीसरे अक्षर
+R O L I F (−3), so JSI ¦ R O L I F (−3), अतः JSI
+T −2, +1, −3 by position. ¦ स्थान के अनुसार −2, +1, −3।
+
+[Q80]
+S Seats to the right of F ¦ F के दाईं ओर स्थान
+B is 3rd to the right of F, E is 4th, A is 6th (3 after B) ¦ B, F के दाईं ओर तीसरा, E चौथा, A छठा (B से 3 आगे)
+S Remaining seats ¦ शेष स्थान
+1st, 2nd and 5th to the right of F are free for C, D, G; D is immediately left of C, so C 2nd and D 1st ¦ F के दाईं ओर पहला, दूसरा और पाँचवाँ स्थान C, D, G के लिए; D, C के ठीक बाएँ, अतः C दूसरा, D पहला
+S G ¦ G
+G is 5th to the right of F = 2nd to the left of F ¦ G, F के दाईं ओर पाँचवाँ = बाईं ओर दूसरा
+T Second to the left means one person in between (A). ¦ बाईं ओर दूसरा अर्थात बीच में एक व्यक्ति (A)।
