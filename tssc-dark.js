@@ -319,6 +319,9 @@
     '#tsscDarkBtn.edge{right:6px}' +
     '#tsscDarkBtn.nav{position:absolute;right:auto;z-index:5}' +
     'html.tssc-dark #tsscDarkBtn{background:#0E1322;border-color:#FBBF24;box-shadow:0 0 0 3px rgba(251,191,36,.25)}' +
+    /* the blinking Join Telegram button of the notes pages keeps its own yellow and white, so its dark text can always be read */
+    '@keyframes tdTgBlink{0%,100%{background:#FFD400;box-shadow:0 0 0 0 rgba(255,212,0,.75)}50%{background:#FFFFFF;box-shadow:0 0 0 9px rgba(255,212,0,0)}}' +
+    'html.tssc-dark .un .tgt a{color:#1A202C;animation-name:tdTgBlink}' +
     '@media print{#tsscDarkBtn{display:none}}';
   (document.head || document.documentElement).appendChild(base);
 
