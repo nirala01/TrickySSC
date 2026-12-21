@@ -9,8 +9,36 @@ ACT=['it-act-cyber-crime','environment-wildlife-acts','income-tax','land-acquisi
 HIN=['varnamala-sangya-avyay','sandhi-samas-upsarg-pratyay','ling-vachan-karak','vilom-shabd','paryayvachi-anekarthi','ek-shabd-tatsam-tadbhav','muhavare-lokoktiyan','ras-chhand-alankar','vartani-vakya-shuddhi','hindi-sahitya-adikal-ritikal','hindi-sahitya-adhunik-kavya','hindi-sahitya-gadya','hindi-sahitya-puraskar','hindi-boliyan-rajbhasha']
 hin=[(201+i,f'up-police-{x}-notes') for i,x in enumerate(HIN)]
 EN_HIN=['Varnamala, Sangya to Avyay','Sandhi, Samas, Upsarg, Pratyay','Ling, Vachan, Karak, Vachya','Vilom and Samshrut Bhinnarthak','Paryayvachi and Anekarthi','Ek Shabd, Tatsam, Tadbhav','Muhavare and Lokoktiyan','Ras, Chhand, Alankar','Vartani and Vakya Shuddhi','Sahitya 1: Adikal to Ritikal','Sahitya 2: Modern Poetry','Sahitya 3: Prose','Sahitya 4: Awards','Sahitya 5: Bhasha and Rajbhasha']
-SETS={'up-si-notes':[(1+i,f'up-police-si-{x}-notes-hi') for i,x in enumerate(LAW)]+[(101+i,f'up-police-si-{x}-notes-hi') for i,x in enumerate(ACT)]+hin+[(301+i,f'up-police-si-{x}-notes') for i,x in enumerate(LAW+ACT)]+[(401+i,f'up-police-{x}-notes') for i,x in enumerate(HIN)],
-'up-constable-notes':[(1+i,f'up-police-constable-{x}-notes-hi') for i,x in enumerate(LAW)]+[(13,'up-police-constable-constitution-notes-hi')]+[(201+i,f'up-police-constable-{x}-notes') for i,x in enumerate(HIN)]+[(301+i,f'up-police-constable-{x}-notes') for i,x in enumerate(LAW)]+[(313,'up-police-constable-constitution-notes')]+[(401+i,f'up-police-constable-{x}-notes') for i,x in enumerate(HIN)]}
+# 21 Dec 2026: GK, UP GK, Special Acts 19-24, BNS 1-3, Human Rights and Police read in the app too (two languages each)
+ACT2=['motor-vehicles-act','national-security-act','rti-corruption-lokpal','laws-for-women','laws-for-children-sc-st','other-acts']
+BNS=['bns-offences-punishments','bnss-procedure-arrest-bail','ipc-crpc-conversion-bsa']
+POL=['human-rights-nhrc','police-acts-system-pil']
+GKS=['awards-honours','important-days','books-authors','organisations-headquarters','geography-of-india','world-geography','economy-banking-gst','art-culture','ancient-medieval-history','modern-history','general-science','computer','sports','government-schemes','cyber-crime-social-media']
+UPS=['up-gk-introduction-administration','up-gk-history-1857','up-gk-geography','up-gk-culture-places-education','up-gk-economy-transport']
+ROOT=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../..')
+_src=json.load(open(f'{P}/subjects-src.json',encoding='utf8'))['si']
+MAT=[c['f'] for x in _src if x['en']=='Numerical Ability' for c in x['items'] if c['f']]
+RSN=[c['f'] for x in _src if x['en']=='Reasoning' for c in x['items'] if c['f']]
+TRICKY=set(MAT+RSN)|{f+'-hi' for f in MAT+RSN}   # read from the site root; built by the telegram-notes kit
+def two(start_hi,start_en,pages): return [(start_hi+i,p+'-hi') for i,p in enumerate(pages)],[(start_en+i,p) for i,p in enumerate(pages)]
+bnsH,bnsE=two(21,323,[f'up-police-si-{x}-notes' for x in BNS]); polH,polE=two(41,326,[f'up-police-{x}-notes' for x in POL])
+actH,actE=two(105,317,[f'up-police-si-{x}-notes' for x in ACT2]); gkH,gkE=two(230,430,[f'up-police-{x}-notes' for x in GKS]); upH,upE=two(250,450,[f'up-police-{x}-notes' for x in UPS]); matH,matE=two(255,455,MAT); rsnH,rsnE=two(278,478,RSN)
+assert len(MAT)<=23 and len(RSN)<=22
+SETS={'up-si-notes':[(1+i,f'up-police-si-{x}-notes-hi') for i,x in enumerate(LAW)]+bnsH+[(101+i,f'up-police-si-{x}-notes-hi') for i,x in enumerate(ACT)]+actH+polH+hin+gkH+upH+matH+rsnH
+ +[(301+i,f'up-police-si-{x}-notes') for i,x in enumerate(LAW+ACT)]+actE+bnsE+polE+[(401+i,f'up-police-{x}-notes') for i,x in enumerate(HIN)]+gkE+upE+matE+rsnE,
+'up-constable-notes':[(1+i,f'up-police-constable-{x}-notes-hi') for i,x in enumerate(LAW)]+[(13,'up-police-constable-constitution-notes-hi')]+polH+[(201+i,f'up-police-constable-{x}-notes') for i,x in enumerate(HIN)]+gkH+upH+matH+rsnH
+ +[(301+i,f'up-police-constable-{x}-notes') for i,x in enumerate(LAW)]+[(313,'up-police-constable-constitution-notes')]+polE+[(401+i,f'up-police-constable-{x}-notes') for i,x in enumerate(HIN)]+gkE+upE+matE+rsnE}
+def group(n,d):
+    """subject shown under each chapter in the two tabs"""
+    if 21<=n<=23 or 323<=n<=325: return 'BNS और BNSS','BNS and BNSS'
+    if 41<=n<=42 or 326<=n<=327: return 'मानव अधिकार और पुलिस','Human Rights and Police'
+    if 230<=n<=249 or 430<=n<=449: return 'सामान्य ज्ञान','General Knowledge'
+    if 250<=n<=254 or 450<=n<=454: return 'उत्तर प्रदेश सामान्य ज्ञान','UP GK'
+    if 255<=n<=277 or 455<=n<=477: return 'संख्यात्मक योग्यता','Numerical Ability'
+    if 278<=n<=299 or 478<=n<=499: return 'तर्कशक्ति','Reasoning'
+    if n<100 or (301<=n<=312) or (n==313 and 'con' in d): return 'संविधान','Constitution'
+    if n<200 or 313<=n<400: return 'विशेष अधिनियम','Special Acts'
+    return 'सामान्य हिंदी','General Hindi'
 TC={'a':'#C2500F','b':'#475569','c':'#15803D','l':'#6D28D9'}; BAR={'a':'#FF6B00','b':'#94A3B8','c':'#22C55E','l':'#8B6FD0','':'#CBD5E1'}
 BOX={'key':('#FFF1E6','#B4470B'),'trick':('#E8F1FC','#1F4E9E'),'trap':('#FDECEC','#A3211A'),'ex':('#EAF7EE','#1F6B3F')}
 def inner(e):
@@ -82,23 +110,95 @@ def chapter(page):
         parts[-1][1]+=block(e,hi)
     h=re.sub(r'\s*(?:नोट्स:.*|Notes for.*)$','',txt(s.h1)); n=txt(s.select_one('.unh .big b'))
     return {'n':0,'title':h,'sub':f'{n} पूछे गए प्रश्न' if hi else f'{n} asked questions'},{'parts':[{'title':t,'html':x} for t,x in parts if x.strip()]},s
+FIG='https://trickyssc.com/flutter_app/notes/fig/'; FIGS=[]   # (file name, svg) drawn to PNG at the end
+NAME={c['f']:(c['en'],c['hi']) for x in _src for c in x['items'] if c['f']}
+CHROME='header,nav,footer,script,style,.crumb,.crumbs,.langbar,.pdfbox,.toc,.tiles,.cta,.idx,.faq,.site-foot,.foot,.q,.ans,details.pq,h1'
+PRAC=re.compile(r'Practi[cs]e|अभ्यास')
+def tricky(page):
+    """SSC Tricky Notes / chapter notes pages (four layouts): one part per h2; practice questions and links left out; figures as PNG"""
+    s=BeautifulSoup(open(f'{ROOT}/{page}.html',encoding='utf8').read(),'html.parser'); hi=page.endswith('-hi')
+    root=s.select_one('.tn') or s.select_one('.wrap'); [x.extract() for x in root.select(CHROME+',a.topbtn')]
+    for x in list(root.find_all(['div','section'])):   # a card or section that is only practice links
+        h=x.find(['h2','h3'])
+        if h and PRAC.search(txt(h)) and x.find('a') and not x.find(['table','ul','ol']) and len(txt(x))<400: x.extract()
+    for o in root.select('.ov'): o.replace_with(''.join(ch+'\u0305' for ch in o.get_text()))   # recurring-decimal bar: 0.3̅
+    for b in root.find_all(['b','strong']):   # "<b>Rule</b><span>text</span>" must not join into one word
+        n=b.next_sibling
+        if n is not None and not isinstance(n,NavigableString): b.insert_after(' ')
+    st={'skip':False,'k':0}; parts=[['','']]
+    BLK=['table','svg','h2','h3','h4','h5','p','ul','ol','div','section','details','summary','pre']
+    def conv(e):
+        if isinstance(e,NavigableString):
+            t=str(e).strip(); return f'<p style="margin:4px 0 8px 0">{t}</p>' if t and e.parent.name not in('svg','text') else ''
+        c=e.get('class') or []
+        if 'box' in c or 'callout' in c:
+            KM={'concept':'key','def':'key','map':'key','example':'ex','shortcut':'trick','short':'trick','hook':'trick'}
+            k=next((KM.get(x,x) for x in c if KM.get(x,x) in BOX),'key'); bg,col=BOX[k]
+            t=next((x for x in e.find_all(['span','b'],recursive=False) if set(x.get('class') or [])&{'t','tag'}),None); h=txt(t) if t else ''
+            if t: t.extract()
+            body=inner(e).strip() if not e.find(BLK) else ''.join(conv(x) for x in e.children)
+            return f'<div style="background-color:{bg};color:#1E293B;padding:10px;margin:8px 0 12px 0">'+(f'<div style="font-weight:700;color:{col}">{h}</div>' if h else '')+body+'</div>'
+        if e.name=='svg':
+            st['k']+=1; name=f'{page}-{st["k"]}.png'; FIGS.append((name,str(e))); w=int(float(re.sub(r'[^0-9.]','',e.get('width') or '') or 520))
+            return f'<p style="margin:6px 0 10px 0"><img src="{FIG}{name}" width="{min(w,600)}" style="max-width:100%;height:auto" alt="figure {st["k"]}"></p>'
+        if e.name=='table':
+            rs=e.find_all('tr'); th=rs[0].find_all('th') if rs and not rs[0].find('td') else []; body=rs[1:] if th else rs
+            cap=e.find('caption'); cap=f'<p style="margin:4px 0 4px 0"><b>{inner(cap).strip()}</b></p>' if cap else ''
+            tw=BeautifulSoup('<div class="tw"><table><thead><tr>'+''.join(f'<th>{x.decode_contents()}</th>' for x in th)+'</tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td>{d.decode_contents()}</td>' for d in r.find_all(['td','th']))+'</tr>' for r in body)+'</tbody></table></div>','html.parser').div
+            return cap+table(tw,hi)
+        if e.name in('h2','h3','h4','h5'): return f'<h4>{txt(e)}</h4>'
+        if e.name in('ul','ol'): return block(e,hi)
+        if e.name in('p','pre') or not e.find(BLK):
+            x=inner(e).strip(); return f'<p style="margin:4px 0 8px 0">{x}</p>' if x else ''
+        return ''.join(conv(x) for x in e.children)
+    def walk(e):
+        if not isinstance(e,NavigableString):
+            c=e.get('class') or []
+            if e.name=='h2':
+                st['skip']=bool(PRAC.search(txt(e)))
+                if not st['skip']: parts.append([txt(e),''])
+                return
+            if st['skip']:   # inside a practice part: only note boxes stay (they go to the part before)
+                if 'box' in c: parts[-1][1]+=conv(e)
+                elif e.find(class_='box'): [walk(x) for x in list(e.children)]
+                return
+            if e.find('h2') and 'box' not in c: [walk(x) for x in list(e.children)]; return
+        elif st['skip']: return
+        parts[-1][1]+=conv(e)
+    for x in list(root.children): walk(x)
+    en,hn=NAME[page[:-3] if hi else page]
+    return {'n':0,'title':hn if hi else en,'sub':''},{'parts':[{'title':t,'html':x} for t,x in parts if x.strip()]},root
 def words(x): return re.findall(r'[\w\u0900-\u097f]+',x)
 for d,ls in SETS.items():
     os.makedirs(f'{OUT}/{d}',exist_ok=True); items=[]
     for n,page in ls:
-        it,js,s=chapter(page); it['n']=n; items.append(it)
+        it,js,s=(tricky if page in TRICKY else chapter)(page); it['n']=n; items.append(it)
         if True:  # two tabs, Hindi and English: the group is written under each chapter
-            if n<300: it['sub']=('संविधान' if n<100 else 'विशेष अधिनियम' if n<200 else 'सामान्य हिंदी')+' · '+it['sub']
-            elif n<400: it['sub']=('Constitution' if n<313 or 'con' in d else 'Special Acts')+' · '+it['sub']
-            else: it['title']=EN_HIN[n-401]; it['sub']='General Hindi (in Hindi) · '+re.search(r'\d+',it['sub'])[0]+' asked questions'
+            g=group(n,d)
+            if 401<=n<=414: it['title']=EN_HIN[n-401]; it['sub']='General Hindi (in Hindi) · '+re.search(r'\d+',it['sub'])[0]+' asked questions'
+            elif page in TRICKY: it['sub']=g[0 if n<300 else 1]+(' · ट्रिकी नोट्स' if n<300 else ' · Tricky Notes')
+            else: it['sub']=g[0 if n<300 else 1]+' · '+it['sub']
         # nothing may be lost: every word of the web page is in the app copy
-        W0=BeautifulSoup(open(f'{P}/{page}.html',encoding='utf8').read(),'html.parser').article
+        if page in TRICKY:
+            W0=BeautifulSoup(str(s),'html.parser'); [x.extract() for x in W0.select('svg,h2')]
+            for x in W0.find_all(string=re.compile(r'Tap a question|उत्तर देखने')): x.extract()
+        else: W0=BeautifulSoup(open(f'{P}/{page}.html',encoding='utf8').read(),'html.parser').article
         for x in W0.select('thead,h2,.pq summary b')+[y for y in W0.select('p.lg') if 'टैप' in txt(y) or 'Tap a' in txt(y)]: x.extract()
         A=collections.Counter(words(W0.get_text(' '))); B=collections.Counter(words(BeautifulSoup(' '.join(p['title']+' '+p['html'] for p in js['parts']),'html.parser').get_text(' ')))
         miss={k:v-B[k] for k,v in A.items() if v>B[k] and len(k)>1}
         json.dump(js,open(f'{OUT}/{d}/{n}.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
         print(d,n,it['title'],it['sub'],len(js['parts']),'|'.join(p['title'][:14] for p in js['parts'][-2:]),os.path.getsize(f'{OUT}/{d}/{n}.json')//1024,'KB',list(miss.items())[:9])
     json.dump({'items':items},open(f'{OUT}/{d}/index.json','w',encoding='utf8'),ensure_ascii=False,indent=0)
+if FIGS:
+    from playwright.sync_api import sync_playwright
+    import shutil
+    os.makedirs(f'{OUT}/fig',exist_ok=True)
+    with sync_playwright() as pw:
+        b=pw.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium') or None,args=['--no-sandbox']); g=b.new_page(device_scale_factor=2)
+        for name,svg in dict(FIGS).items():
+            g.set_content(f'<html><body style="margin:0;background:#fff">{svg}</body></html>'); g.query_selector('svg').screenshot(path=f'{OUT}/fig/{name}')
+        b.close()
+    print(len(dict(FIGS)),'figures')
 # Study Notes screen (catalog "open": "notes"): every subject and chapter. n = number of the chapter's practice test; once given it
 # never changes (kept from flutter_app/notes/<exam>/subjects.json, third argument = that folder)
 OLD=sys.argv[3] if len(sys.argv)>3 else ''
