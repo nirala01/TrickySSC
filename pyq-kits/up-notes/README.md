@@ -32,3 +32,9 @@ The President chapter scored 11 of 20 on set A as a first draft, and 19 of 24 on
 **Constitution (12):** 1 Making, Preamble, sources, schedules; 2 Union, states, citizenship; 3 Fundamental Rights and writs; 4 Directive Principles and Fundamental Duties; 5 President, Vice President and Governor (**done**); 6 Parliament; 7 Prime Minister, Chief Minister, ministers, state legislature; 8 Supreme Court, High Courts, PIL, key judgments; 9 Panchayats and municipalities; 10 Centre-State relations and law-making powers; 11 Elections, constitutional bodies, All India Services; 12 Amendments.
 
 **Then:** special Acts 10; Hindi 14 (5 on literature); one-line GK for Constable 14; UP GK 5; BNS and BNSS 3; human rights, police and PIL 2.
+
+## 21 December 2026: GK, UP GK, Acts, BNS and Police chapters live
+- Duet's sheets (Constable GK 15 + Current Affairs, UP GK 5, SI Acts 19–24) copied into `src/` from UP-Notes-All-Sheets.zip; each main file imports its `*_cov*` / `*_old` helpers from `src/`.
+- Made here: `lawsheet.py` (shared builder), `si_bns_offences.py`, `si_bnss_procedure.py`, `si_bns_conversion_bsa.py` (BNS 1–3, they replace Duet's combined Act 25 sheet), `si_human_rights.py`, `si_police_pil.py`. Unseen score: SSC CGL 2025 new-law questions 8/10, SSC GD 2026 3 on-topic, 2 covered (the miss was current affairs).
+- `web/build_web.py`: `NEW21` list; GK, UP GK and Human Rights/Police are shared pages (`both`) shown under SI and Constable; Acts and BNS are SI. Current Affairs 2026 stays "soon" (Hindi only, not yet updated).
+- App: `flutter_app/tool/up_notes_json.py` rerun; new chapters open their web page from the Study Notes list (no in-app copy yet).

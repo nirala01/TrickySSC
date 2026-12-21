@@ -37,11 +37,45 @@ N+=[('con',)+n[1:6]+(n[6].replace('up-police-','up-police-constable-'),) for n i
 # the 12 Constitution chapters also stand under Constable, without any SI wording; the one-liners come last, for revision
 CE=[('con',C,n[2],n[3],n[4],n[5],n[6].replace('police-si','police-constable')) for n in N if n[0]=='si' and n[1]==C]
 k1=next(i for i,n in enumerate(N) if n[5]=='constable_constitution_oneliners'); one=N.pop(k1); N[k1:k1]=CE+[one[:2]+('Constitution One-Liners (Revision)','संविधान वन-लाइनर (रिविज़न)')+one[4:]]
+G,U,B,P='General Knowledge','UP GK','BNS and BNSS','Human Rights, Police and PIL'
+NEW21=[
+('both',G,'Awards and Honours','पुरस्कार और सम्मान','Bharat Ratna to Nobel, sports and film awards','constable_awards_honours','up-police-awards-honours-notes'),
+('both',G,'Important Days','महत्वपूर्ण दिवस','Indian and world days by month','constable_important_days','up-police-important-days-notes'),
+('both',G,'Books and Authors','पुस्तकें और लेखक','Old and new books, who wrote them','constable_books_authors','up-police-books-authors-notes'),
+('both',G,'Organisations and Headquarters','संगठन और मुख्यालय','UN bodies, groupings, Indian bodies','constable_organisations_hq','up-police-organisations-headquarters-notes'),
+('both',G,'Geography of India','भारत का भूगोल','Physical, rivers, states, parks','constable_india_geography','up-police-geography-of-india-notes'),
+('both',G,'World Geography, Capitals, Currencies','विश्व का भूगोल, राजधानी, मुद्रा','Solar system to countries and currencies','constable_world_geography','up-police-world-geography-notes'),
+('both',G,'Economy, Banking and GST','अर्थव्यवस्था, बैंकिंग, GST','RBI, banks, budget, GST, plans','constable_economy_banking_gst','up-police-economy-banking-gst-notes'),
+('both',G,'Art, Culture, Dance, Festivals','कला, संस्कृति, नृत्य, त्योहार','Dance, music, painting, architecture','constable_art_culture','up-police-art-culture-notes'),
+('both',G,'Ancient and Medieval History','प्राचीन और मध्यकालीन इतिहास','Indus to the Mughals and Marathas','constable_ancient_medieval_history','up-police-ancient-medieval-history-notes'),
+('both',G,'Modern History and Freedom Struggle','आधुनिक इतिहास और स्वतंत्रता संग्राम','1757 to 1947','constable_modern_history','up-police-modern-history-notes'),
+('both',G,'General Science','सामान्य विज्ञान','Biology, chemistry, physics, space','constable_general_science','up-police-general-science-notes'),
+('both',G,'Computer','कंप्यूटर','Hardware, software, internet, terms','constable_computer','up-police-computer-notes'),
+('both',G,'Sports','खेल','Players, records, cups, stadiums','constable_sports','up-police-sports-notes'),
+('both',G,'Government Schemes','सरकारी योजनाएँ','Central schemes with years','constable_government_schemes','up-police-government-schemes-notes'),
+('both',G,'Cyber Crime and Social Media','साइबर अपराध और सोशल मीडिया','Frauds, IT Act, helplines, apps','constable_cyber_social_media','up-police-cyber-crime-social-media-notes'),
+('both',U,'UP at a Glance: Divisions, Districts, Police','उ.प्र. का परिचय: मंडल, ज़िले, पुलिस','Basics, 18 divisions, 75 districts','constable_up_general','up-police-up-gk-introduction-administration-notes'),
+('both',U,'History of UP and 1857','उ.प्र. का इतिहास और 1857','Ancient to 1947, 1857 place by place','constable_up_history','up-police-up-gk-history-1857-notes'),
+('both',U,'Geography, Rivers, Forests of UP','उ.प्र. का भूगोल, नदियाँ, वन','Rivers, soils, parks, Ramsar sites','constable_up_geography','up-police-up-gk-geography-notes'),
+('both',U,'Art, Culture, Places, Education','उ.प्र. की कला, संस्कृति, स्थल, शिक्षा','Dances, ODOP, GI, places, universities','constable_up_culture','up-police-up-gk-culture-places-education-notes'),
+('both',U,'Economy, Expressways, Schemes','उ.प्र. की अर्थव्यवस्था, एक्सप्रेसवे, योजनाएँ','Budget, farming, expressways, airports','constable_up_economy','up-police-up-gk-economy-transport-notes'),
+('si',A,'Motor Vehicles Act and Traffic Rules','मोटर वाहन अधिनियम और यातायात नियम','Licence, fines table, 2019 and 2026 changes','si_motor_vehicles','up-police-si-motor-vehicles-act-notes'),
+('si',A,'National Security Act','राष्ट्रीय सुरक्षा अधिनियम','Detention, time limits, Art. 22','si_national_security','up-police-si-national-security-act-notes'),
+('si',A,'RTI, Corruption, Lokpal, CVC','RTI, भ्रष्टाचार, लोकपाल, CVC','RTI, PC Act, Lokpal, CVC, CBI','si_rti_corruption','up-police-si-rti-corruption-lokpal-notes'),
+('si',A,'Laws for Women','महिलाओं के क़ानून','Dowry, DV, POSH, PCPNDT, BNS','si_women_laws','up-police-si-laws-for-women-notes'),
+('si',A,'Laws for Children and SC/ST','बच्चों और SC/ST के क़ानून','POCSO, JJ, RTE, Atrocities Act','si_children_scst','up-police-si-laws-for-children-sc-st-notes'),
+('si',A,'Other Acts','अन्य अधिनियम','RERA, disaster, NIA, property terms','si_other_acts','up-police-si-other-acts-notes'),
+('si',B,'BNS: Offences and Punishments','BNS: अपराध और दंड','Chapter map, offences with IPC numbers','si_bns_offences','up-police-si-bns-offences-punishments-notes'),
+('si',B,'BNSS: Procedure, Arrest, Bail','BNSS: प्रक्रिया, गिरफ़्तारी, ज़मानत','FIR to judgment, arrest rights, bail','si_bnss_procedure','up-police-si-bnss-procedure-arrest-bail-notes'),
+('si',B,'IPC to BNS, CrPC to BNSS, and BSA','IPC से BNS, CrPC से BNSS और BSA','Number tables, evidence, maxims','si_bns_conversion_bsa','up-police-si-ipc-crpc-conversion-bsa-notes'),
+('both',P,'Human Rights and NHRC','मानव अधिकार और NHRC','UDHR, conventions, 1993 Act, NHRC','si_human_rights','up-police-human-rights-nhrc-notes'),
+('both',P,'Police Acts, Police System and PIL','पुलिस अधिनियम, पुलिस व्यवस्था और PIL','Reform bodies, forces, UP Police, PIL','si_police_pil','up-police-police-acts-system-pil-notes')]
+N+=NEW21; NEWF={n[6] for n in NEW21}
 LIVE=[n for n in N if n[6]]
 # ---------- read one sheet through core.pdf ----------
 def sheets(src):
     got={}; core.LOG.clear(); css=core.CSS; core.pdf=lambda name,h:got.__setitem__('en' if name.endswith('-EN') else 'hi',(h,len({r for _,r,_ in core.LOG})))
-    with contextlib.redirect_stdout(io.StringIO()): exec(compile(open(f'{SRC}/{src}.py',encoding='utf8').read(),src,'exec'),{'__name__':'x'})
+    with contextlib.redirect_stdout(io.StringIO()): exec(compile(open(f'{SRC}/{src}.py',encoding='utf8').read(),src,'exec'),{'__name__':'x','__file__':os.path.abspath(f'{SRC}/{src}.py')})
     core.CSS=css; return got,sorted({r for _,r,_ in core.LOG})
 esc=lambda x:html.escape(x,quote=True)
 strip=lambda x:html.unescape(re.sub('<[^>]+>','',x)).strip()
@@ -128,10 +162,11 @@ b.forEach(function(x){x.addEventListener('click',function(){set(x.value)})});})(
 CTA={'si':[('SI March 2026 papers','SI मार्च 2026 के पेपर','up-police-si-pyq.html','Free, with solutions','मुफ़्त, हल सहित'),('Law and GK questions asked','पूछे गए क़ानून और GK प्रश्न','up-police-si-law-gk-previous-year-questions.html','Only this subject','केवल यही विषय'),('All SI notes','SI के सभी नोट्स','up-police-si-notes.html','Every chapter, free','हर अध्याय, मुफ़्त')],
 'con':[('Constable papers, 2018 to 2026','कांस्टेबल पेपर, 2018 से 2026','up-police-constable-pyq.html','Free, with solutions','मुफ़्त, हल सहित'),('GK questions asked','पूछे गए GK प्रश्न','up-police-constable-gk-previous-year-questions.html','Only this subject','केवल यही विषय'),('All Constable notes','कांस्टेबल के सभी नोट्स','up-police-constable-notes.html','Every chapter, free','हर अध्याय, मुफ़्त')]}
 CTA['both']=[('SI Hindi questions asked','SI में पूछे गए हिंदी प्रश्न','up-police-si-hindi-previous-year-questions.html','',''),CTA['si'][2],CTA['con'][2]]
+CTA['gk']=[CTA['con'][1],CTA['si'][2],CTA['con'][2]]
 def pat(ex,l,c=0):
     if ex=='si' and c: return '27 SI पेपर और जून 2026 के कांस्टेबल पेपर' if l=='hi' else '27 SI papers and the June 2026 Constable papers'
     if ex=='con': return 'UP पुलिस के पेपरों में पूछे गए तथ्य' if l=='hi' else 'Facts asked in UP Police papers'
-    if ex=='both': return 'UP पुलिस SI और कांस्टेबल, दोनों के लिए'
+    if ex=='both': return 'UP पुलिस SI और कांस्टेबल, दोनों के लिए' if l=='hi' else 'For UP Police SI and Constable'
     return '27 SI पेपर (2021 और 2026)' if l=='hi' else '27 real SI papers (2021 and 2026)'
 HX={'si':'UP पुलिस SI','con':'UP पुलिस कांस्टेबल','both':'UP पुलिस'}
 TG={'hi':('इस अध्याय की PDF चाहिए?','UP पुलिस नोट्स की PDF हमारे Telegram चैनल पर मुफ़्त मिलती है: 19 दिसंबर 2026 से रोज़ एक अध्याय।','Telegram से जुड़ें'),
@@ -150,8 +185,8 @@ for ex,grp,en,hi,dsc,src,file in LIVE:
         name=hi if l=='hi' else en
         na,nl=len(re.findall('<tr class="ra"',b)),len(re.findall('<tr class="rl"',b))
         if l=='hi': title=f'{name} नोट्स: {HX[ex]} | {n} पूछे गए प्रश्न'; desc=f'{HX[ex]} के लिए {name} के मुफ़्त नोट्स: {n} पूछे गए प्रश्न पेपर की तारीख़ के साथ, संभावित तथ्य और ट्रिक।'; h1=f'{name} नोट्स: {HX[ex]}'; kw=f'{name} नोट्स, {e} {en} notes in Hindi, {e} notes'
-        else: title=f'{name} Notes for {e} | {n} Asked Questions'; desc=f'Free {name} notes for {e}: {n} questions really asked, each with its paper date, plus likely facts and tricks. In English and Hindi.'; h1=f'{name} Notes for {e}'; kw=f'{e} {name} notes, {e} constitution notes, {name} notes in Hindi'
-        cr=f'<a href="{S}{eu}">{e}</a> &rsaquo; <a href="{S}{hu}">{w["notes"]}</a>' if ex!='both' else f'<a href="{S}up-police-si-notes.html">SI नोट्स</a> &middot; <a href="{S}up-police-constable-notes.html">कांस्टेबल नोट्स</a>'
+        else: title=f'{name} Notes for {e} | {n} Asked Questions'; desc=f'Free {name} notes for {e}: {n} questions really asked, each with its paper date, plus likely facts and tricks. In English and Hindi.'; h1=f'{name} Notes for {e}'; kw=f'{e} {name} notes, {e} constitution notes, {name} notes in Hindi' if file not in NEWF else f'{e} {name} notes, UP SI {name} notes in Hindi, UP Police SI law notes' if ex=='si' else f'{e} {name} notes, UP Police {name} notes in Hindi, UP Police SI and Constable notes'
+        cr=f'<a href="{S}{eu}">{e}</a> &rsaquo; <a href="{S}{hu}">{w["notes"]}</a>' if ex!='both' else f'<a href="{S}up-police-si-notes.html">{"SI नोट्स" if l=="hi" else "SI Notes"}</a> &middot; <a href="{S}up-police-constable-notes.html">{"कांस्टेबल नोट्स" if l=="hi" else "Constable Notes"}</a>'
         cl=[('Home',''),(e,eu),('Notes',hu),(name,url)] if ex!='both' else [('Home',''),('UP Police SI Notes','up-police-si-notes.html'),(name,url)]
         alt=''
         if two:
@@ -166,7 +201,7 @@ for ex,grp,en,hi,dsc,src,file in LIVE:
             i=b.index('<div class="pq">'); j=b.index('</details></div>',i)+len('</details></div>')
             b=b[:m[0].start() if m and i-m[0].end()<60 else i]+b[j:]   # no practice questions in study notes (18 Dec 2026)
         tl=''.join(f'<li><a href="#{"practice" if x is None else "p%d"%(i+1)}">{("अभ्यास प्रश्न" if l=="hi" else "Practice questions") if x is None else re.sub(r"^(?:(?:Part |भाग )?[A-Z][:.]|\d+[.]) ?","",x)}</a></li>' for i,x in enumerate(tocn))
-        cta=''.join(f'<a href="{S}{u}"><b>{hh if l=="hi" else ee}</b><span>{dh if l=="hi" else de}</span></a>' for ee,hh,u,de,dh in CTA[ex])
+        cta=''.join(f'<a href="{S}{u}"><b>{hh if l=="hi" else ee}</b><span>{dh if l=="hi" else de}</span></a>' for ee,hh,u,de,dh in CTA['gk' if ex=='both' and grp!=H else ex])
         main=f'''<div class="np-wrap un" data-f="all" lang="{l}">
   {tgtop(l)}
   <div class="crumb"><a href="{S}index.html">{w["home"]}</a> &rsaquo; {cr} &rsaquo; {name}</div>
@@ -177,10 +212,10 @@ for ex,grp,en,hi,dsc,src,file in LIVE:
   <article>{b}</article>
   {tg(l)}
   <section class="cta"><h2>{w["nextt"]}</h2><div>{cta}</div></section>
-  <p class="lg foot">{w["upd"]}: {"18 दिसंबर 2026" if l=="hi" else UPD}. {w["err"]} <a href="https://t.me/trickyssc" target="_blank" rel="noopener">t.me/trickyssc</a></p>
+  <p class="lg foot">{w["upd"]}: {("21 दिसंबर 2026" if l=="hi" else "21 December 2026") if file in NEWF else ("18 दिसंबर 2026" if l=="hi" else UPD)}. {w["err"]} <a href="https://t.me/trickyssc" target="_blank" rel="noopener">t.me/trickyssc</a></p>
 </div>
 {JS}'''
-        ld=[{"@type":"Article","headline":h1,"description":desc,"inLanguage":l,"url":S+url,"dateModified":"2026-12-18","isAccessibleForFree":True,"publisher":{"@type":"Organization","name":"TrickySSC","url":S}},crumb(cl)]
+        ld=[{"@type":"Article","headline":h1,"description":desc,"inLanguage":l,"url":S+url,"dateModified":"2026-12-21" if file in NEWF else "2026-12-18","isAccessibleForFree":True,"publisher":{"@type":"Organization","name":"TrickySSC","url":S}},crumb(cl)]
         shell(ex,l,title,desc,kw,url,ld,main,alt); print(url,n,na,nl,len(main))
 # ---------- two hub pages: every subject, every chapter = Notes ----------
 # a chapter is (English name, Hindi name, notes file or '', practice page or ''); a notes file with -hi has both languages
@@ -190,14 +225,14 @@ def site(*ls): return [(a,b,f+'-notes' if f else '','') for a,b,f in ls]
 soon=lambda *ls:[(a,b,'','') for a,b in ls]
 NUM=site(('Number System','संख्या पद्धति','number-system'),('LCM and HCF','ल.स. और म.स.','lcm-hcf'),('Decimals and Fractions','दशमलव और भिन्न','decimal-fraction'),('Simplification, Squares and Cubes','सरलीकरण, वर्ग और घन','square-cube-root'),('Percentage','प्रतिशत','percentage'),('Ratio and Proportion','अनुपात और समानुपात','ratio-proportion'),('Average','औसत','average'),('Ages','आयु','ages'),('Profit and Loss','लाभ और हानि','profit-loss'),('Discount','छूट (बट्टा)','discount'),('Simple Interest','साधारण ब्याज','simple-interest'),('Compound Interest','चक्रवृद्धि ब्याज','compound-interest'),('Partnership','साझेदारी','partnership'),('Mixture and Alligation','मिश्रण','mixture-alligation'),('Time and Work','समय और कार्य','time-work'),('Pipes and Cisterns','नल और टंकी','pipe-cistern'),('Time, Speed and Distance','समय, चाल और दूरी','time-speed-distance'),('Boats and Streams','नाव और धारा','boat-stream'),('Mensuration','क्षेत्रमिति','mensuration'),('Data Interpretation','आँकड़ों का विश्लेषण (DI)','data-interpretation'),('Series: AP and GP','समांतर और गुणोत्तर श्रेणी','series-ap-gp'),('Probability','प्रायिकता','probability'),('Statistics','सांख्यिकी','statistics'))
 RSN=site(('Seating Arrangement','बैठक व्यवस्था','seating-arrangement'))+soon(('Number and Letter Series','संख्या और अक्षर श्रेणी'),('Coding and Decoding','कूटलेखन'),('Blood Relations','रक्त संबंध'),('Direction and Distance','दिशा और दूरी'),('Analogy','सादृश्यता'),('Classification','वर्गीकरण (विषम चुनिए)'),('Ranking and Order','क्रम और स्थान'),('Word Formation','शब्द निर्माण'),('Mathematical Operations','गणितीय संक्रियाएँ'),('Venn Diagram','वेन आरेख'),('Syllogism','न्याय निगमन'),('Statement and Conclusion','कथन और निष्कर्ष'),('Calendar and Clock','कैलेंडर और घड़ी'),('Mirror and Water Image','दर्पण और जल प्रतिबिंब'),('Figure Series and Completion','आकृति श्रेणी और पूर्ति'),('Cube and Dice','घन और पासा'),('Counting Figures','आकृतियों की गिनती'))
-GK=soon(('Current Affairs 2026','करेंट अफेयर्स 2026'),('Awards and Honours','पुरस्कार और सम्मान'),('Important Days','महत्वपूर्ण दिवस'),('Books and Authors','पुस्तकें और लेखक'),('Organisations and Headquarters','संगठन और मुख्यालय'),('Geography of India','भारत का भूगोल'),('World Geography, Capitals, Currencies','विश्व का भूगोल, राजधानी, मुद्रा'),('Economy, Banking and GST','अर्थव्यवस्था, बैंकिंग, GST'),('Art, Culture, Dance, Festivals','कला, संस्कृति, नृत्य, त्योहार'),('Ancient and Medieval History','प्राचीन और मध्यकालीन इतिहास'),('Modern History and Freedom Struggle','आधुनिक इतिहास और स्वतंत्रता संग्राम'),('General Science and Computer','सामान्य विज्ञान और कंप्यूटर'),('Sports, Schemes, Cyber Crime, Social Media','खेल, योजनाएँ, साइबर अपराध, सोशल मीडिया'))
-UP=soon(('UP at a Glance: Divisions, Districts, Police','उ.प्र. का परिचय: मंडल, ज़िले, पुलिस'),('History of UP and 1857','उ.प्र. का इतिहास और 1857'),('Geography, Rivers, Forests of UP','उ.प्र. का भूगोल, नदियाँ, वन'),('Art, Culture, Fairs, ODOP','उ.प्र. की कला, संस्कृति, मेले, ODOP'),('Economy, Expressways, Schemes','उ.प्र. की अर्थव्यवस्था, एक्सप्रेसवे, योजनाएँ'))
+GK=live(('both',),G)+soon(('Current Affairs 2026','करेंट अफेयर्स 2026'))
+UP=live(('both',),U)
 SUB={'si':[('constitution','Constitution','भारत का संविधान',live(('si',),C)),
-('bns','BNS and BNSS','नए आपराधिक क़ानून',soon(('BNS: Offences and Punishments','BNS: अपराध और दंड'),('BNSS: Procedure, Arrest, Bail','BNSS: प्रक्रिया, गिरफ़्तारी, ज़मानत'),('IPC to BNS, CrPC to BNSS, and BSA','IPC से BNS, CrPC से BNSS और BSA'))),
-('acts','Special Acts','विशेष अधिनियम',live(('si',),A)+soon(('Motor Vehicles Act and Traffic Rules','मोटर वाहन अधिनियम और यातायात नियम'),('National Security Act','राष्ट्रीय सुरक्षा अधिनियम'),('RTI, Corruption, Lokpal, CVC','RTI, भ्रष्टाचार, लोकपाल, CVC'),('Laws for Women','महिलाओं के क़ानून'),('Laws for Children and SC/ST','बच्चों और SC/ST के क़ानून'),('Other Acts','अन्य अधिनियम'))),
-('police','Human Rights, Police and PIL','मानव अधिकार, पुलिस और PIL',soon(('Human Rights and NHRC','मानव अधिकार और NHRC'),('Police Acts, Police System and PIL','पुलिस अधिनियम, पुलिस व्यवस्था और PIL'))),
+('bns','BNS and BNSS','नए आपराधिक क़ानून',live(('si',),B)),
+('acts','Special Acts','विशेष अधिनियम',live(('si',),A)),
+('police','Human Rights, Police and PIL','मानव अधिकार, पुलिस और PIL',live(('both',),P)),
 ('hindi','General Hindi','सामान्य हिंदी',live(('both',),H)),('gk','General Knowledge','सामान्य ज्ञान',GK),('upgk','UP GK','उत्तर प्रदेश सामान्य ज्ञान',UP),('numerical','Numerical Ability','संख्यात्मक योग्यता',NUM),('reasoning','Reasoning','तर्कशक्ति',RSN)],
-'con':[('constitution','Constitution','भारत का संविधान',live(('con',),C)),('gk','General Knowledge','सामान्य ज्ञान',GK),('upgk','UP GK','उत्तर प्रदेश सामान्य ज्ञान',UP),('hindi','General Hindi','सामान्य हिंदी',live(('con',),H)),('numerical','Numerical Ability','संख्यात्मक योग्यता',NUM),('reasoning','Reasoning','तर्कशक्ति',RSN)]}
+'con':[('constitution','Constitution','भारत का संविधान',live(('con',),C)),('gk','General Knowledge','सामान्य ज्ञान',GK),('upgk','UP GK','उत्तर प्रदेश सामान्य ज्ञान',UP),('police','Human Rights, Police and PIL','मानव अधिकार, पुलिस और PIL',live(('both',),P)),('hindi','General Hindi','सामान्य हिंदी',live(('con',),H)),('numerical','Numerical Ability','संख्यात्मक योग्यता',NUM),('reasoning','Reasoning','तर्कशक्ति',RSN)]}
 def chap(i,c):
     en,hi,f,pr=c; pr=pr or PRACTICE.get(f) or PRACTICE.get(en)
     two=f and (os.path.exists(f'{ROOT}/{f}-hi.html') or len(COUNT.get(f,(0,[0]))[1])>1)
@@ -211,8 +246,8 @@ def keepold(p):
     t=TPL[p]; i=t.index('<h2',t.index('np-wrap">')); s=[x for x in re.split(r'(?=<h2 )',t[i:t.index('<div id="np-seo-content">')])]
     pick=lambda k:next(x for x in s if k in x[:260])
     return pick('exam pattern')
-FAQ={'si':[('Are these notes free?','Yes. All chapter notes are free to read. Only the mock tests are paid.'),('Are the questions really from UP Police SI papers?','Yes. Every coloured tag names the paper and shift that asked the fact. We used 23 papers of 2021 and 4 papers of March 2026.'),('Where can I get the PDF?','On our Telegram channel, t.me/trickyssc. One chapter PDF is posted there every day from 19 December 2026, free.'),('Are the notes in Hindi?','Law chapters are in Hindi and English. Hindi subject chapters are in Hindi.'),('Do the law notes have the new laws?','Yes. Punishments, seats and section numbers are updated to December 2026, and the old one is shown where old books still print it.')],
-'con':[('Are these notes free?','Yes. All chapter notes are free to read. Only the mock tests are paid.'),('Are the questions really from UP Police papers?','Yes. A green tag names the Constable paper and shift of June 2026 that asked the fact. An orange Asked tag means another UP Police paper asked it.'),('Where can I get the PDF?','On our Telegram channel, t.me/trickyssc. One chapter PDF is posted there every day from 19 December 2026, free.'),('Are the notes in Hindi or English?','The Constitution chapters are in Hindi and English. General Hindi chapters are in Hindi.'),('What does the orange Asked tag mean?','The fact was asked in another UP Police recruitment paper. The board repeats many of the same facts. A green tag with a date is a Constable paper of June 2026.')]}
+FAQ={'si':[('Are these notes free?','Yes. All chapter notes are free to read. Only the mock tests are paid.'),('Are the questions really from UP Police SI papers?','Yes. Every coloured tag names the paper and shift that asked the fact. We used 23 papers of 2021 and 4 papers of March 2026.'),('Where can I get the PDF?','On our Telegram channel, t.me/trickyssc. One chapter PDF is posted there every day from 19 December 2026, free.'),('Are the notes in Hindi?','Law, GK and UP GK chapters are in Hindi and English. General Hindi chapters are in Hindi.'),('Do the law notes have the new laws?','Yes. Punishments, seats and section numbers are updated to December 2026, and the old one is shown where old books still print it.')],
+'con':[('Are these notes free?','Yes. All chapter notes are free to read. Only the mock tests are paid.'),('Are the questions really from UP Police papers?','Yes. A green tag names the Constable paper and shift of June 2026 that asked the fact. An orange Asked tag means another UP Police paper asked it.'),('Where can I get the PDF?','On our Telegram channel, t.me/trickyssc. One chapter PDF is posted there every day from 19 December 2026, free.'),('Are the notes in Hindi or English?','The Constitution, GK, UP GK and Human Rights chapters are in Hindi and English. General Hindi chapters are in Hindi.'),('What does the orange Asked tag mean?','The fact was asked in another UP Police recruitment paper. The board repeats many of the same facts. A green tag with a date is a Constable paper of June 2026.')]}
 for p in ('si','con'):
     e,eu,hu=EX[p]; mine=[n for n in N if n[0] in(p,'both')]
     subs=SUB[p]; tot=sum(len(x[3]) for x in subs); rd=sum(bool(c[2]) for x in subs for c in x[3])
@@ -220,7 +255,7 @@ for p in ('si','con'):
     secs=''.join(f'<details class="sub" id="{k}"{" open" if n==0 else ""}><summary><span><b>{en}</b><span lang="hi">{hi}</span></span><em>{sum(bool(c[2]) for c in cs)} of {len(cs)} notes ready</em></summary><ol class="chl">{"".join(chap(i+1,c) for i,c in enumerate(cs))}</ol></details>' for n,(k,en,hi,cs) in enumerate(subs))
     faq=''.join(f'<details class="np-faq"><summary>{q}</summary><p>{a}</p></details>' for q,a in FAQ[p])
     sub='Every subject, chapter by chapter. Open a chapter to read its notes.'
-    title=f'{e} Notes in Hindi, Free | Chapter-Wise with Asked Questions'; desc=(f'Free UP Police SI notes in Hindi and English: Constitution, Special Acts and General Hindi, chapter by chapter, with the paper date of every asked question.' if p=='si' else 'Free UP Police Constable notes in Hindi and English: the full Constitution, one-liners for revision and General Hindi, chapter by chapter, with every asked fact marked.')
+    title=f'{e} Notes in Hindi, Free | Chapter-Wise with Asked Questions'; desc=(f'Free UP Police SI notes in Hindi and English: Constitution, BNS and BNSS, Special Acts, Human Rights and Police, GK, UP GK and General Hindi, chapter by chapter, with the paper date of every asked question.' if p=='si' else 'Free UP Police Constable notes in Hindi and English: the full Constitution, GK, UP GK, Human Rights and Police, and General Hindi, chapter by chapter, with every asked fact marked.')
     kw=f'{e} notes, {e} notes in Hindi, {e} notes free, '+('UP SI constitution notes, UP SI mool vidhi notes' if p=='si' else 'UP Police Constable GK notes, UP Police Hindi notes')
     main=f'''<div class="np-wrap un hub">
   {tgtop('en')}

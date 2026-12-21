@@ -1,0 +1,44 @@
+# Important Days, Part 2: asked and likely rows (from the earlier Hindi sheet, now in English and Hindi).
+A=[
+('National Science Day|राष्ट्रीय विज्ञान दिवस','<b>28 February</b>; marks C.V. Raman’s discovery of the <b>Raman effect</b> (28 Feb 1928); kept since 1987|<b>28 फ़रवरी</b>; सी.वी. रमन की <b>रमन प्रभाव</b> की खोज (28 फ़रवरी 1928) की याद में; 1987 से मनाया जाता है','C 8 Jun S2 Q84,C 10 Jun S1 Q75'),
+('National Startup Day|राष्ट्रीय स्टार्टअप दिवस','<b>16 January</b> (from 2022); Startup India began on 16 Jan 2016|<b>16 जनवरी</b> (2022 से); 16 जनवरी 2016 को स्टार्टअप इंडिया शुरू हुआ','C 8 Jun S1 Q34'),
+('World Food Day|विश्व खाद्य दिवस','<b>16 October</b>; about <b>hunger, food security, nutrition</b> and sustainable farming; marks the founding of FAO (1945)|<b>16 अक्टूबर</b>; विषय: <b>भूख, खाद्य सुरक्षा, पोषण</b> और टिकाऊ खेती; खाद्य एवं कृषि संगठन की स्थापना (1945) की याद में','C 8 Jun S1 Q47'),
+('World Veterinary Day|विश्व पशु चिकित्सा दिवस','<b>Last Saturday of April</b>; <b>27 April</b> in 2024; started by the World Veterinary Association in 2000|<b>अप्रैल का अंतिम शनिवार</b>; 2024 में <b>27 अप्रैल</b>; विश्व पशु चिकित्सा संघ ने 2000 में शुरू किया','C 8 Jun S2 Q69'),
+('Constitution Day|संविधान दिवस','<b>26 November</b> (from 2015); the Constitution was adopted on 26 Nov 1949|<b>26 नवंबर</b> (2015 से); 26 नवंबर 1949 को संविधान अंगीकृत हुआ','C 9 Jun S1 Q6'),
+('International Labour Day|अंतर्राष्ट्रीय श्रमिक दिवस','<b>1 May</b> (May Day); first kept in India at Chennai, 1923|<b>1 मई</b> (मई दिवस); भारत में पहली बार 1923 में चेन्नई में मना','C 9 Jun S1 Q20'),
+('National Sports Day|राष्ट्रीय खेल दिवस','<b>29 August</b>; birth of the hockey wizard <b>Major Dhyan Chand</b>|<b>29 अगस्त</b>; हॉकी के जादूगर <b>मेजर ध्यानचंद</b> की जयंती','C 9 Jun S2 Q116'),
+('International Day of Light|अंतर्राष्ट्रीय प्रकाश दिवस','<b>16 May</b>; Theodore Maiman ran the first laser on 16 May 1960|<b>16 मई</b>; 16 मई 1960 को थियोडोर मैमन ने पहला लेज़र चलाया','C 9 Jun S2 Q121'),
+('World Television Day|विश्व टेलीविज़न दिवस','<b>21 November</b>; marks the first World Television Forum (21 Nov 1996)|<b>21 नवंबर</b>; पहले विश्व टेलीविज़न मंच (21 नवंबर 1996) की याद में','C 10 Jun S1 Q89'),
+('Teachers’ Day (India)|शिक्षक दिवस (भारत)','<b>5 September</b>; birth of <b>Dr Sarvepalli Radhakrishnan</b> (from 1962)|<b>5 सितंबर</b>; <b>डॉ. सर्वपल्ली राधाकृष्णन</b> की जयंती (1962 से)','C 10 Jun S1 Q109'),
+('International Mother Language Day|अंतर्राष्ट्रीय मातृभाषा दिवस','<b>21 February</b>; UNESCO named it in 1999, kept from 2000; for language diversity and many languages|<b>21 फ़रवरी</b>; यूनेस्को ने 1999 में घोषित किया, 2000 से; भाषाई विविधता और बहुभाषावाद के लिए','C 10 Jun S2 Q97,23 Nov S2 Q2'),
+('World Cotton Day|विश्व कपास दिवस','<b>7 October</b>; the 2025 event was on 7 October in New Delhi (Giriraj Singh, Pabitra Margherita); proposed by the “Cotton Four”, UN recognition 2021|<b>7 अक्टूबर</b>; 2025 का समारोह 7 अक्टूबर को नई दिल्ली में (गिरिराज सिंह, पबित्रा मार्गेरिटा); "कॉटन फ़ोर" देशों का प्रस्ताव, संयुक्त राष्ट्र ने 2021 में मान्यता दी','C 10 Jun S2 Q102'),
+]
+B=[
+('Human Rights Day|मानवाधिकार दिवस','<b>10 December</b>; Universal Declaration of Human Rights, 1948; asked in Constable 2018 too|<b>10 दिसंबर</b>; 1948 में मानवाधिकारों की सार्वभौमिक घोषणा; कांस्टेबल 2018 में भी पूछा','15 Nov S2 Q79'),
+('Human Rights Day 2020 theme|मानवाधिकार दिवस 2020 का विषय','“<b>Recover Better: Stand Up for Human Rights</b>”|"<b>बेहतर पुनर्प्राप्ति: मानवाधिकारों के लिए खड़े हों</b>"','12 Nov S3 Q48'),
+('Day for Universal Access to Information|सूचना तक सार्वभौमिक पहुँच का अंतर्राष्ट्रीय दिवस','<b>28 September</b> (UN)|<b>28 सितंबर</b> (संयुक्त राष्ट्र)','15 Nov S1 Q67'),
+('Communal harmony campaign week|राष्ट्रीय सांप्रदायिक सद्भाव अभियान सप्ताह','<b>19 to 25 November</b> (Qaumi Ekta week); last day, 25 Nov, is Flag Day|<b>19 से 25 नवंबर</b> (कौमी एकता सप्ताह); अंतिम दिन 25 नवंबर को झंडा दिवस','15 Nov S1 Q139'),
+('Hindi Diwas|हिंदी दिवस','<b>14 September</b>; on 14 Sept 1949 the Constituent Assembly took Hindi as official language; asked in Constable 2024 too|<b>14 सितंबर</b>; 14 सितंबर 1949 को संविधान सभा ने हिंदी को राजभाषा माना; कांस्टेबल 2024 में भी पूछा','15 Nov S2 Q34'),
+('World Hindi Day|विश्व हिंदी दिवस','<b>10 January</b> (from 2006); first World Hindi Conference 10 Jan 1975, Nagpur; asked in Constable 2018 too|<b>10 जनवरी</b> (2006 से); पहला विश्व हिंदी सम्मेलन 10 जनवरी 1975, नागपुर; कांस्टेबल 2018 में भी पूछा','20 Nov S2 Q34'),
+('International Day of Peace|अंतर्राष्ट्रीय शांति दिवस','<b>21 September</b>; asked in Constable 2024 too|<b>21 सितंबर</b>; कांस्टेबल 2024 में भी पूछा','15 Nov S3 Q131'),
+('World Water Day|विश्व जल दिवस','<b>22 March</b> (from 1993)|<b>22 मार्च</b> (1993 से)','20 Nov S1 Q69'),
+]
+C1=[
+('World Art Day|विश्व कला दिवस','<b>15 April</b>; birth of Leonardo da Vinci|<b>15 अप्रैल</b>; लियोनार्डो दा विंची की जयंती','*'),
+('Disarmament and Non-Proliferation Awareness Day|अंतर्राष्ट्रीय निरस्त्रीकरण एवं अप्रसार जागरूकता दिवस','<b>5 March</b>|<b>5 मार्च</b>','*'),
+('World Meteorological Day|विश्व मौसम विज्ञान दिवस','<b>23 March</b>; founding of the WMO (1950)|<b>23 मार्च</b>; विश्व मौसम विज्ञान संगठन की स्थापना (1950)','*'),
+('National Maritime Day|राष्ट्रीय समुद्री दिवस','<b>5 April</b>; the ship “SS Loyalty” sailed Mumbai to London in 1919; 2024 theme “Navigating the future: safety first”|<b>5 अप्रैल</b>; 1919 में "एसएस लॉयल्टी" जहाज़ की मुंबई से लंदन यात्रा; 2024 का विषय "भविष्य की ओर: सुरक्षा पहले"','*'),
+('National Milk Day|राष्ट्रीय दुग्ध दिवस','<b>26 November</b> (in November); birth of <b>Verghese Kurien</b>, father of the White Revolution|<b>26 नवंबर</b> (नवंबर में); श्वेत क्रांति के जनक <b>वर्गीज़ कुरियन</b> की जयंती','*'),
+('No Smoking Day|धूम्रपान निषेध दिवस','<b>Second Wednesday of March</b>|<b>मार्च का दूसरा बुधवार</b>','*'),
+('International Literacy Day|अंतर्राष्ट्रीय साक्षरता दिवस','<b>8 September</b> (UNESCO, from 1967)|<b>8 सितंबर</b> (यूनेस्को, 1967 से)','*'),
+('Children’s Day (India)|बाल दिवस (भारत)','<b>14 November</b>; birth of <b>Jawaharlal Nehru</b>|<b>14 नवंबर</b>; <b>जवाहरलाल नेहरू</b> की जयंती','*'),
+('World Health Day|विश्व स्वास्थ्य दिवस','<b>7 April</b>; founding of the WHO (1948)|<b>7 अप्रैल</b>; विश्व स्वास्थ्य संगठन की स्थापना (1948)','*'),
+('World Environment Day|विश्व पर्यावरण दिवस','<b>5 June</b> (from 1973) · 2026: host <b>Azerbaijan</b> (Baku), theme climate change|<b>5 जून</b> (1973 से) · 2026: मेज़बान <b>अज़रबैजान</b> (बाकू), विषय जलवायु परिवर्तन','*'),
+('UDHR at 75|मानवाधिकार घोषणा के 75 वर्ष','75th anniversary kept on <b>10 December 2023</b> (asked in Constable 2024)|75वीं वर्षगाँठ <b>10 दिसंबर 2023</b> को (कांस्टेबल 2024 में पूछा)','*'),
+]
+C3=[
+('International Yoga Day 2026|अंतर्राष्ट्रीय योग दिवस 2026','12th; theme “<b>Yoga for Healthy Ageing</b>”; main event in Kolkata, led by the Prime Minister|12वाँ; विषय "<b>स्वस्थ वृद्धावस्था के लिए योग</b>"; मुख्य कार्यक्रम कोलकाता में, प्रधानमंत्री की अगुवाई में','*'),
+('UN international years 2026|संयुक्त राष्ट्र के अंतर्राष्ट्रीय वर्ष 2026','Year of <b>Rangelands and Pastoralists</b> · of <b>Volunteers</b> for Sustainable Development · of the <b>Woman Farmer</b>|<b>चरागाह और पशुपालक</b> वर्ष · सतत विकास के लिए <b>स्वयंसेवक</b> वर्ष · <b>महिला किसान</b> वर्ष','*'),
+]
+TRICK=('Trick: the string of 21sts|ट्रिक: 21 तारीख की माला','21 Feb mother language · 21 March forests · 21 May anti-terrorism · 21 June yoga · 21 Sept peace · 21 Oct police memorial · 21 Nov television · 21 Dec meditation. Say it as “language, forest, peace, yoga; police, TV, meditation”.|<b>21</b> फ़रवरी मातृभाषा · <b>21</b> मार्च वन · <b>21</b> मई आतंकवाद विरोधी · <b>21</b> जून योग · <b>21</b> सितंबर शांति · <b>21</b> अक्टूबर पुलिस स्मृति · <b>21</b> नवंबर टेलीविज़न · <b>21</b> दिसंबर ध्यान। याद रखें: "भाषा, वन, शांति, योग; पुलिस, टीवी, ध्यान"।')
+TRAP=('Where people go wrong|यहाँ ग़लती होती है','<b>National Science Day</b> marks the discovery of the Raman effect (28 Feb), not Raman’s birth (7 Nov). · Teachers’ Day in India is <b>5 September</b>; World Teachers’ Day is <b>5 October</b>. · National Youth Day is <b>12 January</b>; International Youth Day is <b>12 August</b>. · Hindi Diwas is <b>14 September</b>; World Hindi Day is <b>10 January</b>. · National Milk Day is <b>26 November</b>; World Milk Day is <b>1 June</b>. · There are two Martyrs’ Days: <b>30 January</b> (Gandhi) and <b>23 March</b> (Bhagat Singh).|<b>राष्ट्रीय विज्ञान दिवस</b> रमन प्रभाव की खोज (28 फ़रवरी) पर है, रमन की जयंती (7 नवंबर) पर नहीं। · शिक्षक दिवस भारत में <b>5 सितंबर</b>, विश्व शिक्षक दिवस <b>5 अक्टूबर</b>। · राष्ट्रीय युवा दिवस <b>12 जनवरी</b>, अंतर्राष्ट्रीय युवा दिवस <b>12 अगस्त</b>। · हिंदी दिवस <b>14 सितंबर</b>, विश्व हिंदी दिवस <b>10 जनवरी</b>। · राष्ट्रीय दुग्ध दिवस <b>26 नवंबर</b>, विश्व दुग्ध दिवस <b>1 जून</b>। · शहीद दिवस दो हैं: <b>30 जनवरी</b> (गांधी) और <b>23 मार्च</b> (भगत सिंह)।')

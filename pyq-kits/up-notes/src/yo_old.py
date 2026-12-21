@@ -1,0 +1,36 @@
+# Government Schemes, Part 2: asked and likely rows. UP-only questions (Project Alankar, ODOP kala namak) are on the UP GK sheet.
+A=[
+('PM Gati Shakti|पीएम गति शक्ति','National Master Plan, a digital platform for infrastructure planning: launched <b>October 2021</b>|राष्ट्रीय मास्टर प्लान, अवसंरचना योजना का डिजिटल मंच: <b>अक्टूबर 2021</b> में शुरू','C 9 Jun S2 Q122'),
+('Viksit Bharat|विकसित भारत','Developed India by <b>2047</b>|<b>2047</b> तक विकसित भारत','C 10 Jun S2 Q81'),
+('Samudrayaan|समुद्रयान','Under the Deep Ocean Mission, for <b>deep-sea exploration</b>|डीप ओशन मिशन के अंतर्गत, <b>गहरे समुद्र की खोज</b> के लिए','C 9 Jun S2 Q119'),
+]
+B=[
+('Per Drop More Crop|पर ड्रॉप मोर क्रॉप','A part of the <b>PM Krishi Sinchayee Yojana</b>|<b>प्रधानमंत्री कृषि सिंचाई योजना</b> का घटक','13 Nov S3 Q51'),
+('National Crop Insurance Portal|राष्ट्रीय फसल बीमा पोर्टल','Linked to the <b>PM Fasal Bima Yojana</b>|<b>प्रधानमंत्री फसल बीमा योजना</b> से जुड़ा','17 Nov S2 Q56'),
+('Infrastructure for farm and agro-industry|कृषि और कृषि-उद्योग की अवसंरचना','<b>PM Kisan Sampada Yojana</b>|<b>प्रधानमंत्री किसान संपदा योजना</b>','20 Nov S3 Q54'),
+('Agriculture Infrastructure Fund|कृषि अवसंरचना कोष','Loans up to ₹2 crore get interest help of <b>3% a year</b>|₹2 करोड़ तक के ऋण पर <b>3% वार्षिक</b> ब्याज सहायता','14 Nov S3 Q74'),
+('NAHEP|NAHEP','National Agricultural Higher Education Project: World Bank and India fund it <b>50:50</b>|राष्ट्रीय कृषि उच्च शिक्षा परियोजना: विश्व बैंक और भारत <b>50:50</b>','13 Nov S2 Q80'),
+('Rythu schemes|रायथु योजनाएँ','Rythu Bandhu: <b>Telangana</b> · zero budget natural farming through Rythu Sadhikara Samstha: <b>Andhra Pradesh</b>|रायथु बंधु: <b>तेलंगाना</b> · रायथु साधिकार संस्था से शून्य बजट प्राकृतिक खेती: <b>आंध्र प्रदेश</b>','16 Nov S3 Q62,15 Nov S1 Q43'),
+('Nikshay Poshan Yojana|निक्षय पोषण योजना','Nutrition support for <b>TB patients</b>|<b>टीबी रोगियों</b> को पोषण सहायता','15 Nov S1 Q75'),
+('UKIERI|UKIERI','Education and research tie-up between <b>India and the UK</b>|<b>भारत और ब्रिटेन</b> की शिक्षा और अनुसंधान साझेदारी','15 Nov S1 Q79'),
+('Women’s schemes|महिला योजनाएँ','Education and empowerment of rural women: <b>Mahila Samakhya</b> · Swayamsiddha: <b>Women and Child Development</b> ministry · leadership of minority women: <b>Nai Roshni</b> · National Policy for the Empowerment of Women: <b>2001</b>|ग्रामीण महिलाओं की शिक्षा और सशक्तीकरण: <b>महिला समाख्या</b> · स्वयंसिद्धा: <b>महिला एवं बाल विकास</b> मंत्रालय · अल्पसंख्यक महिलाओं का नेतृत्व: <b>नई रोशनी</b> · महिला सशक्तीकरण राष्ट्रीय नीति: <b>2001</b>','15 Nov S1 Q142,16 Nov S3 Q128,23 Nov S2 Q126,14 Nov S2 Q148'),
+('TIES|TIES','Trade Infrastructure for Export Scheme: <b>Ministry of Commerce and Industry</b>|निर्यात के लिए व्यापार अवसंरचना योजना: <b>वाणिज्य और उद्योग मंत्रालय</b>','16 Nov S3 Q65'),
+('Maulana Azad National Fellowship|मौलाना आज़ाद राष्ट्रीय फ़ेलोशिप','For minority students, launched <b>11 April 2009</b>|अल्पसंख्यक छात्रों के लिए, <b>11 अप्रैल 2009</b> को शुरू','16 Nov S1 Q145'),
+('National Water Policy|राष्ट्रीय जल नीति','First adopted in <b>1987</b>|पहली बार <b>1987</b> में','23 Nov S2 Q77'),
+('Digital India · Startup India|डिजिटल इंडिया · स्टार्टअप इंडिया','Digital India: <b>2015</b> · Startup India: <b>2016</b>|डिजिटल इंडिया: <b>2015</b> · स्टार्टअप इंडिया: <b>2016</b>','14 Mar S1 Q76,14 Mar S2 Q77'),
+]
+C1=[
+('Stand-Up India|स्टैंड-अप इंडिया','For entrepreneurship among <b>women and SC/ST</b> people|<b>महिलाओं और SC/ST</b> में उद्यमिता के लिए','*'),
+('PM Shram Yogi Maandhan|प्रधानमंत्री श्रम योगी मानधन','Pension of at least <b>₹3,000 a month</b> for unorganised workers|असंगठित मज़दूरों को कम से कम <b>₹3,000 मासिक</b> पेंशन','*'),
+('PURA|PURA','Dr Kalam’s idea: <b>Providing Urban Amenities in Rural Areas</b>|डॉ. कलाम का विचार: <b>ग्रामीण क्षेत्रों में शहरी सुविधाएँ</b>','*'),
+('Farm schemes, years|कृषि योजनाएँ, वर्ष','Micro irrigation: <b>January 2006</b> · Kisan Credit Card: <b>August 1998</b> · National Food Security Mission: middle of the <b>11th Plan</b> · PM Fasal Bima: supports sustainable farm production|सूक्ष्म सिंचाई: <b>जनवरी 2006</b> · किसान क्रेडिट कार्ड: <b>अगस्त 1998</b> · राष्ट्रीय खाद्य सुरक्षा मिशन: <b>11वीं योजना</b> के मध्य में · प्रधानमंत्री फसल बीमा: टिकाऊ कृषि उत्पादन को सहारा','*'),
+('MGNREGA|मनरेगा','Guarantees <b>100 days</b> of wage work a year (the paper’s answer; 125 days under the new Act from 1 July 2026)|वर्ष में <b>100 दिन</b> का रोज़गार (परीक्षा का उत्तर; 1 जुलाई 2026 से नए अधिनियम में 125 दिन)','*'),
+('Bharatmala · Startup India|भारतमाला · स्टार्टअप इंडिया','Bharatmala: <b>roads</b> · Startup India: encourages innovation and entrepreneurship|भारतमाला: <b>सड़कें</b> · स्टार्टअप इंडिया: नवाचार और उद्यमिता को बढ़ावा','*'),
+('Jan Dhan overdraft (2019 paper)|जन धन ओवरड्राफ़्ट (2019 का पेपर)','Accounts under the <b>PM Jan Dhan Yojana</b> were to have a ₹5,000 overdraft (now ₹10,000)|<b>प्रधानमंत्री जन धन योजना</b> के खातों में ₹5,000 ओवरड्राफ़्ट (अब ₹10,000)','*'),
+]
+C3=[
+('MGNREGA replaced|मनरेगा की जगह नया अधिनियम','From <b>1 July 2026</b>: VB-G RAM G Act 2025, <b>125 days</b> of work, cost split 60:40 (90:10 in the North East and Himalayan states) (PIB, 31 July 2026)|<b>1 जुलाई 2026</b> से: VB-G RAM G अधिनियम 2025, <b>125 दिन</b> का काम, ख़र्च 60:40 (पूर्वोत्तर और हिमालयी राज्यों में 90:10) (PIB, 31 जुलाई 2026)','*'),
+('Health cover for the old|बुज़ुर्गों का स्वास्थ्य बीमा','Ayushman Bharat PM-JAY covers everyone aged <b>70 and above</b> (from October 2024), whatever the income|आयुष्मान भारत पीएम-जय में <b>70 वर्ष और उससे ऊपर</b> सभी (अक्टूबर 2024 से), आय चाहे जो हो','*'),
+]
+TRICK=('Trick: schemes by year|ट्रिक: वर्ष के हिसाब से योजनाएँ','<b>2014</b> “clean bank”: Jan Dhan, Swachh Bharat, Make in India · <b>2015</b> “digital town”: Digital India, Smart Cities, Mudra, PMKSY, Beti Bachao · <b>2016</b> “start and stand”: Startup India, Stand-Up India, Ujjwala, Fasal Bima · <b>2018</b>: Ayushman Bharat · <b>2019</b> “farmer and tap”: PM-KISAN, Jal Jeevan, Shram Yogi Maandhan.|<b>2014</b> "साफ़ बैंक": जन धन, स्वच्छ भारत, मेक इन इंडिया · <b>2015</b> "डिजिटल शहर": डिजिटल इंडिया, स्मार्ट सिटी, मुद्रा, कृषि सिंचाई, बेटी बचाओ · <b>2016</b> "स्टार्ट और स्टैंड": स्टार्टअप इंडिया, स्टैंड-अप इंडिया, उज्ज्वला, फसल बीमा · <b>2018</b>: आयुष्मान भारत · <b>2019</b> "किसान और नल": पीएम-किसान, जल जीवन, श्रम योगी मानधन।')
+TRAP=('Where people go wrong|यहाँ ग़लती होती है','“Per Drop More Crop” is part of <b>PMKSY</b>, not Fasal Bima. · Rythu Bandhu is <b>Telangana</b>; Rythu Sadhikara Samstha is <b>Andhra Pradesh</b>. · <b>Stand-Up</b> India is for SC/ST and women; <b>Startup</b> India is for new firms. · Bharatmala is <b>roads</b>; Sagarmala is <b>ports</b>. · Kisan Credit Card dates from <b>1998</b>, not 2018. · MGNREGA’s 100 days became <b>125</b> under the new Act from 1 July 2026.|"पर ड्रॉप मोर क्रॉप" <b>कृषि सिंचाई योजना</b> का भाग है, फसल बीमा का नहीं। · रायथु बंधु <b>तेलंगाना</b> की, रायथु साधिकार संस्था <b>आंध्र प्रदेश</b> की। · <b>स्टैंड-अप</b> इंडिया SC/ST और महिलाओं के लिए, <b>स्टार्टअप</b> इंडिया नए उद्यमों के लिए। · भारतमाला <b>सड़कें</b>, सागरमाला <b>बंदरगाह</b>। · किसान क्रेडिट कार्ड <b>1998</b> से, 2018 से नहीं। · मनरेगा के 100 दिन 1 जुलाई 2026 से नए अधिनियम में <b>125</b> हुए।')
