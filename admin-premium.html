@@ -1184,7 +1184,7 @@ const FU_TEMPLATES = {
     sub: '{name}, your RRB Station Master mocks are one step away',
     body: fuSingle('RRB Station Master Mock Test Series',
       'What the pass gives you:\n' +
-      '- 100 full-length mocks on the new CEN 08/2026 pattern: 100 questions in 120 minutes\n' +
+      '- 125 full-length mocks on the new CEN 08/2026 pattern: 100 Selection Level + 25 Topper Level (harder papers, live by 31 December)\n' +
       '- Sectional mocks for Maths & Science, Data Interpretation, Logical Capability and Mental Reasoning\n' +
       '- English and Hindi, with step-by-step solutions\n' +
       '- Your score and weak areas after every attempt',
@@ -1356,13 +1356,21 @@ function fuVars(key, rec) {
   const lvPage = (key === 'order' || key === 'welcome') ? fuExamPage(rec) : '';
   const lv = /cgl/.test(lvPage) ? { n: '150', t: 'Tier II', s: 60, p: 40 }
            : /chsl/.test(lvPage) ? { n: '120', t: 'Tier I', s: 50, p: 30 } : null;
-  return { name: fuName(rec), course: fuCourse(rec), price, link,
+  return { name: fuName(rec), course: fuCourse(rec), price, link, app: rec.stage === 'locked-app' && !rec.orderId,
            valid: rec.expiresAt ? fmt(rec.expiresAt) : '',
            levels: lv ? '- ' + lv.n + ' mocks in all, with the NEW Topper Level: ' + lv.t + ' has ' + lv.s + ' Selection Level + ' + lv.p + ' Topper Level mocks (harder papers for a top rank)\n' : '',
            levelsWelcome: lv ? 'NEW in your pass: ' + lv.t + ' now has ' + lv.s + ' Selection Level + ' + lv.p + ' Topper Level mocks, ' + lv.n + ' mocks in all. Do the Selection Level mocks first, then move up to Topper Level.\n\n' : '' };
 }
 function fuFill(text, v) {
   let s = String(text || '');
+  /* TSSC-LOCKTAP-V2 (2026-12-21): the student tapped a locked test in the app (nothing is sold there).
+     Same approved message, with two changes: it says where we saw them, and that the pass is bought on the website. */
+  if (v.app) {
+    s = s.replace(/We saw you opened the (.+?) but did not finish unlocking it\./,
+                  'We saw you tried to open a locked test in the TrickySSC app. The $1 opens it.')
+         .replace(/^((?:Unlock|Upgrade) here: \{link\})$/m,
+                  'Passes are bought on our website, not inside the app.\n$1\nAfter payment, the pass opens in the app as well, with the same login.');
+  }
   if (!v.valid) s = s.replace(/\s+and valid till \{valid\}/g, '').replace(/\s+valid till \{valid\}/g, '');
   return s.replace(/\{name\}/g, v.name).replace(/\{course\}/g, v.course)
           .replace(/\{price\}/g, v.price == null ? '___' : String(v.price))
@@ -1757,12 +1765,14 @@ function autoCandidates() {
   });
   INTENTS.forEach(i => {                                         /* popup / Razorpay, no order */
     if (withOrders.has(i.uid) || i.stage === 'paid' || !fuWants(i) || i.review || isGoogleReview(i.email, {})) return;
-    if (i.stage === 'locked-app') return;   /* TSSC-LOCKTAP-V1: a locked tap in the app gets no AUTOMATIC mail; the Email / WhatsApp buttons stay */
     out.push({ rec: i, last: i.lastAt || 0 });
   });
   return out.filter(c => {
     /* TSSC-AUTOMAIL-V2 — one mail per drop: skip if mailed AFTER their last activity */
     const who = fuPerson(c.rec), m = (FU_SENT[who] || {}).ml;
+    /* TSSC-LOCKTAP-V2: a locked tap in the app is mailed automatically too (Ashish, 21 Dec 2026), but a student
+       who keeps tapping locked tests gets at most one automatic mail in 7 days, not one after every tap */
+    if (c.rec.stage === 'locked-app' && m && now - m < 7 * 86400000) return false;
     return who && String(c.rec.email || '').trim() && c.last && now - c.last <= AUTO_WINDOW && c.last > autoSince() &&
            !(m && m >= c.last) && !(AUTO_SKIP[who] && AUTO_SKIP[who] >= c.last);
   });
