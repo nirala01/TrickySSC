@@ -200,8 +200,7 @@ if __name__ == '__main__':
             sec = 'computer' if comp else 'gk'
             tl = ''.join(f'<li><a href="#p{i+1}">{re.sub(r"^(?:(?:Part |भाग )?[A-Z][:.]|\d+[.]) ?", "", strip(x))}</a></li>' for i, x in enumerate(toc))
             H = l == 'hi'
-            cr = (f'<a href="{S}index.html">{"होम" if H else "Home"}</a> &rsaquo; <a href="{S}study-notes.html">{"स्टडी नोट्स" if H else "Study Notes"}</a> &rsaquo; '
-                  f'<a href="{S}{HUB}#{sec}">{"SSC CGL नोट्स" if H else "SSC CGL Notes"}</a> &rsaquo; {name}')
+            cr = (f'<a href="{S}index.html">{"होम" if H else "Home"}</a> &rsaquo; <a href="{S}{HUB}#{sec}">{"स्टडी नोट्स" if H else "Study Notes"}</a> &rsaquo; {name}')
             tgb = (f'<aside class="tgb"><div><b>{"रोज़ नए नोट्स चाहिए?" if H else "Want new notes every day?"}</b><p>'
                    f'{"Telegram पर रोज़ एक अध्याय के ट्रिकी नोट्स, मुफ़्त।" if H else "Daily Tricky Notes, one chapter a day, free on our Telegram channel."}</p></div>'
                    f'<a href="https://t.me/trickyssc" target="_blank" rel="noopener">{"Telegram से जुड़ें" if H else "Join Telegram"}</a></aside>')
@@ -221,7 +220,7 @@ if __name__ == '__main__':
 </div>"""
             ld = [{"@type": "Article", "headline": f'{name} {"नोट्स" if H else "Notes"}', "description": desc, "inLanguage": l, "url": S + url,
                    "dateModified": "2026-12-21", "isAccessibleForFree": True, "publisher": {"@type": "Organization", "name": "TrickySSC", "url": S}},
-                  crumb([('Home', ''), ('Study Notes', 'study-notes.html'), ('SSC CGL Notes', HUB), (name, url)])]
+                  crumb([('Home', ''), ('Study Notes', HUB), (name, url)])]
             shell('si', l, title, desc, kw, url, ld, main, alt)
     print(len(pages), 'pages written')
     if os.environ.get('UPDATE_ROOT') == '1':

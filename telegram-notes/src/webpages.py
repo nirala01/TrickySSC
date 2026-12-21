@@ -42,7 +42,7 @@ EXTRA_CSS = """
 """
 
 TXT = {
-  "en": {"crumb": '<a href="/index.html">Home</a> › <a href="/study-notes.html">Study Notes</a> › <a href="/ssc-cgl-study-notes.html">SSC CGL Notes</a>',
+  "en": {"crumb": '<a href="/index.html">Home</a> › <a href="/ssc-cgl-study-notes.html">Study Notes</a>',
          "badge": "Tricky Notes", "lang_link": "हिन्दी में पढ़ें →", "other": "-hi",
          "pdf": "Download these Tricky Notes as PDF", "pdf_en": "English PDF", "pdf_hi": "हिंदी PDF", "tg": "Daily notes on Telegram",
          "practise": "Practise this chapter", "test": "Chapter tests", "test_s": "Level 1 and Level 2, with solutions",
@@ -50,7 +50,7 @@ TXT = {
          "mock": "Full mock tests", "mock_s": "Practise it under time pressure",
          "foot": "TrickySSC — free SSC exam preparation. Tricky Notes of {t} for SSC CGL, CHSL, CPO and MTS.",
          "foot_link": "यही नोट्स हिन्दी में पढ़ें"},
-  "hi": {"crumb": '<a href="/index.html">होम</a> › <a href="/study-notes.html">स्टडी नोट्स</a> › <a href="/ssc-cgl-study-notes.html">SSC CGL नोट्स</a>',
+  "hi": {"crumb": '<a href="/index.html">होम</a> › <a href="/ssc-cgl-study-notes.html">स्टडी नोट्स</a>',
          "badge": "ट्रिकी नोट्स", "lang_link": "Read in English →", "other": "",
          "pdf": "ये ट्रिकी नोट्स PDF में डाउनलोड कीजिए", "pdf_en": "English PDF", "pdf_hi": "हिंदी PDF", "tg": "टेलीग्राम पर रोज़ के नोट्स",
          "practise": "इस अध्याय का अभ्यास कीजिए", "test": "चैप्टर टेस्ट", "test_s": "लेवल 1 और लेवल 2, हल सहित",
@@ -95,7 +95,7 @@ def page(root, ch, lang, clean=True):
          "publisher": {"@type": "Organization", "name": "TrickySSC", "url": SITE}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE},
-            {"@type": "ListItem", "position": 2, "name": "Study Notes", "item": SITE + "study-notes.html"},
+            {"@type": "ListItem", "position": 2, "name": "Study Notes", "item": SITE + HUB},
             {"@type": "ListItem", "position": 3, "name": "SSC CGL Notes", "item": SITE + HUB},
             {"@type": "ListItem", "position": 4, "name": title, "item": url}]}]}
     sec = (ch.get("hub") or {}).get("section", "quant")
