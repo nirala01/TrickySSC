@@ -184,9 +184,21 @@ if __name__ == '__main__':
         ch = [(re.sub(r'^[BCP]\d+\.\s*', '', c['title']), prep(c)) for c in sci if re.match(rf'^{pre}\d+\.', c['title'])]
         made.append(page(slug, 'en', name, f'General Science · {len(ch)} chapters · SSC CGL, CHSL, MTS, CPO', ch, 'gk'))
     fin = chapters('fin.pdf')
-    ch = [(re.sub(r'^Chapter \d+ — ', '', c['title']).replace('Course Errors and Recent Updates', 'Recent Updates and Common Mistakes'), prep(c, True)) for c in fin]
-    made.append(page('financial-accounting', 'en', 'Financial Accounting', f'Finance and Accounts · {len(ch)} chapters and appendices · SSC CGL Tier 2 (AAO)', ch,
-                     'finance', cta_kind='finance', desc='Free Financial Accounting notes for SSC CGL Tier 2 Paper III (AAO): principles, accounting process, standards, ratios, partnership, company accounts and practice MCQs.'))
+    # Ashish (21 Dec): no practice questions on the notes page, and chapter names of our own
+    FIN_TITLES = ['Accounting Basics: Meaning, Users and Key Terms', 'Accounting Concepts, Conventions and Policies',
+                  'Recording Transactions: Journal, Ledger, Trial Balance and BRS', 'Accounting Standards: AS, Ind AS and IFRS',
+                  'Measurement Bases and Accounting Estimates', 'Reading Financial Statements: Comparative, Common-size and Cash Flow',
+                  'Ratios: Liquidity, Solvency, Profitability and Turnover', 'Partnership Firms: from Deed to Dissolution',
+                  'Company Accounts: Shares, Forfeiture and Winding Up', 'Mergers, Acquisitions and Group Accounts',
+                  'Bonus Shares, Rights Shares and Debentures', 'Human Resource, Inflation and Environmental Accounting',
+                  'Inventory Valuation', 'Depreciation', 'Final Accounts: Trading, P&L, Balance Sheet and NPOs',
+                  'Consignment, Joint Venture and Bills of Exchange', 'Profit Before Incorporation',
+                  'Formula Sheet', 'Laws, Sections and Standards: Quick Table', 'Recent Updates and Common Mistakes']
+    fin = [c for c in fin if not re.search(r'Practice MCQs', c['title'])]
+    assert len(fin) == len(FIN_TITLES), [c['title'] for c in fin]
+    ch = [(t, prep(c, True)) for t, c in zip(FIN_TITLES, fin)]
+    made.append(page('financial-accounting', 'en', 'Financial Accounting', 'Finance and Accounts · 17 chapters, formula sheet and quick tables · SSC CGL Tier 2 (AAO)', ch,
+                     'finance', cta_kind='finance', desc='Free Financial Accounting notes for SSC CGL Tier 2 Paper III (AAO): concepts, journal to trial balance, standards, ratios, partnership, company accounts, depreciation and final accounts.'))
     # Indian Polity: the 12 Constitution chapters on one page
     pol = [x for x in GKL if x[1].startswith('polity-')]
     for l in ('en', 'hi'):
