@@ -3,7 +3,7 @@
 | Mock | Template | Level (E/M/H) | Built | Dedup | CSVs + checks | Uploaded |
 |---|---|---|---|---|---|---|
 | 1 | T1 | 105/41/4 | 2026-12-18 | 0 repeats, 14 looked at and kept, added to the index | passed | not yet |
-| 2 | T2 | 105/41/4 | 2026-12-19 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
+| 2 | T2 | 105/41/4 | 2026-12-19, Q66 and Q71 replaced 2026-12-21 | 0 repeats, 12 looked at and kept, index updated | passed | not yet |
 | 3 | T3 | 105/41/4 | 2026-12-19 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
 
 **Next: Mock 4** – template T4 (Mixed → Hindi → GK → Numerical core), level 105/41/4.
@@ -65,3 +65,8 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); 7 current affairs facts (October–December 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 0 errors.
 - Sources and the new index are in the private store (`s01.json`, `mocks.jsonl`).
+
+## 2026-12-21 – Mock 2: two repeats replaced
+- Q71 (repeat of an SSC GD mock question) and Q66 (same fact as an RRB NTPC UG 2024 paper question, listed by the dedup only as LOOK) replaced with new questions of the same chapter, level and answer letter. Counts and answers stay as logged.
+- Dedup again: 0 repeats, 12 looked at and kept. Files rebuilt, all checks passed. Private store updated (`m02.json`, `mocks.jsonl`).
+- Mock 2 files made before 21 December must not be uploaded.
