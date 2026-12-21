@@ -184,21 +184,34 @@ if __name__ == '__main__':
         ch = [(re.sub(r'^[BCP]\d+\.\s*', '', c['title']), prep(c)) for c in sci if re.match(rf'^{pre}\d+\.', c['title'])]
         made.append(page(slug, 'en', name, f'General Science · {len(ch)} chapters · SSC CGL, CHSL, MTS, CPO', ch, 'gk'))
     fin = chapters('fin.pdf')
-    # Ashish (21 Dec): no practice questions on the notes page, and chapter names of our own
-    FIN_TITLES = ['Accounting Basics: Meaning, Users and Key Terms', 'Accounting Concepts, Conventions and Policies',
-                  'Recording Transactions: Journal, Ledger, Trial Balance and BRS', 'Accounting Standards: AS, Ind AS and IFRS',
-                  'Measurement Bases and Accounting Estimates', 'Reading Financial Statements: Comparative, Common-size and Cash Flow',
-                  'Ratios: Liquidity, Solvency, Profitability and Turnover', 'Partnership Firms: from Deed to Dissolution',
-                  'Company Accounts: Shares, Forfeiture and Winding Up', 'Mergers, Acquisitions and Group Accounts',
-                  'Bonus Shares, Rights Shares and Debentures', 'Human Resource, Inflation and Environmental Accounting',
-                  'Inventory Valuation', 'Depreciation', 'Final Accounts: Trading, P&L, Balance Sheet and NPOs',
-                  'Consignment, Joint Venture and Bills of Exchange', 'Profit Before Incorporation',
-                  'Formula Sheet', 'Laws, Sections and Standards: Quick Table', 'Recent Updates and Common Mistakes']
-    fin = [c for c in fin if not re.search(r'Practice MCQs', c['title'])]
-    assert len(fin) == len(FIN_TITLES), [c['title'] for c in fin]
-    ch = [(t, prep(c, True)) for t, c in zip(FIN_TITLES, fin)]
-    made.append(page('financial-accounting', 'en', 'Financial Accounting', 'Finance and Accounts · 17 chapters, formula sheet and quick tables · SSC CGL Tier 2 (AAO)', ch,
-                     'finance', cta_kind='finance', desc='Free Financial Accounting notes for SSC CGL Tier 2 Paper III (AAO): concepts, journal to trial balance, standards, ratios, partnership, company accounts, depreciation and final accounts.'))
+    # Ashish (21 Dec): only what the SSC CGL Paper III (AAO) Finance and Accounts syllabus asks, in syllabus order,
+    # with chapter names of our own and no practice questions
+    def secs(h, keep):   # keep the h3 sections whose number (e.g. "8.4") is listed
+        parts = re.split(r'(?=<h3>)', h)
+        return ''.join(x for x in parts if x.startswith('<h3>') and re.match(r'<h3>([\dA-Z]+\.\d+)', x) and re.match(r'<h3>([\dA-Z]+\.\d+)', x)[1] in keep)
+    byno = {}
+    for c in fin:
+        m = re.match(r'Chapter (\d+)', c['title']) or re.match(r'Appendix ([A-D])', c['title'])
+        if m: byno[m[1]] = c
+    plan = [('Accounting Basics: Meaning, Scope, Limitations and Key Terms', '1', None),
+            ('Accounting Concepts, Conventions and GAAP', '2', None),
+            ('Recording Transactions: Journal, Ledger, Trial Balance, Rectification and BRS', '3', None),
+            ('Final Accounts: Manufacturing, Trading, P&L, Balance Sheet and NPOs', '15', None),
+            ('Profit and Loss Appropriation Account (Partnership)', '8', {'8.1', '8.2', '8.3', '8.4', '8.5', '8.6'}),
+            ('Depreciation', '14', None),
+            ('Valuation of Inventories', '13', None),
+            ('Bills of Exchange and Promissory Notes', '16', {'16.4'}),
+            ('Formula Sheet', 'A', {'A.1', 'A.4'})]
+    ch = []
+    for t, no, keep in plan:
+        c = dict(byno[no])
+        if keep: c['html'] = secs(c['html'], keep)
+        assert c['html'], (t, no)
+        n = len(ch) + 1; k = iter(range(1, 999))     # sections numbered by the new chapter: 4.1, 4.2 ...
+        c['html'] = re.sub(r'<h3>[\dA-Z]+\.\d+', lambda m: f'<h3>{n}.{next(k)}', c['html'])
+        ch.append((t, prep(c, True)))
+    made.append(page('financial-accounting', 'en', 'Financial Accounting', 'SSC CGL Tier 2 Paper III (AAO) · Finance and Accounts · 8 chapters and a formula sheet', ch,
+                     'finance', cta_kind='finance', desc='Free Financial Accounting notes for SSC CGL Tier 2 Paper III (AAO): concepts, journal to trial balance, rectification, BRS, final accounts, NPOs, appropriation account, depreciation, inventories and bills of exchange.'))
     # Indian Polity: the 12 Constitution chapters on one page
     pol = [x for x in GKL if x[1].startswith('polity-')]
     for l in ('en', 'hi'):
