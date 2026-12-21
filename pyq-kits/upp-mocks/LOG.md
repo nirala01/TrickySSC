@@ -75,3 +75,9 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - The maths and reasoning chapter tests (17,648 questions, both levels) now show inside the UP Police courses, so their outlines are in the bank: workflow "Export chapter test outlines" → `mock-cache/chapter-tests/`, read by `dedup.py index`. Bank: 39,590 questions. Run the workflow, then `index`, after new chapter tests are uploaded.
 - Mock 2 against the new bank: Q115 and Q123 (same source words as two chapter-test questions) and Q117 (same letter series) replaced with new questions of the same chapter, level and answer letter. Dedup 0 repeats, 14 looked at and kept; all checks passed; private store updated (`m02.json`, `mocks.jsonl`). Mock 2 files made before this must not be uploaded.
 - Still to replace before upload (found by the same scan): Mock 3 Q42 (source word PHOTOGRAPHER), Sectional Set 1 Q92 (same question as a Number System test) and Q111 (same 16 m / 12 m numbers as a Direction test). Mock 1: no repeats. The SI mocks have not been re-checked yet.
+
+## 2026-12-21 – Mocks 1, 3 and Sectional Set 1 re-checked against the new bank (39,590 questions)
+- Mock 1: Q20 replaced (the dedup marked it against an SSC GD mock question on the same survey). 0 repeats, 17 looked at and kept.
+- Mock 3: Q42 replaced (same source word as a chapter-test question). 0 repeats, 13 looked at and kept.
+- Sectional Set 1: Q92 (same question as a chapter test) and Q111 (same numbers as a chapter test) replaced; solution figure of Q111 redrawn. 0 repeats, 12 looked at and kept.
+- Each replacement keeps its chapter, level and answer letter. All three rebuilt, `checks: none failed`. Private store updated (`m01.json`, `m03.json`, `s01.json`, `mocks.jsonl`). Files made before this must not be uploaded.

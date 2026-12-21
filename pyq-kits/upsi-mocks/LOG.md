@@ -52,3 +52,9 @@ Ashish: a paid mock (Mock 3 on) shows its Premium tag and lock, and a tap says "
 ## 19 Dec 2026 (evening): chapter-wise mocks stay
 
 Ashish asked to remove chapter-wise mocks from SI and Constable, then cancelled it ("abort") before the website change was pushed. Nothing changed on the website. The app card was off for about 20 minutes (catalog v44) and is back (v45). Section 7 of BLUEPRINT.md stands.
+
+## 2026-12-21 – Mocks 1 and 2 re-checked against the new bank
+- The shared bank now also holds the maths and reasoning chapter tests (17,648 questions; 39,590 in all), because those tests show inside the SI course.
+- Mock 1: Q107 (same fraction as a chapter-test question) and Q153 (same number series as a chapter-test question) replaced, same chapter, level and answer letter; `verify.py` updated. 0 repeats, 25 looked at and kept.
+- Mock 2: 0 repeats, 19 looked at and kept; no question changed.
+- Both rebuilt, `checks: none failed`. Private store updated (`m01.json`, `m02.json`, `mocks.jsonl`). Files made before this must not be uploaded.
