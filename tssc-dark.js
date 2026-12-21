@@ -451,3 +451,28 @@
   } catch (e) {}
 })();
 
+/* TSSC-NAV-V1 (2026-12-21) — brings in /tssc-nav.js: one menu on every page (a one-line top bar on computers, the
+   home page's side menu behind the three lines on phones). Not on the home page (it has its own), test screens, app
+   pages, sign-in, dashboard / analysis pages, or inside the Android app. Until it arrives the old menu is hidden and
+   its space kept, so the page does not jump; if it cannot load, the old menu comes back.
+   To go back to the old menus everywhere: set NAV = false. */
+(function () {
+  var NAV = true;
+  try {
+    if (!NAV || window.__tsscNavLoad || window.self !== window.top) return;
+    var p = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    if (/^(index|admin|content-admin|reports-admin|question-uploader|candidates|app[-.]|login|offline|dashboard|test[-.]|my-revision|rank\.|mock-test|chapterwise-test|pyq-chapter-test|ai-|tricks\.)/.test(p)) return;
+    var inApp = /; wv\)|\bwv\b/.test(navigator.userAgent || '') || /[?&]app=1\b/.test(location.search) || document.documentElement.classList.contains('tssc-app') ||
+      (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    try { inApp = inApp || sessionStorage.getItem('tssc_app') === '1'; } catch (e) {}
+    if (inApp) return;
+    window.__tsscNavLoad = 1;
+    var head = document.head || document.documentElement, st = document.createElement('style'), s = document.createElement('script');
+    st.id = 'tssc-nav-early';
+    st.textContent = 'nav.tssc-nav,#tsscMobileMenu,body>nav.nav,body>nav.topbar,body>nav.site-nav,body>header.nav,body>header.bar,body>header.site-head{display:none!important}body>nav:has(.logo,.nav-inner,.nav-in,.main-nav){display:none!important}body:before{content:"";display:block;height:64px;background:#fff}html.tssc-dark body:before{background:#1A2033}@media print{body:before{display:none}}';
+    function back() { if (st.parentNode) st.parentNode.removeChild(st); }
+    s.src = '/tssc-nav.js?v=1'; s.async = true; s.onerror = back;
+    head.appendChild(st); head.appendChild(s);
+    setTimeout(back, 8000);
+  } catch (e) {}
+})();
