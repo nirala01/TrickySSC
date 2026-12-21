@@ -12,6 +12,7 @@ for s,f in ((int(sys.argv[2]),sys.argv[3]),):
         items=[]
         for w in W:
             t=w[4]
+            if re.fullmatch(r'Q\d+',t) and any(v is not w and abs(v[1]-w[1])<4 and -2<w[0]-v[2]<15 for v in W): continue   # "Q1" inside a stem
             if re.fullmatch(r'Q\d+',t) or re.fullmatch(r'[A-D]\.',t): items.append((0 if w[0]<pg.rect.width/2-20 else 1,w[1],w[0],t,w))
         # assign: for each option letter check background colour just left of it
         qs=[i for i in items if i[3][0]=='Q']

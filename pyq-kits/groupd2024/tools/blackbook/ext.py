@@ -18,7 +18,7 @@ for s,f in ((int(sys.argv[2]),sys.argv[3]),):
         R=[d['rect'] for d in pg.get_drawings()]
         R=[r for r in R if r.width>W*0.3 and r.height>12 and r.height<pg.rect.height*0.9 and r.width<W*0.96]
         inn=lambda w,r:r.x0-1<=(w[0]+w[2])/2<=r.x1+1 and r.y0-1<=(w[1]+w[3])/2<=r.y1+1
-        for q in [w for w in ws if re.fullmatch(r'Q\d+',w[4])]:
+        for q in [w for w in ws if re.fullmatch(r'Q\d+',w[4]) and not any(v is not w and abs(v[1]-w[1])<4 and -2<w[0]-v[2]<15 for v in ws)]:   # not a "Q1" inside a stem (Q1 2026-27)
             c=min((r for r in R if inn(q,r) and r.height>60),key=lambda r:r.get_area())
             cw=[w for w in ws if inn(w,c) and w[1]>q[1]+6]
             d={};used=set()
