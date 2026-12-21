@@ -12,8 +12,10 @@
 
 | Set | Level | Built | Dedup | CSVs + checks | Current affairs months | Uploaded |
 |---|---|---|---|---|---|---|
+| 1 (`s01`) | A 71/27/2 | 2026-12-21 | done: 24 changes (11 of them against Mock 1, built the same day), 15 looked at and kept | 16 CSVs + 3 figures docx (Maths, Reasoning, Science; 1 question figure, 12 solution figures; General Awareness has none), checks clean | Apr–Dec 2026, 11 of 12 from the latest 8 months | not yet – first upload with dry run |
 
-**Next set: Sectional Set 1** (`s01`) – level A.
+**Next set: Sectional Set 2** (`s02`) – level A. Data interpretation as a table written in lines (Set 1 had a drawn bar graph). Shift read for Set 1: set02.
+**Before packing any paper, read `mocks.jsonl` from the store again:** another chat may have added a paper meanwhile (Set 1 met 6 repeats of Mock 1 this way).
 
 ## 2026-12-22 – kit made
 - Blueprint, plan and type register counted from the 42 converted shifts of August 2026 (4,200 questions): `kit/plan.py`, `kit/register.py`.
