@@ -1,0 +1,159 @@
+"""TSSC-PDFNOTES-V1 (21 Dec 2026): study-notes pages from Ashish's notes PDFs, and the one-page Indian Polity notes.
+   PYTHONPATH=src python3 web/build_pdf_notes.py src OUT PDF_DIR      (PDF_DIR holds comp.pdf, sci.pdf, fin.pdf)
+
+Pages (English; the PDFs are in English):
+  computer-awareness-complete-notes.html   Computer Awareness, 23 chapters
+  biology-notes.html, chemistry-notes.html, physics-notes.html   (General Science PDF, parts A, B, C)
+  financial-accounting-notes.html          Financial Accounting, 17 chapters and 4 appendices
+and the Indian Polity page in both languages (indian-polity-constitution-notes.html / -hi.html): the 12
+Constitution chapters of build_ssc.py on one page. Every chapter is a closed box that opens on a tap."""
+import sys, os, re, json, html, pickle
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC, OUT, PDFD = sys.argv[1:4]
+sys.argv = [sys.argv[0], SRC, OUT]
+_code = open(f'{HERE}/build_ssc.py', encoding='utf8').read()
+exec(compile(_code[:_code.index("if __name__ == '__main__':")], 'build_ssc.py', 'exec'))
+sys.path.insert(0, HERE)
+import pdf2notes
+
+def bold_flag(s): return bool(s['flags'] & 16)
+def fin_bold(s):
+    m = re.search(r'\((\d+) 0 R\)', s['font']); return bool(m) and 10 <= int(m[1]) <= 15
+def allbold(sp, f): return all(f(s) for s in sp if s['text'].strip())
+PG = re.compile(r'^\d+\s*/\s*\d+$|^\d+$')
+CFG = {
+ 'comp.pdf': dict(bold=bold_flag, skip_pages={0, 1},
+   skip=lambda t, sp: bool(PG.match(t)) or (sp[0]['color'] == 0xffffff and sp[0]['size'] < 9 and bool(re.match(r'C\s*H\s*A\s*P', t))),
+   kind=lambda sp, t: 'h2' if sp[0]['size'] >= 15 else 'h3' if sp[0]['size'] >= 9.5 and bold_flag(sp[0]) else
+        'h4' if allbold(sp, bold_flag) and sp[0]['color'] == 0xf2f4f and len(t) < 70 and not re.match(r'^\s*[•\d]', t) else 'p'),
+ 'sci.pdf': dict(bold=bold_flag, skip_pages={0, 1, 2, 3}, join=True, bullet_x=(61, 67),
+   skip=lambda t, sp: sp[0]['size'] < 7 or (sp[0]['size'] >= 17 and not bold_flag(sp[0])) or bool(PG.match(t)),
+   kind=lambda sp, t: 'h2' if sp[0]['size'] >= 18 else 'h3' if sp[0]['size'] >= 12 else 'h4' if sp[0]['size'] >= 10.8 and bold_flag(sp[0]) else 'p'),
+ 'fin.pdf': dict(bold=fin_bold, skip_pages=set(),
+   skip=lambda t, sp: sp[0]['size'] < 7.5 or sp[0]['size'] >= 17,
+   kind=lambda sp, t: 'h2' if sp[0]['size'] >= 13.5 else 'h3' if sp[0]['size'] >= 11.5 else 'p'),
+}
+
+def chapters(name):
+    cache = f'{OUT}/_{name}.pkl'
+    if os.path.exists(cache): ch = pickle.load(open(cache, 'rb'))
+    else: ch = pdf2notes.convert(f'{PDFD}/{name}', CFG[name]); pickle.dump(ch, open(cache, 'wb'))
+    out = []
+    for c in ch:   # a chapter title that ran onto two lines came out as two chapters
+        if out and not out[-1]['html'].strip(): out[-1] = {'title': out[-1]['title'] + ' ' + c['title'], 'html': c['html']}
+        else: out.append(dict(c))
+    return [c for c in out if c['html'].strip()]
+
+CSS_CH = """<style>/* TSSC-PDFNOTES-V1: chapters open one at a time */
+.un details.chap{background:#fff;border:1px solid #DDE4EE;border-radius:14px;margin:.6rem 0;overflow:hidden}
+.un details.chap>summary{cursor:pointer;list-style:none;display:flex;gap:.7rem;align-items:center;padding:.85rem 1rem;background:#1F2A44;color:#fff;font:800 1.08rem Rajdhani,Hind,sans-serif;line-height:1.25}
+.un details.chap>summary::-webkit-details-marker{display:none}
+.un details.chap>summary::after{content:"+";margin-left:auto;font-size:1.4rem;color:#FFB27A}
+.un details.chap[open]>summary::after{content:"\\2212"}
+.un details.chap>summary i{font-style:normal;background:#FF6B00;border-radius:7px;padding:.1rem .5rem;font-size:.9rem;flex:none}
+.un details.chap>.cb{padding:.4rem .9rem 1rem}
+.un .cb h3{margin-top:1.2rem}.un .cb h4{margin:.9rem 0 .3rem;color:#C2500F}
+.un .cb ul{padding-left:1.2rem}.un .cb li{margin:.25rem 0}
+.un .cb .tw.wide{overflow-x:auto}.un .cb table{border-collapse:collapse;width:100%;font-size:.92rem}
+.un .cb th{background:#1F2A44;color:#fff;text-align:left;padding:.45rem .55rem}.un .cb td{border-top:1px solid #E6EBF2;padding:.45rem .55rem;vertical-align:top}
+.un .chall{display:flex;gap:.5rem;margin:.4rem 0}.un .chall button{border:1.5px solid #CBD5E1;background:#fff;border-radius:9px;padding:.4rem .8rem;font:700 .9rem Hind,sans-serif;cursor:pointer}
+</style>"""
+JS_CH = """<script>/* TSSC-PDFNOTES-V1: a contents link opens its chapter */
+(function(){function go(){var h=location.hash.slice(1);if(!h)return;var e=document.getElementById(h);if(!e)return;var d=e.closest('details.chap')||(e.tagName==='DETAILS'?e:null);if(d)d.open=true;setTimeout(function(){e.scrollIntoView({block:'start'})},30);}
+window.addEventListener('hashchange',go);go();
+document.querySelectorAll('.chall button').forEach(function(b){b.addEventListener('click',function(){var o=b.value==='open';document.querySelectorAll('details.chap').forEach(function(d){d.open=o});});});})();</script>"""
+
+def page(slug, lang, name, sub, chaps, sec, alt_slug=None, title=None, desc=None, kw='', other=None, cta_kind='gk'):
+    """chaps = [(chapter title, chapter html)]: one closed box each"""
+    H = lang == 'hi'
+    url = f'{slug}-notes{"-hi" if H else ""}.html'
+    body = ''.join(f'<details class="chap" id="c{i+1}"><summary><i>{i+1}</i>{html.escape(t, quote=False)}</summary><div class="cb">{h}</div></details>'
+                   for i, (t, h) in enumerate(chaps))
+    tl = ''.join(f'<li><a href="#c{i+1}">{html.escape(t, quote=False)}</a></li>' for i, (t, _) in enumerate(chaps))
+    sw = (f'<a class="lang" href="{S}{other}" hreflang="{"en" if H else "hi"}">{"Read in English" if H else "हिंदी में पढ़ें"}</a>' if other else '')
+    cr = (f'<a href="{S}index.html">{"होम" if H else "Home"}</a> &rsaquo; <a href="{S}{HUB}#{sec}">{"स्टडी नोट्स" if H else "Study Notes"}</a> &rsaquo; {name}')
+    cta = {'gk': ((('GK चैप्टर टेस्ट', 'GK chapter tests'), 'ssc-cgl-gk-chapter-wise-test.html')),
+           'computer': ((('कंप्यूटर चैप्टर टेस्ट', 'Computer chapter tests'), 'ssc-cgl-computer-chapter-wise-test.html')),
+           'finance': ((('AAO मॉक टेस्ट', 'AAO (Paper III) mock tests'), 'ssc-cgl-finance-economics-chapter-wise-test.html'))}[cta_kind]
+    ctah = (f'<a href="{S}{cta[1]}"><b>{cta[0][0] if H else cta[0][1]}</b><span>{"मुफ़्त, हल सहित" if H else "Free, with solutions"}</span></a>'
+            f'<a href="{S}ssc-cgl-pyq.html"><b>{"SSC CGL पिछले वर्ष के प्रश्न" if H else "SSC CGL previous year papers"}</b><span>{"असली प्रश्न" if H else "Real questions, shift by shift"}</span></a>'
+            f'<a href="{S}{HUB}#{sec}"><b>{"सभी स्टडी नोट्स" if H else "All study notes"}</b><span>{"हर विषय, हर अध्याय" if H else "Every subject, every chapter"}</span></a>')
+    tgb = (f'<aside class="tgb"><div><b>{"रोज़ नए नोट्स चाहिए?" if H else "Want new notes every day?"}</b><p>'
+           f'{"Telegram पर रोज़ एक अध्याय के ट्रिकी नोट्स, मुफ़्त।" if H else "Daily Tricky Notes, one chapter a day, free on our Telegram channel."}</p></div>'
+           f'<a href="https://t.me/trickyssc" target="_blank" rel="noopener">{"Telegram से जुड़ें" if H else "Join Telegram"}</a></aside>')
+    main = f"""{CSS_CH}<div class="np-wrap un" lang="{lang}">
+  <div class="crumb">{cr}</div>
+  <header class="unh"><div><h1>{name} {"नोट्स" if H else "Notes"}</h1><p>{sub}</p></div>{sw}</header>
+  <nav class="toc" aria-label="{"इस विषय में" if H else "In these notes"}"><b>{"अध्याय" if H else "Chapters"} ({len(chaps)})</b><ol>{tl}</ol></nav>
+  <div class="chall"><button type="button" value="open">{"सब खोलें" if H else "Open all"}</button><button type="button" value="close">{"सब बंद करें" if H else "Close all"}</button></div>
+  <article>{body}</article>
+  {tgb}
+  <section class="cta"><h2>{"अब अभ्यास कीजिए" if H else "Now practise it"}</h2><div>{ctah}</div></section>
+  <p class="lg foot">{"21 दिसंबर 2026 को जाँचा गया।" if H else "Checked on 21 December 2026."} {"कोई ग़लती दिखे तो बताइए:" if H else "Spotted a mistake? Tell us:"} <a href="https://t.me/trickyssc" target="_blank" rel="noopener">t.me/trickyssc</a></p>
+</div>
+{JS_CH}"""
+    title = title or f'{name} Notes for SSC CGL, CHSL, MTS | Free Chapter-wise Notes'
+    desc = desc or f'Free {name} notes for SSC CGL, CHSL, MTS, CPO and other exams: {len(chaps)} chapters with tables, key points and practice questions.'
+    alt = ''.join(f'\n<link rel="alternate" hreflang="{x}" href="{S}{slug}-notes{s}.html">' for x, s in (('en', ''), ('hi', '-hi'), ('x-default', ''))) if other else ''
+    ld = [{"@type": "Article", "headline": f'{name} {"नोट्स" if H else "Notes"}', "description": desc, "inLanguage": lang, "url": S + url,
+           "dateModified": "2026-12-21", "isAccessibleForFree": True, "publisher": {"@type": "Organization", "name": "TrickySSC", "url": S}},
+          crumb([('Home', ''), ('Study Notes', HUB), (name, url)])]
+    shell('si', lang, title, desc, kw or f'{name} notes, {name} notes for SSC, {name} notes PDF', url, ld, main, alt)
+    return url
+
+FIN_FIX = [(r' \((?:as per|as given in the) course\)', ''), (r'\(as per course; ([^)]*)\)', r'(\1)'), (r'\(course: ([^)]*)\)', r'(\1)'),
+    (r'\bcourse (illustration|example|solution)s?\b', r'\1'), (r'\bCourse (example|illustration)\b', 'Example'), (r'(Illustrations?) \(course\)', r'\1'),
+    (r'\(course solution\)', '(solution)'), (r'\(course( illustration)?\)', ''), (r'Example \(course\)', 'Example'), (r'Example from course', 'Example'),
+    (r'Exam note \(not in course\):', 'Exam note (update):'), (r'\(not in course\)', ''), (r'\(course example\)', ''),
+    (r'Course Errors and Recent Updates', 'Common Errors and Recent Updates'), (r'Course cites', 'Some texts cite'), (r'Course: capitalised', 'Capitalised'),
+    (r"[Tt]he course's", "a standard text's"), (r'\b[Tt]he course\b', 'a standard text'),
+    (r'\bcourse (says|view|answers|uses|writes|reverses|gives|lists|applies|cites|places|calls|quotes|shows|text)', r'textbook \1'),
+    (r'Course says', 'Text says'), (r'\(course also', '(some texts also'), (r'\bcourse\)', 'some texts)'), (r'\(course;', '(some texts;'), (r'; course ', '; some texts ')]
+def prep(c, fin=False):
+    h = c['html']
+    if fin:   # the source PDF was written from a course; these notes stand on their own
+        for a, b in FIN_FIX: h = re.sub(a, b, h)
+        h = re.sub(r'\bthe a standard text', 'a standard text', h).replace('a standard text text', 'a standard text')
+        h = re.sub(r';? ?a standard text gives the solutions as images\.?', '.', h).replace('(course solutions are images)', '').replace('; course answers are images', '').replace(' (solution are images)', '').replace('; textbook answers are images', '')
+    h = re.sub(r'<p>\s*Answer key:', '<p class="ak"><b>Answer key:</b>', h)
+    return h
+
+if __name__ == '__main__':
+    made = []
+    comp = chapters('comp.pdf')
+    made.append(page('computer-awareness-complete', 'en', 'Computer Awareness', 'Computer · 23 chapters · SSC CGL, CHSL, MTS, CPO',
+                     [(c['title'], prep(c)) for c in comp], 'computer', cta_kind='computer'))
+    sci = chapters('sci.pdf')
+    for slug, name, pre in (('biology', 'Biology', 'B'), ('chemistry', 'Chemistry', 'C'), ('physics', 'Physics', 'P')):
+        ch = [(re.sub(r'^[BCP]\d+\.\s*', '', c['title']), prep(c)) for c in sci if re.match(rf'^{pre}\d+\.', c['title'])]
+        made.append(page(slug, 'en', name, f'General Science · {len(ch)} chapters · SSC CGL, CHSL, MTS, CPO', ch, 'gk'))
+    fin = chapters('fin.pdf')
+    ch = [(re.sub(r'^Chapter \d+ — ', '', c['title']).replace('Course Errors', 'Common Errors'), prep(c, True)) for c in fin]
+    made.append(page('financial-accounting', 'en', 'Financial Accounting', f'Finance and Accounts · {len(ch)} chapters and appendices · SSC CGL Tier 2 (AAO)', ch,
+                     'finance', cta_kind='finance', desc='Free Financial Accounting notes for SSC CGL Tier 2 Paper III (AAO): principles, accounting process, standards, ratios, partnership, company accounts and practice MCQs.'))
+    # Indian Polity: the 12 Constitution chapters on one page
+    pol = [x for x in GKL if x[1].startswith('polity-')]
+    for l in ('en', 'hi'):
+        chs = []
+        for src, slug, hubname, icon in pol:
+            exn = next(n for n in N if n[5] == src)
+            got, refs = sheets(src); h, _ = got[l]
+            b, toc = convert(h, l); b = noSI(b, l); b, toc = clean(b, toc, l); b, toc = drop_up_sections(b, toc)
+            chs.append([slug, b, exn[3] if l == 'hi' else re.sub(r'^Polity \d+: ', '', hubname)])
+        # the English / Hindi pairs drop the same UP-only rows
+        if l == 'en': EN = chs
+        else:
+            for e, h in zip(EN, chs):
+                e[1], h[1], _ = pair_fix(e[0], e[1], h[1])
+            for x in (EN, chs):
+                pass
+    for l, chs in (('en', EN), ('hi', chs)):
+        H = l == 'hi'
+        body = [(t, re.sub(r'id="p(\d+)"', lambda m, s=s: f'id="{s}-p{m[1]}"', b)) for s, b, t in chs]
+        made.append(page('indian-polity-constitution', l, 'भारतीय राजव्यवस्था और संविधान' if H else 'Indian Polity and Constitution',
+                         ('भारतीय राजव्यवस्था · 12 अध्याय · SSC CGL, CHSL, MTS, CPO' if H else 'Indian Polity · the full Constitution in 12 chapters · SSC CGL, CHSL, MTS, CPO'),
+                         body, 'gk', other=f'indian-polity-constitution-notes{"" if H else "-hi"}.html',
+                         title=('भारतीय राजव्यवस्था और संविधान नोट्स: SSC CGL, CHSL, MTS के लिए | 12 अध्याय' if H else 'Indian Polity and Constitution Notes for SSC CGL, CHSL, MTS | 12 Chapters'),
+                         desc=('SSC के लिए भारतीय राजव्यवस्था के पूरे नोट्स: संविधान निर्माण, मौलिक अधिकार, संसद, राष्ट्रपति, न्यायालय, पंचायत, संशोधन, 12 अध्यायों में।' if H else
+                               'Complete Indian Polity notes for SSC: making of the Constitution, Fundamental Rights, Parliament, President, courts, panchayats and amendments, in 12 chapters.')))
+    print('\n'.join(made))

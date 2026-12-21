@@ -144,7 +144,7 @@ CHAPTER = {
   "sub": {"en": "SI units, tricky units, instruments, Newton–Pascal–Bernoulli in daily life, sound, light and temperature",
           "hi": "SI इकाइयाँ, भ्रामक इकाइयाँ, उपकरण, रोज़मर्रा में न्यूटन–पास्कल–बर्नौली, ध्वनि, प्रकाश और ताप"},
   "en": EN, "hi": HI,
-  "test": "ssc-cgl-physics-questions.html", "notes": "physics-units-laws-notes.html", "hub": {"section": "gk", "name": "Physics: Units, Instruments & Laws", "icon": "⚛️"},
+  "test": "ssc-cgl-physics-questions.html", "notes": "physics-units-laws-notes.html", "hub": None,  # TSSC-PDFNOTES-V1: the hub has the full Physics notes now
   "caption": {"en": ["Light year & parsec = DISTANCE, not time",
                      "Lactometer → milk · Hygrometer → humidity",
                      "Hydraulic brake → Pascal's law",

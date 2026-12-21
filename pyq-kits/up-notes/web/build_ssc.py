@@ -137,21 +137,45 @@ def update_root(root):
         a = s.index(f'id="{sec}"'); b = s.index('</details>', a)
         m = re.search(r'<li class="topic[^"]*"><span class="t-ico">[^<]*</span><span class="t-name">' + re.escape(html.escape(name, quote=False)) + r'</span>.*?</li>', s[a:b], re.S)
         return m[0] if m else soon(name)
-    phys = keep_existing('gk', 'Physics: Units, Instruments & Laws')
-    gk = [live(i, n, sl) for _, sl, n, i in GKL]
-    k = next(j for j, (_, sl, _, _) in enumerate(GKL) if sl == 'general-science') + 1
-    gk = gk[:k] + [phys] + gk[k:] + [soon('Current Affairs')]
-    put('gk', gk, 'General Awareness notes: History, Polity (the full Constitution in 12 chapters), Geography, Economy, Science, Art and Culture and Static GK. '
+    # TSSC-PDFNOTES-V1 (21 Dec 2026): Polity is one page like every other subject; Physics, Chemistry, Biology and the
+    # complete Computer Awareness notes come from Ashish's PDFs (English); Financial Accounting gets its own section;
+    # every subject starts closed.
+    en_only = lambda icon, name, slug: (f'<li class="topic live"><span class="t-ico">{icon}</span><span class="t-name">{html.escape(name, quote=False)}</span>'
+                                        f'<span class="t-btns"><a class="t-btn en" href="/{slug}-notes.html">English</a></span></li>')
+    gk = [live(i, n, sl) for _, sl, n, i in GKL if not sl.startswith('polity-')]
+    k = next(j for j, (_, sl, _, _) in enumerate([x for x in GKL if not x[1].startswith('polity-')]) if sl == 'modern-history') + 1
+    gk.insert(k, live('📜', 'Indian Polity and Constitution', 'indian-polity-constitution'))
+    k = next(j for j, r in enumerate(gk) if '/general-science-notes.html' in r) + 1
+    gk[k:k] = [en_only('⚛️', 'Physics', 'physics'), en_only('🧪', 'Chemistry', 'chemistry'), en_only('🧬', 'Biology', 'biology')]
+    gk += [soon('Current Affairs')]
+    put('gk', gk, 'General Awareness notes: History, Polity, Geography, Economy, Physics, Chemistry, Biology, Art and Culture and Static GK. '
                   '<a href="/ssc-cgl-gk-chapter-wise-test.html">GK chapter tests &rarr;</a>')
-    comp = [keep_existing('computer', 'Computer Fundamentals')] + [live(i, n, sl) for _, sl, n, i in COMP]
-    comp.insert(1, keep_existing('computer', 'Networking & Internet'))   # goes live with the daily notes on 27 Dec
+    ca = ('<li class="topic live"><span class="t-ico">🖥️</span><span class="t-name">Computer Awareness: Complete Notes (23 chapters)</span>'
+          '<span class="t-btns"><a class="t-btn en" href="/computer-awareness-complete-notes.html">English</a><a class="t-btn hi" href="/computer-awareness-notes-hi.html">हिंदी</a></span></li>')
+    comp = [keep_existing('computer', 'Computer Fundamentals'), keep_existing('computer', 'Networking & Internet'), ca]   # Networking goes live with the daily notes on 27 Dec
+    comp += [live(i, n, sl) for _, sl, n, i in COMP if sl != 'computer-awareness']
     put('computer', comp, 'New chapters go live every day with the daily Tricky Notes — <a href="https://t.me/trickyssc" target="_blank" rel="noopener">follow on Telegram</a>.')
+    if 'id="finance"' not in s:
+        a = s.index('</details>', s.index('id="computer"')) + len('</details>')
+        s = s[:a] + ('\n  <details class="subj" id="finance">\n    <summary>\n      <span class="s-ico">&#128202;</span>\n      <span class="s-name">Financial Accounting</span>\n'
+                     '      <span class="s-count">1 chapters</span>\n      <span class="s-arrow">&#9662;</span>\n    </summary>\n    <ul class="topics">\n    </ul>\n'
+                     '    <div class="s-foot"></div>\n  </details>') + s[a:]
+    put('finance', [en_only('📒', 'Financial Accounting: Complete Notes (17 chapters)', 'financial-accounting')],
+        'For SSC CGL Tier 2 Paper III (AAO): accounting principles, standards, ratios, partnership and company accounts. <a href="/ssc-cgl-finance-economics-chapter-wise-test.html">Finance chapter tests &rarr;</a>')
+    s = s.replace('<span class="s-count">1 chapters</span>', '<span class="s-count">1 chapter</span>')
+    s = re.sub(r'<details class="subj" id="(\w+)" open>', r'<details class="subj" id="\1">', s)
+    s = re.sub(r'<tr><td>General Awareness</td><td>\d+</td><td>25</td><td>[^<]*</td></tr>',
+               f'<tr><td>General Awareness</td><td>{len(gk)}</td><td>25</td><td>{len(gk) - 1} chapters live</td></tr>', s)
     s = s.replace('<tr><td>General Awareness</td><td>11</td><td>25</td><td>Coming soon</td></tr>',
                   f'<tr><td>General Awareness</td><td>{len(gk)}</td><td>25</td><td>{len(gk) - 2} chapters live</td></tr>')
     s = s.replace('New chapters are published regularly, subject by subject. Quantitative Aptitude and Reasoning\n        are complete; English and General Awareness follow.',
                   'New chapters are published regularly, subject by subject. Quantitative Aptitude and Reasoning\n        are complete, General Awareness is nearly complete, and English follows.')
     open(p, 'w', encoding='utf8').write(s)
     sp = f'{root}/sitemap.xml'; m = open(sp, encoding='utf8').read()
+    for nm in ('computer-awareness-complete-notes.html', 'physics-notes.html', 'chemistry-notes.html', 'biology-notes.html', 'financial-accounting-notes.html'):
+        if f'<loc>{S}{nm}</loc>' in m: continue
+        i = m.rindex('</urlset>')
+        m = m[:i] + f'  <url>\n    <loc>{S}{nm}</loc>\n    <lastmod>2026-12-21</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n' + m[i:]
     for _, sl, _, _ in GKL + COMP:
         for nm in (f'{sl}-notes.html', f'{sl}-notes-hi.html'):
             if f'<loc>{S}{nm}</loc>' in m: continue
