@@ -4,8 +4,9 @@
 
 | Mock | Level (E/M/H) | Built | Dedup | CSVs + checks | Current affairs months | Uploaded |
 |---|---|---|---|---|---|---|
+| 1 (`m001`) | A1 78/21/1 | 2026-12-21 | done: 11 replaced (9 repeats, 2 same fact), 18 looked at and kept | 4 CSVs + figures docx (1 question figure, 11 solution figures), checks clean | Aug–Nov 2026 (other GA up to Dec 2026) | not yet – first upload with dry run |
 
-**Next: Mock 1** (`m001`) – level A1, 78/21/1.
+**Next: Mock 2** (`m002`) – level A1. Data interpretation as a table written in lines (Mock 1 had a drawn pie chart). Shift read for Mock 1: set02.
 
 ## Sectional sets (one set = Test NN of Maths, Reasoning, General Science, General Awareness)
 
