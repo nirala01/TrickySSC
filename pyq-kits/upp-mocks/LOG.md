@@ -15,8 +15,9 @@
 |---|---|---|---|---|---|---|
 | 1 | GK 1, Hindi 51, Numerical 101, Reasoning 151 | 105/41/4 | 2026-12-19 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 | 2 | GK 2, Hindi 52, Numerical 102, Reasoning 152 | 105/41/4 | 2026-12-22 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
+| 3 | GK 3, Hindi 53, Numerical 103, Reasoning 153 | 105/41/4 | 2026-12-22 | 0 repeats, 15 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 3** (`s03`, ids 3 / 53 / 103 / 153), level 105/41/4.
+**Next set: Sectional Set 4** (`s04`, ids 4 / 54 / 104 / 154), level 105/41/4.
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -98,3 +99,10 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - `dedup.py`: two "turns" questions with the same angles in the same order are now a REPEAT (angles were ignored before, so such a pair was missed). Mocks 1–3 and Sectional Sets 1–2 re-checked with it: 0 repeats. One new LOOK, Mock 2 Q143 against Sectional Set 2: same question type, another time and answer, so it is not a repeat (reason still to be written in `m02` when that file is next opened).
 - Two chats may build at the same time: read the store's version again just before saving, and if it changed, take the new `mocks.jsonl`, run `check` and `add` again, then save.
 - Sources and the new index are in the private store (`m04.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Sectional Set 3
+- GK 38, Hindi 37, Numerical 34, Reasoning 41; 22 question figure images (7 questions), 20 solution figures; answers A36 B39 C37 D38.
+- Dedup: ideas checked before writing; 9 questions replaced or changed after the first check, and 20 more because Mock 4 was added to the store while this set was being built (repeats, and near matches read by eye). Final check 0 repeats against 40,490 questions, 15 looked at and kept.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); 7 current affairs facts (June–December 2026) checked by web search.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 42 images, 0 errors.
+- Sources and the new index (1,050 mock questions) are in the private store (`s03.json`, `mocks.jsonl`).
