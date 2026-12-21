@@ -204,7 +204,8 @@ CHAPTER = {
   "sub": {"en": "Making of the Constitution, borrowed features, key Parts and Articles, 12 Schedules, writs and Preamble",
           "hi": "संविधान निर्माण, उधार ली गई विशेषताएँ, मुख्य भाग और अनुच्छेद, 12 अनुसूचियाँ, रिट और प्रस्तावना"},
   "en": EN, "hi": HI,
-  "test": "ssc-cgl-polity-questions.html", "notes": "indian-polity-constitution-notes.html", "hub": {"section": "gk", "name": "Indian Polity", "icon": "🏛️"},
+  "test": "ssc-cgl-polity-questions.html", "notes": "indian-polity-constitution-notes.html", "hub": None,  # TSSC-SSCGK-V1: on the study-notes page Polity is now the full Constitution in 12 chapters (pyq-kits/up-notes/web/build_ssc.py)
+ 
   "caption": {"en": ["Adopted 26 Nov 1949 · In force 26 Jan 1950",
                      "Ireland → DPSP · USSR → Fundamental Duties",
                      "Art. 32 = 'heart and soul' (Ambedkar)",
