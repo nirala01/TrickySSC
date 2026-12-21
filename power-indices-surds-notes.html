@@ -48,7 +48,7 @@ th{background:#eef2f8;color:var(--navy);font-weight:600}
 details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
 summary{cursor:pointer;font-weight:600;color:var(--navy)}
 footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;font-size:14px;color:var(--soft)}
-@media(max-width:640px){nav.toc ol{columns:1}body{font-size:16px}}
+@media(max-width:640px){nav.toc ol{columns:1}body{font-size:16px}.box .f,li .f,p .f{white-space:normal}}
 </style>
 </head>
 <body>
@@ -203,25 +203,25 @@ A <b>surd</b> is a root of a rational number that cannot itself be written as a 
 </ul>
 
 <h3>The four conversions</h3>
-<table>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table>
 <tr><th>Job</th><th>Rule</th><th>Example</th></tr>
 <tr><td>Pure → mixed</td><td class="f"><sup>n</sup>√(m<sup>n</sup>·a) = m·<sup>n</sup>√a</td><td class="f"><sup>3</sup>√108 = 3<sup>3</sup>√4</td></tr>
 <tr><td>Mixed → pure</td><td class="f">k·<sup>n</sup>√a = <sup>n</sup>√(k<sup>n</sup>a)</td><td class="f">2·<sup>3</sup>√5 = <sup>3</sup>√40</td></tr>
 <tr><td>Raise the order</td><td class="f"><sup>n</sup>√a = <sup>nk</sup>√(a<sup>k</sup>)</td><td class="f"><sup>3</sup>√5 = <sup>6</sup>√25</td></tr>
 <tr><td>Lower the order</td><td class="f"><sup>nk</sup>√(a<sup>k</sup>) = <sup>n</sup>√a</td><td class="f"><sup>6</sup>√125 = √5</td></tr>
-</table>
+</table></div>
 
 <div class="box hook"><b>The commonest slip</b>
 When taking a number inside a root, raise it to the <i>order of that root</i>. Inside a cube root the 2 becomes 8, not 4.</div>
 
 <h2 class="sec" id="rational">8. Rationalising the denominator</h2>
 
-<table>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table>
 <tr><th>Denominator</th><th>Multiply top and bottom by</th><th>Result</th></tr>
 <tr><td class="f">√b</td><td class="f">√b</td><td class="f">a√b / b</td></tr>
 <tr><td class="f">p + q</td><td class="f">p − q</td><td class="f">p<sup>2</sup> − q<sup>2</sup></td></tr>
 <tr><td class="f">p + q + r</td><td class="f">(p + q) − r, then the conjugate again</td><td>rational after two stages</td></tr>
-</table>
+</table></div>
 
 <h3>Standard results to keep ready</h3>
 <ul>
@@ -262,12 +262,12 @@ If the gap under the roots is 3 and the numerator is also 3, each term is still 
 <p><span class="f">√(45 − √(67 + √196))</span> = <span class="f">√(45 − √81) = √36 = 6</span>. Always start at the innermost root and check the <i>order</i> written on each root sign — a small 3 or 4 changes everything.</p>
 
 <h3>Infinite nests — set up an equation</h3>
-<table>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table>
 <tr><th>Form</th><th>Equation</th><th>Value</th></tr>
 <tr><td class="f">√(a + √(a + …))</td><td class="f">x<sup>2</sup> = a + x</td><td class="f">(1 + √(1+4a))/2; if a = n(n+1), value = n+1</td></tr>
 <tr><td class="f">√(a − √(a − …))</td><td class="f">x<sup>2</sup> = a − x</td><td class="f">if a = n(n+1), value = n</td></tr>
 <tr><td class="f">√(a√(a√a …))</td><td class="f">x<sup>2</sup> = ax</td><td class="f">a</td></tr>
-</table>
+</table></div>
 
 <div class="box ex"><b>Example</b>
 <span class="f">√(30 + √(30 + …))</span>: since <span class="f">30 = 5 × 6</span>, the answer is 6. The minus version of the same nest would be 5.</div>
@@ -328,7 +328,7 @@ If the nest is given as equal to <span class="f">u</span>, then <span class="f">
 
 <h2 class="sec" id="revision">14. Quick revision sheet</h2>
 
-<table>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table>
 <tr><th>Situation</th><th>Do this</th></tr>
 <tr><td>Different bases</td><td>Write all as powers of one prime</td></tr>
 <tr><td>Decimal indices</td><td>Multiply by the base's index; the total will be clean</td></tr>
@@ -342,7 +342,7 @@ If the nest is given as equal to <span class="f">u</span>, then <span class="f">
 <tr><td>Compare different orders</td><td>Convert to the LCM order</td></tr>
 <tr><td>Compare big powers</td><td>Divide indices by their common factor</td></tr>
 <tr><td>Approximation</td><td>Simplify fully, substitute once at the end</td></tr>
-</table>
+</table></div>
 
 <h2 class="sec" id="faq">15. Frequently asked questions</h2>
 

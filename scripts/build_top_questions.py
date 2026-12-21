@@ -377,7 +377,7 @@ def all_subjects(index): return sorted(index, key=lambda s: B.SUBJECTS[s][4])
 EXTRA_CSS = """
 .tq-hl{display:inline-flex;align-items:center;gap:.4rem;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:.78rem;letter-spacing:1px;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#F59E0B,#EA580C);border-radius:100px;padding:.25rem .8rem;margin-bottom:.6rem;animation:tqPulse 1.6s ease-in-out infinite;}
 @keyframes tqPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.45)}50%{box-shadow:0 0 0 8px rgba(245,158,11,0)}}
-.tq-ex{padding-left:1.1rem;line-height:1.7;color:#4A5568;}.tq-ex a{font-weight:600;white-space:nowrap;}
+.tq-ex{padding-left:1.1rem;line-height:1.7;color:#4A5568;}.tq-ex a{font-weight:600;}
 .tq-steps{padding-left:1.2rem;line-height:1.7;color:#4A5568;}.tq-steps li{margin-bottom:.4rem;}
 #chapters .link-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.6rem;}
 @media(max-width:640px){#chapters .link-row{grid-template-columns:1fr 1fr;gap:.45rem;}#chapters .link-row a{padding:.55rem .65rem;font-size:.86rem;}}

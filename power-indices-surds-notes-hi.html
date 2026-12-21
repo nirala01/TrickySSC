@@ -48,7 +48,7 @@ th{background:#eef2f8;color:var(--navy);font-weight:600}
 details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
 summary{cursor:pointer;font-weight:600;color:var(--navy)}
 footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;font-size:14.5px;color:var(--soft)}
-@media(max-width:640px){nav.toc ol{columns:1}}
+@media(max-width:640px){nav.toc ol{columns:1}.box .f,li .f,p .f{white-space:normal}}
 </style>
 </head>
 <body>
@@ -203,25 +203,25 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;font-si
 </ul>
 
 <h3>चार रूपांतरण</h3>
-<table>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table>
 <tr><th>काम</th><th>नियम</th><th>उदाहरण</th></tr>
 <tr><td>शुद्ध → मिश्रित</td><td class="f"><sup>n</sup>√(m<sup>n</sup>·a) = m·<sup>n</sup>√a</td><td class="f"><sup>3</sup>√108 = 3<sup>3</sup>√4</td></tr>
 <tr><td>मिश्रित → शुद्ध</td><td class="f">k·<sup>n</sup>√a = <sup>n</sup>√(k<sup>n</sup>a)</td><td class="f">2·<sup>3</sup>√5 = <sup>3</sup>√40</td></tr>
 <tr><td>क्रम बढ़ाना</td><td class="f"><sup>n</sup>√a = <sup>nk</sup>√(a<sup>k</sup>)</td><td class="f"><sup>3</sup>√5 = <sup>6</sup>√25</td></tr>
 <tr><td>क्रम घटाना</td><td class="f"><sup>nk</sup>√(a<sup>k</sup>) = <sup>n</sup>√a</td><td class="f"><sup>6</sup>√125 = √5</td></tr>
-</table>
+</table></div>
 
 <div class="box hook"><b>सबसे आम चूक</b>
 किसी संख्या को मूल के अंदर ले जाते समय उसे <i>उसी मूल के क्रम</i> तक उठाइए। घनमूल के अंदर 2 जाकर 8 बनता है, 4 नहीं।</div>
 
 <h2 class="sec" id="rational">8. हर का परिमेयीकरण</h2>
 
-<table>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table>
 <tr><th>हर</th><th>ऊपर-नीचे किससे गुणा करें</th><th>परिणाम</th></tr>
 <tr><td class="f">√b</td><td class="f">√b</td><td class="f">a√b / b</td></tr>
 <tr><td class="f">p + q</td><td class="f">p − q</td><td class="f">p<sup>2</sup> − q<sup>2</sup></td></tr>
 <tr><td class="f">p + q + r</td><td class="f">(p + q) − r, फिर दोबारा संयुग्मी</td><td>दो चरणों के बाद परिमेय</td></tr>
-</table>
+</table></div>
 
 <h3>तैयार रखने योग्य मानक परिणाम</h3>
 <ul>
@@ -262,12 +262,12 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;font-si
 <p><span class="f">√(45 − √(67 + √196))</span> = <span class="f">√(45 − √81) = √36 = 6</span>। हमेशा सबसे भीतरी मूल से शुरू कीजिए और हर मूल चिह्न पर लिखा <i>क्रम</i> जाँचिए — छोटा 3 या 4 सब बदल देता है।</p>
 
 <h3>अनंत नेस्ट — समीकरण बनाइए</h3>
-<table>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table>
 <tr><th>रूप</th><th>समीकरण</th><th>मान</th></tr>
 <tr><td class="f">√(a + √(a + …))</td><td class="f">x<sup>2</sup> = a + x</td><td class="f">(1 + √(1+4a))/2; यदि a = n(n+1) तो n+1</td></tr>
 <tr><td class="f">√(a − √(a − …))</td><td class="f">x<sup>2</sup> = a − x</td><td class="f">यदि a = n(n+1) तो n</td></tr>
 <tr><td class="f">√(a√(a√a …))</td><td class="f">x<sup>2</sup> = ax</td><td class="f">a</td></tr>
-</table>
+</table></div>
 
 <div class="box ex"><b>उदाहरण</b>
 <span class="f">√(30 + √(30 + …))</span>: चूँकि <span class="f">30 = 5 × 6</span>, उत्तर 6 है। उसी नेस्ट का ऋण रूप 5 देता।</div>
@@ -328,7 +328,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;font-si
 
 <h2 class="sec" id="revision">14. त्वरित पुनरावृत्ति शीट</h2>
 
-<table>
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table>
 <tr><th>स्थिति</th><th>क्या करें</th></tr>
 <tr><td>अलग-अलग आधार</td><td>सबको एक अभाज्य की घात लिखें</td></tr>
 <tr><td>दशमलव घातांक</td><td>आधार के घातांक से गुणा करें; कुल साफ निकलेगा</td></tr>
@@ -342,7 +342,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;font-si
 <tr><td>अलग क्रम की तुलना</td><td>LCM क्रम पर लाएँ</td></tr>
 <tr><td>बड़ी घातों की तुलना</td><td>घातांकों को उभयनिष्ठ गुणनखंड से भाग दें</td></tr>
 <tr><td>सन्निकटन</td><td>पूरा सरल करें, अंत में एक बार मान रखें</td></tr>
-</table>
+</table></div>
 
 <h2 class="sec" id="faq">15. अक्सर पूछे जाने वाले प्रश्न</h2>
 
