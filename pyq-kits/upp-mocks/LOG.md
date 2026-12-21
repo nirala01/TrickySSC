@@ -5,8 +5,9 @@
 | 1 | T1 | 105/41/4 | 2026-12-18 | 0 repeats, 14 looked at and kept, added to the index | passed | not yet |
 | 2 | T2 | 105/41/4 | 2026-12-19, Q66 and Q71 replaced 2026-12-21 | 0 repeats, 12 looked at and kept, index updated | passed | not yet |
 | 3 | T3 | 105/41/4 | 2026-12-19 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
+| 4 | T4 | 105/41/4 | 2026-12-22 | 0 repeats, 17 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 4** – template T4 (Mixed → Hindi → GK → Numerical core), level 105/41/4.
+**Next: Mock 5** – template T5 (Hindi → Mixed part → GK → Numerical core → Mixed rest), level 105/41/4.
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -89,3 +90,11 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); 6 current affairs facts (April–December 2026) and the 2026 award questions checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 42 images, 0 errors.
 - Sources and the new index are in the private store (`s02.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Mock 4
+- GK 38, Hindi 37, maths 33, reasoning 42; 21 question figure images (7 questions), 22 solution figures; answers A37 B38 C37 D38.
+- Dedup: about 45 questions replaced or given new words and numbers (repeats, and near matches read by eye); 14 of them because Sectional Set 2 was added to the store while this mock was being built. Final check 0 repeats against 40,340 questions, 17 looked at and kept.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); 7 current affairs facts (October–December 2026) checked by web search.
+- `dedup.py`: two "turns" questions with the same angles in the same order are now a REPEAT (angles were ignored before, so such a pair was missed). Mocks 1–3 and Sectional Sets 1–2 re-checked with it: 0 repeats. One new LOOK, Mock 2 Q143 against Sectional Set 2: same question type, another time and answer, so it is not a repeat (reason still to be written in `m02` when that file is next opened).
+- Two chats may build at the same time: read the store's version again just before saving, and if it changed, take the new `mocks.jsonl`, run `check` and `add` again, then save.
+- Sources and the new index are in the private store (`m04.json`, `mocks.jsonl`).

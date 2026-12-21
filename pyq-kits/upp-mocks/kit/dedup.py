@@ -146,6 +146,9 @@ def verdict(r, b, sim):
     ch = r['ch']; nr, nb = nums(r['t']), nums(b['t'])
     L, Lb = lists(r['t']), lists(b['t'])
     if len(L) > 9 and L == Lb: return 'REPEAT', 'same series / list'
+    if ch == 'reason.direction-distance':      # the angles are dropped just below, so the turns themselves are compared here
+        tr, tb = [re.findall(r'(\d+)° (clockwise|anticlockwise)', x['t']) for x in (r, b)]
+        if len(tr) >= 2 and tr == tb: return 'REPEAT', 'same turns in the same order'
     if ch == 'reason.direction-distance': nr, nb = [[x for x in v if x not in ('45', '90', '135', '180', '360')] for v in (nr, nb)]      # turn angles are in every such question
     if ch == 'reason.word-formation': nr, nb = [], []                                        # 1. 2. 3. only number the words
     c = caps(r['t']) & caps(b['t'])
