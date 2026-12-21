@@ -228,3 +228,261 @@ def svg_tree(nodes, edges, w=520, h=170):
             s.append(f'<rect x="{x-15}" y="{y-15}" width="30" height="30" rx="15" fill="#fff" stroke="#999" stroke-dasharray="3 2"/>')
         s.append(f'<text x="{x}" y="{y+5}" font-size="13" font-weight="700" text-anchor="middle" fill="{NAVY}">{lb}</text>')
     return _svg(w, h, "".join(s))
+
+
+# ---------- reasoning helpers (series, Venn, clock, calendar, mirror, dice, figures) ----------
+def _t(x, y, t, size=12, col=None, bold=False, anchor="middle"):
+    return (f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="{anchor}" fill="{col or NAVY}"'
+            + (' font-weight="700"' if bold else '') + f'>{t}</text>')
+
+DASH = ' stroke-dasharray="4 3"'
+
+def svg_chain(terms, diffs=None, diffs2=None, label="", w=520, box_w=44):
+    """Series terms in boxes with first (and second) differences shown under the gaps."""
+    n = len(terms); gap = min(66, (w - 40) / max(n - 1, 1)); x0 = (w - gap * (n - 1)) / 2; s = []
+    top = 20 if label else 4
+    if label:
+        s.append(_t(w / 2, 13, label, 11, GREY))
+    for i, t in enumerate(terms):
+        x = x0 + i * gap; q = str(t) == "?"
+        s.append(f'<rect x="{x-box_w/2}" y="{top}" width="{box_w}" height="28" rx="5" fill="{"#fff" if q else "#fff3ea"}" stroke="{ORANGE}" stroke-width="{2 if q else 1}"{DASH if q else ""}/>')
+        s.append(_t(x, top + 19, t, 13, NAVY, True))
+    rows = [r for r in (diffs, diffs2) if r]
+    for k, row in enumerate(rows):
+        y = top + 50 + k * 30
+        for i, d in enumerate(row):
+            xa = x0 + (i + 0.5 * (k + 1)) * gap if k else x0 + (i + 0.5) * gap
+            if k:  # second differences sit under the gaps of the first row
+                xa = x0 + (i + 1) * gap
+            s.append(f'<path d="M{xa-gap*0.38:.1f},{y-14} Q{xa:.1f},{y} {xa+gap*0.38:.1f},{y-14}" fill="none" stroke="{GREY if k else ORANGE}" stroke-width="1.2"/>')
+            s.append(_t(xa, y + 12, d, 11, GREY if k else ORANGE, True))
+    h = top + 34 + 30 * len(rows) + (6 if rows else 0)
+    return _svg(w, h, "".join(s))
+
+def svg_circles(circles, texts=(), w=520, h=180):
+    """Generic Venn / relation drawing. circles: (cx, cy, r, label, colour, label_x, label_y); texts: (x, y, t[, size, colour, bold])."""
+    s = []
+    for c in circles:
+        cx, cy, r, lb, col = c[:5]
+        s.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{col}" fill-opacity="0.16" stroke="{col}" stroke-width="1.8"/>')
+        if lb:
+            lx, ly = (c[5], c[6]) if len(c) > 5 else (cx, cy - r - 6)
+            s.append(_t(lx, ly, lb, 11.5, col, True))
+    for t in texts:
+        x, y, tx = t[:3]; size = t[3] if len(t) > 3 else 12; col = t[4] if len(t) > 4 else NAVY; b = t[5] if len(t) > 5 else True
+        s.append(_t(x, y, tx, size, col, b))
+    return _svg(w, h, "".join(s))
+
+BLUE = "#1f5fa9"; GREEN = "#2e7d4f"; RED = "#b3261e"; PURPLE = "#6a3fa0"
+
+def svg_venn3(labels, regions, w=520, title=""):
+    """Three-set Venn. regions: dict with keys a,b,c,ab,ac,bc,abc (text) — any missing key is left blank."""
+    cA, cB, cC = (215, 92), (305, 92), (260, 168); r = 68
+    texts = [(170, 80, regions.get("a", "")), (350, 80, regions.get("b", "")), (260, 214, regions.get("c", "")),
+             (260, 70, regions.get("ab", "")), (208, 150, regions.get("ac", "")), (312, 150, regions.get("bc", "")),
+             (260, 122, regions.get("abc", ""))]
+    circ = [(cA[0], cA[1], r, labels[0], ORANGE, 120, 40), (cB[0], cB[1], r, labels[1], BLUE, 400, 40),
+            (cC[0], cC[1], r, labels[2], GREEN, 380, 236)]
+    tt = [(x, y + 4, t, 12.5) for x, y, t in texts if t != ""]
+    if title:
+        tt.append((w / 2, 14, title, 11, GREY, False))
+    return svg_circles(circ, tt, w, 250)
+
+def svg_clock(h, m, caption="", w=520, r=62, extra="", cap_gap=20):
+    """Analogue clock showing h:m (12-hour)."""
+    cx, cy = w / 2, r + 10; s = [f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#fff" stroke="{NAVY}" stroke-width="2.5"/>']
+    for k in range(60):
+        a = math.radians(90 - 6 * k); big = k % 5 == 0
+        r1 = r - (9 if big else 4)
+        s.append(f'<line x1="{cx+r1*math.cos(a):.1f}" y1="{cy-r1*math.sin(a):.1f}" x2="{cx+(r-1)*math.cos(a):.1f}" y2="{cy-(r-1)*math.sin(a):.1f}" stroke="{NAVY if big else "#9aa7b8"}" stroke-width="{1.8 if big else .8}"/>')
+        if big:
+            num = 12 if k == 0 else k // 5
+            s.append(_t(f"{cx+(r-19)*math.cos(a):.1f}", f"{cy-(r-19)*math.sin(a)+4:.1f}", num, 10, NAVY, True))
+    ah = math.radians(90 - (30 * (h % 12) + 0.5 * m)); am = math.radians(90 - 6 * m)
+    s.append(f'<line x1="{cx}" y1="{cy}" x2="{cx+r*0.48*math.cos(ah):.1f}" y2="{cy-r*0.48*math.sin(ah):.1f}" stroke="{NAVY}" stroke-width="4" stroke-linecap="round"/>')
+    s.append(f'<line x1="{cx}" y1="{cy}" x2="{cx+r*0.78*math.cos(am):.1f}" y2="{cy-r*0.78*math.sin(am):.1f}" stroke="{ORANGE}" stroke-width="2.5" stroke-linecap="round"/>')
+    s.append(f'<circle cx="{cx}" cy="{cy}" r="3.5" fill="{ORANGE}"/>')
+    s.append(extra)
+    if caption:
+        s.append(_t(cx, cy + r + cap_gap, caption, 11, GREY))
+    return _svg(w, 2 * r + (cap_gap + 16 if caption else 18), "".join(s))
+
+def svg_calendar(title, first_col, days, w=520, mark=(), day_names=("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")):
+    """Month grid. first_col: 0 = Sunday column for date 1; mark: dates to highlight."""
+    cw, ch = 44, 22; x0 = (w - 7 * cw) / 2; s = [_t(w / 2, 14, title, 12, NAVY, True)]
+    for i, d in enumerate(day_names):
+        s.append(f'<rect x="{x0+i*cw}" y="22" width="{cw}" height="{ch}" fill="{NAVY}"/>')
+        s.append(_t(x0 + i * cw + cw / 2, 37, d, 10, "#fff", True))
+    rowsn = (first_col + days + 6) // 7
+    for k in range(rowsn * 7):
+        r, c = divmod(k, 7); dt = k - first_col + 1
+        x, y = x0 + c * cw, 22 + ch * (r + 1)
+        hi_ = dt in mark
+        s.append(f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" fill="{"#fff3ea" if hi_ else "#fff"}" stroke="#d9dfe8"/>')
+        if 1 <= dt <= days:
+            s.append(_t(x + cw / 2, y + 15, dt, 10.5, ORANGE if hi_ else NAVY, hi_))
+    return _svg(w, 22 + ch * (rowsn + 1) + 4, "".join(s))
+
+def svg_mirror(word, mode="mirror", label_o="", label_m="", w=520, size=26):
+    """Shows a word and its mirror (vertical line on the right) or water (line below) image."""
+    s = []; mono = "Noto Sans Mono, DejaVu Sans Mono, monospace"
+    if mode == "mirror":
+        cx = w / 2
+        s.append(f'<text x="{cx-14}" y="52" font-size="{size}" font-family="{mono}" font-weight="700" text-anchor="end" fill="{NAVY}">{word}</text>')
+        s.append(f'<line x1="{cx}" y1="14" x2="{cx}" y2="70" stroke="{BLUE}" stroke-width="3"/>')
+        s.append(f'<g transform="translate({2*cx},0) scale(-1,1)"><text x="{cx-14}" y="52" font-size="{size}" font-family="{mono}" font-weight="700" text-anchor="end" fill="{ORANGE}">{word}</text></g>')
+        s.append(_t(cx / 2 + 20, 88, label_o, 10.5, GREY)); s.append(_t(cx * 1.5 - 20, 88, label_m, 10.5, GREY))
+        return _svg(w, 96, "".join(s))
+    s.append(f'<text x="{w/2}" y="40" font-size="{size}" font-family="{mono}" font-weight="700" text-anchor="middle" fill="{NAVY}">{word}</text>')
+    s.append(f'<line x1="{w/2-150}" y1="50" x2="{w/2+150}" y2="50" stroke="{BLUE}" stroke-width="3"/>')
+    s.append(f'<g transform="translate(0,100) scale(1,-1)"><text x="{w/2}" y="40" font-size="{size}" font-family="{mono}" font-weight="700" text-anchor="middle" fill="{ORANGE}">{word}</text></g>')
+    s.append(_t(w / 2 + 165, 34, label_o, 10.5, GREY, anchor="start")); s.append(_t(w / 2 + 165, 72, label_m, 10.5, GREY, anchor="start"))
+    return _svg(w, 98, "".join(s))
+
+def _face(x, y, sz, t, fill="#fff3ea", col=ORANGE):
+    return (f'<rect x="{x}" y="{y}" width="{sz}" height="{sz}" fill="{fill}" stroke="{col}" stroke-width="1.5"/>'
+            + _t(x + sz / 2, y + sz / 2 + 5, t, 13, NAVY, True))
+
+def svg_net(cells, w=520, sz=34, caption=""):
+    """Cube net. cells: list of (col, row, text). Opposite faces are not marked here; mention them in text."""
+    cols = max(c for c, r, t in cells) + 1; rows = max(r for c, r, t in cells) + 1
+    x0 = (w - cols * sz) / 2; s = [_face(x0 + c * sz, 6 + r * sz, sz, t) for c, r, t in cells]
+    if caption:
+        s.append(_t(w / 2, 6 + rows * sz + 16, caption, 11, GREY))
+    return _svg(w, 6 + rows * sz + (24 if caption else 8), "".join(s))
+
+def _iso(x, y, a, top, front, right):
+    """Isometric cube at (x, y) = top-left of front face, side a."""
+    d = a * 0.5
+    s = [f'<polygon points="{x},{y} {x+a},{y} {x+a+d},{y-d} {x+d},{y-d}" fill="#eaf2fb" stroke="{NAVY}" stroke-width="1.5"/>',
+         f'<rect x="{x}" y="{y}" width="{a}" height="{a}" fill="#fff3ea" stroke="{NAVY}" stroke-width="1.5"/>',
+         f'<polygon points="{x+a},{y} {x+a+d},{y-d} {x+a+d},{y+a-d} {x+a},{y+a}" fill="#f4f7fb" stroke="{NAVY}" stroke-width="1.5"/>',
+         _t(x + a / 2 + d / 2, y - d / 2 + 5, top, 13, NAVY, True), _t(x + a / 2, y + a / 2 + 5, front, 14, NAVY, True),
+         _t(x + a + d / 2, y + a / 2 - d / 2 + 5, right, 13, NAVY, True)]
+    return "".join(s)
+
+def svg_dice(views, w=520, a=44, captions=None):
+    """Several dice positions side by side. views: list of (top, front, right)."""
+    n = len(views); gap = a * 2.3; x0 = (w - gap * (n - 1)) / 2 - a * 0.75; s = []
+    for i, (tp, fr, rt) in enumerate(views):
+        x = x0 + i * gap; s.append(_iso(x, 10 + a * 0.5, a, tp, fr, rt))
+        if captions:
+            s.append(_t(x + a * 0.75, a * 1.5 + 30, captions[i], 10.5, GREY))
+    return _svg(w, a * 1.5 + (38 if captions else 20), "".join(s))
+
+def svg_frames(frames, labels=None, w=520, sz=64, title=""):
+    """Figure series / completion: each frame is inner SVG drawn in a 0..100 box (scaled to sz)."""
+    n = len(frames); gap = sz + 14; x0 = (w - gap * n + 14) / 2; top = 20 if title else 4; s = []
+    if title:
+        s.append(_t(w / 2, 13, title, 11, GREY))
+    for i, f in enumerate(frames):
+        x = x0 + i * gap
+        s.append(f'<rect x="{x}" y="{top}" width="{sz}" height="{sz}" fill="#fff" stroke="{NAVY}" stroke-width="1.3" rx="3"/>')
+        inner = f if f != "?" else f'<text x="50" y="66" font-size="44" text-anchor="middle" fill="{ORANGE}" font-weight="700">?</text>'
+        s.append(f'<g transform="translate({x},{top}) scale({sz/100})">{inner}</g>')
+        if labels:
+            s.append(_t(x + sz / 2, top + sz + 15, labels[i], 10.5, GREY, True))
+    return _svg(w, top + sz + (22 if labels else 6), "".join(s))
+
+def svg_shape(inner, w=520, h=160):
+    """Free drawing (counting figures etc.) — inner SVG in a w x h box."""
+    return _svg(w, h, inner)
+
+def svg_letter_map(src, dst, moves, label="", w=520, gap=44):
+    """Two rows of letters (or numbers) with the change written between them: src[i] -> dst[i] labelled moves[i]."""
+    n = max(len(src), len(dst)); x0 = (w - gap * (n - 1)) / 2; top = 20 if label else 4; s = []
+    if label:
+        s.append(_t(w / 2, 13, label, 11, GREY))
+    for i in range(n):
+        x = x0 + i * gap
+        if i < len(src):
+            s.append(f'<rect x="{x-16}" y="{top}" width="32" height="26" rx="4" fill="#eaf2fb" stroke="{NAVY}"/>' + _t(x, top + 18, src[i], 13, NAVY, True))
+        if i < len(dst):
+            s.append(f'<rect x="{x-16}" y="{top+58}" width="32" height="26" rx="4" fill="#fff3ea" stroke="{ORANGE}"/>' + _t(x, top + 76, dst[i], 13, NAVY, True))
+        if i < len(moves) and moves[i] != "":
+            s.append(f'<line x1="{x}" y1="{top+28}" x2="{x}" y2="{top+54}" stroke="{GREY}" stroke-width="1.2"/>')
+            s.append(f'<path d="M{x-4},{top+49} L{x},{top+56} L{x+4},{top+49}" fill="none" stroke="{GREY}" stroke-width="1.2"/>')
+            s.append(f'<rect x="{x-15}" y="{top+34}" width="30" height="14" rx="3" fill="#fff"/>' + _t(x, top + 45, moves[i], 10, ORANGE, True))
+    return _svg(w, top + 90, "".join(s))
+
+def svg_ranks(items, braces=(), w=520, gap=None, label=""):
+    """A row of boxes ('…' draws a gap) with brackets: braces = (i, j, text, 'up'|'down') covering items i..j."""
+    n = len(items); gap = gap or min(52, (w - 40) / max(n - 1, 1)); x0 = (w - gap * (n - 1)) / 2
+    up = any(b[3] == "up" for b in braces); top = (34 if up else 8) + (16 if label else 0); s = []
+    if label:
+        s.append(_t(w / 2, 12, label, 11, GREY))
+    for i, it in enumerate(items):
+        x = x0 + i * gap
+        if it == "…":
+            s.append(_t(x, top + 18, "…", 16, GREY, True))
+        else:
+            hl = it.startswith("*"); t = it.lstrip("*")
+            bw = max(34, 7.5 * len(t) + 12)
+            s.append(f'<rect x="{x-bw/2}" y="{top}" width="{bw}" height="26" rx="4" fill="{"#fff3ea" if hl else "#eaf2fb"}" stroke="{ORANGE if hl else NAVY}"/>')
+            s.append(_t(x, top + 18, t, 12, NAVY, True))
+    for i, j, t, side in braces:
+        xa, xb = x0 + i * gap - 15, x0 + j * gap + 15
+        if side == "up":
+            y = top - 6; s.append(f'<path d="M{xa},{y} L{xa},{y-7} L{xb},{y-7} L{xb},{y}" fill="none" stroke="{ORANGE}" stroke-width="1.5"/>')
+            s.append(_t((xa + xb) / 2, y - 12, t, 10.5, ORANGE, True))
+        else:
+            y = top + 32; s.append(f'<path d="M{xa},{y} L{xa},{y+7} L{xb},{y+7} L{xb},{y}" fill="none" stroke="{BLUE}" stroke-width="1.5"/>')
+            s.append(_t((xa + xb) / 2, y + 21, t, 10.5, BLUE, True))
+    down = any(b[3] == "down" for b in braces)
+    return _svg(w, top + 32 + (30 if down else 6), "".join(s))
+
+def svg_text_options(items, w=520, bw=112, size=20, title=""):
+    """Boxes with a text drawn plain or flipped. items: (label, text, mode) mode in plain|mirror|water|turn|rev."""
+    n = len(items); gap = bw + 10; x0 = (w - gap * n + 10) / 2; top = 20 if title else 4; s = []
+    mono = "Noto Sans Mono, DejaVu Sans Mono, monospace"
+    if title:
+        s.append(_t(w / 2, 13, title, 11, GREY))
+    for i, (lb, tx, mode) in enumerate(items):
+        x = x0 + i * gap; cx, cy = x + bw / 2, top + 22
+        s.append(f'<rect x="{x}" y="{top}" width="{bw}" height="44" rx="5" fill="#fff" stroke="{NAVY}"/>')
+        if mode == "rev":
+            tx = tx[::-1]
+        sx, sy = {"mirror": (-1, 1), "water": (1, -1), "turn": (-1, -1)}.get(mode, (1, 1))
+        s.append(f'<g transform="translate({cx},{cy}) scale({sx},{sy})"><text x="0" y="7" font-size="{size}" font-family="{mono}" '
+                 f'font-weight="700" text-anchor="middle" fill="{NAVY}">{tx}</text></g>')
+        s.append(_t(cx, top + 62, lb, 11, GREY, True))
+    return _svg(w, top + 68, "".join(s))
+
+def svg_grid_cube(n, caption="", w=520, a=120, mark=True):
+    """Isometric n x n x n cube with grid lines; corner cells shaded (3 faces painted)."""
+    d = a * 0.5; x = (w - a - d) / 2; y = d + 8; s = []; c = a / n; dc = d / n
+    s.append(f'<polygon points="{x},{y} {x+a},{y} {x+a+d},{y-d} {x+d},{y-d}" fill="#eaf2fb" stroke="{NAVY}" stroke-width="1.6"/>')
+    s.append(f'<rect x="{x}" y="{y}" width="{a}" height="{a}" fill="#fff" stroke="{NAVY}" stroke-width="1.6"/>')
+    s.append(f'<polygon points="{x+a},{y} {x+a+d},{y-d} {x+a+d},{y+a-d} {x+a},{y+a}" fill="#f4f7fb" stroke="{NAVY}" stroke-width="1.6"/>')
+    if mark:  # shade front-face cells by how many faces are painted (front face only view)
+        for i in range(n):
+            for j in range(n):
+                edge = (i in (0, n - 1)) + (j in (0, n - 1))
+                col = {2: "#F26B1D", 1: "#f7b48a", 0: "#fff3ea"}[edge]
+                s.append(f'<rect x="{x+i*c+1}" y="{y+j*c+1}" width="{c-2}" height="{c-2}" fill="{col}" opacity="0.85"/>')
+    for k in range(1, n):
+        s.append(f'<line x1="{x+k*c}" y1="{y}" x2="{x+k*c}" y2="{y+a}" stroke="{NAVY}" stroke-width=".8"/>')
+        s.append(f'<line x1="{x}" y1="{y+k*c}" x2="{x+a}" y2="{y+k*c}" stroke="{NAVY}" stroke-width=".8"/>')
+        s.append(f'<line x1="{x+k*c}" y1="{y}" x2="{x+k*c+d}" y2="{y-d}" stroke="{NAVY}" stroke-width=".8"/>')
+        s.append(f'<line x1="{x+k*dc}" y1="{y-k*dc}" x2="{x+a+k*dc}" y2="{y-k*dc}" stroke="{NAVY}" stroke-width=".8"/>')
+        s.append(f'<line x1="{x+a+k*dc}" y1="{y-k*dc}" x2="{x+a+k*dc}" y2="{y+a-k*dc}" stroke="{NAVY}" stroke-width=".8"/>')
+        s.append(f'<line x1="{x+a}" y1="{y+k*c}" x2="{x+a+d}" y2="{y+k*c-d}" stroke="{NAVY}" stroke-width=".8"/>')
+    if caption:
+        s.append(_t(w / 2, y + a + 18, caption, 11, GREY))
+    return _svg(w, y + a + (26 if caption else 6), "".join(s))
+
+def svg_letter_pairs(word, pairs, label="", w=520, gap=44):
+    """Word in boxes with alphabet positions under each letter and arcs above joining the letter pairs (i, j)."""
+    n = len(word); x0 = (w - gap * (n - 1)) / 2; s = []
+    hmax = max([j - i for i, j in pairs] or [1]); top = 18 + 12 * min(hmax, 5) + (16 if label else 0)
+    if label:
+        s.append(_t(w / 2, 12, label, 11, GREY))
+    for k, (i, j) in enumerate(pairs):
+        xa, xb = x0 + i * gap, x0 + j * gap; hh = 14 + 12 * min(j - i, 5)
+        col = (ORANGE, BLUE, GREEN, PURPLE)[k % 4]
+        s.append(f'<path d="M{xa},{top-2} C{xa},{top-hh} {xb},{top-hh} {xb},{top-2}" fill="none" stroke="{col}" stroke-width="1.8"/>')
+    for i, c in enumerate(word):
+        x = x0 + i * gap
+        s.append(f'<rect x="{x-16}" y="{top}" width="32" height="26" rx="4" fill="#eaf2fb" stroke="{NAVY}"/>' + _t(x, top + 18, c, 13, NAVY, True))
+        s.append(_t(x, top + 42, ord(c.upper()) - 64, 10.5, ORANGE, True))
+    return _svg(w, top + 50, "".join(s))

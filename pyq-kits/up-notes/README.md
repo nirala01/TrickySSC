@@ -38,3 +38,10 @@ The President chapter scored 11 of 20 on set A as a first draft, and 19 of 24 on
 - Made here: `lawsheet.py` (shared builder), `si_bns_offences.py`, `si_bnss_procedure.py`, `si_bns_conversion_bsa.py` (BNS 1–3, they replace Duet's combined Act 25 sheet), `si_human_rights.py`, `si_police_pil.py`. Unseen score: SSC CGL 2025 new-law questions 8/10, SSC GD 2026 3 on-topic, 2 covered (the miss was current affairs).
 - `web/build_web.py`: `NEW21` list; GK, UP GK and Human Rights/Police are shared pages (`both`) shown under SI and Constable; Acts and BNS are SI. Current Affairs 2026 stays "soon" (Hindi only, not yet updated).
 - App: `flutter_app/tool/up_notes_json.py` rerun; new chapters open their web page from the Study Notes list (no in-app copy yet).
+
+## 21 December 2026 (evening): four official sections, Mental Aptitude, maths and reasoning as UP pages
+- `web/build_web.py`: `SECS` = the four sections of each exam, each with its groups of chapters. The two notes lists, the two chapter-wise test pages (block `TSSC-UPCH-SECTIONS`) and the app list (`subjects.json`: `sec`, `secEn`, `secHi`) are all made from it.
+- Mental Aptitude (14 official topics) in three chapters made here: `src/ma_law_order.py`, `ma_harmony_gender.py`, `ma_police_profession.py` (builder `lawsheet.py`).
+- Maths and reasoning: `up-police-<slug>-notes.html` (+ `-hi`), made from the Tricky Notes chapter of the same slug with no practice questions and no SSC-only box. All 18 reasoning chapters are read straight from `telegram-notes/src/chapters`, so a chapter shows here before its Telegram day. The conversion is `tricky()` in `flutter_app/tool/up_notes_json.py` (shared with the app).
+- Reasoning chapter numbers in the app never change: `RSN_ORDER` in `up_notes_json.py`; add a new chapter at its end.
+- Build: `PYTHONPATH=src python3 web/build_web.py src OUT`, then `python3 flutter_app/tool/up_notes_json.py OUT APPOUT flutter_app/notes`; copy `OUT/up-police-*.html` to the root and `APPOUT` into `flutter_app/notes`.

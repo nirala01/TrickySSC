@@ -1,7 +1,7 @@
 // TSSC-STUDYNOTES-V1: Study Notes of a course (a Home card with "open": "notes" in catalog.json).
 //
 // Every subject of the exam, then its chapters. Each chapter has a Notes button (no practice questions, 21 Dec 2026).
-//   <read>/subjects.json  {"subjects": [{"en", "hi", "items": [
+//   <read>/subjects.json  {"subjects": [{"en", "hi", "sec", "secEn", "secHi", "items": [   (sec = official section 1 to 4, shown as a heading)
 //       {"n": 6, "en": "Parliament", "hi": "संसद", "hiN": 6, "enN": 306, "sub": "61 asked questions"}]}]}
 // hiN / enN = the notes files <read>/<number>.json in Hindi and English. Both = a language switch inside the chapter;
 // only hiN = no switch (the Hindi subject). "url" = the chapter is a page of trickyssc.com, opened inside the app.
@@ -33,7 +33,10 @@ class _Chapter {
 class _Subject {
   final String en, hi;
   final List<_Chapter> items;
-  const _Subject(this.en, this.hi, this.items);
+  // the official section of the exam this subject stands under ("sec": 1..4, "secEn", "secHi"); 0 = no sections
+  final int sec;
+  final String secEn, secHi;
+  const _Subject(this.en, this.hi, this.items, [this.sec = 0, this.secEn = '', this.secHi = '']);
   int get ready => items.where((c) => c.ready).length;
 }
 
@@ -92,7 +95,7 @@ class _StudyNotesScreenState extends State<StudyNotesScreen> {
         final c = _Chapter.from(x);
         if (c != null) items.add(c);
       }
-      out.add(_Subject('${s['en'] ?? ''}', '${s['hi'] ?? ''}', items));
+      out.add(_Subject('${s['en'] ?? ''}', '${s['hi'] ?? ''}', items, s['sec'] is num ? (s['sec'] as num).toInt() : 0, '${s['secEn'] ?? ''}', '${s['secHi'] ?? ''}'));
     }
     setState(() => _subjects = out);
   }
@@ -117,9 +120,37 @@ class _StudyNotesScreenState extends State<StudyNotesScreen> {
                 ? const Center(child: CircularProgressIndicator())
                 : ListView(
                     padding: EdgeInsets.fromLTRB(14, 12, 14, 16 + MediaQuery.of(context).padding.bottom),
-                    children: [for (final s in subjects) _subjectCard(context, s)],
+                    children: [
+                      for (var i = 0; i < subjects.length; i++) ...[
+                        if (subjects[i].sec > 0 && (i == 0 || subjects[i - 1].sec != subjects[i].sec)) _sectionHead(subjects[i], i == 0),
+                        _subjectCard(context, subjects[i]),
+                      ],
+                    ],
                   ),
       ),
+    );
+  }
+
+  // "Section 2" + its official name, above the subjects of that section
+  Widget _sectionHead(_Subject s, bool first) {
+    final exam = widget.exam;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(2, first ? 2 : 14, 2, 8),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Container(
+          margin: const EdgeInsets.only(top: 2),
+          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+          decoration: BoxDecoration(color: exam.c1, borderRadius: BorderRadius.circular(8)),
+          child: Text('SECTION ${s.sec}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Colors.white, letterSpacing: 0.4)),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(s.secEn, style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w800, color: fgc(softInk), height: 1.25)),
+            if (s.secHi.isNotEmpty) Text('खंड ${s.sec}: ${s.secHi}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: fgc(const Color(0xFF475569)))),
+          ]),
+        ),
+      ]),
     );
   }
 
