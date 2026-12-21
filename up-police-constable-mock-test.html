@@ -2515,7 +2515,7 @@ setTimeout(()=>{document.querySelectorAll('.mock-card:not(.resolved)').forEach(c
     snap.docs.forEach(d => {
       const m = d.data();
       if (!m.isPublished) return;
-      if (m.tier === 'tier2') return;                 /* UP Police Constable has one paper; ignore anything mis-tagged */
+      if (m.tier && m.tier !== 'tier1') return;       /* full mocks only: the sectional tests (tier 'sec') have their own pages and share the same numbers */
       cnt.add(Number(m.seriesNum || m.mockNum));
       const base = `${m.exam}_tier1_mock${m.seriesNum || m.mockNum}`;
       live[base] = live[base] || {en:false, hi:false};

@@ -144,7 +144,7 @@ SIW=[(r'27 SI पेपरों में|SI के 27 पेपरों \(202
 TPL={k:open(f'{os.path.dirname(os.path.abspath(__file__))}/tpl/up-police-{v}-notes.html',encoding='utf8').read() for k,v in {'si':'si','con':'constable','both':'si'}.items()}
 CSSN=open(os.path.dirname(os.path.abspath(__file__))+'/notes.css',encoding='utf8').read()
 EX={'si':('UP Police SI','up-police-si.html','up-police-si-notes.html'),'con':('UP Police Constable','up-police-constable.html','up-police-constable-notes.html'),'both':('UP Police','','')}
-def shell(ex,lang,title,desc,kw,url,ld,main,alt='',typ='article'):
+def shell(ex,lang,title,desc,kw,url,ld,main,alt='',typ='article',css=''):
     t=TPL[ex]; i=t.index('</head>'); head,body=t[:i],t[i:]
     head=re.sub(r'<html lang="\w+">',f'<html lang="{lang}">',head)
     head=re.sub(r'<title>.*?</title>',lambda m:f'<title>{esc(title)}</title>',head)
@@ -153,7 +153,7 @@ def shell(ex,lang,title,desc,kw,url,ld,main,alt='',typ='article'):
     head,c=re.subn(r'<link rel="canonical"[^>]*>',f'<link rel="canonical" href="{S}{url}">'+alt,head); assert c==1
     head=re.sub(r'<script type="application/ld\+json">.*?</script>\s*','',head,flags=re.S)
     if lang=='hi': head=head.replace('content="en_IN"','content="X"').replace('content="hi_IN"','content="en_IN"').replace('content="X"','content="hi_IN"')
-    k=head.index('<style>'); head=head[:k]+'<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":ld},ensure_ascii=False)+'</script>\n'+head[k:]+f'<style>/* TSSC-UPNOTES-V1 */\n{CSSN}</style>\n'
+    k=head.index('<style>'); head=head[:k]+'<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":ld},ensure_ascii=False)+'</script>\n'+head[k:]+f'<style>/* TSSC-UPNOTES-V1 */\n{CSSN}{css}</style>\n'
     a=body.index('<div class="np-wrap">'); z=body.index('<!-- Nav auth sync'); body=body[:a]+main+'\n\n'+body[z:]
     open(f'{OUT}/{url}','w',encoding='utf8').write(head+body)
 def crumb(ls): return {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":S+u} for i,(n,u) in enumerate(ls)]}
@@ -313,40 +313,67 @@ def keepold(p):
     return pick('exam pattern')
 FAQ={'si':[('Are these notes free?','Yes. All chapter notes are free to read. Only the mock tests are paid.'),('Are the questions really from UP Police SI papers?','Yes. Every coloured tag names the paper and shift that asked the fact. We used 23 papers of 2021 and 4 papers of March 2026.'),('Where can I get the PDF?','On our Telegram channel, t.me/trickyssc. One chapter PDF is posted there every day from 19 December 2026, free.'),('Are the notes in Hindi?','Law, GK and UP GK chapters are in Hindi and English. General Hindi chapters are in Hindi.'),('Do the law notes have the new laws?','Yes. Punishments, seats and section numbers are updated to December 2026, and the old one is shown where old books still print it.')],
 'con':[('Are these notes free?','Yes. All chapter notes are free to read. Only the mock tests are paid.'),('Are the questions really from UP Police papers?','Yes. A green tag names the Constable paper and shift of June 2026 that asked the fact. An orange Asked tag means another UP Police paper asked it.'),('Where can I get the PDF?','On our Telegram channel, t.me/trickyssc. One chapter PDF is posted there every day from 19 December 2026, free.'),('Are the notes in Hindi or English?','The Constitution, GK, UP GK and Human Rights chapters are in Hindi and English. General Hindi chapters are in Hindi.'),('What does the orange Asked tag mean?','The fact was asked in another UP Police recruitment paper. The board repeats many of the same facts. A green tag with a date is a Constable paper of June 2026.')]}
+# TSSC-UPNOTES-V2 (21 Dec 2026): the two notes lists show section > topic > chapter. TOPICS splits a long group into topics
+# (id, English, Hindi, chapter numbers inside the group); a group not listed here is one topic. The chapter-wise pages and the app keep SECS.
+TOPICS={'gk':[('gk','History and Culture','इतिहास और संस्कृति',(9,10,8)),('geography','Geography','भूगोल',(5,6)),('economy','Economy and Schemes','अर्थव्यवस्था और योजनाएँ',(7,14)),('science','Science and Computer','विज्ञान और कंप्यूटर',(11,12,15)),('static-gk','Static GK','स्टैटिक GK',(4,3,2,1,13)),('current-affairs','Current Affairs','करेंट अफेयर्स',(16,))],
+ 'hindi':[('hindi-grammar','Grammar','व्याकरण',(1,2,3,9)),('hindi-words','Vocabulary','शब्द भंडार',(4,5,6,7)),('hindi-sahitya','Literature and Language','काव्य, साहित्य और भाषा',(8,10,11,12,13,14))],
+ 'numerical':[('numbers','Numbers','संख्याएँ',(1,2,3,4,21)),('percent-money','Percentage and Money','प्रतिशत और लेन-देन',(5,9,10,11,12,13)),('ratio-average','Ratio and Average','अनुपात और औसत',(6,7,8,14)),('time-work-speed','Time, Work and Speed','समय, कार्य और चाल',(15,16,17,18)),('mensuration-data','Mensuration and Data','क्षेत्रमिति और आँकड़े',(19,20,23,22))],
+ 'reasoning':[('reasoning','Series and Coding','श्रेणी और कूटलेखन',(1,2,3,4,5,6)),('arrangement','Relations and Arrangement','संबंध और क्रम',(7,8,9,10,11)),('logic','Logic','तर्क',(12,13,14)),('figures','Figures','आकृतियाँ',(15,16,17,18))]}
+RENAME={'upgk':('Uttar Pradesh GK','उत्तर प्रदेश सामान्य ज्ञान'),'police':('Human Rights and Police','मानव अधिकार और पुलिस')}
+HUBQ={'si':{n:(40,100) for n in (1,2,3,4)},'con':{1:(38,76),2:(37,74),3:(38,76),4:(37,74)}}      # questions, marks
+TAB={'si':{1:'Hindi',2:'Law, GK',3:'Maths',4:'Reasoning'},'con':{1:'GK',2:'Hindi',3:'Maths',4:'Reasoning'}}
+HUBCSS=open(os.path.dirname(os.path.abspath(__file__))+'/hub.css',encoding='utf8').read()
+def topics(gs):
+    o=[]
+    for k,en,hi,cs in gs:
+        if k not in TOPICS: o.append((k,)+(RENAME.get(k) or (en,hi))+(cs,)); continue
+        used=[i for t in TOPICS[k] for i in t[3]]; assert sorted(used)==list(range(1,len(cs)+1)),(k,'every chapter must stand in exactly one topic of TOPICS',len(cs),sorted(used))
+        o+=[(i,e,h,[cs[j-1] for j in ns]) for i,e,h,ns in TOPICS[k]]
+    return o
+def hubrow(i,c):
+    en,hi,f,_=c
+    if not f: hr=[S+'current-affairs-topic-wise.html?lang=hi&amp;src=up']; assert en.startswith('Current Affairs'),en
+    else:
+        two=f in TRK or os.path.exists(f'{ROOT}/{f}-hi.html') or len(COUNT.get(f,(0,[0]))[1])>1
+        hr=[f'{S}{f}-hi.html',f'{S}{f}.html'] if two else [f'{S}{f}.html']
+    q=f'<em>{COUNT[f][0]} questions asked</em>' if f in COUNT else ''
+    return f'<li><i>{i}</i><a class="nm" href="{hr[0]}"><b>{en}</b><span lang="hi">{hi}</span>{q}</a><div class="bt2"><a class="h" href="{hr[0]}">हिंदी</a>'+(f'<a href="{hr[1]}">English</a>' if len(hr)>1 else '')+'</div></li>'
+def hubtopic(k,t):
+    i,en,hi,cs=t; rows=''.join(hubrow(j+1,c) for j,c in enumerate(cs))
+    return f'\n<details class="tp" id="{i}" open><summary><i>{chr(64+k)}</i><span><b>{en}</b><span lang="hi">{hi}</span></span><em>{len(cs)} {"chapter" if len(cs)==1 else "chapters"}</em></summary><ol>{rows}</ol></details>'
 for p in ('si','con'):
     e,eu,hu=EX[p]; mine=[n for n in N if n[0] in(p,'both')]
     subs=SUB[p]; tot=sum(len(x[3]) for x in subs); rd=sum(bool(c[2]) for x in subs for c in x[3])
-    rdy=lambda cs:sum(bool(c[2]) for c in cs)
-    def grp(g,alone):
-        k,en,hi,cs=g; ol=f'<ol class="chl">{"".join(chap(i+1,c) for i,c in enumerate(cs))}</ol>'
-        if alone: en,hi='All chapters','सभी अध्याय'
-        return f'<details class="sub" id="{k}"><summary><span><b>{en}</b><span lang="hi">{hi}</span></span><em>{rdy(cs)} of {len(cs)} ready</em></summary>{ol}</details>'
-    jump=''.join(f'<a href="#s{n}"><i>{n}</i><span><b>{en}</b><span lang="hi">{hi}</span></span><em>{sum(len(g[3]) for g in gs)} chapters{" · "+meta.split(" · ")[0] if meta else ""}</em></a>' for n,en,hi,meta,gs,note in SECS[p])
-    secs=''.join(f'<section class="osec" id="s{n}"><h2><i>Section {n}</i><b>{en}</b><span lang="hi">खंड {n}: {hi}</span>'+(f'<em>{meta}</em>' if meta else '')+'</h2>'
-        +(f'<nav class="gj">{"".join(f"""<a href="#{g[0]}">{g[1]}</a>""" for g in gs)}</nav>' if len(gs)>1 else '')
-        +''.join(grp(g,len(gs)==1) for g in gs)
+    tot=sum(len(x[3]) for x in subs)
+    jump=''.join(f'<a class="c{n}" href="#s{n}"><b>{TAB[p][n]}</b><span>{sum(len(g[3]) for g in gs)} chapters</span></a>' for n,en,hi,meta,gs,note in SECS[p])
+    secs=''.join(f'\n<section class="sx c{n}" id="s{n}">'+''.join(f'<span class="anc" id="{g[0]}"></span>' for g in gs if g[0] in TOPICS and g[0]!=TOPICS[g[0]][0][0])
+        +f'<h2><i>{n}</i><span><b>{en}</b><span lang="hi">{hi}</span></span><em>{HUBQ[p][n][0]} questions<br>{HUBQ[p][n][1]} marks</em></h2>'
+        +''.join(hubtopic(k+1,t) for k,t in enumerate(topics(gs)))
         +(f'<p class="snote">{note[0]} <span lang="hi">{note[1]}</span></p>' if note else '')+'</section>' for n,en,hi,meta,gs,note in SECS[p])
     faq=''.join(f'<details class="np-faq"><summary>{q}</summary><p>{a}</p></details>' for q,a in FAQ[p])
-    sub='The four sections of the written exam, chapter by chapter. <span lang="hi">लिखित परीक्षा के चारों खंड, अध्याय-वार।</span>'
+    sub='Choose a section, then a topic, then a chapter. <span lang="hi">पहले खंड, फिर विषय, फिर अध्याय चुनिए।</span>'
     title=f'{e} Notes in Hindi, Free | Chapter-Wise with Asked Questions'; desc=(f'Free UP Police SI notes in Hindi and English: all four sections of the exam (General Hindi; Basic Law, Constitution and GK; Numerical Ability; Mental Aptitude and Reasoning), chapter by chapter, with the paper date of every asked question.' if p=='si' else 'Free UP Police Constable notes in Hindi and English: all four sections of the exam (General Knowledge, General Hindi, Numerical Ability, Mental Aptitude and Reasoning), chapter by chapter, with every asked fact marked.')
     kw=f'{e} notes, {e} notes in Hindi, {e} notes free, '+('UP SI constitution notes, UP SI mool vidhi notes' if p=='si' else 'UP Police Constable GK notes, UP Police Hindi notes')
     main=f'''<div class="np-wrap un hub">
   {tgtop('en')}
   <div class="crumb"><a href="{S}index.html">Home</a> &rsaquo; <a href="{S}{eu}">{e}</a> &rsaquo; Notes</div>
-  <header class="unh"><div><h1>{e} Study Notes</h1><p>{sub}</p></div><div class="big"><b>{rd}</b><span>chapters ready</span></div></header>
-  <p class="lg">{'<span><i class="tg a">14 Mar 26 S1</i> asked in SI 2026</span> <span><i class="tg b">13 Nov 21 S2</i> SI 2021</span>' if p=='si' else '<span><i class="tg a">Asked</i> in a UP Police paper</span>'} <span><i class="tg c">8 Jun 26 S1</i> Constable 2026</span> <span><i class="tg l">Likely</i> good chance next</span></p>
-  <nav class="secn" aria-label="Sections of the exam">{jump}</nav>
+  <header class="unh"><div><h1>{e} Study Notes</h1><p>{sub}</p></div><div class="big"><b>{tot}</b><span>free chapters</span></div></header>
+  <input class="fnd" id="fnd" type="search" placeholder="Find a chapter, e.g. Sandhi, Percentage, संसद" aria-label="Find a chapter">
+  <nav class="tabs" aria-label="Sections of the exam">{jump}</nav>
+  <p class="nof hid" id="nof">No chapter found. <span lang="hi">कोई अध्याय नहीं मिला।</span></p>
   {secs}
+  <p class="lg"><span>Tags inside the notes:</span> {'<span><i class="tg a">14 Mar 26 S1</i> asked in SI 2026</span> <span><i class="tg b">13 Nov 21 S2</i> SI 2021</span>' if p=='si' else '<span><i class="tg a">Asked</i> in a UP Police paper</span>'} <span><i class="tg c">8 Jun 26 S1</i> Constable 2026</span> <span><i class="tg l">Likely</i> good chance next</span></p>
   <section class="cta"><h2>Now practise it</h2><div>{"".join(f'<a href="{S}{u}"><b>{ee}</b><span>{de}</span></a>' for ee,hh,u,de,dh in CTA[p][:2])}<a href="{S}{eu}"><b>{e} page</b><span>Papers, mocks and notes</span></a></div></section>
   {keepold(p)}
   <div id="np-seo-content"><h2>Frequently asked questions</h2>{faq}</div>
 </div>'''
     ld=[{"@type":"CollectionPage","name":f"{e} Notes","description":desc,"url":S+hu,"isAccessibleForFree":True},crumb([('Home',''),(e,eu),('Notes',hu)]),{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ[p]]}]
-    main+='''\n<script>/* open the subject named in the address */
-(function(){function o(){var d=document.getElementById(location.hash.slice(1));if(!d)return;if(d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}else{var x=d.querySelectorAll('details.sub');if(x.length===1)x[0].open=true}}
-window.addEventListener('hashchange',o);document.querySelectorAll('.gj a').forEach(function(a){a.addEventListener('click',function(){var d=document.getElementById(a.hash.slice(1));if(d)d.open=true})});
-document.querySelectorAll('.secn a').forEach(function(a){a.addEventListener('click',function(){var s=document.getElementById(a.hash.slice(1)),d=s&&s.querySelectorAll('details.sub');if(d&&d.length===1)d[0].open=true})});o()})();</script>'''
-    shell(p,'en',title,desc,kw,hu,ld,main,typ='website'); print(hu,rd,'of',tot)
+    main+='''\n<script>/* TSSC-UPNOTES-V2 */(function(){var D=[].slice.call(document.querySelectorAll('.tp')),f=document.getElementById('fnd'),nf=document.getElementById('nof');
+if(matchMedia('(max-width:760px)').matches)D.forEach(function(d,i){d.open=!i});
+function go(){var d=document.getElementById(location.hash.slice(1));if(d&&d.classList.contains('tp')){d.open=true;d.scrollIntoView()}}addEventListener('hashchange',go);go();
+f.addEventListener('input',function(){var q=f.value.trim().toLowerCase(),n=0;D.forEach(function(d){var h=0,all=q&&d.querySelector('summary').textContent.toLowerCase().indexOf(q)>-1;d.querySelectorAll('li').forEach(function(l){var ok=!q||all||l.textContent.toLowerCase().indexOf(q)>-1;l.classList.toggle('hid',!ok);if(ok)h++});d.classList.toggle('hid',!h);if(q&&h)d.open=true;n+=h});
+document.querySelectorAll('.sx').forEach(function(s){s.classList.toggle('hid',!s.querySelector('.tp:not(.hid)'))});nf.classList.toggle('hid',n>0)})})();</script>'''
+    shell(p,'en',title,desc,kw,hu,ld,main,typ='website',css=HUBCSS); print(hu,rd,'of',tot)
 # subjects and chapters for the app (build_app.py reads this)
 json.dump({p:[{'en':en,'hi':hi,'sec':n,'secEn':sen,'secHi':shi,'items':[{'en':c[0],'hi':c[1],'f':c[2],'src':TRK[c[2]][2]+'-notes' if c[2] in TRK else '','q':COUNT[c[2]][0] if c[2] in COUNT else 0} for c in cs]} for n,sen,shi,meta,gs,note in SECS[p] for k,en,hi,cs in gs] for p in SECS},open(f'{sys.argv[2]}/subjects-src.json','w',encoding='utf8'),ensure_ascii=False)
 

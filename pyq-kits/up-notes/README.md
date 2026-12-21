@@ -45,3 +45,9 @@ The President chapter scored 11 of 20 on set A as a first draft, and 19 of 24 on
 - Maths and reasoning: `up-police-<slug>-notes.html` (+ `-hi`), made from the Tricky Notes chapter of the same slug with no practice questions and no SSC-only box. All 18 reasoning chapters are read straight from `telegram-notes/src/chapters`, so a chapter shows here before its Telegram day. The conversion is `tricky()` in `flutter_app/tool/up_notes_json.py` (shared with the app).
 - Reasoning chapter numbers in the app never change: `RSN_ORDER` in `up_notes_json.py`; add a new chapter at its end.
 - Build: `PYTHONPATH=src python3 web/build_web.py src OUT`, then `python3 flutter_app/tool/up_notes_json.py OUT APPOUT flutter_app/notes`; copy `OUT/up-police-*.html` to the root and `APPOUT` into `flutter_app/notes`.
+
+## 21 December 2026 (night): new look of the two notes lists (TSSC-UPNOTES-V2)
+- `up-police-constable-notes.html` and `up-police-si-notes.html` now show three levels: section (solid colour bar), topic (light bar, A, B, C), chapter (numbered cards with Hindi and English buttons), with a chapter search and a sticky section bar. Styles: `web/hub.css` (only these two pages get it).
+- Topics are set in `TOPICS` of `web/build_web.py`: chapter numbers inside each group. A new GK, Hindi, maths or reasoning chapter must be added to one topic there, or the build stops.
+- The chapter-wise test pages and the app list still use `SECS` as before. Old links such as `#hindi`, `#numerical` and `#gk` still work.
+- Current Affairs 2026 opens the yearly current affairs page until its own notes are ready.

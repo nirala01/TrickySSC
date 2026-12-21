@@ -1,0 +1,30 @@
+/* TSSC-UPNOTES-V2: section > topic > chapter */
+.un .tabs{position:sticky;top:64px;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;background:#F5F7FA;padding:.6rem 0;margin:.8rem 0 0}
+.un .tabs a{--c:#C2410C;background:#fff;border:1.5px solid #CBD5E1;border-bottom:4px solid var(--c);border-radius:10px;padding:.45rem .5rem;text-align:center;text-decoration:none;color:#1A202C;line-height:1.25}
+.un .tabs b{display:block;font:700 1.08rem/1.2 'Rajdhani','Hind',sans-serif}.un .tabs span{font-size:.82rem;color:#475569}
+.un .c1{--c:#C2410C;--t:#FFF1E6}.un .c2{--c:#9D174D;--t:#FCE9F1}.un .c3{--c:#1D4ED8;--t:#E8EEFD}.un .c4{--c:#0F766E;--t:#E2F4F1}
+.un .tabs a.c2{--c:#9D174D}.un .tabs a.c3{--c:#1D4ED8}.un .tabs a.c4{--c:#0F766E}
+.un .fnd{display:block;width:100%;min-height:46px;border:1.5px solid #CBD5E1;border-radius:10px;padding:.5rem 1rem;font:400 1rem 'Hind',sans-serif;background:#fff;color:#1A202C;margin:.9rem 0 0}
+.un .sx{margin:1.6rem 0 2.6rem;scroll-margin-top:152px}
+.un.hub .sx>h2{display:flex;align-items:center;gap:.9rem;background:var(--c);color:#fff;border-radius:14px;padding:.9rem 1.1rem;margin:0 0 1rem;font-size:1rem}
+.un .sx>h2>i{flex:none;font:700 1.5rem/2.6rem 'Rajdhani',sans-serif;width:2.6rem;text-align:center;background:#fff;color:var(--c);border-radius:50%}
+.un .sx>h2>span{flex:1;min-width:0}.un .sx>h2 b{display:block;font:700 1.55rem/1.15 'Rajdhani','Hind',sans-serif}.un.hub .sx>h2>span,.un.hub .sx>h2 b{color:#fff}.un.hub .sx>h2 span span{font:400 1rem/1.4 'Hind',sans-serif;color:#fff}
+.un .sx>h2 em{flex:none;font:500 .88rem/1.4 'Hind',sans-serif;text-align:right}
+.un .tp{margin:0 0 1.1rem;scroll-margin-top:152px}
+.un .tp>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.7rem;background:var(--t);border-radius:10px;padding:.55rem .9rem .55rem .6rem}
+.un .tp>summary::-webkit-details-marker{display:none}
+.un .tp>summary>i{flex:none;font:700 1.05rem/1.9rem 'Rajdhani',sans-serif;width:1.9rem;text-align:center;border-radius:7px;background:var(--c);color:#fff}
+.un .tp>summary>span{flex:1;min-width:0}.un .tp>summary b{font:700 1.22rem/1.2 'Rajdhani','Hind',sans-serif;color:var(--c);margin-right:.55rem}.un .tp>summary span span{display:inline-block;font-size:.98rem;color:#334155}
+.un .tp>summary em{flex:none;font-style:normal;font-size:.86rem;color:#334155}
+.un .tp>summary em:after{content:"";display:inline-block;width:.45rem;height:.45rem;border:solid var(--c);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 .15rem .2rem .6rem}.un .tp[open]>summary em:after{transform:rotate(225deg);margin-bottom:0}
+.un .tp ol{list-style:none;margin:.55rem 0 0;padding:0 0 0 1.3rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.un .tp li{display:grid;grid-template-columns:1.5rem minmax(0,1fr) auto;gap:.2rem .55rem;align-items:center;background:#fff;border:1px solid #DDE4EE;border-radius:10px;padding:.6rem .7rem}
+.un .tp li>i{font-style:normal;font-weight:600;color:var(--c);align-self:start;line-height:1.35}
+.un .nm{text-decoration:none;color:#1A202C;line-height:1.35}.un .nm b{display:block;font-weight:600;font-size:1rem}.un .nm span{display:block;font-size:.92rem;color:#475569}.un .nm em{font-style:normal;font-size:.82rem;color:#64748B}
+.un .nm:hover b{text-decoration:underline}
+.un .bt2{display:flex;flex-direction:column;gap:.35rem}.un .bt2 a{display:flex;align-items:center;justify-content:center;min-width:4.9rem;min-height:34px;border:1.5px solid var(--c);border-radius:8px;font-size:.88rem;font-weight:600;text-decoration:none;color:var(--c);background:#fff}.un .bt2 a.h{background:var(--c);color:#fff}
+.un .hid{display:none!important}.un .nof{padding:1rem;color:#334155}
+@media(max-width:760px){.un .tabs{gap:.3rem;top:56px}.un .tabs b{font-size:.95rem}.un .tabs span{font-size:.74rem}
+.un .tp ol{grid-template-columns:1fr;padding-left:0}.un .bt2 a{min-height:40px}.un .sx>h2 b{font-size:1.25rem}.un.hub .sx>h2{gap:.7rem;padding:.8rem}.un .sx>h2 em{font-size:.8rem}
+.un .tp>summary span span{display:block}}
+.un .anc{display:block;scroll-margin-top:152px}
