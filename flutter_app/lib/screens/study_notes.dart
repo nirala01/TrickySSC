@@ -1,6 +1,6 @@
 // TSSC-STUDYNOTES-V1: Study Notes of a course (a Home card with "open": "notes" in catalog.json).
 //
-// Every subject of the exam, then its chapters. Each chapter has Notes and Practice questions side by side.
+// Every subject of the exam, then its chapters. Each chapter has a Notes button (no practice questions, 21 Dec 2026).
 //   <read>/subjects.json  {"subjects": [{"en", "hi", "items": [
 //       {"n": 6, "en": "Parliament", "hi": "संसद", "hiN": 6, "enN": 306, "sub": "61 asked questions"}]}]}
 // hiN / enN = the notes files <read>/<number>.json in Hindi and English. Both = a language switch inside the chapter;
@@ -206,7 +206,6 @@ class _ChapterList extends StatelessWidget {
   Widget _row(BuildContext context, int no, _Chapter c, MockItem? m) {
     final exam = home.exam;
     final done = m != null && isAttempted(home.attempted(), exam, m);
-    final resume = m != null && home.resuming(m);
     final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(12));
     const pad = EdgeInsets.symmetric(vertical: 11, horizontal: 6);
     Widget label(String t) => FittedBox(fit: BoxFit.scaleDown, child: Text(t, maxLines: 1, style: const TextStyle(fontWeight: FontWeight.w800)));
@@ -230,23 +229,15 @@ class _ChapterList extends StatelessWidget {
           ]),
         ),
         const SizedBox(height: 10),
-        Row(children: [
-          Expanded(
-            child: OutlinedButton(
-              onPressed: c.ready ? () => _read(context, c) : null,
-              style: OutlinedButton.styleFrom(foregroundColor: fgc(exam.c1), side: BorderSide(color: lnc(c.ready ? exam.c1 : const Color(0xFFCBD5E1)), width: 1.5), padding: pad, shape: shape),
-              child: label(c.ready ? 'Notes' : 'Notes soon'),
-            ),
+        // TSSC-STUDYNOTES-V2 (21 Dec 2026): study notes have no practice questions; one full-width Notes button
+        SizedBox(
+          width: double.infinity,
+          child: OutlinedButton(
+            onPressed: c.ready ? () => _read(context, c) : null,
+            style: OutlinedButton.styleFrom(foregroundColor: fgc(exam.c1), side: BorderSide(color: lnc(c.ready ? exam.c1 : const Color(0xFFCBD5E1)), width: 1.5), padding: pad, shape: shape),
+            child: label(c.ready ? 'Notes' : 'Notes soon'),
           ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: FilledButton(
-              onPressed: m == null ? null : () => done && !resume ? home.onRetake(m) : home.onStart(m),
-              style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), padding: pad, shape: shape),
-              child: label(m == null ? 'Practice questions soon' : (resume ? 'Resume practice' : (done ? 'Practise again' : 'Practice questions'))),
-            ),
-          ),
-        ]),
+        ),
       ]),
     );
   }
