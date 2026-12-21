@@ -1904,7 +1904,7 @@ const TG_FREE_UP_TO  = (TG_IS_NTPC||TG_IS_SM) ? 3 : TG_IS_MTS ? (TG_MTS_FREE_ALL
 /* TSSC-LEVELS-V1 (2026-12-11) — Topper Level mocks are stored after the Selection Level ones (SSC CHSL Tier 1: stored Mock 51 = Topper Level Mock 1);
    the first two of them are free, like flutter_app/catalog.json "mockLevels" says for the app. */
 const TG_TOPPER_FROM = /^ssc-chsl_tier1_mock\d+/i.test(new URLSearchParams(location.search).get('mockId')||'') ? 51 : (/^rrb-sm_cbt1_mock\d+/i.test(new URLSearchParams(location.search).get('mockId')||'') ? 101 : 0);   /* TSSC-SM-TOPPER-V1: Station Master stored Mock 101 = Topper Level Mock 1 */
-const TG_TOPPER_FREE = TG_TOPPER_FROM === 101 ? 0 : 2;   /* Station Master: no free Topper Level mock */
+const TG_TOPPER_FREE = TG_TOPPER_FROM === 101 ? 1 : 2;   /* Station Master: only Topper Level Mock 1 is free */
 function tgIsFreeN(n){ return (TG_TOPPER_FROM && n>=TG_TOPPER_FROM) ? n<TG_TOPPER_FROM+TG_TOPPER_FREE : n<=TG_FREE_UP_TO; }
 const TG_ENFORCE_FROM= (TG_IS_GD || TG_IS_MTS || TG_IS_NTPC || TG_IS_SM) ? null : (TG_IS_CHSL ? null : '2026-08-25T00:00:00+05:30');   // null = enforce now; TSSC-GDPAY-NOW-V1: GD pass live from 7 Nov 2026
 const TG_BUY_URL     = TG_IS_SM ? 'rrb-station-master-mock-test.html' : TG_IS_NTPC ? (TG_IS_NTPCUG ? 'rrb-ntpc-ug-mock-test.html' : 'rrb-ntpc-mock-test.html') : TG_IS_MTS ? 'ssc-mts-mock-test.html' : TG_IS_GD ? 'ssc-gd-mock-test.html' : (TG_IS_CHSL ? 'ssc-chsl-mock-test.html' : 'ssc-cgl-mock-test.html');
@@ -2062,7 +2062,7 @@ function tgShowLocked(mockNum){
     +'<div style="font-family:\'Rajdhani\',sans-serif;font-size:1.5rem;font-weight:700;'
     +'margin-bottom:0.6rem;">'+((TG_TOPPER_FROM&&mockNum>=TG_TOPPER_FROM)?'Topper Level Mock '+(mockNum-TG_TOPPER_FROM+1):'Mock Test '+mockNum)+' is part of Premium</div>'
     +'<div style="font-size:0.9rem;opacity:0.9;line-height:1.65;margin-bottom:1.5rem;">'
-    +((TG_TOPPER_FROM&&mockNum>=TG_TOPPER_FROM&&TG_TOPPER_FREE>0)?'Topper Level Mock 1 and 2':'Mock 1 to '+TG_FREE_UP_TO)+' are free to attempt. Unlock the full series &mdash; '
+    +((TG_TOPPER_FROM&&mockNum>=TG_TOPPER_FROM&&TG_TOPPER_FREE>0)?(TG_TOPPER_FREE===1?'Topper Level Mock 1 is':'Topper Level Mock 1 and 2 are'):'Mock 1 to '+TG_FREE_UP_TO+' are')+' free to attempt. Unlock the full series &mdash; '
     +(TG_IS_SM?'all 125 RRB Station Master mocks &mdash; with one payment.':TG_IS_NTPC?(TG_IS_NTPCUG?'all 60 RRB NTPC UG mocks and every subject-wise test (sections of the same mocks) &mdash; with one payment.':'all 60 RRB NTPC mocks and every subject-wise test (sections of the same mocks) &mdash; with one payment.'):TG_IS_MTS?'all 60 SSC MTS mocks and every subject-wise test (sections of the same mocks) &mdash; with one payment.':TG_IS_GD?'all 60 SSC GD mocks and every subject-wise test (sections of the same mocks) &mdash; for &#8377;49 a year.':'all Tier I and Tier II mocks &mdash; with one payment.')+'</div>'
     +'<a href="'+TG_BUY_URL+'" style="display:inline-block;background:white;color:#FF6B00;'
     +'font-family:\'Rajdhani\',sans-serif;font-weight:700;font-size:1rem;padding:0.7rem 2rem;'

@@ -3,7 +3,7 @@
 25 full mocks, numbered 101–125, a separate "Topper level" set after the 100 live mocks. Decided with Ashish on 10 and 21 Dec 2026.
 
 - Full mock only: these 25 are not cut into section-wise tests and do not appear on the four section pages.
-- Inside the Rs 49 Station Master pass and the Rs 79 combo. No new price.
+- Inside the Rs 49 Station Master pass and the Rs 79 combo. No new price. Topper Level Mock 1 (stored 101) is free.
 - Shown on the page and in the app as live by 31 Dec 2026. The CBT is expected in January 2027.
 - The 100 live mocks are not changed. The syllabus gaps found on 10 Dec 2026 are fixed here.
 - Both English and Hindi. Reading comprehension stays in English on the Hindi paper.

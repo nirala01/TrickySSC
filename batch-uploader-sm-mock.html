@@ -1271,7 +1271,7 @@ window.runAll = async () => {
             sessions: [{ from: 1, to: rows.length, minutes: tierOpts(p.meta.tier).duration, negative: tierOpts(p.meta.tier).negMark }],   /* TSSC-SM-MOCK-V1: one clock */
             sections: SM_SECTIONS.map(x => ({ name: x.name, from: x.from, to: x.to })),
             mixedOrder: true,
-            isFree: parseInt(p.meta.mockNum) <= 3,
+            isFree: parseInt(p.meta.mockNum) <= 3 || parseInt(p.meta.mockNum) === 101,   /* 101 = Topper Level Mock 1, free (TSSC-SM-TOPPER-V1) */
             isPublished: publish, updatedAt: new Date()
           };
           if (p.meta.year) card.year = p.meta.year;
