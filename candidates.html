@@ -420,6 +420,15 @@ body{font-family:'Noto Sans',sans-serif;background:var(--bg);color:var(--text);m
       <div class="stat-val green" id="dlOtherToday">—</div>
       <div class="stat-sub" id="dlOtherTodaySub">—</div>
     </div>
+    <!-- TSSC-RELOGIN-V1: app students whose phone lost the login. The app writes appAuthLost
+         ("IST time|v<version>|boot:..|was:..|silent:keep|ok|err|none") to users/{uid} once they are signed in again:
+         keep = back in by itself with the saved login, ok = back in by itself with Google, anything else = the
+         login screen was shown and the student signed in again (an OTP is spent for a mobile account). -->
+    <div class="stat-card clickable" tabindex="0" title="App students whose phone lost the login, and whether the app got them back by itself" onclick="showDrill('relogin')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDrill('relogin');}">
+      <div class="stat-label">🔐 App Re-logins Today</div>
+      <div class="stat-val" id="reloginToday">—</div>
+      <div class="stat-sub" id="reloginTodaySub">—</div>
+    </div>
     <!-- TSSC-COURSEMOCK-V1: mock tests today, course by course — candidates, of whom new / paid / free -->
     <div class="stat-card course-card">
       <div class="stat-head">
@@ -1129,6 +1138,27 @@ window.loadStats = async () => {
     });
     const mobileNewMonth = mobileMonthList.filter(u => inMonth(_td(u.createdAt))).length;
 
+    // ── TSSC-RELOGIN-V1: app logins lost on the phone (appAuthLost), today and this month ──
+    const _lostDate = e => { const t = String(e || '').split('|')[0]; const d = t ? new Date(t + ':00+05:30') : null; return d && !isNaN(d) ? d : null; };
+    const _lostHow = e => { const m = String(e || '').match(/silent:(\w*)/); const v = m ? m[1] : '';
+      return v === 'keep' ? 'saved' : v === 'ok' ? 'google' : 'screen'; };
+    const reloginToday = [], relogCount = { day: { saved: 0, google: 0, screenOtp: 0, screenGoogle: 0 }, month: { saved: 0, google: 0, screenOtp: 0, screenGoogle: 0 } };
+    const relogVers = {};
+    mobileSeen.forEach(u => {
+      const list = Array.isArray(u.appAuthLost) ? u.appAuthLost : [];
+      if(!list.length) return;
+      let today = false;
+      list.forEach(e => {
+        const d = _lostDate(e); if(!d) return;
+        const how = _lostHow(e);
+        const key = how === 'screen' ? (isMobileAcct(u) ? 'screenOtp' : 'screenGoogle') : how;
+        if(inMonth(d)) relogCount.month[key]++;
+        if(inDay(d)){ relogCount.day[key]++; today = true;
+          if(how === 'screen'){ const v = (String(e).match(/\|v([^|]*)/) || [])[1] || '?'; relogVers[v] = (relogVers[v] || 0) + 1; } }
+      });
+      if(today) reloginToday.push(u);
+    });
+
     // Tests given today (7 AM window), PYQ and Mock counted separately.
     // Primary number = unique candidates; sub-line = total attempts.
     const todaysAttempts = [];
@@ -1184,7 +1214,7 @@ window.loadStats = async () => {
     dlToday.website.sort(_byTime); dlToday.other.sort(_byTime);
 
     // Hand the same numbers to the drill-down panels.
-    todayCtx = { downloads: dlToday, attempts: todaysAttempts, activeUsers: activeUsersToday, newUsers: newUsersTodayList, dashUsers: dashUsersToday, mobileUsers: mobileTodayList, reportStart, reportEnd };
+    todayCtx = { downloads: dlToday, attempts: todaysAttempts, activeUsers: activeUsersToday, newUsers: newUsersTodayList, dashUsers: dashUsersToday, mobileUsers: mobileTodayList, reloginUsers: reloginToday, reportStart, reportEnd };
     if(document.getElementById('drillModal').classList.contains('open')) renderDrill();
 
     // "N new" = of the candidates counted on this card, how many signed up today.
@@ -1260,6 +1290,17 @@ window.loadStats = async () => {
       + '<br>' + _ydayLbl + dlYday.website + '</span>';
     const _play = dlToday.other.filter(u => u.appInstallAt && u.appInstallSrc === 'play').length;
     const _unk  = dlToday.other.filter(u => !u.appInstallAt).length;
+    { // TSSC-RELOGIN-V1
+      const D = relogCount.day, M = relogCount.month;
+      const dayAll = D.saved + D.google + D.screenOtp + D.screenGoogle, monAll = M.saved + M.google + M.screenOtp + M.screenGoogle;
+      document.getElementById('reloginToday').textContent = dayAll;
+      const vers = Object.entries(relogVers).sort((a,b) => b[1]-a[1]).map(([v,n]) => 'v' + esc(v) + ' ×' + n).join(', ');
+      document.getElementById('reloginTodaySub').innerHTML =
+        '<span style="color:var(--green);">' + (D.saved + D.google) + ' back in by itself</span> (' + D.saved + ' saved login · ' + D.google + ' Google)'
+        + '<br><span style="color:var(--red,#ef4444);font-weight:600;">' + (D.screenOtp + D.screenGoogle) + ' saw the login screen</span> (' + D.screenOtp + ' OTP · ' + D.screenGoogle + ' Google)'
+        + (vers ? ' · ' + vers : '')
+        + '<br><span style="opacity:0.8;">This month: ' + monAll + ' lost · ' + (M.saved + M.google) + ' by itself · ' + M.screenOtp + ' OTP again · ' + M.screenGoogle + ' Google again</span>';
+    }
     document.getElementById('dlOtherToday').textContent = dlToday.other.length;
     document.getElementById('dlOtherTodaySub').innerHTML = dlNewLine(dlToday.other)
       + '<br><span style="color:var(--green);">▶ '+_play+' Play Store</span> · '+(dlToday.other.length-_play-_unk)+' other'
@@ -1507,7 +1548,7 @@ window.filterTable = () => {
 const DRILL_TITLES = {
   active:'Active today', pyq:'PYQ tests today', mock:'Mock tests today',
   chapter:'Chapter tests today', pyqch:'Chapter-wise PYQ tests today', new:'New candidates today', dashboard:'Opened the dashboard today',
-  mobile:'Mobile (OTP) logins today', download:'📥 App downloads today'
+  mobile:'Mobile (OTP) logins today', download:'📥 App downloads today', relogin:'🔐 App logins lost today'
 };
 // TSSC-INSTALLSRC-V1 — today's downloads for the card that was opened.
 function drillDownloads(){
@@ -1655,6 +1696,7 @@ window.renderDrill = () => {
     // Mobile sign-ins who did nothing after logging in are the point of that card too.
     if(drillKind === 'mobile') todayCtx.mobileUsers.forEach(u => { touch(u.uid || u.id).user = u; });
     if(drillKind === 'download') drillDownloads().forEach(u => { touch(u.uid || u.id).user = u; });   // TSSC-INSTALLSRC-V1
+    if(drillKind === 'relogin') (todayCtx.reloginUsers || []).forEach(u => { touch(u.uid || u.id).user = u; });   // TSSC-RELOGIN-V1
     atts.forEach(a => touch(a.uid).attempts.push(a));
 
     let rows = [...groups.values()];
@@ -1698,7 +1740,10 @@ window.renderDrill = () => {
       const installed = (drillKind === 'download' && u)
         ? (u.appInstallAt && u.appInstallAt.toDate ? 'installed ' + timeLabel(u.appInstallAt) + ' · ' + esc({website:'trickyssc.com' + (u.appInstallMedium ? ' (' + u.appInstallMedium + ')' : ''), play:'Play Store'}[u.appInstallSrc] || 'other: ' + (u.appInstallRef || '—')) : 'first opened ' + timeLabel(u.lastAppOpen) + ' · older app, source unknown')
         : null;
-      const meta = [u && u.phone ? esc(u.phone) : null, u && u.email ? esc(u.email) : null, installed, joined, 'last active ' + last, dash]
+      const relog = (drillKind === 'relogin' && u && Array.isArray(u.appAuthLost)) ? u.appAuthLost.filter(e => { const t = String(e).split('|')[0]; const d = t ? new Date(t + ':00+05:30') : null;
+          return d && d >= todayCtx.reportStart && d < todayCtx.reportEnd; }).map(e => { const p = String(e).split('|'); const sv = (String(e).match(/silent:(\w*)/) || [])[1] || '';
+          return 'lost ' + esc(p[0].slice(11)) + ' ' + esc(p[1] || '') + ' → ' + (sv === 'keep' ? 'back in by itself (saved login)' : sv === 'ok' ? 'back in by itself (Google)' : 'login screen shown'); }).join(' · ') : null;   // TSSC-RELOGIN-V1
+      const meta = [u && u.phone ? esc(u.phone) : null, u && u.email ? esc(u.email) : null, installed, joined, relog, 'last active ' + last, dash]
         .filter(Boolean).join(' · ');
       const nameHtml = u
         ? `<div class="drill-name" onclick="openCandidate('${u.id}')">${esc(candidateName(u))}${newTag(u)}${_ck ? (hasCoursePass(g.uid, _ck) ? ' <span class="drill-tag paid">PAID</span>' : ' <span class="drill-tag free">FREE</span>') : ''}</div>`
@@ -1706,6 +1751,7 @@ window.renderDrill = () => {
       const idleText = drillKind === 'dashboard' ? 'Opened the dashboard — no test attempted in this window'
                      : drillKind === 'mobile'    ? 'Mobile-OTP account seen today — no test attempted in this window'
                      : drillKind === 'download'  ? 'Installed the app today — no test attempted yet'
+                     : drillKind === 'relogin'   ? 'Login was lost on the phone today — no test attempted in this window'
                      : drillKind === 'new'       ? 'Joined today — has not attempted any test yet'
                      :                             'Signed in — no test attempted in this window';
       const items = g.attempts.length
