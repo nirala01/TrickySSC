@@ -70,3 +70,8 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Q71 (repeat of an SSC GD mock question) and Q66 (same fact as an RRB NTPC UG 2024 paper question, listed by the dedup only as LOOK) replaced with new questions of the same chapter, level and answer letter. Counts and answers stay as logged.
 - Dedup again: 0 repeats, 12 looked at and kept. Files rebuilt, all checks passed. Private store updated (`m02.json`, `mocks.jsonl`).
 - Mock 2 files made before 21 December must not be uploaded.
+
+## 2026-12-21 – chapter tests added to the dedup; Mock 2: three more repeats replaced
+- The maths and reasoning chapter tests (17,648 questions, both levels) now show inside the UP Police courses, so their outlines are in the bank: workflow "Export chapter test outlines" → `mock-cache/chapter-tests/`, read by `dedup.py index`. Bank: 39,590 questions. Run the workflow, then `index`, after new chapter tests are uploaded.
+- Mock 2 against the new bank: Q115 and Q123 (same source words as two chapter-test questions) and Q117 (same letter series) replaced with new questions of the same chapter, level and answer letter. Dedup 0 repeats, 14 looked at and kept; all checks passed; private store updated (`m02.json`, `mocks.jsonl`). Mock 2 files made before this must not be uploaded.
+- Still to replace before upload (found by the same scan): Mock 3 Q42 (source word PHOTOGRAPHER), Sectional Set 1 Q92 (same question as a Number System test) and Q111 (same 16 m / 12 m numbers as a Direction test). Mock 1: no repeats. The SI mocks have not been re-checked yet.
