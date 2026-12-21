@@ -152,9 +152,8 @@ def update_root(root):
                   '<a href="/ssc-cgl-gk-chapter-wise-test.html">GK chapter tests &rarr;</a>')
     ca = ('<li class="topic live"><span class="t-ico">🖥️</span><span class="t-name">Computer Awareness: Complete Notes (23 chapters)</span>'
           '<span class="t-btns"><a class="t-btn en" href="/computer-awareness-complete-notes.html">English</a><a class="t-btn hi" href="/computer-awareness-notes-hi.html">हिंदी</a></span></li>')
-    comp = [keep_existing('computer', 'Computer Fundamentals'), keep_existing('computer', 'Networking & Internet'), ca]   # Networking goes live with the daily notes on 27 Dec
-    comp += [live(i, n, sl) for _, sl, n, i in COMP if sl != 'computer-awareness']
-    put('computer', comp, 'New chapters go live every day with the daily Tricky Notes — <a href="https://t.me/trickyssc" target="_blank" rel="noopener">follow on Telegram</a>.')
+    comp = [ca]   # Ashish (21 Dec): Computer shows only the complete 23-chapter notes
+    put('computer', comp, 'All 23 chapters of Computer Awareness on one page. <a href="/ssc-cgl-computer-chapter-wise-test.html">Computer chapter tests &rarr;</a>')
     if 'id="finance"' not in s:
         a = s.index('</details>', s.index('id="computer"')) + len('</details>')
         s = s[:a] + ('\n  <details class="subj" id="finance">\n    <summary>\n      <span class="s-ico">&#128202;</span>\n      <span class="s-name">Financial Accounting</span>\n'
@@ -162,7 +161,9 @@ def update_root(root):
                      '    <div class="s-foot"></div>\n  </details>') + s[a:]
     put('finance', [en_only('📒', 'Financial Accounting: Complete Notes (17 chapters)', 'financial-accounting')],
         'For SSC CGL Tier 2 Paper III (AAO): accounting principles, standards, ratios, partnership and company accounts. <a href="/ssc-cgl-finance-economics-chapter-wise-test.html">Finance chapter tests &rarr;</a>')
-    s = s.replace('<span class="s-count">1 chapters</span>', '<span class="s-count">1 chapter</span>')
+    for sec, n in (('computer', 23), ('finance', 17)):   # one page each, counted by its chapters
+        a = s.index(f'id="{sec}"'); b = s.index('</details>', a)
+        s = s[:a] + re.sub(r'<span class="s-count">[^<]*</span>', f'<span class="s-count">{n} chapters</span>', s[a:b], count=1) + s[b:]
     s = re.sub(r'<details class="subj" id="(\w+)" open>', r'<details class="subj" id="\1">', s)
     s = re.sub(r'<tr><td>General Awareness</td><td>\d+</td><td>25</td><td>[^<]*</td></tr>',
                f'<tr><td>General Awareness</td><td>{len(gk)}</td><td>25</td><td>{len(gk) - 1} chapters live</td></tr>', s)

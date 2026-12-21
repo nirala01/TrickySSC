@@ -159,7 +159,7 @@ CHAPTER = {
   "sub": {"en": "History, five generations, CPU and devices, memory and units, number systems, software and expansions",
           "hi": "इतिहास, पाँच पीढ़ियाँ, CPU और डिवाइस, मेमोरी और इकाइयाँ, संख्या पद्धतियाँ, सॉफ़्टवेयर और पूर्ण रूप"},
   "en": EN, "hi": HI,
-  "test": "ssc-cgl-computer-fundamentals-questions.html", "notes": "computer-fundamentals-notes.html", "hub": {"section": "computer", "name": "Computer Fundamentals", "icon": "💻"},
+  "test": "ssc-cgl-computer-fundamentals-questions.html", "notes": "computer-fundamentals-notes.html", "hub": None,  # TSSC-PDFNOTES-V1: Computer on the hub = the 23-chapter notes only
   "caption": {"en": ["Generations: Vacuum tube → Transistor → IC → Microprocessor → AI",
                      "RAM = volatile · ROM = non-volatile",
                      "1 nibble = 4 bits · 1 byte = 8 bits",

@@ -162,7 +162,7 @@ CHAPTER = {
   "sub": {"en": "Network types, topologies, devices, OSI layers, protocols and ports, IP/URL basics and security terms",
           "hi": "नेटवर्क प्रकार, टोपोलॉजी, डिवाइस, OSI परतें, प्रोटोकॉल और पोर्ट, IP/URL और सुरक्षा शब्द"},
   "en": EN, "hi": HI,
-  "test": "ssc-cgl-computer-networking-questions.html", "notes": "networking-internet-notes.html", "hub": {"section": "computer", "name": "Networking & Internet", "icon": "🌐"},
+  "test": "ssc-cgl-computer-networking-questions.html", "notes": "networking-internet-notes.html", "hub": None,  # TSSC-PDFNOTES-V1: Computer on the hub = the 23-chapter notes only
   "caption": {"en": ["PAN < LAN < MAN < WAN (Internet = largest WAN)",
                      "Router → IP address · Switch → MAC address",
                      "SMTP sends mail · POP3/IMAP receive",

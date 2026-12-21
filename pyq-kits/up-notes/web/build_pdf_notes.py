@@ -109,11 +109,67 @@ FIN_FIX = [(r' \((?:as per|as given in the) course\)', ''), (r'\(as per course; 
     (r"[Tt]he course's", "a standard text's"), (r'\b[Tt]he course\b', 'a standard text'),
     (r'\bcourse (says|view|answers|uses|writes|reverses|gives|lists|applies|cites|places|calls|quotes|shows|text)', r'textbook \1'),
     (r'Course says', 'Text says'), (r'\(course also', '(some texts also'), (r'\bcourse\)', 'some texts)'), (r'\(course;', '(some texts;'), (r'; course ', '; some texts ')]
+
+# TSSC-PDFNOTES-V1: the notes stand on their own — no remarks about the book or teacher they were made from
+SRC_FIX = [
+ (r'Exam note: a standard text lists owners as internal users; many texts treat shareholders as external and only management as internal\.',
+  'Exam note: owners are sometimes listed as internal users, but shareholders are usually treated as external and only management as internal.'),
+ (r'Exam note: a standard text lists share premium among capital reserve sources; under the Companies Act, share premium goes',
+  'Exam note: share premium is often listed among capital reserve sources, but under the Companies Act it goes'),
+ (r' ?\(some texts also lists owners\)', ' (owners are sometimes listed too)'),
+ (r'"Owners are internal users" — textbook view; many texts call shareholders external\.', '"Owners are internal users" — sometimes listed so, but shareholders are usually treated as external.'),
+ (r" ?Exam note: a standard text's cash-purchase example shows cash falling by Rs 50,000 for an Rs 80,000 machine — a typo; both sides change by Rs 80,000\.", ' In a cash purchase of an Rs 80,000 machine, both sides change by Rs 80,000.'),
+ (r'Exam note: a standard text says "debit to furniture account" for the plant purchase — a slip; debit Plant and Machinery\.', 'Exam note: for a plant purchase, debit Plant and Machinery (not Furniture).'),
+ (r'Common placement errors corrected in a standard text:', 'Common placement errors to correct:'),
+ (r'GST rates in these examples follow a standard text;', 'GST rates in these examples are the older ones;'),
+ (r'SMC limits: textbook gives Rs 50 crore turnover / Rs 10 crore borrowings; 2021 Rules raised them', 'SMC limits: earlier Rs 50 crore turnover / Rs 10 crore borrowings; the 2021 Rules raised them'),
+ (r'Non-corporate entities: textbook gives 3 levels;', 'Non-corporate entities: earlier 3 levels;'),
+ (r'\(textbook uses NI\)', '(using net income)'),
+ (r" ?· \(some texts also shows interest on partner's loan\)", ''),
+ (r" ?\(as a standard text's own illustrations treat it\)", ''),
+ (r'\(some texts; often via Revaluation A/c\)', '(often via Revaluation A/c)'),
+ (r' ?\(textbook shows it in appropriation\)', ''),
+ (r'Exam note: a standard text says a private company must have a "minimum prescribed paid-up capital" — the minimum', 'Exam note: the minimum'),
+ (r'Exam note: a standard text quotes Section 86 for kinds of share capital — the correct section is Section 43 \(s\. 86 deals with registration of charges\)\.',
+  'Exam note: kinds of share capital are in Section 43 (not s. 86, which deals with registration of charges).'),
+ (r'Exam note: a standard text calls Table A the "Memorandum of Association" — Table A', 'Exam note: Table A'),
+ (r' ?Exam note: a standard text caption for the partial case says "200 forfeited shares reissued" — only 100 were reissued\.', ''),
+ (r' — textbook cites Castrol India, Philips India', ' — e.g. Philips India (delisted)'),
+ (r'Exam note: Castrol India is still listed on NSE/BSE; Philips India did delist\. Treat the Castrol example with caution\. ', ''),
+ (r'Exam note: a standard text writes the Tribunal orders "winding up … without dissolution" — the correct phrase is dissolution without winding up \(s\. 232\)\.',
+  'Exam note: the Tribunal orders dissolution without winding up (s. 232) — not "winding up without dissolution".'),
+ (r' ?Exam note: a standard text table is dated "1\.4\.2010" though acquisition is 7\.4\.2020, and labels a row "Share Capital Reserve" — read as Share Capital\.', ''),
+ (r"Exam note: a standard text places Minority Interest under shareholders' funds — it appears", 'Exam note: Minority Interest appears'),
+ (r' ?\(textbook reverses the phrase\)', ''),
+ (r' ?\(textbook writes 63\(2\)\)', ''),
+ (r'DRR: textbook says 100% of the amount', 'DRR: earlier 100% of the amount'),
+ (r'Exam note: a standard text reads "casual" variables — the correct term is causal\.', 'Exam note: the term is causal variables (not "casual").'),
+ (r'Exam note: a standard text applies the 10% SLM rate', 'Exam note: here the 10% SLM rate is applied'),
+ (r'Exam note: a standard text says entrance fees are capitalised, yet its I&amp;E pro-forma lists "By Entrance Fees" as income — in exams, follow the question; absent instructions many texts treat entrance fees as revenue\.',
+  'Exam note: entrance fees are sometimes capitalised and sometimes shown as income ("By Entrance Fees" in the I&amp;E account) — in exams, follow the question; without instructions, treat them as revenue.'),
+ (r'Entrance fees — textbook says capitalise; follow the question\.', 'Entrance fees — capitalise or treat as income, as the question says.'),
+ (r" ?Exam note: a standard text's bill format shows Rs 2,00,000 though the example sale is Rs 50,000\.", ''),
+ (r'These notes follow a standard text, but the points below differ from it or have changed since it was written\.', 'The points below are older positions you may still see in books, and rules that have changed recently.'),
+ (r'<th>Text says</th>', '<th>Older / common view</th>'),
+]
+APX_DROP = ('Dual aspect example (ch 2)', 'Plant purchase entry (ch 3)', 'Cash flow illustration (ch 6)', 'Reissue illustration (ch 9)', 'Table A (ch 9)',
+            'Likert variables (ch 12)', 'Sale of PPE (ch 14)', 'NPO entrance fees (ch 15)', 'Bill format (ch 16)', 'Castrol India (ch 10)')
+def no_source(h):
+    def el(m):    # work on plain text inside one element (bold is dropped only where a line changes)
+        inner = m[2]; plain = re.sub(r'</?b>', '', inner); new = plain
+        for a, b in SRC_FIX: new = re.sub(a, b, new)
+        return m[0] if new == plain else f'<{m[1]}{m[3] or ""}>{new}</{m[1]}>'
+    h = re.sub(r'<(p|li|td|th)((?:(?!</?(?:p|li|td|th)\b).)*?)</\1>', lambda m: el(type('M', (), {'__getitem__': lambda s, i: (m[0], m[1], re.sub(r'^[^>]*>', '', m[2]), re.match(r'^[^>]*', m[2])[0])[i]})()), h, flags=re.S)
+    h = re.sub(r'<tr><td>([^<]*)</td>.*?</tr>', lambda m: '' if m[1].replace('&amp;', '&') in APX_DROP else m[0], h)
+    h = re.sub(r'<th>Text says</th>', '<th>Older / common view</th>', h)
+    return h
+
 def prep(c, fin=False):
     h = c['html']
     if fin:   # the source PDF was written from a course; these notes stand on their own
         for a, b in FIN_FIX: h = re.sub(a, b, h)
         h = re.sub(r'\bthe a standard text', 'a standard text', h).replace('a standard text text', 'a standard text')
+        h = no_source(h)
         h = re.sub(r';? ?a standard text gives the solutions as images\.?', '.', h).replace('(course solutions are images)', '').replace('; course answers are images', '').replace(' (solution are images)', '').replace('; textbook answers are images', '')
     h = re.sub(r'<p>\s*Answer key:', '<p class="ak"><b>Answer key:</b>', h)
     return h
@@ -128,7 +184,7 @@ if __name__ == '__main__':
         ch = [(re.sub(r'^[BCP]\d+\.\s*', '', c['title']), prep(c)) for c in sci if re.match(rf'^{pre}\d+\.', c['title'])]
         made.append(page(slug, 'en', name, f'General Science · {len(ch)} chapters · SSC CGL, CHSL, MTS, CPO', ch, 'gk'))
     fin = chapters('fin.pdf')
-    ch = [(re.sub(r'^Chapter \d+ — ', '', c['title']).replace('Course Errors', 'Common Errors'), prep(c, True)) for c in fin]
+    ch = [(re.sub(r'^Chapter \d+ — ', '', c['title']).replace('Course Errors and Recent Updates', 'Recent Updates and Common Mistakes'), prep(c, True)) for c in fin]
     made.append(page('financial-accounting', 'en', 'Financial Accounting', f'Finance and Accounts · {len(ch)} chapters and appendices · SSC CGL Tier 2 (AAO)', ch,
                      'finance', cta_kind='finance', desc='Free Financial Accounting notes for SSC CGL Tier 2 Paper III (AAO): principles, accounting process, standards, ratios, partnership, company accounts and practice MCQs.'))
     # Indian Polity: the 12 Constitution chapters on one page
