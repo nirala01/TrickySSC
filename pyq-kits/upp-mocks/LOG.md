@@ -13,8 +13,9 @@
 | Set | Tests (ids) | Level (E/M/H) | Built | Dedup | CSVs + checks | Uploaded |
 |---|---|---|---|---|---|---|
 | 1 | GK 1, Hindi 51, Numerical 101, Reasoning 151 | 105/41/4 | 2026-12-19 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
+| 2 | GK 2, Hindi 52, Numerical 102, Reasoning 152 | 105/41/4 | 2026-12-22 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 2** (`s02`, ids 2 / 52 / 102 / 152), level 105/41/4.
+**Next set: Sectional Set 3** (`s03`, ids 3 / 53 / 103 / 153), level 105/41/4.
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -81,3 +82,10 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Mock 3: Q42 replaced (same source word as a chapter-test question). 0 repeats, 13 looked at and kept.
 - Sectional Set 1: Q92 (same question as a chapter test) and Q111 (same numbers as a chapter test) replaced; solution figure of Q111 redrawn. 0 repeats, 12 looked at and kept.
 - Each replacement keeps its chapter, level and answer letter. All three rebuilt, `checks: none failed`. Private store updated (`m01.json`, `m03.json`, `s01.json`, `mocks.jsonl`). Files made before this must not be uploaded.
+
+## 2026-12-22 – Sectional Set 2
+- GK 38, Hindi 37, Numerical 34, Reasoning 41; 22 question figure images (7 questions), 20 solution figures; answers A37 B37 C39 D37.
+- Dedup: ideas checked before writing; 17 questions replaced or given new words and numbers after it (repeats and near matches); final check 0 repeats against 40,190 questions, 8 looked at and kept.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); 6 current affairs facts (April–December 2026) and the 2026 award questions checked by web search.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 42 images, 0 errors.
+- Sources and the new index are in the private store (`s02.json`, `mocks.jsonl`).
