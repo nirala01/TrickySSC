@@ -4817,6 +4817,14 @@ onAuthStateChanged(_auth, async user => {
 .tsscMP-cb.tsscMP-rb.sm .nm{color:#164E63;}
 .tsscMP-cb.tsscMP-rb.sm .now{color:#0E7490;}
 .tsscMP-cb.tsscMP-rb.sm .sv{background:#0E7490;}
+/* TSSC-SMBEST-V1 (2026-12-21) — Station Master: blinking BEST SELLER badge and mock count */
+.tsscMP-cb.tsscMP-rb.sm .best,.tsscMP-cb.tsscMP-rb.sm .cnt{background:#DC2626;color:#fff;border-radius:100px;font-weight:700;
+  white-space:nowrap;animation:tsscMPbest .7s ease-in-out infinite alternate;}
+.tsscMP-cb.tsscMP-rb.sm .best{position:absolute;top:-11px;right:10px;padding:.1rem .6rem;font-size:.74rem;letter-spacing:.8px;}
+.tsscMP-cb.tsscMP-rb.sm .cnt{display:inline-block;padding:.05rem .6rem;margin:.1rem 0 .12rem;font-size:.95rem;letter-spacing:.3px;}
+@keyframes tsscMPbest{0%,30%{background:#DC2626;color:#fff;box-shadow:0 0 0 0 rgba(220,38,38,.55)}
+  70%,100%{background:#FDE047;color:#7F1D1D;box-shadow:0 0 0 5px rgba(220,38,38,0)}}
+@media(prefers-reduced-motion:reduce){.tsscMP-cb.tsscMP-rb.sm .best,.tsscMP-cb.tsscMP-rb.sm .cnt{animation:none}}
 [data-mp-main] .tsscMP-rb + .tsscMP-singles,[data-mp-main] .tsscMP-rb ~ .tsscMP-singles{margin-top:.8rem;}
 /* combo rows */
 .tsscMP-cb{position:relative;display:flex;align-items:center;gap:.6rem;text-decoration:none;color:#1A202C;
@@ -4908,7 +4916,7 @@ onAuthStateChanged(_auth, async user => {
         <span class="tag">&#11088; ALL ACCESS PASS</span>
         <span class="who">
           <span class="nm">All Mocks Pass &middot; 1 year</span>
-          <span class="ct">All 420 mocks: SSC CGL + CHSL + GD + MTS + RRB NTPC + Station Master</span>
+          <span class="ct">All 615 mocks: SSC CGL + CHSL + GD + MTS + RRB NTPC + Station Master</span>
           <span class="up">+ every new mock series added in the year</span>
         </span>
         <span class="pr"><span class="was">&#8377;294</span><span class="now">&#8377;99</span><span class="sv">1 YEAR</span></span>
@@ -4917,16 +4925,18 @@ onAuthStateChanged(_auth, async user => {
         <span class="tag">BEST VALUE &middot; COMBO</span>
         <span class="who">
           <span class="nm">SSC CGL <i>+</i> SSC CHSL</span>
-          <span class="ct">180 mocks &middot; 100 CGL + 80 CHSL &middot; Tier 1 + Tier 2</span>
+          <span class="ct">270 mocks &middot; 150 CGL + 120 CHSL &middot; Tier 1 + Tier 2</span>
         </span>
         <span class="pr"><span class="was">&#8377;98</span><span class="now">&#8377;79</span><span class="sv">SAVE &#8377;19</span></span>
       </a>
       <!-- TSSC-RAILMAIN-V1 (2026-11-22): RRB Station Master, then RRB NTPC Graduate, under the CGL + CHSL combo -->
       <a class="tsscMP-cb tsscMP-rb sm" data-mp-grants="rrb-sm-mocks" href="https://trickyssc.com/rrb-station-master-mock-test.html">
         <span class="tag">&#128646; NEW &middot; RAILWAY</span>
+        <span class="best">&#128293; BEST SELLER</span>
         <span class="who">
           <span class="nm">RRB Station Master</span>
-          <span class="ct">60 mocks &middot; new 2026 pattern</span>
+          <span class="cnt">125 mocks</span>
+          <span class="ct">100 Selection + 25 Topper Level (by 31 Dec)</span>
         </span>
         <span class="pr"><span class="now">&#8377;49</span><span class="sv">1 YEAR</span></span>
       </a>
@@ -4934,7 +4944,7 @@ onAuthStateChanged(_auth, async user => {
         <span class="tag">&#128646; RAILWAY &middot; GRADUATE LEVEL</span>
         <span class="who">
           <span class="nm">RRB NTPC Graduate</span>
-          <span class="ct">60 mocks &middot; CBT-1</span>
+          <span class="ct">100 mocks &middot; 60 CBT 1 + 40 CBT 2</span>
         </span>
         <span class="pr"><span class="now">&#8377;49</span><span class="sv">1 YEAR</span></span>
       </a>
@@ -4959,7 +4969,7 @@ onAuthStateChanged(_auth, async user => {
         <span class="tag">&#128646; NEW &middot; RAILWAY COMBO</span>
         <span class="who">
           <span class="nm">RRB NTPC <i>+</i> Station Master</span>
-          <span class="ct">120 mocks &middot; 60 NTPC + 60 Station Master</span>
+          <span class="ct">225 mocks &middot; 100 NTPC + 125 Station Master</span>
         </span>
         <span class="pr"><span class="was">&#8377;98</span><span class="now">&#8377;79</span><span class="sv">SAVE &#8377;19</span></span>
       </a>
@@ -4968,7 +4978,7 @@ onAuthStateChanged(_auth, async user => {
         <span class="tag">NEW</span>
         <span class="who">
           <span class="nm">SSC CHSL <i>+</i> SSC GD</span>
-          <span class="ct">140 mocks &middot; 80 CHSL + 60 GD</span>
+          <span class="ct">180 mocks &middot; 120 CHSL + 60 GD</span>
         </span>
         <span class="pr"><span class="was">&#8377;98</span><span class="now">&#8377;79</span><span class="sv">SAVE &#8377;19</span></span>
       </a>
