@@ -147,7 +147,6 @@ def update_root(root):
     gk.insert(k, live('📜', 'Indian Polity and Constitution', 'indian-polity-constitution'))
     k = next(j for j, r in enumerate(gk) if '/general-science-notes.html' in r) + 1
     gk[k:k] = [en_only('⚛️', 'Physics', 'physics'), en_only('🧪', 'Chemistry', 'chemistry'), en_only('🧬', 'Biology', 'biology')]
-    gk += [soon('Current Affairs')]
     put('gk', gk, 'General Awareness notes: History, Polity, Geography, Economy, Physics, Chemistry, Biology, Art and Culture and Static GK. '
                   '<a href="/ssc-cgl-gk-chapter-wise-test.html">GK chapter tests &rarr;</a>')
     ca = ('<li class="topic live"><span class="t-ico">🖥️</span><span class="t-name">Computer Awareness: Complete Notes (23 chapters)</span>'
@@ -166,7 +165,7 @@ def update_root(root):
         s = s[:a] + re.sub(r'<span class="s-count">[^<]*</span>', f'<span class="s-count">{n} chapters</span>', s[a:b], count=1) + s[b:]
     s = re.sub(r'<details class="subj" id="(\w+)" open>', r'<details class="subj" id="\1">', s)
     s = re.sub(r'<tr><td>General Awareness</td><td>\d+</td><td>25</td><td>[^<]*</td></tr>',
-               f'<tr><td>General Awareness</td><td>{len(gk)}</td><td>25</td><td>{len(gk) - 1} chapters live</td></tr>', s)
+               f'<tr><td>General Awareness</td><td>{len(gk)}</td><td>25</td><td>All {len(gk)} chapters live</td></tr>', s)
     s = s.replace('<tr><td>General Awareness</td><td>11</td><td>25</td><td>Coming soon</td></tr>',
                   f'<tr><td>General Awareness</td><td>{len(gk)}</td><td>25</td><td>{len(gk) - 2} chapters live</td></tr>')
     s = s.replace('New chapters are published regularly, subject by subject. Quantitative Aptitude and Reasoning\n        are complete; English and General Awareness follow.',
