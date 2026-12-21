@@ -453,6 +453,8 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:#F0F4F8;min-height:10
 .dot.current         {border-color:#FF6B00;font-weight:700;color:#FF6B00;background:#FFF3E8;box-shadow:0 0 0 2px rgba(255,107,0,0.2);}
 .dot.skipped         {background:#FEF9C3;border-color:#EAB308;color:#713F12;}
 .dot.marked          {background:#EEF2FF;border-color:#6366F1;color:#4338CA;}
+.dot.marked.ans{position:relative;}
+.dot.marked.ans::after{content:'';position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:#22C55E;}
 
 /* Progress bar */
 .progress-wrap{padding:0 14px 14px;}
@@ -2727,7 +2729,7 @@ function updateGrid(){
   questions.forEach((_,i)=>{
     let cls='dot';
     if(!inActiveTS(i)) cls+=' locked';
-    if(markedForReview[i]) cls+=' marked';
+    if(markedForReview[i]) cls+=' marked'+(answers[i]!==undefined?' ans':'');
     else if(answers[i]) cls+=' answered';
     if(i===currentQ) cls+=' current';
     const d=document.getElementById('dot'+i);if(d)d.className=cls;
@@ -2741,7 +2743,7 @@ function updateGrid(){
           const lk=!inActiveTS(i);
           let cls='dot';
           if(lk) cls+=' locked';
-          if(markedForReview[i]) cls+=' marked';
+          if(markedForReview[i]) cls+=' marked'+(answers[i]!==undefined?' ans':'');
           else if(answers[i]) cls+=' answered';
           if(i===currentQ) cls+=' current';
           return '<div class="'+cls+'"'+(lk?'':' onclick="goQ('+i+');closeDrawer()"')+'>'+(i+1)+'</div>';
@@ -2753,7 +2755,7 @@ function updateGrid(){
         const lk=!inActiveTS(i);
         let cls='dot';
         if(lk) cls+=' locked';
-        if(markedForReview[i]) cls+=' marked';
+        if(markedForReview[i]) cls+=' marked'+(answers[i]!==undefined?' ans':'');
         else if(answers[i]) cls+=' answered';
         if(i===currentQ) cls+=' current';
         return '<div class="'+cls+'"'+(lk?'':' onclick="goQ('+i+');closeDrawer()"')+'>'+(i+1)+'</div>';
