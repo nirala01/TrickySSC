@@ -1851,6 +1851,8 @@ async function init(){
     const c=document.querySelector('.instr-mark-row.correct .instr-mark-val'), w=document.querySelector('.instr-mark-row.wrong .instr-mark-val'),
           wd=document.querySelector('.instr-mark-row.wrong .instr-mark-desc'), nt=document.querySelector('.instr-marking-note'), mx=document.getElementById('cwInstrMax');
     if(c) c.textContent='+'+CW_POS.toFixed(2); if(w) w.textContent='0'; if(wd) wd.textContent='No negative marking';
+    const tb=document.getElementById('cwModeTimed'), tm=document.getElementById('timer');
+    if(tb) tb.textContent='\u23F1 Timed \u00b7 '+CW_MINS+':00'; if(tm) tm.textContent=CW_MINS+':00';
     if(nt&&mx){ nt.textContent='Total marks = Correct \u00d7 '+CW_POS+' (no negative marking) \u2022 Maximum marks: '; nt.appendChild(mx); }
   }catch(_){} }
 
