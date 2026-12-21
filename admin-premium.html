@@ -501,6 +501,7 @@ function intentRow(d) {
     failedAt: v.failedAt || '',            /* TSSC-INTENT-V2 */
     lastError: v.lastError || '',
     build: v.build || '',
+    tapped: v.tapped || '', lockTaps: Number(v.lockTaps) || 0, tappedAt: ts(v.tappedAt),   /* TSSC-LOCKTAP-V1 */
     loginType: ''
   };
 }
@@ -681,7 +682,8 @@ function filtered() {
    retried and succeeded. Before this, the reason was recorded but only shown
    for people with NO order, so the "created" rows had no explanation. */
 const WHY_STAGE = { opened: 'opened the popup', details: 'filled in details',
-                    razorpay: 'Razorpay opened, no result yet', paid: 'paid', failed: 'failed' };
+                    razorpay: 'Razorpay opened, no result yet', paid: 'paid', failed: 'failed',
+                    'locked-app': 'tapped a locked test in the app' };   /* TSSC-LOCKTAP-V1 */
 const WHY_WHERE = { order: 'order call failed', razorpay: 'payment failed in Razorpay',
                     dismissed: 'closed the Razorpay window', form: 'form not accepted',
                     warning: 'backed out at the notice', prefill: 'profile read stalled' };
@@ -884,14 +886,18 @@ function renderIntents() {
      says WHERE the try died, not just that it did. */
   const label = { opened: 'Opened the popup', details: 'Filled in details',
                   razorpay: 'Razorpay opened', paid: 'Paid', failed: 'Failed',
-                  'google-play': 'Google Play opened (app)' };   /* TSSC-PLAYPAY-V1 */
+                  'google-play': 'Google Play opened (app)',     /* TSSC-PLAYPAY-V1 */
+                  'locked-app': 'Tapped a locked test (app)' };   /* TSSC-LOCKTAP-V1 (2026-12-21) */
   const whereLabel = { order: 'order call failed', razorpay: 'payment failed in Razorpay',
                        dismissed: 'closed the Razorpay window',
                        form: 'form not accepted', warning: 'backed out at the notice',
                        prefill: 'profile read stalled',   /* TSSC-HANG-V1 */
                        'google-play': 'payment failed in Google Play (app)', verify: 'paid in app, pass not opened' };
   const stageCell = i => {
-    const pill = `<span class="pill ${i.stage === 'failed' ? 'p-fail' : 'p-stage'}">${esc(label[i.stage] || i.stage)}</span>`;
+    /* TSSC-LOCKTAP-V1: the locked test the student last tapped in the app, and how many locked taps so far */
+    const tap = (i.tapped || i.lockTaps)
+      ? `<div class="em" style="margin-top:.25rem">App: last locked test tapped${i.tapped ? ' <b class="mono">' + esc(i.tapped) + '</b>' : ''}${i.lockTaps ? ' · ' + i.lockTaps + ' locked tap' + (i.lockTaps > 1 ? 's' : '') : ''}</div>` : '';
+    const pill = `<span class="pill ${i.stage === 'failed' ? 'p-fail' : 'p-stage'}">${esc(label[i.stage] || i.stage)}</span>` + tap;
     if (i.stage !== 'failed' && !i.lastError) return pill;
     const where = whereLabel[i.failedAt] || i.failedAt || '';
     return pill + `<div class="em" style="margin-top:.25rem">${esc(where)}${where && i.lastError ? ' — ' : ''}${esc(i.lastError)}</div>`;
@@ -1751,6 +1757,7 @@ function autoCandidates() {
   });
   INTENTS.forEach(i => {                                         /* popup / Razorpay, no order */
     if (withOrders.has(i.uid) || i.stage === 'paid' || !fuWants(i) || i.review || isGoogleReview(i.email, {})) return;
+    if (i.stage === 'locked-app') return;   /* TSSC-LOCKTAP-V1: a locked tap in the app gets no AUTOMATIC mail; the Email / WhatsApp buttons stay */
     out.push({ rec: i, last: i.lastAt || 0 });
   });
   return out.filter(c => {

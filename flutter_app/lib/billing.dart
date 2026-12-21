@@ -146,6 +146,42 @@ class Billing with WidgetsBindingObserver {
     }, SetOptions(merge: true)).catchError((_) {});
   }
 
+  /// TSSC-LOCKTAP-V1 (2026-12-21): a signed-in student tapped a locked test. Saved on the same
+  /// checkoutIntents/{uid} record the website writes when its pass popup opens, so admin-premium.html lists
+  /// the student under "Started, not paid" with the test they tapped. The screen puts the test in
+  /// [lockedWhat] just before it asks for the pass. [sheet] = the buy sheet opens next (it writes the
+  /// 'opened' stage itself), so only the tapped test is added. Never awaited, never shown to the student.
+  String lockedWhat = '';
+  String _lockLast = '';
+  DateTime _lockAt = DateTime.fromMillisecondsSinceEpoch(0);
+  void noteLockedTap(String courseId, {required bool sheet}) {
+    final what = lockedWhat;
+    lockedWhat = '';
+    final u = FirebaseAuth.instance.currentUser;
+    if (u == null) return;
+    final now = DateTime.now(); // the same test tapped again and again is one note
+    if (what == _lockLast && now.difference(_lockAt).inSeconds < 20) return;
+    _lockLast = what;
+    _lockAt = now;
+    FirebaseFirestore.instance.collection('checkoutIntents').doc(u.uid).set({
+      'uid': u.uid,
+      'email': u.email ?? '',
+      'page': 'android-app',
+      'build': 'app-$appVersion',
+      'tapped': what,
+      'tappedAt': FieldValue.serverTimestamp(),
+      'lockTaps': FieldValue.increment(1),
+      if (!sheet) ...{
+        'stage': 'locked-app',
+        'courseId': courseId,
+        'clicks': FieldValue.increment(1),
+        'lastAt': FieldValue.serverTimestamp(),
+        'failedAt': '',
+        'lastError': '',
+      },
+    }, SetOptions(merge: true)).catchError((_) {});
+  }
+
   // ---- TSSC-PAYTRACK-V1 (2026-12-05): every step of an app payment, for the tracker on admin-premium.html.
   // Sent to the trickyssc-play Worker (POST /track), which keeps one record per attempt (no Firestore rules
   // change). An attempt starts at the Buy tap; its id is kept on the phone per pass, so a slow payment that

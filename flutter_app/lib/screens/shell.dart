@@ -329,10 +329,13 @@ class _AppShellState extends State<AppShell> {
   void _buy() {
     // TSSC-UGHOLD-V1: already holds this course's pass, but the course is on hold
     if (widget.exam.held && heldOwned.contains(widget.exam.pass)) {
+      Billing.I.lockedWhat = '';
       _say('Available by ${widget.exam.holdDay}. Your ${widget.exam.name} pass opens these mocks on ${widget.exam.holdDay}.');
       return;
     }
-    if (!sellInApp || widget.exam.passSoon) return _showLocked(); // TSSC-WEBONLY-V1, TSSC-PASSSOON-V1
+    final sheet = sellInApp && !widget.exam.passSoon;
+    Billing.I.noteLockedTap(widget.exam.pass, sheet: sheet); // TSSC-LOCKTAP-V1: shows on admin-premium.html
+    if (!sheet) return _showLocked(); // TSSC-WEBONLY-V1, TSSC-PASSSOON-V1
     Billing.I.showBuySheet(context, widget.exam);
   }
 
@@ -517,6 +520,7 @@ class _AppShellState extends State<AppShell> {
   Future<void> _startMock(MockItem m) async {
     final exam = widget.exam;
     if (!_open(m)) {
+      Billing.I.lockedWhat = mockBase(exam, m); // TSSC-LOCKTAP-V1
       _buy();
       return;
     }

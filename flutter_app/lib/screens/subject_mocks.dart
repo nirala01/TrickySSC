@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../ui/dark.dart';
 import '../ui/nav.dart';
 
+import '../billing.dart';
 import '../data.dart';
 import '../test/engine.dart';
 import '../test/test_screen.dart';
@@ -135,6 +136,7 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
   Future<void> _start(MockItem m) async {
     final exam = widget.exam;
     if (!_open(m)) {
+      Billing.I.lockedWhat = '${mockBase(exam, m)} ($_subject)'; // TSSC-LOCKTAP-V1
       widget.onBuy();
       return;
     }

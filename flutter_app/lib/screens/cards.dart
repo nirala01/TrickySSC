@@ -16,6 +16,7 @@ import '../ui/dark.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:http/http.dart' as http;
 
+import '../billing.dart';
 import '../data.dart';
 import '../ui/nav.dart';
 import '../ui/soft.dart';
@@ -238,6 +239,7 @@ class _CardScreenState extends State<CardScreen> {
     final a = m == null ? null : last[mockBase(exam, m)];
     void read() {
       if (!open) {
+        Billing.I.lockedWhat = m == null ? 'notes' : '${mockBase(exam, m)} (notes)'; // TSSC-LOCKTAP-V1
         widget.onLocked();
         return;
       }
