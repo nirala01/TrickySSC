@@ -278,7 +278,7 @@ MOCK_PROMO = r"""
         <span class="tag">&#11088; ALL ACCESS PASS</span>
         <span class="who">
           <span class="nm">All Mocks Pass &middot; 1 year</span>
-          <span class="ct">All 615 mocks: SSC CGL + CHSL + GD + MTS + RRB NTPC + Station Master</span>
+          <span class="ct">All 715 mocks: SSC CGL + CHSL + GD + MTS + RRB NTPC + NTPC UG + Station Master</span>
           <span class="up">+ every new mock series added in the year</span>
         </span>
         <span class="pr"><span class="was">&#8377;294</span><span class="now">&#8377;99</span><span class="sv">1 YEAR</span></span>
@@ -400,9 +400,9 @@ MOCK_PROMO = r"""
   // single plans that qualify for the add-on price say so and open it.
   /* TSSC-UPGRADEONLY-V1 (2026-11-17) — a pass holder is shown only the upgrade to the All
      Mocks Pass (Rs 49 for 1 series held, Rs 20 for 2); 3 or more held: no popup. */
-  var S5=['ssc-cgl-mocks','ssc-chsl-mocks','ssc-gd-mocks','ssc-mts-mocks','rrb-ntpc-mocks','rrb-sm-mocks'], held=0;
+  var S5=['ssc-cgl-mocks','ssc-chsl-mocks','ssc-gd-mocks','ssc-mts-mocks','rrb-ntpc-mocks','rrb-ntpc-ug-mocks','rrb-sm-mocks'], held=0;   /* TSSC-SYNC-V2: NTPC UG counted */
   for(var h5=0;h5<S5.length;h5++) if(owns(S5[h5])) held++;
-  if(owns('all-mocks') || held>=3) return;
+  if(owns('all-mocks') || held>=S5.length) return;   /* TSSC-SYNC-V2: 3+ held get the 2-series upgrade */
   var rows=box.querySelectorAll('[data-mp-grants]'), shown=0;
   for(var r=0;r<rows.length;r++){
     var el=rows[r], keys=(el.getAttribute('data-mp-grants')||'').split(' '), hit=false;
@@ -411,13 +411,13 @@ MOCK_PROMO = r"""
        Rs 49, 2 held Rs 20 — display only, the charge comes from config/pricing);
        hidden for someone who already holds 3 or more series. */
     if(el.className.indexOf('tsscMP-all')!==-1){
-      if(held>=3){ el.hidden=true; continue; }
+      if(held>=S5.length){ el.hidden=true; continue; }
       if(held>0){
-        var more=[49,20][held-1], set=function(c,t){ var x=el.querySelector(c); if(x) x.textContent=t; };
+        var more=[49,20][Math.min(held,2)-1], set=function(c,t){ var x=el.querySelector(c); if(x) x.textContent=t; };
         set('.tag','\u2B50 UPGRADE FOR YOU');
         set('.nm','Upgrade to All Mocks Pass');
         set('.ct','You already hold '+(held===1?'a mock pass':held+' mock passes')+' \u2014 pay only the difference');
-        set('.up','All SSC CGL, CHSL, GD, MTS, RRB NTPC & Station Master mocks + every new series, for 1 year');
+        set('.up','All SSC CGL, CHSL, GD, MTS, RRB NTPC, NTPC UG & Station Master mocks + every new series, for 1 year');
         set('.was','\u20B999'); set('.now','+\u20B9'+more); set('.sv','UPGRADE');
       }
       shown++; continue;
