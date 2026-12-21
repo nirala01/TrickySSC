@@ -164,8 +164,16 @@ def no_source(h):
     h = re.sub(r'<th>Text says</th>', '<th>Older / common view</th>', h)
     return h
 
+# a drawing and a table on top of each other in the PDF: the machine-cycle table written out
+CYCLE = ('<div class="tw wide"><table><thead><tr><th>Step</th><th>What happens</th><th>Done by</th></tr></thead><tbody>'
+         '<tr><td>1. Fetch</td><td>The instruction is brought from memory into the IR, using the address in the PC. Then the PC moves to the next instruction</td><td>Control Unit</td></tr>'
+         '<tr><td>2. Decode</td><td>The instruction is understood: which operation and which data</td><td>Control Unit</td></tr>'
+         '<tr><td>3. Execute</td><td>The operation is carried out (add, compare, move data)</td><td>ALU</td></tr>'
+         '<tr><td>4. Store (write back)</td><td>The result is saved in a register or in memory</td><td>CU, registers, memory</td></tr></tbody></table></div>')
 def prep(c, fin=False):
     h = c['html']
+    h = re.sub(r'<div class="tw wide"><table><thead><tr><th></th><th>Fetch</th>.*?</table></div>', CYCLE, h, flags=re.S)
+    h = re.sub(r'<p>(?:<b>)?Sources?:.*?</p>', '', h)   # no references to where the notes were taken from
     if fin:   # the source PDF was written from a course; these notes stand on their own
         for a, b in FIN_FIX: h = re.sub(a, b, h)
         h = re.sub(r'\bthe a standard text', 'a standard text', h).replace('a standard text text', 'a standard text')

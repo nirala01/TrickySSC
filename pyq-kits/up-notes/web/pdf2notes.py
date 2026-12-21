@@ -32,10 +32,30 @@ def convert(path, cfg):
     items = []          # (page, y, kind, payload)
     for pno, page in enumerate(d):
         if pno in cfg.get('skip_pages', ()): continue
-        tabs = page.find_tables().tables
-        boxes = [t.bbox for t in tabs]
+        tabs = list(page.find_tables().tables)
+        boxes = []
+        lines_all = [l for b in page.get_text('dict')['blocks'] if b.get('type') == 0 for l in b['lines']]
         for t in tabs:
             rows = [[(c or '').replace('\n', ' ').strip() for c in r] for r in t.extract()]
+            # a framed box of text (not a table): read as text
+            if any(len(c) > 300 for r in rows for c in r) or any(r and re.match(r'^[A-Z]?\d+\.\d+\s', r[0]) for r in rows[1:]):
+                if not getattr(t, '_inner', False):   # a real table may sit inside the box
+                    for x in page.find_tables(clip=fitz.Rect(t.bbox) + (3, 3, -3, -3)).tables:
+                        if tuple(round(v) for v in x.bbox) != tuple(round(v) for v in t.bbox): x._inner = True; tabs.append(x)
+                continue
+            boxes.append(t.bbox)
+            # a header cell of two lines can start just above the table's frame: those first lines belong to the header
+            try: cols = [c for c in t.rows[0].cells]
+            except Exception: cols = []
+            if rows and cols and len(cols) == len(rows[0]):
+                top = t.bbox[1]; extra = [''] * len(cols)
+                for l in sorted(lines_all, key=lambda l: l['bbox'][1]):
+                    x0, y0, x1, y1 = l['bbox']; cx = (x0 + x1) / 2; tx = ''.join(sp['text'] for sp in l['spans']).strip()
+                    if not tx or not (top - 16 <= y0 and y1 <= top + 2): continue
+                    for i, c in enumerate(cols):
+                        if c and c[0] - 1 <= cx <= c[2] + 1:
+                            extra[i] = (extra[i] + ' ' + tx).strip(); boxes.append(l['bbox']); break
+                rows[0] = [(e + ' ' + r).strip() for e, r in zip(extra, rows[0])]
             rows = [r for r in rows if any(r)]
             j = []      # a cell that wrapped onto a new line comes back as a row with an empty first cell
             for r in rows:
@@ -46,7 +66,7 @@ def convert(path, cfg):
                     j[-1][0] = (j[-1][0] + ' ' + r[0]).strip()
                 else: j.append(r)
             rows = j
-            if rows: items.append((pno, t.bbox[1], 'table', rows))
+            if rows: items.append((pno, t.bbox[1], 'table', rows, cols))
         for b in page.get_text('dict')['blocks']:
             if b.get('type') != 0: continue
             lines = []
@@ -63,11 +83,38 @@ def convert(path, cfg):
                 if run: items.append((pno, run[0][0][1], 'lines', list(run))); run.clear()
             prev = None
             for ln in lines:
+                if re.fullmatch(r'[→←↓↑⇒➜➔]+', ln[2]): continue   # an arrow of a flow drawing, not text
                 k = cfg['kind'](ln[1], ln[2])
-                if prev is not None and (k != prev or k != 'p' or BUL.match(ln[2])): flush()
+                cont = k == prev and k in ('h3', 'h4') and not re.match(r'^[A-Z]?\d+(\.\d+)?\s', ln[2])   # a heading on two lines
+                if prev is not None and not cont and (k != prev or k != 'p' or BUL.match(ln[2])): flush()
                 run.append(ln); prev = k
             flush()
     items.sort(key=lambda x: (x[0], x[1]))
+    # a header row whose first lines were printed before the table (often at the foot of the page before):
+    # the short lines just before it go into the header cells by their position
+    fixed = []
+    for it in items:
+        if it[2] == 'table' and len(it) > 4 and it[4] and fixed and fixed[-1][2] == 'lines' and any(not c for c in it[3][0]):
+            prev, cols, rows = fixed[-1], it[4], it[3]
+            if prev[0] in (it[0], it[0] - 1) and len(prev[3]) <= 2 * len(cols):
+                slot = []
+                for bb, sp, tx in prev[3]:
+                    cx = (bb[0] + bb[2]) / 2
+                    i = next((i for i, c in enumerate(cols) if c and c[0] - 1 <= cx <= c[2] + 1), None)
+                    if i is None or len(tx) > 60 or re.match(r'^[A-Z]?\d+\.\d+\s', tx): slot = None; break
+                    slot.append((i, tx))
+                if slot and len({i for i, _ in slot}) >= 2:
+                    head = list(rows[0])
+                    for i, tx in reversed(slot): head[i] = (tx + ' ' + head[i]).strip()
+                    rows[0] = head; fixed.pop()
+        # a table that runs on from the page before: one table; a first row with empty cells is the rest of the last row
+        if it[2] == 'table' and fixed and fixed[-1][2] == 'table' and fixed[-1][0] == it[0] - 1 and len(fixed[-1][3][0]) == len(it[3][0]):
+            prev_rows, rows = fixed[-1][3], [list(r) for r in it[3]]
+            if rows and any(not c for c in rows[0]) and len(prev_rows) > 1:
+                prev_rows[-1] = [(a + ' ' + b).strip() for a, b in zip(prev_rows[-1], rows[0])]; rows = rows[1:]
+            prev_rows.extend(rows); continue
+        fixed.append(it)
+    items = fixed
     if cfg.get('join'):     # PDFs that put every line in its own block: join the lines of one paragraph
         out = []
         for it in items:
@@ -85,8 +132,18 @@ def convert(path, cfg):
         nonlocal cur
         if cur is None: cur = {'title': '', 'html': ''}; chapters.append(cur)
         cur['html'] += h
-    for pno, y, kind, pay in items:
+    for pno, y, kind, pay, *_ in items:
         if kind == 'table':
+            keep = [i for i in range(len(pay[0])) if any(i < len(r) and r[i] for r in pay)]   # columns empty in every row go
+            pay = [[r[i] for i in keep if i < len(r)] for r in pay]
+            cap = ''
+            if len(pay) > 2 and sum(1 for c in pay[0] if c) == 1 and len(pay[0]) > 1 and all(pay[1]):   # a title line read as the header
+                cap = next(c for c in pay[0] if c); pay = pay[1:]
+            for i in range(len(pay[0]) - 1, 0, -1):   # a column with no header holds the overflow of the column on its left
+                if not pay[0][i]:
+                    for r in pay:
+                        if i < len(r): r[i - 1] = (r[i - 1] + ' ' + r[i]).strip(); del r[i]
+            if cap: add(f'<p><b>{E(cap)}</b></p>')
             head, body = pay[0], pay[1:]
             if len(head) == 1 and not body:      # a one-cell box (tip / note)
                 add(f'<div class="box key"><span class="t">Note</span>{E(head[0])}</div>'); continue
@@ -99,6 +156,8 @@ def convert(path, cfg):
         if k == 'h2':
             cur = {'title': text, 'html': ''}; chapters.append(cur); continue
         if k in ('h3', 'h4'):
+            if cur and cur['html'].endswith(f'</{k}>') and not re.match(r'^[A-Z]?\d+(\.\d+)?\s', text):   # the second line of a heading
+                cur['html'] = cur['html'][:-len(f'</{k}>')] + ' ' + E(text) + f'</{k}>'; continue
             add(f'<{k}>{E(text)}</{k}>'); continue
         hs = ' '.join(_spans_html(sp, isbold) for _, sp, _ in pay)
         m = BUL.match(text)

@@ -324,7 +324,9 @@ class CardNotesScreen extends StatefulWidget {
   final String title, path;
   /// TSSC-STUDYNOTES-V1: the same notes in English. With it a हिंदी / English switch stands at the top (Hindi first).
   final String titleEn, pathEn;
-  const CardNotesScreen({super.key, required this.exam, required this.title, required this.path, this.titleEn = '', this.pathEn = ''});
+  /// TSSC-SSCNOTES-APP-V1: start on the English tab (SSC and Railway notes); Hindi stays one tap away.
+  final bool enFirst;
+  const CardNotesScreen({super.key, required this.exam, required this.title, required this.path, this.titleEn = '', this.pathEn = '', this.enFirst = false});
 
   @override
   State<CardNotesScreen> createState() => _CardNotesScreenState();
@@ -338,6 +340,7 @@ class _CardNotesScreenState extends State<CardNotesScreen> {
   @override
   void initState() {
     super.initState();
+    if (widget.enFirst && widget.pathEn.isNotEmpty) _lang = 1;
     _load();
   }
 

@@ -7,6 +7,8 @@
 // only hiN = no switch (the Hindi subject). "url" = the chapter is a page of trickyssc.com, opened inside the app.
 // n = the test number of the chapter's practice questions: the tests of the card's list, mock id
 // <exam id>_<tag>_mock<n>_<en|hi>. No test uploaded yet = "Practice questions soon". New notes and tests need no app update.
+// TSSC-SSCNOTES-APP-V1 (21 Dec 2026): "enFirst": true at the top opens a two-language chapter in English (the SSC and
+// Railway notes, flutter_app/notes/ssc); a subject with "for": [exam ids] shows only in those courses.
 import 'package:flutter/material.dart';
 
 import '../data.dart';
@@ -72,6 +74,7 @@ class StudyNotesScreen extends StatefulWidget {
 class _StudyNotesScreenState extends State<StudyNotesScreen> {
   List<_Subject>? _subjects;
   bool _failed = false;
+  bool _enFirst = false;
 
   @override
   void initState() {
@@ -90,6 +93,8 @@ class _StudyNotesScreenState extends State<StudyNotesScreen> {
     final out = <_Subject>[];
     for (final s in (j['subjects'] as List? ?? const [])) {
       if (s is! Map) continue;
+      final only = s['for'];
+      if (only is List && only.isNotEmpty && !only.contains(widget.exam.id)) continue;
       final items = <_Chapter>[];
       for (final x in (s['items'] as List? ?? const [])) {
         final c = _Chapter.from(x);
@@ -97,7 +102,10 @@ class _StudyNotesScreenState extends State<StudyNotesScreen> {
       }
       out.add(_Subject('${s['en'] ?? ''}', '${s['hi'] ?? ''}', items, s['sec'] is num ? (s['sec'] as num).toInt() : 0, '${s['secEn'] ?? ''}', '${s['secHi'] ?? ''}'));
     }
-    setState(() => _subjects = out);
+    setState(() {
+      _subjects = out;
+      _enFirst = j['enFirst'] == true;
+    });
   }
 
   @override
@@ -165,7 +173,7 @@ class _StudyNotesScreenState extends State<StudyNotesScreen> {
         shadowColor: const Color(0x33000000),
         child: InkWell(
           borderRadius: BorderRadius.circular(18),
-          onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => _ChapterList(home: widget, subject: s))),
+          onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => _ChapterList(home: widget, subject: s, enFirst: _enFirst))),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(14, 14, 12, 14),
             child: Row(children: [
@@ -191,7 +199,8 @@ class _StudyNotesScreenState extends State<StudyNotesScreen> {
 class _ChapterList extends StatelessWidget {
   final StudyNotesScreen home;
   final _Subject subject;
-  const _ChapterList({required this.home, required this.subject});
+  final bool enFirst;
+  const _ChapterList({required this.home, required this.subject, this.enFirst = false});
 
   void _read(BuildContext context, _Chapter c) {
     if (c.url.isNotEmpty) {
@@ -206,6 +215,7 @@ class _ChapterList extends StatelessWidget {
         path: '$read/$first.json',
         titleEn: both ? c.en : '',
         pathEn: both ? '$read/${c.enN}.json' : '',
+        enFirst: enFirst,
       ),
     ));
   }

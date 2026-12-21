@@ -208,6 +208,7 @@ The Home headings read "Paid · Mock tests" and "Free · Papers, notes & current
 | A new month in the yearly current affairs (December) | add the month to `ca-topics/index.json` (`months`) and to each topic's notes file; questions with that month | none |
 | A new current affairs set (UP current affairs, a yearly special) | `ca-topics/sets.json` + one file per set, see below | none, in app builds from 21 Dec 2026 (TSSC-CASETS-V1) |
 | New notes chapters, a new subject or section | `flutter_app/notes/<course>/subjects.json` + `<n>.json` (made by `tool/up_notes_json.py`) | none |
+| SSC and Railway Study Notes (card `notes`, `"read": "flutter_app/notes/ssc"`, in all eight SSC and Railway courses) | run `python3 flutter_app/tool/ssc_notes_json.py` after a notes page or the hub `ssc-cgl-study-notes.html` changes: it reads the hub and its pages and rewrites `flutter_app/notes/ssc/` | none |
 | A new set of tests on Home | a card in `catalog.json` (`cards`, section 4) | none |
 | Notes beside tests | `read` folder of the card (section 4) | none |
 | A page of the website | a card with `url` | none |
@@ -242,3 +243,14 @@ Only Level 1 tests are shown, marked the course's way (UP Police: +2 Constable /
 and saved as that course's own attempts (`exam` = the course id, `up` = con / si, key ends `_UPCON` / `_UPSI`).
 To give a chapter its tests later: add its ids to `CWX` in `build_web.py`, rebuild, push. No app update.
 An older app shows the card's `list.soon` line instead.
+
+### Study Notes for SSC and Railway (TSSC-SSCNOTES-APP-V1, 21 Dec 2026)
+
+`flutter_app/notes/ssc/subjects.json` is made from the website's notes hub by `tool/ssc_notes_json.py`. Two keys the notes screen reads (app builds from 21 Dec 2026; an older app ignores them):
+
+| key | meaning |
+|---|---|
+| `"enFirst": true` (top level) | a chapter with English and Hindi opens on the English tab |
+| `"for": ["ssc-cgl"]` (on a subject) | the subject shows only in those courses (Finance and Accounts = SSC CGL only); an older app shows it in every course |
+
+A page that holds many chapters (Polity, Physics, Chemistry, Biology, Computer, Finance) becomes one app chapter per chapter; practice questions are left out.
