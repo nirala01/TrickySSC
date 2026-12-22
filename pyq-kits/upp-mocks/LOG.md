@@ -21,8 +21,9 @@
 | 3 | GK 3, Hindi 53, Numerical 103, Reasoning 153 | 105/41/4 | 2026-12-22 | 0 repeats, 15 looked at and kept, added to the index | passed | not yet |
 | 4 | GK 4, Hindi 54, Numerical 104, Reasoning 154 | 105/41/4 | 2026-12-22 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
 | 5 | GK 5, Hindi 55, Numerical 105, Reasoning 155 | 105/41/4 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
+| 6 | GK 6, Hindi 56, Numerical 106, Reasoning 156 | 105/41/4 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 6** (`s06`, ids 6 / 56 / 106 / 156), level 105/41/4.
+**Next set: Sectional Set 7** (`s07`, ids 7 / 57 / 107 / 157), level 105/41/4.
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -147,3 +148,12 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Also compared with the private stores of RRB Group D, UP Police SI and RRB Station Master, which the bank does not hold.
 - All 75 maths and reasoning answers re-solved (64 by code, 11 by eye); 6 current affairs facts (November–December 2026) checked by web search.
 - Sources and the new index (1,800 mock questions) are in the private store (`m07.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Sectional Set 6
+- GK 38, Hindi 37, Numerical 34, Reasoning 41; 21 question figure images (6 questions), 17 solution figures; answers A40 B38 C36 D36.
+- Dedup: ideas checked before writing; about 25 questions replaced or given new words and numbers after the first check, and 11 more because Mock 7 and the chapter-wise tests (Awards, Important Days, Counting Figures) were added to the store while this set was being built. Final check 0 repeats against 41,840 questions, 9 looked at and kept.
+- Also compared with the private mock stores of RRB Group D, UP Police SI and RRB Station Master, and the Group D 2024 and 2025 PYQ kits (20,820 more questions): 0 repeats.
+- The tool does not see the answer word of an "arrange the letters" question: decode the earlier ones and compare the words by eye (two such repeats were found and replaced here).
+- All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); 6 current affairs facts (November–December 2026) checked by web search.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 38 images, 0 errors.
+- Sources and the new index (2,400 questions) are in the private store (`s06.json`, `mocks.jsonl`).
