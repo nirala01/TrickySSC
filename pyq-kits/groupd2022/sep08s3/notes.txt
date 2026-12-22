@@ -1,0 +1,993 @@
+[1] q.quadratic-equation;e;Roots by splitting the middle term
+E: Roots of the equation x² − 5x − 14 = 0 are:
+H: समीकरण x² − 5x − 14 = 0 के मूल हैं:
+O: 7, −2 ~ 3, −2 ~ 5, −3 ~ 2, −7
+S Split ¦ विभाजन :: x² − 7x + 2x − 14 = 0
+S Factors ¦ गुणनखंड :: (x − 7)(x + 2) = 0
+R: x = 7, −2
+T Sum must be 5 and product −14: only 7 and −2. ¦ योग 5 और गुणनफल −14 होना चाहिए: केवल 7 और −2।
+
+[2] r.seating-arrangement;m;Five around a circular table
+E: Five friends V, W, X, Y, and Z are eating dinner around a circular dining table, facing the centre. X is an immediate neighbour of both Z and W. V is sitting to the immediate left of W. Y is sitting second to the left of W. Who is sitting to the immediate left of X?
+H: पाँच मित्र V, W, X, Y और Z एक वृत्ताकार भोजन मेज के चारों ओर केंद्र की ओर मुख करके रात का खाना खा रहे हैं। X, Z और W दोनों का निकटतम पड़ोसी है। V, W के ठीक बाईं ओर बैठा है। Y, W के बाईं ओर दूसरे स्थान पर बैठा है। X के ठीक बाईं ओर कौन बैठा है?
+O: W ~ Y ~ V ~ Z
+S Going to the left ¦ बाईं ओर चलते हुए :: W, V, Y come in order ¦ W, V, Y क्रम से आते हैं
+S Last two seats ¦ अंतिम दो स्थान :: X touches Z and W, so Z then X ¦ X, Z और W दोनों से लगा है, अतः Z फिर X
+S After X ¦ X के बाद :: The circle closes, and W is on the immediate left of X ¦ वृत्त पूरा होता है, और X के ठीक बाईं ओर W है
+T V is on one side of W, so X must be on the other. ¦ V, W के एक ओर है, अतः X दूसरी ओर होगा।
+
+[3] q.geometry;m;Angles with parallel lines
+E: [FIGURE-BASED] In the given figure, AB and CD are parallel lines intersected by a transversal PQ at L and M, respectively. If ∠CMQ = 48°, then ∠PLA is:
+H: [FIGURE-BASED] दिए गए चित्र में, AB और CD समांतर रेखाएँ हैं जिन्हें तिर्यक रेखा PQ क्रमशः L और M पर काटती है। यदि ∠CMQ = 48° है, तो ∠PLA है:
+O: 110° ~ 132° ~ 125° ~ 120°
+S Vertically opposite ¦ शीर्षाभिमुख :: ∠PMD = ∠CMQ = 48°
+S Corresponding ¦ संगत :: ∠PLB = ∠PMD = 48°
+S Straight line AB ¦ सरल रेखा AB :: ∠PLA = 180° − 48° = 132°
+T With one transversal every angle is 48° or its supplement 132°. ¦ एक तिर्यक रेखा से हर कोण 48° या उसका संपूरक 132° होता है।
+
+[4] q.discount;e;Selling price after a discount
+E: The marked price of an item is ₹250 and a shopkeeper allows a discount of 30%. The selling price of the item is:
+H: एक वस्तु का अंकित मूल्य ₹250 है और दुकानदार 30% की छूट देता है। वस्तु का विक्रय मूल्य है:
+O: ₹195 ~ ₹165 ~ ₹185 ~ ₹175
+S Price paid ¦ चुकाया गया भाग :: 100 − 30 = 70%
+C: 250 × 70/100
+R: ₹175
+T 10% of 250 is 25, and 7 × 25 = 175. ¦ 250 का 10% = 25, और 7 × 25 = 175।
+
+[5] g.physics;e;Object beyond C of a concave mirror
+E: An object is placed in front of a concave mirror at a point beyond its centre of curvature C. The image is formed at a point _______ and is _______.
+H: एक वस्तु को अवतल दर्पण के सामने उसके वक्रता केंद्र C से परे एक बिंदु पर रखा गया है। प्रतिबिंब _______ बनता है और _______ होता है।
+O: between F and C, diminished | F और C के बीच, छोटा ~ beyond C, diminished | C से परे, छोटा ~ beyond C, enlarged | C से परे, बड़ा ~ between F and C, enlarged | F और C के बीच, बड़ा
+- For an object beyond C the image lies between F and C. ¦ C से परे रखी वस्तु का प्रतिबिंब F और C के बीच बनता है।
+- It is real, inverted and smaller than the object. ¦ यह वास्तविक, उल्टा और वस्तु से छोटा होता है।
+- If the object is between F and C, the reverse happens. ¦ वस्तु F और C के बीच हो तो इसका उल्टा होता है।
+F At C the image is of the same size as the object. ¦ C पर रखी वस्तु का प्रतिबिंब समान आकार का होता है।
+F For an object at infinity the image is a point at F. ¦ अनंत पर रखी वस्तु का प्रतिबिंब F पर बिंदु जैसा होता है।
+T Object far, image near and small. ¦ वस्तु दूर, प्रतिबिंब पास और छोटा।
+
+[6] g.physics;e;Focal length and radius
+E: A concave mirror is made from a section of the surface of a sphere of radius 8.0 cm. Its principal focus is at a distance of _______ from its pole.
+H: एक अवतल दर्पण 8.0 cm त्रिज्या वाले गोले की सतह के एक भाग से बनाया गया है। इसका मुख्य फोकस इसके ध्रुव से _______ की दूरी पर है।
+O: 8.0 cm ~ 12.0 cm ~ 4.0 cm ~ 16.0 cm
+- The radius of the sphere is the radius of curvature R. ¦ गोले की त्रिज्या ही वक्रता त्रिज्या R है।
+- f = R/2 = 8 ÷ 2 = 4 cm. ¦ f = R/2 = 8 ÷ 2 = 4 cm।
+- The focus lies midway between the pole and C. ¦ फोकस ध्रुव और C के बीच में होता है।
+F This holds for small mirrors with a small aperture. ¦ यह छोटे द्वारक वाले दर्पणों के लिए सही है।
+F A plane mirror has an infinite radius of curvature. ¦ समतल दर्पण की वक्रता त्रिज्या अनंत होती है।
+T Focus = half of the radius. ¦ फोकस = त्रिज्या का आधा।
+
+[7] r.series;m;Two series mixed together
+E: {SER}||25, 23, 29, 28, 33, 33, ?
+H: {SER}||25, 23, 29, 28, 33, 33, ?
+O: 35 ~ 38 ~ 37 ~ 34
+S Odd places ¦ विषम स्थान :: 25, 29, 33 (+4)
+S Even places ¦ सम स्थान :: 23, 28, 33 (+5)
+R: The seventh is an odd place: 33 + 4 = 37 ¦ सातवाँ विषम स्थान है: 33 + 4 = 37
+T Same number twice in a row: suspect two series. ¦ एक ही संख्या दो बार साथ आए, तो दो शृंखलाएँ समझें।
+
+[8] g.chemistry;e;Metallic nature down group 1
+E: Which of the following metals is most metallic in nature?
+H: निम्नलिखित में से कौन-सी धातु सर्वाधिक धात्विक प्रकृति की है?
+O: Rb ~ Li ~ Cs ~ Na
+- All four are in group 1. ¦ चारों समूह 1 में हैं।
+- Down a group the atom grows and loses its outer electron more easily. ¦ समूह में नीचे जाने पर परमाणु बड़ा होता है और बाह्यतम इलेक्ट्रॉन आसानी से निकलता है।
+- Order: Li < Na < K < Rb < Cs. ¦ क्रम: Li < Na < K < Rb < Cs।
+F Metallic nature falls from left to right in a period. ¦ आवर्त में बाएँ से दाएँ धात्विक गुण घटता है।
+F Caesium melts at about 28 °C. ¦ सीज़ियम लगभग 28 °C पर पिघल जाता है।
+T Lowest in the group = most metallic. ¦ समूह में सबसे नीचे = सबसे अधिक धात्विक।
+
+[9] g.economics;m;Microfinance Pulse
+E: ______ is a newsletter published by the Small Industries Development Bank of India (SIDBI) and Equifax.
+H: ______ भारतीय लघु उद्योग विकास बैंक (SIDBI) और इक्विफैक्स द्वारा प्रकाशित एक समाचार पत्रिका (न्यूज़लेटर) है।
+O: Microfinance Times | माइक्रोफाइनेंस टाइम्स ~ Microfinance Pulse | माइक्रोफाइनेंस पल्स ~ Microfinance World | माइक्रोफाइनेंस वर्ल्ड ~ Microfinance Now | माइक्रोफाइनेंस नाउ
+- Microfinance Pulse is a quarterly report. ¦ माइक्रोफाइनेंस पल्स एक त्रैमासिक रिपोर्ट है।
+- It gives the condition of small loans in India. ¦ यह भारत में छोटे ऋणों की स्थिति बताती है।
+- Equifax is a credit information company. ¦ इक्विफैक्स एक साख सूचना कंपनी है।
+F SIDBI was set up on 2 April 1990, with its head office in Lucknow. ¦ SIDBI 2 अप्रैल 1990 को स्थापित हुआ; मुख्यालय लखनऊ में है।
+F Microfinance means small loans to poor people without security. ¦ माइक्रोफाइनेंस का अर्थ गरीबों को बिना गारंटी के छोटे ऋण है।
+T A pulse shows health: health of small loans. ¦ पल्स (नब्ज) सेहत बताती है: छोटे ऋणों की सेहत।
+
+[10] r.series;e;Digits of three-digit numbers
+E: This question is based on the five, three-digit numbers given below.||(Left) 634 145 317 534 621 (Right)||(Example: 697 – first digit = 6, second digit = 9, third digit = 7)||NOTE: All operations to be done from left to right.||What will be the resultant if the third digit of the largest number is added to the second digit of the smallest number?
+H: यह प्रश्न नीचे दी गई तीन अंकों वाली पाँच संख्याओं पर आधारित है।||(बाएँ) 634 145 317 534 621 (दाएँ)||(उदाहरण: 697 – पहला अंक = 6, दूसरा अंक = 9, तीसरा अंक = 7)||नोट: सभी संक्रियाएँ बाएँ से दाएँ की जानी हैं।||यदि सबसे बड़ी संख्या के तीसरे अंक को सबसे छोटी संख्या के दूसरे अंक में जोड़ा जाए, तो परिणाम क्या होगा?
+O: 8 ~ 9 ~ 4 ~ 7
+S Largest ¦ सबसे बड़ी :: 634, third digit 4 ¦ 634, तीसरा अंक 4
+S Smallest ¦ सबसे छोटी :: 145, second digit 4 ¦ 145, दूसरा अंक 4
+R: 4 + 4 = 8
+T 634 and 621 both begin with 6; compare the second digit. ¦ 634 और 621 दोनों 6 से शुरू हैं; दूसरा अंक देखें।
+
+[11] r.venn-diagram;m;Only one group
+E: [FIGURE-BASED] Study the Venn diagram given below and answer the question that follows.||How many PhDs are neither teachers nor researchers?
+H: [FIGURE-BASED] नीचे दिए गए वेन आरेख का अध्ययन कीजिए और उसके बाद दिए गए प्रश्न का उत्तर दीजिए।||(Teachers = शिक्षक, PhDs = पीएचडी धारक, Researchers = शोधकर्ता)||कितने पीएचडी धारक न तो शिक्षक हैं और न ही शोधकर्ता?
+O: 60 ~ 112 ~ 110 ~ 301
+S Parts of the PhD box ¦ पीएचडी वाले बॉक्स के भाग :: 301, 97, 60, 13, 112
+S Remove ¦ हटाएँ :: 301 and 60 are teachers; 112 are researchers ¦ 301 और 60 शिक्षक हैं; 112 शोधकर्ता हैं
+R: 97 + 13 = 110
+T ‘Only PhD’ has two separate pieces here; do not miss one. ¦ यहाँ ‘केवल पीएचडी’ के दो अलग टुकड़े हैं; एक न छोड़ें।
+
+[12] g.geography-india;e;North-east monsoon rain
+E: Which of the following Indian states received the maximum of its rainfall from the Northeast Monsoon in 2021?
+H: निम्नलिखित में से किस भारतीय राज्य में 2021 में सर्वाधिक वर्षा उत्तर-पूर्वी मानसून से हुई?
+O: Gujarat | गुजरात ~ Haryana | हरियाणा ~ Uttar Pradesh | उत्तर प्रदेश ~ Tamil Nadu | तमिलनाडु
+- Tamil Nadu gets nearly half of its yearly rain from October to December. ¦ तमिलनाडु को वर्ष की लगभग आधी वर्षा अक्टूबर से दिसंबर में मिलती है।
+- The north-east winds pick up moisture from the Bay of Bengal. ¦ उत्तर-पूर्वी पवनें बंगाल की खाड़ी से नमी लेती हैं।
+- The other three get most rain from the south-west monsoon. ¦ शेष तीनों को अधिकतर वर्षा दक्षिण-पश्चिम मानसून से मिलती है।
+F The south-west monsoon usually reaches Kerala on 1 June. ¦ दक्षिण-पश्चिम मानसून सामान्यतः 1 जून को केरल पहुँचता है।
+F Chennai had very heavy rain in November 2021. ¦ नवंबर 2021 में चेन्नई में बहुत भारी वर्षा हुई।
+T North-east monsoon = Tamil Nadu. ¦ उत्तर-पूर्वी मानसून = तमिलनाडु।
+
+[13] g.polity;e;Guardian of the Constitution
+E: The guardian of the Constitution of India is:
+H: भारत के संविधान का संरक्षक है:
+O: the Supreme Court | सर्वोच्च न्यायालय ~ the President | राष्ट्रपति ~ the Rajya Sabha | राज्यसभा ~ the Lok Sabha | लोकसभा
+- The Supreme Court gives the final meaning of the Constitution. ¦ सर्वोच्च न्यायालय संविधान की अंतिम व्याख्या करता है।
+- It can cancel any law that goes against it. ¦ यह संविधान के विरुद्ध किसी भी कानून को रद्द कर सकता है।
+- This power is called judicial review. ¦ इस शक्ति को न्यायिक समीक्षा कहते हैं।
+F Under Article 32 a citizen can go straight to the Supreme Court for Fundamental Rights. ¦ अनुच्छेद 32 के तहत नागरिक मौलिक अधिकारों के लिए सीधे सर्वोच्च न्यायालय जा सकता है।
+F It started work on 28 January 1950. ¦ इसने 28 जनवरी 1950 को कार्य आरंभ किया।
+T The court guards the rule book. ¦ नियम पुस्तक की रक्षा न्यायालय करता है।
+
+[14] g.physics;e;Statements about an electric motor
+E: Consider the following statements about an electric motor:||(a) It uses a commutator that reverses the direction of the current in the coil after each half rotation.||(b) The direction of the force on an arm of the coil can be found using Fleming’s left-hand rule.||Which of the above statements is/are correct?
+H: विद्युत मोटर के बारे में निम्नलिखित कथनों पर विचार कीजिए:||(a) इसमें दिक्परिवर्तक का उपयोग होता है जो प्रत्येक आधे घूर्णन के बाद कुंडली में धारा की दिशा उलट देता है।||(b) कुंडली की एक भुजा पर लगने वाले बल की दिशा फ्लेमिंग के वाम-हस्त नियम से ज्ञात की जा सकती है।||उपरोक्त कथनों में से कौन-सा/से सही है/हैं?
+O: Only (a) | केवल (a) ~ Both (a) and (b) | (a) और (b) दोनों ~ Neither (a) nor (b) | न तो (a) और न ही (b) ~ Only (b) | केवल (b)
+- The split ring acts as the commutator. ¦ विभक्त वलय दिक्परिवर्तक का कार्य करता है।
+- It reverses the current every half turn, so the coil keeps turning one way. ¦ यह हर आधे चक्कर में धारा उलटता है, जिससे कुंडली एक ही दिशा में घूमती रहती है।
+- Fleming’s left-hand rule gives the force on a current in a magnetic field. ¦ फ्लेमिंग का वाम-हस्त नियम चुंबकीय क्षेत्र में धारा पर बल बताता है।
+F Thumb: force, first finger: field, middle finger: current. ¦ अँगूठा: बल, तर्जनी: क्षेत्र, मध्यमा: धारा।
+F Fans, mixers and washing machines have motors. ¦ पंखे, मिक्सर और वॉशिंग मशीन में मोटर होती है।
+T Motor goes with the left hand. ¦ मोटर वाम हस्त के साथ।
+
+[15] q.geometry;m;Angle in a rhombus
+E: [FIGURE-BASED] If ABCD is a rhombus such that ∠ACB = 50°, then ∠BDC will be:
+H: [FIGURE-BASED] यदि ABCD एक ऐसा समचतुर्भुज है जिसमें ∠ACB = 50° है, तो ∠BDC होगा:
+O: 55° ~ 50° ~ 40° ~ 60°
+L: The diagonals of a rhombus cut at 90° ¦ समचतुर्भुज के विकर्ण 90° पर काटते हैं
+S Angle CBD ¦ कोण CBD :: 90° − 50° = 40°
+S Equal sides ¦ समान भुजाएँ :: BC = CD, so ∠BDC = ∠CBD ¦ BC = CD, अतः ∠BDC = ∠CBD
+R: 40°
+T The angles made by the two diagonals with a side add up to 90°. ¦ एक भुजा के साथ दोनों विकर्णों के कोणों का योग 90° होता है।
+
+[16] r.puzzle;m;Six boxes in a row
+E: Six boxes of different food items are kept in a row on the dining table. The box with toffees is kept at one end. There are three boxes kept between the box with toffees and the box with chocolates. The box with ice cream is not kept next to the toffee box or the fruit-jam box. The cookies and pancake boxes are kept next to the ice cream box. Which of the following boxes is kept at an end?
+H: भोजन की मेज पर अलग-अलग खाद्य पदार्थों के छह डिब्बे एक पंक्ति में रखे गए हैं। टॉफी वाला डिब्बा एक छोर पर रखा गया है। टॉफी वाले डिब्बे और चॉकलेट वाले डिब्बे के बीच तीन डिब्बे रखे गए हैं। आइसक्रीम वाला डिब्बा टॉफी के डिब्बे या फ्रूट-जैम के डिब्बे के पास नहीं रखा गया है। कुकीज़ और पैनकेक के डिब्बे आइसक्रीम के डिब्बे के ठीक पास रखे गए हैं। निम्नलिखित में से कौन-सा डिब्बा एक छोर पर रखा गया है?
+O: Fruit-jam | फ्रूट-जैम ~ Cookies | कुकीज़ ~ Chocolates | चॉकलेट ~ Pancake | पैनकेक
+S Toffees and chocolates ¦ टॉफी और चॉकलेट :: Places 1 and 5 ¦ स्थान 1 और 5
+S Ice cream ¦ आइसक्रीम :: It needs cookies and pancake on its two sides: place 3, with 2 and 4 ¦ इसके दोनों ओर कुकीज़ और पैनकेक चाहिए: स्थान 3, साथ में 2 और 4
+R: Place 6 is left for fruit-jam ¦ स्थान 6 फ्रूट-जैम के लिए बचता है
+T Three boxes together (cookies, ice cream, pancake) fit only in 2, 3, 4. ¦ तीन साथ वाले डिब्बे (कुकीज़, आइसक्रीम, पैनकेक) केवल 2, 3, 4 में आते हैं।
+
+[17] q.other;e;Simplifying surds
+E: The value of \(5\sqrt{6} - \sqrt{[3(4 - 2)]} + \left(\frac{12}{\sqrt{6}}\right)\) is:
+H: \(5\sqrt{6} - \sqrt{[3(4 - 2)]} + \left(\frac{12}{\sqrt{6}}\right)\) का मान है:
+O: 8√6 ~ 7√6 ~ 5√6 ~ 6√6
+S Second term ¦ दूसरा पद :: √(3 × 2) = √6
+S Third term ¦ तीसरा पद :: 12/√6 = 2√6
+R: 5√6 − √6 + 2√6 = 6√6
+T Turn every term into √6 and add the numbers: 5 − 1 + 2. ¦ हर पद को √6 में बदलें और संख्याएँ जोड़ें: 5 − 1 + 2।
+
+[18] g.biology;e;Yeast raises the dough
+E: [FIGURE-BASED] Study the figures A and B carefully. What is the reason for the increase in volume in dough B?
+H: [FIGURE-BASED] चित्र A और B का ध्यानपूर्वक अध्ययन कीजिए। आटे (मैदा) B के आयतन में वृद्धि का क्या कारण है?||(A: Maida with yeast powder = यीस्ट पाउडर मिला मैदा, B: Raised maida = फूला हुआ मैदा)
+O: Alcohol is produced that increases the volume | ऐल्कोहॉल बनता है जो आयतन बढ़ाता है ~ CO₂ produced during respiration increases the volume | श्वसन के दौरान उत्पन्न CO₂ आयतन बढ़ाती है ~ Lactic acid is produced that increases the volume | लैक्टिक अम्ल बनता है जो आयतन बढ़ाता है ~ Water is produced that increases the volume | जल बनता है जो आयतन बढ़ाता है
+- Yeast grows fast and respires in the warm dough. ¦ यीस्ट गर्म आटे में तेजी से बढ़ता और श्वसन करता है।
+- It gives out carbon dioxide. ¦ यह कार्बन डाइऑक्साइड छोड़ता है।
+- Bubbles of the gas fill the dough and make it rise. ¦ गैस के बुलबुले आटे में भरकर उसे फुला देते हैं।
+F Yeast is a single-celled fungus. ¦ यीस्ट एककोशिकीय कवक है।
+F Without oxygen yeast also makes alcohol, used in wine and beer. ¦ ऑक्सीजन के बिना यीस्ट ऐल्कोहॉल भी बनाता है, जो शराब और बीयर में काम आता है।
+T Only a gas can puff up the dough. ¦ आटे को केवल गैस ही फुला सकती है।
+
+[19] q.data-interpretation;e;Percentage increase from a bar graph;R
+E: [FIGURE-BASED] Study the given graph and answer the question that follows.||The graph presents smartphones (in lakh) sold by a company during the years 1999 to 2005.||What was the approximate percentage increase in the smartphone sales of the company from 2002 to 2003?
+H: [FIGURE-BASED] दिए गए ग्राफ का अध्ययन कीजिए और उसके बाद दिए गए प्रश्न का उत्तर दीजिए।||ग्राफ वर्ष 1999 से 2005 के दौरान एक कंपनी द्वारा बेचे गए स्मार्टफोन (लाख में) को दर्शाता है।||2002 से 2003 तक कंपनी की स्मार्टफोन बिक्री में लगभग कितने प्रतिशत की वृद्धि हुई?
+O: 44% ~ 39% ~ 48% ~ 42%
+S Read the bars ¦ दंड पढ़ें :: 2002: 45, 2003: 65
+S Increase ¦ वृद्धि :: 65 − 45 = 20
+R: 20/45 × 100 ≈ 44%
+T 20/45 = 4/9 = 44.4%. ¦ 20/45 = 4/9 = 44.4%।
+
+[20] q.ages;e;Father and son
+E: A man is 4 times as old as his son. After 6 years, the man’s age will be three times that of his son. The sum of their present ages is:
+H: एक व्यक्ति की आयु उसके पुत्र की आयु की 4 गुनी है। 6 वर्ष बाद, व्यक्ति की आयु उसके पुत्र की आयु की तीन गुनी होगी। उनकी वर्तमान आयु का योग है:
+O: 90 years ~ 60 years ~ 70 years ~ 80 years
+U: 4x + 6 = 3(x + 6)
+C: x = 12
+R: 5 × 12 = 60 years ¦ 5 × 12 = 60 वर्ष
+T Ratio falls from 4 to 3: son = 6 × (3 − 1) = 12. ¦ अनुपात 4 से 3 होता है: पुत्र = 6 × (3 − 1) = 12।
+
+[21] g.biology;e;Normal blood pressure
+E: What is the normal systolic and diastolic pressure in humans?
+H: मनुष्यों में सामान्य प्रकुंचन (सिस्टोलिक) और अनुशिथिलन (डायस्टोलिक) दाब कितना होता है?
+O: 130 mm of Hg / 80 mm of Hg | 130 mm Hg / 80 mm Hg ~ 120 mm of Hg / 90 mm of Hg | 120 mm Hg / 90 mm Hg ~ 130 mm of Hg / 90 mm of Hg | 130 mm Hg / 90 mm Hg ~ 120 mm of Hg / 80 mm of Hg | 120 mm Hg / 80 mm Hg
+- Systolic pressure is when the ventricles contract: about 120 mm Hg. ¦ निलय के संकुचन के समय का दाब सिस्टोलिक है: लगभग 120 mm Hg।
+- Diastolic pressure is when they relax: about 80 mm Hg. ¦ निलय के शिथिल होने पर डायस्टोलिक दाब: लगभग 80 mm Hg।
+- It is written as 120/80. ¦ इसे 120/80 लिखते हैं।
+F It is measured with a sphygmomanometer. ¦ इसे स्फिग्मोमैनोमीटर से मापते हैं।
+F High blood pressure is called hypertension. ¦ उच्च रक्तचाप को हाइपरटेंशन कहते हैं।
+T 120 up, 80 down. ¦ ऊपर 120, नीचे 80।
+
+[22] q.partnership;m;Capital of the second partner
+E: A started a business with a capital of ₹4,50,000. After 3 months, B joined him with a certain amount of capital. At the end of a year of A’s starting the business, the profit was shared in the ratio 3 : 2. How much (in ₹) did B invest?
+H: A ने ₹4,50,000 की पूँजी से एक व्यवसाय शुरू किया। 3 महीने बाद, B कुछ पूँजी के साथ उससे जुड़ गया। A के व्यवसाय शुरू करने के एक वर्ष के अंत में, लाभ को 3 : 2 के अनुपात में बाँटा गया। B ने कितना (₹ में) निवेश किया?
+O: 3,20,000 ~ 4,20,000 ~ 3,60,000 ~ 4,00,000
+U: (450000 × 12)/(B × 9) = 3/2
+C: B = (450000 × 12 × 2)/(9 × 3)
+R: ₹4,00,000
+T 450000 × 2/3 = 300000 for 12 months; for 9 months take 4/3 of it. ¦ 12 महीनों के लिए 450000 × 2/3 = 300000; 9 महीनों के लिए उसका 4/3 लें।
+
+[23] r.coding-decoding;m;Coding by conditions
+E: {CODE}||Number/Symbol and code: 4 = S, 5 = D, 9 = M, # = U, $ = T, % = L, 6 = A||Conditions:||(i) If the first element is an even number and the last element is an odd number, the codes for these two (the first and the last elements) are to be interchanged.||(ii) If the second element is an even number and the fifth element is a symbol, the codes for these two (the second and the fifth elements) are to be interchanged.||(iii) If the fourth element is a number and the sixth element is a symbol, both these elements (the fourth and the sixth elements) are to be coded as G.||Question: 4 5 $ 9 4 % # 6
+H: {CODE}||संख्या/प्रतीक और कूट: 4 = S, 5 = D, 9 = M, # = U, $ = T, % = L, 6 = A||शर्तें:||(i) यदि पहला अवयव सम संख्या और अंतिम अवयव विषम संख्या है, तो इन दोनों (पहले और अंतिम अवयवों) के कूट आपस में बदल दिए जाएँगे।||(ii) यदि दूसरा अवयव सम संख्या और पाँचवाँ अवयव प्रतीक है, तो इन दोनों (दूसरे और पाँचवें अवयवों) के कूट आपस में बदल दिए जाएँगे।||(iii) यदि चौथा अवयव संख्या है और छठा अवयव प्रतीक है, तो इन दोनों (चौथे और छठे अवयवों) को G के रूप में कूटबद्ध किया जाएगा।||प्रश्न: 4 5 $ 9 4 % # 6
+O: S D T G S G U A ~ A D T G S G U S ~ S D T M L G U A ~ S S T G D G U A
+S Plain codes ¦ सीधे कूट :: The row is S D T M S L U A ¦ पंक्ति है S D T M S L U A
+S Condition (iii) ¦ शर्त (iii) :: 9 is a number and % is a symbol: both become G ¦ 9 संख्या और % प्रतीक है: दोनों G हो जाएँगे
+S Conditions (i) and (ii) ¦ शर्तें (i) और (ii) :: 6 is not odd and 5 is not even: not used ¦ 6 विषम नहीं और 5 सम नहीं है: लागू नहीं
+S Result ¦ परिणाम :: The code is S D T G S G U A ¦ कूट है S D T G S G U A
+T Only places 4 and 6 change. ¦ केवल स्थान 4 और 6 बदलते हैं।
+
+[24] g.history-modern;m;Farming population in British India
+E: During the British rule in India, about how much per cent of the country’s population lived mostly in villages and derived their livelihood directly or indirectly from agriculture?
+H: भारत में ब्रिटिश शासन के दौरान, देश की लगभग कितने प्रतिशत जनसंख्या मुख्यतः गाँवों में रहती थी और प्रत्यक्ष या अप्रत्यक्ष रूप से कृषि से अपनी आजीविका प्राप्त करती थी?
+O: 55% ~ 75% ~ 85% ~ 65%
+- About 85% of the people lived in villages and depended on farming. ¦ लगभग 85% लोग गाँवों में रहते थे और खेती पर निर्भर थे।
+- Even so, farming grew very slowly in that period. ¦ फिर भी उस काल में कृषि बहुत धीमी गति से बढ़ी।
+- The zamindari system and lack of irrigation held it back. ¦ ज़मींदारी प्रथा और सिंचाई की कमी ने इसे रोके रखा।
+F Farmers were pushed into cash crops such as indigo and cotton. ¦ किसानों को नील और कपास जैसी नकदी फसलों की ओर धकेला गया।
+F The Permanent Settlement was made by Lord Cornwallis in 1793. ¦ स्थायी बंदोबस्त 1793 में लॉर्ड कॉर्नवालिस ने किया।
+T British-time India: 85 of every 100 on the land. ¦ ब्रिटिश काल: हर 100 में 85 खेती पर।
+
+[25] q.mensuration;m;Surface area from the diagonal of a cube
+E: The total surface area of a cube whose main diagonal length is 16√3 cm is:
+H: उस घन का कुल पृष्ठीय क्षेत्रफल, जिसके मुख्य विकर्ण की लंबाई 16√3 cm है, है:
+O: 1764 cm² ~ 1868 cm² ~ 1854 cm² ~ 1536 cm²
+F: Diagonal of a cube = a√3 ¦ घन का विकर्ण = a√3
+S Edge ¦ किनारा :: a = 16 cm
+R: 6 × 16² = 6 × 256 = 1536 cm²
+T Area = 2 × diagonal² = 2 × 768. ¦ क्षेत्रफल = 2 × विकर्ण² = 2 × 768।
+
+[26] q.compound-interest;m;Quarterly compounding
+E: The compound interest earned in 1 year on ₹40,000 at the rate of 40% per annum, compounded quarterly, is:
+H: ₹40,000 पर 40% वार्षिक दर से, त्रैमासिक चक्रवृद्धि होने पर, 1 वर्ष में अर्जित चक्रवृद्धि ब्याज है:
+O: ₹18,564 ~ ₹18,264 ~ ₹28,564 ~ ₹28,264
+S Rate and time ¦ दर और समय :: 40 ÷ 4 = 10% per quarter, 4 quarters ¦ 40 ÷ 4 = 10% प्रति तिमाही, 4 तिमाही
+C: 40000 × 1.1⁴ = 40000 × 1.4641 = 58564
+R: 58564 − 40000 = ₹18,564
+T Four rises of 10% = 46.41%. ¦ 10% की चार वृद्धियाँ = 46.41%।
+
+[27] q.algebraic-formula;m;Sum of fourth powers
+E: If x + y = 8, product of x and y is 15, then the value of x⁴ + y⁴ is:
+H: यदि x + y = 8 है और x तथा y का गुणनफल 15 है, तो x⁴ + y⁴ का मान है:
+O: 806 ~ 906 ~ 606 ~ 706
+S Squares ¦ वर्ग :: x² + y² = 64 − 30 = 34
+S Fourth powers ¦ चौथी घातें :: x⁴ + y⁴ = 34² − 2 × 15² = 1156 − 450
+R: 706
+T x = 5, y = 3: 625 + 81 = 706. ¦ x = 5, y = 3: 625 + 81 = 706।
+
+[28] g.static-awards;m;Bhasha Bharati Samman
+E: Which language institution gives away the Bhasha Bharati Samman award in India?
+H: भारत में भाषा भारती सम्मान कौन-सी भाषा संस्था प्रदान करती है?
+O: Central Institute of Indian Languages | भारतीय भाषा संस्थान ~ Rashtriya Sanskrit Sansthan | राष्ट्रीय संस्कृत संस्थान ~ Kendriya Hindi Sansthan | केंद्रीय हिंदी संस्थान ~ Central Hindi Directorate | केंद्रीय हिंदी निदेशालय
+- The Central Institute of Indian Languages (CIIL) gives it. ¦ यह भारतीय भाषा संस्थान (CIIL) प्रदान करता है।
+- CIIL works for the growth of all Indian languages. ¦ CIIL सभी भारतीय भाषाओं के विकास के लिए कार्य करता है।
+- It is under the Ministry of Education. ¦ यह शिक्षा मंत्रालय के अधीन है।
+F CIIL was set up at Mysuru in 1969. ¦ CIIL की स्थापना 1969 में मैसूरु में हुई।
+F Kendriya Hindi Sansthan has its head office in Agra. ¦ केंद्रीय हिंदी संस्थान का मुख्यालय आगरा में है।
+T Bhasha Bharati = languages of India = Institute of Indian Languages. ¦ भाषा भारती = भारतीय भाषाएँ = भारतीय भाषा संस्थान।
+
+[29] r.ranking-arrangement;m;The tallest friend
+E: Among six friends, A, B, C, D, E and F, each with a different height, B is taller than D but shorter than E. C is shorter than E. A is taller than F. D and E are shorter than C and A, respectively. E is shorter than A and F. Who among the six friends is the tallest?
+H: छह मित्रों A, B, C, D, E और F में, जिनमें से प्रत्येक की ऊँचाई अलग है, B, D से लंबा है लेकिन E से छोटा है। C, E से छोटा है। A, F से लंबा है। D और E क्रमशः C और A से छोटे हैं। E, A और F से छोटा है। छह मित्रों में सबसे लंबा कौन है?
+O: A ~ E ~ C ~ F
+S Top ¦ ऊपर :: A > F > E
+S Below E ¦ E से नीचे :: E > B > D and E > C > D ¦ E > B > D और E > C > D
+R: A is the tallest ¦ A सबसे लंबा है
+T A is never called shorter than anyone. ¦ A को किसी से भी छोटा नहीं कहा गया।
+
+[30] g.economics;h;Investment multiplier and MPC
+E: Select the correct statement.
+H: सही कथन का चयन कीजिए।
+O: Slope of the consumption function is indicated by APC, and not MPC. | उपभोग फलन का ढाल APC द्वारा दर्शाया जाता है, MPC द्वारा नहीं। ~ MPC multiplied by MPS equals 1. | MPC को MPS से गुणा करने पर 1 प्राप्त होता है। ~ Investment multiplier is positively related to MPC. | निवेश गुणक का MPC से धनात्मक संबंध होता है। ~ Investment multiplier is zero when MPS is zero. | MPS शून्य होने पर निवेश गुणक शून्य होता है।
+- Multiplier k = 1/(1 − MPC), so a higher MPC gives a higher k. ¦ गुणक k = 1/(1 − MPC), अतः MPC बढ़ने पर k बढ़ता है।
+- The slope of the consumption function is MPC. ¦ उपभोग फलन का ढाल MPC है।
+- MPC + MPS = 1; it is a sum, not a product. ¦ MPC + MPS = 1; यह योग है, गुणनफल नहीं।
+F If MPS is zero, the multiplier is infinite. ¦ MPS शून्य हो तो गुणक अनंत होता है।
+F J. M. Keynes made the investment multiplier well known. ¦ निवेश गुणक को जे. एम. कीन्स ने प्रसिद्ध किया।
+T More spending (MPC) → bigger multiplier. ¦ अधिक खर्च (MPC) → बड़ा गुणक।
+
+[31] r.ranking-arrangement;m;Third tallest
+E: Amongst six friends P, Q, R, S, T and U, each has a different height. T is taller than only two other friends. R is shorter than only one friend. P is shorter than T but taller than S. Q is shorter than U. Who is the third tallest among all the friends?
+H: छह मित्रों P, Q, R, S, T और U में से प्रत्येक की ऊँचाई अलग है। T केवल दो अन्य मित्रों से लंबा है। R केवल एक मित्र से छोटा है। P, T से छोटा है लेकिन S से लंबा है। Q, U से छोटा है। सभी मित्रों में तीसरा सबसे लंबा कौन है?
+O: Q ~ R ~ T ~ U
+S Fixed places ¦ निश्चित स्थान :: 4th is T and 2nd is R ¦ चौथे स्थान पर T और दूसरे पर R है
+S Below T ¦ T से नीचे :: P is 5th and S is 6th ¦ P पाँचवें और S छठे स्थान पर है
+S Left ¦ शेष :: Places 1 and 3; U > Q, so U is 1st and Q is 3rd ¦ स्थान 1 और 3; U > Q, अतः U पहला और Q तीसरा है
+T ‘Taller than only two’ of six means 4th. ¦ छह में ‘केवल दो से लंबा’ का अर्थ चौथा स्थान है।
+
+[32] g.economics;h;Women in the workforce at the time of Budget 2022
+E: At the time of the Union Budget 2022, the overall workforce participation rate of women in India was reported to be _________.
+H: केंद्रीय बजट 2022 के समय, भारत में महिलाओं की समग्र कार्यबल भागीदारी दर _________ बताई गई थी।
+O: 21.2% ~ 20.3% ~ 19.1% ~ 22.6%
+- The figure reported then for women was 20.3%. ¦ उस समय महिलाओं के लिए 20.3% का आँकड़ा बताया गया था।
+- For urban women it was lower, 18.2%. ¦ शहरी महिलाओं के लिए यह और कम, 18.2% था।
+- The rate for men and women together is about half of the adults. ¦ पुरुषों और महिलाओं को मिलाकर यह दर वयस्कों की लगभग आधी है।
+F In India the official jobs survey is the PLFS, started in 2017. ¦ भारत में रोजगार का सरकारी सर्वेक्षण PLFS है, जो 2017 में शुरू हुआ।
+F Different surveys give different figures, as their methods differ. ¦ अलग-अलग सर्वेक्षणों की विधि अलग होने से आँकड़े अलग होते हैं।
+T Women: 20.3% overall, 18.2% urban. ¦ महिलाएँ: कुल 20.3%, शहरी 18.2%।
+
+[33] g.chemistry;m;Bonds in propane
+E: The total number of covalent bonds in propane is ________.
+H: प्रोपेन में सहसंयोजी आबंधों की कुल संख्या ________ है।
+O: 10 ~ 7 ~ 12 ~ 8
+- Propane is C₃H₈. ¦ प्रोपेन C₃H₈ है।
+- It has 2 C–C bonds and 8 C–H bonds. ¦ इसमें 2 C–C और 8 C–H आबंध हैं।
+- Total = 2 + 8 = 10. ¦ कुल = 2 + 8 = 10।
+F An alkane with n carbon atoms has 3n + 1 bonds. ¦ n कार्बन वाले ऐल्केन में 3n + 1 आबंध होते हैं।
+F LPG is mainly butane with some propane. ¦ LPG में मुख्यतः ब्यूटेन और कुछ प्रोपेन होती है।
+T 3 × 3 + 1 = 10. ¦ 3 × 3 + 1 = 10।
+
+[34] r.syllogism;m;Possibility against a negative statement
+E: {SYL2}||Statements:||Some mats are figs.||All figs are clips.||No clip is a stand.||Conclusions:||I. All mats being stands is a possibility.||II. Some clips are mats.
+H: {SYL2}||कथन:||कुछ चटाइयाँ अंजीर हैं।||सभी अंजीर क्लिप हैं।||कोई क्लिप स्टैंड नहीं है।||निष्कर्ष:||I. सभी चटाइयों के स्टैंड होने की संभावना है।||II. कुछ क्लिप चटाइयाँ हैं।
+O: {FB} ~ {F2} ~ {F1} ~ {FN}
+S Conclusion II ¦ निष्कर्ष II :: Some mats are figs and all figs are clips, so some mats are clips: follows ¦ कुछ चटाइयाँ अंजीर हैं और सभी अंजीर क्लिप हैं, अतः कुछ चटाइयाँ क्लिप हैं: अनुसरण करता है
+S Conclusion I ¦ निष्कर्ष I :: Those mats are clips and no clip is a stand, so all mats can never be stands ¦ वे चटाइयाँ क्लिप हैं और कोई क्लिप स्टैंड नहीं, अतः सभी चटाइयाँ कभी स्टैंड नहीं हो सकतीं
+R: Only II ¦ केवल II
+T Some mats are surely not stands, so ‘all’ is ruled out. ¦ कुछ चटाइयाँ निश्चित रूप से स्टैंड नहीं हैं, अतः ‘सभी’ असंभव है।
+
+[35] q.lcm-hcf;e;HCF of algebraic expressions
+E: The HCF of (x⁴ − y⁴), (x⁸ − y⁸) and (x² − y²) is:
+H: (x⁴ − y⁴), (x⁸ − y⁸) और (x² − y²) का म.स. है:
+O: (x − y)(x + y) ~ (x − y)(x + y)(x − y)(x + y) ~ (x − y)(x + y)(x + y) ~ (x + y)(x + y)
+S x⁴ − y⁴ ¦ x⁴ − y⁴ :: (x² − y²)(x² + y²)
+S x⁸ − y⁸ ¦ x⁸ − y⁸ :: (x² − y²)(x² + y²)(x⁴ + y⁴)
+R: x² − y² = (x − y)(x + y)
+T The smallest one divides the other two, so it is the HCF. ¦ सबसे छोटा व्यंजक शेष दोनों को विभाजित करता है, अतः वही म.स. है।
+
+[36] g.current-affairs;m;Carbon-neutral farming
+E: Name the state that became the first state to introduce carbon-neutral farming methods, in March 2022.
+H: उस राज्य का नाम बताइए जो मार्च 2022 में कार्बन-तटस्थ कृषि पद्धतियाँ शुरू करने वाला पहला राज्य बना।
+O: Jharkhand | झारखंड ~ Tamil Nadu | तमिलनाडु ~ Assam | असम ~ Kerala | केरल
+- Kerala’s state budget kept ₹6 crore for it. ¦ केरल के राज्य बजट में इसके लिए ₹6 करोड़ रखे गए।
+- It was to start in 13 government farms and in tribal areas. ¦ इसे 13 सरकारी फार्मों और जनजातीय क्षेत्रों में शुरू किया जाना था।
+- The aim is to store as much carbon in soil and trees as farming gives out. ¦ उद्देश्य है कि खेती जितना कार्बन छोड़े उतना मिट्टी और पेड़ों में संचित हो।
+F Palli in Jammu became India’s first carbon-neutral panchayat in April 2022. ¦ जम्मू का पल्ली अप्रैल 2022 में भारत की पहली कार्बन-तटस्थ पंचायत बना।
+F Sikkim is India’s first fully organic state. ¦ सिक्किम भारत का पहला पूर्ण जैविक राज्य है।
+T Organic: Sikkim; carbon-neutral farming: Kerala. ¦ जैविक: सिक्किम; कार्बन-तटस्थ खेती: केरल।
+
+[37] q.average;h;Average sale on Saturdays
+E: The average sale of cars by a dealer per day in the month of March, other than on Saturdays and Sundays, is 125. The average sale of cars per day on Sundays is 150. What is the average sale of cars per day on Saturdays, if the first Saturday is on the 3rd of March and average sale of cars per day for the whole month is 130?
+H: मार्च महीने में एक डीलर द्वारा शनिवार और रविवार को छोड़कर प्रतिदिन कारों की औसत बिक्री 125 है। रविवार को प्रतिदिन कारों की औसत बिक्री 150 है। यदि पहला शनिवार 3 मार्च को है और पूरे महीने में प्रतिदिन कारों की औसत बिक्री 130 है, तो शनिवार को प्रतिदिन कारों की औसत बिक्री कितनी है?
+O: 140 ~ 136 ~ 132 ~ 138
+S Days ¦ दिन :: Saturdays 3, 10, 17, 24, 31 = 5; Sundays 4, 11, 18, 25 = 4; others 22 ¦ शनिवार 3, 10, 17, 24, 31 = 5; रविवार 4, 11, 18, 25 = 4; शेष 22
+C: 31 × 130 − 22 × 125 − 4 × 150 = 4030 − 2750 − 600 = 680
+R: 680 ÷ 5 = 136
+T Differences from 130: 22 × (−5) + 4 × 20 = −30, so each Saturday has +6. ¦ 130 से अंतर: 22 × (−5) + 4 × 20 = −30, अतः प्रत्येक शनिवार +6।
+
+[38] q.square-cube-root;e;Square roots of decimals
+E: The value of \(\sqrt{625} + \sqrt{0.25} - \sqrt{0.000025}\) is:
+H: \(\sqrt{625} + \sqrt{0.25} - \sqrt{0.000025}\) का मान है:
+O: 25.405 ~ 25.5 ~ 25.395 ~ 25.495
+S Roots ¦ वर्गमूल :: 25, 0.5, 0.005
+C: 25 + 0.5 − 0.005
+R: 25.495
+T Six decimal places inside give three outside. ¦ भीतर छह दशमलव स्थान, बाहर तीन।
+
+[39] q.ages;m;Age equal to a square
+E: One year ago, a man was 7 times as old as his daughter. Now his age is equal to the square of his daughter’s age. If the daughter has already celebrated her first year birthday, then their present ages (in years) are:
+H: एक वर्ष पहले, एक व्यक्ति की आयु उसकी पुत्री की आयु की 7 गुनी थी। अब उसकी आयु उसकी पुत्री की आयु के वर्ग के बराबर है। यदि पुत्री अपना पहला जन्मदिन मना चुकी है, तो उनकी वर्तमान आयु (वर्षों में) हैं:
+O: 7 and 49 | 7 और 49 ~ 4 and 28 | 4 और 28 ~ 6 and 36 | 6 और 36 ~ 5 and 25 | 5 और 25
+U: x² − 1 = 7(x − 1)
+C: (x − 1)(x + 1) = 7(x − 1), x + 1 = 7
+R: x = 6, x² = 36
+T Test: one year ago 5 and 35, and 35 = 7 × 5. ¦ जाँचें: एक वर्ष पहले 5 और 35, और 35 = 7 × 5।
+
+[40] r.word-formation;m;Changing vowels and consonants
+E: Each vowel in the word ‘EXACTLY’ is changed to the letter following it in the English alphabetical order and each consonant is changed to the letter preceding it in the English alphabetical order. Which of the following letters will appear twice in the group of letters thus formed?
+H: शब्द ‘EXACTLY’ के प्रत्येक स्वर को अंग्रेजी वर्णमाला क्रम में उसके बाद वाले अक्षर से बदला जाता है और प्रत्येक व्यंजन को अंग्रेजी वर्णमाला क्रम में उसके पहले वाले अक्षर से बदला जाता है। इस प्रकार बने अक्षरों के समूह में निम्नलिखित में से कौन-सा अक्षर दो बार आएगा?
+O: K ~ B ~ S ~ W
+S Vowels ¦ स्वर :: E → F, A → B
+S Consonants ¦ व्यंजन :: X → W, C → B, T → S, L → K, Y → X
+R: Letters F W B B S K X: B comes twice ¦ अक्षर F W B B S K X: B दो बार आता है
+T A + 1 and C − 1 meet at B. ¦ A + 1 और C − 1 दोनों B हैं।
+
+[41] r.direction-distance;e;Direction of the school
+E: Gaganpreet started walking towards the north from his school. After walking for 6 metres he turned left and walked further 8 metres to reach his home. In which direction is his school from his home?||{TURN}
+H: गगनप्रीत ने अपने स्कूल से उत्तर की ओर चलना शुरू किया। 6 मीटर चलने के बाद वह बाएँ मुड़ा और 8 मीटर और चलकर अपने घर पहुँचा। उसके घर से उसका स्कूल किस दिशा में है?||{TURN}
+O: South-east | दक्षिण-पूर्व ~ South-west | दक्षिण-पश्चिम ~ North-west | उत्तर-पश्चिम ~ North-east | उत्तर-पूर्व
+S Home ¦ घर :: 6 m north and 8 m west of the school: north-west ¦ स्कूल से 6 m उत्तर और 8 m पश्चिम: उत्तर-पश्चिम
+S Turn round ¦ उल्टी दिशा :: The question is asked from the home ¦ प्रश्न घर से पूछा गया है
+R: South-east ¦ दक्षिण-पूर्व
+T Opposite of north-west is south-east. ¦ उत्तर-पश्चिम का विपरीत दक्षिण-पूर्व है।
+
+[42] q.simplification;e;Brackets inside brackets
+E: The value of 47 + {7 + [61 − (21 ÷ 3)] ÷ 9} is:
+H: 47 + {7 + [61 − (21 ÷ 3)] ÷ 9} का मान है:
+O: 60 ~ 40 ~ 80 ~ 100
+S Inner brackets ¦ भीतरी कोष्ठक :: 21 ÷ 3 = 7, 61 − 7 = 54
+S Next ¦ आगे :: 54 ÷ 9 = 6, 7 + 6 = 13
+R: 47 + 13 = 60
+T Inside the braces divide first, then add 7. ¦ धनुकोष्ठक में पहले भाग दें, फिर 7 जोड़ें।
+
+[43] r.analogy-number-set;h;2 × middle − first − 4
+E: {SETS}||{NOTE}||(20, 16, 8)||(13, 20, 23)
+H: {SETS}||{NOTE}||(20, 16, 8)||(13, 20, 23)
+O: (14, 18, 16) ~ (32, 27, 18) ~ (13, 16, 13) ~ (19, 18, 21)
+P: 2 × middle − first − 4 = third: 32 − 20 − 4 = 8, 40 − 13 − 4 = 23 ¦ 2 × मध्य − पहली − 4 = तीसरी: 32 − 20 − 4 = 8, 40 − 13 − 4 = 23
+A: 54 − 32 − 4 = 18
+K: 36 − 14 − 4 = 18, 32 − 13 − 4 = 15, 36 − 19 − 4 = 13: the others fail ¦ 36 − 14 − 4 = 18, 32 − 13 − 4 = 15, 36 − 19 − 4 = 13: शेष असफल
+T Look at the steps: −4, −8; +7, +3; −5, −9: the second step is 4 less than the first. ¦ अंतर देखें: −4, −8; +7, +3; −5, −9: दूसरा अंतर पहले से 4 कम है।
+
+[44] g.geography-india;e;Khadar soil
+E: The newer, younger deposits of the flood plains called _________ are renewed almost every year, and hence are fertile, thus being ideal for intensive agriculture.
+H: बाढ़ के मैदानों के नए, युवा निक्षेप, जिन्हें _________ कहा जाता है, लगभग प्रतिवर्ष नवीनीकृत होते हैं, और इसलिए उपजाऊ होते हैं, अतः गहन कृषि के लिए आदर्श हैं।
+O: Bangar | बांगर ~ Khadar | खादर ~ Bhabar | भाबर ~ Tarai | तराई
+- Khadar is the new alluvium near the rivers. ¦ खादर नदियों के पास का नया जलोढ़ है।
+- Floods bring fresh soil to it nearly every year. ¦ बाढ़ लगभग हर वर्ष यहाँ नई मिट्टी लाती है।
+- Bangar is the older alluvium lying higher up. ¦ बांगर ऊँचाई पर स्थित पुराना जलोढ़ है।
+F Bangar has lime nodules called kankar. ¦ बांगर में चूने की गाँठें होती हैं, जिन्हें कंकड़ कहते हैं।
+F Bhabar is the pebbly belt where streams disappear; in the Tarai they come out again. ¦ भाबर कंकरीली पट्टी है जहाँ धाराएँ लुप्त हो जाती हैं; तराई में वे फिर निकलती हैं।
+T Khadar = new, Bangar = old. ¦ खादर = नया, बांगर = पुराना।
+
+[45] g.current-affairs;m;Swarajability job portal
+E: In February 2022, which job portal powered by artificial intelligence was launched by IIT-Hyderabad to help people with disabilities to acquire relevant skills and find jobs?
+H: फरवरी 2022 में, दिव्यांगजनों को प्रासंगिक कौशल प्राप्त करने और नौकरी खोजने में सहायता के लिए IIT-हैदराबाद द्वारा कृत्रिम बुद्धिमत्ता से संचालित कौन-सा जॉब पोर्टल लॉन्च किया गया?
+O: Yuvika | युविका ~ Swarajability | स्वराजएबिलिटी ~ Glassdoor | ग्लासडोर ~ Sarthakindia | सार्थकइंडिया
+- Swarajability matches the skills of disabled job seekers with jobs. ¦ स्वराजएबिलिटी दिव्यांग नौकरी चाहने वालों के कौशल का नौकरियों से मिलान करता है।
+- It also tells them which skills they should learn. ¦ यह उन्हें यह भी बताता है कि कौन-से कौशल सीखने चाहिए।
+- IIT Hyderabad made it with partner organisations. ¦ IIT हैदराबाद ने इसे सहयोगी संस्थाओं के साथ बनाया।
+F The Rights of Persons with Disabilities Act of 2016 lists 21 disabilities. ¦ दिव्यांगजन अधिकार अधिनियम 2016 में 21 दिव्यांगताएँ सूचीबद्ध हैं।
+F YUVIKA is ISRO’s programme for school students. ¦ युविका स्कूली विद्यार्थियों के लिए ISRO का कार्यक्रम है।
+T Swaraj + ability = freedom through ability. ¦ स्वराज + एबिलिटी = क्षमता से स्वतंत्रता।
+
+[46] q.average;m;Average of three groups
+E: There are 20 members in group A, 32 members in group B and 28 members in group C. All the members of these groups went to a restaurant. The average amount spent on each member of group A, B and C is ₹120, ₹125 and ₹100, respectively. The total average amount (in ₹) spent per member is:
+H: समूह A में 20 सदस्य, समूह B में 32 सदस्य और समूह C में 28 सदस्य हैं। इन समूहों के सभी सदस्य एक रेस्तराँ में गए। समूह A, B और C के प्रत्येक सदस्य पर खर्च की गई औसत राशि क्रमशः ₹120, ₹125 और ₹100 है। प्रति सदस्य खर्च की गई कुल औसत राशि (₹ में) है:
+O: 115 ~ 118 ~ 116 ~ 112
+S Total money ¦ कुल राशि :: 2400 + 4000 + 2800 = 9200
+S Members ¦ सदस्य :: 20 + 32 + 28 = 80
+R: 9200 ÷ 80 = 115
+T From 100: (20 × 20 + 32 × 25)/80 = 1200/80 = 15. ¦ 100 से: (20 × 20 + 32 × 25)/80 = 1200/80 = 15।
+
+[47] g.physics;e;Current through a bulb
+E: A 100 W bulb is connected to a 220 V source. The current through the bulb is:
+H: 100 W का एक बल्ब 220 V के स्रोत से जोड़ा गया है। बल्ब से प्रवाहित होने वाली धारा है:
+O: 1.1 A ~ 0.25 A ~ 0.45 A ~ 2.2 A
+- P = VI, so I = P/V. ¦ P = VI, अतः I = P/V।
+- I = 100 ÷ 220 = 0.45 A. ¦ I = 100 ÷ 220 = 0.45 A।
+- The power is less than the voltage, so the current is below 1 A. ¦ शक्ति वोल्टता से कम है, अतः धारा 1 A से कम है।
+F Its resistance is V²/P = 484 Ω. ¦ इसका प्रतिरोध V²/P = 484 Ω है।
+F The filament is made of tungsten, which melts at about 3380 °C. ¦ फिलामेंट टंगस्टन का होता है, जो लगभग 3380 °C पर पिघलता है।
+T 100/220 is a little less than half. ¦ 100/220 आधे से थोड़ा कम है।
+
+[48] q.time-speed-distance;e;Average speed both ways
+E: A man goes from place A to B at a speed of 18 km/h and returns from B to A at a speed of 30 km/h using the same route. The average speed for the whole journey is:
+H: एक व्यक्ति स्थान A से B तक 18 km/h की चाल से जाता है और उसी मार्ग से B से A तक 30 km/h की चाल से लौटता है। पूरी यात्रा की औसत चाल है:
+O: \(42\frac{1}{2}\) km/h ~ \(52\frac{1}{2}\) km/h ~ \(22\frac{1}{2}\) km/h ~ \(32\frac{1}{2}\) km/h
+F: Average speed = 2xy/(x + y) ¦ औसत चाल = 2xy/(x + y)
+V: (2 × 18 × 30)/48 = 1080/48
+R: 22.5 km/h
+T It lies between 18 and 30, below the plain average 24. ¦ यह 18 और 30 के बीच, साधारण औसत 24 से कम होगी।
+
+[49] r.analogy-number-set;e;Equal steps
+E: {SETS}||{NOTE}||(13, 9, 5)||(14, 11, 8)
+H: {SETS}||{NOTE}||(13, 9, 5)||(14, 11, 8)
+O: (18, 26, 36) ~ (22, 32, 24) ~ (22, 19, 16) ~ (14, 10, 12)
+P: Both steps are equal: −4, −4 and −3, −3 ¦ दोनों अंतर समान हैं: −4, −4 और −3, −3
+A: 22 − 3 = 19, 19 − 3 = 16
+K: The others have +8, +10; +10, −8; −4, +2 ¦ शेष में +8, +10; +10, −8; −4, +2 हैं
+T The middle number is the average of the two ends. ¦ मध्य संख्या दोनों सिरों का औसत है।
+
+[50] g.chemistry;m;Melting point of alkanes
+E: Which of the following members of the homologous series of alkanes has the highest melting point?
+H: ऐल्केनों की समजातीय श्रेणी के निम्नलिखित सदस्यों में से किसका गलनांक सर्वाधिक है?
+O: CH₄ ~ C₃H₈ ~ C₂H₆ ~ C₄H₁₀
+- C₄H₁₀ (butane) has the largest molecule of the four. ¦ C₄H₁₀ (ब्यूटेन) का अणु चारों में सबसे बड़ा है।
+- Bigger molecules attract each other more strongly. ¦ बड़े अणुओं के बीच आकर्षण अधिक होता है।
+- So the melting and boiling points generally rise with molecular mass. ¦ अतः गलनांक और क्वथनांक सामान्यतः आणविक द्रव्यमान के साथ बढ़ते हैं।
+F Members of a homologous series differ by CH₂, that is 14 u. ¦ समजातीय श्रेणी के सदस्यों में CH₂ अर्थात 14 u का अंतर होता है।
+F Their chemical properties are nearly the same. ¦ इनके रासायनिक गुण लगभग समान होते हैं।
+T Most carbon atoms = highest melting point. ¦ सबसे अधिक कार्बन = सबसे अधिक गलनांक।
+
+[51] r.puzzle;e;Floors of a building
+E: Rakesh and Raman have their houses in an eight-storeyed building. The lowermost floor of the building is numbered as one and the topmost floor is numbered as eight. Rakesh’s house is just above Raman’s floor. Every day Raman has to go three floors down to the lowermost floor to drop his son to school which is nearby. On which floor does Rakesh live?
+H: राकेश और रमन के घर एक आठ मंजिला इमारत में हैं। इमारत की सबसे निचली मंजिल की संख्या एक और सबसे ऊपरी मंजिल की संख्या आठ है। राकेश का घर रमन की मंजिल के ठीक ऊपर है। रमन को अपने बेटे को पास के स्कूल छोड़ने के लिए प्रतिदिन तीन मंजिल नीचे, सबसे निचली मंजिल पर, जाना पड़ता है। राकेश किस मंजिल पर रहता है?
+O: 3rd | तीसरी ~ 5th | पाँचवीं ~ 4th | चौथी ~ 6th | छठी
+S Raman ¦ रमन :: Three floors above floor 1: 1 + 3 = 4 ¦ मंजिल 1 से तीन मंजिल ऊपर: 1 + 3 = 4
+S Rakesh ¦ राकेश :: Just above Raman ¦ रमन के ठीक ऊपर
+R: 4 + 1 = 5
+T The lowest floor is 1, not 0, so add 3 to 1. ¦ सबसे निचली मंजिल 1 है, 0 नहीं; अतः 1 में 3 जोड़ें।
+
+[52] g.chemistry;e;Bleaching powder
+E: Which of the following properties/uses is NOT shown by bleaching powder?
+H: निम्नलिखित में से कौन-सा गुण/उपयोग विरंजक चूर्ण द्वारा नहीं दर्शाया जाता है?
+O: For bleaching cotton fibre | सूती रेशे के विरंजन के लिए ~ Oxidising agent | ऑक्सीकारक ~ In water purification | जल शोधन में ~ Reducing agent | अपचायक
+- Bleaching powder gives out chlorine and works as an oxidising agent. ¦ विरंजक चूर्ण क्लोरीन देता है और ऑक्सीकारक का कार्य करता है।
+- It bleaches cotton and linen in textile factories. ¦ यह वस्त्र उद्योग में सूती और लिनन का विरंजन करता है।
+- It makes drinking water free from germs. ¦ यह पीने के जल को रोगाणुमुक्त करता है।
+F Its formula is Ca(OCl)₂, written as CaOCl₂ in many books. ¦ इसका सूत्र Ca(OCl)₂ है, जो कई पुस्तकों में CaOCl₂ लिखा होता है।
+F It is made by passing chlorine over dry slaked lime. ¦ इसे शुष्क बुझे चूने पर क्लोरीन प्रवाहित करके बनाते हैं।
+T Bleaching = oxidising, not reducing. ¦ विरंजन = ऑक्सीकरण, अपचयन नहीं।
+
+[53] g.chemistry;e;Strong and weak acids
+E: Acids that give rise to more H⁺ ions are said to be ______, while those which give fewer H⁺ ions are said to be ________.
+H: अधिक H⁺ आयन उत्पन्न करने वाले अम्लों को ______ कहा जाता है, जबकि कम H⁺ आयन देने वाले अम्लों को ________ कहा जाता है।
+O: strong acid, strong base | प्रबल अम्ल, प्रबल क्षारक ~ strong acid, weak acid | प्रबल अम्ल, दुर्बल अम्ल ~ weak acid, strong acid | दुर्बल अम्ल, प्रबल अम्ल ~ strong acid, weak base | प्रबल अम्ल, दुर्बल क्षारक
+- A strong acid breaks up almost fully in water and gives more H⁺ ions. ¦ प्रबल अम्ल जल में लगभग पूरा वियोजित होकर अधिक H⁺ आयन देता है।
+- A weak acid breaks up only partly. ¦ दुर्बल अम्ल केवल आंशिक रूप से वियोजित होता है।
+- Both are acids, so ‘base’ cannot come here. ¦ दोनों अम्ल हैं, अतः यहाँ ‘क्षारक’ नहीं आ सकता।
+F HCl, H₂SO₄ and HNO₃ are strong acids. ¦ HCl, H₂SO₄ और HNO₃ प्रबल अम्ल हैं।
+F Acetic acid (vinegar) is a weak acid. ¦ ऐसीटिक अम्ल (सिरका) दुर्बल अम्ल है।
+T More H⁺ = strong, less H⁺ = weak. ¦ अधिक H⁺ = प्रबल, कम H⁺ = दुर्बल।
+
+[54] g.biology;m;National park
+E: An area designated for wildlife in which they have unrestricted access to ecosystems and natural resources is called a ________.
+H: वन्यजीवों के लिए निर्दिष्ट वह क्षेत्र, जिसमें उन्हें पारिस्थितिक तंत्रों और प्राकृतिक संसाधनों तक अप्रतिबंधित पहुँच होती है, ________ कहलाता है।
+O: protected area | संरक्षित क्षेत्र ~ wildlife sanctuary | वन्यजीव अभयारण्य ~ biosphere reserve | जैवमंडल आरक्षित क्षेत्र ~ national park | राष्ट्रीय उद्यान
+- In a national park wild animals freely use the habitat and natural resources. ¦ राष्ट्रीय उद्यान में वन्यजीव आवास और प्राकृतिक संसाधनों का स्वतंत्र उपयोग करते हैं।
+- Grazing, farming and cutting of wood are not allowed there. ¦ वहाँ चराई, खेती और लकड़ी काटना वर्जित है।
+- A sanctuary protects animals but allows some human activity. ¦ अभयारण्य जीवों की रक्षा करता है, पर कुछ मानवीय गतिविधियों की अनुमति देता है।
+F Jim Corbett (1936) is India’s first national park. ¦ जिम कॉर्बेट (1936) भारत का पहला राष्ट्रीय उद्यान है।
+F A biosphere reserve also protects the way of life of the tribal people. ¦ जैवमंडल आरक्षित क्षेत्र जनजातीय जीवन शैली की भी रक्षा करता है।
+T Strictest protection, full freedom to animals = national park. ¦ सबसे कड़ी सुरक्षा, जीवों को पूरी स्वतंत्रता = राष्ट्रीय उद्यान।
+
+[55] g.art-culture;e;Birthplace of Jesus Christ
+E: Which of the following is the birth place of the founder of Christianity?
+H: निम्नलिखित में से कौन-सा स्थान ईसाई धर्म के संस्थापक का जन्मस्थान है?
+O: Galilee | गलील ~ Nazareth | नासरत ~ Bethlehem | बेथलेहेम ~ Haifa | हाइफ़ा
+- By tradition Jesus Christ was born in Bethlehem. ¦ परंपरा के अनुसार ईसा मसीह का जन्म बेथलेहेम में हुआ।
+- He grew up in Nazareth. ¦ वे नासरत में पले-बढ़े।
+- He taught mainly in the region of Galilee. ¦ उन्होंने मुख्यतः गलील क्षेत्र में उपदेश दिए।
+F The holy book of Christians is the Bible. ¦ ईसाइयों का पवित्र ग्रंथ बाइबिल है।
+F Christmas, 25 December, marks his birth. ¦ 25 दिसंबर का क्रिसमस उनके जन्म का उत्सव है।
+T Born in Bethlehem, brought up in Nazareth. ¦ जन्म बेथलेहेम, पालन नासरत।
+
+[56] g.physics;e;Current from power and voltage
+E: A device of 60 W is connected to a 12 V battery. The current in the device is:
+H: 60 W का एक उपकरण 12 V की बैटरी से जोड़ा गया है। उपकरण में धारा है:
+O: 0.1 A ~ 2.5 A ~ 0.2 A ~ 5.0 A
+- I = P/V. ¦ I = P/V।
+- I = 60 ÷ 12 = 5 A. ¦ I = 60 ÷ 12 = 5 A।
+- Dividing the other way gives 0.2, a common mistake. ¦ उल्टा भाग देने पर 0.2 आता है, जो आम गलती है।
+F The resistance of the device is 12 ÷ 5 = 2.4 Ω. ¦ उपकरण का प्रतिरोध 12 ÷ 5 = 2.4 Ω है।
+F An ammeter is joined in series to measure current. ¦ धारा मापने के लिए ऐमीटर श्रेणीक्रम में जोड़ा जाता है।
+T Watt ÷ volt = ampere. ¦ वाट ÷ वोल्ट = ऐम्पियर।
+
+[57] g.physics;m;Strength of an electromagnet
+E: Which of the following will NOT affect the magnetic strength of an electromagnet?
+H: निम्नलिखित में से कौन-सा विद्युत चुंबक की चुंबकीय प्रबलता को प्रभावित नहीं करेगा?
+O: Length of the metallic core | धात्विक क्रोड की लंबाई ~ Current flowing through the coil | कुंडली से प्रवाहित धारा ~ Number of turns in the coil | कुंडली में फेरों की संख्या ~ Direction of placement of the coil | कुंडली को रखने की दिशा
+- The field grows with the current and the number of turns. ¦ क्षेत्र धारा और फेरों की संख्या के साथ बढ़ता है।
+- The core and its length also change it. ¦ क्रोड और उसकी लंबाई भी इसे बदलती है।
+- Placing the coil another way only turns the field; its strength stays the same. ¦ कुंडली को दूसरी दिशा में रखने से केवल क्षेत्र की दिशा बदलती है, प्रबलता नहीं।
+F Soft iron is used as the core. ¦ क्रोड के लिए नर्म लोहे का उपयोग होता है।
+F Electric bells and cranes use electromagnets. ¦ विद्युत घंटी और क्रेन में विद्युत चुंबक होते हैं।
+T Direction changes direction, not strength. ¦ दिशा से दिशा बदलती है, प्रबलता नहीं।
+
+[58] g.chemistry;e;Finding a double displacement reaction
+E: The double displacement reaction among the following is:
+H: निम्नलिखित में से द्विविस्थापन अभिक्रिया है:
+O: Fe (s) + CuSO₄ (aq) → FeSO₄ (aq) + Cu (s) ~ Zn (s) + CuSO₄ (aq) → ZnSO₄ (aq) + Cu (s) ~ Pb (s) + CuCl₂ (aq) → PbCl₂ (aq) + Cu (s) ~ CuSO₄ (aq) + H₂S (g) → CuS (s) + H₂SO₄ (aq)
+- CuSO₄ and H₂S exchange their ions. ¦ CuSO₄ और H₂S अपने आयन बदलते हैं।
+- In the other three a metal pushes copper out: displacement. ¦ शेष तीन में धातु कॉपर को विस्थापित करती है: विस्थापन अभिक्रिया।
+- Double displacement needs two compounds on the left. ¦ द्विविस्थापन में बाईं ओर दो यौगिक होते हैं।
+F Copper sulphide (CuS) is a black precipitate. ¦ कॉपर सल्फाइड (CuS) काला अवक्षेप है।
+F Fe, Zn and Pb are more reactive than copper. ¦ Fe, Zn और Pb कॉपर से अधिक सक्रिय हैं।
+T No free element on either side = double displacement. ¦ किसी ओर मुक्त तत्व नहीं = द्विविस्थापन।
+
+[59] g.biology;m;How genes control traits
+E: Genes control traits through the activity of:
+H: जीन किसकी सक्रियता के माध्यम से लक्षणों को नियंत्रित करते हैं?
+O: chromosomes | गुणसूत्र ~ gametes | युग्मक ~ enzymes | एंजाइम ~ hormones | हार्मोन
+K: C
+- A gene is a part of DNA that holds the code for making a protein. ¦ जीन DNA का वह भाग है जिसमें प्रोटीन बनाने का कूट होता है।
+- Many of these proteins are enzymes, and they run the reactions that give a trait. ¦ इनमें से अनेक प्रोटीन एंजाइम होते हैं, जो लक्षण देने वाली अभिक्रियाएँ चलाते हैं।
+- In pea plants, a well-working enzyme makes enough growth hormone and the plant is tall. ¦ मटर में एंजाइम ठीक कार्य करे तो पर्याप्त वृद्धि हार्मोन बनता है और पौधा लंबा होता है।
+F Even a hormone like this is made only with the help of enzymes. ¦ ऐसा हार्मोन भी एंजाइमों की सहायता से ही बनता है।
+F ‘One gene, one enzyme’ was the idea of Beadle and Tatum. ¦ ‘एक जीन, एक एंजाइम’ बीडल और टैटम का विचार था।
+T Gene → enzyme → hormone → trait. ¦ जीन → एंजाइम → हार्मोन → लक्षण।
+
+[60] r.mathematical-operations;m;Interchanging two signs
+E: Which two signs should be interchanged to make the following equation correct?||33 + 4 × 21 ÷ 3 − 17 = 122
+H: निम्नलिखित समीकरण को सही बनाने के लिए किन दो चिह्नों को आपस में बदला जाना चाहिए?||33 + 4 × 21 ÷ 3 − 17 = 122
+O: − and × | − और × ~ ÷ and − | ÷ और − ~ + and × | + और × ~ + and − | + और −
+S Interchange + and × ¦ + और × बदलें :: 33 × 4 + 21 ÷ 3 − 17
+C: 132 + 7 − 17
+R: 122
+T The result is large, so 33 must be multiplied. ¦ परिणाम बड़ा है, अतः 33 में गुणा होना चाहिए।
+
+[61] g.biology;e;Features of arteries
+E: Which of the following options correctly describes the features of arteries?
+H: निम्नलिखित में से कौन-सा विकल्प धमनियों की विशेषताओं का सही वर्णन करता है?
+O: Thick walls, no valves, blood flows under high pressure, carry blood to different parts of the body | मोटी भित्ति, वाल्व नहीं, रक्त उच्च दाब पर बहता है, रक्त को शरीर के विभिन्न भागों तक ले जाती हैं ~ Thin walls with valves, blood flows under high pressure, carry blood to different parts of the body | वाल्व सहित पतली भित्ति, रक्त उच्च दाब पर बहता है, रक्त को शरीर के विभिन्न भागों तक ले जाती हैं ~ Thick walls, blood flows under low pressure, collect blood from different parts of the body | मोटी भित्ति, रक्त निम्न दाब पर बहता है, शरीर के विभिन्न भागों से रक्त एकत्र करती हैं ~ Thin walls with valves, blood flows under low pressure, collect blood from different parts of the body | वाल्व सहित पतली भित्ति, रक्त निम्न दाब पर बहता है, शरीर के विभिन्न भागों से रक्त एकत्र करती हैं
+- Arteries carry blood away from the heart. ¦ धमनियाँ रक्त को हृदय से दूर ले जाती हैं।
+- The blood comes out with high pressure, so their walls are thick and elastic. ¦ रक्त उच्च दाब से निकलता है, अतः इनकी भित्ति मोटी और लचीली होती है।
+- Veins have valves, as blood in them moves under low pressure. ¦ शिराओं में वाल्व होते हैं, क्योंकि उनमें रक्त निम्न दाब पर बहता है।
+F The pulmonary artery is the only artery with oxygen-poor blood after birth. ¦ जन्म के बाद फुफ्फुस धमनी ही ऑक्सीजन की कमी वाला रक्त ले जाने वाली धमनी है।
+F Capillaries have walls only one cell thick. ¦ केशिकाओं की भित्ति केवल एक कोशिका मोटी होती है।
+T Artery = Away from the heart. ¦ धमनी = हृदय से दूर।
+
+[62] q.trigonometry;m;Identities with complementary angles
+E: The value of \(\frac{\sin^2 54^\circ + \sin^2 36^\circ}{\tan^2 40^\circ - \text{cosec}^2\, 50^\circ}\) is:
+H: \(\frac{\sin^2 54^\circ + \sin^2 36^\circ}{\tan^2 40^\circ - \text{cosec}^2\, 50^\circ}\) का मान है:
+O: −1 ~ 2 ~ 0 ~ 1
+S Top ¦ अंश :: sin 36° = cos 54°, so sin² 54° + cos² 54° = 1 ¦ sin 36° = cos 54°, अतः sin² 54° + cos² 54° = 1
+S Bottom ¦ हर :: cosec 50° = sec 40°, so tan² 40° − sec² 40° = −1 ¦ cosec 50° = sec 40°, अतः tan² 40° − sec² 40° = −1
+R: 1/(−1) = −1
+T sec² − tan² = 1, so tan² − sec² = −1. ¦ sec² − tan² = 1, अतः tan² − sec² = −1।
+
+[63] g.physics;m;Potential drop in series
+E: A 4 Ω resistor, A, is connected in series to a 6 Ω resistor, B, and a 2 V battery. The potential drops across A and B are respectively _______.
+H: 4 Ω के एक प्रतिरोधक A को 6 Ω के प्रतिरोधक B और 2 V की बैटरी के साथ श्रेणीक्रम में जोड़ा गया है। A और B के सिरों पर विभवपात क्रमशः _______ हैं।
+O: 0.6 V and 1.4 V | 0.6 V और 1.4 V ~ 1.2 V and 0.8 V | 1.2 V और 0.8 V ~ 1.4 V and 0.6 V | 1.4 V और 0.6 V ~ 0.8 V and 1.2 V | 0.8 V और 1.2 V
+- Total resistance = 4 + 6 = 10 Ω. ¦ कुल प्रतिरोध = 4 + 6 = 10 Ω।
+- Current = 2 ÷ 10 = 0.2 A. ¦ धारा = 2 ÷ 10 = 0.2 A।
+- Drops: 0.2 × 4 = 0.8 V and 0.2 × 6 = 1.2 V. ¦ विभवपात: 0.2 × 4 = 0.8 V और 0.2 × 6 = 1.2 V।
+F The two drops add up to the battery voltage, 2 V. ¦ दोनों विभवपातों का योग बैटरी की वोल्टता 2 V है।
+F In series the current is the same everywhere. ¦ श्रेणीक्रम में धारा हर जगह समान होती है।
+T Divide 2 V in the ratio 4 : 6. ¦ 2 V को 4 : 6 में बाँटें।
+
+[64] g.current-affairs;e;Full form of SSLV
+E: Indian Space Research Organisation (ISRO) has successfully completed the ground test of the solid fuel-based booster stage (SS1) of its new SSLV at Satish Dhawan Space Centre (SDSC), Sriharikota in Andhra Pradesh in March 2022. What is the full form of the above-mentioned SSLV?
+H: भारतीय अंतरिक्ष अनुसंधान संगठन (ISRO) ने मार्च 2022 में आंध्र प्रदेश के श्रीहरिकोटा स्थित सतीश धवन अंतरिक्ष केंद्र (SDSC) में अपने नए SSLV के ठोस ईंधन आधारित बूस्टर चरण (SS1) का भूमि परीक्षण सफलतापूर्वक पूरा किया। उपर्युक्त SSLV का पूर्ण रूप क्या है?
+O: Small Satellite Launch Vehicle | स्मॉल सैटेलाइट लॉन्च व्हीकल (लघु उपग्रह प्रक्षेपण यान) ~ Solar Satellite Launch Vehicle | सोलर सैटेलाइट लॉन्च व्हीकल ~ Synchronized Satellite Launch Vehicle | सिंक्रोनाइज़्ड सैटेलाइट लॉन्च व्हीकल ~ Systematic Satellite Launch Vehicle | सिस्टेमैटिक सैटेलाइट लॉन्च व्हीकल
+- SSLV can put up to 500 kg into a low orbit of 500 km. ¦ SSLV 500 kg तक का भार 500 km की निचली कक्षा में पहुँचा सकता है।
+- It has three solid-fuel stages. ¦ इसमें ठोस ईंधन के तीन चरण हैं।
+- Its first flight on 7 August 2022 did not reach the right orbit. ¦ 7 अगस्त 2022 की इसकी पहली उड़ान सही कक्षा तक नहीं पहुँची।
+F PSLV = Polar and GSLV = Geosynchronous Satellite Launch Vehicle. ¦ PSLV = ध्रुवीय और GSLV = भूतुल्यकालिक उपग्रह प्रक्षेपण यान।
+F ISRO was formed on 15 August 1969. ¦ ISRO की स्थापना 15 अगस्त 1969 को हुई।
+T First S = Small, for small satellites. ¦ पहला S = Small, छोटे उपग्रहों के लिए।
+
+[65] g.physics;e;Image by a concave lens
+E: An object is placed on the principal axis of a concave lens, at a point between infinity and its optical centre O. Its image formed is ______.
+H: एक वस्तु को अवतल लेंस के मुख्य अक्ष पर, अनंत और उसके प्रकाशिक केंद्र O के बीच एक बिंदु पर रखा गया है। इसका बना प्रतिबिंब ______ होता है।
+O: real and diminished | वास्तविक और छोटा ~ virtual and diminished | आभासी और छोटा ~ virtual and enlarged | आभासी और बड़ा ~ real and enlarged | वास्तविक और बड़ा
+- A concave lens spreads the light rays. ¦ अवतल लेंस प्रकाश किरणों को फैलाता है।
+- The rays only seem to meet, so the image is virtual and erect. ¦ किरणें केवल मिलती प्रतीत होती हैं, अतः प्रतिबिंब आभासी और सीधा होता है।
+- It lies between F₁ and O and is always smaller. ¦ यह F₁ और O के बीच बनता है और सदैव छोटा होता है।
+F A concave lens is used to correct short sight (myopia). ¦ निकट दृष्टि दोष के लिए अवतल लेंस प्रयुक्त होता है।
+F Its power is negative. ¦ इसकी क्षमता ऋणात्मक होती है।
+T Concave lens and convex mirror: always virtual, erect, small. ¦ अवतल लेंस और उत्तल दर्पण: सदैव आभासी, सीधा, छोटा।
+
+[66] g.polity;m;The 44th Amendment
+E: ______ as a result of the 44th Constitutional Amendment to the Constitution of India.
+H: भारत के संविधान में 44वें संवैधानिक संशोधन के परिणामस्वरूप ______।
+O: The Preamble to the Constitution of India was amended to include the words ‘socialist’ and ‘secular’ | भारत के संविधान की प्रस्तावना में ‘समाजवादी’ और ‘पंथनिरपेक्ष’ शब्द जोड़े गए ~ Salaries of Judges of the High Courts and Supreme Court of India were revised | उच्च न्यायालयों और भारत के सर्वोच्च न्यायालय के न्यायाधीशों के वेतन संशोधित किए गए ~ Right to Property ceased to be a Fundamental Right | संपत्ति का अधिकार मौलिक अधिकार नहीं रहा ~ Sikkim became the 22nd state of the Indian Union | सिक्किम भारतीय संघ का 22वाँ राज्य बना
+- The 44th Amendment of 1978 took the Right to Property out of the Fundamental Rights. ¦ 1978 के 44वें संशोधन ने संपत्ति के अधिकार को मौलिक अधिकारों से हटा दिया।
+- It is now a legal right under Article 300A. ¦ अब यह अनुच्छेद 300A के तहत एक कानूनी अधिकार है।
+- ‘Socialist’ and ‘secular’ came by the 42nd Amendment of 1976. ¦ ‘समाजवादी’ और ‘पंथनिरपेक्ष’ 1976 के 42वें संशोधन से आए।
+F Sikkim became the 22nd state by the 36th Amendment of 1975. ¦ सिक्किम 1975 के 36वें संशोधन से 22वाँ राज्य बना।
+F The 44th also put ‘armed rebellion’ in place of ‘internal disturbance’ for an Emergency. ¦ 44वें ने आपातकाल के लिए ‘आंतरिक अशांति’ की जगह ‘सशस्त्र विद्रोह’ रखा।
+T 42 adds words, 44 removes property. ¦ 42 ने शब्द जोड़े, 44 ने संपत्ति हटाई।
+
+[67] q.mensuration;e;Cuboids from a cube
+E: A solid cube with an edge of 10 cm is melted and cast into cuboids of dimensions 4 cm × 2 cm × 1 cm. The number of such cuboids that can be cast is:
+H: 10 cm किनारे वाले एक ठोस घन को पिघलाकर 4 cm × 2 cm × 1 cm विमाओं वाले घनाभों में ढाला जाता है। ऐसे कितने घनाभ ढाले जा सकते हैं?
+O: 125 ~ 100 ~ 120 ~ 130
+S Cube ¦ घन :: 10³ = 1000 cm³
+S One cuboid ¦ एक घनाभ :: 4 × 2 × 1 = 8 cm³
+R: 1000 ÷ 8 = 125
+T Melting keeps the volume the same: divide the volumes. ¦ पिघलाने पर आयतन समान रहता है: आयतनों को भाग दें।
+
+[68] r.syllogism;m;Definite and possible conclusions
+E: Three statements are followed by three conclusions numbered I, II and III. Assuming the statements to be true, even if they do not conform to real world knowledge, decide which of the given conclusions/possibilities definitely follow(s) on the basis of the statements.||Statements:||1. Some students are males.||2. Some males are sincere.||3. All sincere are honest.||Conclusions:||I. Some honest are males.||II. All males are students is a possibility.||III. Some sincere are not students.
+H: तीन कथनों के बाद I, II और III क्रमांकित तीन निष्कर्ष दिए गए हैं। कथनों को सत्य मानते हुए, भले ही वे वास्तविक दुनिया के ज्ञान के अनुरूप न हों, निर्णय कीजिए कि दिए गए निष्कर्षों/संभावनाओं में से कौन-सा/से कथनों के आधार पर निश्चित रूप से अनुसरण करता है/करते हैं।||कथन:||1. कुछ विद्यार्थी पुरुष हैं।||2. कुछ पुरुष ईमानदार हैं।||3. सभी ईमानदार सच्चे हैं।||निष्कर्ष:||I. कुछ सच्चे पुरुष हैं।||II. सभी पुरुषों के विद्यार्थी होने की संभावना है।||III. कुछ ईमानदार विद्यार्थी नहीं हैं।
+O: {T2} ~ Only conclusion III is true | केवल निष्कर्ष III सत्य है ~ Only conclusions I and II are true | केवल निष्कर्ष I और II सत्य हैं ~ {T1}
+S Conclusion I ¦ निष्कर्ष I :: Some males are sincere and all sincere are honest: true ¦ कुछ पुरुष ईमानदार हैं और सभी ईमानदार सच्चे हैं: सत्य
+S Conclusion II ¦ निष्कर्ष II :: No statement stops it: the possibility is true ¦ कोई कथन इसे नहीं रोकता: संभावना सत्य है
+S Conclusion III ¦ निष्कर्ष III :: Sincere and students have no fixed link: not certain ¦ ईमानदार और विद्यार्थी में निश्चित संबंध नहीं: निश्चित नहीं
+T With no negative statement, ‘are not’ can never be certain. ¦ कोई नकारात्मक कथन न हो तो ‘नहीं हैं’ निश्चित नहीं हो सकता।
+
+[69] q.ratio-proportion;m;Third proportional
+E: The third proportional to (x³ − y³) and (x − y) is:
+H: (x³ − y³) और (x − y) का तृतीयानुपाती है:
+O: \(\frac{x - y}{x^2 + xy + y^2}\) ~ \(\frac{(x - y)^2}{x^2 - xy + y^2}\) ~ \(\frac{x - y}{x^2 - xy + y^2}\) ~ \(\frac{(x - y)^2}{x^2 + xy + y^2}\)
+L: Third proportional to a and b = b²/a ¦ a और b का तृतीयानुपाती = b²/a
+V: \(\frac{(x - y)^2}{(x - y)(x^2 + xy + y^2)}\)
+R: \(\frac{x - y}{x^2 + xy + y^2}\)
+T Put x = 2, y = 1: 1²/7 = 1/7. ¦ x = 2, y = 1 रखें: 1²/7 = 1/7।
+
+[70] g.current-affairs;m;Draft National Air Sports Policy
+E: Which ministry released a draft ‘National Air Sports Policy (NASP)’ for public feedback in January 2022?
+H: जनवरी 2022 में किस मंत्रालय ने सार्वजनिक प्रतिक्रिया के लिए ‘राष्ट्रीय वायु खेल नीति (NASP)’ का मसौदा जारी किया?
+O: Ministry of Youth Affairs and Sports | युवा कार्यक्रम एवं खेल मंत्रालय ~ Ministry of Home Affairs | गृह मंत्रालय ~ Ministry of Civil Aviation | नागर विमानन मंत्रालय ~ Ministry of External Affairs | विदेश मंत्रालय
+- The Ministry of Civil Aviation asked for comments up to 31 January 2022. ¦ नागर विमानन मंत्रालय ने 31 जनवरी 2022 तक सुझाव माँगे।
+- It covers sports such as paragliding, ballooning and skydiving. ¦ इसमें पैराग्लाइडिंग, बैलूनिंग और स्काईडाइविंग जैसे खेल हैं।
+- Jyotiraditya Scindia launched the final policy on 7 June 2022. ¦ ज्योतिरादित्य सिंधिया ने 7 जून 2022 को अंतिम नीति जारी की।
+F The aim is to make India one of the top air sports nations by 2030. ¦ उद्देश्य 2030 तक भारत को शीर्ष वायु खेल देशों में लाना है।
+F The policy sets up the Air Sports Federation of India. ¦ यह नीति भारतीय वायु खेल महासंघ बनाती है।
+T Sports in the air → civil aviation, not sports ministry. ¦ हवा के खेल → नागर विमानन, खेल मंत्रालय नहीं।
+
+[71] g.biology;e;Gas for aerobic life
+E: Which of the following gases is essential for all aerobic forms of life?
+H: निम्नलिखित में से कौन-सी गैस सभी वायवीय जीवों के लिए आवश्यक है?
+O: CO ~ O₂ ~ CO₂ ~ O₃
+- Aerobic organisms break down food with oxygen. ¦ वायवीय जीव ऑक्सीजन से भोजन का विघटन करते हैं।
+- This gives much more energy than breakdown without oxygen. ¦ इससे बिना ऑक्सीजन के विघटन से कहीं अधिक ऊर्जा मिलती है।
+- CO is a poison, as it joins with haemoglobin. ¦ CO विष है, क्योंकि यह हीमोग्लोबिन से जुड़ जाती है।
+F Ozone (O₃) is deadly to breathe, but it protects us high up in the air. ¦ ओजोन (O₃) साँस में घातक है, पर ऊपरी वायुमंडल में हमारी रक्षा करती है।
+F Oxygen makes up about 21% of air. ¦ वायु में लगभग 21% ऑक्सीजन है।
+T Aero = air = oxygen. ¦ वायवीय = वायु = ऑक्सीजन।
+
+[72] r.series;m;Numbers that keep their place
+E: If all the numbers given below are arranged in ascending order, the position of how many numbers will remain unchanged?||246, 247, 548, 845, 346, 578, 145
+H: यदि नीचे दी गई सभी संख्याओं को आरोही क्रम में व्यवस्थित किया जाए, तो कितनी संख्याओं का स्थान अपरिवर्तित रहेगा?||246, 247, 548, 845, 346, 578, 145
+O: 3 ~ 2 ~ 1 ~ 4
+S Given ¦ दिया है :: 246, 247, 548, 845, 346, 578, 145
+S Ascending ¦ आरोही :: 145, 246, 247, 346, 548, 578, 845
+R: Only 578, the sixth: 1 ¦ केवल छठी संख्या 578: 1
+T The smallest is last, so the early ones all shift. ¦ सबसे छोटी अंत में है, अतः आरंभ की सभी खिसकती हैं।
+
+[73] r.series;m;Powers of 3 as differences
+E: {SER}||15, 18, 27, 54, 135, ?
+H: {SER}||15, 18, 27, 54, 135, ?
+O: 398 ~ 368 ~ 378 ~ 367
+D: 3, 9, 27, 81
+P: Powers of 3, so next 243 ¦ 3 की घातें, अतः अगला 243
+R: 135 + 243 = 378
+T Each difference is 3 times the last. ¦ प्रत्येक अंतर पिछले का 3 गुना है।
+
+[74] q.ages;m;Ages from ratio and product
+E: The ratio of the present ages of a father and son is 7 : 4. The product of their ages is 6300. The age of the son is:
+H: एक पिता और पुत्र की वर्तमान आयु का अनुपात 7 : 4 है। उनकी आयु का गुणनफल 6300 है। पुत्र की आयु है:
+O: 70 years ~ 50 years ~ 80 years ~ 60 years
+U: 7x × 4x = 6300
+C: x² = 6300 ÷ 28 = 225, x = 15
+R: 4 × 15 = 60 years ¦ 4 × 15 = 60 वर्ष
+T Test 60: 6300 ÷ 60 = 105 and 105 : 60 = 7 : 4. ¦ 60 जाँचें: 6300 ÷ 60 = 105 और 105 : 60 = 7 : 4।
+
+[75] q.algebraic-formula;e;x² + 1/x²
+E: If \(x^4 + \frac{1}{x^4} = 27\), then what is the value of \(x^2 + \frac{1}{x^2}\)?
+H: यदि \(x^4 + \frac{1}{x^4} = 27\) है, तो \(x^2 + \frac{1}{x^2}\) का मान क्या है?
+O: 31 ~ √29 ~ √31 ~ 29
+F: \(\left(x^2 + \frac{1}{x^2}\right)^2 = x^4 + \frac{1}{x^4} + 2\)
+V: 27 + 2 = 29
+R: √29
+T Going back: add 2, then take the root. ¦ पीछे जाते समय: 2 जोड़ें, फिर वर्गमूल लें।
+
+[76] g.geography-world;e;Lithification
+E: The term ‘lithification’ is related to which of the following geographic elements?
+H: ‘शिलीभवन (लिथिफिकेशन)’ शब्द निम्नलिखित में से किस भौगोलिक तत्व से संबंधित है?
+O: Rivers | नदियाँ ~ Valleys | घाटियाँ ~ Seas | सागर ~ Rocks | चट्टानें
+- Lithification is the turning of loose sediments into rock. ¦ शिलीभवन ढीले अवसादों का चट्टान में बदलना है।
+- It happens by pressing together and cementing. ¦ यह दबने और जुड़ने (संयोजन) से होता है।
+- Sedimentary rocks are formed in this way. ¦ अवसादी चट्टानें इसी प्रकार बनती हैं।
+F Sandstone, limestone and shale are sedimentary rocks. ¦ बलुआ पत्थर, चूना पत्थर और शेल अवसादी चट्टानें हैं।
+F Limestone changes into marble, a metamorphic rock. ¦ चूना पत्थर कायांतरित चट्टान संगमरमर में बदलता है।
+T Greek ‘lithos’ = stone. ¦ यूनानी ‘लिथोस’ = पत्थर।
+
+[77] r.seating-arrangement;h;Seven around a circle
+E: I, J, K, L, M, N and O are sitting along a circle facing the centre and are playing cards. M is the immediate neighbour of I and L. J is second to the left of O. N is on the immediate right of I. What is the position of N?
+H: I, J, K, L, M, N और O केंद्र की ओर मुख करके एक वृत्त में बैठे हैं और ताश खेल रहे हैं। M, I और L का निकटतम पड़ोसी है। J, O के बाईं ओर दूसरे स्थान पर है। N, I के ठीक दाईं ओर है। N का स्थान क्या है?
+O: 2nd to the right of K | K के दाईं ओर दूसरा ~ 2nd to the left of L | L के बाईं ओर दूसरा ~ To the immediate left of J | J के ठीक बाईं ओर ~ 3rd to the right of O | O के दाईं ओर तीसरा
+S Going to the right ¦ दाईं ओर चलते हुए :: L, M, I, N come in order ¦ L, M, I, N क्रम से आते हैं
+S Three seats left ¦ शेष तीन स्थान :: O is second to the right of J, so J, K, O ¦ O, J के दाईं ओर दूसरा है, अतः J, K, O
+S Whole order ¦ पूरा क्रम :: L, M, I, N, J, K, O: N is just left of J ¦ L, M, I, N, J, K, O: N, J के ठीक बाईं ओर है
+T J and O must fill the two ends of the three empty seats. ¦ तीन खाली स्थानों के दोनों सिरों पर J और O ही आ सकते हैं।
+
+[78] g.chemistry;e;Groups and periods
+E: {TWO}||Statement I: The Modern Periodic Table has 18 vertical columns known as ‘periods’ and 7 horizontal rows known as ‘groups’.||Statement II: Groups in the Periodic Table signify an identical outer shell electronic configuration.
+H: {TWO}||कथन I: आधुनिक आवर्त सारणी में 18 ऊर्ध्वाधर स्तंभ हैं जिन्हें ‘आवर्त’ कहते हैं और 7 क्षैतिज पंक्तियाँ हैं जिन्हें ‘समूह’ कहते हैं।||कथन II: आवर्त सारणी में समूह समान बाह्यतम कोश इलेक्ट्रॉनिक विन्यास को दर्शाते हैं।
+O: Statement I is correct, Statement II is incorrect. | कथन I सही है, कथन II गलत है। ~ Both statements are incorrect. | दोनों कथन गलत हैं। ~ Both statements are correct. | दोनों कथन सही हैं। ~ Statement II is correct, Statement I is incorrect. | कथन II सही है, कथन I गलत है।
+- The 18 columns are groups and the 7 rows are periods. ¦ 18 स्तंभ समूह हैं और 7 पंक्तियाँ आवर्त हैं।
+- Statement I has interchanged the two names. ¦ कथन I में दोनों नाम आपस में बदल दिए गए हैं।
+- Elements of a group have the same number of outer electrons. ¦ एक समूह के तत्वों में बाह्यतम इलेक्ट्रॉन समान होते हैं।
+F Elements of a period have the same number of shells. ¦ एक आवर्त के तत्वों में कोशों की संख्या समान होती है।
+F The table is arranged by atomic number (Moseley). ¦ सारणी परमाणु क्रमांक के अनुसार है (मोज़ली)।
+T Group = column (18), period = row (7). ¦ समूह = स्तंभ (18), आवर्त = पंक्ति (7)।
+
+[79] r.statement-conclusion;h;Statement and assumptions
+E: Given below is a statement followed by two possible underlying assumptions I and II. Read the information carefully and select the correct option.||Statement: Extracts of plant C have been found useful in treating an earlier fatal disease. Although plant C, once imported, can be grown on any moist soil, most pharma companies in country Y are still choosing synthetic substitutes over using natural extracts.||Which of the following can be assumed by the given statement?||I. Unlike the case in all other countries, in country Y, production of this synthetic substitute is substantially cheaper than growing plant C.||II. The effect of a synthetic substitute is not drastically different from the plant extract.
+H: नीचे एक कथन के बाद दो संभावित अंतर्निहित पूर्वधारणाएँ I और II दी गई हैं। जानकारी को ध्यानपूर्वक पढ़िए और सही विकल्प का चयन कीजिए।||कथन: पौधे C के अर्क को पहले घातक रहे एक रोग के उपचार में उपयोगी पाया गया है। यद्यपि पौधे C को एक बार आयात करने के बाद किसी भी नम मिट्टी में उगाया जा सकता है, फिर भी देश Y की अधिकांश दवा कंपनियाँ प्राकृतिक अर्क के उपयोग की बजाय कृत्रिम विकल्प चुन रही हैं।||दिए गए कथन से निम्नलिखित में से क्या माना जा सकता है?||I. अन्य सभी देशों के विपरीत, देश Y में इस कृत्रिम विकल्प का उत्पादन पौधे C को उगाने की तुलना में काफी सस्ता है।||II. कृत्रिम विकल्प का प्रभाव पौधे के अर्क से बहुत अधिक भिन्न नहीं है।
+O: Only I can be assumed | केवल I को माना जा सकता है ~ Only II can be assumed | केवल II को माना जा सकता है ~ Neither I nor II can be assumed | न तो I और न ही II को माना जा सकता है ~ Both I and II can be assumed | I और II दोनों को माना जा सकता है
+S Assumption I ¦ पूर्वधारणा I :: Nothing is said about cost or about all other countries ¦ लागत या अन्य सभी देशों के बारे में कुछ नहीं कहा गया
+S Assumption II ¦ पूर्वधारणा II :: A substitute is chosen only if it works nearly as well ¦ विकल्प तभी चुना जाता है जब वह लगभग वैसा ही कार्य करे
+R: Only II ¦ केवल II
+T Words such as ‘all other countries’ usually go too far. ¦ ‘अन्य सभी देश’ जैसे शब्द प्रायः सीमा से बाहर होते हैं।
+
+[80] r.coding-decoding;m;Letter triads
+E: Select the triad which follows the same pattern as that followed by the two triads given below. Both triads follow the same pattern.||AZ – CX – GT||XC – ZA – DW
+H: उस त्रिक का चयन कीजिए जो नीचे दिए गए दो त्रिकों के समान पैटर्न का अनुसरण करता है। दोनों त्रिक एक ही पैटर्न का अनुसरण करते हैं।||AZ – CX – GT||XC – ZA – DW
+O: DW – FU – JQ ~ MN – OM – SH ~ PK – RI – WD ~ TH – VE – ZA
+P: First letter +2, +4; second letter −2, −4 ¦ पहला अक्षर +2, +4; दूसरा अक्षर −2, −4
+A: D → F → J, W → U → Q
+K: MN → OL, RI → VE, TH → VF: the others fail ¦ MN → OL, RI → VE, TH → VF: शेष असफल
+T Check the first step of the second letter: N − 2 is L, not M. ¦ दूसरे अक्षर का पहला चरण जाँचें: N − 2 = L है, M नहीं।
+
+[81] r.mathematical-operations;m;Interchanging signs
+E: What will come in place of the question mark (?) in the following equation, if ‘+’ and ‘−’ are interchanged and also ‘×’ and ‘÷’ are interchanged?||10 ÷ 5 + 144 × 12 + 13 − 45 × 9 + 12 = ?
+H: यदि ‘+’ और ‘−’ को आपस में बदल दिया जाए और ‘×’ और ‘÷’ को भी आपस में बदल दिया जाए, तो निम्नलिखित समीकरण में प्रश्नवाचक चिह्न (?) के स्थान पर क्या आएगा?||10 ÷ 5 + 144 × 12 + 13 − 45 × 9 + 12 = ?
+O: 18 ~ 20 ~ 16 ~ 22
+S New equation ¦ नया समीकरण :: 10 × 5 − 144 ÷ 12 − 13 + 45 ÷ 9 − 12
+C: 50 − 12 − 13 + 5 − 12
+R: 18
+T Add the plus terms (55) and take away the minus terms (37). ¦ धन पद जोड़ें (55) और ऋण पद घटाएँ (37)।
+
+[82] r.direction-distance;m;Direction of the bus-stand
+E: Satheesh starts from a bus-stand and travels 6 km towards the north. He then takes a right turn, travels 2 km, turns right and travels 11 km. He then takes a right turn and travels 5 km. He takes a final right turn, travels 3 km and stops at a junction. In which direction is the bus-stand with respect to the junction?||{TURN}
+H: सतीश एक बस-स्टैंड से चलता है और उत्तर की ओर 6 km यात्रा करता है। फिर वह दाएँ मुड़ता है, 2 km यात्रा करता है, दाएँ मुड़ता है और 11 km यात्रा करता है। फिर वह दाएँ मुड़ता है और 5 km यात्रा करता है। वह अंत में दाएँ मुड़ता है, 3 km यात्रा करता है और एक चौराहे पर रुकता है। चौराहे के सापेक्ष बस-स्टैंड किस दिशा में है?||{TURN}
+O: North-east | उत्तर-पूर्व ~ North | उत्तर ~ South-west | दक्षिण-पश्चिम ~ South | दक्षिण
+S East-west ¦ पूर्व-पश्चिम :: 2 − 5 = 3 km west ¦ 2 − 5 = 3 km पश्चिम
+S North-south ¦ उत्तर-दक्षिण :: 6 − 11 + 3 = 2 km south ¦ 6 − 11 + 3 = 2 km दक्षिण
+R: The junction is to the south-west, so the bus-stand is to its north-east ¦ चौराहा दक्षिण-पश्चिम में है, अतः बस-स्टैंड उसके उत्तर-पूर्व में है
+T Find where he stops, then take the opposite direction. ¦ रुकने का स्थान निकालें, फिर विपरीत दिशा लें।
+
+[83] g.polity;e;Amendments for local government
+E: Which amendments of the Constitution of India aimed at strengthening local governments and ensuring an element of uniformity in their structure and functioning across the country?
+H: भारत के संविधान के किन संशोधनों का उद्देश्य स्थानीय सरकारों को मजबूत करना और देश भर में उनकी संरचना और कार्यप्रणाली में एकरूपता सुनिश्चित करना था?
+O: 53rd and 54th | 53वाँ और 54वाँ ~ 73rd and 74th | 73वाँ और 74वाँ ~ 63rd and 64th | 63वाँ और 64वाँ ~ 43rd and 44th | 43वाँ और 44वाँ
+- The 73rd Amendment is about panchayats in villages. ¦ 73वाँ संशोधन गाँवों की पंचायतों के बारे में है।
+- The 74th is about municipalities in towns. ¦ 74वाँ नगरों की नगरपालिकाओं के बारे में है।
+- Both were passed in 1992 and came into force in 1993. ¦ दोनों 1992 में पारित हुए और 1993 में लागू हुए।
+F They added the Eleventh (29 subjects) and Twelfth (18 subjects) Schedules. ¦ इनसे ग्यारहवीं (29 विषय) और बारहवीं (18 विषय) अनुसूचियाँ जुड़ीं।
+F National Panchayati Raj Day is 24 April. ¦ राष्ट्रीय पंचायती राज दिवस 24 अप्रैल है।
+T 73 village, 74 town. ¦ 73 गाँव, 74 नगर।
+
+[84] q.lcm-hcf;e;Second number from HCF and LCM
+E: The HCF and LCM of two numbers are 6 and 1824, respectively. If one number is 96, then the other number is:
+H: दो संख्याओं का म.स. और ल.स. क्रमशः 6 और 1824 है। यदि एक संख्या 96 है, तो दूसरी संख्या है:
+O: 192 ~ 112 ~ 114 ~ 216
+F: Product of the numbers = HCF × LCM ¦ संख्याओं का गुणनफल = म.स. × ल.स.
+V: (6 × 1824) ÷ 96 = 10944 ÷ 96
+R: 114
+T 1824 ÷ 96 = 19, and 19 × 6 = 114. ¦ 1824 ÷ 96 = 19, और 19 × 6 = 114।
+
+[85] g.chemistry;e;Thermal decomposition
+E: A decomposition reaction carried out by heating is called:
+H: गर्म करके की जाने वाली वियोजन अभिक्रिया कहलाती है:
+O: thermal decomposition | ऊष्मीय वियोजन ~ electrolysis | विद्युत अपघटन ~ photochemical decomposition | प्रकाश रासायनिक वियोजन ~ exothermic reaction | ऊष्माक्षेपी अभिक्रिया
+- ‘Thermal’ means by heat. ¦ ‘ऊष्मीय’ का अर्थ है ऊष्मा से।
+- Limestone breaks on heating: CaCO₃ → CaO + CO₂. ¦ चूना पत्थर गर्म करने पर टूटता है: CaCO₃ → CaO + CO₂।
+- Electrolysis uses electricity, and photochemical decomposition uses light. ¦ विद्युत अपघटन में विद्युत और प्रकाश रासायनिक वियोजन में प्रकाश का उपयोग होता है।
+F Most decomposition reactions are endothermic: they take in energy. ¦ अधिकांश वियोजन अभिक्रियाएँ ऊष्माशोषी होती हैं: वे ऊर्जा लेती हैं।
+F Silver chloride turns grey in sunlight by photochemical decomposition. ¦ सिल्वर क्लोराइड प्रकाश रासायनिक वियोजन से धूप में धूसर हो जाता है।
+T Heat = thermal, light = photo, current = electro. ¦ ऊष्मा = ऊष्मीय, प्रकाश = प्रकाश रासायनिक, धारा = विद्युत।
+
+[86] r.puzzle;h;Eight boxes on eight shelves
+E: Eight coloured boxes are kept in an almirah having eight shelves. Only one box is kept on one shelf. The lowermost shelf is numbered one and the uppermost shelf is numbered eight. There are only two boxes kept above the blue box. The brown box is kept immediately between the black and the blue box. Six boxes are kept below the green box. The orange box is kept on an odd numbered shelf, but not on the lowermost one. The yellow box is kept just above the white box and is somewhere below the red box. Which box is kept on the lowermost shelf?
+H: आठ रंगीन डिब्बे आठ खानों वाली एक अलमारी में रखे गए हैं। एक खाने में केवल एक डिब्बा रखा गया है। सबसे निचले खाने की संख्या एक और सबसे ऊपरी खाने की संख्या आठ है। नीले डिब्बे के ऊपर केवल दो डिब्बे रखे गए हैं। भूरा डिब्बा काले और नीले डिब्बे के ठीक बीच में रखा गया है। हरे डिब्बे के नीचे छह डिब्बे रखे गए हैं। नारंगी डिब्बा एक विषम संख्या वाले खाने में रखा गया है, लेकिन सबसे निचले खाने में नहीं। पीला डिब्बा सफेद डिब्बे के ठीक ऊपर रखा गया है और लाल डिब्बे से कहीं नीचे है। सबसे निचले खाने में कौन-सा डिब्बा रखा गया है?
+O: White | सफेद ~ Red | लाल ~ Yellow | पीला ~ Blue | नीला
+S Blue and green ¦ नीला और हरा :: Blue on 6, green on 7 ¦ नीला 6 पर, हरा 7 पर
+S Brown and black ¦ भूरा और काला :: Brown on 5, black on 4 ¦ भूरा 5 पर, काला 4 पर
+S Orange ¦ नारंगी :: Odd shelf other than 1: only 3 is free ¦ 1 के अलावा विषम खाना: केवल 3 खाली है
+S White and yellow ¦ सफेद और पीला :: Next to each other: white on 1, yellow on 2; red on 8 ¦ साथ-साथ: सफेद 1 पर, पीला 2 पर; लाल 8 पर
+T Place the boxes with fixed numbers first. ¦ पहले निश्चित संख्या वाले डिब्बे रखें।
+
+[87] r.series;m;Replacing digits
+E: From the numbers 583, 459, 687, 754 and 853, which of the following will be the lowest number, if in each number, all the 8s and 5s are replaced with 2 and 1, respectively?
+H: संख्याओं 583, 459, 687, 754 और 853 में से, यदि प्रत्येक संख्या में सभी 8 और 5 को क्रमशः 2 और 1 से बदल दिया जाए, तो निम्नलिखित में से कौन-सी संख्या सबसे छोटी होगी?
+O: 459 ~ 687 ~ 583 ~ 853
+S Change ¦ बदलें :: 583 → 123, 459 → 419, 687 → 627
+S Rest ¦ शेष :: 754 → 714, 853 → 213
+R: 123 is the lowest, from 583 ¦ सबसे छोटी 123 है, जो 583 से बनी
+T The one that begins with 5 will begin with 1. ¦ जो 5 से शुरू है वह 1 से शुरू होगी।
+
+[88] g.current-affairs;m;SAMVEDNA helpline
+E: The National Commission for Protection of Child Rights (NCPCR) runs the SAMVEDNA helpline to ________.
+H: राष्ट्रीय बाल अधिकार संरक्षण आयोग (NCPCR) ________ के लिए संवेदना हेल्पलाइन चलाता है।
+O: provide mental support to children affected by Covid-19 | कोविड-19 से प्रभावित बच्चों को मानसिक सहायता प्रदान करने ~ provide guidance to students about career choices | विद्यार्थियों को करियर विकल्पों के बारे में मार्गदर्शन देने ~ counsel children who witness domestic violence | घरेलू हिंसा के साक्षी बच्चों को परामर्श देने ~ counsel children of sex workers | यौनकर्मियों के बच्चों को परामर्श देने
+- SAMVEDNA gives counselling by telephone to children affected by Covid-19. ¦ संवेदना कोविड-19 से प्रभावित बच्चों को टेलीफोन पर परामर्श देती है।
+- The toll-free number is 1800-121-2830. ¦ इसका टोल-फ्री नंबर 1800-121-2830 है।
+- Trained counsellors speak in many languages. ¦ प्रशिक्षित परामर्शदाता कई भाषाओं में बात करते हैं।
+F NCPCR was set up in March 2007. ¦ NCPCR की स्थापना मार्च 2007 में हुई।
+F The general helpline for children is 1098. ¦ बच्चों की सामान्य हेल्पलाइन 1098 है।
+T Samvedna = sympathy, for children hurt by Covid. ¦ संवेदना = सहानुभूति, कोविड से दुखी बच्चों के लिए।
+
+[89] q.profit-loss;m;Profit at another selling price
+E: The marked price of an article is ₹100. If the article is sold at a discount of 25%, then 25% profit is realised. The percentage loss or percentage profit made (approximately) if it is sold for ₹20 less than the marked price is:
+H: एक वस्तु का अंकित मूल्य ₹100 है। यदि वस्तु को 25% की छूट पर बेचा जाता है, तो 25% का लाभ होता है। यदि इसे अंकित मूल्य से ₹20 कम में बेचा जाए, तो (लगभग) प्रतिशत हानि या प्रतिशत लाभ है:
+O: 35% loss | 35% हानि ~ 25% profit | 25% लाभ ~ \(12\frac{1}{2}\)% loss | \(12\frac{1}{2}\)% हानि ~ \(33\frac{1}{3}\)% profit | \(33\frac{1}{3}\)% लाभ
+S Cost ¦ क्रय मूल्य :: 75 ÷ 1.25 = ₹60
+S New price ¦ नया मूल्य :: 100 − 20 = ₹80
+R: 20/60 × 100 = 33⅓% profit ¦ 20/60 × 100 = 33⅓% लाभ
+T 80 is more than 75, so the profit is more than 25%. ¦ 80, 75 से अधिक है, अतः लाभ 25% से अधिक है।
+
+[90] r.series;e;Counting digits
+E: Refer to the following number series and answer the question.||7 2 9 6 3 8 3 8 7 2 3 2 7 3 2 2 1 3 3 9 9 7 4 2 9 3 0 9||Find the sum of number of occurrences of 2s and number of occurrences of 3s in the given series.
+H: निम्नलिखित संख्या शृंखला को देखिए और प्रश्न का उत्तर दीजिए।||7 2 9 6 3 8 3 8 7 2 3 2 7 3 2 2 1 3 3 9 9 7 4 2 9 3 0 9||दी गई शृंखला में 2 के आने की संख्या और 3 के आने की संख्या का योग ज्ञात कीजिए।
+O: 8 ~ 10 ~ 13 ~ 12
+S Number of 2s ¦ 2 की संख्या :: 6 times ¦ 6 बार
+S Number of 3s ¦ 3 की संख्या :: 7 times ¦ 7 बार
+R: 6 + 7 = 13
+T Go through once and mark both 2 and 3 together. ¦ एक ही बार में 2 और 3 दोनों पर निशान लगाएँ।
+
+[91] q.data-interpretation;m;Percentage from a bar chart;R
+E: [FIGURE-BASED] The following bar chart shows the amount invested by a company in raw material over the duration of six years. Study the bar chart and answer the question based on it.||The sum of amount invested in raw materials in 2016 and 2021 was what percentage of the sum of the amount invested in raw materials in the years 2018 and 2020?
+H: [FIGURE-BASED] निम्नलिखित दंड चार्ट छह वर्षों की अवधि में एक कंपनी द्वारा कच्चे माल में निवेश की गई राशि (₹ लाख में) को दर्शाता है। दंड चार्ट का अध्ययन कीजिए और उस पर आधारित प्रश्न का उत्तर दीजिए।||2016 और 2021 में कच्चे माल में निवेश की गई राशि का योग, वर्ष 2018 और 2020 में कच्चे माल में निवेश की गई राशि के योग का कितना प्रतिशत था?
+O: 79.56% ~ 79.98% ~ 78.36% ~ 77.22%
+S 2016 + 2021 ¦ 2016 + 2021 :: 240 + 370 = 610
+S 2018 + 2020 ¦ 2018 + 2020 :: 365 + 425 = 790
+R: 610/790 × 100 = 77.22%
+T 77% of 790 = 608.3, so a little over 77. ¦ 790 का 77% = 608.3, अतः 77 से थोड़ा अधिक।
+
+[92] r.series;m;Alphanumeric series
+E: Which of the following terms will replace the question mark (?) in the given series to make it logically complete?||FUR37, LAX43, RGD49, XMJ55, ?
+H: दी गई शृंखला को तार्किक रूप से पूर्ण करने के लिए निम्नलिखित में से कौन-सा पद प्रश्नवाचक चिह्न (?) के स्थान पर आएगा?||FUR37, LAX43, RGD49, XMJ55, ?
+O: PSD63 ~ PDS63 ~ DSP61 ~ DPS61
+S Numbers ¦ संख्याएँ :: 55 + 6 = 61
+S Letters ¦ अक्षर :: Every letter moves 6 places: X → D, M → S, J → P ¦ प्रत्येक अक्षर 6 स्थान आगे: X → D, M → S, J → P
+R: DSP61
+T Letters and numbers both go up by 6. ¦ अक्षर और संख्याएँ दोनों 6 से बढ़ते हैं।
+
+[93] q.time-work;m;Skilled and unskilled workers
+E: 12 unskilled and 14 skilled workers together complete a certain piece of work in 9 days. If each unskilled worker takes twice the time taken by a skilled worker to finish the work, in how many days will 12 skilled workers finish the same work?
+H: 12 अकुशल और 14 कुशल श्रमिक मिलकर एक निश्चित कार्य को 9 दिनों में पूरा करते हैं। यदि प्रत्येक अकुशल श्रमिक कार्य को पूरा करने में एक कुशल श्रमिक से दुगुना समय लेता है, तो 12 कुशल श्रमिक उसी कार्य को कितने दिनों में पूरा करेंगे?
+O: 10 days ~ 15 days ~ 18 days ~ 12 days
+S In skilled workers ¦ कुशल श्रमिकों में :: 12 unskilled = 6 skilled, total 20 ¦ 12 अकुशल = 6 कुशल, कुल 20
+S Work ¦ कार्य :: 20 × 9 = 180
+R: 180 ÷ 12 = 15 days ¦ 180 ÷ 12 = 15 दिन
+T Change everyone into skilled workers first. ¦ पहले सभी को कुशल श्रमिकों में बदलें।
+
+[94] r.coding-decoding;e;Previous letter
+E: If in a code language, THINE is written as SGHMD and ISLAND is written as HRKZMC, how will DYNAMIC be written in that language?
+H: यदि एक कूट भाषा में, THINE को SGHMD लिखा जाता है और ISLAND को HRKZMC लिखा जाता है, तो उसी भाषा में DYNAMIC को किस प्रकार लिखा जाएगा?
+O: FGTRDVN ~ JUHGTRD ~ CXMZLHB ~ EZNBMCI
+P: Each letter − 1: T → S, H → G, I → H, N → M, E → D ¦ प्रत्येक अक्षर − 1: T → S, H → G, I → H, N → M, E → D
+A: D → C, Y → X, N → M, A → Z, M → L, I → H, C → B
+R: CXMZLHB
+T The first letter D → C already decides it. ¦ पहला अक्षर D → C ही उत्तर बता देता है।
+
+[95] g.history-modern;e;Iron Man of India
+E: Who among the following freedom fighters has been honoured with the title of ‘The Iron Man of India’?
+H: निम्नलिखित में से किस स्वतंत्रता सेनानी को ‘भारत के लौह पुरुष’ की उपाधि से सम्मानित किया गया है?
+O: Ram Manohar Lohia | राम मनोहर लोहिया ~ Jawaharlal Nehru | जवाहरलाल नेहरू ~ Vallabhbhai Patel | वल्लभभाई पटेल ~ Vithalbhai Patel | विट्ठलभाई पटेल
+- Sardar Patel joined more than 560 princely states to India. ¦ सरदार पटेल ने 560 से अधिक रियासतों को भारत में मिलाया।
+- He was the first Home Minister and Deputy Prime Minister. ¦ वे पहले गृह मंत्री और उप प्रधानमंत्री थे।
+- He got the title ‘Sardar’ in the Bardoli Satyagraha of 1928. ¦ 1928 के बारदोली सत्याग्रह में उन्हें ‘सरदार’ की उपाधि मिली।
+F His birthday, 31 October, is National Unity Day. ¦ उनका जन्मदिन 31 अक्टूबर राष्ट्रीय एकता दिवस है।
+F Vithalbhai Patel, his elder brother, was the first Indian to be President of the Central Legislative Assembly. ¦ उनके बड़े भाई विट्ठलभाई पटेल केंद्रीय विधान सभा के पहले भारतीय अध्यक्ष थे।
+T Iron Man → Statue of Unity → Patel. ¦ लौह पुरुष → स्टैच्यू ऑफ यूनिटी → पटेल।
+
+[96] g.static-awards;m;Arjuna Awards 2021
+E: In the year 2021, the sportspersons who won the most Arjuna Awards were associated with which sport?
+H: वर्ष 2021 में, सबसे अधिक अर्जुन पुरस्कार जीतने वाले खिलाड़ी किस खेल से संबंधित थे?
+O: Shooting | निशानेबाजी ~ Archery | तीरंदाजी ~ Hockey | हॉकी ~ Cricket | क्रिकेट
+- In all, 35 players got the Arjuna Award in 2021. ¦ 2021 में कुल 35 खिलाड़ियों को अर्जुन पुरस्कार मिला।
+- The largest group was of hockey, after the Tokyo Olympics. ¦ टोक्यो ओलंपिक के बाद सबसे बड़ा समूह हॉकी का था।
+- The men’s hockey team had won a bronze there, a medal after 41 years. ¦ पुरुष हॉकी टीम ने वहाँ 41 वर्ष बाद पदक (कांस्य) जीता था।
+F Shikhar Dhawan was the cricketer in the 2021 list. ¦ 2021 की सूची में क्रिकेटर शिखर धवन थे।
+F The Arjuna Award was started in 1961. ¦ अर्जुन पुरस्कार 1961 में शुरू हुआ।
+T Tokyo bronze → hockey → most Arjunas. ¦ टोक्यो कांस्य → हॉकी → सबसे अधिक अर्जुन।
+
+[97] g.art-culture;e;Vijayadashami
+E: Which of the following festivals is also known as ‘Vijayadashami’?
+H: निम्नलिखित में से किस त्योहार को ‘विजयादशमी’ के नाम से भी जाना जाता है?
+O: Dussehra | दशहरा ~ Pongal | पोंगल ~ Diwali | दिवाली ~ Onam | ओणम
+- It falls on the tenth day of the bright half of Ashwin. ¦ यह आश्विन शुक्ल पक्ष की दशमी को आता है।
+- It marks the victory of Rama over Ravana. ¦ यह राम की रावण पर विजय का उत्सव है।
+- It also marks the victory of Durga over Mahishasura. ¦ यह दुर्गा की महिषासुर पर विजय का भी उत्सव है।
+F Durga Puja of Kolkata joined UNESCO’s intangible heritage list in December 2021. ¦ कोलकाता की दुर्गा पूजा दिसंबर 2021 में यूनेस्को की अमूर्त विरासत सूची में जुड़ी।
+F The Dussehra of Kullu and of Mysuru are well known. ¦ कुल्लू और मैसूरु का दशहरा प्रसिद्ध है।
+T Vijaya = victory, dashami = tenth day. ¦ विजय + दशमी = दसवें दिन की जीत।
+
+[98] g.physics;m;Formation of a rainbow
+E: Which of the following phenomena is NOT involved during the formation of a rainbow?
+H: निम्नलिखित में से कौन-सी परिघटना इंद्रधनुष के बनने में शामिल नहीं है?
+O: Total internal reflection | पूर्ण आंतरिक परावर्तन ~ Scattering | प्रकीर्णन ~ Dispersion | विक्षेपण ~ Refraction | अपवर्तन
+- Sunlight bends as it enters a raindrop (refraction) and splits into colours (dispersion). ¦ वर्षा की बूँद में प्रवेश करते समय सूर्य का प्रकाश मुड़ता है (अपवर्तन) और रंगों में बँटता है (विक्षेपण)।
+- It is reflected inside the drop and bends again on coming out. ¦ यह बूँद के भीतर परावर्तित होकर बाहर आते समय फिर मुड़ता है।
+- Scattering plays no part in it. ¦ प्रकीर्णन की इसमें कोई भूमिका नहीं है।
+F Scattering makes the sky blue. ¦ प्रकीर्णन से आकाश नीला दिखता है।
+F A rainbow is always seen opposite the Sun. ¦ इंद्रधनुष सदैव सूर्य की विपरीत दिशा में दिखता है।
+T Rainbow = refraction, dispersion, reflection. ¦ इंद्रधनुष = अपवर्तन, विक्षेपण, परावर्तन।
+
+[99] g.biology;m;Transport that needs ATP
+E: In plants, diffusion is mainly responsible for the process of transportation. However, for transport of some substances, energy is needed. Which option shows the substances transported using energy from ATP?
+H: पौधों में परिवहन की प्रक्रिया के लिए मुख्य रूप से विसरण उत्तरदायी है। हालाँकि, कुछ पदार्थों के परिवहन के लिए ऊर्जा की आवश्यकता होती है। कौन-सा विकल्प ATP की ऊर्जा का उपयोग करके परिवहित पदार्थों को दर्शाता है?
+O: Water, minerals and food | जल, खनिज और भोजन ~ Food, amino acids and hormones | भोजन, अमीनो अम्ल और हार्मोन ~ Water and minerals | जल और खनिज ~ Only amino acids | केवल अमीनो अम्ल
+- The phloem carries food (sucrose), amino acids and hormones. ¦ फ्लोएम भोजन (सुक्रोज), अमीनो अम्ल और हार्मोन ले जाता है।
+- Loading them into the phloem uses energy from ATP. ¦ इन्हें फ्लोएम में भरने में ATP की ऊर्जा लगती है।
+- Water rises in the xylem mainly by transpiration pull. ¦ जाइलम में जल मुख्यतः वाष्पोत्सर्जन खिंचाव से चढ़ता है।
+F Movement of food in the phloem is called translocation. ¦ फ्लोएम में भोजन का परिवहन स्थानांतरण कहलाता है।
+F It can go both up and down. ¦ यह ऊपर और नीचे दोनों ओर हो सकता है।
+T Phloem = food = needs energy. ¦ फ्लोएम = भोजन = ऊर्जा चाहिए।
+
+[100] g.biology;e;Parts of the stamen
+E: Which of the following is NOT a component of the male reproductive part of a flower?
+H: निम्नलिखित में से कौन-सा पुष्प के नर जनन भाग का घटक नहीं है?
+O: Pollen | परागकण ~ Anther | परागकोश ~ Filament | पुतंतु ~ Style | वर्तिका
+- The stamen is the male part: anther and filament. ¦ पुंकेसर नर भाग है: परागकोश और पुतंतु।
+- The anther makes the pollen grains. ¦ परागकोश परागकण बनाता है।
+- The style is a part of the carpel, the female part. ¦ वर्तिका स्त्रीकेसर (मादा भाग) का भाग है।
+F The carpel has a stigma, a style and an ovary. ¦ स्त्रीकेसर में वर्तिकाग्र, वर्तिका और अंडाशय होते हैं।
+F Papaya and watermelon have unisexual flowers. ¦ पपीता और तरबूज के पुष्प एकलिंगी होते हैं।
+T Stigma, style, ovary = female. ¦ वर्तिकाग्र, वर्तिका, अंडाशय = मादा।
