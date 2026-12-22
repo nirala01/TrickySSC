@@ -755,13 +755,14 @@ function tsOf(a){
 }
 function groupOf(a){
   const ids=idsOf(a);
-  const t=ids.includes('_paper2_')?'paper2':ids.includes('_paper3_')?'paper3':(isTier2(a)?'tier2':'tier1');
+  const t=/^ssc-cgl_\d{4}_tier2_(quant|english)_/i.test(String(a.paperId||''))?'tier2old':ids.includes('_paper2_')?'paper2':ids.includes('_paper3_')?'paper3':(isTier2(a)?'tier2':'tier1');
   return (a.exam||'ssc-cgl')+'|'+t;
 }
 function groupLabel(g){
   const p=String(g).split('|'), ex=p[0], t=p[1]||'tier1';
   const n=EXAM_LABEL[ex] || String(ex||'Exam').toUpperCase().replace(/-/g,' ');
   if(t==='tier2') return n+' Tier 2';
+  if(t==='tier2old') return n+' Tier 2 (old pattern)';   /* TSSC-T2OLD-V1: CGL 2019-2021 papers, practised at +2 / −0.5 */
   if(t==='paper2') return n+' Statistics (Paper II)';
   if(t==='paper3') return n+' AAO (Paper III)';
   return TIERED[ex] ? n+' Tier 1' : n;
@@ -859,6 +860,7 @@ function markingOf(group){
 function paceSeconds(group, items){
   const p=String(group).split('|'), ex=p[0], t=p[1]||'tier1';
   if(t==='tier2'){ const per={Maths:60,Reasoning:60,English:53,GK:48,Computer:45}; return items.reduce((s,i)=>s+(per[i.subject]||54),0); }
+  if(t==='tier2old') return items.reduce((s,i)=>s+(i.subject==='English'?36:72),0);   /* TSSC-T2OLD-V1 */
   if(t==='paper2'||t==='paper3') return items.length*72;
   const per={'ssc-cgl':36,'ssc-chsl':36,'ssc-mts':60,'ssc-gd':45,'ssc-cpo':36}[ex]||54;
   return Math.round(items.length*per);

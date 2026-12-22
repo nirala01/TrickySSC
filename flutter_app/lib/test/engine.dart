@@ -148,10 +148,10 @@ class Rules {
       : mts = ex?.timing == 'sessions',
         ntpc = ex?.timing == 'single',
         gd = ex?.partD ?? false,
-        tier2 = mockId.contains('_tier2_') || mockId.startsWith('ssc-cgl_aic_'),
+        tier2 = (mockId.contains('_tier2_') && oldT2Of(mockId).isEmpty) || mockId.startsWith('ssc-cgl_aic_'),
         aic = mockId.contains('_aic_'),
         aicParts = mockId.startsWith('ssc-cgl_aic_') || (RegExp(r'^ssc-cgl_tier2_mock\d').hasMatch(mockId) && !mockId.contains('__')),   // from 22 Nov 2026 the regular CGL Tier 2 mocks too
-        paper = mockId.contains('_paper2_') || mockId.contains('_paper3_'),
+        paper = mockId.contains('_paper2_') || mockId.contains('_paper3_') || oldT2Of(mockId).isNotEmpty,   // TSSC-T2OLD-V1: one 2-hour clock too
         def = ex?.paperOfId(mockId);
 
   /// TSSC-TABMIN-V1: minutes of this test on one clock: its tab's own number in a card list, else the paper's.
@@ -159,8 +159,9 @@ class Rules {
 
   static String _n(double v) => v == v.roundToDouble() ? '${v.round()}' : ((v * 3 - 1).abs() < 1e-9 ? '1/3' : v.toStringAsFixed(2));
 
-  double get pos => chPos ?? def?.pos ?? (tier2 ? 3 : (ex?.pos ?? 2));
+  double get pos => oldT2Of(mockId) == 'english' ? 1 : chPos ?? def?.pos ?? (tier2 ? 3 : (ex?.pos ?? 2));
   double get negBase {
+    if (oldT2Of(mockId) == 'english') return 0.25; // TSSC-T2OLD-V1 (the Quant paper is +2 / −0.5 like Tier 1)
     if (chNeg != null) return chNeg!;
     // TSSC-UPP-APP-V1: a previous-year paper of a year written in catalog "pyqNeg" keeps that year's marking
     final py = ex?.pyqNeg ?? const <String, double>{};
@@ -208,6 +209,7 @@ class Rules {
       if (d.timing == 'sections') return '$units sections of ${d.min} minutes each. When a section ends it is submitted and the next one opens.';
       return 'One paper on a single $defMin-minute clock. Move freely between the parts.';
     }
+    if (oldT2Of(mockId).isNotEmpty) return 'Old-pattern Tier 2 paper: one subject on a single 2-hour clock, 200 marks. Move freely between the questions.';
     if (paper) return 'One paper on a single 2-hour clock. Move freely between the parts.';
     if (aic && !aicParts) return 'New SSC CHSL 2026 timing. Four separately timed parts of 15 minutes each, in order: English, Reasoning, Maths, General Awareness. You cannot go back to a finished part.';
     if (aicParts) return 'New SSC CGL 2026 timing. Five separately timed parts, in order: Maths 30 min, Reasoning 30, English 40, General Awareness 20, Computer 15. You cannot go back to a finished part.';
@@ -1020,7 +1022,8 @@ Result scorePaper(Paper p, Progress pr) {
     mk += v;
     s.marks += v;
   }
-  var marks = _r1(mk);
+  // TSSC-T2OLD-V1: the old English paper cuts 0.25, so its marks keep two decimals, as on the website
+  var marks = oldT2Of(rules.mockId) == 'english' ? (mk * 100).round() / 100 : _r1(mk);
   var maxMarks = p.questions.length * rules.pos;
   if (rules.def != null) {
     maxMarks = 0;

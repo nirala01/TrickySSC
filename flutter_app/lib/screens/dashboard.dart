@@ -34,7 +34,7 @@ class _DashboardTabState extends State<DashboardTab> {
     // TSSC-OPENCAT-V1: an attempt of a paper written in catalog.json is grouped under that paper
     final own = ownPaperOf(a);
     if (own != null) return '${s(a['exam'])}|${own.tag}';
-    final t = id.contains('_paper2_') ? 'paper2' : (id.contains('_paper3_') ? 'paper3' : (isTier2(a) ? 'tier2' : 'tier1'));
+    final t = oldT2Of(s(a['paperId'])).isNotEmpty ? 'tier2old' : id.contains('_paper2_') ? 'paper2' : (id.contains('_paper3_') ? 'paper3' : (isTier2(a) ? 'tier2' : 'tier1'));
     return '${s(a['exam'])}|$t';
   }
 
@@ -76,6 +76,7 @@ class _DashboardTabState extends State<DashboardTab> {
     }
     return switch (p.length > 1 ? p[1] : 'tier1') {
       'tier2' => '$n Tier 2',
+      'tier2old' => '$n Tier 2 (old pattern)', // TSSC-T2OLD-V1
       'paper2' => '$n Statistics (Paper II)',
       'paper3' => '$n AAO (Paper III)',
       _ => (e?.tier2 ?? false) ? '$n Tier 1' : n,

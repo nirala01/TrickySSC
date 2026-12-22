@@ -40,10 +40,12 @@ String _unesc(String s) => s.replaceAll('&amp;', '&').replaceAll('&quot;', '"').
 List<PyqPaper> _parse(String html) {
   final out = <PyqPaper>[];
   final seen = <String>{};
-  for (final m in RegExp(r'<(?:button|a)\b[^>]*data-pid-en="[^>]*>').allMatches(html)) {
+  for (final m in RegExp(r'<(?:button|a)\b[^>]*data-(?:o)?pid-en="[^>]*>').allMatches(html)) {
     final tag = m.group(0)!;
     String attr(String n) => _unesc(RegExp('$n="([^"]*)"').firstMatch(tag)?.group(1) ?? '');
-    final en = attr('data-pid-en'), hi = attr('data-pid-hi'), title = attr('data-title'), url = attr('data-en');
+    // TSSC-T2OLD-V1: the app pages list the old 2-hour Tier 2 papers under data-opid-*, so app versions without their rules skip them
+    String pid(String l) => attr('data-pid-$l').isNotEmpty ? attr('data-pid-$l') : attr('data-opid-$l');
+    final en = pid('en'), hi = pid('hi'), title = attr('data-title'), url = attr('data-en');
     if (en.isEmpty && hi.isEmpty) continue;
     final key = en.isNotEmpty ? en : hi;
     if (!seen.add(key)) continue;
@@ -423,8 +425,8 @@ class _PyqTabState extends State<PyqTab> {
       title: _sub ? '$title · $_subLabel' : title,
       sub: '$sub${langs.isNotEmpty ? ' · $langs' : ''}',
       meta: [
-        if (state == RowState.done && a != null) (Icons.calendar_today_outlined, attDate(attemptMs(a))) else (Icons.help_outline_rounded, _sub ? 'Sectional' : (p.tier == 1 ? em.first : 'Tier 2')),
-        (Icons.schedule_rounded, _sub ? '${subjectMockMinutes('${exam.id}_', _subject)} min' : (p.tier == 1 && em.length > 1 ? em[1] : '135 min')),
+        if (state == RowState.done && a != null) (Icons.calendar_today_outlined, attDate(attemptMs(a))) else (Icons.help_outline_rounded, _sub ? 'Sectional' : (p.tier == 1 ? em.first : (oldT2Of(p.base).isEmpty ? 'Tier 2' : (oldT2Of(p.base) == 'english' ? '200 Qs' : '100 Qs')))),
+        (Icons.schedule_rounded, _sub ? '${subjectMockMinutes('${exam.id}_', _subject)} min' : (p.tier == 1 && em.length > 1 ? em[1] : (oldT2Of(p.base).isEmpty ? '135 min' : '120 min'))),
       ],
       state: state,
       score: state == RowState.done && a != null ? '${n1(marksOf(a))} / ${n1(maxOf(a))}' : null,

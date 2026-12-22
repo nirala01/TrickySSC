@@ -630,7 +630,7 @@ def organize(papers):
         fixed = []
         for _date, grp in groupby(items, key=lambda g: g["heldOn"]):
             same = list(grp)
-            same.sort(key=lambda g: shift_num(g["shift"]))  # 1,2,3 ascending
+            same.sort(key=lambda g: (shift_num(g["shift"]), str(g["shift"]).lower() != "quant"))  # 1,2,3 ascending; Quant before English
             fixed.extend(same)
         by_year[yr] = fixed
 
@@ -644,6 +644,18 @@ def organize(papers):
 # ---------------------------------------------------------------------------
 # 3. URL + LABEL HELPERS
 # ---------------------------------------------------------------------------
+# TSSC-T2OLD-V1 (2026-12-22): Tier II papers of CGL 2019-2021 were one 2-hour paper per subject, 200 marks
+# each. batch-uploader.html writes the subject ("Quant" / "English") where other papers have the shift.
+T2_OLD = {"quant": ("Quantitative Aptitude", 100), "english": ("English Language", 200)}
+
+
+def old_t2(group):
+    """(name, questions) for an old-pattern Tier II paper, else None."""
+    if group.get("exam") != "ssc-cgl" or not _is_tier2(group.get("tier", "")):
+        return None
+    return T2_OLD.get(str(group.get("shift", "")).strip().lower())
+
+
 def test_url(group, lang):
     pid = group["langs"][lang]
     parts = {
@@ -822,6 +834,11 @@ def render(ordered):
             for pi, g in enumerate(groups):
                 shift = g["shift"] or ''
                 shift_disp = shift if shift else 'Full Paper'
+                old = old_t2(g)   # TSSC-T2OLD-V1
+                if old:
+                    shift_disp = old[0]
+                row_time = '120 min' if old else time_label
+                row_marks = '200 marks' if old else marks_label
                 qc = g.get("questionCount") or (150 if is_t2 else 100)
                 date_label = pretty_date(g["heldOn"]) if g["heldOn"] else ''
                 is_last = (pi == len(groups) - 1)
@@ -900,15 +917,15 @@ def render(ordered):
                 <div style="min-width:0;">
                   <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
                     <span style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.95rem;color:#1A202C;">{html.escape(shift_disp)}</span>
-                    {shift_badge(shift)}
+                    {shift_badge('Old pattern' if old else shift)}
                     {f'<span style="font-size:0.82rem;color:#475569;">{html.escape(date_label)}</span>' if date_label else ''}
                   </div>
                   <div style="display:flex;align-items:center;gap:0.5rem;margin-top:0.2rem;flex-wrap:wrap;">
                     <span style="font-size:0.72rem;color:#94A3B8;">📝 {qc} Qs</span>
                     <span style="font-size:0.72rem;color:#94A3B8;">·</span>
-                    <span style="font-size:0.72rem;color:#94A3B8;">⏱ {time_label}</span>
+                    <span style="font-size:0.72rem;color:#94A3B8;">⏱ {row_time}</span>
                     <span style="font-size:0.72rem;color:#94A3B8;">·</span>
-                    <span style="font-size:0.72rem;color:#94A3B8;">{marks_label}</span>
+                    <span style="font-size:0.72rem;color:#94A3B8;">{row_marks}</span>
                     {pill}
                   </div>
                 </div>
@@ -1674,11 +1691,21 @@ def render_tier2_page(main_page, ordered):
     t2_groups = [g for groups in ordered.values() for g in groups
                  if _is_tier2(g["tier"])]
     n = len(t2_groups)
+    # TSSC-T2OLD-V1: the text below counts new-pattern (Paper I, 150 Qs) and old-pattern papers apart
+    old_groups = [g for g in t2_groups if old_t2(g)]
+    n_old, n_new = len(old_groups), n - len(old_groups)
     if n == 0:
         raise ValueError("tier-2 page: no Tier II papers found, not writing")
     years = sorted({g["year"] for g in t2_groups}, reverse=True)
     years_txt = (", ".join(years[:-1]) + " and " + years[-1]) if len(years) > 1 else years[0]
     bilingual = all(("en" in g["langs"] and "hi" in g["langs"]) for g in t2_groups)
+
+    def _yrs(gs):
+        ys = sorted({g["year"] for g in gs}, reverse=True)
+        return (", ".join(ys[:-1]) + " and " + ys[-1]) if len(ys) > 1 else "".join(ys)
+    new_years_txt = _yrs([g for g in t2_groups if not old_t2(g)])
+    old_years_txt = _yrs(old_groups)
+    old_kw = f"{n_old} old-pattern paper" + ("" if n_old == 1 else "s")
     lang_txt = "in both English and Hindi" if bilingual else "in English and Hindi"
     S = SITE
 
@@ -1702,9 +1729,11 @@ def render_tier2_page(main_page, ordered):
         ("Are SSC CGL Tier 2 previous year papers free on TrickySSC?",
          "Yes. Every SSC CGL Tier 2 previous year paper on this page is free to attempt online, with the answer key and step-by-step solutions. No payment is needed."),
         ("How many SSC CGL Tier 2 previous year papers are available?",
-         f"{n} Tier II Paper I papers from the {years_txt} exam cycles are available right now, {lang_txt}. New Tier II papers are added to this page automatically as they are uploaded."),
+         (f"{n} Tier II papers are available right now, {lang_txt}: {n_new} Paper I papers from the {new_years_txt} exam cycles and {old_kw} (2 hours each) from {old_years_txt}." if n_old else f"{n} Tier II Paper I papers from the {years_txt} exam cycles are available right now, {lang_txt}.") + " New Tier II papers are added to this page automatically as they are uploaded."),
         ("What is the marking scheme in SSC CGL Tier 2?",
          "Each question carries 3 marks. One mark is deducted for every wrong answer in Section I, Section II and the Computer Knowledge module of Section III. Unattempted questions score zero."),
+        *([("What are the old-pattern SSC CGL Tier 2 papers?",
+            f"Up to CGL 2021, Tier II had a separate 2-hour paper for each subject: Quantitative Aptitude with 100 questions of 2 marks (0.50 cut for a wrong answer) and English with 200 questions of 1 mark (0.25 cut). Each paper carried 200 marks. The {old_years_txt} papers on this page run on that timing and marking.")] if n_old else []),
         ("Is the Computer section included in these Tier 2 papers?",
          "Yes. Each 150-question paper includes the 20 Computer Knowledge questions of Section III, Module I. The Data Entry Speed Test (typing) is a separate skill test and is not part of these online papers."),
         ("Why are there so few SSC CGL Tier 2 previous year papers?",
@@ -1777,6 +1806,25 @@ def render_tier2_page(main_page, ordered):
             ("🌍", "Tier 2 GK Previous Year Questions", "ssc-cgl-tier-2-gk-previous-year-questions.html"),
         ])
 
+    # TSSC-T2OLD-V1: a short section on the old pattern, only when such papers are listed
+    old_html = ""
+    if n_old:
+        old_rows = "".join(
+            f'<tr><td style="{TD}">{a}</td><td style="{TD}">{b}</td><td style="{TD}">{c}</td><td style="{TD}">{d}</td><td style="{TD}">{e}</td></tr>'
+            for a, b, c, d, e in [
+                ("Quantitative Aptitude", "100", "200", "2 hours", "+2 / &minus;0.50"),
+                ("English Language and Comprehension", "200", "200", "2 hours", "+1 / &minus;0.25")])
+        old_html = f"""<div style="margin-top:2rem;">
+      {h2(f"Old Pattern Tier 2 Papers ({old_years_txt})")}
+      <p style="{P}">Up to CGL 2021, SSC held a separate 2-hour Tier II paper for each subject. These papers are longer than one section of today's paper, so use them to build depth in Maths and English after you have done the new-pattern papers.</p>
+      <div style="overflow-x:auto;margin:0 0 0.8rem;-webkit-overflow-scrolling:touch;">
+        <table style="width:100%;border-collapse:collapse;min-width:520px;font-size:0.85rem;color:#334155;">
+          <thead><tr><th style="{TH}">Paper</th><th style="{TH}">Questions</th><th style="{TH}">Marks</th><th style="{TH}">Time</th><th style="{TH}">Marking</th></tr></thead>
+          <tbody>{old_rows}</tbody>
+        </table>
+      </div>
+    </div>"""
+
     body = f"""
 <div style="background:#F0F2F7;min-height:100vh;padding-top:1.5rem;">
 
@@ -1802,12 +1850,12 @@ def render_tier2_page(main_page, ordered):
         <div style="width:50px;height:50px;background:linear-gradient(135deg,#8B5CF6,#C4B5FD);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;box-shadow:0 4px 16px rgba(139,92,246,0.45);">📊</div>
         <div>
           <div style="font-family:'Rajdhani',sans-serif;font-size:1.6rem;font-weight:800;color:#fff;margin:0;line-height:1.15;">SSC CGL Tier II Previous Year Papers</div>
-          <p style="color:rgba(255,255,255,0.6);font-size:0.82rem;margin:0.25rem 0 0;">Paper I · {years_txt} cycles · {n} papers · 150 Qs each</p>
+          <p style="color:rgba(255,255,255,0.6);font-size:0.82rem;margin:0.25rem 0 0;">{f"{years_txt} cycles · {n} papers · {n_new} new pattern (150 Qs) + {n_old} old pattern (2 hours)" if n_old else f"Paper I · {years_txt} cycles · {n} papers · 150 Qs each"}</p>
         </div>
       </div>
     </div>
 
-    <p style="color:#475569;font-size:0.92rem;line-height:1.6;margin:0 0 1rem;">Attempt every <strong>SSC CGL Tier 2 previous year paper</strong> online, free, {lang_txt}. Each paper is the full 150-question Tier II Paper I with the real +3/&minus;1 marking, a timer, the answer key and step-by-step solutions. Tier II decides your final merit, and only a handful of real Tier II papers exist, so these are the most valuable papers you can practise before the December exam.</p>
+    <p style="color:#475569;font-size:0.92rem;line-height:1.6;margin:0 0 1rem;">Attempt every <strong>SSC CGL Tier 2 previous year paper</strong> online, free, {lang_txt}. {f"The {new_years_txt} papers are the full 150-question Tier II Paper I with the real +3/&minus;1 marking. The {old_years_txt} papers are the old 2-hour Quant and English papers of 200 marks each. Every paper has" if n_old else "Each paper is the full 150-question Tier II Paper I with the real +3/&minus;1 marking,"} a timer, the answer key and step-by-step solutions. Tier II decides your final merit, and only a handful of real Tier II papers exist, so these are the most valuable papers you can practise before the December exam.</p>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0.75rem;margin:0 0 1.6rem;">
       <a href="{S}/{OUTPUT_FILE}" style="display:flex;align-items:center;justify-content:center;gap:0.5rem;background:linear-gradient(135deg,#FF6B00,#FF8C38);color:#fff;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1rem;padding:0.9rem 1rem;border-radius:12px;box-shadow:0 4px 16px rgba(255,107,0,0.28);text-align:center;">📄 SSC CGL Previous Year Papers Free Online Test</a>
@@ -1848,6 +1896,8 @@ def render_tier2_page(main_page, ordered):
       </div>
       <p style="{P}">Section I (Maths and Reasoning) carries 180 marks and Section II (English and General Awareness) carries 210 marks, so the 390 merit marks divide roughly as 46% Maths and Reasoning, 35% English and 19% General Awareness. Section III is qualifying only: you must clear the Computer Knowledge module and the typing test, but those marks are not added to your merit score.</p>
     </div>
+
+    {old_html}
 
     <div style="margin-top:2rem;">
       {h2("Marking Scheme and Negative Marking in Tier 2")}

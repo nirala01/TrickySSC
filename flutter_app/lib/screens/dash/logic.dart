@@ -45,6 +45,8 @@ String firstGroup(Exam e) => e.base || e.papers.isEmpty ? '${e.id}|tier1' : '${e
   final x = examById(e);
   final own = ownPaperOf(a);
   if (own != null) return (pos: own.pos, neg: own.neg);
+  final old = oldT2Of(s(a['paperId'])); // TSSC-T2OLD-V1
+  if (old.isNotEmpty) return old == 'english' ? (pos: 1.0, neg: 0.25) : (pos: 2.0, neg: 0.5);
   if (isTier2(a) && (x?.tier2 ?? true)) return (pos: 3.0, neg: 1.0);
   return x == null ? (pos: 2.0, neg: 0.5) : (pos: x.pos, neg: x.neg);
 }
@@ -84,7 +86,7 @@ String lbKeyOf(Att a) {
   return id.isEmpty ? '' : _strip(id);
 }
 
-String examTier(Att a) => '${s(a['exam']).isEmpty ? 'ssc-cgl' : a['exam']}|${ownPaperOf(a)?.tag ?? (isTier2(a) ? 'tier2' : 'tier1')}';
+String examTier(Att a) => '${s(a['exam']).isEmpty ? 'ssc-cgl' : a['exam']}|${ownPaperOf(a)?.tag ?? (oldT2Of(s(a['paperId'])).isNotEmpty ? 'tier2old' : isTier2(a) ? 'tier2' : 'tier1')}';
 
 String testName(Att a) {
   if (isChapter(a)) {
@@ -226,7 +228,7 @@ String scopeLabel(String key, Att a) {
     return '$n · ${p.length > 2 && p[2] == 'pyq-chapter' ? 'Chapter PYQs' : 'Chapter tests'}';
   }
   final ex = examById(p[1])?.name ?? p[1];
-  final tier = (examById(p[1])?.tier2 ?? false) ? (p[2] == 'tier2' ? ' Tier II' : ' Tier I') : '';
+  final tier = (examById(p[1])?.tier2 ?? false) ? (p[2] == 'tier2old' ? ' Tier II (old pattern)' : p[2] == 'tier2' ? ' Tier II' : ' Tier I') : '';
   if (p[0] == 'subj') return '$ex$tier · ${_subjName(p[3])} tests';
   return '$ex$tier · Full tests';
 }

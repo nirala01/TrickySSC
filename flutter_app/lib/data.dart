@@ -1013,6 +1013,11 @@ Future<(Set<String>, Map<String, Map<String, dynamic>>)> loadAttemptInfo(String 
   return (ids, last);
 }
 
+/// TSSC-T2OLD-V1 (2026-12-22): SSC CGL Tier 2 papers of CGL 2019-2021 were one 2-hour paper per subject, 200 marks each:
+/// 'quant' (100 Qs, +2 / −0.50) or 'english' (200 Qs, +1 / −0.25); '' for every other test. The subject stands where
+/// other paper ids carry the shift: ssc-cgl_2019_tier2_quant_2020-11-16_en (website: T2OLD in test-tier2.html).
+String oldT2Of(String id) => RegExp(r'^ssc-cgl_\d{4}_tier2_(quant|english)_').firstMatch(id.toLowerCase())?.group(1) ?? '';
+
 /// The mock id the website uses: ssc-cgl_tier1_mock5_en, rrb-ntpc_cbt1_mock5_hi …
 String mockBase(Exam exam, MockItem m) => '${exam.id}_${exam.paper(m.tier)?.tag ?? (exam.tierTag.isNotEmpty ? exam.tierTag : tierName(m.tier))}_mock${m.n}';
 

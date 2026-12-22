@@ -809,6 +809,10 @@ def build(src_name, tab):
             doc = keep_only_list(doc, js, log)
         if src_name == 'ssc-cgl-tier-2-pyq.html':
             doc = cut_after_year_list(doc, js, log)
+        # TSSC-T2OLD-V1: app versions before Dec 2026 would run the CGL 2019-2021 2-hour papers with the new
+        # Tier II timing and marking. They read data-pid-en / data-pid-hi only, so these papers carry data-opid-*
+        # here: old versions do not list them, the versions that know the old pattern read both.
+        doc = re.sub(r'\bdata-pid-(en|hi)="(ssc-cgl_\d{4}_tier2_(?:quant|english)_)', r'data-opid-\1="\2', doc)
     if tab == 'chapters':
         doc = trim_chapters(doc, js, log)
 

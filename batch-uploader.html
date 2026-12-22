@@ -376,8 +376,12 @@ function metaFromPrefix(prefix) {
   const yr = p.match(/(20\d{2})/);
   if (yr) meta.year = yr[1];
 
-  const md = p.match(/(jan|feb|mar|apr|may|jun|jul|aug|sept|sep|oct|nov|dec)[a-z]*[-_]?(\d{1,2})/) ||
-             p.match(/(\d{1,2})[-_]?(jan|feb|mar|apr|may|jun|jul|aug|sept|sep|oct|nov|dec)/);
+  /* TSSC-T2OLD-V1: "16-nov-2020" — the day is before the month and the year of the exam day follows it
+     (ssc-cgl-2019-tier2-quant-16-nov-2020 = CGL 2019 paper held on 16 Nov 2020). */
+  const dmy = p.match(/(?:^|[-_])(\d{1,2})[-_]?(jan|feb|mar|apr|may|jun|jul|aug|sept|sep|oct|nov|dec)[a-z]*[-_]?(20\d{2})(?:$|[-_])/);
+  if (dmy) meta.heldOn = `${dmy[3]}-${String(MONTHS[dmy[2]]).padStart(2,'0')}-${dmy[1].padStart(2,'0')}`;
+  const md = !dmy && (p.match(/(jan|feb|mar|apr|may|jun|jul|aug|sept|sep|oct|nov|dec)[a-z]*[-_]?(\d{1,2})/) ||
+             p.match(/(\d{1,2})[-_]?(jan|feb|mar|apr|may|jun|jul|aug|sept|sep|oct|nov|dec)/));
   if (md && meta.year) {
     let mon, day;
     if (MONTHS[md[1]]) { mon = MONTHS[md[1]]; day = parseInt(md[2]); }
@@ -389,6 +393,11 @@ function metaFromPrefix(prefix) {
 
   const sh = p.match(/(?:^|[-_])s(?:hift)?[-_]?([1-4])(?:$|[-_])/);
   if (sh) meta.shift = 'Shift-' + sh[1];
+
+  /* TSSC-T2OLD-V1: CGL 2019-2021 Tier II = one paper per subject (100 Quant / 200 English, 2 hours, 200 marks).
+     The subject takes the place of the shift, so the two papers of one day get their own paperId and card. */
+  const old = meta.exam === 'ssc-cgl' && meta.tier === 'tier2' && p.match(/tier[-_]?(?:2|ii)[-_](quant|english)(?:$|[-_])/);
+  if (old) meta.shift = old[1] === 'quant' ? 'Quant' : 'English';
 
   return meta;
 }
@@ -668,6 +677,7 @@ function renderManifest() {
       <td><select onchange="setMeta(${i},'shift',this.value)">
             <option value="" ${!p.meta.shift ? 'selected' : ''}>—</option>
             ${[1,2,3,4].map(n => `<option value="Shift-${n}" ${p.meta.shift === 'Shift-' + n ? 'selected' : ''}>Shift ${n}</option>`).join('')}
+            ${p.meta.exam === 'ssc-cgl' && p.meta.tier === 'tier2' ? ['Quant','English'].map(n => `<option value="${n}" ${p.meta.shift === n ? 'selected' : ''}>${n} (2-hour old pattern)</option>`).join('') : ''}
           </select></td>
       <td>${docxCell}</td>
       <td><select onchange="setDup(${i}, this.value)">
@@ -711,6 +721,13 @@ function validatePaper(p) {
   if (!m.year)   errs.push('year is not set');
   if (!m.shift)  warns.push('no shift — papers with the same exam+year could merge into one card');
   if (!m.heldOn) warns.push('no held-on date — strongly recommended, it separates same-shift papers');
+  /* TSSC-T2OLD-V1 */
+  if (m.exam === 'ssc-cgl' && m.tier === 'tier2') {
+    const nQ = (p.rows.qEn || []).length, want = { Quant: 100, English: 200 }[m.shift];
+    if (want && nQ && nQ !== want) errs.push(`an old-pattern Tier II ${m.shift} paper has ${want} questions, this file has ${nQ}`);
+    if (!want && (nQ === 100 || nQ === 200) && new Set((p.rows.qEn || []).map(r => r.subject)).size === 1)
+      errs.push(`this looks like an old-pattern 2-hour paper (${nQ} questions of one subject) — choose Quant or English in the shift box`);
+  }
 
   for (const [k, label] of [['qEn','questions-EN'],['qHi','questions-HI'],['sEn','solutions-EN'],['sHi','solutions-HI']]) {
     if (!p.files[k]) { errs.push(`${label}.csv is missing`); continue; }

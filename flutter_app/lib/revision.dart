@@ -275,6 +275,7 @@ int revPaceSeconds(Exam ex, String tier, List<RevItem> items) {
     const per = {'Maths': 60, 'Reasoning': 60, 'English': 53, 'GK': 48, 'Computer': 45};
     return items.fold(0, (t, i) => t + (per[i.subject] ?? 54));
   }
+  if (tier == 'tier2old') return items.fold(0, (t, i) => t + (i.subject == 'English' ? 36 : 72)); // TSSC-T2OLD-V1
   if (tier == 'paper2' || tier == 'paper3') return items.length * 72;
   final m = RegExp(r'(\d+)\s*Qs\D+(\d+)\s*min').firstMatch(ex.meta);
   final per = m == null ? 36.0 : int.parse(m[2]!) * 60 / int.parse(m[1]!);

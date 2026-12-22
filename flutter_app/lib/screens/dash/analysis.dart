@@ -42,7 +42,7 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
     final n = inum(a['total']) == 0 ? 100 : inum(a['total']);
     if (isChapter(a)) return 15 * 60 / n;
     if (id.contains('__')) return subjectMockMinutes(id.substring(0, id.indexOf('__')), id.substring(id.indexOf('__') + 2)) * 60 / n;
-    if (RegExp(r'_paper[23]_').hasMatch(id)) return 120 * 60 / n;
+    if (RegExp(r'_paper[23]_').hasMatch(id) || oldT2Of(id).isNotEmpty) return 120 * 60 / n; // TSSC-T2OLD-V1
     if (isTier2(a)) return 135 * 60 / n;
     final ex = examById(s(a['exam'])) ?? exam;
     final m = RegExp(r'(\d+)\s*Qs.*?(\d+)\s*min').firstMatch(ex.meta);
