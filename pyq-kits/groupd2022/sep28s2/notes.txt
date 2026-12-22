@@ -1,0 +1,992 @@
+[1] r.syllogism;m;Three statements, three conclusions
+E: {SYL}||Statements:||All grapes are lemons.||Some dates are papayas.||Some grapes are cherries.||Conclusions:||(I) Some lemons are dates.||(II) Some grapes are papayas.||(III) Some lemons are cherries.
+H: {SYL}||कथन:||सभी अंगूर नींबू हैं।||कुछ खजूर पपीते हैं।||कुछ अंगूर चेरी हैं।||निष्कर्ष:||(I) कुछ नींबू खजूर हैं।||(II) कुछ अंगूर पपीते हैं।||(III) कुछ नींबू चेरी हैं।
+O: {F0} ~ {F1} ~ {F2} ~ Only conclusion III follows | केवल निष्कर्ष III अनुसरण करता है
+S Conclusion III ¦ निष्कर्ष III :: The grapes that are cherries are also lemons: follows ¦ जो अंगूर चेरी हैं, वे नींबू भी हैं: अनुसरण करता है
+S Conclusions I and II ¦ निष्कर्ष I और II :: Dates and papayas are not linked to grapes or lemons: do not follow ¦ खजूर और पपीते का अंगूर या नींबू से कोई संबंध नहीं: अनुसरण नहीं करते
+R: Only III ¦ केवल III
+T Dates and papayas form a separate group; drop conclusions with them. ¦ खजूर और पपीता अलग समूह हैं; उनके निष्कर्ष छोड़ दें।
+
+[2] r.series;m;Double and add
+E: {SER}||1, 4, 11, 26, 57, 120, ?
+H: {SER}||1, 4, 11, 26, 57, 120, ?
+O: 254 ~ 128 ~ 246 ~ 247
+D: 3, 7, 15, 31, 63
+S Next difference ¦ अगला अंतर :: 63 × 2 + 1 = 127
+R: 120 + 127 = 247
+T Differences are powers of 2 minus 1: 3, 7, 15, 31, 63, 127. ¦ अंतर 2 की घात से 1 कम हैं: 3, 7, 15, 31, 63, 127।
+
+[3] g.physics;e;Force when current is along the field
+E: If the angle between the direction of current flowing through a conductor and the direction of the magnetic field is zero, the force (F) acting on the conductor will be __________.
+H: यदि किसी चालक से प्रवाहित धारा की दिशा और चुंबकीय क्षेत्र की दिशा के बीच का कोण शून्य हो, तो चालक पर लगने वाला बल (F) __________ होगा।
+O: Zero ~ F ~ 2F ~ F/2
+- Force on the conductor: F = BIl sin θ. ¦ चालक पर बल: F = BIl sin θ।
+- For θ = 0°, sin θ = 0, so the force is zero. ¦ θ = 0° पर sin θ = 0, अतः बल शून्य है।
+- A wire along the field feels no force. ¦ क्षेत्र के अनुदिश रखे तार पर कोई बल नहीं लगता।
+F The force is the largest when the wire is at 90° to the field. ¦ तार क्षेत्र से 90° पर हो तो बल अधिकतम होता है।
+F The direction of the force is given by Fleming's left-hand rule. ¦ बल की दिशा फ्लेमिंग के वाम हस्त नियम से मिलती है।
+T Parallel: zero, perpendicular: maximum. ¦ समांतर: शून्य, लंबवत: अधिकतम।
+
+[4] q.time-work;m;Work done in parts
+E: Pankaj can do one-fifth of a piece of work in 6 days and Jagath can do one-fourth of the same work in 8 days. Find the number of days taken to complete the work if both work together. (Round the answer to one decimal place.)
+H: पंकज किसी कार्य का पाँचवाँ भाग 6 दिनों में और जगत उसी कार्य का चौथा भाग 8 दिनों में कर सकता है। यदि दोनों मिलकर कार्य करें, तो कार्य पूरा करने में लगने वाले दिनों की संख्या ज्ञात कीजिए। (उत्तर को एक दशमलव स्थान तक पूर्णांकित कीजिए।)
+O: 14.5 ~ 15.5 ~ 16.5 ~ 15.8
+S Whole work alone ¦ अकेले पूरा कार्य :: Pankaj 6 × 5 = 30 days, Jagath 8 × 4 = 32 days ¦ पंकज 6 × 5 = 30 दिन, जगत 8 × 4 = 32 दिन
+S Together ¦ मिलकर :: (30 × 32)/(30 + 32) = 960/62 = 15.48
+R: 15.5 days ¦ 15.5 दिन
+T 30 and 32 are both near 31, so together about half of 31. ¦ 30 और 32 दोनों 31 के पास हैं, अतः मिलकर लगभग 31 का आधा।
+
+[5] r.series;e;Symbol between a letter and a number
+E: Answer the question based on the following letter, number, symbol series.||(Left) M K T # 7 8 R Y @ S F E ? D Q * 5 9 C = 2 H (Right)||How many such symbols are there which are immediately preceded by a letter and also immediately followed by a number?
+H: निम्न अक्षर, संख्या, प्रतीक शृंखला के आधार पर पूछे गए प्रश्न का उत्तर दीजिए।||(बाएँ) M K T # 7 8 R Y @ S F E ? D Q * 5 9 C = 2 H (दाएँ)||ऐसे कितने प्रतीक हैं जिनके ठीक पहले एक अक्षर है और ठीक बाद एक संख्या भी है?
+O: One ~ Three ~ Two ~ Four
+S Symbols ¦ प्रतीक :: #, @, ?, *, =
+S Letter before, number after ¦ पहले अक्षर, बाद में संख्या :: ‘T # 7’, ‘Q * 5’, ‘C = 2’
+R: Three ¦ तीन
+T Look only at what follows the symbol: 7, S, D, 5, 2. ¦ केवल प्रतीक के बाद देखें: 7, S, D, 5, 2।
+
+[6] g.biology;m;Hospital waste
+E: What is the best method to dispose of hospital waste?
+H: अस्पताल के अपशिष्ट के निपटान की सबसे अच्छी विधि कौन-सी है?
+O: Wash before burning | जलाने से पहले धोना ~ Sterilise and separate metals from cotton | विसंक्रमित करके धातुओं को रुई से अलग करना ~ Bury it in deep trenches | गहरी खाइयों में दबाना ~ Segregate and recycle | अलग-अलग करके पुनर्चक्रण करना
+- Hospital waste carries germs, so it must first be sterilised. ¦ अस्पताल के अपशिष्ट में रोगाणु होते हैं, अतः पहले उसे विसंक्रमित करना चाहिए।
+- Needles and other metals are kept apart from cotton and bandages. ¦ सुई और अन्य धातुओं को रुई और पट्टियों से अलग रखा जाता है।
+- Then metal can be reused and cotton can be burnt safely. ¦ फिर धातु का पुनः उपयोग और रुई को सुरक्षित रूप से जलाया जा सकता है।
+F Such waste is burnt at a high temperature in an incinerator. ¦ ऐसे अपशिष्ट को भस्मक में उच्च ताप पर जलाया जाता है।
+F In India the Bio-Medical Waste Management Rules, 2016 use colour-coded bags. ¦ भारत में जैव-चिकित्सा अपशिष्ट प्रबंधन नियम, 2016 में रंगीन थैलों का प्रयोग होता है।
+T Germs first: sterilise, then separate. ¦ पहले रोगाणु: विसंक्रमण, फिर पृथक्करण।
+
+[7] r.mathematical-operations;e;Coded signs
+E: If ‘+’ means ‘×’, ‘−’ means ‘÷’, ‘×’ means ‘+’, and ‘÷’ means ‘−’, what will come in place of the question mark (?) in the following equation?||15 + 3 − 5 ÷ 7 × 6 = ?
+H: यदि ‘+’ का अर्थ ‘×’, ‘−’ का अर्थ ‘÷’, ‘×’ का अर्थ ‘+’ और ‘÷’ का अर्थ ‘−’ है, तो निम्नलिखित समीकरण में प्रश्नवाचक चिह्न (?) के स्थान पर क्या आएगा?||15 + 3 − 5 ÷ 7 × 6 = ?
+O: 12 ~ 8 ~ 15 ~ 10
+S Change the signs ¦ चिह्न बदलें :: 15 × 3 ÷ 5 − 7 + 6
+C: 9 − 7 + 6
+R: 8
+T 15 ÷ 5 = 3 first, then 3 × 3 = 9. ¦ पहले 15 ÷ 5 = 3, फिर 3 × 3 = 9।
+
+[8] r.analogy-letter;e;Each letter four ahead
+E: {CLU}||TPN : XTR||LSK : PWO
+H: {CLU}||TPN : XTR||LSK : PWO
+O: MZC : DGQ ~ QGD : CMZ ~ ZMC : DQG ~ DQG : ZMC
+P: T→X, P→T, N→R (+4); L→P, S→W, K→O (+4)
+A: Z→D, M→Q, C→G
+R: ZMC : DQG
+T DQG : ZMC goes four back, so it is the wrong way round. ¦ DQG : ZMC चार पीछे जाता है, अतः वह उल्टा है।
+
+[9] g.static-sports;m;First pink-ball Test century by an Indian woman
+E: Who became the first Indian woman to score a century in a pink-ball Test cricket match, in 2021?
+H: 2021 में गुलाबी गेंद के टेस्ट क्रिकेट मैच में शतक बनाने वाली पहली भारतीय महिला कौन बनीं?
+O: Smriti Mandhana | स्मृति मंधाना ~ Deepti Sharma | दीप्ति शर्मा ~ Sneha Rana | स्नेह राणा ~ Mithali Raj | मिताली राज
+- Smriti Mandhana scored 127 against Australia at Carrara (Gold Coast). ¦ स्मृति मंधाना ने कैरारा (गोल्ड कोस्ट) में ऑस्ट्रेलिया के विरुद्ध 127 रन बनाए।
+- The match was played from 30 September to 3 October 2021. ¦ यह मैच 30 सितंबर से 3 अक्टूबर 2021 तक खेला गया।
+- It was the first day-night Test of the Indian women's team. ¦ यह भारतीय महिला टीम का पहला दिन-रात्रि टेस्ट था।
+F Virat Kohli scored the first pink-ball Test century for the Indian men's team, in 2019 at Kolkata. ¦ भारतीय पुरुष टीम के लिए पहला गुलाबी गेंद टेस्ट शतक विराट कोहली ने 2019 में कोलकाता में बनाया।
+F Mandhana was the ICC Women's Cricketer of the Year 2021. ¦ मंधाना 2021 की ICC महिला क्रिकेटर ऑफ द ईयर रहीं।
+T Pink ball, first hundred: Mandhana (women), Kohli (men). ¦ गुलाबी गेंद, पहला शतक: मंधाना (महिला), कोहली (पुरुष)।
+
+[10] r.syllogism;m;No conclusion follows
+E: {SYL}||Statements:||Some pencils are lanterns.||All lanterns are rubbers.||Some candies are pencils.||Conclusions:||(I) Some candies are lanterns.||(II) Some rubbers are candies.||(III) All pencils are rubbers.
+H: {SYL}||कथन:||कुछ पेंसिल लालटेन हैं।||सभी लालटेन रबड़ हैं।||कुछ कैंडी पेंसिल हैं।||निष्कर्ष:||(I) कुछ कैंडी लालटेन हैं।||(II) कुछ रबड़ कैंडी हैं।||(III) सभी पेंसिल रबड़ हैं।
+O: {F2} ~ Either conclusion I or III follows | या तो निष्कर्ष I या III अनुसरण करता है ~ {F0} ~ {F1}
+S Conclusions I and II ¦ निष्कर्ष I और II :: The candies may be pencils that are not lanterns ¦ कैंडी वे पेंसिल हो सकती हैं जो लालटेन नहीं हैं
+S Conclusion III ¦ निष्कर्ष III :: Only some pencils are sure to be rubbers, not all ¦ केवल कुछ पेंसिल निश्चित रूप से रबड़ हैं, सभी नहीं
+R: None follows ¦ कोई अनुसरण नहीं करता
+T The sure one, ‘some pencils are rubbers’, is not given. ¦ निश्चित निष्कर्ष ‘कुछ पेंसिल रबड़ हैं’ दिया ही नहीं है।
+
+[11] r.other;e;Inequality chain
+E: A statement is followed by two conclusions. Find out which conclusion is true based on the given statement.||Statement:||M ≥ N < O = P > Q > R > S||Conclusions:||I. M > Q||II. O > R
+H: एक कथन के बाद दो निष्कर्ष दिए गए हैं। ज्ञात कीजिए कि दिए गए कथन के आधार पर कौन-सा निष्कर्ष सत्य है।||कथन:||M ≥ N < O = P > Q > R > S||निष्कर्ष:||I. M > Q||II. O > R
+O: {T2} ~ {TN} ~ {TB} ~ {T1}
+S Conclusion I ¦ निष्कर्ष I :: M ≥ N < O turns the sign, so M and Q cannot be compared ¦ M ≥ N < O में चिह्न बदल जाता है, अतः M और Q की तुलना नहीं हो सकती
+S Conclusion II ¦ निष्कर्ष II :: O = P > Q > R, so O > R ¦ O = P > Q > R, अतः O > R
+R: Only II ¦ केवल II
+T Signs must point one way from start to end. ¦ आरंभ से अंत तक चिह्न एक ही दिशा में होने चाहिए।
+
+[12] g.physics;m;Parallel circuit
+E: Which of the following statements for a parallel circuit is true?
+H: पार्श्व (समांतर) परिपथ के लिए निम्नलिखित में से कौन-सा कथन सत्य है?
+O: The net current of a parallel circuit is always less than that of individual currents. | पार्श्व परिपथ की कुल धारा सदैव अलग-अलग धाराओं से कम होती है। ~ The potential difference across individual resistances of a parallel circuit is always unequal. | पार्श्व परिपथ के अलग-अलग प्रतिरोधों का विभवांतर सदैव असमान होता है। ~ The net resistance of a parallel circuit is always less than the sum of individual resistances. | पार्श्व परिपथ का कुल प्रतिरोध सदैव अलग-अलग प्रतिरोधों के योग से कम होता है। ~ The net resistance of a parallel circuit is always greater than the sum of individual resistances. | पार्श्व परिपथ का कुल प्रतिरोध सदैव अलग-अलग प्रतिरोधों के योग से अधिक होता है।
+- In parallel: 1/R = 1/R₁ + 1/R₂ + ... ¦ पार्श्वक्रम में: 1/R = 1/R₁ + 1/R₂ + ...
+- The net resistance is even less than the smallest one, so it is less than the sum. ¦ कुल प्रतिरोध सबसे छोटे प्रतिरोध से भी कम होता है, अतः योग से भी कम है।
+- The total current is the sum of the branch currents, and the voltage is the same on each. ¦ कुल धारा शाखा धाराओं का योग होती है, और प्रत्येक पर विभवांतर समान होता है।
+F Home appliances are joined in parallel. ¦ घर के उपकरण पार्श्वक्रम में जोड़े जाते हैं।
+F In series the net resistance is equal to the sum. ¦ श्रेणीक्रम में कुल प्रतिरोध योग के बराबर होता है।
+T More paths, less resistance. ¦ अधिक मार्ग, कम प्रतिरोध।
+
+[13] g.geography-india;m;Sources of peninsular rivers
+E: Which of the following statements is INCORRECT about the rivers of India?
+H: भारत की नदियों के बारे में निम्नलिखित में से कौन-सा कथन गलत है?
+O: The Godavari rises in the Jabalpur district of Madhya Pradesh. | गोदावरी मध्य प्रदेश के जबलपुर जिले से निकलती है। ~ The Krishna River rises near Mahabaleshwar in Sahyadri. | कृष्णा नदी सह्याद्रि में महाबलेश्वर के पास से निकलती है। ~ The Kaveri rises in Brahmagiri hills of Kodagu district in Karnataka. | कावेरी कर्नाटक के कोडागु जिले की ब्रह्मगिरि पहाड़ियों से निकलती है। ~ The Mahanadi rises near Sihawa in Dhamtari (earlier Raipur) district of Chhattisgarh. | महानदी छत्तीसगढ़ के धमतरी (पहले रायपुर) जिले में सिहावा के पास से निकलती है।
+- The Godavari rises at Trimbakeshwar in the Nashik district of Maharashtra. ¦ गोदावरी महाराष्ट्र के नासिक जिले के त्र्यंबकेश्वर से निकलती है।
+- So the statement about Jabalpur is wrong. ¦ अतः जबलपुर वाला कथन गलत है।
+- The other three sources are given correctly. ¦ शेष तीनों उद्गम सही दिए गए हैं।
+F The Godavari, 1,465 km long, is the longest peninsular river, called Dakshin Ganga. ¦ 1,465 km लंबी गोदावरी सबसे लंबी प्रायद्वीपीय नदी है, इसे दक्षिण गंगा कहते हैं।
+F The Hirakud Dam is on the Mahanadi. ¦ हीराकुंड बाँध महानदी पर है।
+T Godavari–Nashik, Krishna–Mahabaleshwar, Kaveri–Kodagu, Mahanadi–Sihawa. ¦ गोदावरी–नासिक, कृष्णा–महाबलेश्वर, कावेरी–कोडागु, महानदी–सिहावा।
+
+[14] g.static-schemes;h;ABHYAAS programme
+E: What is the name of the mission in which there is an attempt to boost Research and Development in the country by enabling and grooming potential PG/PhD level students by developing dedicated research skills in selected areas/disciplines/fields through high-end workshops and Training and Skill Internship?
+H: उस मिशन का नाम क्या है जिसमें उच्च-स्तरीय कार्यशालाओं तथा प्रशिक्षण एवं कौशल इंटर्नशिप के माध्यम से चयनित क्षेत्रों/विषयों में समर्पित अनुसंधान कौशल विकसित करके संभावनाशील PG/PhD स्तर के विद्यार्थियों को सक्षम और तैयार कर देश में अनुसंधान एवं विकास को बढ़ावा देने का प्रयास किया जाता है?
+O: VRITIKA | वृतिका ~ KARYASHALA | कार्यशाला ~ DAKSHATA | दक्षता ~ ABHYAAS | अभ्यास
+- ABHYAAS is a programme of the ‘Accelerate Vigyan’ scheme. ¦ अभ्यास ‘एक्सेलरेट विज्ञान’ योजना का एक कार्यक्रम है।
+- It has two parts: high-end workshops (KARYASHALA) and training and skill internship (VRITIKA). ¦ इसके दो भाग हैं: उच्च-स्तरीय कार्यशाला (कार्यशाला) और प्रशिक्षण एवं कौशल इंटर्नशिप (वृतिका)।
+- So the name of the whole mission is ABHYAAS. ¦ अतः पूरे मिशन का नाम अभ्यास है।
+F Accelerate Vigyan was launched in 2020 by the Science and Engineering Research Board (SERB). ¦ एक्सेलरेट विज्ञान 2020 में विज्ञान एवं इंजीनियरी अनुसंधान बोर्ड (SERB) ने शुरू किया।
+F Its other part SAMMOHAN covers SAYONJIKA and SANGOSHTI. ¦ इसके दूसरे भाग सम्मोहन में संयोजिका और संगोष्ठी आते हैं।
+T Karyashala + Vritika = Abhyaas (practice). ¦ कार्यशाला + वृतिका = अभ्यास।
+
+[15] g.static-sports;h;National Air Sports Policy 2022
+E: Which of the following sports is NOT covered by name in the National Air Sports Policy 2022 of India?
+H: निम्नलिखित में से कौन-सा खेल भारत की राष्ट्रीय हवाई खेल नीति 2022 की सूची में शामिल नहीं है?
+O: Aerobatics | एरोबेटिक्स (हवाई कलाबाजी) ~ Ballooning | बैलूनिंग ~ Drones | ड्रोन ~ Rally flying | रैली फ्लाइंग
+- The policy lists aerobatics, aeromodelling, ballooning, drones, gliding, hang gliding, parachuting, paragliding, powered aircraft and rotorcraft. ¦ नीति की सूची में एरोबेटिक्स, एयरोमॉडलिंग, बैलूनिंग, ड्रोन, ग्लाइडिंग, हैंग ग्लाइडिंग, पैराशूटिंग, पैराग्लाइडिंग, शक्तिचालित विमान और रोटरक्राफ्ट हैं।
+- Amateur-built and experimental aircraft are also in it. ¦ शौकिया निर्मित और प्रायोगिक विमान भी इसमें हैं।
+- Rally flying is not in the list. ¦ रैली फ्लाइंग सूची में नहीं है।
+F The policy was launched on 7 June 2022 by the Ministry of Civil Aviation. ¦ यह नीति 7 जून 2022 को नागर विमानन मंत्रालय ने जारी की।
+F Its aim is to make India one of the top air sports nations by 2030. ¦ इसका लक्ष्य 2030 तक भारत को शीर्ष हवाई खेल देशों में लाना है।
+T A rally sounds like a car race: odd one out. ¦ रैली कार दौड़ जैसी लगती है: वही अलग है।
+
+[16] q.statistics;e;Mode
+E: The following are the marks obtained in a test out of 20 by a group of 10 students. Find the mode of the data.||15, 12, 13, 14, 16, 15, 18, 19, 11, 15
+H: 10 विद्यार्थियों के एक समूह द्वारा 20 अंकों की परीक्षा में प्राप्त अंक निम्नलिखित हैं। आँकड़ों का बहुलक ज्ञात कीजिए।||15, 12, 13, 14, 16, 15, 18, 19, 11, 15
+O: 18 ~ 15 ~ 16 ~ 19
+L: Mode = the value that comes most often ¦ बहुलक = सबसे अधिक बार आने वाला मान
+N: 15 comes 3 times, the others once each ¦ 15 तीन बार आता है, शेष एक-एक बार
+R: 15
+T Look for the repeated number. ¦ दोहराई गई संख्या देखें।
+
+[17] g.economics;e;MUDRA
+E: MUDRA refers to _________
+H: MUDRA का अर्थ है _________
+O: Medium Units Development Regulatory Association | मीडियम यूनिट्स डेवलपमेंट रेगुलेटरी एसोसिएशन ~ Medium Units Developed and Refinance Association | मीडियम यूनिट्स डेवलप्ड एंड रिफाइनेंस एसोसिएशन ~ Micro Units Development and Refinance Agency | माइक्रो यूनिट्स डेवलपमेंट एंड रिफाइनेंस एजेंसी ~ Micro Units Developing and Regulatory Agency | माइक्रो यूनिट्स डेवलपिंग एंड रेगुलेटरी एजेंसी
+- MUDRA = Micro Units Development and Refinance Agency. ¦ MUDRA = माइक्रो यूनिट्स डेवलपमेंट एंड रिफाइनेंस एजेंसी।
+- It refinances banks and small lenders that give loans to micro units. ¦ यह सूक्ष्म इकाइयों को ऋण देने वाले बैंकों और छोटी संस्थाओं को पुनर्वित्त देती है।
+- The Pradhan Mantri Mudra Yojana was launched on 8 April 2015. ¦ प्रधानमंत्री मुद्रा योजना 8 अप्रैल 2015 को शुरू हुई।
+F Loans up to ₹50,000 Shishu, up to ₹5 lakh Kishor, up to ₹10 lakh Tarun (as in 2022). ¦ ₹50,000 तक शिशु, ₹5 लाख तक किशोर, ₹10 लाख तक तरुण (2022 की स्थिति)।
+F MUDRA is a subsidiary of SIDBI. ¦ MUDRA, SIDBI की सहायक संस्था है।
+T M = Micro, R = Refinance. ¦ M = माइक्रो, R = रिफाइनेंस।
+
+[18] g.economics;e;Plan holiday
+E: In the context of five year planning in India, the period from 1966 to 1969 was a period of __________.
+H: भारत में पंचवर्षीय योजना के संदर्भ में, 1966 से 1969 तक की अवधि __________ की अवधि थी।
+O: 3rd plan | तीसरी योजना ~ 4th plan | चौथी योजना ~ no plan | योजना-रहित ~ three annual plans | तीन वार्षिक योजनाओं
+- After the Third Plan, three annual plans were run from 1966 to 1969. ¦ तीसरी योजना के बाद 1966 से 1969 तक तीन वार्षिक योजनाएँ चलीं।
+- The period is also called the plan holiday. ¦ इस अवधि को योजना अवकाश भी कहते हैं।
+- The reasons were the wars of 1962 and 1965, drought and rising prices. ¦ इसके कारण 1962 और 1965 के युद्ध, सूखा और बढ़ती कीमतें थे।
+F The new farm strategy (Green Revolution) began in this period. ¦ इसी अवधि में नई कृषि रणनीति (हरित क्रांति) आरंभ हुई।
+F The Fourth Plan ran from 1969 to 1974. ¦ चौथी योजना 1969 से 1974 तक चली।
+T 1966, 67, 68: one plan for each year = three annual plans. ¦ 1966, 67, 68: हर वर्ष एक योजना = तीन वार्षिक योजनाएँ।
+
+[19] r.coding-decoding;e;Each letter two ahead
+E: In a certain code language, ‘LIST’ is written as ‘NKUV’ and ‘PACK’ is written as ‘RCEM’. How will ‘PLANT’ be written in that language?
+H: एक निश्चित कूट भाषा में, ‘LIST’ को ‘NKUV’ और ‘PACK’ को ‘RCEM’ लिखा जाता है। उसी भाषा में ‘PLANT’ को कैसे लिखा जाएगा?
+O: RMCOV ~ OMBSR ~ RNCPV ~ QMBOU
+P: L→N, I→K, S→U, T→V (+2)
+A: P→R, L→N, A→C, N→P, T→V
+R: RNCPV
+T P→R and L→N are enough. ¦ P→R और L→N ही पर्याप्त हैं।
+
+[20] g.chemistry;e;Name of ethanol
+E: Which of the following is a correct nomenclature of the given structure?||CH₃CH₂OH
+H: दी गई संरचना का सही नामकरण निम्नलिखित में से कौन-सा है?||CH₃CH₂OH
+O: Ethan-1-ol | एथेन-1-ऑल ~ Methan-2-ol | मेथेन-2-ऑल ~ Ethan-2-ol | एथेन-2-ऑल ~ Methan-1-ol | मेथेन-1-ऑल
+- There are two carbon atoms, so the root is ‘eth’. ¦ दो कार्बन परमाणु हैं, अतः मूल शब्द ‘एथ’ है।
+- The –OH group gives the ending ‘-ol’. ¦ –OH समूह से अंत में ‘-ऑल’ आता है।
+- Counting starts from the end nearer to –OH, so it is on carbon 1. ¦ गिनती –OH के पास वाले सिरे से होती है, अतः यह कार्बन 1 पर है।
+F Ethanol is made by the fermentation of sugar with yeast. ¦ एथेनॉल यीस्ट द्वारा शर्करा के किण्वन से बनता है।
+F Methanol, CH₃OH, is poisonous. ¦ मेथेनॉल, CH₃OH, विषैला होता है।
+T Two carbons = eth; smallest number = 1. ¦ दो कार्बन = एथ; सबसे छोटी संख्या = 1।
+
+[21] g.chemistry;e;pH paper in gastric juice
+E: What will be the colour of pH paper when it is dipped in gastric juice?
+H: जठर रस में डुबाने पर pH पत्र का रंग क्या होगा?
+O: Red | लाल ~ Blue | नीला ~ Yellow | पीला ~ Greenish-yellow | हरा-पीला
+- Gastric juice has hydrochloric acid. ¦ जठर रस में हाइड्रोक्लोरिक अम्ल होता है।
+- Its pH is about 1.2, which is strongly acidic. ¦ इसका pH लगभग 1.2 है, जो प्रबल अम्लीय है।
+- In a strong acid pH paper turns red. ¦ प्रबल अम्ल में pH पत्र लाल हो जाता है।
+F A neutral solution gives green and a strong base gives violet. ¦ उदासीन विलयन हरा और प्रबल क्षार बैंगनी रंग देता है।
+F Antacids such as milk of magnesia reduce extra acid in the stomach. ¦ मिल्क ऑफ मैग्नीशिया जैसे प्रतिअम्ल पेट के अतिरिक्त अम्ल को कम करते हैं।
+T Strong acid: red, like a danger sign. ¦ प्रबल अम्ल: लाल, खतरे के चिह्न जैसा।
+
+[22] g.physics;e;Light going from air into water
+E: Light travels from air into water with an index of refraction of 1.33. The light ray, falling at a slant, will:
+H: प्रकाश वायु से 1.33 अपवर्तनांक वाले जल में जाता है। तिरछी पड़ने वाली प्रकाश किरण:
+O: go perpendicular to the normal | अभिलंब के लंबवत जाएगी ~ bend away from the normal | अभिलंब से दूर मुड़ेगी ~ bend towards the normal | अभिलंब की ओर मुड़ेगी ~ go parallel to the normal | अभिलंब के समांतर जाएगी
+- Water is optically denser than air. ¦ जल वायु की तुलना में प्रकाशिक रूप से सघन है।
+- Light slows down in water. ¦ जल में प्रकाश की चाल कम हो जाती है।
+- So the ray bends towards the normal. ¦ अतः किरण अभिलंब की ओर मुड़ती है।
+F Speed of light in water = 3 × 10⁸ ÷ 1.33 = about 2.25 × 10⁸ m/s. ¦ जल में प्रकाश की चाल = 3 × 10⁸ ÷ 1.33 = लगभग 2.25 × 10⁸ m/s।
+F A ray falling along the normal does not bend. ¦ अभिलंब के अनुदिश पड़ने वाली किरण नहीं मुड़ती।
+T Rarer to denser: towards the normal. ¦ विरल से सघन: अभिलंब की ओर।
+
+[23] g.chemistry;h;Newlands' octaves
+E: According to Newlands' law of octaves, how many elements are present in between Potassium and Copper?
+H: न्यूलैंड्स के अष्टक नियम के अनुसार, पोटैशियम और कॉपर के बीच कितने तत्व उपस्थित हैं?
+O: 9 ~ 5 ~ 8 ~ 7
+- In the table of Newlands, the order after K is Ca, Cr, Ti, Mn, Fe, Co and Ni, Cu. ¦ न्यूलैंड्स की सारणी में K के बाद क्रम है: Ca, Cr, Ti, Mn, Fe, Co और Ni, Cu।
+- The elements between K and Cu are Ca, Cr, Ti, Mn, Fe, Co, Ni: seven. ¦ K और Cu के बीच के तत्व Ca, Cr, Ti, Mn, Fe, Co, Ni हैं: सात।
+- Co and Ni were put in the same slot, so Cu is under K. ¦ Co और Ni को एक ही खाने में रखा गया था, अतः Cu, K के नीचे आता है।
+F The law worked well only up to calcium. ¦ यह नियम केवल कैल्सियम तक ठीक चला।
+F Newlands compared it with the seven notes of music. ¦ न्यूलैंड्स ने इसकी तुलना संगीत के सात सुरों से की।
+T Every eighth element is similar, so seven lie in between. ¦ हर आठवाँ तत्व समान, अतः बीच में सात।
+
+[24] g.other;e;Venkateshwara
+E: Venkateshwara, also known as Venkatachalapati, Srinivasa and Balaji, is a form of the Hindu God:
+H: वेंकटेश्वर, जिन्हें वेंकटाचलपति, श्रीनिवास और बालाजी भी कहा जाता है, किस हिंदू देवता का रूप हैं?
+O: Vishnu | विष्णु ~ Hanuman | हनुमान ~ Shiva | शिव ~ Brahma | ब्रह्मा
+- Venkateshwara is a form of Lord Vishnu. ¦ वेंकटेश्वर भगवान विष्णु का रूप हैं।
+- His main temple is at Tirumala, Tirupati. ¦ उनका मुख्य मंदिर तिरुमला, तिरुपति में है।
+- It is in Andhra Pradesh on the Venkata hill. ¦ यह आंध्र प्रदेश में वेंकट पहाड़ी पर है।
+F The temple is run by the Tirumala Tirupati Devasthanams (TTD). ¦ मंदिर का प्रबंध तिरुमला तिरुपति देवस्थानम (TTD) करता है।
+F Annamacharya composed songs in praise of Venkateshwara. ¦ अन्नमाचार्य ने वेंकटेश्वर की स्तुति में गीत रचे।
+T Srinivasa = abode of Sri (Lakshmi): Vishnu. ¦ श्रीनिवास = श्री (लक्ष्मी) का निवास: विष्णु।
+
+[25] q.time-speed-distance;e;m/s to km/h
+E: A man crosses a 375 m road in 75 sec. His speed (in km/h) is:
+H: एक आदमी 375 m लंबी सड़क 75 सेकंड में पार करता है। उसकी चाल (km/h में) है:
+O: 15 ~ 18 ~ 13 ~ 20
+S Speed in m/s ¦ m/s में चाल :: 375 ÷ 75 = 5
+S Change the unit ¦ इकाई बदलें :: 5 × 18/5
+R: 18
+T 5 m/s = 18 km/h: learn it. ¦ 5 m/s = 18 km/h: याद रखें।
+
+[26] g.polity;e;Federalism
+E: Which mode of political organisation unites separate states or other polities within an overarching political system in a way that allows each to maintain its own integrity?
+H: राजनीतिक संगठन की कौन-सी पद्धति अलग-अलग राज्यों या अन्य राजनीतिक इकाइयों को एक व्यापक राजनीतिक व्यवस्था में इस प्रकार जोड़ती है कि प्रत्येक अपनी अखंडता बनाए रख सके?
+O: Integrity | अखंडता ~ Federalism | संघवाद ~ Sovereignty | संप्रभुता ~ Democracy | लोकतंत्र
+- In federalism power is shared between a central government and the units. ¦ संघवाद में शक्ति केंद्र सरकार और इकाइयों के बीच बँटी होती है।
+- Each unit keeps its own identity and government. ¦ प्रत्येक इकाई अपनी पहचान और सरकार बनाए रखती है।
+- A written constitution usually divides the powers. ¦ सामान्यतः लिखित संविधान शक्तियों का बँटवारा करता है।
+F In India the Seventh Schedule has the Union, State and Concurrent Lists. ¦ भारत में सातवीं अनुसूची में संघ, राज्य और समवर्ती सूचियाँ हैं।
+F Article 1 calls India a ‘Union of States’. ¦ अनुच्छेद 1 भारत को ‘राज्यों का संघ’ कहता है।
+T States united but separate = federation. ¦ राज्य जुड़े भी और अलग भी = संघ।
+
+[27] g.chemistry;e;Neutral solution
+E: What is the pH of a neutral solution?
+H: उदासीन विलयन का pH क्या है?
+O: 0 ~ 7 ~ 14 ~ 8
+- The pH scale runs from 0 to 14. ¦ pH स्केल 0 से 14 तक होता है।
+- Below 7 is acidic and above 7 is basic. ¦ 7 से कम अम्लीय और 7 से अधिक क्षारीय है।
+- A neutral solution has pH 7 (at 25 °C). ¦ उदासीन विलयन का pH 7 होता है (25 °C पर)।
+F Pure water has pH 7, and human blood about 7.4. ¦ शुद्ध जल का pH 7 और मानव रक्त का लगभग 7.4 है।
+F Tooth decay starts when the pH in the mouth falls below 5.5. ¦ मुँह का pH 5.5 से कम होने पर दंत क्षय शुरू होता है।
+T Middle of 0 and 14 = 7. ¦ 0 और 14 का मध्य = 7।
+
+[28] r.series;m;Number between a symbol and a letter
+E: Study the given letter, number, symbol series and answer the question that follows.||7 T % N 9 * M $ 3 U L = 8 Y @ G & 4 E > 5 & R 3 ! K # 7 H = Y 6 R||How many such numbers are there which are immediately preceded by a symbol and immediately followed by a letter?
+H: दी गई अक्षर, संख्या, प्रतीक शृंखला का अध्ययन करें, और पूछे गए प्रश्न का उत्तर दें।||7 T % N 9 * M $ 3 U L = 8 Y @ G & 4 E > 5 & R 3 ! K # 7 H = Y 6 R||ऐसी कितनी संख्याएँ हैं, जिनके ठीक पहले एक प्रतीक और ठीक बाद एक अक्षर आता है?
+O: 5 ~ 4 ~ 2 ~ 3
+S Symbol before ¦ पहले प्रतीक :: $ 3, = 8, & 4, > 5, # 7
+S Letter after ¦ बाद में अक्षर :: $ 3 U, = 8 Y, & 4 E, # 7 H
+R: 4
+T 5 is out, because a symbol follows it. ¦ 5 छूट जाता है, क्योंकि उसके बाद प्रतीक है।
+
+[29] g.biology;e;Fuels and global warming
+E: Which of the following natural resources do we need to use judiciously to prevent intense global warming?
+H: तीव्र भूमंडलीय तापन को रोकने के लिए हमें निम्नलिखित में से किन प्राकृतिक संसाधनों का विवेकपूर्ण उपयोग करना चाहिए?
+O: Metals and coal | धातुएँ और कोयला ~ Coal and water | कोयला और जल ~ Coal and petroleum | कोयला और पेट्रोलियम ~ Petroleum and water | पेट्रोलियम और जल
+- Coal and petroleum give carbon dioxide when burnt. ¦ कोयला और पेट्रोलियम जलने पर कार्बन डाइऑक्साइड देते हैं।
+- Carbon dioxide is a greenhouse gas and warms the Earth. ¦ कार्बन डाइऑक्साइड एक ग्रीनहाउस गैस है और पृथ्वी को गर्म करती है।
+- So we should burn less of them. ¦ अतः इन्हें कम जलाना चाहिए।
+F They are fossil fuels, made from dead organisms over millions of years. ¦ ये जीवाश्म ईंधन हैं, जो मृत जीवों से लाखों वर्षों में बने।
+F Burning them also gives oxides of sulphur and nitrogen, which cause acid rain. ¦ इनके जलने से सल्फर और नाइट्रोजन के ऑक्साइड भी बनते हैं, जो अम्ल वर्षा करते हैं।
+T Fossil fuel → CO₂ → warming. ¦ जीवाश्म ईंधन → CO₂ → तापन।
+
+[30] q.percentage;e;Two successive increases
+E: The price of a bike was increased by 10% and then again increased by 8%. The net percentage increase in the price of the bike is:
+H: एक बाइक की कीमत में 10% की वृद्धि की गई और फिर 8% की वृद्धि की गई। बाइक की कीमत में निवल प्रतिशत वृद्धि है:
+O: 18% ~ 19% ~ 18.8% ~ 17%
+F: Net increase = a + b + ab/100 ¦ निवल वृद्धि = a + b + ab/100
+V: 10 + 8 + 80/100
+R: 18.8%
+T 100 → 110 → 118.8.
+
+[31] g.static-awards;m;Sanjaya Rajaram
+E: Which of the following legendary wheat scientists was awarded the Padma Bhushan 2022 in the Science and Engineering category?
+H: निम्नलिखित में से किस प्रसिद्ध गेहूँ वैज्ञानिक को विज्ञान और इंजीनियरिंग श्रेणी में पद्म भूषण 2022 से सम्मानित किया गया?
+O: Sanjaya Rajaram | संजय राजाराम ~ Sanghamitra Bandyopadhyay | संघमित्रा बंद्योपाध्याय ~ Subbanna Ayyappan | सुब्बन्ना अय्यप्पन ~ Aditya Prasad Dash | आदित्य प्रसाद दाश
+- Dr Sanjaya Rajaram got the Padma Bhushan 2022 posthumously. ¦ डॉ. संजय राजाराम को पद्म भूषण 2022 मरणोपरांत मिला।
+- He developed more than 480 varieties of wheat. ¦ उन्होंने गेहूँ की 480 से अधिक किस्में विकसित कीं।
+- He worked at CIMMYT in Mexico after Norman Borlaug. ¦ उन्होंने नॉर्मन बोरलॉग के बाद मेक्सिको के CIMMYT में कार्य किया।
+F He won the World Food Prize in 2014. ¦ उन्हें 2014 में विश्व खाद्य पुरस्कार मिला।
+F The other three named here got the Padma Shri 2022. ¦ यहाँ दिए अन्य तीनों को पद्म श्री 2022 मिला।
+T Rajaram, the king of wheat. ¦ राजाराम, गेहूँ के राजा।
+
+[32] g.chemistry;m;Spectator ion
+E: In the given reaction, which element stays as an ion on both the sides?||Pb(s) + CuCl₂(aq) → PbCl₂(aq) + Cu(s)
+H: दी गई अभिक्रिया में, कौन-सा तत्व दोनों ओर आयन के रूप में बना रहता है?||Pb(s) + CuCl₂(aq) → PbCl₂(aq) + Cu(s)
+O: Only Cu | केवल Cu ~ Only Pb | केवल Pb ~ Both Pb and Cu | Pb और Cu दोनों ~ Only Cl | केवल Cl
+- Ionic form: Pb + Cu²⁺ + 2Cl⁻ → Pb²⁺ + 2Cl⁻ + Cu. ¦ आयनिक रूप: Pb + Cu²⁺ + 2Cl⁻ → Pb²⁺ + 2Cl⁻ + Cu।
+- Chlorine is Cl⁻ before and after the reaction. ¦ क्लोरीन अभिक्रिया के पहले और बाद में Cl⁻ है।
+- Pb goes from metal to ion, and Cu from ion to metal. ¦ Pb धातु से आयन और Cu आयन से धातु बनता है।
+F An ion that does not change is called a spectator ion. ¦ जो आयन नहीं बदलता, उसे दर्शक आयन कहते हैं।
+F Lead displaces copper because it is more reactive. ¦ लेड कॉपर को विस्थापित करता है क्योंकि वह अधिक क्रियाशील है।
+T Metals change places; chloride only watches. ¦ धातुएँ स्थान बदलती हैं; क्लोराइड केवल देखता है।
+
+[33] g.geography-india;e;Bundelkhand and Baghelkhand
+E: Bundelkhand and Baghelkhand are part of which physical feature of India?
+H: बुंदेलखंड और बघेलखंड भारत के किस भौतिक स्वरूप के भाग हैं?
+O: Coastal Plains | तटीय मैदान ~ Himalayan Mountains | हिमालय पर्वत ~ Peninsular Plateau | प्रायद्वीपीय पठार ~ Northern Plains | उत्तरी मैदान
+- They are the eastern parts of the Central Highlands. ¦ ये मध्य उच्चभूमि के पूर्वी भाग हैं।
+- The Central Highlands and the Deccan Plateau make the Peninsular Plateau. ¦ मध्य उच्चभूमि और दक्कन का पठार मिलकर प्रायद्वीपीय पठार बनाते हैं।
+- Bundelkhand lies in Uttar Pradesh and Madhya Pradesh. ¦ बुंदेलखंड उत्तर प्रदेश और मध्य प्रदेश में है।
+F The Chotanagpur plateau is further east, drained by the Damodar. ¦ और पूर्व में छोटानागपुर पठार है, जहाँ दामोदर नदी बहती है।
+F The Peninsular Plateau is the oldest landmass of India. ¦ प्रायद्वीपीय पठार भारत का सबसे प्राचीन भूभाग है।
+T Bundelkhand, Baghelkhand, Malwa: all plateau. ¦ बुंदेलखंड, बघेलखंड, मालवा: सभी पठार।
+
+[34] r.statement-conclusion;e;Sleep and swelling under eyes
+E: Read the given statement and conclusions carefully. Assuming that the information given in the statement is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statement.||Statement: Insufficient sleep is the major cause of swelling under eyes.||Conclusions:||(I) A good night's sleep leads to increase in memory and concentration.||(II) People who get sufficient sleep never have swelling under the eyes.
+H: दिए गए कथन और निष्कर्षों को ध्यानपूर्वक पढ़िए। कथन में दी गई जानकारी को सत्य मानते हुए, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत हो, निर्णय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से कथन का तार्किक रूप से अनुसरण करता है/करते हैं।||कथन: अपर्याप्त नींद आँखों के नीचे सूजन का प्रमुख कारण है।||निष्कर्ष:||(I) रात की अच्छी नींद से स्मृति और एकाग्रता में वृद्धि होती है।||(II) पर्याप्त नींद लेने वाले लोगों की आँखों के नीचे कभी सूजन नहीं होती।
+O: {FN} ~ {F2} ~ {FB} ~ {F1}
+S Conclusion I ¦ निष्कर्ष I :: Memory is not mentioned in the statement ¦ कथन में स्मृति का उल्लेख नहीं है
+S Conclusion II ¦ निष्कर्ष II :: ‘Major cause’ means there are other causes too, so ‘never’ is wrong ¦ ‘प्रमुख कारण’ का अर्थ है कि अन्य कारण भी हैं, अतः ‘कभी नहीं’ गलत है
+R: Neither follows ¦ कोई अनुसरण नहीं करता
+T Major is not the same as only. ¦ ‘प्रमुख’ और ‘एकमात्र’ एक नहीं हैं।
+
+[35] q.mensuration;e;Rectangle from its perimeter
+E: If the length of a rectangle is twice its breadth and the perimeter of that rectangle is 42 cm, then find its length (in cm).
+H: यदि किसी आयत की लंबाई उसकी चौड़ाई की दुगुनी है और उस आयत का परिमाप 42 cm है, तो उसकी लंबाई (cm में) ज्ञात कीजिए।
+O: 14 ~ 8 ~ 7 ~ 11
+U: Breadth b, length 2b: 2(2b + b) = 42 ¦ चौड़ाई b, लंबाई 2b: 2(2b + b) = 42
+C: 6b = 42, b = 7
+R: 2 × 7 = 14
+T Length = one-third of the perimeter here. ¦ यहाँ लंबाई = परिमाप का एक-तिहाई।
+
+[36] q.data-interpretation;e;Line graph of sweatshirts;R
+E: [FIGURE-BASED] Study the given line graph and answer the following question.||The given line graph depicts the number of sweatshirts in stores A, B and C.||Out of the number of sweatshirts in stores A and B, 20% and 40%, respectively, were sold. What is the total number of sweatshirts sold by stores A and B?
+H: [FIGURE-BASED] दिए गए रेखा आलेख का अध्ययन कीजिए और निम्नलिखित प्रश्न का उत्तर दीजिए।||दिया गया रेखा आलेख स्टोर A, B और C में स्वेटशर्टों की संख्या दर्शाता है।||स्टोर A और B की स्वेटशर्टों में से क्रमशः 20% और 40% बिक गईं। स्टोर A और B द्वारा बेची गई स्वेटशर्टों की कुल संख्या क्या है?
+O: 130 ~ 120 ~ 90 ~ 110
+S Store A ¦ स्टोर A :: 20% of 50 = 10 ¦ 50 का 20% = 10
+S Store B ¦ स्टोर B :: 40% of 250 = 100 ¦ 250 का 40% = 100
+R: 10 + 100 = 110
+T Store C is not needed. ¦ स्टोर C की आवश्यकता नहीं है।
+
+[37] q.ages;e;Ages from ratio and difference
+E: The ratio of Teja's and his mother's present ages is 7 : 11. The difference between their ages is 20 years. The age of Teja after 3 years will be:
+H: तेजा और उसकी माँ की वर्तमान आयु का अनुपात 7 : 11 है। उनकी आयु का अंतर 20 वर्ष है। 3 वर्ष बाद तेजा की आयु होगी:
+O: 35 years ~ 29 years ~ 38 years ~ 32 years
+S One part ¦ एक भाग :: 11 − 7 = 4 parts = 20, one part = 5 ¦ 11 − 7 = 4 भाग = 20, एक भाग = 5
+S Teja now ¦ तेजा अभी :: 7 × 5 = 35
+R: 35 + 3 = 38
+T 35 is the present age; do not stop there. ¦ 35 वर्तमान आयु है; वहीं न रुकें।
+
+[38] q.decimal-fraction;e;Fraction of a day
+E: Mr. Rao walks 45 minutes in a day. What fraction of a day does he walk per day?
+H: श्री राव एक दिन में 45 मिनट टहलते हैं। वे प्रतिदिन दिन का कितना भाग टहलते हैं?
+O: \(\frac{3}{4}\) ~ \(\frac{1}{80}\) ~ \(\frac{1}{24}\) ~ \(\frac{1}{32}\)
+S Same unit ¦ समान इकाई :: 1 day = 24 × 60 = 1440 minutes ¦ 1 दिन = 24 × 60 = 1440 मिनट
+C: \(\frac{45}{1440}\)
+R: \(\frac{1}{32}\)
+T 45 minutes is 3/4 hour: 3/4 ÷ 24 = 1/32. ¦ 45 मिनट 3/4 घंटा है: 3/4 ÷ 24 = 1/32।
+
+[39] g.economics;e;Average cost
+E: The sum of average variable cost and average fixed cost is known as ________.
+H: औसत परिवर्ती लागत और औसत स्थिर लागत के योग को ________ कहा जाता है।
+O: actual cost | वास्तविक लागत ~ average cost | औसत लागत ~ total cost | कुल लागत ~ marginal cost | सीमांत लागत
+- Average cost (AC) = average fixed cost (AFC) + average variable cost (AVC). ¦ औसत लागत (AC) = औसत स्थिर लागत (AFC) + औसत परिवर्ती लागत (AVC)।
+- It is total cost divided by output. ¦ यह कुल लागत को उत्पादन से भाग देने पर मिलती है।
+- Total cost is the sum of total fixed and total variable costs. ¦ कुल लागत, कुल स्थिर और कुल परिवर्ती लागत का योग है।
+F Marginal cost is the extra cost of one more unit. ¦ सीमांत लागत एक और इकाई की अतिरिक्त लागत है।
+F The marginal cost curve cuts the average cost curve at its lowest point. ¦ सीमांत लागत वक्र औसत लागत वक्र को उसके न्यूनतम बिंदु पर काटता है।
+T Average + average = average. ¦ औसत + औसत = औसत।
+
+[40] r.series;m;Symbol between a vowel and a consonant
+E: Refer to the following letter and symbol series and answer the question.||(Left) Z # U * Y $ K W P Q @ G & A % J B L % & H E # V (Right)||How many such symbols are there in the series which are immediately preceded by a vowel and also immediately followed by a consonant?
+H: निम्नलिखित अक्षर और प्रतीक शृंखला को देखिए और प्रश्न का उत्तर दीजिए।||(बाएँ) Z # U * Y $ K W P Q @ G & A % J B L % & H E # V (दाएँ)||शृंखला में ऐसे कितने प्रतीक हैं जिनके ठीक पहले एक स्वर और ठीक बाद एक व्यंजन है?
+O: Two ~ Five ~ Three ~ Four
+S Vowels ¦ स्वर :: U, A, E
+S Symbol and consonant after them ¦ उनके बाद प्रतीक और व्यंजन :: U * Y, A % J, E # V
+R: Three ¦ तीन
+T Only three vowels, so check just three places. ¦ केवल तीन स्वर, अतः तीन स्थान ही देखें।
+
+[41] q.geometry;e;Properties of quadrilaterals
+E: Which of the following statements is/are always true?||a) In a parallelogram, diagonals bisect each other.||b) In a rectangle, the opposite angles are equal and each measures 90°.||c) Diagonals of a kite intersect at right angles.
+H: निम्नलिखित में से कौन-सा/से कथन सदैव सत्य है/हैं?||a) समांतर चतुर्भुज में विकर्ण एक-दूसरे को समद्विभाजित करते हैं।||b) आयत में सम्मुख कोण बराबर होते हैं और प्रत्येक की माप 90° होती है।||c) पतंग के विकर्ण समकोण पर प्रतिच्छेद करते हैं।
+O: Only (b) and (c) | केवल (b) और (c) ~ All three of (a), (b) and (c) | (a), (b) और (c) तीनों ~ Only (a) | केवल (a) ~ Only (a) and (b) | केवल (a) और (b)
+S Statements (a) and (b) ¦ कथन (a) और (b) :: Basic properties of a parallelogram and a rectangle: true ¦ समांतर चतुर्भुज और आयत के मूल गुण: सत्य
+S Statement (c) ¦ कथन (c) :: Two pairs of equal adjacent sides make the diagonals perpendicular: true ¦ समान आसन्न भुजाओं के दो युग्म विकर्णों को लंबवत बनाते हैं: सत्य
+R: All three ¦ तीनों
+T Diagonals at 90°: square, rhombus, kite. ¦ 90° पर विकर्ण: वर्ग, समचतुर्भुज, पतंग।
+
+[42] g.chemistry;e;Precipitate of barium sulphate
+E: Which substance is formed as a precipitate when potassium sulphate reacts with barium chloride?
+H: पोटैशियम सल्फेट और बेरियम क्लोराइड की अभिक्रिया में कौन-सा पदार्थ अवक्षेप के रूप में बनता है?
+O: Barium chloride | बेरियम क्लोराइड ~ Potassium chloride | पोटैशियम क्लोराइड ~ Potassium sulphate | पोटैशियम सल्फेट ~ Barium sulphate | बेरियम सल्फेट
+- K₂SO₄ + BaCl₂ → BaSO₄ + 2KCl. ¦ K₂SO₄ + BaCl₂ → BaSO₄ + 2KCl।
+- Barium sulphate does not dissolve in water, so it settles as a white solid. ¦ बेरियम सल्फेट जल में नहीं घुलता, अतः श्वेत ठोस के रूप में बैठ जाता है।
+- Potassium chloride stays in the solution. ¦ पोटैशियम क्लोराइड विलयन में रहता है।
+F It is a double displacement (precipitation) reaction. ¦ यह द्विविस्थापन (अवक्षेपण) अभिक्रिया है।
+F Barium sulphate is given as a ‘barium meal’ before an X-ray of the stomach. ¦ पेट के एक्स-रे से पहले बेरियम सल्फेट ‘बेरियम मील’ के रूप में दिया जाता है।
+T Barium + sulphate = white precipitate, always. ¦ बेरियम + सल्फेट = सदैव श्वेत अवक्षेप।
+
+[43] q.trigonometry;m;Two terms that cancel
+E: The value of \(2 - \frac{\cos^2\theta}{1+\sin\theta} + \frac{1+\sin\theta}{\cos\theta} - \frac{\cos\theta}{1-\sin\theta}\) is:
+H: \(2 - \frac{\cos^2\theta}{1+\sin\theta} + \frac{1+\sin\theta}{\cos\theta} - \frac{\cos\theta}{1-\sin\theta}\) का मान है:
+O: 1 + cos θ ~ 1 − sin θ ~ 1 − cos θ ~ 1 + sin θ
+S First fraction ¦ पहली भिन्न :: \(\frac{1-\sin^2\theta}{1+\sin\theta} = 1 - \sin\theta\)
+S Other two ¦ शेष दो :: \(\frac{1+\sin\theta}{\cos\theta} = \frac{\cos\theta}{1-\sin\theta}\), so they cancel ¦ \(\frac{1+\sin\theta}{\cos\theta} = \frac{\cos\theta}{1-\sin\theta}\), अतः ये कट जाते हैं
+R: 2 − (1 − sin θ) = 1 + sin θ
+T Put θ = 0: 2 − 1 + 1 − 1 = 1; then θ = 30° leaves 1.5. ¦ θ = 0 रखें: 2 − 1 + 1 − 1 = 1; फिर θ = 30° पर 1.5 मिलता है।
+
+[44] q.quadratic-equation;e;Condition for equal roots
+E: If the quadratic equation ax² − 4x + 1 = 0 has equal roots, then the value of a is:
+H: यदि द्विघात समीकरण ax² − 4x + 1 = 0 के मूल समान हैं, तो a का मान है:
+O: 2 ~ 1 ~ 3 ~ 4
+L: Equal roots: b² = 4ac ¦ समान मूल: b² = 4ac
+V: 16 = 4 × a × 1
+R: a = 4
+T 4x² − 4x + 1 = (2x − 1)².
+
+[45] g.static-schemes;m;Elder Line 14567
+E: In September 2021, India's first pan-India toll-free helpline – 14567, which aims to provide information, guidance, emotional support, and in cases of abuse, immediate assistance too to senior citizens, was officially launched by the Ministry of Social Justice and Empowerment. What is this line called?
+H: सितंबर 2021 में, सामाजिक न्याय और अधिकारिता मंत्रालय द्वारा भारत की पहली अखिल भारतीय टोल-फ्री हेल्पलाइन – 14567 आधिकारिक रूप से शुरू की गई, जिसका उद्देश्य वरिष्ठ नागरिकों को जानकारी, मार्गदर्शन, भावनात्मक समर्थन और दुर्व्यवहार की स्थिति में तत्काल सहायता देना है। इस लाइन को क्या कहा जाता है?
+O: Elder Line | एल्डर लाइन ~ Senior Line | सीनियर लाइन ~ Sahyog Line | सहयोग लाइन ~ Sampark Line | संपर्क लाइन
+- The helpline 14567 is called the Elder Line. ¦ हेल्पलाइन 14567 को एल्डर लाइन कहते हैं।
+- It is for senior citizens of the whole country. ¦ यह पूरे देश के वरिष्ठ नागरिकों के लिए है।
+- It tells them about pension, law and care homes and rescues homeless elders. ¦ यह पेंशन, कानून और देखभाल गृहों की जानकारी देती है और बेघर बुजुर्गों को बचाती है।
+F The model was first run in Telangana (Hyderabad) in 2017 with the Tata Trusts. ¦ यह मॉडल पहले 2017 में टाटा ट्रस्ट के साथ तेलंगाना (हैदराबाद) में चला।
+F International Day of Older Persons is 1 October. ¦ अंतर्राष्ट्रीय वृद्धजन दिवस 1 अक्टूबर को होता है।
+T 1-4-5-6-7: a number easy for elders. ¦ 1-4-5-6-7: बुजुर्गों के लिए आसान नंबर।
+
+[46] q.quadratic-equation;e;Product of roots
+E: If 5 is one root of x² − (a − 1)x + 10 = 0, then the other root is:
+H: यदि x² − (a − 1)x + 10 = 0 का एक मूल 5 है, तो दूसरा मूल है:
+O: 2 ~ 1 ~ 6 ~ 4
+L: Product of roots = 10 ¦ मूलों का गुणनफल = 10
+C: 5 × other root = 10 ¦ 5 × दूसरा मूल = 10
+R: 2
+T There is no need to find a. ¦ a निकालने की आवश्यकता नहीं।
+
+[47] g.biology;e;Adrenalin
+E: Which hormone helps the body to adjust to stress when one is very angry, embarrassed or worried?
+H: अत्यधिक क्रोधित, लज्जित या चिंतित होने पर कौन-सा हार्मोन शरीर को तनाव के अनुकूल होने में सहायता करता है?
+O: Adrenalin | एड्रिनेलिन ~ Estrogen | एस्ट्रोजन ~ Thyroxine | थायरॉक्सिन ~ Testosterone | टेस्टोस्टेरोन
+- Adrenalin comes from the adrenal glands on the kidneys. ¦ एड्रिनेलिन वृक्कों के ऊपर स्थित अधिवृक्क ग्रंथियों से निकलता है।
+- It makes the heart beat faster and sends more blood to the muscles. ¦ यह हृदय की धड़कन तेज करता है और मांसपेशियों में अधिक रक्त भेजता है।
+- So the body gets ready for ‘fight or flight’. ¦ इस प्रकार शरीर ‘लड़ो या भागो’ के लिए तैयार होता है।
+F It is called the emergency hormone. ¦ इसे आपातकालीन हार्मोन कहते हैं।
+F Thyroxine controls metabolism and needs iodine. ¦ थायरॉक्सिन उपापचय नियंत्रित करता है और इसके लिए आयोडीन चाहिए।
+T Anger → adrenalin. ¦ आवेश → एड्रिनेलिन।
+
+[48] g.history-modern;e;Central Hindu College
+E: Annie Besant founded the Central Hindu College at Banaras, which she later handed over to _______.
+H: एनी बेसेंट ने बनारस में सेंट्रल हिंदू कॉलेज की स्थापना की, जिसे बाद में उन्होंने _______ को सौंप दिया।
+O: Madame H. P. Blavatsky | मैडम एच. पी. ब्लावात्स्की ~ Swami Vivekananda | स्वामी विवेकानंद ~ Madan Mohan Malaviya | मदन मोहन मालवीय ~ Col. H. S. Olcott | कर्नल एच. एस. ऑल्कॉट
+- Annie Besant started the college in 1898. ¦ एनी बेसेंट ने यह कॉलेज 1898 में शुरू किया।
+- Madan Mohan Malaviya made it the centre of the Banaras Hindu University. ¦ मदन मोहन मालवीय ने इसे काशी हिंदू विश्वविद्यालय का केंद्र बनाया।
+- BHU was founded in 1916. ¦ BHU की स्थापना 1916 में हुई।
+F Annie Besant was the first woman President of the Congress (1917, Calcutta). ¦ एनी बेसेंट कांग्रेस की पहली महिला अध्यक्ष थीं (1917, कलकत्ता)।
+F Blavatsky and Olcott founded the Theosophical Society in 1875. ¦ ब्लावात्स्की और ऑल्कॉट ने 1875 में थियोसोफिकल सोसाइटी स्थापित की।
+T Banaras + college = Malaviya. ¦ बनारस + कॉलेज = मालवीय।
+
+[49] g.physics;m;Power from charge and voltage
+E: The power of an electric equipment through which a charge of 15 coulomb is flowing per 5 seconds when it is connected to a 20 V source is _______.
+H: 20 V के स्रोत से जुड़े उस विद्युत उपकरण की शक्ति _______ है, जिससे प्रति 5 सेकंड में 15 कूलॉम आवेश प्रवाहित होता है।
+O: 1500 calorie | 1500 कैलोरी ~ 60 calorie | 60 कैलोरी ~ 60 watt | 60 वाट ~ 1500 watt | 1500 वाट
+- Current I = Q/t = 15/5 = 3 A. ¦ धारा I = Q/t = 15/5 = 3 A।
+- Power P = VI = 20 × 3 = 60 W. ¦ शक्ति P = VI = 20 × 3 = 60 W।
+- Calorie is a unit of energy, not of power. ¦ कैलोरी ऊर्जा का मात्रक है, शक्ति का नहीं।
+F 1 watt = 1 joule per second. ¦ 1 वाट = 1 जूल प्रति सेकंड।
+F 1 kWh = 3.6 × 10⁶ J is one unit of electricity. ¦ 1 kWh = 3.6 × 10⁶ J बिजली की एक यूनिट है।
+T Power is in watt, so two choices go at once. ¦ शक्ति वाट में होती है, अतः दो विकल्प तुरंत हट जाते हैं।
+
+[50] q.mixture-alligation;m;Equal parts of two mixtures
+E: Two mixtures A and B have the following compositions.||Mixture A has copper and tin in the ratio 1 : 2||Mixture B has copper and tin in the ratio 1 : 3||If equal quantities of mixtures A and B are used for producing mixture C, then find the ratio of copper and tin in mixture C.
+H: दो मिश्रणों A और B का संघटन निम्नलिखित है।||मिश्रण A में तांबा और टिन का अनुपात 1 : 2 है||मिश्रण B में तांबा और टिन का अनुपात 1 : 3 है||यदि मिश्रण C बनाने के लिए मिश्रण A और B की समान मात्राएँ ली जाएँ, तो मिश्रण C में तांबा और टिन का अनुपात ज्ञात कीजिए।
+O: 7 : 17 ~ 7 : 12 ~ 2 : 5 ~ 1 : 5
+S Take 12 kg of each ¦ प्रत्येक का 12 kg लें :: Copper 4 + 3 = 7, tin 8 + 9 = 17 ¦ तांबा 4 + 3 = 7, टिन 8 + 9 = 17
+K: 7 + 17 = 24 = 12 + 12
+R: 7 : 17
+T 12 is the LCM of the totals 3 and 4. ¦ 12, योग 3 और 4 का ल.स. है।
+
+[51] g.geography-india;m;Largest biosphere reserve
+E: Which of the following is the biggest Biosphere Reserve of India in terms of geographical area?
+H: भौगोलिक क्षेत्रफल की दृष्टि से निम्नलिखित में से कौन-सा भारत का सबसे बड़ा जैवमंडल निचय (बायोस्फीयर रिजर्व) है?
+O: Gulf of Mannar | मन्नार की खाड़ी ~ Nanda Devi | नंदा देवी ~ Kachchh | कच्छ ~ Sunderbans | सुंदरबन
+- The Great Rann of Kachchh reserve covers about 12,454 sq km. ¦ कच्छ का महान रण निचय लगभग 12,454 वर्ग km में है।
+- It is in Gujarat and was declared in 2008. ¦ यह गुजरात में है और 2008 में घोषित हुआ।
+- The Gulf of Mannar is next with 10,500 sq km. ¦ मन्नार की खाड़ी 10,500 वर्ग km के साथ अगले स्थान पर है।
+F India has 18 biosphere reserves; the Nilgiri was the first (1986). ¦ भारत में 18 जैवमंडल निचय हैं; नीलगिरि पहला था (1986)।
+F The smallest is Dibru-Saikhowa in Assam (765 sq km). ¦ सबसे छोटा असम का डिब्रू-सैखोवा है (765 वर्ग km)।
+T Kachchh is also the largest district of India. ¦ कच्छ भारत का सबसे बड़ा जिला भी है।
+
+[52] r.analogy-number;m;Products of consecutive numbers
+E: Select the option that is related to the third term in the same way as the second term is related to the first term and the sixth term is related to the fifth term.||20 : 30 :: 42 : ? :: 72 : 90
+H: उस विकल्प का चयन कीजिए जो तीसरे पद से उसी प्रकार संबंधित है जिस प्रकार दूसरा पद पहले पद से और छठा पद पाँचवें पद से संबंधित है।||20 : 30 :: 42 : ? :: 72 : 90
+O: 55 ~ 51 ~ 52 ~ 56
+P: 20 = 4 × 5, 30 = 5 × 6; 72 = 8 × 9, 90 = 9 × 10
+A: 42 = 6 × 7, 7 × 8
+R: 56
+T n(n + 1) → (n + 1)(n + 2).
+
+[53] q.simplification;e;BODMAS with brackets
+E: The value of 3 − 25 ÷ [12 ÷ 4 × 2 − (3 × 7 ÷ 21)] is:
+H: 3 − 25 ÷ [12 ÷ 4 × 2 − (3 × 7 ÷ 21)] का मान है:
+O: −2 ~ −1 ~ 1 ~ 2
+S Inside the bracket ¦ कोष्ठक के भीतर :: 12 ÷ 4 × 2 − 1 = 6 − 1 = 5
+C: 3 − 25 ÷ 5 = 3 − 5
+R: −2
+T 12 ÷ 4 × 2: go from left to right, 3 × 2 = 6. ¦ 12 ÷ 4 × 2: बाएँ से दाएँ चलें, 3 × 2 = 6।
+
+[54] r.seating-arrangement;m;Total persons in a row
+E: A certain number of people are sitting in a row and facing north. S is sitting at the left end. U is sitting 4th to the right of S. V is sitting 5th from the right end. V is seated at the immediate right of U. What is the total number of persons seated?
+H: कुछ लोग एक पंक्ति में उत्तर की ओर मुख करके बैठे हैं। S बाएँ छोर पर बैठा है। U, S के दाईं ओर चौथे स्थान पर बैठा है। V दाएँ छोर से 5वें स्थान पर बैठा है। V, U के ठीक दाईं ओर बैठा है। बैठे हुए व्यक्तियों की कुल संख्या क्या है?
+O: 4 ~ 10 ~ 11 ~ 8
+S From the left ¦ बाएँ से :: 1 = S, 5 = U, 6 = V
+S From the right ¦ दाएँ से :: V = 5
+C: 6 + 5 − 1
+R: 10
+T Left place + right place − 1. ¦ बाएँ से स्थान + दाएँ से स्थान − 1।
+
+[55] g.physics;e;Ohm's law
+E: The mathematical form of Ohm's law is represented as _________. (Here V = potential difference, I = current flowing through a conductor and R = resistance.)
+H: ओम के नियम का गणितीय रूप _________ है। (यहाँ V = विभवांतर, I = चालक से प्रवाहित धारा और R = प्रतिरोध।)
+O: I = R²/V ~ I = R/V ~ I = V/R ~ V = I/R
+- Ohm's law: at constant temperature V is proportional to I. ¦ ओम का नियम: स्थिर ताप पर V, I के समानुपाती है।
+- So V = IR, which gives I = V/R. ¦ अतः V = IR, जिससे I = V/R मिलता है।
+- More resistance means less current for the same voltage. ¦ समान विभवांतर पर अधिक प्रतिरोध का अर्थ कम धारा है।
+F The V–I graph of such a conductor is a straight line through the origin. ¦ ऐसे चालक का V–I आलेख मूल बिंदु से जाने वाली सीधी रेखा है।
+F 1 ohm = 1 volt per ampere. ¦ 1 ओम = 1 वोल्ट प्रति एम्पियर।
+T V on top, I and R below. ¦ V ऊपर, I और R नीचे।
+
+[56] q.decimal-fraction;e;Recurring decimal
+E: Express \(0.\overline{25}\) in the form \(\frac{p}{q}\), where p and q are integers and q ≠ 0.
+H: \(0.\overline{25}\) को \(\frac{p}{q}\) के रूप में व्यक्त कीजिए, जहाँ p और q पूर्णांक हैं और q ≠ 0 है।
+O: \(\frac{25}{10000}\) ~ \(\frac{25}{90}\) ~ \(\frac{25}{100}\) ~ \(\frac{25}{99}\)
+U: x = 0.2525..., 100x = 25.2525...
+C: 99x = 25
+R: \(\frac{25}{99}\)
+T Two repeating digits: two 9s below. ¦ दो आवर्ती अंक: नीचे दो 9।
+
+[57] r.mathematical-operations;e;Coded signs
+E: If ‘+’ means ‘÷’, ‘−’ means ‘+’, ‘×’ means ‘−’, and ‘÷’ means ‘×’, what will come in place of the question mark (?) in the following equation?||15 × 6 ÷ 12 + 4 − 5 = ?
+H: यदि ‘+’ का अर्थ ‘÷’, ‘−’ का अर्थ ‘+’, ‘×’ का अर्थ ‘−’ और ‘÷’ का अर्थ ‘×’ है, तो निम्नलिखित समीकरण में प्रश्नवाचक चिह्न (?) के स्थान पर क्या आएगा?||15 × 6 ÷ 12 + 4 − 5 = ?
+O: 8 ~ 12 ~ 2 ~ 5
+S Change the signs ¦ चिह्न बदलें :: 15 − 6 × 12 ÷ 4 + 5
+C: 15 − 18 + 5
+R: 2
+T 12 ÷ 4 = 3 first, then 6 × 3 = 18. ¦ पहले 12 ÷ 4 = 3, फिर 6 × 3 = 18।
+
+[58] g.physics;m;Sign convention for mirrors
+E: Which of the following statements with regard to the principal axis of a spherical mirror is/are correct?||(a) The pole on the principal axis is similar to the origin of a Cartesian coordinate axes plane.||(b) Distances measured from the pole, along the principal axis opposite to the direction of incident light, are negative.||(c) Heights of objects or images above the principal axis and perpendicular to it are considered negative.
+H: गोलीय दर्पण के मुख्य अक्ष के संबंध में निम्नलिखित में से कौन-सा/से कथन सही है/हैं?||(a) मुख्य अक्ष पर ध्रुव, कार्तीय निर्देशांक तल के मूल बिंदु के समान है।||(b) ध्रुव से मुख्य अक्ष के अनुदिश, आपतित प्रकाश की विपरीत दिशा में मापी गई दूरियाँ ऋणात्मक होती हैं।||(c) मुख्य अक्ष के ऊपर और उसके लंबवत वस्तुओं या प्रतिबिंबों की ऊँचाई ऋणात्मक मानी जाती है।
+O: Only (a) and (b) | केवल (a) और (b) ~ Only (b) and (c) | केवल (b) और (c) ~ (a), (b) and (c) | (a), (b) और (c) ~ Only (a) and (c) | केवल (a) और (c)
+- The pole is taken as the origin, so (a) is right. ¦ ध्रुव को मूल बिंदु माना जाता है, अतः (a) सही है।
+- Distances against the incident light are negative, so (b) is right. ¦ आपतित प्रकाश के विपरीत दूरियाँ ऋणात्मक होती हैं, अतः (b) सही है।
+- Heights above the axis are positive, so (c) is wrong. ¦ अक्ष के ऊपर की ऊँचाई धनात्मक होती है, अतः (c) गलत है।
+F The focal length of a concave mirror is negative and of a convex mirror positive. ¦ अवतल दर्पण की फोकस दूरी ऋणात्मक और उत्तल दर्पण की धनात्मक होती है।
+F The object is always placed to the left of the mirror. ¦ वस्तु को सदैव दर्पण के बाईं ओर रखा जाता है।
+T Same as a graph: up +, down −, right +, left −. ¦ ग्राफ जैसा: ऊपर +, नीचे −, दाएँ +, बाएँ −।
+
+[59] r.seating-arrangement;m;Six around a table
+E: Six friends are sitting around a round table facing the centre with equal distances between two neighbours. Wasim is second to the right of Muskan. Ekta is sitting to the immediate left of Rohit. Anushri is sitting third to the left of Wasim. Suresh is second to the left of Ekta. Who is to the immediate right of Wasim?
+H: छह मित्र एक गोल मेज के चारों ओर केंद्र की ओर मुख करके बैठे हैं और पड़ोसियों के बीच की दूरी समान है। वसीम, मुस्कान के दाईं ओर दूसरे स्थान पर है। एकता, रोहित के ठीक बाईं ओर बैठी है। अनुश्री, वसीम के बाईं ओर तीसरे स्थान पर बैठी है। सुरेश, एकता के बाईं ओर दूसरे स्थान पर है। वसीम के ठीक दाईं ओर कौन है?
+O: Rohit | रोहित ~ Ekta | एकता ~ Muskan | मुस्कान ~ Suresh | सुरेश
+S Seats clockwise 1 to 6 ¦ घड़ी की दिशा में स्थान 1 से 6 :: Muskan 1, Wasim 5, Anushri 2 ¦ मुस्कान 1, वसीम 5, अनुश्री 2
+S Left are 3, 4, 6 ¦ शेष 3, 4, 6 :: Rohit 3, Ekta 4, Suresh 6 ¦ रोहित 3, एकता 4, सुरेश 6
+R: Seat 4, right of Wasim, is Ekta ¦ वसीम के दाईं ओर स्थान 4 पर एकता है
+T Facing the centre, right means anticlockwise. ¦ केंद्र की ओर मुख हो तो दायाँ = घड़ी की विपरीत दिशा।
+
+[60] g.chemistry;e;Newlands and atomic mass
+E: Newlands arranged the elements into the periodic table on the basis of ________.
+H: न्यूलैंड्स ने तत्वों को आवर्त सारणी में ________ के आधार पर व्यवस्थित किया।
+O: non-metallic character | अधात्विक गुण ~ decreasing atomic mass | घटते परमाणु द्रव्यमान ~ metallic character | धात्विक गुण ~ increasing atomic mass | बढ़ते परमाणु द्रव्यमान
+- In 1866 John Newlands arranged the known elements in increasing order of atomic mass. ¦ 1866 में जॉन न्यूलैंड्स ने ज्ञात तत्वों को बढ़ते परमाणु द्रव्यमान के क्रम में रखा।
+- He started with hydrogen and ended with thorium, the 56th. ¦ उन्होंने हाइड्रोजन से शुरू किया और 56वें थोरियम पर समाप्त किया।
+- Every eighth element had properties like the first. ¦ हर आठवें तत्व के गुण पहले जैसे थे।
+F This is the law of octaves. ¦ यह अष्टक नियम है।
+F The modern table is based on atomic number (Moseley, 1913). ¦ आधुनिक सारणी परमाणु क्रमांक पर आधारित है (मोज़ले, 1913)।
+T Before Moseley: atomic mass. After: atomic number. ¦ मोज़ले से पहले: परमाणु द्रव्यमान। बाद में: परमाणु क्रमांक।
+
+[61] g.polity;e;Advisory jurisdiction
+E: Which Article of the Constitution of India gives Advisory Jurisdiction to the Supreme Court of India?
+H: भारत के संविधान का कौन-सा अनुच्छेद भारत के सर्वोच्च न्यायालय को सलाहकारी क्षेत्राधिकार देता है?
+O: Article 143 | अनुच्छेद 143 ~ Article 142 | अनुच्छेद 142 ~ Article 133 | अनुच्छेद 133 ~ Article 132 | अनुच्छेद 132
+- Under Article 143 the President can ask the Supreme Court for its opinion. ¦ अनुच्छेद 143 के तहत राष्ट्रपति सर्वोच्च न्यायालय से राय माँग सकते हैं।
+- It may be on a question of law or fact of public importance. ¦ यह सार्वजनिक महत्व के कानून या तथ्य के प्रश्न पर हो सकती है।
+- The opinion is not binding on the President. ¦ यह राय राष्ट्रपति पर बाध्यकारी नहीं है।
+F Article 142 lets the Court do ‘complete justice’. ¦ अनुच्छेद 142 न्यायालय को ‘पूर्ण न्याय’ करने देता है।
+F Articles 132 and 133 deal with appeals from High Courts. ¦ अनुच्छेद 132 और 133 उच्च न्यायालयों से अपील के बारे में हैं।
+T 142 justice, 143 advice. ¦ 142 न्याय, 143 सलाह।
+
+[62] q.profit-loss;e;Cost price from loss
+E: Mr. Rao sold a car at ₹1,64,000, thereby incurring a 20% loss. The cost price of the car was:
+H: श्री राव ने एक कार ₹1,64,000 में बेची, जिससे उन्हें 20% की हानि हुई। कार का क्रय मूल्य था:
+O: ₹2,05,000 ~ ₹2,00,500 ~ ₹2,50,000 ~ ₹2,00,050
+S 80% of the cost ¦ क्रय मूल्य का 80% :: 164000
+C: 164000 × 100/80
+R: 205000
+T Add one-fourth: 164000 + 41000. ¦ एक-चौथाई जोड़ें: 164000 + 41000।
+
+[63] q.mensuration;m;Volume of a cylinder
+E: If the area of the base of a cylinder is 3850 cm² and its height is twice the radius of its base, then find the volume of the cylinder. [Use π = 22/7]
+H: यदि किसी बेलन के आधार का क्षेत्रफल 3850 cm² है और उसकी ऊँचाई उसके आधार की त्रिज्या की दुगुनी है, तो बेलन का आयतन ज्ञात कीजिए। [π = 22/7 का उपयोग कीजिए]
+O: 269500 cm³ ~ 235320 cm³ ~ 245340 cm³ ~ 201250 cm³
+S Radius ¦ त्रिज्या :: r² = 3850 × 7/22 = 1225, r = 35 cm
+S Height ¦ ऊँचाई :: 2 × 35 = 70 cm
+R: 3850 × 70 = 269500 cm³
+T Volume = base area × height, so it must be a multiple of 3850. ¦ आयतन = आधार × ऊँचाई, अतः यह 3850 का गुणज होगा।
+
+[64] r.puzzle;m;Seven boxes in a stack
+E: Seven boxes A, B, C, D, E, F and G are kept one over the other but not necessarily in the same order. Only two boxes are kept above C. Only E is kept between D and F. G is kept immediately below F. B is kept immediately below A. Only C is kept between B and D. How many boxes are kept between B and F?
+H: सात डिब्बे A, B, C, D, E, F और G एक के ऊपर एक रखे गए हैं, आवश्यक नहीं कि इसी क्रम में हों। C के ऊपर केवल दो डिब्बे रखे हैं। D और F के बीच केवल E रखा है। G, F के ठीक नीचे रखा है। B, A के ठीक नीचे रखा है। B और D के बीच केवल C रखा है। B और F के बीच कितने डिब्बे रखे हैं?
+O: Three ~ Four ~ One ~ Two
+S C, B and A ¦ C, B और A :: C is 3rd, B 2nd and A on the top ¦ C तीसरा, B दूसरा और A सबसे ऊपर
+S Below C ¦ C के नीचे :: D, E, F, G
+S Order from the top ¦ ऊपर से क्रम :: A, B, C, D, E, F, G
+R: C, D, E: three ¦ C, D, E: तीन
+T The order comes out as the alphabet itself. ¦ क्रम वर्णमाला जैसा ही निकलता है।
+
+[65] r.puzzle;m;Six floors
+E: A, B, C, D, E and F live on six different floors of the same building. The lowermost floor in the building is numbered 1, the floor above it, number 2 and so on till the topmost floor, which is numbered 6. Only one person lives above C. Only three people live between C and B. A does not live on the topmost floor. Only one person lives between A and F. F lives below A. D lives on an even numbered floor. Who lives immediately below E?
+H: A, B, C, D, E और F एक ही इमारत की छह अलग-अलग मंजिलों पर रहते हैं। इमारत की सबसे निचली मंजिल की संख्या 1 है, उसके ऊपर की 2 और इसी प्रकार सबसे ऊपरी मंजिल की संख्या 6 है। C के ऊपर केवल एक व्यक्ति रहता है। C और B के बीच केवल तीन लोग रहते हैं। A सबसे ऊपरी मंजिल पर नहीं रहता। A और F के बीच केवल एक व्यक्ति रहता है। F, A के नीचे रहता है। D सम संख्या वाली मंजिल पर रहता है। E के ठीक नीचे कौन रहता है?
+O: F ~ B ~ D ~ A
+S C and B ¦ C और B :: C on 5, B on 1 ¦ C मंजिल 5, B मंजिल 1
+S A and F ¦ A और F :: A on 4, F on 2 (with A on 3, F would clash with B) ¦ A मंजिल 4, F मंजिल 2 (A मंजिल 3 पर हो तो F, B से टकराता है)
+S D and E ¦ D और E :: D on 6, E on 3 ¦ D मंजिल 6, E मंजिल 3
+R: Floor 2, that is F ¦ मंजिल 2, यानी F
+T From the top: D, C, A, E, F, B. ¦ ऊपर से: D, C, A, E, F, B।
+
+[66] q.geometry;e;Interior angle of an octagon
+E: The measure of each interior angle of a regular octagon is:
+H: एक सम अष्टभुज के प्रत्येक अंतःकोण की माप है:
+O: 165° ~ 180° ~ 135° ~ 140°
+S Exterior angle ¦ बहिष्कोण :: 360° ÷ 8 = 45°
+C: 180° − 45°
+R: 135°
+T Exterior angle first, then take it from 180°. ¦ पहले बहिष्कोण, फिर उसे 180° में से घटाएँ।
+
+[67] q.average;e;Arithmetic mean
+E: Find the arithmetic mean of the following data.||12, 13, 18, 12, 15, 15, 16, 13, 19, 17
+H: निम्नलिखित आँकड़ों का समांतर माध्य ज्ञात कीजिए।||12, 13, 18, 12, 15, 15, 16, 13, 19, 17
+O: 15.5 ~ 14 ~ 13.5 ~ 15
+S Sum ¦ योग :: 12 + 13 + 18 + 12 + 15 + 15 + 16 + 13 + 19 + 17 = 150
+C: 150 ÷ 10
+R: 15
+T Gaps from 15: −3, −2, +3, −3, 0, 0, +1, −2, +4, +2 = 0. ¦ 15 से अंतर: −3, −2, +3, −3, 0, 0, +1, −2, +4, +2 = 0।
+
+[68] g.physics;m;Mirror formula
+E: A concave mirror of focal length f produces a real image at a distance v from the pole, when an object is kept at the distance u from the pole. Here, the focal length of the given mirror is:
+H: फोकस दूरी f वाला एक अवतल दर्पण ध्रुव से v दूरी पर वास्तविक प्रतिबिंब बनाता है, जब वस्तु ध्रुव से u दूरी पर रखी जाती है। यहाँ दिए गए दर्पण की फोकस दूरी है:
+O: (u + v)/(uv) ~ (1/u) − (1/v) ~ (uv)/(u + v) ~ (1/v) − (1/u)
+- Mirror formula: 1/f = 1/v + 1/u. ¦ दर्पण सूत्र: 1/f = 1/v + 1/u।
+- 1/f = (u + v)/(uv). ¦ 1/f = (u + v)/(uv)।
+- So f = uv/(u + v). ¦ अतः f = uv/(u + v)।
+F For a lens the formula is 1/f = 1/v − 1/u. ¦ लेंस के लिए सूत्र 1/f = 1/v − 1/u है।
+F Focal length is half of the radius of curvature: f = R/2. ¦ फोकस दूरी वक्रता त्रिज्या की आधी होती है: f = R/2।
+T f must be a length: only product ÷ sum has that unit. ¦ f एक लंबाई है: केवल गुणनफल ÷ योग की इकाई वही है।
+
+[69] r.series;e;Differences rising by 8
+E: {SER}||30, 54, 86, 126, 174, ?
+H: {SER}||30, 54, 86, 126, 174, ?
+O: 230 ~ 210 ~ 208 ~ 220
+D: 24, 32, 40, 48
+S Next difference ¦ अगला अंतर :: 48 + 8 = 56
+R: 174 + 56 = 230
+T Differences are the table of 8: 24, 32, 40, 48, 56. ¦ अंतर 8 का पहाड़ा है: 24, 32, 40, 48, 56।
+
+[70] q.profit-loss;m;Loss with extra expense
+E: Pallavi bought a toy for ₹128, decorated it at a cost of ₹15, and sold the toy for ₹130. Find the loss or gain percentage.
+H: पल्लवी ने ₹128 में एक खिलौना खरीदा, ₹15 की लागत से उसे सजाया और खिलौने को ₹130 में बेच दिया। हानि या लाभ प्रतिशत ज्ञात कीजिए।
+O: \(\frac{100}{11}\)% Loss | \(\frac{100}{11}\)% हानि ~ \(\frac{100}{11}\)% Gain | \(\frac{100}{11}\)% लाभ ~ 10% Gain | 10% लाभ ~ 10% Loss | 10% हानि
+S Total cost ¦ कुल लागत :: 128 + 15 = 143
+S Loss ¦ हानि :: 143 − 130 = 13
+R: \(\frac{13}{143} \times 100 = \frac{100}{11}\%\) loss ¦ \(\frac{13}{143} \times 100 = \frac{100}{11}\%\) हानि
+T 143 = 11 × 13, so the loss is 1/11. ¦ 143 = 11 × 13, अतः हानि 1/11 है।
+
+[71] q.ratio-proportion;e;Smaller of two numbers
+E: Two numbers are in the ratio 5 : 3, and the difference between these two numbers is 34. Find the smaller of the two numbers.
+H: दो संख्याएँ 5 : 3 के अनुपात में हैं और इन दोनों संख्याओं का अंतर 34 है। दोनों में से छोटी संख्या ज्ञात कीजिए।
+O: 21 ~ 85 ~ 31 ~ 51
+S One part ¦ एक भाग :: 2 parts = 34, one part = 17 ¦ 2 भाग = 34, एक भाग = 17
+C: 3 × 17
+R: 51
+T 85 is the larger one. ¦ 85 बड़ी संख्या है।
+
+[72] g.physics;e;Force, field and current
+E: Which of the following rules or laws correctly describes the direction of force, magnetic field and current at the same instant?
+H: निम्नलिखित में से कौन-सा नियम एक ही समय पर बल, चुंबकीय क्षेत्र और धारा की दिशा का सही वर्णन करता है?
+O: Ampere's circuital law | एम्पियर का परिपथीय नियम ~ Right hand thumb rule | दक्षिण हस्त अंगुष्ठ नियम ~ Maxwell's corkscrew rule | मैक्सवेल का कॉर्क-स्क्रू नियम ~ Fleming's left hand rule | फ्लेमिंग का वाम हस्त नियम
+- Hold the thumb, forefinger and middle finger of the left hand at right angles. ¦ बाएँ हाथ के अंगूठे, तर्जनी और मध्यमा को परस्पर लंबवत रखें।
+- Forefinger: field, middle finger: current, thumb: force. ¦ तर्जनी: क्षेत्र, मध्यमा: धारा, अंगूठा: बल।
+- So one rule gives all three directions. ¦ इस प्रकार एक नियम तीनों दिशाएँ देता है।
+F The electric motor works on this rule. ¦ विद्युत मोटर इसी नियम पर कार्य करती है।
+F The right-hand thumb rule and the corkscrew rule give only the field due to a current. ¦ दक्षिण हस्त अंगुष्ठ नियम और कॉर्क-स्क्रू नियम केवल धारा से बना क्षेत्र बताते हैं।
+T Father, Mother, Child: Force, Magnetic field, Current. ¦ अंगूठा बल, तर्जनी क्षेत्र, मध्यमा धारा।
+
+[73] g.physics;m;Dispersion by a prism
+E: White light undergoes dispersion when it falls on a prism. In this context, select the correct option.||(a) Red light bends the most in the prism.||(b) The speed of violet light is the least in the prism.||(c) The refractive index is the highest for violet light.||(d) When the prism is kept upright, violet is at the top and red is at the bottom.||(e) A rainbow is also formed due to dispersion.
+H: किसी प्रिज्म पर श्वेत प्रकाश आपतित होने पर इसका वर्ण-विक्षेपण (dispersion) होता है। इस संदर्भ में, सही विकल्प का चयन कीजिए।||(a) प्रिज्म में लाल रंग का प्रकाश सर्वाधिक मुड़ता है।||(b) प्रिज्म में बैंगनी रंग के प्रकाश की चाल सबसे कम होती है।||(c) बैंगनी रंग के प्रकाश का अपवर्तनांक सर्वाधिक होता है।||(d) प्रिज्म को सीधा रखे जाने पर, बैंगनी रंग सबसे ऊपर होता है, और लाल रंग सबसे नीचे होता है।||(e) इंद्रधनुष का बनना भी वर्ण-विक्षेपण (Dispersion) के कारण ही होता है।
+O: (b), (d) and (e) | (b), (d) और (e) ~ (b), (c) and (d) | (b), (c) और (d) ~ (b), (c) and (e) | (b), (c) और (e) ~ (a), (c) and (d) | (a), (c) और (d)
+- Violet bends the most and red the least, so (a) and (d) are wrong. ¦ बैंगनी सबसे अधिक और लाल सबसे कम मुड़ता है, अतः (a) और (d) गलत हैं।
+- Violet has the lowest speed and the highest refractive index in glass: (b) and (c) are right. ¦ काँच में बैंगनी की चाल सबसे कम और अपवर्तनांक सर्वाधिक है: (b) और (c) सही हैं।
+- Water drops act like small prisms in a rainbow: (e) is right. ¦ इंद्रधनुष में जल की बूँदें छोटे प्रिज्म का कार्य करती हैं: (e) सही है।
+F Order of colours: VIBGYOR. ¦ रंगों का क्रम: बैंगनी, जामुनी, नीला, हरा, पीला, नारंगी, लाल।
+F Newton first showed the spectrum of sunlight with a prism. ¦ न्यूटन ने पहली बार प्रिज्म से सूर्य के प्रकाश का वर्णक्रम दिखाया।
+T Violet: slow, so it bends most and lies at the bottom. ¦ बैंगनी: धीमा, अतः सबसे अधिक मुड़कर नीचे आता है।
+
+[74] q.simple-interest;m;Rate from two amounts
+E: A certain sum under simple interest at a certain rate of interest per annum amounts to ₹1,200 in 2 years and to ₹1,500 in 3 years. The rate of interest per annum is:
+H: एक निश्चित राशि साधारण ब्याज की किसी वार्षिक दर पर 2 वर्षों में ₹1,200 और 3 वर्षों में ₹1,500 हो जाती है। वार्षिक ब्याज दर है:
+O: 10% ~ 25% ~ 50% ~ 15%
+S Interest of one year ¦ एक वर्ष का ब्याज :: 1500 − 1200 = 300
+S Principal ¦ मूलधन :: 1200 − 2 × 300 = 600
+R: 300/600 × 100 = 50%
+T Go back to year 0: 1500, 1200, 900, 600. ¦ वर्ष 0 तक पीछे जाएँ: 1500, 1200, 900, 600।
+
+[75] r.coding-decoding;e;Sum of letter positions
+E: In a certain alpha-numeric code, ‘ACE’ is written as 9 and ‘FORT’ is written as 59. How will ‘CREAM’ be written in the same code?
+H: एक निश्चित अक्षर-संख्या कूट में, ‘ACE’ को 9 और ‘FORT’ को 59 लिखा जाता है। उसी कूट में ‘CREAM’ को कैसे लिखा जाएगा?
+O: 49 ~ 69 ~ 40 ~ 55
+P: A + C + E = 1 + 3 + 5 = 9; F + O + R + T = 6 + 15 + 18 + 20 = 59
+A: C + R + E + A + M = 3 + 18 + 5 + 1 + 13
+R: 40
+T Use the places of letters: E 5, J 10, O 15, T 20. ¦ अक्षरों के स्थान याद रखें: E 5, J 10, O 15, T 20।
+
+[76] q.data-interpretation;e;Pie chart of trousers;R
+E: [FIGURE-BASED] Study the given pie chart and answer the following question.||The given pie chart depicts the number of trousers purchased of four brands (P, Q, R and S). The total number of trousers purchased of the four brands together is 120.||Out of the total number of trousers purchased of brands Q and R, one-third were slim fit trousers. What is the total number of slim fit trousers purchased of brands Q and R?
+H: [FIGURE-BASED] दिए गए पाई चार्ट का अध्ययन कीजिए और निम्नलिखित प्रश्न का उत्तर दीजिए।||दिया गया पाई चार्ट चार ब्रांडों (P, Q, R और S) की खरीदी गई पतलूनों की संख्या दर्शाता है। चारों ब्रांडों की कुल 120 पतलूनें खरीदी गईं।||ब्रांड Q और R की खरीदी गई कुल पतलूनों में से एक-तिहाई स्लिम फिट थीं। ब्रांड Q और R की खरीदी गई स्लिम फिट पतलूनों की कुल संख्या क्या है?
+O: 24 ~ 18 ~ 22 ~ 33
+S Q and R together ¦ Q और R मिलकर :: 35% + 20% = 55%
+S Number ¦ संख्या :: 55% of 120 = 66 ¦ 120 का 55% = 66
+R: 66 ÷ 3 = 22
+T One-third of 120 is 40; 55% of 40 = 22. ¦ 120 का एक-तिहाई 40; 40 का 55% = 22।
+
+[77] r.other;e;Inequality chain
+E: In this question, the statement is followed by four conclusions. Find out which conclusion is true based on the given statement.||Statement: G < L < T > Y = V ≥ P > X
+H: इस प्रश्न में, कथन के बाद चार निष्कर्ष दिए गए हैं। ज्ञात कीजिए कि दिए गए कथन के आधार पर कौन-सा निष्कर्ष सत्य है।||कथन: G < L < T > Y = V ≥ P > X
+O: G < Y ~ G > T ~ P ≤ Y ~ Y > L
+S P and Y ¦ P और Y :: Y = V ≥ P, so P ≤ Y ¦ Y = V ≥ P, अतः P ≤ Y
+S Others ¦ अन्य :: G and L cannot be compared with Y, because the sign turns at T; and G < T ¦ G और L की Y से तुलना नहीं हो सकती, क्योंकि T पर चिह्न बदलता है; और G < T
+R: P ≤ Y
+T Keep to one side of T. ¦ T के एक ही ओर रहें।
+
+[78] r.syllogism;m;Three statements, two conclusions
+E: Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements.||Statements:||All chocolates are balls.||All balls are festivals.||Some festivals are tennis.||Conclusions:||(I) All chocolates are festivals.||(II) Some balls are tennis.
+H: दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। कथनों में दी गई जानकारी को सत्य मानते हुए, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत हो, निर्णय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से कथनों का तार्किक रूप से अनुसरण करता है/करते हैं।||कथन:||सभी चॉकलेट गेंदें हैं।||सभी गेंदें त्योहार हैं।||कुछ त्योहार टेनिस हैं।||निष्कर्ष:||(I) सभी चॉकलेट त्योहार हैं।||(II) कुछ गेंदें टेनिस हैं।
+O: Only conclusion (I) follows. | केवल निष्कर्ष (I) अनुसरण करता है। ~ Only conclusion (II) follows. | केवल निष्कर्ष (II) अनुसरण करता है। ~ Both conclusion (I) and conclusion (II) follow. | निष्कर्ष (I) और निष्कर्ष (II) दोनों अनुसरण करते हैं। ~ Neither conclusion (I) nor conclusion (II) follows. | न तो निष्कर्ष (I) और न ही निष्कर्ष (II) अनुसरण करता है।
+S Conclusion I ¦ निष्कर्ष I :: All + all: chocolates are inside festivals, follows ¦ सभी + सभी: चॉकलेट त्योहारों के भीतर हैं, अनुसरण करता है
+S Conclusion II ¦ निष्कर्ष II :: Tennis may be the festivals that are not balls, does not follow ¦ टेनिस वे त्योहार हो सकते हैं जो गेंदें नहीं हैं, अनुसरण नहीं करता
+R: Only I ¦ केवल I
+T All + some gives no sure link. ¦ सभी + कुछ से निश्चित संबंध नहीं मिलता।
+
+[79] g.static-misc;e;Official language of Andhra Pradesh
+E: Which is one of the official languages of Andhra Pradesh?
+H: आंध्र प्रदेश की राजभाषाओं में से एक कौन-सी है?
+O: English | अंग्रेजी ~ Kokborok | कोकबोरोक ~ Telugu | तेलुगु ~ Banjara | बंजारा
+- Telugu is the official language of Andhra Pradesh. ¦ तेलुगु आंध्र प्रदेश की राजभाषा है।
+- In 2022 Urdu was made the second official language of the whole state. ¦ 2022 में उर्दू को पूरे राज्य की दूसरी राजभाषा बनाया गया।
+- Kokborok is an official language of Tripura. ¦ कोकबोरोक त्रिपुरा की राजभाषा है।
+F Telugu was given the classical language status in 2008. ¦ तेलुगु को 2008 में शास्त्रीय भाषा का दर्जा मिला।
+F Andhra was the first state formed on the basis of language (1953). ¦ आंध्र भाषा के आधार पर बनने वाला पहला राज्य था (1953)।
+T Andhra–Telugu, Tripura–Kokborok. ¦ आंध्र–तेलुगु, त्रिपुरा–कोकबोरोक।
+
+[80] g.biology;e;Platelets
+E: Which blood cells help in clotting of blood and stop bleeding?
+H: कौन-सी रक्त कोशिकाएँ रक्त का थक्का बनाने और रक्तस्राव रोकने में सहायता करती हैं?
+O: Platelets | प्लेटलेट्स (पट्टिकाणु) ~ Both platelets and red blood cells | प्लेटलेट्स और लाल रक्त कोशिकाएँ दोनों ~ Red blood cells | लाल रक्त कोशिकाएँ ~ White blood cells | श्वेत रक्त कोशिकाएँ
+- Platelets gather at the place of a cut and plug it. ¦ प्लेटलेट्स कटे स्थान पर एकत्र होकर उसे बंद कर देते हैं।
+- They start the chain that makes fibrin threads. ¦ वे फाइब्रिन के धागे बनाने की प्रक्रिया शुरू करते हैं।
+- The threads trap blood cells and form a clot. ¦ धागे रक्त कोशिकाओं को फँसाकर थक्का बनाते हैं।
+F Vitamin K and calcium are needed for clotting. ¦ थक्का बनने के लिए विटामिन K और कैल्सियम चाहिए।
+F In dengue the number of platelets falls. ¦ डेंगू में प्लेटलेट्स की संख्या घट जाती है।
+T Platelets plug the cut. ¦ प्लेटलेट्स घाव पर प्लग लगाते हैं।
+
+[81] g.economics;h;SDG India Index 2020-21
+E: As per performance of the Indian states, which of the following states was in the ‘Front Runner’ category in the NITI Aayog SDG India Index 2020-21?
+H: भारतीय राज्यों के प्रदर्शन के अनुसार, नीति आयोग के SDG भारत सूचकांक 2020-21 में निम्नलिखित में से कौन-सा राज्य ‘फ्रंट रनर’ श्रेणी में था?
+O: West Bengal | पश्चिम बंगाल ~ Madhya Pradesh | मध्य प्रदेश ~ Tripura | त्रिपुरा ~ Manipur | मणिपुर
+- States with 65 to 99 marks are called Front Runners. ¦ 65 से 99 अंक वाले राज्य फ्रंट रनर कहलाते हैं।
+- Tripura scored 65, so it just entered this group. ¦ त्रिपुरा को 65 अंक मिले, अतः वह इस समूह में आ गया।
+- Manipur (64), West Bengal (62) and Madhya Pradesh (62) were Performers. ¦ मणिपुर (64), पश्चिम बंगाल (62) और मध्य प्रदेश (62) परफॉर्मर थे।
+F Kerala was first with 75 marks and Bihar last with 52. ¦ केरल 75 अंकों के साथ प्रथम और बिहार 52 के साथ अंतिम था।
+F Groups: Aspirant 0–49, Performer 50–64, Front Runner 65–99, Achiever 100. ¦ श्रेणियाँ: आकांक्षी 0–49, परफॉर्मर 50–64, फ्रंट रनर 65–99, अचीवर 100।
+T Cut-off 65: Tripura 65 in, Manipur 64 out. ¦ सीमा 65: त्रिपुरा 65 भीतर, मणिपुर 64 बाहर।
+
+[82] r.direction-distance;e;Direction after several turns
+E: Amit starts moving in the north direction from his initial position. Before reaching his final destination, he turns two times right and one time left and again one time right. In which direction is he moving now? (All turns are 90 degree turns only)
+H: अमित अपनी आरंभिक स्थिति से उत्तर दिशा में चलना शुरू करता है। अपने अंतिम गंतव्य तक पहुँचने से पहले, वह दो बार दाएँ और एक बार बाएँ और फिर एक बार दाएँ मुड़ता है। अब वह किस दिशा में चल रहा है? (सभी मोड़ केवल 90 डिग्री के हैं)
+O: North ~ South ~ East ~ West
+S Two rights ¦ दो बार दाएँ :: North → east → south ¦ उत्तर → पूर्व → दक्षिण
+S Left, then right ¦ बाएँ, फिर दाएँ :: South → east → south ¦ दक्षिण → पूर्व → दक्षिण
+R: South ¦ दक्षिण
+T A left cancels a right: two rights are left, so the opposite of north. ¦ एक बायाँ एक दायाँ को काटता है: दो दाएँ बचे, अतः उत्तर का विपरीत।
+
+[83] g.biology;e;Safe delivery
+E: Which is the best option for a woman about to give birth?
+H: वह महिला, जो बच्चे को जन्म देने वाली है (A Woman About To Give Birth), के लिए सर्वोत्तम विकल्प कौन-सा है?
+O: Getting a surgery (caesarean section) done to take out the baby | बच्चे को निकालने के लिए सर्जरी (सीजेरियन सेक्शन) कराना ~ Taking the help of a trained nurse for assistance in delivery | प्रसव में सहायता हेतु प्रशिक्षित नर्स की मदद लेना ~ Giving birth in a well-equipped hospital | एक सुविधा-संपन्न अस्पताल में जन्म देना ~ Getting enough rest and nutrition a week before the birth of the baby | बच्चे के जन्म से एक सप्ताह पहले पर्याप्त आराम और पोषण प्राप्त करना
+- A well-equipped hospital has doctors, nurses, blood and medicines at hand. ¦ सुविधा-संपन्न अस्पताल में डॉक्टर, नर्स, रक्त और दवाएँ उपलब्ध होती हैं।
+- Any sudden problem of the mother or the baby can be treated at once. ¦ माँ या शिशु की किसी भी अचानक समस्या का तुरंत उपचार हो सकता है।
+- Surgery is done only when a normal delivery is not safe. ¦ सर्जरी तभी की जाती है जब सामान्य प्रसव सुरक्षित न हो।
+F The Janani Suraksha Yojana (2005) gives cash help for delivery in a hospital. ¦ जननी सुरक्षा योजना (2005) अस्पताल में प्रसव के लिए नकद सहायता देती है।
+F Rest and good food are needed through the whole pregnancy, not for one week only. ¦ आराम और अच्छा भोजन पूरी गर्भावस्था में चाहिए, केवल एक सप्ताह नहीं।
+T Safest place: a hospital with all facilities. ¦ सबसे सुरक्षित स्थान: सभी सुविधाओं वाला अस्पताल।
+
+[84] q.lcm-hcf;m;Highest common prime factor
+E: What is the highest common prime factor of 7140 and 13200?
+H: 7140 और 13200 का सबसे बड़ा उभयनिष्ठ अभाज्य गुणनखंड क्या है?
+O: 5 ~ 3 ~ 11 ~ 2
+S First number ¦ पहली संख्या :: 7140 = 2² × 3 × 5 × 7 × 17
+S Second number ¦ दूसरी संख्या :: 13200 = 2⁴ × 3 × 5² × 11
+R: Common primes 2, 3, 5; highest 5 ¦ उभयनिष्ठ अभाज्य 2, 3, 5; सबसे बड़ा 5
+T 11 does not divide 7140 (7 − 1 + 4 − 0 = 10). ¦ 11, 7140 को विभाजित नहीं करता (7 − 1 + 4 − 0 = 10)।
+
+[85] q.lcm-hcf;e;LCM of fractions
+E: The LCM of fractions is calculated as \(\frac{\text{LCM of the numerators}}{\text{HCF of the denominators}}\). Find the LCM of \(\frac{5}{6}\), \(\frac{6}{5}\) and \(\frac{3}{2}\).
+H: भिन्नों का लघुत्तम समापवर्त्य = (अंशों का ल.स.) ÷ (हरों का म.स.) के रूप में निकाला जाता है। \(\frac{5}{6}\), \(\frac{6}{5}\) और \(\frac{3}{2}\) का लघुत्तम समापवर्त्य ज्ञात कीजिए।
+O: 25 ~ 30 ~ 15 ~ 20
+S Numerators ¦ अंश :: LCM of 5, 6, 3 = 30 ¦ 5, 6, 3 का ल.स. = 30
+S Denominators ¦ हर :: HCF of 6, 5, 2 = 1 ¦ 6, 5, 2 का म.स. = 1
+R: 30 ÷ 1 = 30
+T 5 and 6 have no common factor, so the lower part is 1. ¦ 5 और 6 में कोई उभयनिष्ठ गुणनखंड नहीं, अतः नीचे 1 है।
+
+[86] g.art-culture;e;Bonalu festival
+E: The festival ‘BONALU’ is celebrated in which of the following states in India?
+H: ‘बोनालु’ त्योहार भारत के निम्नलिखित में से किस राज्य में मनाया जाता है?
+O: Kerala | केरल ~ Tamil Nadu | तमिलनाडु ~ Karnataka | कर्नाटक ~ Telangana | तेलंगाना
+- Bonalu is a folk festival of Hyderabad and Secunderabad in Telangana. ¦ बोनालु तेलंगाना के हैदराबाद और सिकंदराबाद का लोक त्योहार है।
+- Goddess Mahakali is worshipped in it. ¦ इसमें देवी महाकाली की पूजा होती है।
+- It comes in the month of Ashadha (July–August). ¦ यह आषाढ़ मास (जुलाई–अगस्त) में आता है।
+F It became a state festival of Telangana in 2014. ¦ यह 2014 में तेलंगाना का राजकीय त्योहार बना।
+F Bathukamma is the flower festival of Telangana. ¦ बतुकम्मा तेलंगाना का पुष्प त्योहार है।
+T Bonalu and Bathukamma: both Telangana. ¦ बोनालु और बतुकम्मा: दोनों तेलंगाना।
+
+[87] g.chemistry;e;Functional group in place of hydrogen
+E: In a hydrocarbon chain of a homologous series, which element is replaced by a functional group?
+H: समजातीय श्रेणी की हाइड्रोकार्बन शृंखला में, प्रकार्यात्मक समूह किस तत्व को प्रतिस्थापित करता है?
+O: Hydrogen | हाइड्रोजन ~ Helium | हीलियम ~ Sodium | सोडियम ~ Sulphur | सल्फर
+- A functional group such as –OH takes the place of a hydrogen atom. ¦ –OH जैसा प्रकार्यात्मक समूह एक हाइड्रोजन परमाणु का स्थान लेता है।
+- For example, CH₄ becomes CH₃OH. ¦ उदाहरण के लिए, CH₄ से CH₃OH बनता है।
+- The valency of carbon stays satisfied. ¦ कार्बन की संयोजकता संतुष्ट रहती है।
+F Members of a homologous series differ by –CH₂– (14 u). ¦ समजातीय श्रेणी के सदस्यों में –CH₂– (14 u) का अंतर होता है।
+F The atom that takes the place of hydrogen is called a heteroatom. ¦ हाइड्रोजन का स्थान लेने वाला परमाणु विषम परमाणु कहलाता है।
+T Hydrocarbon has only C and H, so H goes out. ¦ हाइड्रोकार्बन में केवल C और H हैं, अतः H हटता है।
+
+[88] g.economics;e;Indifference curves
+E: In relation to consumer behaviour, two indifference curves _______.
+H: उपभोक्ता व्यवहार के संबंध में, दो अनधिमान वक्र _______।
+O: intersect each other at 45 degrees | एक-दूसरे को 45 डिग्री पर काटते हैं ~ always intersect each other at right angles | एक-दूसरे को सदैव समकोण पर काटते हैं ~ intersect each other at 120 degrees | एक-दूसरे को 120 डिग्री पर काटते हैं ~ never intersect each other | एक-दूसरे को कभी नहीं काटते
+- Each indifference curve shows one level of satisfaction. ¦ प्रत्येक अनधिमान वक्र संतुष्टि का एक स्तर दर्शाता है।
+- If two curves cut, one point would have two levels of satisfaction. ¦ यदि दो वक्र कटें, तो एक बिंदु पर संतुष्टि के दो स्तर होंगे।
+- This is not possible, so they never cut. ¦ यह संभव नहीं, अतः वे कभी नहीं कटते।
+F They slope downwards and are convex to the origin. ¦ ये नीचे की ओर ढालू और मूल बिंदु की ओर उत्तल होते हैं।
+F A higher curve means more satisfaction. ¦ ऊपर वाला वक्र अधिक संतुष्टि दर्शाता है।
+T Different levels, like floors of a building: never meet. ¦ अलग स्तर, इमारत की मंजिलों जैसे: कभी नहीं मिलते।
+
+[89] r.direction-distance;m;Positions of four towns
+E: Town C is west of town D. Town E is south of the mid-point of the line joining C and D. Town F is south-west of C such that F and E are on the same east-west straight line. What is the position of E with respect to F?
+H: कस्बा C, कस्बा D के पश्चिम में है। कस्बा E, C और D को मिलाने वाली रेखा के मध्य-बिंदु के दक्षिण में है। कस्बा F, C के दक्षिण-पश्चिम में इस प्रकार है कि F और E एक ही पूर्व-पश्चिम सीधी रेखा पर हैं। F के सापेक्ष E की स्थिति क्या है?
+O: South ~ West ~ East ~ North
+S F and C ¦ F और C :: Town F is to the west of C ¦ F, C के पश्चिम की ओर है
+S E and C ¦ E और C :: E is below the mid-point, to the east of C ¦ E मध्य-बिंदु के नीचे, C के पूर्व की ओर है
+R: E is to the east of F ¦ E, F के पूर्व में है
+T F left of C, E right of C, same line: east. ¦ F, C के बाईं ओर, E दाईं ओर, एक ही रेखा: पूर्व।
+
+[90] g.biology;e;Cells that help in clotting
+E: Ravi injured his knee while playing and it was bleeding. After some time, he noticed that the bleeding had stopped and a dark red clot had plugged the wound. Which type of cells helps in blood clotting?
+H: खेलते समय रवि के घुटने में चोट लग गई और खून बह रहा था। कुछ समय बाद, उसने देखा कि खून बहना बंद हो गया है और गहरे लाल रंग के थक्के ने घाव को बंद कर दिया है। किस प्रकार की कोशिकाएँ रक्त का थक्का बनाने में सहायता करती हैं?
+O: Platelets | प्लेटलेट्स (पट्टिकाणु) ~ Lymphocytes | लसीकाणु (लिम्फोसाइट) ~ Eosinophils | इओसिनोफिल ~ Red blood corpuscles | लाल रक्त कणिकाएँ
+- Platelets break at the wound and start clotting. ¦ प्लेटलेट्स घाव पर टूटकर थक्का बनना शुरू करते हैं।
+- Fibrinogen of the plasma changes into fibrin threads. ¦ प्लाज्मा का फाइब्रिनोजन फाइब्रिन धागों में बदल जाता है।
+- The clot looks dark red because red cells are caught in it. ¦ थक्का गहरा लाल दिखता है क्योंकि उसमें लाल कोशिकाएँ फँसी होती हैं।
+F Lymphocytes and eosinophils are white blood cells that fight disease. ¦ लसीकाणु और इओसिनोफिल श्वेत रक्त कोशिकाएँ हैं जो रोग से लड़ती हैं।
+F In haemophilia blood does not clot easily. ¦ हीमोफीलिया में रक्त का थक्का आसानी से नहीं बनता।
+T Wound closed by platelets. ¦ घाव बंद करने वाले: प्लेटलेट्स।
+
+[91] r.seating-arrangement;m;Six around a table
+E: Six friends are sitting around a round table facing the centre with equal distances between two neighbours. Gaurav is sitting second to the left of Yashvi. Sana is sitting third to the left of Aaliya. Danish is sitting to the immediate left of Aaliya. Varnit is sitting third to the left of Yashvi. Gaurav is sitting to the immediate right of Varnit. Who is sitting to the immediate left of Sana?
+H: छह मित्र एक गोल मेज के चारों ओर केंद्र की ओर मुख करके बैठे हैं और पड़ोसियों के बीच की दूरी समान है। गौरव, यशवी के बाईं ओर दूसरे स्थान पर बैठा है। सना, आलिया के बाईं ओर तीसरे स्थान पर बैठी है। दानिश, आलिया के ठीक बाईं ओर बैठा है। वर्णित, यशवी के बाईं ओर तीसरे स्थान पर बैठा है। गौरव, वर्णित के ठीक दाईं ओर बैठा है। सना के ठीक बाईं ओर कौन बैठा है?
+O: Yashvi | यशवी ~ Varnit | वर्णित ~ Gaurav | गौरव ~ Danish | दानिश
+S Seats towards the left 1 to 6 ¦ बाईं ओर स्थान 1 से 6 :: Yashvi 1, Gaurav 3, Varnit 4 ¦ यशवी 1, गौरव 3, वर्णित 4
+S Left are 2, 5, 6 ¦ शेष 2, 5, 6 :: Aaliya 5, Danish 6, Sana 2 ¦ आलिया 5, दानिश 6, सना 2
+R: Next to the left of seat 2 is Gaurav ¦ स्थान 2 के ठीक बाईं ओर गौरव है
+T Sana is opposite Aaliya; the pair 2 and 5 is the only one free. ¦ सना, आलिया के सामने है; केवल 2 और 5 का युग्म खाली है।
+
+[92] g.biology;e;Lactic acid in muscles
+E: Anaerobic respiration of glucose in the muscles produces _______.
+H: मांसपेशियों में ग्लूकोज के अवायवीय श्वसन से _______ बनता है।
+O: lactic acid | लैक्टिक अम्ल ~ pyruvic acid | पाइरुविक अम्ल ~ acetoacetic acid | ऐसीटोऐसीटिक अम्ल ~ citric acid | सिट्रिक अम्ल
+- During hard exercise the muscles do not get enough oxygen. ¦ कठिन व्यायाम में मांसपेशियों को पर्याप्त ऑक्सीजन नहीं मिलती।
+- Pyruvate then changes into lactic acid. ¦ तब पाइरुवेट लैक्टिक अम्ल में बदल जाता है।
+- Its build-up is said to cause cramps. ¦ इसके जमा होने से ऐंठन होती है, ऐसा कहा जाता है।
+F In yeast the products are ethanol and carbon dioxide. ¦ यीस्ट में उत्पाद एथेनॉल और कार्बन डाइऑक्साइड हैं।
+F Anaerobic respiration gives only 2 ATP from one glucose. ¦ अवायवीय श्वसन में एक ग्लूकोज से केवल 2 ATP मिलते हैं।
+T Muscle and curd: lactic acid. ¦ मांसपेशी और दही: लैक्टिक अम्ल।
+
+[93] r.series;m;Letter-number series
+E: Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete?||P3WJ, R10TO, T24QT, V45NY, ?
+H: दी गई शृंखला को तार्किक रूप से पूरा करने के लिए प्रश्नवाचक चिह्न (?) के स्थान पर निम्नलिखित में से कौन-सा अक्षर-संख्या समूह आएगा?||P3WJ, R10TO, T24QT, V45NY, ?
+O: X67KD ~ X67KC ~ X73LD ~ X73KD
+S Number ¦ संख्या :: +7, +14, +21, so 45 + 28 = 73 ¦ +7, +14, +21, अतः 45 + 28 = 73
+S Letters ¦ अक्षर :: V→X (+2), N→K (−3), Y→D (+5)
+R: X73KD
+T The number leaves two choices, and N − 3 = K leaves one. ¦ संख्या से दो विकल्प बचते हैं, और N − 3 = K से एक।
+
+[94] g.biology;e;Nerve cell
+E: [FIGURE-BASED] Identify the following cell.
+H: [FIGURE-BASED] निम्नलिखित कोशिका की पहचान कीजिए।
+O: Bone cell | अस्थि कोशिका ~ Muscle cell | पेशी कोशिका ~ Nerve cell | तंत्रिका कोशिका ~ Kidney cell | वृक्क कोशिका
+- The figure shows a cell body with branches and one long fibre. ¦ चित्र में शाखाओं वाला कोशिका काय और एक लंबा तंतु है।
+- The branches are dendrites and the long fibre is the axon. ¦ शाखाएँ द्रुमिका (डेंड्राइट) और लंबा तंतु तंत्रिकाक्ष (एक्सॉन) है।
+- So it is a nerve cell or neuron. ¦ अतः यह तंत्रिका कोशिका या न्यूरॉन है।
+F It is the longest cell of the human body. ¦ यह मानव शरीर की सबसे लंबी कोशिका है।
+F The gap between two neurons is called a synapse. ¦ दो न्यूरॉनों के बीच के रिक्त स्थान को सिनेप्स कहते हैं।
+T A long wire with branches at the ends: nerve cell. ¦ सिरों पर शाखाओं वाला लंबा तार: तंत्रिका कोशिका।
+
+[95] r.analogy-number;e;Square minus one
+E: Select the option that is related to the third term in the same way as the second term is related to the first term and the sixth term is related to the fifth term.||8 : 63 :: 11 : ? :: 13 : 168
+H: उस विकल्प का चयन कीजिए जो तीसरे पद से उसी प्रकार संबंधित है जिस प्रकार दूसरा पद पहले पद से और छठा पद पाँचवें पद से संबंधित है।||8 : 63 :: 11 : ? :: 13 : 168
+O: 119 ~ 121 ~ 120 ~ 118
+P: 8² − 1 = 63, 13² − 1 = 168
+A: 11² − 1
+R: 120
+T 63 and 168 are one less than a square. ¦ 63 और 168 वर्ग से एक कम हैं।
+
+[96] r.mathematical-operations;e;Coded signs
+E: If ‘+’ means ‘−’, ‘−’ means ‘÷’, ‘÷’ means ‘×’, ‘×’ means ‘+’, what will come in place of the question mark (?) in the following equation?||78 × 3 − 2 ÷ 6 + 4 = ?
+H: यदि ‘+’ का अर्थ ‘−’, ‘−’ का अर्थ ‘÷’, ‘÷’ का अर्थ ‘×’, ‘×’ का अर्थ ‘+’ है, तो निम्नलिखित समीकरण में प्रश्नवाचक चिह्न (?) के स्थान पर क्या आएगा?||78 × 3 − 2 ÷ 6 + 4 = ?
+O: 91 ~ 45 ~ 83 ~ 72
+S Change the signs ¦ चिह्न बदलें :: 78 + 3 ÷ 2 × 6 − 4
+C: 78 + 9 − 4
+R: 83
+T 3 ÷ 2 × 6 = 3 × 3 = 9.
+
+[97] r.word-formation;e;Changing letters of a word
+E: In the word ‘WEBSITE’, if each vowel is replaced with the immediate next letter and each consonant is replaced with the immediate previous letter as per the English alphabetical order, then how many vowels will be there in the word so formed?
+H: शब्द ‘WEBSITE’ में, यदि प्रत्येक स्वर को अंग्रेजी वर्णमाला क्रम में ठीक अगले अक्षर से और प्रत्येक व्यंजन को ठीक पिछले अक्षर से बदल दिया जाए, तो इस प्रकार बने शब्द में कितने स्वर होंगे?
+O: None ~ Three ~ Two ~ One
+S Change the letters ¦ अक्षर बदलें :: W→V, E→F, B→A, S→R, I→J, T→S, E→F
+S New word ¦ नया शब्द :: V F A R J S F
+R: Only A: one ¦ केवल A: एक
+T Only B, F, J, P, V turn into vowels; here just B. ¦ केवल B, F, J, P, V स्वर बनते हैं; यहाँ केवल B।
+
+[98] q.algebraic-formula;e;Sum of cubes
+E: If x + y = 5 and xy = 4, find the value of x³ + y³.
+H: यदि x + y = 5 और xy = 4 है, तो x³ + y³ का मान ज्ञात कीजिए।
+O: 125 ~ 65 ~ 185 ~ 60
+F: x³ + y³ = (x + y)³ − 3xy(x + y)
+V: 125 − 3 × 4 × 5
+R: 65
+T The numbers are 4 and 1: 64 + 1. ¦ संख्याएँ 4 और 1 हैं: 64 + 1।
+
+[99] q.mensuration;e;Surface area of a sphere
+E: Find the surface area of a sphere having a radius of 9 cm. [Use π = 22/7]
+H: 9 cm त्रिज्या वाले गोले का पृष्ठीय क्षेत्रफल ज्ञात कीजिए। [π = 22/7 का उपयोग कीजिए]
+O: \(1013\frac{5}{7}\) cm² ~ \(1018\frac{2}{7}\) cm² ~ \(1020\frac{4}{7}\) cm² ~ \(1010\frac{6}{7}\) cm²
+F: Surface area = 4πr² ¦ पृष्ठीय क्षेत्रफल = 4πr²
+V: 4 × 22/7 × 81 = 7128/7
+R: \(1018\frac{2}{7}\) cm²
+T 324 × 22 = 7128, and 7 × 1018 = 7126. ¦ 324 × 22 = 7128, और 7 × 1018 = 7126।
+
+[100] g.polity;m;Composition of Panchayats
+E: Under the Constitutional Article 243 (C), who decides on the composition of the Panchayat?
+H: संविधान के अनुच्छेद 243 (C) के तहत, पंचायत की संरचना का निर्णय कौन करता है?
+O: Legislature of a State | राज्य का विधानमंडल ~ Council of States | राज्य सभा ~ Lok Sabha | लोक सभा ~ Governor of a State | राज्य का राज्यपाल
+- Article 243C: the Legislature of a State may by law provide for the composition of Panchayats. ¦ अनुच्छेद 243C: राज्य का विधानमंडल कानून द्वारा पंचायतों की संरचना का उपबंध कर सकता है।
+- All seats are filled by direct election from territorial constituencies. ¦ सभी सीटें प्रादेशिक निर्वाचन क्षेत्रों से प्रत्यक्ष चुनाव द्वारा भरी जाती हैं।
+- Panchayat is a State subject. ¦ पंचायत राज्य सूची का विषय है।
+F Article 243D: reservation of seats; 243E: term of five years. ¦ अनुच्छेद 243D: सीटों का आरक्षण; 243E: पाँच वर्ष का कार्यकाल।
+F The 73rd Amendment came into force on 24 April 1993. ¦ 73वाँ संशोधन 24 अप्रैल 1993 से लागू हुआ।
+T C = Composition, D = reserveD seats, E = Expiry. ¦ C = संरचना, D = आरक्षण, E = अवधि।
