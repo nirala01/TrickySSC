@@ -33,7 +33,7 @@ MAC={'{NOTE}':'(नोट: संक्रियाएँ पूर्ण सं
 W={'One':'एक','Two':'दो','Three':'तीन','Four':'चार','Five':'पाँच','Six':'छह','None':'कोई नहीं'}
 UN=[(r' days$',' दिन'),(r' years$',' वर्ष'),(r' hours$',' घंटे'),(r' seconds$',' सेकंड'),(r' lakh$',' लाख'),(r' grams$',' ग्राम'),(r' profit$',' लाभ'),(r' loss$',' हानि')]
 def en(t):
-    t=t.replace('\u2126','Ω'); t=re.sub(r'([?)]|[a-z][.:])\d{3,6}$',r'\1',t)      # 2024: a stray code number is printed after some stems
+    t=t.replace('\u2126','Ω'); t=re.sub(r'([?)]|[a-z][.:]) ?\d{3,6}$',r'\1',t)      # 2024: a stray code number is printed after some stems
     t=re.sub(r'\b(c?m)2\b',r'\1²',t); t=re.sub(r'\b(c?m)3\b',r'\1³',t); t=t.replace('CO2','CO₂').replace('₹ ','₹')
     t=re.sub(r'(?<!\|) ?\((NOTE|Note|Example)',r'||(\1',t); t=re.sub(r'\(Right\) ?(?=\S)','(Right)||',t); t=re.sub(r' ?\(Left\)','||(Left)',t)
     t=re.sub(r' (?=(?:Statements?:|Conclusions?:|\((?:I|II)\) [A-Z]|Statement I+:|Conclusion \(I+\):|Which of the following (?:is|statements are) correct|Who sits|How many (?:people|boxes) ))','||',t)
