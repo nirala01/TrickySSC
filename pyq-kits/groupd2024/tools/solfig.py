@@ -68,7 +68,7 @@ def sector(ax, cx, cy, r, ang, rl, al, area):
     ax.plot([cx, cx - r], [cy, cy], color=BLUE, lw=1.2); note(ax, cx - r / 2, cy - 0.22, rl, 11, BLUE)
     note(ax, cx + 0.55 * r, cy + 0.14 * r, al, 11)
     note(ax, cx, cy - r - 0.4, area, 12)
-def path(out, pts, lbls, start='A', end='P', back=None, sides=None, soff=(-3, 3), eoff=(-3, 3), boff=(3, 0, 'left'), bshift=(0, 0)):   # bshift moves the red way-back arrow when it lies on a leg
+def path(out, pts, lbls, start='A', end='P', back=None, sides=None, soff=(-3, 3), eoff=(-3, 3), boff=(3, 0, 'left'), bshift=(0, 0), rev=False):   # rev: the red arrow goes from the start to the end; bshift moves the red way-back arrow when it lies on a leg
     sides = sides or [1] * len(lbls)
     fig, ax = new(5.2, 4.6)
     xs, ys = zip(*pts)
@@ -78,7 +78,7 @@ def path(out, pts, lbls, start='A', end='P', back=None, sides=None, soff=(-3, 3)
         dx, dy = x1 - x0, y1 - y0; L = math.hypot(dx, dy)
         ax.text((x0 + x1) / 2 - sg * k * dy / L, (y0 + y1) / 2 + sg * k * dx / L, t, ha='center', va='center', fontsize=11)
     if back:
-        ax.add_patch(FancyArrowPatch((pts[-1][0] + bshift[0], pts[-1][1] + bshift[1]), (pts[0][0] + bshift[0], pts[0][1] + bshift[1]), arrowstyle='-|>', mutation_scale=14, lw=1.6, color='#c0392b', ls='--'))
+        ax.add_patch(FancyArrowPatch((pts[-1][0] + bshift[0], pts[-1][1] + bshift[1]), (pts[0][0] + bshift[0], pts[0][1] + bshift[1]), arrowstyle='<|-' if rev else '-|>', mutation_scale=14, lw=1.6, color='#c0392b', ls='--'))
         ax.text((pts[0][0] + pts[-1][0]) / 2 + boff[0], (pts[0][1] + pts[-1][1]) / 2 + boff[1], back, ha=boff[2], va='center', fontsize=11, color='#c0392b')
     for (x, y), t, o in ((pts[0], start, soff), (pts[-1], end, eoff)):
         ax.plot(x, y, 'o', color=BLUE); ax.text(x + o[0], y + o[1], t, fontsize=13, fontweight='bold', color=BLUE, ha='center', va='center')
