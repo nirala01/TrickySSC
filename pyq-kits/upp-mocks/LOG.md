@@ -19,8 +19,9 @@
 | 15 | T3 | 98/46/6 | 2026-12-22 | 0 repeats, 12 looked at and kept, added to the index | passed | not yet |
 | 16 | T4 | 98/46/6 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 17 | T5 | 98/46/6 | 2026-12-22 | 0 repeats, 5 looked at and kept, added to the index | passed | not yet |
+| 18 | T6 | 91/51/8 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 18** – template T6 (Hindi → Numerical core → Mixed (part) → GK → Mixed (rest)), level 91/51/8.
+**Next: Mock 19** – template T1 (Numerical core → GK → Hindi → Mixed), level 91/51/8.
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -386,3 +387,12 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved (68 by code, 7 figure, statement and relation questions by eye); 6 current affairs facts (July–December 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 38 images, 0 errors.
 - Sources and the new index (5,900 mock and chapter questions) are in the private store (`s16.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Mock 18
+- Template T6, first mock of level 91/51/8; GK 38, Hindi 37, maths 33, reasoning 42; 22 question figure images (7 questions), 47 solution figures; answers A38 B37 C38 D37.
+- Dedup: about 45 questions replaced over several rounds; the last 5 (2 GK, 1 Hindi, 2 maths) were changed because Sectional Set 16 and Group D Mock 21 / Sectional Set 20 were added to the stores while this mock was being built. The script saw only one of these five; the other four were found by reading the new questions by eye. Final check 0 repeats against 45,810 questions, 9 looked at and kept.
+- Also compared with the private mock stores of RRB Group D (up to Mock 21 and Sectional Set 20), UP Police SI (up to Mock 2) and RRB Station Master (up to Mock 125): 0 repeats (63,210 questions in all). The numbers of each maths and reasoning question were also compared directly.
+- Lesson: the common mensuration types (wheel turns, pillar painting, four walls, tiles, well and earth, wire bent again) are each used several times now; look for a new situation before choosing numbers. The same turns in a direction question are a repeat even from another starting direction.
+- `checks.py` allows only one question of puzzle / dice / analogy in a mock; a floor arrangement counts as ranking-arrangement.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 option-figure questions by eye); 7 current affairs facts (July–November 2026) checked by web search.
+- Sources and the new index (6,050 questions) are in the private store (`m18.json`, `mocks.jsonl`).
