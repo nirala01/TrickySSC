@@ -9,8 +9,9 @@
 | 5 | T5 | 105/41/4 | 2026-12-22 | 0 repeats, 12 looked at and kept, added to the index | passed | not yet |
 | 6 | T6 | 105/41/4 | 2026-12-22 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 | 7 | T1 | 105/41/4 | 2026-12-22 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
+| 8 | T2 | 105/41/4 | 2026-12-22 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 8** – template T2 (Mixed part → Hindi → GK → Numerical core → Mixed rest), level 105/41/4.
+**Next: Mock 9** – template T3 (GK → Mixed → Hindi → Numerical core), level 98/46/6.
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -184,3 +185,11 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Dedup was run against the bank (39,590), every UP Police Constable and SI mock in the private stores (2,400 with the chapters, up to Sectional Set 6), and the private Group D and Station Master stores (12,300). One mock and two sectional sets were added to the store while the chapters were being built; the chapters were checked again after each.
 - New: `kit/revcheck.py` finds the same fact asked the other way round (dedup does not); 22 such cases were found and replaced.
 - Sources and the new index are in the private store (`ch-counting-figures.json`, `ch-awards-honours.json`, `ch-important-days.json`, `mocks.jsonl`). Mock chats now also check against these 450 questions.
+
+## 2026-12-22 – Mock 8
+- GK 38, Hindi 37, maths 33, reasoning 42; 22 question figure images (7 questions), 24 solution figures; answers A38 B37 C37 D38.
+- Dedup: about 55 questions replaced or given new words and numbers (repeats, and near matches read by eye); 16 of them because Sectional Set 6, the chapter-wise tests and new Group D papers were added to the stores while this mock was being built. Final check 0 repeats against 41,990 questions.
+- Also compared with the private mock stores of RRB Group D, UP Police SI and RRB Station Master, and the Group D 2024 and 2025 PYQ kits (62,110 questions with the kit's own bank): 0 repeats, 11 looked at and kept.
+- GK and Hindi also read with the rule of `revcheck.py` (same fact asked the other way round): nothing to replace.
+- All 75 maths and reasoning answers re-solved (65 by code, 10 by eye); current affairs facts (October–December 2026) checked by web search.
+- Sources and the new index (2,550 questions) are in the private store (`m08.json`, `mocks.jsonl`).
