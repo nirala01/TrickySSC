@@ -5,8 +5,9 @@
 | Mock | Level (E/M/H) | Built | Dedup | CSVs + checks | Current affairs months | Uploaded |
 |---|---|---|---|---|---|---|
 | 1 (`m001`) | A1 78/21/1 | 2026-12-21 | done: 11 replaced (9 repeats, 2 same fact), 18 looked at and kept | 4 CSVs + figures docx (1 question figure, 11 solution figures), checks clean | Aug–Nov 2026 (other GA up to Dec 2026) | not yet – first upload with dry run |
+| 2 (`m002`) | A1 78/21/1 | 2026-12-21 | done: 33 questions changed (14 of them against Sectional Set 2, added to the store the same day), 17 looked at and kept | 4 CSVs + figures docx (no question figure, 10 solution figures), checks clean | Nov–Dec 2026 (other GA from Aug 2026) | not yet – first upload with dry run |
 
-**Next: Mock 2** (`m002`) – level A1. Data interpretation as a table written in lines (Mock 1 had a drawn pie chart). Shift read for Mock 1: set02.
+**Next: Mock 3** (`m003`) – level A1. Data interpretation as a drawn bar graph or pie chart (Mock 2 had a table in lines). Shifts read: Mock 1 set02, Mock 2 set03.
 
 ## Sectional sets (one set = Test NN of Maths, Reasoning, General Science, General Awareness)
 
