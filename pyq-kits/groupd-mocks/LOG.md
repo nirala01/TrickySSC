@@ -13,8 +13,10 @@
 | Set | Level | Built | Dedup | CSVs + checks | Current affairs months | Uploaded |
 |---|---|---|---|---|---|---|
 | 1 (`s01`) | A 71/27/2 | 2026-12-21 | done: 24 changes (11 of them against Mock 1, built the same day), 15 looked at and kept | 16 CSVs + 3 figures docx (Maths, Reasoning, Science; 1 question figure, 12 solution figures; General Awareness has none), checks clean | Apr–Dec 2026, 11 of 12 from the latest 8 months | not yet – first upload with dry run |
+| 2 (`s02`) | A 71/27/2 | 2026-12-21 | done: 11 changed (8 repeats, 3 too close), 14 looked at and kept | 16 CSVs + 3 figures docx (Maths, Reasoning, Science; no question figure, 14 solution figures; General Awareness has none), checks clean | Jun–Dec 2026, 9 of 11 from Nov–Dec 2026 (other GA from Mar 2026) | not yet – first upload with dry run |
 
-**Next set: Sectional Set 2** (`s02`) – level A. Data interpretation as a table written in lines (Set 1 had a drawn bar graph). Shift read for Set 1: set02.
+**Next set: Sectional Set 3** (`s03`) – level A. Data interpretation as a drawn bar graph or pie chart (Set 2 had a table in lines). Shifts read: Set 1 set02, Set 2 set03.
+**In `sol_*.txt` a body line must not begin with a person or letter called T, S or F followed by a space** (`T is on Tuesday`, `T → U`): the build reads it as a trick / step / fact line. Begin it with another word.
 **Before packing any paper, read `mocks.jsonl` from the store again:** another chat may have added a paper meanwhile (Set 1 met 6 repeats of Mock 1 this way).
 
 ## 2026-12-22 – kit made
