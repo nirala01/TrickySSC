@@ -8,8 +8,9 @@
 | 4 | T4 | 105/41/4 | 2026-12-22 | 0 repeats, 17 looked at and kept, added to the index | passed | not yet |
 | 5 | T5 | 105/41/4 | 2026-12-22 | 0 repeats, 12 looked at and kept, added to the index | passed | not yet |
 | 6 | T6 | 105/41/4 | 2026-12-22 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
+| 7 | T1 | 105/41/4 | 2026-12-22 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 7** – template T1 (Numerical core → GK → Hindi → Mixed), level 105/41/4.
+**Next: Mock 8** – template T2 (Mixed part → Hindi → GK → Numerical core → Mixed rest), level 105/41/4.
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -139,3 +140,10 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); 7 current affairs facts (June–December 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 40 images, 0 errors.
 - Sources and the new index (1,650 mock questions) are in the private store (`s05.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Mock 7
+- GK 38, Hindi 37, maths 33, reasoning 42; 22 question figure images (7 questions), 25 solution figures; answers A37 B38 C37 D38.
+- Dedup: about 30 questions replaced or given new words and numbers after the first check (repeats, and near matches read by eye); 9 of them because Sectional Set 5 was added to the store while this mock was being built. Final check 0 repeats against 41,240 questions, 11 looked at and kept.
+- Also compared with the private stores of RRB Group D, UP Police SI and RRB Station Master, which the bank does not hold.
+- All 75 maths and reasoning answers re-solved (64 by code, 11 by eye); 6 current affairs facts (November–December 2026) checked by web search.
+- Sources and the new index (1,800 mock questions) are in the private store (`m07.json`, `mocks.jsonl`).
