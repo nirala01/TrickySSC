@@ -15,8 +15,9 @@
 | 11 | T5 | 98/46/6 | 2026-12-22 | 0 repeats, 12 looked at and kept, added to the index | passed | not yet |
 | 12 | T6 | 98/46/6 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 13 | T1 | 98/46/6 | 2026-12-22 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
+| 14 | T2 | 98/46/6 | 2026-12-22 | 0 repeats, 3 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 14** – template T2 (Mixed part → Hindi → GK → Numerical core → Mixed rest), level 98/46/6.
+**Next: Mock 15** – template T3 (GK → Mixed → Hindi → Numerical core), level 98/46/6.
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -300,3 +301,11 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); current affairs facts (October–December 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 41 images, 0 errors.
 - Sources and the new index (4,200 questions) are in the private store (`s12.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Mock 14
+- GK 38, Hindi 37, maths 33, reasoning 42; 22 question figure images (7 questions), 28 solution figures; answers A37 B38 C38 D37.
+- Dedup: repeats and near matches replaced over several rounds; 7 questions were changed at the end because Sectional Set 12 and Group D Mock 15 were added to the stores while this mock was being built (three of them found only by eye: the same logic with other names, and one reversed fact). Final check 0 repeats against 44,110 questions, 3 looked at and kept.
+- Also compared with the private mock stores of RRB Group D (up to Mock 15 and Sectional Set 14), UP Police SI (up to Mock 2) and RRB Station Master (up to Mock 124): 0 repeats (60,210 questions in all). The numbers of each maths and reasoning question were also compared directly.
+- When a store has grown, read the list of its new questions by eye too: ranking and blood-relation questions with other names pass both word checks.
+- All 75 maths and reasoning answers re-solved (69 by code, 6 figure and logic questions by eye); current affairs facts (October–December 2026) checked by web search.
+- Sources and the new index (4,350 questions) are in the private store (`m14.json`, `mocks.jsonl`).
