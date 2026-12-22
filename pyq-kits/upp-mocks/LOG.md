@@ -357,3 +357,12 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Chapters 2-3: 15 more questions replaced because Group D and UPP mocks saved after they were sent ask the same facts (CORRECTIONS.md).
 - Kit: `dedup.py` now also reads other private stores put in `kit/index/ext/` (Group D, Station Master), so every check covers them.
 - Sources and the new index (5,450 mock and chapter questions) are in the private store (`ch-books-authors.json`, `ch-organisations-headquarters.json`, `ch-geography-of-india.json`, updated `ch-awards-honours.json`, `ch-important-days.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Sectional Set 15
+- GK 38, Hindi 37, maths 34, reasoning 41; 21 question figure images (6 questions), 19 solution figures; answers A38 B39 C36 D37.
+- Dedup: repeats and near matches replaced over several rounds; 6 questions (1 GK, 2 Hindi, 2 maths, 1 reasoning) were changed at the end because of Mock 16 and Group D Mock 19 / Sectional Set 18, which were added while this set was being built, and because of a last direct comparison of the numbers. Checked again after chapters 4-6 were added. Final check 0 repeats against 45,040 questions, 10 looked at and kept.
+- Also compared with the private mock stores of RRB Group D (up to Mock 19 and Sectional Set 18), UP Police SI (up to Mock 2), RRB Station Master (up to Mock 125) and the RRB Group D PYQ kits: 0 repeats (70,160 questions in all). The numbers of each maths and reasoning question were also compared directly.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); 6 current affairs facts (October–December 2026) checked by web search.
+- A series term such as the letter Q followed by a number is stopped by `checks.py` (it looks like a question number): use other letters.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 40 images, 0 errors.
+- Sources and the new index (5,600 mock and chapter questions) are in the private store (`s15.json`, `mocks.jsonl`).
