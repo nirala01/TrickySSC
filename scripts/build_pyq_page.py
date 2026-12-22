@@ -609,6 +609,12 @@ def organize(papers):
         if p.get("questionCount"):
             g["questionCount"] = p.get("questionCount")
 
+    # An old-pattern English paper is the same in both languages, so only its English version is listed: the
+    # website and the app then open it directly, without asking for a language.
+    for g in groups.values():
+        if (old_t2(g) or ("",))[0] == "English Language" and "en" in g["langs"]:
+            g["langs"].pop("hi", None)
+
     by_year = defaultdict(list)
     for g in groups.values():
         by_year[g["year"]].append(g)
@@ -1698,7 +1704,8 @@ def render_tier2_page(main_page, ordered):
         raise ValueError("tier-2 page: no Tier II papers found, not writing")
     years = sorted({g["year"] for g in t2_groups}, reverse=True)
     years_txt = (", ".join(years[:-1]) + " and " + years[-1]) if len(years) > 1 else years[0]
-    bilingual = all(("en" in g["langs"] and "hi" in g["langs"]) for g in t2_groups)
+    bilingual = all(("en" in g["langs"] and "hi" in g["langs"]) for g in t2_groups
+                    if (old_t2(g) or ("",))[0] != "English Language")
 
     def _yrs(gs):
         ys = sorted({g["year"] for g in gs}, reverse=True)
