@@ -53,6 +53,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - GK 38, Hindi 37, maths 33, reasoning 42; 23 question figure images (8 questions), 21 solution figures; answers A37 B38 C38 D37.
 - Dedup: 13 repeats and 5 near matches found while writing were replaced; final check 0 repeats, 9 looked at and kept.
 - All maths and reasoning answers re-solved (code, and figure questions by eye); 7 current affairs facts (July–December 2026) checked by web search.
+- New: `kit/revcheck.py` finds the same fact asked the other way round (dedup does not); 22 such cases were found and replaced.
 - Sources and the new index are in the private store (`m02.json`, `mocks.jsonl`).
 
 ## 2026-12-19 – Mock 3
@@ -60,6 +61,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Dedup: 18 questions replaced while writing (repeats and near matches); final check 0 repeats, 10 looked at and kept.
 - All maths and reasoning answers re-solved (64 by code, 11 by eye); 7 current affairs facts (October–December 2026) and the 2026 award question checked by web search.
 - `dedup.py` made stricter: a bilingual answer now also matches a bank that has one language only, and ँ/ं and dotted/undotted Hindi letters count as one spelling. Re-checked with it, Mock 2 has one real repeat (Q71, same fact as an SSC GD mock question); to be replaced before Mock 2 is uploaded if Ashish agrees.
+- New: `kit/revcheck.py` finds the same fact asked the other way round (dedup does not); 22 such cases were found and replaced.
 - Sources and the new index are in the private store (`m03.json`, `mocks.jsonl`).
 
 ## 2026-12-19 – sectional series started (Ashish said yes to the website, uploader, app and Test 1 free)
@@ -73,6 +75,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Dedup: 12 repeats and 13 near matches found after writing were replaced; final check 0 repeats against 22,392 questions, 11 looked at and kept.
 - All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); 7 current affairs facts (October–December 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 0 errors.
+- New: `kit/revcheck.py` finds the same fact asked the other way round (dedup does not); 22 such cases were found and replaced.
 - Sources and the new index are in the private store (`s01.json`, `mocks.jsonl`).
 
 ## 2026-12-21 – Mock 2: two repeats replaced
@@ -96,6 +99,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Dedup: ideas checked before writing; 17 questions replaced or given new words and numbers after it (repeats and near matches); final check 0 repeats against 40,190 questions, 8 looked at and kept.
 - All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); 6 current affairs facts (April–December 2026) and the 2026 award questions checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 42 images, 0 errors.
+- New: `kit/revcheck.py` finds the same fact asked the other way round (dedup does not); 22 such cases were found and replaced.
 - Sources and the new index are in the private store (`s02.json`, `mocks.jsonl`).
 
 ## 2026-12-22 – Mock 4
@@ -104,6 +108,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); 7 current affairs facts (October–December 2026) checked by web search.
 - `dedup.py`: two "turns" questions with the same angles in the same order are now a REPEAT (angles were ignored before, so such a pair was missed). Mocks 1–3 and Sectional Sets 1–2 re-checked with it: 0 repeats. One new LOOK, Mock 2 Q143 against Sectional Set 2: same question type, another time and answer, so it is not a repeat (reason still to be written in `m02` when that file is next opened).
 - Two chats may build at the same time: read the store's version again just before saving, and if it changed, take the new `mocks.jsonl`, run `check` and `add` again, then save.
+- New: `kit/revcheck.py` finds the same fact asked the other way round (dedup does not); 22 such cases were found and replaced.
 - Sources and the new index are in the private store (`m04.json`, `mocks.jsonl`).
 
 ## 2026-12-22 – Sectional Set 3
@@ -111,12 +116,14 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Dedup: ideas checked before writing; 9 questions replaced or changed after the first check, and 20 more because Mock 4 was added to the store while this set was being built (repeats, and near matches read by eye). Final check 0 repeats against 40,490 questions, 15 looked at and kept.
 - All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); 7 current affairs facts (June–December 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 42 images, 0 errors.
+- New: `kit/revcheck.py` finds the same fact asked the other way round (dedup does not); 22 such cases were found and replaced.
 - Sources and the new index (1,050 mock questions) are in the private store (`s03.json`, `mocks.jsonl`).
 
 ## 2026-12-22 – Mock 5
 - GK 38, Hindi 37, maths 33, reasoning 42; 22 question figure images (7 questions), 26 solution figures; answers A38 B37 C38 D37.
 - Dedup: about 35 questions replaced or given new words and numbers (repeats, and near matches read by eye); 17 of them because Sectional Set 3 was added to the store while this mock was being built. Final check 0 repeats against 40,640 questions, 12 looked at and kept.
 - All 75 maths and reasoning answers re-solved (69 by code, 6 by eye); 7 current affairs facts (October–December 2026) checked by web search.
+- New: `kit/revcheck.py` finds the same fact asked the other way round (dedup does not); 22 such cases were found and replaced.
 - Sources and the new index (1,200 mock questions) are in the private store (`m05.json`, `mocks.jsonl`).
 
 ## 2026-12-22 – Sectional Set 4
@@ -125,12 +132,14 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Also compared with papers the bank does not hold: the private mock stores of RRB Group D, UP Police SI and RRB Station Master, and the Group D PYQ kits. 8 questions replaced because of them (mostly current affairs). Worth doing for every new mock until the kit's bank includes these stores.
 - All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); 7 current affairs facts (October–December 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 42 images, 0 errors.
+- New: `kit/revcheck.py` finds the same fact asked the other way round (dedup does not); 22 such cases were found and replaced.
 - Sources and the new index (1,350 mock questions) are in the private store (`s04.json`, `mocks.jsonl`).
 
 ## 2026-12-22 – Mock 6
 - GK 38, Hindi 37, maths 33, reasoning 42; 22 question figure images (7 questions), 24 solution figures; answers A37 B38 C38 D37.
 - Dedup: about 45 questions replaced or given new words and numbers (repeats, and near matches read by eye); 15 of them because Sectional Set 4 was added to the store while this mock was being built. Final check 0 repeats against 40,940 questions, 8 looked at and kept.
 - All 75 maths and reasoning answers re-solved (68 by code, 7 by eye); 6 current affairs facts (July–December 2026) checked by web search.
+- New: `kit/revcheck.py` finds the same fact asked the other way round (dedup does not); 22 such cases were found and replaced.
 - Sources and the new index (1,500 mock questions) are in the private store (`m06.json`, `mocks.jsonl`).
 
 ## 2026-12-22 – Sectional Set 5
@@ -140,6 +149,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - The tool does not see the same fact asked the other way round (answer in the question): read the new mock's GK and Hindi list by eye as well.
 - All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); 7 current affairs facts (June–December 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 40 images, 0 errors.
+- New: `kit/revcheck.py` finds the same fact asked the other way round (dedup does not); 22 such cases were found and replaced.
 - Sources and the new index (1,650 mock questions) are in the private store (`s05.json`, `mocks.jsonl`).
 
 ## 2026-12-22 – Mock 7
@@ -147,6 +157,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Dedup: about 30 questions replaced or given new words and numbers after the first check (repeats, and near matches read by eye); 9 of them because Sectional Set 5 was added to the store while this mock was being built. Final check 0 repeats against 41,240 questions, 11 looked at and kept.
 - Also compared with the private stores of RRB Group D, UP Police SI and RRB Station Master, which the bank does not hold.
 - All 75 maths and reasoning answers re-solved (64 by code, 11 by eye); 6 current affairs facts (November–December 2026) checked by web search.
+- New: `kit/revcheck.py` finds the same fact asked the other way round (dedup does not); 22 such cases were found and replaced.
 - Sources and the new index (1,800 mock questions) are in the private store (`m07.json`, `mocks.jsonl`).
 
 ## 2026-12-22 – Sectional Set 6
@@ -162,13 +173,14 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | # | Chapter | chapterId | Tests × Q | Level per test (E/M/H) | Answers A/B/C/D | Notes gaps | Dedup | CSVs + checks | Uploaded |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Counting Figures | reason.counting-figures | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/37/38/38 | 0 | 0 repeats, 3 looked at and kept | passed | not yet |
-| 2 | Awards and Honours | upch.awards-honours | 6 × 25 | same | 38/36/38/38 | 27 | 0 repeats, 15 looked at and kept | passed | not yet |
-| 3 | Important Days | upch.important-days | 6 × 25 | same | 38/38/37/37 | 29 | 0 repeats, 12 looked at and kept | passed | not yet |
+| 2 | Awards and Honours | upch.awards-honours | 6 × 25 | same | 38/36/38/38 | 30 | 0 repeats, 16 looked at and kept | passed | not yet |
+| 3 | Important Days | upch.important-days | 6 × 25 | same | 38/38/37/37 | 29 | 0 repeats, 13 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
 - Counting Figures: 150 figure and formula questions; every answer counted twice (exact and raster counter) and every stem figure looked at by eye; part-wise solution figures. 1 replaced in dedup (a formula question that repeated a chapter-page example).
-- Awards and Honours: 150 written; 11 replaced in dedup (repeats of Mocks 4, 6, 7, Sectional Sets 2-5, the Group D store and Important Days); Pass 2 (separate solve from question and options only): 150/150 matched the key, 3 wordings tightened; 3 facts dropped while writing.
-- Important Days: 150 written; 14 replaced in dedup (repeats of Mocks 4-7, Sectional Sets 2-5 and the Group D store, and near matches of UP Police PYQs); Pass 2: 150/150 matched the key; 11 facts dropped while writing.
-- Dedup was run against the bank (39,590), every UP Police Constable and SI mock in the private stores (2,250 with the chapters), and the private Group D and Station Master stores (12,300). Two mocks and one sectional set were added to the store while the chapters were being built; the chapters were checked again after each.
+- Awards and Honours: 150 written; 21 questions replaced (24 replacements): repeats of Mocks 4, 6, 7, Sectional Sets 2-5, the Group D store and Important Days, and 13 facts that another paper already states the other way round. Pass 2 (separate solve from question and options only): 150/150 matched the key, then 16/16 of the new questions; 4 wordings or options tightened; 3 facts dropped while writing.
+- Important Days: 150 written; 23 questions replaced (26 replacements): repeats of Mocks 4-7, Sectional Sets 2-5 and the Group D store, near matches of UP Police PYQs, and 9 facts asked the other way round elsewhere. Pass 2: 150/150 matched the key, then 14/14 of the new questions; 11 facts dropped while writing.
+- Dedup was run against the bank (39,590), every UP Police Constable and SI mock in the private stores (2,400 with the chapters, up to Sectional Set 6), and the private Group D and Station Master stores (12,300). One mock and two sectional sets were added to the store while the chapters were being built; the chapters were checked again after each.
+- New: `kit/revcheck.py` finds the same fact asked the other way round (dedup does not); 22 such cases were found and replaced.
 - Sources and the new index are in the private store (`ch-counting-figures.json`, `ch-awards-honours.json`, `ch-important-days.json`, `mocks.jsonl`). Mock chats now also check against these 450 questions.
