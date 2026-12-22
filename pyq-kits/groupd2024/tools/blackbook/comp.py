@@ -73,7 +73,7 @@ for f in sorted(glob.glob(f'{W0}/hi{N}_*.txt')):
             assert p in t,(n,'break phrase',p); t=re.sub(r' ?'+re.escape(p),lambda _:'||'+p,t,count=1)
         h=d['H']
         for a,b in MAC.items(): h=h.replace(a,b)
-        assert '{' not in re.sub(r'\\\(.*?\\\)','',h),(n,h[:60])
+        assert not re.search(r'\{[A-Z][A-Z0-9]*\}',re.sub(r'\\\(.*?\\\)','',h)),(n,h[:60])      # an unknown {MACRO}; curly brackets in a sum are fine
         o=[en(e.get(x,'')) for x in 'ABCD']; hh=d['O'].split(' ~ ') if 'O' in d else ['=']*4
         assert len(hh)==4,(n,'options',hh); ls=[]
         for x,a,b in zip('ABCD',o,hh):
