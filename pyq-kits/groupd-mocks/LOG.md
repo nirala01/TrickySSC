@@ -80,3 +80,10 @@
 - `kit/index/bank-groupd.jsonl.gz` now has 7,000 questions of the real Group D papers (5,800 before), because more 2024 shifts were converted. Set 8 was checked against it.
 - Rebuilt again later the same day: 7,400 questions (sets 79, 83, 87 and 90 of 2024 added). Set 10 was checked against it.
 - The UP Police kit's dedup now reads the 120 nearest questions, so it finds more: after a `git pull`, run the check of a finished set once more (it found one more repeat in Set 10).
+
+## 2026-12-22 – check of the live full mocks 1–24
+- All 4,800 live documents (2,400 questions, English and Hindi) match the source files; every verify script passes; Science, Maths and GA keys read again by eye; 342 figures looked at; 17 doubtful current affairs facts searched again on the web. No wrong key found.
+- Corrected in Firestore, the source files and the private store: one date (Mock 15 Q89).
+- Repeats between two full mocks replaced by new questions, same chapter, difficulty and key letter: Mock 17 Q11, Mock 19 Q19 and Q38, Mock 21 Q41, Mock 22 Q4, Mock 23 Q18. The new figures of Mock 19 Q38 and Mock 22 Q4 are in Firebase Storage (`..._sol_v2.png`).
+- Mocks 1–3 are live in the order of the real paper (Science 1–25, Maths 26–50, Reasoning 51–80, GA 81–100); their files in the private store still have the old order.
+- When a new mock is compared, look at the nearest full mocks by eye too: these six repeats had passed the automatic check.
