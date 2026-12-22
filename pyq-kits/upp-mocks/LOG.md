@@ -35,8 +35,9 @@
 | 10 | GK 10, Hindi 60, Numerical 110, Reasoning 160 | 98/46/6 | 2026-12-22 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 | 11 | GK 11, Hindi 61, Numerical 111, Reasoning 161 | 98/46/6 | 2026-12-22 | 0 repeats, 12 looked at and kept, added to the index | passed | not yet |
 | 12 | GK 12, Hindi 62, Numerical 112, Reasoning 162 | 98/46/6 | 2026-12-22 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
+| 13 | GK 13, Hindi 63, Numerical 113, Reasoning 163 | 98/46/6 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 13** (`s13`, ids 13 / 63 / 113 / 163), level 98/46/6.
+**Next set: Sectional Set 14** (`s14`, ids 14 / 64 / 114 / 164), level 98/46/6.
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -309,3 +310,11 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - When a store has grown, read the list of its new questions by eye too: ranking and blood-relation questions with other names pass both word checks.
 - All 75 maths and reasoning answers re-solved (69 by code, 6 figure and logic questions by eye); current affairs facts (October–December 2026) checked by web search.
 - Sources and the new index (4,350 questions) are in the private store (`m14.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Sectional Set 13
+- GK 38, Hindi 37, maths 34, reasoning 41; 21 question figure images (7 questions), 18 solution figures; answers A38 B38 C37 D37.
+- Dedup: repeats and near matches replaced over several rounds; 14 questions (4 GK, 3 Hindi, 4 maths, 3 reasoning) were changed at the end because Mock 14, Group D Mock 16 and Group D Sectional Set 15 were added to the stores while this set was being built (several found only by eye). Final check 0 repeats against 43,940 questions, 9 looked at and kept.
+- Also compared with the private mock stores of RRB Group D (up to Mock 16 and Sectional Set 15), UP Police SI (up to Mock 2), RRB Station Master (up to Mock 124) and the RRB Group D PYQ kits: 0 repeats (67,958 questions in all). The numbers of each maths and reasoning question were also compared directly.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); current affairs facts (October–December 2026) checked by web search.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 39 images, 0 errors.
+- Sources and the new index (4,500 questions) are in the private store (`s13.json`, `mocks.jsonl`).
