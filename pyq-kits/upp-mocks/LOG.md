@@ -16,8 +16,9 @@
 | 12 | T6 | 98/46/6 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 13 | T1 | 98/46/6 | 2026-12-22 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
 | 14 | T2 | 98/46/6 | 2026-12-22 | 0 repeats, 3 looked at and kept, added to the index | passed | not yet |
+| 15 | T3 | 98/46/6 | 2026-12-22 | 0 repeats, 12 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 15** – template T3 (GK → Mixed → Hindi → Numerical core), level 98/46/6.
+**Next: Mock 16** – template T4 (Mixed → Hindi → GK → Numerical core), level 98/46/6.
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -318,3 +319,11 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); current affairs facts (October–December 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 39 images, 0 errors.
 - Sources and the new index (4,500 questions) are in the private store (`s13.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Mock 15
+
+- Template T3, level 98 easy / 46 moderate / 6 hard, 22 question figures and 31 solution figures, answers A 38 / B 37 / C 38 / D 37.
+- Dedup: repeats and near matches replaced over several rounds; 11 questions (6 GK, 3 Hindi, 2 maths/reasoning) were changed at the end because Sectional Set 13, Group D Mock 17 and Group D Sectional Set 16 were added to the stores while this mock was being built (two GK repeats against the Group D store were found only by eye, not by the script). Final check 0 repeats against 44,410 questions, 12 looked at and kept.
+- Also compared with the private mock stores of RRB Group D (up to Mock 17 and Sectional Set 16), UP Police SI (up to Mock 2) and RRB Station Master (up to Mock 125): 0 repeats (61,010 questions in all). The numbers of each maths and reasoning question were also compared directly.
+- All 71 maths and reasoning answers that can be computed were solved again by code; the four option-figure questions were checked by eye. `checks.py`: none failed.
+- Lesson: read the current-affairs questions of every newly added Group D mock by eye; the same fact in other words can stay under the script's limit.
