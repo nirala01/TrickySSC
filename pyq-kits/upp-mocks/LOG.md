@@ -10,8 +10,9 @@
 | 6 | T6 | 105/41/4 | 2026-12-22 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 | 7 | T1 | 105/41/4 | 2026-12-22 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 | 8 | T2 | 105/41/4 | 2026-12-22 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
+| 9 | T3 | 98/46/6 | 2026-12-22 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 9** – template T3 (GK → Mixed → Hindi → Numerical core), level 98/46/6.
+**Next: Mock 10** – template T4 (Mixed → Hindi → GK → Numerical core), level 98/46/6.
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -203,3 +204,11 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); current affairs facts (2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 38 images, 0 errors.
 - Sources and the new index (2,700 questions) are in the private store (`s07.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Mock 9
+- GK 38, Hindi 37, maths 33, reasoning 42; 22 question figure images (7 questions), 27 solution figures; answers A37 B38 C37 D38. First mock of the 98/46/6 level.
+- Dedup: about 50 questions replaced or given new words and numbers (repeats, and near matches read by eye); 4 of them because Sectional Set 7 and new Group D papers were added to the stores while this mock was being built. Final check 0 repeats against 42,610 questions.
+- Also compared with the private mock stores of RRB Group D (up to Mock 8), UP Police SI and RRB Station Master (up to Mock 117): 0 repeats.
+- GK and Hindi also read with the rule of `revcheck.py` (same fact asked the other way round): one Hindi question replaced.
+- All 75 maths and reasoning answers re-solved (56 by code, 19 by hand or by eye); current affairs facts (July–December 2026) checked by web search.
+- Sources and the new index (2,850 questions) are in the private store (`m09.json`, `mocks.jsonl`).
