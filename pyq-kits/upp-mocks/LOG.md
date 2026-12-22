@@ -22,8 +22,9 @@
 | 18 | T6 | 91/51/8 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 19 | T1 | 91/51/8 | 2026-12-22 | 0 repeats, 2 looked at and kept, added to the index | passed | not yet |
 | 20 | T2 | 91/51/8 | 2026-12-22 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
+| 21 | T3 | 91/51/8 | 2026-12-22 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 21** – template T3 (GK → Mixed → Hindi → Numerical core), level 91/51/8.
+**Next: Mock 22** – template T4 (Mixed → Hindi → GK → Numerical core), level 91/51/8.
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -449,3 +450,11 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved (71 by code, 4 option-figure questions by eye); 7 current affairs facts (July–November 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 39 images, 0 errors.
 - Sources and the new index (6,800 mock and chapter questions) are in the private store (`s19.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Mock 21
+- Template T3, level 91/51/8; GK 38, Hindi 37, maths 33, reasoning 42; 22 question figure images (7 questions), 54 solution figures; answers A38 B37 C37 D38.
+- Dedup: about 35 questions replaced over several rounds; the last 4 (2 GK, 1 Hindi, 1 reasoning) were changed because Sectional Set 19 was added to the store while this mock was being built. The script marked only 1 of these 4; the other 3 were found by reading the new set by eye. Final check 0 repeats against 64,810 questions (bank, UPP mocks, sets and chapter tests, Group D up to Mock 24 and Set 24, UP Police SI up to Mock 2, Station Master up to Mock 125 and the live mocks), 10 looked at and kept.
+- Lesson: for direction questions, compare the start direction and the order of turns, not only the numbers. All two-leg walks (turn once, find the distance) are used up many times; two persons walking from one point is still open.
+- Lesson: a false weight of 960 g, "read part of a book" fractions, and "largest and smallest number from given digits" are used up.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 option-figure questions by eye); current affairs facts (June–September 2026) checked by web search.
+- Sources and the new index (6,950 mock and chapter questions) are in the private store (`m21.json`, `mocks.jsonl`).
