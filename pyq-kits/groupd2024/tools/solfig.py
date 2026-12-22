@@ -127,13 +127,13 @@ def right_tri(out, base, height, base_l, height_l, hyp_l, ang_l, foot='', top=''
     if foot: ax.text(-0.02 * s, -0.09 * s, foot, ha='center', va='center', fontsize=12)
     if low: ax.text(base / 2, -0.21 * s, low, ha='center', va='center', fontsize=12.5)
     save(fig, ax, out)
-def bisect_quad(out, lines):   # quadrilateral PQRS, bisectors of R and S meeting at T (not to scale)
+def bisect_quad(out, lines, names='PQRST'):   # quadrilateral PQRS, bisectors of R and S meeting at T (not to scale); names = other letters for P Q R S T
     P, Q, R, S = (0, 0), (6, 0), (4.6, 3.6), (1.3, 3.3)
     def bis(A, B, C):
         u = [(B[i] - A[i]) / math.dist(A, B) for i in (0, 1)]; v = [(C[i] - A[i]) / math.dist(A, C) for i in (0, 1)]; return u[0] + v[0], u[1] + v[1]
     a, b = bis(R, Q, S), bis(S, P, R); D = a[0] * -b[1] + a[1] * b[0]; t = ((S[0] - R[0]) * -b[1] + (S[1] - R[1]) * b[0]) / D; T = R[0] + t * a[0], R[1] + t * a[1]
     fig, ax = new(5.6, 5); ax.add_patch(Polygon([P, Q, R, S], fc=FILL, ec='black', lw=1.5))
     for X in (R, S): ax.plot(*zip(X, T), color='#c0392b', lw=1.5)
-    for X, n, o in ((P, 'P', (-0.25, -0.1)), (Q, 'Q', (0.25, -0.1)), (R, 'R', (0.2, 0.25)), (S, 'S', (-0.2, 0.25)), (T, 'T', (0, -0.28))): ax.text(X[0] + o[0], X[1] + o[1], n, fontsize=13, fontweight='bold', ha='center', va='center')
+    for X, n, o in ((P, names[0], (-0.25, -0.1)), (Q, names[1], (0.25, -0.1)), (R, names[2], (0.2, 0.25)), (S, names[3], (-0.2, 0.25)), (T, names[4], (0, -0.28))): ax.text(X[0] + o[0], X[1] + o[1], n, fontsize=13, fontweight='bold', ha='center', va='center')
     for i, l in enumerate(lines): note(ax, 3, -0.75 - 0.45 * i, l, 12)
     save(fig, ax, out)
