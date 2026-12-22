@@ -11,8 +11,9 @@
 | 7 | T1 | 105/41/4 | 2026-12-22 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 | 8 | T2 | 105/41/4 | 2026-12-22 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 | 9 | T3 | 98/46/6 | 2026-12-22 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
+| 10 | T4 | 98/46/6 | 2026-12-22 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 10** – template T4 (Mixed → Hindi → GK → Numerical core), level 98/46/6.
+**Next: Mock 11** – template T5 (Hindi → Mixed (part) → GK → Numerical core → Mixed (rest)), level 98/46/6.
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -222,3 +223,12 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye), also from the finished CSVs; current affairs facts (September–December 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 37 images, 0 errors.
 - Sources and the new index (3,000 questions) are in the private store (`s08.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Mock 10
+- GK 38, Hindi 37, maths 33, reasoning 42; 22 question figure images (7 questions), 25 solution figures; answers A38 B37 C37 D38.
+- Dedup: the first check found 24 repeats and 18 near matches; all were replaced or looked at, and more after reading the weaker matches by eye. Four questions were replaced at the end because Sectional Set 8 was added to the store while this mock was being built. Final check 0 repeats against 42,910 questions, 11 looked at and kept.
+- Also compared with the private mock stores of RRB Group D (up to Mock 9), UP Police SI and RRB Station Master (up to Mock 119), and the Group D 2024 and 2025 PYQ kits (64,410 questions with the kit's own bank): 0 repeats.
+- GK and Hindi also read for the same fact asked the other way round; such cases were replaced.
+- All 75 maths and reasoning answers re-solved (69 by code, 6 figure questions by eye); 7 current affairs facts (September–December 2026) checked by web search.
+- `dedup.py check` now reads the 120 nearest questions of each new question, not 25: the shorter list had hidden real repeats of coding and word-formation questions.
+- Sources and the new index (3,150 questions) are in the private store (`m10.json`, `mocks.jsonl`).

@@ -182,7 +182,7 @@ def check(mid, quiet=False):
     B = [b for b in load() if not b['id'].startswith(mid + ' ')]; I = Index(B); bad = []; look = []
     for r in R:
         n = r['id'].split('Q')[-1]; hit = None
-        for sim, i in I.near(r, 25):
+        for sim, i in I.near(r, 120):
             v = verdict(r, B[i], sim)
             if v and (hit is None or (v[0] == 'REPEAT' and hit[0] == 'LOOK')): hit = (*v, sim, B[i])
         if hit: (bad if hit[0] == 'REPEAT' else look).append((n, hit, r))
