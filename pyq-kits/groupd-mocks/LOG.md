@@ -11,8 +11,9 @@
 | 5 (`m005`) | A1 78/21/1 | 2026-12-22 | done: 18 changed (9 repeats, 9 too close; 6 of the 18 against Sectional Set 5, added to the store the same day), 20 looked at and kept | 4 CSVs + figures docx (1 question figure, 13 solution figures), checks clean | Nov–Dec 2026, 7 of 8 from Dec 2026 (other GA from Sep 2026) | not yet – first upload with dry run |
 | 6 (`m006`) | A1 78/21/1 | 2026-12-22 | done: 12 changed (7 repeats and same facts on the first checks, 5 against Sectional Set 6, added to the store the same day), 20 looked at and kept | 4 CSVs + figures docx (no question figure, 13 solution figures), checks clean | Mar–Dec 2026, 8 of 9 from Dec 2026 (other GA from Jan 2026) | not yet – first upload with dry run |
 | 7 (`m007`) | A1 78/21/1 | 2026-12-22 | done: 11 changed (9 repeats, 2 too close), 13 looked at and kept | 4 CSVs + figures docx (1 question figure, 13 solution figures), checks clean | Nov–Dec 2026, 4 of 8 from Dec 2026 (other GA from Sep 2026) | not yet – first upload with dry run |
+| 8 (`m008`) | A1 78/21/1 | 2026-12-22 | done: 17 changed (8 repeats and 1 too close on the first checks, 8 against Sectional Set 7, added to the store the same day), 20 looked at and kept | 4 CSVs + figures docx (no question figure, 12 solution figures), checks clean | Nov–Dec 2026, 8 of 9 from Dec 2026 (other GA Dec 2026) | not yet – first upload with dry run |
 
-**Next: Mock 8** (`m008`) – level A1. Data interpretation as a table written in lines (Mock 7 had a drawn bar graph). Shifts read: Mock 1 set02, Mock 2 set03, Mock 3 set04, Mock 4 set05, Mock 5 set06, Mock 6 set07, Mock 7 set08.
+**Next: Mock 9** (`m009`) – level A1. Data interpretation as a drawn bar graph or pie chart (Mock 8 had a table written in lines). Shifts read: Mock 1 set02, Mock 2 set03, Mock 3 set04, Mock 4 set05, Mock 5 set06, Mock 6 set07, Mock 7 set08, Mock 8 set09.
 
 ## Sectional sets (one set = Test NN of Maths, Reasoning, General Science, General Awareness)
 
@@ -29,7 +30,7 @@
 **Next set: Sectional Set 8** (`s08`) – level A. Data interpretation as a table written in lines (Set 7 had a drawn bar graph). Shifts read: Set 1 set02, Set 2 set03, Set 3 set04, Set 4 set05, Set 5 set06, Set 6 set07, Set 7 set08.
 **In `sol_*.txt` a body line must not begin with a person or letter called T, S or F followed by a space** (`T is on Tuesday`, `T → U`): the build reads it as a trick / step / fact line. Begin it with another word.
 **At most one `$` in a question** (the checks stop on two): leave it out of symbol series or use it once.
-**Before packing any paper, read `mocks.jsonl` from the store again:** another chat may have added a paper meanwhile (Set 1 met 6 repeats of Mock 1 this way, Set 3 met 1 repeat and 4 same facts of Mock 3).
+**Before packing any paper, read `mocks.jsonl` from the store again:** another chat may have added a paper meanwhile (Set 1 met 6 repeats of Mock 1 this way, Set 3 met 1 repeat and 4 same facts of Mock 3). Then also read the new paper's Science and General Awareness questions by eye: for Mock 8 the word match flagged only 2 of the 7 same facts in Set 7.
 
 ## 2026-12-22 – kit made
 - Blueprint, plan and type register counted from the 42 converted shifts of August 2026 (4,200 questions): `kit/plan.py`, `kit/register.py`.
