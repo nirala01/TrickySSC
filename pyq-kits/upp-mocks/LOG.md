@@ -190,8 +190,11 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | # | Chapter | chapterId | Tests × Q | Level per test (E/M/H) | Answers A/B/C/D | Notes gaps | Dedup | CSVs + checks | Uploaded |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Counting Figures | reason.counting-figures | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/37/38/38 | 0 | 0 repeats, 3 looked at and kept | passed | not yet |
-| 2 | Awards and Honours | upch.awards-honours | 6 × 25 | same | 38/36/38/38 | 30 | 0 repeats, 16 looked at and kept | passed | not yet |
-| 3 | Important Days | upch.important-days | 6 × 25 | same | 38/38/37/37 | 29 | 0 repeats, 13 looked at and kept | passed | not yet |
+| 2 | Awards and Honours | upch.awards-honours | 6 × 25 | same | 38/36/38/38 | 30 | 0 repeats, 15 looked at and kept | passed | not yet |
+| 3 | Important Days | upch.important-days | 6 × 25 | same | 38/38/37/37 | 27 | 0 repeats, 17 looked at and kept | passed | not yet |
+| 4 | Books and Authors | upch.books-authors | 4 × 25 (notes too thin for 6) | T1-3 18/6/1, T4 15/8/2 | 25/25/24/26 | 20 | 0 repeats, 4 looked at and kept | passed | not yet |
+| 5 | Organisations and Headquarters | upch.organisations-headquarters | 6 × 25 (notes too thin for 10) | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 15 | 0 repeats, 19 looked at and kept | passed | not yet |
+| 6 | Geography of India | upch.geography-of-india | 10 × 25 | T1-6 18/6/1, T7-8 15/8/2, T9-10 14/9/2 | 63/61/62/64 | 26 | 0 repeats, 35 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -345,3 +348,12 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: two chats building side by side pick the same figure object, the same date and the same number triple; most of these were found only by reading the list of new questions by eye. Same ranking logic with other names also passes both word checks.
 - All 75 maths and reasoning answers re-solved (71 by code, 4 option-figure questions by eye); current affairs facts (February–December 2026) checked by web search.
 - Sources and the new index (4,950 questions) are in the private store (`m16.json`, `mocks.jsonl`).
+
+### 2026-12-22 – chapters 4-6
+- PYQ counts: Books and Authors 32 (Constable) → 6 tests planned; Organisations 61 → 10; Geography of India 75 → 10.
+- Books and Authors cut to 4 tests and Organisations to 6: after leaving out every notes fact that a PYQ, a mock or another chapter already asks, the notes could not keep the later tests 80% inside the notes. Test 4 / tests 5-6 were rebalanced to the harder level with questions from the dropped tests.
+- Written 150 + 250 + 250; kept 100 + 150 + 250. Replaced before the end: about 35 ideas while writing (already asked somewhere, often the other way round), 4 after the dedup check, 4 more after Group D and UPP mocks saved during the build. Facts dropped as unconfirmed: 5 + 11 + 30.
+- Pass 2 (separate solve from question and options only): 500/500 matched the key, then 10/10 of the late replacements; 3 wordings or options tightened (proved coal reserves, Hindi language group, an SPG year option).
+- Chapters 2-3: 15 more questions replaced because Group D and UPP mocks saved after they were sent ask the same facts (CORRECTIONS.md).
+- Kit: `dedup.py` now also reads other private stores put in `kit/index/ext/` (Group D, Station Master), so every check covers them.
+- Sources and the new index (5,450 mock and chapter questions) are in the private store (`ch-books-authors.json`, `ch-organisations-headquarters.json`, `ch-geography-of-india.json`, updated `ch-awards-honours.json`, `ch-important-days.json`, `mocks.jsonl`).

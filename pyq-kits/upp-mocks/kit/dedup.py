@@ -126,6 +126,10 @@ def load():
     B += [json.loads(x) for x in open(MOCKS, encoding='utf-8') if x.strip()]
     if os.path.exists(SIMOCKS): B += [json.loads(x) for x in open(SIMOCKS, encoding='utf-8') if x.strip()]
     elif any(a.startswith('ch-') for a in sys.argv): sys.exit('STOP: kit/index/si-mocks.jsonl is missing (mocks.jsonl of the private page "UPSI mock store"); chapter tests are shared with SI, so they are checked against the SI mocks too.')
+    for f in sorted(glob.glob(f'{KIT}/index/ext/*.jsonl')):   # other private stores (Group D, Station Master ...), read when present
+        tag = os.path.basename(f)[:-6]
+        for x in open(f, encoding='utf-8'):
+            if x.strip(): r = json.loads(x); r['id'] = f'{tag}/{r["id"]}'; B.append(r)
     return B
 
 class Index:
