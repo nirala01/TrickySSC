@@ -157,7 +157,10 @@ def norm_exam(v):
     if v in ("up-police-si", "upsi"): return "up-police-si"            # TSSC-UPSI-PYQ-V1: not an SSC exam — never prefix it
     return v if v.startswith(("ssc-", "rrb-")) else ("ssc-" + v if v else "")
 
+HELD_FIX = {"2022-03-06": "2023-03-06", "2022-03-07": "2023-03-07"}   # TSSC-HELDFIX: CGL 2022 Tier II, uploaded with the wrong year (heldOn itself is unchanged)
+
 def pretty_date(held):
+    held = HELD_FIX.get(str(held or "")[:10], held)
     try:
         d = dt.date.fromisoformat(str(held)[:10]); return d.strftime("%d %b %Y").lstrip("0")
     except Exception:

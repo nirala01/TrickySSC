@@ -558,6 +558,16 @@ def _unwrap(value):
 # ---------------------------------------------------------------------------
 # 2. ORGANIZE: merge EN/HI, group by year
 # ---------------------------------------------------------------------------
+# TSSC-HELDFIX: these two SSC CGL 2022 Tier II papers were uploaded with the wrong year.
+# heldOn stays as stored (paperIds, test links and saved attempts use it); only the date
+# shown on the page and the sort order use the real date.
+HELD_FIX = {"2022-03-06": "2023-03-06", "2022-03-07": "2023-03-07"}
+
+
+def real_date(held_on):
+    return HELD_FIX.get(held_on, held_on)
+
+
 def organize(papers):
     """
     Returns: { year: [ paper_group, ... ] } sorted newest year first,
@@ -610,7 +620,7 @@ def organize(papers):
     for yr in by_year:
         # newest date first; within the same date, shift ascending (1,2,3)
         by_year[yr].sort(
-            key=lambda g: (g["heldOn"], -shift_num(g["shift"])),
+            key=lambda g: (real_date(g["heldOn"]), -shift_num(g["shift"])),
             reverse=True,
         )
         # the reverse=True above flips shift too; re-fix same-date ordering
@@ -660,6 +670,7 @@ def test_url(group, lang):
 
 def pretty_date(held_on):
     # held_on like "2025-09-24"
+    held_on = real_date(held_on)
     try:
         y, m, d = held_on.split("-")
         return f"{int(d)} {MONTHS.get(m, m)} {y}"
@@ -971,7 +982,7 @@ def render(ordered):
                 lang = "en" if "en" in g["langs"] else next(iter(g["langs"]))
                 tnum = "Tier 2" if want_t2 else "Tier 1"
                 date_txt = pretty_date(g["heldOn"]) if g.get("heldOn") else ""
-                held_year = str(g.get("heldOn", ""))[:4]
+                held_year = str(real_date(g.get("heldOn", "")))[:4]
                 if date_txt and held_year and held_year != str(y):
                     date_txt = f"(held {date_txt})"
                 name = " ".join(p for p in (f"SSC CGL {y} {tnum}", date_txt,

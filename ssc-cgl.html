@@ -2291,6 +2291,8 @@
       }
 
       // Count UNIQUE papers (merge en/hi of the same shift+date+tier into one)
+      // TSSC-HELDFIX: CGL 2022 Tier II, uploaded with the wrong year; heldOn itself is unchanged
+      const _realDate = d => ({'2022-03-06':'2023-03-06','2022-03-07':'2023-03-07'})[d] || d || '';
       const _uniqKey = p => (p.year||'') + '|' + (p.shift||'') + '|' + (p.heldOn||'') + '|' + (p.tier||'');
       const uniqueCount = new Set(papers.map(_uniqKey)).size;
       if(countEl) countEl.textContent = uniqueCount + ' Paper' + (uniqueCount!==1?'s':'');
@@ -2299,7 +2301,7 @@
       const _shiftN = p => { const m=(p.shift||'').match(/Shift[- ]?(\d+)/i); return m?parseInt(m[1]):999; };
       papers.sort((a,b) =>
         ((parseInt(b.year)||0)-(parseInt(a.year)||0))   // year: newest first
-        || (b.heldOn||'').localeCompare(a.heldOn||'')    // date: newest first (YYYY-MM-DD)
+        || _realDate(b.heldOn).localeCompare(_realDate(a.heldOn))    // date: newest first (YYYY-MM-DD)
         || (_shiftN(a)-_shiftN(b))                       // shift: 1 → 2 → 3
       );
 
@@ -2356,7 +2358,7 @@
           const p = grp.base;
           const shift = p.shift || '';
           const qCount = p.questionCount || p.count || (isT2?150:100);
-          const dateLabel = p.heldOn ? fmtDate(p.heldOn) : '';
+          const dateLabel = p.heldOn ? fmtDate(_realDate(p.heldOn)) : '';
           const isLast = pi === mergedOrder.length - 1;
           const borderBottom = isLast ? '' : 'border-bottom:1px solid #F1F5F9;';
 

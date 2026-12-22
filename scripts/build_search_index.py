@@ -57,7 +57,7 @@ def paper_entry(url):
     if g('lang') == 'hi':
         return None                                     # one entry per paper (the page has the Hindi switch)
     exam = EXAM.get(g('exam'), g('exam').upper())
-    d = g('heldOn')
+    d = {'2022-03-06': '2023-03-06', '2022-03-07': '2023-03-07'}.get(g('heldOn'), g('heldOn'))   # TSSC-HELDFIX: CGL 2022 Tier II, uploaded with the wrong year
     try:
         y, m, dd = d.split('-'); ds = '%d %s %s' % (int(dd), MON[int(m) - 1], y)
     except Exception:
