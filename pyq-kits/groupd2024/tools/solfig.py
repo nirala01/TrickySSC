@@ -113,3 +113,27 @@ def tower(ax, H, d1, d2, s, a1, a2, hl, dl):
         note(ax, d * s, -0.3, a, 10)
     ax.plot([0, d2 * s + 0.3], [H * s, H * s], 'k', lw=0.8, ls='--')
     note(ax, -1.3, H * s / 2, hl, 11, BLUE); dim(ax, d1 * s, -0.75, d2 * s, -0.75, dl, off=(0, -0.3))
+def cuboid(ax, x, y, l, h, b, ll, hl, bl, title=''):   # front l x h, depth b drawn slanting; labels in blue
+    d = 0.4 * b
+    F = [(x, y), (x + l, y), (x + l, y + h), (x, y + h)]; T = [(x, y + h), (x + l, y + h), (x + l + d, y + h + d), (x + d, y + h + d)]; R = [(x + l, y), (x + l + d, y + d), (x + l + d, y + h + d), (x + l, y + h)]
+    for p, c in ((F, FILL), (T, '#eef4fc'), (R, '#c7d9f1')): ax.add_patch(Polygon(p, fc=c, ec='black', lw=1.3))
+    note(ax, x + l / 2, y - 0.3, ll, 11, BLUE); ax.text(x - 0.12, y + h / 2, hl, ha='right', va='center', fontsize=11, color=BLUE); ax.text(x + l + d / 2 + 0.15, y + d / 2 - 0.12, bl, ha='left', va='center', fontsize=11, color=BLUE)
+    if title: note(ax, x + l / 2, y - 0.75, title, 11.5)
+def right_tri(out, base, height, base_l, height_l, hyp_l, ang_l, foot='', top='', low='', w=5, h=4.4):   # wall / pole on the right, angle at the left foot
+    fig, ax = new(w, h); r = 0.22 * max(base, height)
+    ax.plot([-0.12 * base, 1.2 * base], [0, 0], 'k', lw=1.2); ax.plot([base, base], [0, height * 1.12], 'k', lw=2.6); ax.plot([0, base], [0, height], color=BLUE, lw=2)
+    a = math.degrees(math.atan2(height, base)); ax.add_patch(matplotlib.patches.Arc((0, 0), 2 * r, 2 * r, theta1=0, theta2=a, color='#c0392b', lw=1.3)); u = math.radians(a / 2); ax.text(1.55 * r * math.cos(u), 1.55 * r * math.sin(u), ang_l, ha='center', va='center', fontsize=12, color='#c0392b')
+    s = max(base, height); ax.text(base / 2, -0.09 * s, base_l, ha='center', va='center', fontsize=12); ax.text(base + 0.04 * s, height / 2, height_l, ha='left', va='center', fontsize=12); ax.text(base / 2 - 0.05 * s, height / 2 + 0.05 * s, hyp_l, ha='right', va='center', fontsize=12, color=BLUE)
+    if foot: ax.text(-0.02 * s, -0.09 * s, foot, ha='center', va='center', fontsize=12)
+    if low: ax.text(base / 2, -0.21 * s, low, ha='center', va='center', fontsize=12.5)
+    save(fig, ax, out)
+def bisect_quad(out, lines):   # quadrilateral PQRS, bisectors of R and S meeting at T (not to scale)
+    P, Q, R, S = (0, 0), (6, 0), (4.6, 3.6), (1.3, 3.3)
+    def bis(A, B, C):
+        u = [(B[i] - A[i]) / math.dist(A, B) for i in (0, 1)]; v = [(C[i] - A[i]) / math.dist(A, C) for i in (0, 1)]; return u[0] + v[0], u[1] + v[1]
+    a, b = bis(R, Q, S), bis(S, P, R); D = a[0] * -b[1] + a[1] * b[0]; t = ((S[0] - R[0]) * -b[1] + (S[1] - R[1]) * b[0]) / D; T = R[0] + t * a[0], R[1] + t * a[1]
+    fig, ax = new(5.6, 5); ax.add_patch(Polygon([P, Q, R, S], fc=FILL, ec='black', lw=1.5))
+    for X in (R, S): ax.plot(*zip(X, T), color='#c0392b', lw=1.5)
+    for X, n, o in ((P, 'P', (-0.25, -0.1)), (Q, 'Q', (0.25, -0.1)), (R, 'R', (0.2, 0.25)), (S, 'S', (-0.2, 0.25)), (T, 'T', (0, -0.28))): ax.text(X[0] + o[0], X[1] + o[1], n, fontsize=13, fontweight='bold', ha='center', va='center')
+    for i, l in enumerate(lines): note(ax, 3, -0.75 - 0.45 * i, l, 12)
+    save(fig, ax, out)

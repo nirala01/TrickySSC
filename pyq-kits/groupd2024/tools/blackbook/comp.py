@@ -30,7 +30,7 @@ MAC={'{NOTE}':'(नोट: संक्रियाएँ पूर्ण सं
 '{LN}':'दी गई शृंखला को तार्किक रूप से पूरा करने के लिए प्रश्नवाचक चिह्न (?) के स्थान पर निम्नलिखित में से कौन-सा अक्षर-संख्या समूह आएगा?',
 '{FAR}':'बिंदु A पर पुनः पहुँचने के लिए उसे कितनी दूर (न्यूनतम दूरी) और किस दिशा में गाड़ी चलानी चाहिए? (जब तक निर्दिष्ट न हो, सभी मोड़ केवल 90 डिग्री के हैं।)',
 '{KIN}':'एक निश्चित कूट भाषा में,||A + B का अर्थ है ‘A, B की बहन है’,||A @ B का अर्थ है ‘A, B का भाई है’,||A - B का अर्थ है ‘A, B की पत्नी है’,||और A # B का अर्थ है ‘A, B का पिता है’।'}
-W={'One':'एक','Two':'दो','Three':'तीन','Four':'चार','Five':'पाँच','Six':'छह','None':'कोई नहीं'}
+W={'One':'एक','Two':'दो','Three':'तीन','Four':'चार','Five':'पाँच','Six':'छह','Seven':'सात','Eight':'आठ','Nine':'नौ','None':'कोई नहीं'}
 UN=[(r' days$',' दिन'),(r' years$',' वर्ष'),(r' hours$',' घंटे'),(r' seconds$',' सेकंड'),(r' lakh$',' लाख'),(r' grams$',' ग्राम'),(r' profit$',' लाभ'),(r' loss$',' हानि')]
 def en(t):
     t=t.replace('\u2126','Ω'); t=re.sub(r'([?)]|[a-z][.:]) ?\d{3,6}$',r'\1',t)      # 2024: a stray code number is printed after some stems
@@ -39,13 +39,14 @@ def en(t):
     t=re.sub(r' (?=(?:Statements?:|Conclusions?:|\((?:I|II)\) [A-Z]|Statement I+:|Conclusion \(I+\):|Which of the following (?:is|statements are) correct|Who sits|How many (?:people|boxes) ))','||',t)
     for a,b in (('NH3','NH₃'),('H2O','H₂O'),('H2reduced','H₂ reduced'),('H2(g)','H₂(g)'),('CH2','CH₂'),('MnO2','MnO₂'),('MnCl2','MnCl₂'),('Cl2','Cl₂'),('K2','K₂'),('crosssect','cross-sect'),('singlecell','single-cell'),('singledigit','single-digit'),('twoletter','two-letter'),('lettercluster','letter-cluster'),('evennumber','even-number'),('firstever','first-ever'),('90degree','90-degree'),('interministerial','inter-ministerial'),('ex- post','ex-post'),('five- sixth','five-sixth'),('real- life','real-life'),('90 degrees turns','90-degree turns'),('90-degrees turns','90-degree turns'),('co- chaired','co-chaired'),('‘-‘ ,','‘−’,'),('‘÷’ ,','‘÷’,'),('‘x’','‘×’')): t=t.replace(a,b)
     t=re.sub(r'\|\|\|\|+','||',t)
+    t=re.sub(r'(\|\|Statements:) ([^|]+)',lambda m:m.group(1)+'||'+re.sub(r'\. (?=[A-Z])','.||',m.group(2)),t)      # every statement on its own line
     t=re.sub(r'([a-z])- ([a-z])',r'\1-\2',t).replace('\u200b','').replace(' , %',', %').replace('−‘','−’').replace('and ×’','and ‘×’')
     return t
 DIR={'north':'उत्तर','south':'दक्षिण','east':'पूर्व','west':'पश्चिम'}
 CON=[(r'^Only conclusion \((I+)\) follows(\.?)$',r'केवल निष्कर्ष (\1) अनुसरण करता है'),(r'^Both conclusions \(I\) and \(II\) follow(\.?)$','निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं'),(r'^Neither conclusion \(I\) nor \(II\) follows(\.?)$','न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है')]
 def auto(t):      # 2024: also directions, conclusions, ordinals
     if t in W: return W[t]
-    m=re.fullmatch(r'(\d+ km) (?:to the|towards) (\w+)',t)
+    m=re.fullmatch(r'(\d+ km) (?:to the|towards(?: the)?) (\w+)',t)
     if m and m.group(2).lower() in DIR: return f'{m.group(1)} {DIR[m.group(2).lower()]} की ओर'
     for a,b in CON:
         if re.match(a,t): return re.sub(a,b,t)+('।' if t.endswith('.') else '')
