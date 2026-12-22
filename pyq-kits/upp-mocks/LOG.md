@@ -31,6 +31,7 @@
 | 8 | GK 8, Hindi 58, Numerical 108, Reasoning 158 | 105/41/4 | 2026-12-22 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 | 9 | GK 9, Hindi 59, Numerical 109, Reasoning 159 | 98/46/6 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 10 | GK 10, Hindi 60, Numerical 110, Reasoning 160 | 98/46/6 | 2026-12-22 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
+| 11 | GK 11, Hindi 61, Numerical 111, Reasoning 161 | 98/46/6 | 2026-12-22 | 0 repeats, 12 looked at and kept, added to the index | passed | not yet |
 
 **Next set: Sectional Set 11** (`s11`, ids 11 / 61 / 111 / 161), level 98/46/6.
 
@@ -270,3 +271,13 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - GK and Hindi also read for the same fact asked the other way round: nothing left to replace.
 - All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); current affairs facts (February–December 2026) checked by web search.
 - Sources and the new index (3,750 questions) are in the private store (`m12.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Sectional Set 11
+- GK 38, Hindi 37, Numerical 34, Reasoning 41; 22 question figure images (7 questions), 18 solution figures; answers A40 B37 C36 D37.
+- Dedup: repeats and near matches replaced over several rounds before and after writing; 6 questions were changed at the end because Mock 12, Group D Mock 13 and Group D Sectional Set 12 were added to the stores while this set was being built. Final check 0 repeats against 43,660 questions, 12 looked at and kept.
+- Also compared with the private mock stores of RRB Group D (up to Mock 13 and Sectional Set 12), UP Police SI (up to Mock 2) and RRB Station Master (up to Mock 122), and the Group D 2024 and 2025 PYQ kits (66,560 questions with the kit's own bank): 0 repeats. The numbers of each maths and reasoning question were also compared directly with every store.
+- GK and Hindi of the newest mocks read by eye for the same fact asked the other way round; jumbled-word answers compared by eye.
+- A letter-number term such as a Q followed by digits fails `checks.py` (it reads as a question number): use other letters.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); current affairs facts (February–December 2026) checked by web search.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 40 images, 0 errors.
+- Sources and the new index (3,900 questions) are in the private store (`s11.json`, `mocks.jsonl`).
