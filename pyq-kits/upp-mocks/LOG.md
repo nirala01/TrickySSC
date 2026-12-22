@@ -21,8 +21,9 @@
 | 17 | T5 | 98/46/6 | 2026-12-22 | 0 repeats, 5 looked at and kept, added to the index | passed | not yet |
 | 18 | T6 | 91/51/8 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 19 | T1 | 91/51/8 | 2026-12-22 | 0 repeats, 2 looked at and kept, added to the index | passed | not yet |
+| 20 | T2 | 91/51/8 | 2026-12-22 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 20** – template T2 (Mixed part → Hindi → GK → Numerical core → Mixed rest), level 91/51/8.
+**Next: Mock 21** – template T3 (GK → Mixed → Hindi → Numerical core), level 91/51/8.
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -426,3 +427,12 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved (69 by code; 4 option-figure questions, 1 family relation and 1 statement–conclusion by reading); 6 current affairs facts (August–October 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 39 images, 0 errors.
 - Sources and the new index (6,500 mock and chapter questions) are in the private store (`s18.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Mock 20
+- Template T2, level 91/51/8; GK 38, Hindi 37, maths 33, reasoning 42; 22 question figure images (7 questions), 52 solution figures; answers A38 B37 C37 D38.
+- Dedup: about 45 questions replaced over several rounds; the last 10 (1 GK, 2 Hindi, 7 maths and reasoning) were changed because Sectional Set 18 and Group D Mock 23 / Sectional Set 23 were added to the stores while this mock was being built. The script marked only 3 of these 10; the other 7 were found by reading the new questions by eye. Final check 0 repeats against 64,310 questions (bank, UPP mocks, sets and chapter tests, Group D up to Mock 23 and Set 23, UP Police SI up to Mock 2, Station Master up to Mock 125 and the live mocks), 10 looked at and kept.
+- Also searched with the Group D PYQ kits (72,110 questions in all): nearest questions of all 150 read by eye, names searched in both spellings.
+- Lesson: `dedup.py` missed a reversed percentage question, two repeated lokoktis, two repeated GK facts and a repeated blank-filling pattern. A plain word-weight (TF-IDF) list of the 3–4 nearest questions for each question shows them quickly; do this right after the first `check`.
+- Lesson: bangles, balls, clay pots, cups and eggs are used up as objects in probability and breakage questions; "No A is B, all B are C" is used up in syllogisms.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 option-figure questions by eye); current affairs facts (July–September 2026) checked by web search.
+- Sources and the new index (6,650 mock and chapter questions) are in the private store (`m20.json`, `mocks.jsonl`).
