@@ -17,8 +17,9 @@
 | 13 | T1 | 98/46/6 | 2026-12-22 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
 | 14 | T2 | 98/46/6 | 2026-12-22 | 0 repeats, 3 looked at and kept, added to the index | passed | not yet |
 | 15 | T3 | 98/46/6 | 2026-12-22 | 0 repeats, 12 looked at and kept, added to the index | passed | not yet |
+| 16 | T4 | 98/46/6 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 16** – template T4 (Mixed → Hindi → GK → Numerical core), level 98/46/6.
+**Next: Mock 17** – template T5 (Hindi → Mixed (part) → GK → Numerical core → Mixed (rest)), level 98/46/6.
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -336,3 +337,11 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); 7 current affairs facts (September–December 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 38 images, 0 errors.
 - Sources and the new index (4,800 questions) are in the private store (`s14.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Mock 16
+- Template T4; GK 38, Hindi 37, maths 33, reasoning 42; 22 question figure images (7 questions), 36 solution figures; answers A38 B37 C38 D37.
+- Dedup: repeats and near matches replaced over several rounds; 12 questions (2 GK, 4 maths, 6 reasoning) were changed at the end, most of them because Sectional Set 14 and Group D Mocks 18–19 and Sectional Set 17 were added to the stores while this mock was being built. Final check 0 repeats against 44,390 questions, 9 looked at and kept.
+- Also compared with the private mock stores of RRB Group D (up to Mock 19 and Sectional Set 17), UP Police SI (up to Mock 2) and RRB Station Master (up to Mock 125), and the Group D 2024 and 2025 PYQ kits: 0 repeats (70,330 questions in all). The numbers of each maths and reasoning question were also compared directly.
+- Lesson: two chats building side by side pick the same figure object, the same date and the same number triple; most of these were found only by reading the list of new questions by eye. Same ranking logic with other names also passes both word checks.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 option-figure questions by eye); current affairs facts (February–December 2026) checked by web search.
+- Sources and the new index (4,950 questions) are in the private store (`m16.json`, `mocks.jsonl`).
