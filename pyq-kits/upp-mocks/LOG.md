@@ -23,8 +23,9 @@
 | 4 | GK 4, Hindi 54, Numerical 104, Reasoning 154 | 105/41/4 | 2026-12-22 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
 | 5 | GK 5, Hindi 55, Numerical 105, Reasoning 155 | 105/41/4 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 6 | GK 6, Hindi 56, Numerical 106, Reasoning 156 | 105/41/4 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
+| 7 | GK 7, Hindi 57, Numerical 107, Reasoning 157 | 105/41/4 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 7** (`s07`, ids 7 / 57 / 107 / 157), level 105/41/4.
+**Next set: Sectional Set 8** (`s08`, ids 8 / 58 / 108 / 158), level 105/41/4.
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -193,3 +194,12 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - GK and Hindi also read with the rule of `revcheck.py` (same fact asked the other way round): nothing to replace.
 - All 75 maths and reasoning answers re-solved (65 by code, 10 by eye); current affairs facts (October–December 2026) checked by web search.
 - Sources and the new index (2,550 questions) are in the private store (`m08.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Sectional Set 7
+- GK 38, Hindi 37, Numerical 34, Reasoning 41; 21 question figure images (6 questions), 17 solution figures; answers A40 B38 C36 D36.
+- Dedup: ideas checked before writing; about 35 questions replaced or given new words and numbers, 14 of them because Mock 8 and new Group D papers were added to the stores while this set was being built. Final check 0 repeats against 42,140 questions, 9 looked at and kept.
+- Also compared with the private mock stores of RRB Group D, UP Police SI and RRB Station Master, and the Group D 2024 and 2025 PYQ kits (62,960 questions with the kit's own bank): 0 repeats.
+- GK and Hindi of the newest mocks read by eye for the same fact asked the other way round; such cases were replaced.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); current affairs facts (2026) checked by web search.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 38 images, 0 errors.
+- Sources and the new index (2,700 questions) are in the private store (`s07.json`, `mocks.jsonl`).
