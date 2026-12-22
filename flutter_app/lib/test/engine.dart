@@ -553,7 +553,7 @@ int _ugHash(String s) {
 
 /// Only a full UG mock stored in subject blocks (GA / Maths / Reasoning) offers the choice.
 bool ugOrderAvailable(String mockId, List<Question> qs) {
-  if (!mockId.startsWith('rrb-ntpc-ug_') || mockId.contains('__') || isPyqId(mockId) || qs.length < 30) return false;
+  if (!mockId.startsWith('rrb-ntpc-ug_') || mockId.startsWith('rrb-ntpc-ug_cbt2_') || mockId.contains('__') || isPyqId(mockId) || qs.length < 30) return false; // TSSC-UGCBT2-V1: CBT 2 stays in section order, as in the real paper
   const ok = {'Gen. Awareness', 'Quant', 'Reasoning'};
   var runs = 0;
   String? prev;

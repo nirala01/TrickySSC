@@ -14,6 +14,7 @@
  * written in the page with data-level="top" and data-n = the number shown (stored 61 = Mock 1). The two
  * level tabs appear once a Topper mock is live (or "show" is true); until then Topper cards stay hidden.
  * sel / top = mocks planned ("8 of 40 live"); nextSel / nextTop = the mocks coming next with their day.
+ * "listAll": true shows every Topper card (locked, with the page's own label) before any day is given.
  * sect "same" = section tests are the Selection Level mocks split into sections, so the notes are shown;
  * "separate" = no notes.
  *
@@ -81,7 +82,7 @@
     if (!m) return null;
     var n = parseInt(m[3], 10);   /* the stored number; data-n is the number shown */
     if (!(n > 0)) return null;
-    return { exam: m[1], tier: (m[2] === 'paper2' || m[2] === 'paper3' || m[2] === 'tier2') ? m[2] : 'tier1', n: n };
+    return { exam: m[1], tier: (m[2] === 'paper2' || m[2] === 'paper3' || m[2] === 'tier2' || m[2] === 'cbt2') ? m[2] : 'tier1', n: n };   /* TSSC-UGCBT2-V1: a CBT 2 list is its own list (mockLevels "list": "cbt2") */
   }
 
   function yearOf(list, tier, n) {
@@ -127,10 +128,10 @@
         s.sel.forEach(function (c) { c.classList.toggle('tssc-my-off', top); });
         s.top.forEach(function (c) {
           /* a Topper mock that is not live yet shows only when the catalog gives its day */
-          var on = top && (isLive(c) || nextOn[shownN(c)] !== undefined);
+          var on = top && (isLive(c) || nextOn[shownN(c)] !== undefined || (s.d && s.d.listAll === true));   /* TSSC-UGCBT2-V1: "listAll": true lists every Topper card before its day is known */
           c.classList.toggle('tssc-my-off', !on);
           c.classList.toggle('tssc-lv-on', on);   /* the page hides a Topper card that does not carry this class */
-          if (on && !isLive(c)) {
+          if (on && !isLive(c) && nextOn[shownN(c)] !== undefined) {
             var lab = c.querySelector('.mc-lock:not(.mc-paid-tag) span'), txt = '📅 Live on ' + nextOn[shownN(c)];
             if (lab && lab.textContent !== txt) lab.textContent = txt;
           }
