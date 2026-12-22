@@ -46,8 +46,10 @@
 | 15 | GK 15, Hindi 65, Numerical 115, Reasoning 165 | 98/46/6 | 2026-12-22 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
 | 16 | GK 16, Hindi 66, Numerical 116, Reasoning 166 | 98/46/6 | 2026-12-22 | 0 repeats, 5 looked at and kept, added to the index | passed | not yet |
 | 17 | GK 17, Hindi 67, Numerical 117, Reasoning 167 | 98/46/6 | 2026-12-22 | 0 repeats, 5 looked at and kept, added to the index | passed | not yet |
+| 18 | GK 18, Hindi 68, Numerical 118, Reasoning 168 | 91/51/8 | 2026-12-22 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
+| 19 | GK 19, Hindi 69, Numerical 119, Reasoning 169 | 91/51/8 | 2026-12-22 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 18** (`s18`, ids 18 / 68 / 118 / 168), level 91/51/8.
+**Next set: Sectional Set 20** (`s20`, ids 20 / 70 / 120 / 170), level 91/51/8.
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -436,3 +438,14 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: bangles, balls, clay pots, cups and eggs are used up as objects in probability and breakage questions; "No A is B, all B are C" is used up in syllogisms.
 - All 75 maths and reasoning answers re-solved (71 by code, 4 option-figure questions by eye); current affairs facts (July–September 2026) checked by web search.
 - Sources and the new index (6,650 mock and chapter questions) are in the private store (`m20.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Sectional Set 19
+- GK 38, Hindi 37, maths 34, reasoning 41; 21 question figure images (6 questions), 18 solution figures; answers A37 B38 C37 D38.
+- Dedup: the first check had 8 repeats and 9 to look at; about 35 replacements were made over several rounds, many of them because a replacement turned out to be used already. Final check 0 repeats against 73,660 questions, 6 looked at and kept.
+- That count takes in the bank, all UPP mocks, sets and chapter tests, the private mock stores of RRB Group D (up to Mock 24 and Sectional Set 24), UP Police SI (up to Mock 2) and RRB Station Master (up to Mock 125, and the live mocks), and the RRB Group D PYQ kits (2022 with 16 shifts, 2024, 2025). The numbers of each maths and reasoning question were compared directly, and the nearest questions of all 150 were read.
+- Group D Mock 24 / Sectional Set 24 and four new Group D 2022 shifts were added while this set was being built; one current affairs question was changed because of them.
+- Lesson: check the source word of every coding or letter question with a store search first; most common 5-letter and 7-letter words are used up. The kinds "loss turned into profit", "goods that break on the way" and "remainder with a smaller divisor" are used in several series now.
+- Lesson: a new current affairs event can already be in a full mock with another fact asked; search the event, not only the answer.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 option-figure questions by eye); 7 current affairs facts (July–November 2026) checked by web search.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 39 images, 0 errors.
+- Sources and the new index (6,800 mock and chapter questions) are in the private store (`s19.json`, `mocks.jsonl`).
