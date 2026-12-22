@@ -20,6 +20,7 @@ import 'leaderboard.dart';
 import 'report.dart';
 import 'render.dart';
 import '../revision.dart';
+import 'solve_again.dart';
 
 class ResultScreen extends StatefulWidget {
   final User user;
@@ -382,6 +383,9 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
   int _i = 0;
   String _filter = 'all';
   bool _scrollMode = true;
+  // TSSC-SOLVEAGAIN-V1: Read solutions (always the default) | Solve again
+  bool _solve = false;
+  late final SolveRound _round = SolveRound(widget.paper, widget.progress);
   int _sec = -1; // section filter, -1 = all
   Compare? _cmp;
 
@@ -590,6 +594,33 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
     ]);
   }
 
+  /// Solution, quick trick, concept and the report link of a question.
+  List<Widget> _solution(int i) {
+    final q = p.questions[i];
+    return [
+      if (q.explanation.isNotEmpty || q.solutionImage.isNotEmpty) _panel('Solution', Icons.lightbulb_outline, const Color(0xFF2563EB), q.explanation, q.solutionImage),
+      if (q.trick.isNotEmpty) _panel('Quick trick', Icons.bolt, const Color(0xFFD97706), q.trick),
+      if (q.concept.isNotEmpty) _panel('Concept', Icons.psychology_outlined, const Color(0xFF7C3AED), q.concept),
+      ReportLink('Report a problem in the solution', () => showReport(context, exam: widget.exam, paper: p, index: i, target: 'solution')),
+    ];
+  }
+
+  /// "From …", "Asked in …" lines of a question, for Solve again.
+  List<Widget> _origin(int i) {
+    final raw = p.questions[i].raw;
+    return [
+      for (final t in [
+        if ('${raw['_from'] ?? ''}'.isNotEmpty) '📌 From ${raw['_from']} · Q${raw['_fromQ']}',
+        if ('${raw['_month'] ?? ''}'.isNotEmpty) '🗓 ${raw['_month']}',
+        if ('${raw['_src'] ?? ''}'.isNotEmpty) '📌 Asked in ${raw['_src']}${raw['_srcQ'] != null ? ' · Q${raw['_srcQ']}' : ''}',
+      ])
+        Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Text(t, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: fgc(widget.exam.c1))),
+        ),
+    ];
+  }
+
   Widget _card(int i) {
     final q = p.questions[i];
     final a = pr.answers[i];
@@ -642,10 +673,7 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
         if (q.imageUrl.isNotEmpty) Figure(q.imageUrl),
         const SizedBox(height: 6),
         _options(q, a),
-        if (q.explanation.isNotEmpty || q.solutionImage.isNotEmpty) _panel('Solution', Icons.lightbulb_outline, const Color(0xFF2563EB), q.explanation, q.solutionImage),
-        if (q.trick.isNotEmpty) _panel('Quick trick', Icons.bolt, const Color(0xFFD97706), q.trick),
-        if (q.concept.isNotEmpty) _panel('Concept', Icons.psychology_outlined, const Color(0xFF7C3AED), q.concept),
-        ReportLink('Report a problem in the solution', () => showReport(context, exam: widget.exam, paper: p, index: i, target: 'solution')),
+        ..._solution(i),
       ]),
     );
   }
@@ -672,6 +700,7 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
         titleSpacing: 0,
         title: Text('Solutions', style: TextStyle(fontWeight: FontWeight.w800, color: fgc(exam.ink))),
         actions: [
+          if (!_solve)
           Padding(
             padding: const EdgeInsets.only(right: 0),
             child: SegmentedButton<bool>(
@@ -689,110 +718,125 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
         ],
       ),
       body: Column(children: [
-        SizedBox(
-          height: 44,
-          child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.fromLTRB(10, 4, 10, 2), children: [
-            chip('all', 'All'),
-            chip('wrong', 'Wrong'),
-            chip('skip', 'Skipped'),
-            chip('right', 'Correct'),
-          ]),
-        ),
-        if (p.sections.length > 1)
+        if (_round.all.isNotEmpty) SolveSwitch(exam: exam, solve: _solve, onChanged: (v) => setState(() => _solve = v)),
+        if (_solve)
+          Expanded(
+            child: SolveAgainView(
+              exam: exam,
+              round: _round,
+              tag: (i) => _diffTag(p.questions[i]) == null ? null : _diffChip(_diffTag(p.questions[i])!),
+              origin: _origin,
+              solution: _solution,
+              saveButton: (i) => _canSave && _revKeyOf(i) != 'd~' ? _saveBtn(i) : null,
+              onRead: () => setState(() => _solve = false),
+            ),
+          )
+        else ...[
           SizedBox(
-            height: 40,
-            child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.fromLTRB(10, 2, 10, 2), children: [
-              for (var s = -1; s < p.sections.length; s++)
-                Padding(
-                  padding: const EdgeInsets.only(right: 6),
-                  child: ChoiceChip(
-                    label: Text(s < 0 ? 'All sections' : p.sections[s].label),
-                    selected: _sec == s,
-                    onSelected: (_) => setState(() => _sec = s),
-                    visualDensity: VisualDensity.compact,
-                    selectedColor: bgc(Color.lerp(Colors.white, exam.c2, 0.35)),
-                    labelStyle: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: fgc(exam.ink)),
-                  ),
-                ),
+            height: 44,
+            child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.fromLTRB(10, 4, 10, 2), children: [
+              chip('all', 'All'),
+              chip('wrong', 'Wrong'),
+              chip('skip', 'Skipped'),
+              chip('right', 'Correct'),
             ]),
           ),
-        if (_cmp != null)
-          Builder(builder: (_) {
-            final t = _cmp!.topperTotals();
-            String n(double v) => v == v.roundToDouble() ? '${v.round()}' : '$v';
-            return Container(
-              margin: const EdgeInsets.fromLTRB(10, 2, 10, 2),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(color: bgc(const Color(0xFFFEF3C7)), borderRadius: BorderRadius.circular(10)),
-              child: Text('👑 Topper: ${n(t.$1)} marks · ✓ ${t.$2} · ✕ ${t.$3} · – ${t.$4}',
-                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: fgc(const Color(0xFF92400E)))),
-            );
-          }),
-        SizedBox(
-          height: 42,
-          child: ListView.builder(
-            controller: _strip,
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-            itemCount: list.length,
-            itemBuilder: (_, k) {
-              final i = list[k];
-              return Padding(
-                padding: const EdgeInsets.only(right: 5),
-                child: InkWell(
-                  onTap: () => _jump(i),
-                  borderRadius: BorderRadius.circular(8),
-                  child: Container(
-                    width: 36,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(color: bgc(_col[_status(i)]), borderRadius: BorderRadius.circular(8), border: i == _i ? Border.all(color: fgc(const Color(0xFF0F172A)), width: 2.5) : null),
-                    child: Text('${i + 1}', style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w800)),
+          if (p.sections.length > 1)
+            SizedBox(
+              height: 40,
+              child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.fromLTRB(10, 2, 10, 2), children: [
+                for (var s = -1; s < p.sections.length; s++)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 6),
+                    child: ChoiceChip(
+                      label: Text(s < 0 ? 'All sections' : p.sections[s].label),
+                      selected: _sec == s,
+                      onSelected: (_) => setState(() => _sec = s),
+                      visualDensity: VisualDensity.compact,
+                      selectedColor: bgc(Color.lerp(Colors.white, exam.c2, 0.35)),
+                      labelStyle: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: fgc(exam.ink)),
+                    ),
                   ),
-                ),
-              );
-            },
-          ),
-        ),
-        Expanded(
-          child: list.isEmpty
-              ? const Center(child: Text('No questions here.'))
-              : _scrollMode
-                  ? ScrollablePositionedList.builder(
-                      key: ValueKey('scroll_$_filter'),
-                      itemScrollController: _items,
-                      padding: EdgeInsets.fromLTRB(10, 4, 10, 16 + MediaQuery.of(context).padding.bottom),
-                      itemCount: list.length,
-                      minCacheExtent: 600,
-                      itemBuilder: (_, k) => _card(list[k]),
-                    )
-                  : ListView(key: ValueKey('one_$_i'), padding: const EdgeInsets.fromLTRB(10, 4, 10, 10), children: [_card(_i)]),
-        ),
-        if (!_scrollMode && list.isNotEmpty)
-          SafeArea(
-            top: false,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(10, 4, 10, 8),
-              child: Row(children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: pos > 0 ? () => setState(() => _i = list[pos - 1]) : null,
-                    style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(46), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
-                    icon: const Icon(Icons.chevron_left),
-                    label: const Text('Previous', style: TextStyle(fontWeight: FontWeight.w800)),
-                  ),
-                ),
-                Padding(padding: const EdgeInsets.symmetric(horizontal: 10), child: Text('${pos + 1}/${list.length}', style: const TextStyle(fontWeight: FontWeight.w800))),
-                Expanded(
-                  child: FilledButton.icon(
-                    onPressed: pos >= 0 && pos < list.length - 1 ? () => setState(() => _i = list[pos + 1]) : null,
-                    style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(46), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
-                    icon: const Icon(Icons.chevron_right),
-                    label: const Text('Next', style: TextStyle(fontWeight: FontWeight.w800)),
-                  ),
-                ),
               ]),
             ),
+          if (_cmp != null)
+            Builder(builder: (_) {
+              final t = _cmp!.topperTotals();
+              String n(double v) => v == v.roundToDouble() ? '${v.round()}' : '$v';
+              return Container(
+                margin: const EdgeInsets.fromLTRB(10, 2, 10, 2),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                decoration: BoxDecoration(color: bgc(const Color(0xFFFEF3C7)), borderRadius: BorderRadius.circular(10)),
+                child: Text('👑 Topper: ${n(t.$1)} marks · ✓ ${t.$2} · ✕ ${t.$3} · – ${t.$4}',
+                    style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: fgc(const Color(0xFF92400E)))),
+              );
+            }),
+          SizedBox(
+            height: 42,
+            child: ListView.builder(
+              controller: _strip,
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              itemCount: list.length,
+              itemBuilder: (_, k) {
+                final i = list[k];
+                return Padding(
+                  padding: const EdgeInsets.only(right: 5),
+                  child: InkWell(
+                    onTap: () => _jump(i),
+                    borderRadius: BorderRadius.circular(8),
+                    child: Container(
+                      width: 36,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(color: bgc(_col[_status(i)]), borderRadius: BorderRadius.circular(8), border: i == _i ? Border.all(color: fgc(const Color(0xFF0F172A)), width: 2.5) : null),
+                      child: Text('${i + 1}', style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w800)),
+                    ),
+                  ),
+                );
+              },
+            ),
           ),
+          Expanded(
+            child: list.isEmpty
+                ? const Center(child: Text('No questions here.'))
+                : _scrollMode
+                    ? ScrollablePositionedList.builder(
+                        key: ValueKey('scroll_$_filter'),
+                        itemScrollController: _items,
+                        padding: EdgeInsets.fromLTRB(10, 4, 10, 16 + MediaQuery.of(context).padding.bottom),
+                        itemCount: list.length,
+                        minCacheExtent: 600,
+                        itemBuilder: (_, k) => _card(list[k]),
+                      )
+                    : ListView(key: ValueKey('one_$_i'), padding: const EdgeInsets.fromLTRB(10, 4, 10, 10), children: [_card(_i)]),
+          ),
+          if (!_scrollMode && list.isNotEmpty)
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(10, 4, 10, 8),
+                child: Row(children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: pos > 0 ? () => setState(() => _i = list[pos - 1]) : null,
+                      style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(46), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+                      icon: const Icon(Icons.chevron_left),
+                      label: const Text('Previous', style: TextStyle(fontWeight: FontWeight.w800)),
+                    ),
+                  ),
+                  Padding(padding: const EdgeInsets.symmetric(horizontal: 10), child: Text('${pos + 1}/${list.length}', style: const TextStyle(fontWeight: FontWeight.w800))),
+                  Expanded(
+                    child: FilledButton.icon(
+                      onPressed: pos >= 0 && pos < list.length - 1 ? () => setState(() => _i = list[pos + 1]) : null,
+                      style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(46), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+                      icon: const Icon(Icons.chevron_right),
+                      label: const Text('Next', style: TextStyle(fontWeight: FontWeight.w800)),
+                    ),
+                  ),
+                ]),
+              ),
+            ),
+        ],
       ]),
     ));
   }
