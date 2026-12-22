@@ -6,8 +6,9 @@
 |---|---|---|---|---|---|---|
 | 1 (`m001`) | A1 78/21/1 | 2026-12-21 | done: 11 replaced (9 repeats, 2 same fact), 18 looked at and kept | 4 CSVs + figures docx (1 question figure, 11 solution figures), checks clean | Aug–Nov 2026 (other GA up to Dec 2026) | not yet – first upload with dry run |
 | 2 (`m002`) | A1 78/21/1 | 2026-12-21 | done: 33 questions changed (14 of them against Sectional Set 2, added to the store the same day), 17 looked at and kept | 4 CSVs + figures docx (no question figure, 10 solution figures), checks clean | Nov–Dec 2026 (other GA from Aug 2026) | not yet – first upload with dry run |
+| 3 (`m003`) | A1 78/21/1 | 2026-12-21 | done: 5 replaced (3 repeats, 2 same fact), 15 looked at and kept | 4 CSVs + figures docx (1 question figure, 12 solution figures), checks clean | Nov–Dec 2026 (other GA from Jul 2026) | not yet – first upload with dry run |
 
-**Next: Mock 3** (`m003`) – level A1. Data interpretation as a drawn bar graph or pie chart (Mock 2 had a table in lines). Shifts read: Mock 1 set02, Mock 2 set03.
+**Next: Mock 4** (`m004`) – level A1. Data interpretation as a table in lines (Mock 3 had a drawn bar graph). Shifts read: Mock 1 set02, Mock 2 set03, Mock 3 set04.
 
 ## Sectional sets (one set = Test NN of Maths, Reasoning, General Science, General Awareness)
 
@@ -18,6 +19,7 @@
 
 **Next set: Sectional Set 3** (`s03`) – level A. Data interpretation as a drawn bar graph or pie chart (Set 2 had a table in lines). Shifts read: Set 1 set02, Set 2 set03.
 **In `sol_*.txt` a body line must not begin with a person or letter called T, S or F followed by a space** (`T is on Tuesday`, `T → U`): the build reads it as a trick / step / fact line. Begin it with another word.
+**At most one `$` in a question** (the checks stop on two): leave it out of symbol series or use it once.
 **Before packing any paper, read `mocks.jsonl` from the store again:** another chat may have added a paper meanwhile (Set 1 met 6 repeats of Mock 1 this way).
 
 ## 2026-12-22 – kit made
