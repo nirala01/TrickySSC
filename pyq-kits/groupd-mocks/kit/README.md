@@ -1,6 +1,6 @@
 # RRB Group D mock kit (100 full mocks + 25 sectional sets)
 
-Rules: `../BLUEPRINT.md`. Each paper's chapters and level: `../PLAN.md` (`python3 kit/plan.py show m001`). Question types of the real papers: `../REGISTER.md`. Testbook comparison (what to take, what to avoid): `../TESTBOOK-NOTES.md`; no Chrome needed. What is done: `../LOG.md` (read it first, update it last).
+Rules: `../BLUEPRINT.md`. Each paper's chapters and level: `../PLAN.md` (`python3 kit/plan.py show m001`). Question types of the real papers: `../REGISTER.md`. The three things taken from Testbook: `../TESTBOOK-NOTES.md`; no Chrome needed. What is done: `../LOG.md` (read it first, update it last).
 Run everything from `pyq-kits/groupd-mocks/`. Needs: pillow, matplotlib, numpy, python-docx. The dedup engine is the UP Police kit's (`../upp-mocks/kit/dedup.py`), so clone those folders too: `pyq-kits/groupd-mocks`, `pyq-kits/groupd2025`, `pyq-kits/upp-mocks`.
 
 ## Where the questions live
@@ -19,7 +19,7 @@ Read them with the artifact file tool (`read_file` with `paths`, which saves rea
 1. **Plan.** `python3 kit/plan.py show mNNN` prints the chapters (with the Science units) and the easy / moderate / hard of each subject. Read those chapters in `REGISTER.md` and one real shift (`../groupd2025/setNN/src_*.txt`; take a different shift each time: set number = mock number mod 42 + 1) for wording and length. Make a balanced answer key first.
 2. **Check ideas first.** `python3 kit/dedup.py find "question"` and `python3 kit/dedup.py word "word"` while writing: science facts, current affairs, source words and number sets. The match is by words, so also read the weaker hits: the same fact in other words scores only 0.2–0.5.
 3. **Write** (same format as the PYQ kit, `../groupd2025/README.md`):
-   - `src_a.txt` Q1–25 Maths, `src_b.txt` Q26–55 Reasoning, `src_c.txt` Q56–80 Science, `src_d.txt` Q81–100 General Awareness: `[Qn]`, `EN:`, `HI:` (`||` = new line), `A:`–`D:` as `English | हिंदी`, `ANS:`, `META: section;chapterId;difficulty;concept` (section M / R / S / G)
+   - `src_a.txt` Q1–25 Science, `src_b.txt` Q26–50 Maths, `src_c.txt` Q51–80 Reasoning, `src_d.txt` Q81–100 General Awareness (the section order of the real papers): `[Qn]`, `EN:`, `HI:` (`||` = new line), `A:`–`D:` as `English | हिंदी`, `ANS:`, `META: section;chapterId;difficulty;concept` (section M / R / S / G)
    - `CA: YYYY-MM` on every `ga.current-affairs` question, and on any other General Awareness question about a recent event (month of the event)
    - `sol_a.txt` … `sol_d.txt`, both languages on one line (`English ¦ हिंदी`): Maths / Reasoning `S step title` + body lines (3 steps for an easy question, 4 or more otherwise) + `T trick`; Science / General Awareness `- point` ×3 or more, `F exam fact` ×2 or more, `T trick`. Never name an option by its letter; the build adds the verdict line. A body line must not start with `S `, `T `, `F ` or `- `.
    - `draw.py` with `../groupd2025/tools/solfig.py` → `fig/Qn_stem.png` (with `[FIGURE-BASED] ` at the start of EN and HI), `fig/Qn_sol.png`. Look at every figure.

@@ -9,10 +9,12 @@ Rule: a student attempting any mock must feel he is attempting an August 2026 sh
 
 | Section | Questions | Numbers in the mock |
 |---|---|---|
-| Mathematics | 25 | Q1–25 |
-| General Intelligence & Reasoning | 30 | Q26–55 |
-| General Science | 25 | Q56–80 |
+| General Science | 25 | Q1–25 |
+| Mathematics | 25 | Q26–50 |
+| General Intelligence & Reasoning | 30 | Q51–80 |
 | General Awareness & Current Affairs | 20 | Q81–100 |
+
+The sections come in the order of the real papers (Ashish, 22 Dec 2026).
 
 Figures: the real papers have about one chart a paper (the data interpretation question) and no figure reasoning. Do not add mirror images, paper folding, embedded figures, Venn diagrams or dice: they did not come.
 
@@ -21,7 +23,7 @@ Figures: the real papers have about one chart a paper (the data interpretation q
 `PLAN.md` gives the exact chapter counts of every mock and every sectional test (`python3 kit/plan.py show m001`). A mock may differ from its row by one question in a chapter; a chapter outside these tables may not be used.
 `REGISTER.md` lists, chapter by chapter, the question types the real papers used. Write only those types.
 
-### Mathematics (Q1–25)
+### Mathematics (Q26–50)
 
 | Chapter | Average a paper | Real papers had | Asked as |
 |---|---|---|---|
@@ -55,7 +57,7 @@ Figures: the real papers have about one chart a paper (the data interpretation q
 
 Left out (seen in fewer than 1 paper in 8): `quant.coordinate-geometry`, `quant.decimal-fraction`, `quant.race`, `quant.square-cube-root`.
 
-### General Intelligence & Reasoning (Q26–55)
+### General Intelligence & Reasoning (Q51–80)
 
 | Chapter | Average a paper | Real papers had | Asked as |
 |---|---|---|---|
@@ -77,7 +79,7 @@ Left out (seen in fewer than 1 paper in 8): `quant.coordinate-geometry`, `quant.
 | `reason.other` | 0.43 | 0–4 | data sufficiency, digit arrangement |
 | `reason.analogy-mixed` | 0.40 | 0–2 |  |
 
-### General Science (Q56–80)
+### General Science (Q1–25)
 
 | Chapter | Average a paper | Real papers had | Asked as |
 |---|---|---|---|
@@ -146,7 +148,7 @@ How bands B and C get harder (chapters and counts never change):
 - Solutions: maths and reasoning in steps (3 for an easy question, 4 or more otherwise) + a real short trick; science and general awareness 3 points + 2 exam facts + a memory trick. A figure in the solution of every mensuration, geometry, height-distance, direction and seating question.
 - Every question is tagged with its chapter, easy / moderate / hard and a concept line.
 - Answers A–D are spread evenly inside each subject; never the same letter four times running.
-- Testbook comparison: done on 22 Dec 2026 (three full tests) — see `TESTBOOK-NOTES.md`. Wherever Testbook and the real papers differ, the real papers decide. From Testbook: two-step maths questions and more NOT / statement-based questions in bands B and C, current affairs up to the latest month, one event = one question.
+- Testbook: compared on 22 Dec 2026. Ashish's decision: take only three things (`TESTBOOK-NOTES.md`) and nothing else; in everything else the mocks follow the real papers and this plan. (1) Two-step maths questions in the harder bands. (2) More NOT / incorrect and statement questions in Science in Mocks 31–100. (3) Current affairs up to the latest month, and one event gets only one question in a mock.
 
 ## 6. Sectional mocks (25 per subject, 100 in all)
 

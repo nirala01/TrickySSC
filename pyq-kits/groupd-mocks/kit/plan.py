@@ -93,7 +93,7 @@ def main():
     json.dump(P, open(f'{KIT}/plan.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     # ---- PLAN.md ----
     L = ['# RRB Group D mocks – plan of every paper', '', f'Made by `kit/plan.py` from {P["source"]}. Frozen once Mock 1 is built. `python3 kit/plan.py show m001` (or `s01`) prints one paper in full, with the Science units.', '',
-         '## Full mocks (100 questions: Maths Q1–25, Reasoning Q26–55, Science Q56–80, General Awareness Q81–100)', '']
+         '## Full mocks (100 questions, in the order of the real papers: Science Q1–25, Maths Q26–50, Reasoning Q51–80, General Awareness Q81–100)', '']
     sh = lambda c: c.split('.', 1)[1]
     for name, lv in LEVELS.items():
         e, mo, h = (sum(x[i] for x in lv[1:]) for i in range(3)); L.append(f'- **{name}** Mock {lv[0][0]}–{lv[0][1]}: easy {e} / moderate {mo} / hard {h} (Maths {"/".join(map(str, lv[1]))}, Reasoning {"/".join(map(str, lv[2]))}, Science {"/".join(map(str, lv[3]))}, GA {"/".join(map(str, lv[4]))})')
@@ -109,7 +109,7 @@ def main():
 def show(mid):
     sec, num, fr = frame(mid); d = plan()['sectional' if sec else 'full'][str(num)]
     print(f'{mid}: level {d["level"]}')
-    for s in 'MRSG':
+    for s in sorted('MRSG', key=lambda s: fr[s][0]):
         e, m, h = d['difficulty'][s]; print(f'\n{SUBJ[s]}  Q{fr[s][0]}-{fr[s][1]}  easy {e} / moderate {m} / hard {h}')
         for c, v in d['topics'][s].items():
             print(f'   {v}  {c}')

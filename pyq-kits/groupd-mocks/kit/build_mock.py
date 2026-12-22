@@ -6,7 +6,7 @@
 Source files in mocks/<id> (format in README.md):
   src_*.txt  [Qn] / EN: / HI: (|| = new line in the stem) / A:-D: ("english | हिंदी", or one text for both) / ANS: / META: section;chapterId;difficulty;concept
              CA: YYYY-MM on every ga.current-affairs question (month of the event; not printed, used by checks.py and the log)
-             section letter by question number - full mock: M 1-25, R 26-55, S 56-80, G 81-100; sectional set: M 1-25, R 26-50, S 51-75, G 76-100
+             section letter by question number - full mock (order of the real papers): S 1-25, M 26-50, R 51-80, G 81-100; sectional set: M 1-25, R 26-50, S 51-75, G 76-100
              a stem figure: EN and HI start with "[FIGURE-BASED] " and fig/Qn_stem.png exists; figure options are "(figure 1)" .. "(figure 4)" with fig/Qn_opt1..4.png
   sol_*.txt  [Qn] then lines "English ¦ हिंदी":  M / R: "S step title" + body lines (4 steps or more) + "T trick";  S / G: "- point" x3+, "F exam fact" x2+, "T trick"
 Marks (+1, -1/3) and the time are set by the uploader, not in the CSVs."""

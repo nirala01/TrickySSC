@@ -4,7 +4,7 @@ KIT = os.path.dirname(os.path.abspath(__file__)); BASE = os.path.dirname(KIT); P
 SUBJ = {'M': 'Mathematics', 'R': 'General Intelligence & Reasoning', 'S': 'General Science', 'G': 'General Awareness & Current Affairs'}
 SEC = {'M': 'maths', 'R': 'reasoning', 'S': 'science', 'G': 'gk'}                      # file-name word of a sectional test (the uploader reads it)
 SECNAME = {'M': 'Mathematics', 'R': 'Reasoning', 'S': 'General Science', 'G': 'General Awareness'}
-FULL = {'M': (1, 25), 'R': (26, 55), 'S': (56, 80), 'G': (81, 100)}                    # question numbers of a full mock (the order the uploader and the test page use)
+FULL = {'S': (1, 25), 'M': (26, 50), 'R': (51, 80), 'G': (81, 100)}                    # question numbers of a full mock: the section order of the real papers (the test page shows sections in question order)
 SET = {'M': (1, 25), 'R': (26, 50), 'S': (51, 75), 'G': (76, 100)}                     # a sectional set: 4 tests of 25, cut here and renumbered 1-25
 YEAR, EXAM = '2027', 'rrb-group-d'
 
