@@ -13,8 +13,9 @@
 | 9 | T3 | 98/46/6 | 2026-12-22 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 | 10 | T4 | 98/46/6 | 2026-12-22 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 | 11 | T5 | 98/46/6 | 2026-12-22 | 0 repeats, 12 looked at and kept, added to the index | passed | not yet |
+| 12 | T6 | 98/46/6 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 12** – template T6 (Hindi → Numerical core → Mixed (part) → GK → Mixed (rest)), level 98/46/6.
+**Next: Mock 13** – template T1 (Numerical core → GK → Hindi → Mixed), level 98/46/6.
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -260,3 +261,12 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved (66 by code, 9 by eye); 8 current affairs facts (September–December 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 42 images, 0 errors.
 - Sources and the new index (3,600 questions) are in the private store (`s10.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Mock 12
+- GK 38, Hindi 37, maths 33, reasoning 42; 22 question figure images (7 questions), 28 solution figures; answers A38 B37 C37 D38.
+- Dedup: repeats and near matches replaced over several rounds; 14 questions were replaced at the end, most of them because Sectional Set 10 was added to the store while this mock was being built. Final check 0 repeats against 43,510 questions, 9 looked at and kept.
+- Also compared with the private mock stores of RRB Group D (up to Mock 12 and Sectional Set 11), UP Police SI (up to Mock 2) and RRB Station Master (up to Mock 121), and the Group D 2024 PYQ kits (66,110 questions with the kit's own bank): 0 repeats.
+- Run `kit/dedup.py check` as it is, besides any wider check: with the other stores added to the bank, the scores fall and two real repeats (same two numbers, other names) showed only in the kit's own check. For maths and reasoning, also compare the numbers of each question directly with every store.
+- GK and Hindi also read for the same fact asked the other way round: nothing left to replace.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); current affairs facts (February–December 2026) checked by web search.
+- Sources and the new index (3,750 questions) are in the private store (`m12.json`, `mocks.jsonl`).
