@@ -24,8 +24,9 @@
 | 20 | T2 | 91/51/8 | 2026-12-22 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
 | 21 | T3 | 91/51/8 | 2026-12-22 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
 | 22 | T4 | 91/51/8 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
+| 23 | T5 | 91/51/8 | 2026-12-23 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 23** – template T5 (Hindi → Mixed (part) → GK → Numerical core → Mixed (rest)), level 91/51/8.
+**Next: Mock 24** – template T6 (Hindi → Numerical core → Mixed (part) → GK → Mixed (rest)), level 91/51/8.
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -491,3 +492,12 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved (71 by code, 4 option-figure questions by eye); 6 current affairs facts (September–December 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 39 images, 0 errors.
 - Sources and the new index (7,400 mock and chapter questions) are in the private store (`s21.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Mock 23
+- Template T5, level 91/51/8: GK 38, Hindi 37, maths 33, reasoning 42; 22 question images (7 questions), 60 solution images; answers A38 B37 C38 D37.
+- Checked against 74,410 stored questions (bank, Mocks 1–22, Sectional Sets 1–21, chapter tests, private Group D, UP Police SI and Station Master stores) and 9,000 questions of the RRB Group D PYQ kits: 0 repeats, 10 looked at and kept.
+- About 40 first drafts were replaced: most of them were the same kind of maths question with the same story, or a fact asked the other way round.
+- Sectional Set 21 came into the store while this mock was being made; 6 questions were changed after the second check. The kit check found 2 of them. The others (same ferry statement, same gaps in a number series, same syllogism form, same kind of sign code) were found only by reading the new set.
+- After any change in `raw/`, run `gen.py` again before the dedup. One changed question was missed for a while because of this.
+- Two chats often pick the same new idea on the same day (eyes of a cat, St John Ambulance, one more device from the August news). So read the newest set by eye once more just before saving.
+- All maths and reasoning answers re-solved by code; the three figure questions looked at by eye; checks.py: none failed.
