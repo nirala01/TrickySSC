@@ -23,8 +23,9 @@
 | 19 | T1 | 91/51/8 | 2026-12-22 | 0 repeats, 2 looked at and kept, added to the index | passed | not yet |
 | 20 | T2 | 91/51/8 | 2026-12-22 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
 | 21 | T3 | 91/51/8 | 2026-12-22 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
+| 22 | T4 | 91/51/8 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 22** – template T4 (Mixed → Hindi → GK → Numerical core), level 91/51/8.
+**Next: Mock 23** – template T5 (Hindi → Mixed (part) → GK → Numerical core → Mixed (rest)), level 91/51/8.
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -458,3 +459,12 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: a false weight of 960 g, "read part of a book" fractions, and "largest and smallest number from given digits" are used up.
 - All 75 maths and reasoning answers re-solved (71 by code, 4 option-figure questions by eye); current affairs facts (June–September 2026) checked by web search.
 - Sources and the new index (6,950 mock and chapter questions) are in the private store (`m21.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Mock 22
+- Template T4, level 91/51/8; GK 38, Hindi 37, maths 33, reasoning 42; 22 question figure images (7 questions), 52 solution figures; answers A38 B37 C38 D37.
+- Dedup: the first check had 5 repeats and 11 to look at; about 25 questions were replaced or given new numbers over several rounds. Final check 0 repeats against 64,960 questions (bank, UPP mocks, sets and chapter tests, Group D up to Mock 24 and Set 24, UP Police SI up to Mock 2, Station Master up to Mock 125 and the live mocks), 9 looked at and kept. The nearest questions of all 150 were read and the numbers of maths and reasoning questions were compared directly.
+- The RRB Group D PYQ kits (2022, 2024, 2025) are not in the kit's own index; they were compared by a separate search, and one number series was replaced because of them.
+- Lesson: run that search on the Group D PYQ kits for each mock; a series can also be an old one written backwards.
+- Lesson: single words in brackets for viram chinh, "ही / भी" as nipat, and "यह" as nishchayvachak sarvanam are used up; common source words of coding questions are mostly used up too.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 option-figure questions by eye); current affairs facts (July–December 2026) checked by web search.
+- Sources and the new index (7,100 mock and chapter questions) are in the private store (`m22.json`, `mocks.jsonl`).
