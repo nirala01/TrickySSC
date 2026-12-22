@@ -74,8 +74,10 @@
   '.tnv-r{min-width:0}.tnv .tnv-user{flex:0 1 auto;min-width:0;max-width:150px}.tnv .tnv-user i{flex:none}.tnv .tnv-user span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.5}.tnv .tnv-ico,.tnv .tnv-plan{flex:none}' +
   '@media print{.tnv,.tss,.tss-scrim{display:none!important}}';
   css += '.tnv-i svg{width:18px!important;height:18px!important;transform:none!important;display:block}';
-  css += '.tnv .tnv-a,.tnv .tnv-b{font-weight:700;font-size:16.5px;color:#0F172A;height:42px;padding:0 10px;gap:7px;border-radius:11px}.tnv-i{display:block;color:var(--k);flex:none}.i-cap{--k:#C2410C}.i-mock{--k:#1D4ED8}.i-pyq{--k:#6D28D9}.i-ch{--k:#0F766E}.i-notes{--k:#B45309}.i-ca{--k:#BE185D}.tnv .tnv-a.on,.tnv .tnv-b.on{background:#FFEDD5;color:#9A3412;border-radius:11px 11px 0 0;box-shadow:inset 0 -4px 0 #FF6B00}@media(max-width:1180px){.tnv-i{display:none}}';
+  css += '.tnv .tnv-a,.tnv .tnv-b{font-weight:700;font-size:16.5px;color:#0F172A;height:42px;padding:0 10px;gap:7px;border-radius:11px}.tnv-i{display:block;color:var(--k);flex:none}.i-home{--k:#15803D}.i-cap{--k:#C2410C}.i-mock{--k:#1D4ED8}.i-pyq{--k:#6D28D9}.i-ch{--k:#0F766E}.i-notes{--k:#B45309}.i-ca{--k:#BE185D}.tnv .tnv-a.on,.tnv .tnv-b.on{background:#FFEDD5;color:#9A3412;border-radius:11px 11px 0 0;box-shadow:inset 0 -4px 0 #FF6B00}@media(max-width:1180px){.tnv-i{display:none}}';
   css += '@media(max-width:1120px){.tnv .tnv-a,.tnv .tnv-b{padding:0 8px;font-size:15.5px}}';
+  /* room for Home (2026-12-21): wider bar, a little less space between items, icons only where all of it fits on one line */
+  css += '.tnv-in{max-width:1320px}.tnv .tnv-a,.tnv .tnv-b{padding:0 8px}@media(max-width:1240px){.tnv-i{display:none}}@media(max-width:1040px){.tnv-in{gap:2px}.tnv .tnv-a,.tnv .tnv-b{padding:0 6px;font-size:15px}.tnv .tnv-logo{margin-right:4px}.tnv-r{gap:6px}}';
 
   function build() {
     var f = document.createElement('link'); f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Hind:wght@500;600;700&display=swap'; document.head.appendChild(f);
@@ -89,6 +91,7 @@
     var car = ic('<path d="M5 9l7 7 7-7"/>').replace('stroke-width="2"', 'stroke-width="3"');
     var h = document.createElement('header'); h.className = 'tnv'; h.id = 'tsscNav';
     h.innerHTML = '<div class="tnv-in"><button class="tnv-menu" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button><a class="tnv-logo" href="' + S + 'index.html">Tricky<span>SSC</span></a>' +
+      '<a class="tnv-a" href="' + S + 'index.html">' + ti('home') + 'Home</a>' +
       '<div class="tnv-g"><button class="tnv-b' + (ex && !cur ? ' on' : '') + '" type="button" aria-expanded="false">' + ti('cap') + 'Courses' + car + '</button><div class="tnv-m c3">' + COURSES.map(function (g) { return '<div><h6>' + g[0] + '</h6>' + dots(g[1]) + '</div>'; }).join('') + '</div></div>' +
       top('mock', 'Mock tests') + top('pyq', 'PYQs') +
       '<div class="tnv-g"><button class="tnv-b' + (pr ? ' on' : '') + '" type="button" aria-expanded="false">' + ti('ch') + 'Practice' + car + '</button><div class="tnv-m"><a href="' + U.ch + '">' + ic(I.ch) + 'Chapter tests</a><a href="' + U.pch + '">' + ic(I.pch) + 'PYQ chapter tests</a><a href="' + U.top + '">' + ic(I.top) + 'Top Questions</a><h6 style="margin-top:10px">All India Challenge</h6>' + dots(AIC) + '</div></div>' +
