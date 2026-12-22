@@ -4,9 +4,9 @@ Counted from the real papers in pyq-kits/groupd2025 (the August 2026 shifts), so
 over the series, every topic comes as often as it came in the exam.
 
   python3 kit/plan.py            writes both files
-RUN IT ONLY BEFORE MOCK 1 IS BUILT. After that the plan is frozen (a new plan would not fit the mocks already built); it refuses when LOG.md shows a built mock, unless --force."""
+RUN IT ONLY BEFORE MOCK 1 IS BUILT. After that the plan is frozen (a new plan would not fit the mocks already built); it refuses when LOG.md has a row for a built mock, unless --force."""
 import sys; sys.dont_write_bytecode = True
-import os, json, math, collections
+import os, re, json, math, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 C = collections.Counter
@@ -57,7 +57,7 @@ def bounds(t, scale=1.0):      # a mock stays near a typical paper: never outsid
 
 def main():
     log = f'{BASE}/LOG.md'
-    if os.path.exists(f'{KIT}/plan.json') and os.path.exists(log) and '| built' in open(log, encoding='utf-8').read().lower() and '--force' not in sys.argv:
+    if os.path.exists(f'{KIT}/plan.json') and os.path.exists(log) and re.search(r'^\| *\d+ *\|', open(log, encoding='utf-8').read(), re.M) and '--force' not in sys.argv:
         sys.exit('plan.json is frozen: LOG.md shows a built mock. (--force only if Ashish asks for a new plan.)')
     rows = pyq_rows(); T, n = tables(rows); sub = json.load(open(f'{KIT}/science_sub.json', encoding='utf-8'))
     P = dict(source=f'{n} shifts of August 2026 (pyq-kits/groupd2025)', chapters={s: T[s] for s in 'MRSG'}, left_out={s: T[s + '_left_out'] for s in 'MRSG'}, full={}, sectional={})

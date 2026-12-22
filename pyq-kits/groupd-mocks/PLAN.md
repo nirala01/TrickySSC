@@ -2,7 +2,7 @@
 
 Made by `kit/plan.py` from 42 shifts of August 2026 (pyq-kits/groupd2025). Frozen once Mock 1 is built. `python3 kit/plan.py show m001` (or `s01`) prints one paper in full, with the Science units.
 
-## Full mocks (100 questions: Maths Q1–25, Reasoning Q26–55, Science Q56–80, General Awareness Q81–100)
+## Full mocks (100 questions, in the order of the real papers: Science Q1–25, Maths Q26–50, Reasoning Q51–80, General Awareness Q81–100)
 
 - **A1** Mock 1–10: easy 78 / moderate 21 / hard 1 (Maths 18/7/0, Reasoning 26/4/0, Science 23/2/0, GA 11/8/1)
 - **A2** Mock 11–20: easy 73 / moderate 25 / hard 2 (Maths 17/7/1, Reasoning 24/6/0, Science 22/3/0, GA 10/9/1)
