@@ -146,7 +146,7 @@ How bands B and C get harder (chapters and counts never change):
 - Solutions: maths and reasoning in steps (3 for an easy question, 4 or more otherwise) + a real short trick; science and general awareness 3 points + 2 exam facts + a memory trick. A figure in the solution of every mensuration, geometry, height-distance, direction and seating question.
 - Every question is tagged with its chapter, easy / moderate / hard and a concept line.
 - Answers A–D are spread evenly inside each subject; never the same letter four times running.
-- Testbook comparison: **not done yet.** Testbook's Group D tests open only after login, which the kit chat cannot do. If Ashish opens a Testbook Group D full test in Chrome for one chat, write the differences in a section 7 here; until then the mocks follow the real papers alone.
+- Testbook comparison: done on 22 Dec 2026 (three full tests) — see `TESTBOOK-NOTES.md`. Wherever Testbook and the real papers differ, the real papers decide. From Testbook: two-step maths questions and more NOT / statement-based questions in bands B and C, current affairs up to the latest month, one event = one question.
 
 ## 6. Sectional mocks (25 per subject, 100 in all)
 

@@ -1,6 +1,6 @@
 # RRB Group D mock kit (100 full mocks + 25 sectional sets)
 
-Rules: `../BLUEPRINT.md`. Each paper's chapters and level: `../PLAN.md` (`python3 kit/plan.py show m001`). Question types of the real papers: `../REGISTER.md`. What is done: `../LOG.md` (read it first, update it last).
+Rules: `../BLUEPRINT.md`. Each paper's chapters and level: `../PLAN.md` (`python3 kit/plan.py show m001`). Question types of the real papers: `../REGISTER.md`. Testbook comparison (what to take, what to avoid): `../TESTBOOK-NOTES.md`; no Chrome needed. What is done: `../LOG.md` (read it first, update it last).
 Run everything from `pyq-kits/groupd-mocks/`. Needs: pillow, matplotlib, numpy, python-docx. The dedup engine is the UP Police kit's (`../upp-mocks/kit/dedup.py`), so clone those folders too: `pyq-kits/groupd-mocks`, `pyq-kits/groupd2025`, `pyq-kits/upp-mocks`.
 
 ## Where the questions live

@@ -29,5 +29,5 @@
 - `build_mock.py`, `checks.py`, `dedup.py`, `store.py` tested on a paper made from a real shift: files built, the checks reported its differences from the plan, and the dedup found all 100 questions as repeats.
 - Dedup index: 21,942 questions of other exams (UP Police kit's bank) + 4,800 of the real Group D papers (2025: 42 shifts, 2024: 6 shifts) + 12,720 private mock questions of other exams (`others.jsonl`: UP Police Constable 600, UP SI 320, Station Master Topper 1,000, Station Master live 10,800).
 - Private page "Group D mock store" made with an empty `mocks.jsonl` and `others.jsonl`.
-- Testbook comparison not done (login needed); see BLUEPRINT section 5.
+- Testbook comparison done the same day in Ashish's Chrome (Foundational Full Test 1 and 10, Advanced Full Test 1): `TESTBOOK-NOTES.md`. Plan unchanged.
 - Not yet tried: a real upload through `batch-uploader-rrbgd-mock.html`.
