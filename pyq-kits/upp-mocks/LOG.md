@@ -40,8 +40,10 @@
 | 12 | GK 12, Hindi 62, Numerical 112, Reasoning 162 | 98/46/6 | 2026-12-22 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
 | 13 | GK 13, Hindi 63, Numerical 113, Reasoning 163 | 98/46/6 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 14 | GK 14, Hindi 64, Numerical 114, Reasoning 164 | 98/46/6 | 2026-12-22 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
+| 15 | GK 15, Hindi 65, Numerical 115, Reasoning 165 | 98/46/6 | 2026-12-22 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
+| 16 | GK 16, Hindi 66, Numerical 116, Reasoning 166 | 98/46/6 | 2026-12-22 | 0 repeats, 5 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 15** (`s15`, ids 15 / 65 / 115 / 165), level 98/46/6.
+**Next set: Sectional Set 17** (`s17`, ids 17 / 67 / 117 / 167), level 98/46/6.
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -375,3 +377,12 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: SSC GD mock questions in the bank have no marked answer, so a keyword search must read their options too. Most big news of December is already used in the Group D sets; less used news of August–November is safer.
 - All 75 maths and reasoning answers re-solved (71 by code, 4 option-figure questions by eye); current affairs facts (August–November 2026) checked by web search.
 - Sources and the new index (5,750 questions) are in the private store (`m17.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Sectional Set 16
+- GK 38, Hindi 37, maths 34, reasoning 41; 21 question figure images (6 questions), 17 solution figures; answers A40 B38 C36 D36.
+- Dedup: repeats and near matches replaced over several rounds; the last 4 (1 GK, 2 Hindi, 1 figure question) were changed because Mock 17 was added to the store while this set was being built. Final check 0 repeats against 45,340 questions, 5 looked at and kept.
+- Also compared with the private mock stores of RRB Group D (up to Mock 21 and Sectional Set 20), UP Police SI (up to Mock 2), RRB Station Master (up to Mock 125) and the RRB Group D PYQ kits (2022, 2024, 2025): 0 repeats (71,660 questions in all). The numbers of each maths and reasoning question were also compared directly.
+- Lesson: a name can be spelled in two ways, so search each GK name in both spellings and in Hindi; the scripts missed one repeat of this kind. They also missed the same figure object in the newest mock (figure questions have almost no words to compare): read its figure questions by eye.
+- All 75 maths and reasoning answers re-solved (68 by code, 7 figure, statement and relation questions by eye); 6 current affairs facts (July–December 2026) checked by web search.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 38 images, 0 errors.
+- Sources and the new index (5,900 mock and chapter questions) are in the private store (`s16.json`, `mocks.jsonl`).
