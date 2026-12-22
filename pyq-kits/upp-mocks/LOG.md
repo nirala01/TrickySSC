@@ -6,8 +6,9 @@
 | 2 | T2 | 105/41/4 | 2026-12-19, Q66 and Q71 replaced 2026-12-21 | 0 repeats, 12 looked at and kept, index updated | passed | not yet |
 | 3 | T3 | 105/41/4 | 2026-12-19 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
 | 4 | T4 | 105/41/4 | 2026-12-22 | 0 repeats, 17 looked at and kept, added to the index | passed | not yet |
+| 5 | T5 | 105/41/4 | 2026-12-22 | 0 repeats, 12 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 5** – template T5 (Hindi → Mixed part → GK → Numerical core → Mixed rest), level 105/41/4.
+**Next: Mock 6** – template T6 (Hindi → Numerical core → Mixed part → GK → Mixed rest), level 105/41/4.
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -106,3 +107,9 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); 7 current affairs facts (June–December 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 42 images, 0 errors.
 - Sources and the new index (1,050 mock questions) are in the private store (`s03.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Mock 5
+- GK 38, Hindi 37, maths 33, reasoning 42; 22 question figure images (7 questions), 26 solution figures; answers A38 B37 C38 D37.
+- Dedup: about 35 questions replaced or given new words and numbers (repeats, and near matches read by eye); 17 of them because Sectional Set 3 was added to the store while this mock was being built. Final check 0 repeats against 40,640 questions, 12 looked at and kept.
+- All 75 maths and reasoning answers re-solved (69 by code, 6 by eye); 7 current affairs facts (October–December 2026) checked by web search.
+- Sources and the new index (1,200 mock questions) are in the private store (`m05.json`, `mocks.jsonl`).
