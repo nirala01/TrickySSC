@@ -12,8 +12,9 @@
 | 8 | T2 | 105/41/4 | 2026-12-22 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 | 9 | T3 | 98/46/6 | 2026-12-22 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 | 10 | T4 | 98/46/6 | 2026-12-22 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
+| 11 | T5 | 98/46/6 | 2026-12-22 | 0 repeats, 12 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 11** – template T5 (Hindi → Mixed (part) → GK → Numerical core → Mixed (rest)), level 98/46/6.
+**Next: Mock 12** – template T6 (Hindi → Numerical core → Mixed (part) → GK → Mixed (rest)), level 98/46/6.
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -242,3 +243,10 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); current affairs facts (October–December 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 40 images, 0 errors.
 - Sources and the new index (3,300 questions) are in the private store (`s09.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Mock 11
+- GK 38, Hindi 37, maths 33, reasoning 42; 22 question figure images (7 questions), 28 solution figures; answers A38 B37 C37 D38.
+- Dedup: ideas checked before writing; about 45 questions replaced or given new words and numbers after writing (repeats, near matches read by eye, and the same fact asked the other way round), 18 of them because Sectional Set 9 was added to the store while this mock was being built. Final check 0 repeats against 43,210 questions, 12 looked at and kept.
+- Also compared with the private mock stores of RRB Group D (up to Mock 11), UP Police SI (up to Mock 2) and RRB Station Master (up to Mock 120): 58,110 questions with the kit's own bank, 0 repeats.
+- All 75 maths and reasoning answers re-solved (66 by code, 9 by eye); current affairs facts (February–December 2026) checked by web search.
+- Sources and the new index (3,450 questions) are in the private store (`m11.json`, `mocks.jsonl`).
