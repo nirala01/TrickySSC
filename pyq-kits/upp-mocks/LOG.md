@@ -20,8 +20,9 @@
 | 16 | T4 | 98/46/6 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 17 | T5 | 98/46/6 | 2026-12-22 | 0 repeats, 5 looked at and kept, added to the index | passed | not yet |
 | 18 | T6 | 91/51/8 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
+| 19 | T1 | 91/51/8 | 2026-12-22 | 0 repeats, 2 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 19** – template T1 (Numerical core → GK → Hindi → Mixed), level 91/51/8.
+**Next: Mock 20** – template T2 (Mixed part → Hindi → GK → Numerical core → Mixed rest), level 91/51/8.
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -396,3 +397,12 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - `checks.py` allows only one question of puzzle / dice / analogy in a mock; a floor arrangement counts as ranking-arrangement.
 - All 75 maths and reasoning answers re-solved (71 by code, 4 option-figure questions by eye); 7 current affairs facts (July–November 2026) checked by web search.
 - Sources and the new index (6,050 questions) are in the private store (`m18.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Mock 19
+- Template T1, level 91/51/8; GK 38, Hindi 37, maths 33, reasoning 42; 22 question figure images (7 questions), 54 solution figures; answers A38 B37 C37 D38.
+- Dedup: 40 questions replaced over four rounds (the first check had 11 repeats; the rest came from the direct number comparison, the reversed-fact search and reading by eye). Final check 0 repeats against 52,660 questions, 2 looked at and kept.
+- Also compared with the private mock stores of RRB Group D (up to Mock 21 and Sectional Set 21), UP Police SI (up to Mock 2) and RRB Station Master (up to Mock 125, and the live mocks): 0 repeats (63,610 questions in all).
+- Lesson: easy syllogisms, mirror clocks, equal-step direction questions, average-with-coach and partnership after some months are close to used up; check the figures against all stores before writing the solution. Choose the source word of a coding question by a store search first.
+- Lesson: a keyword search misses other spellings (anusvara or half letter, hyphen, nuqta); a changed punctuation or grammar question can still ask the same thing as an old sectional set, so list all old questions of that small topic first.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 option-figure questions by eye); 8 current affairs and fixed-date facts checked by web search.
+- Sources and the new index (6,200 questions) are in the private store (`m19.json`, `mocks.jsonl`).
