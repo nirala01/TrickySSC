@@ -255,8 +255,8 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 ## 2026-12-22 – Sectional Set 10
 - GK 38, Hindi 37, Numerical 34, Reasoning 41; 22 question figure images (7 questions), 20 solution figures; answers A38 B38 C37 D37.
 - Dedup: ideas checked before writing; about 35 questions replaced or given new words and numbers after writing (repeats, near matches read by eye, and the same fact asked the other way round), 8 of them because Mock 11 and Group D Sectional Set 11 were added to the stores while this set was being built. Final check 0 repeats against 43,360 questions, 11 looked at and kept.
-- Also compared with the private mock stores of RRB Group D (up to Mock 11 and Sectional Set 11), UP Police SI (up to Mock 2) and RRB Station Master (up to Mock 121), and the Group D 2024 and 2025 PYQ kits (65,860 questions with the kit's own bank): 0 repeats.
+- Also compared with the private mock stores of RRB Group D (up to Mock 12 and Sectional Set 11), UP Police SI (up to Mock 2) and RRB Station Master (up to Mock 121), and the Group D 2024 and 2025 PYQ kits (65,960 questions with the kit's own bank): 0 repeats.
 - GK and Hindi of the newest mocks read by eye for the same fact asked the other way round; jumbled-word answers compared by eye.
-- All 75 maths and reasoning answers re-solved (69 by code, 6 by eye: 5 figure questions and 1 statement question); 8 current affairs facts (September–December 2026) checked by web search.
+- All 75 maths and reasoning answers re-solved (66 by code, 9 by eye); 8 current affairs facts (September–December 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 42 images, 0 errors.
 - Sources and the new index (3,600 questions) are in the private store (`s10.json`, `mocks.jsonl`).
