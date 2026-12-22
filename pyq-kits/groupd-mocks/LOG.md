@@ -8,8 +8,9 @@
 | 2 (`m002`) | A1 78/21/1 | 2026-12-21 | done: 33 questions changed (14 of them against Sectional Set 2, added to the store the same day), 17 looked at and kept | 4 CSVs + figures docx (no question figure, 10 solution figures), checks clean | Nov–Dec 2026 (other GA from Aug 2026) | not yet – first upload with dry run |
 | 3 (`m003`) | A1 78/21/1 | 2026-12-21 | done: 5 replaced (3 repeats, 2 same fact), 15 looked at and kept | 4 CSVs + figures docx (1 question figure, 12 solution figures), checks clean | Nov–Dec 2026 (other GA from Jul 2026) | not yet – first upload with dry run |
 | 4 (`m004`) | A1 78/21/1 | 2026-12-22 | done: 11 changed (6 repeats, 5 too close), 15 looked at and kept | 4 CSVs + figures docx (no question figure, 10 solution figures), checks clean; sections in real-paper order (Science first) | Sep–Dec 2026, 8 of 9 from Dec 2026 (other GA from Sep 2026) | not yet – first upload with dry run |
+| 5 (`m005`) | A1 78/21/1 | 2026-12-22 | done: 18 changed (9 repeats, 9 too close; 6 of the 18 against Sectional Set 5, added to the store the same day), 20 looked at and kept | 4 CSVs + figures docx (1 question figure, 13 solution figures), checks clean | Nov–Dec 2026, 7 of 8 from Dec 2026 (other GA from Sep 2026) | not yet – first upload with dry run |
 
-**Next: Mock 5** (`m005`) – level A1. Data interpretation as a drawn bar graph or pie chart (Mock 4 had a table in lines). Shifts read: Mock 1 set02, Mock 2 set03, Mock 3 set04, Mock 4 set05.
+**Next: Mock 6** (`m006`) – level A1. Data interpretation as a table written in lines (Mock 5 had a drawn bar graph). Shifts read: Mock 1 set02, Mock 2 set03, Mock 3 set04, Mock 4 set05, Mock 5 set06.
 
 ## Sectional sets (one set = Test NN of Maths, Reasoning, General Science, General Awareness)
 
