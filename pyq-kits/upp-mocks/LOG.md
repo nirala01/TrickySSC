@@ -29,8 +29,9 @@
 | 7 | GK 7, Hindi 57, Numerical 107, Reasoning 157 | 105/41/4 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 8 | GK 8, Hindi 58, Numerical 108, Reasoning 158 | 105/41/4 | 2026-12-22 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 | 9 | GK 9, Hindi 59, Numerical 109, Reasoning 159 | 98/46/6 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
+| 10 | GK 10, Hindi 60, Numerical 110, Reasoning 160 | 98/46/6 | 2026-12-22 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 10** (`s10`, ids 10 / 60 / 110 / 160), level 98/46/6.
+**Next set: Sectional Set 11** (`s11`, ids 11 / 61 / 111 / 161), level 98/46/6.
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -250,3 +251,12 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Also compared with the private mock stores of RRB Group D (up to Mock 11), UP Police SI (up to Mock 2) and RRB Station Master (up to Mock 120): 58,110 questions with the kit's own bank, 0 repeats.
 - All 75 maths and reasoning answers re-solved (66 by code, 9 by eye); current affairs facts (February–December 2026) checked by web search.
 - Sources and the new index (3,450 questions) are in the private store (`m11.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Sectional Set 10
+- GK 38, Hindi 37, Numerical 34, Reasoning 41; 22 question figure images (7 questions), 20 solution figures; answers A38 B38 C37 D37.
+- Dedup: ideas checked before writing; about 35 questions replaced or given new words and numbers after writing (repeats, near matches read by eye, and the same fact asked the other way round), 8 of them because Mock 11 and Group D Sectional Set 11 were added to the stores while this set was being built. Final check 0 repeats against 43,360 questions, 11 looked at and kept.
+- Also compared with the private mock stores of RRB Group D (up to Mock 11 and Sectional Set 11), UP Police SI (up to Mock 2) and RRB Station Master (up to Mock 121), and the Group D 2024 and 2025 PYQ kits (65,860 questions with the kit's own bank): 0 repeats.
+- GK and Hindi of the newest mocks read by eye for the same fact asked the other way round; jumbled-word answers compared by eye.
+- All 75 maths and reasoning answers re-solved (69 by code, 6 by eye: 5 figure questions and 1 statement question); 8 current affairs facts (September–December 2026) checked by web search.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 42 images, 0 errors.
+- Sources and the new index (3,600 questions) are in the private store (`s10.json`, `mocks.jsonl`).
