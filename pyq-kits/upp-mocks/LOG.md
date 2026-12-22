@@ -50,8 +50,9 @@
 | 17 | GK 17, Hindi 67, Numerical 117, Reasoning 167 | 98/46/6 | 2026-12-22 | 0 repeats, 5 looked at and kept, added to the index | passed | not yet |
 | 18 | GK 18, Hindi 68, Numerical 118, Reasoning 168 | 91/51/8 | 2026-12-22 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 | 19 | GK 19, Hindi 69, Numerical 119, Reasoning 169 | 91/51/8 | 2026-12-22 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
+| 20 | GK 20, Hindi 70, Numerical 120, Reasoning 170 | 91/51/8 | 2026-12-22 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 20** (`s20`, ids 20 / 70 / 120 / 170), level 91/51/8.
+**Next set: Sectional Set 21** (`s21`, ids 21 / 71 / 121 / 171), level 91/51/8.
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -468,3 +469,13 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: single words in brackets for viram chinh, "ही / भी" as nipat, and "यह" as nishchayvachak sarvanam are used up; common source words of coding questions are mostly used up too.
 - All 75 maths and reasoning answers re-solved (71 by code, 4 option-figure questions by eye); current affairs facts (July–December 2026) checked by web search.
 - Sources and the new index (7,100 mock and chapter questions) are in the private store (`m22.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Sectional Set 20
+- GK 38, Hindi 37, maths 34, reasoning 41; 21 question figure images (6 questions), 18 solution figures; answers A38 B39 C37 D36.
+- Dedup: the first check had 5 repeats and 15 to look at; about 30 replacements were made over several rounds. Two Hindi questions were changed at the end because Mock 22 was added to the store while this set was being built. Final check 0 repeats against 74,110 questions, 10 looked at and kept.
+- That count takes in the bank, all UPP mocks (up to Mock 22), sets and chapter tests, the private mock stores of RRB Group D (up to Mock 24 and Sectional Set 24), UP Police SI (up to Mock 2) and RRB Station Master (up to Mock 125, and the live mocks), and the RRB Group D PYQ kits (2022, 2024, 2025). The numbers of each maths and reasoning question were compared directly, and the three nearest questions of all 150 were read.
+- Lesson: `dedup.py` can miss an anekarthi question when the given meanings are worded differently. List every stored question with the same answer word before writing one; most common anekarthi words and Hindi suffixes are used up.
+- Lesson: the kinds "average after the first and last day change", "swapped digits in an average" and "how many times a clock strikes" are used up.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 option-figure questions by eye); 6 current affairs facts (August–October 2026) checked by web search.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 39 images, 0 errors.
+- Sources and the new index (7,250 mock and chapter questions) are in the private store (`s20.json`, `mocks.jsonl`).
