@@ -14,8 +14,9 @@
 | 10 | T4 | 98/46/6 | 2026-12-22 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 | 11 | T5 | 98/46/6 | 2026-12-22 | 0 repeats, 12 looked at and kept, added to the index | passed | not yet |
 | 12 | T6 | 98/46/6 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
+| 13 | T1 | 98/46/6 | 2026-12-22 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 13** – template T1 (Numerical core → GK → Hindi → Mixed), level 98/46/6.
+**Next: Mock 14** – template T2 (Mixed part → Hindi → GK → Numerical core → Mixed rest), level 98/46/6.
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -281,3 +282,12 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); current affairs facts (February–December 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 40 images, 0 errors.
 - Sources and the new index (3,900 questions) are in the private store (`s11.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Mock 13
+- GK 38, Hindi 37, maths 33, reasoning 42; 21 question figure images (6 questions), 27 solution figures; answers A37 B38 C38 D37.
+- Dedup: repeats and near matches replaced over several rounds; 11 questions were changed at the end, most of them because Sectional Set 11 and Group D Mock 13 were added to the stores while this mock was being built. Final check 0 repeats against 43,810 questions, 4 looked at and kept.
+- Also compared with the private mock stores of RRB Group D (up to Mock 14 and Sectional Set 13), UP Police SI (up to Mock 2) and RRB Station Master (up to Mock 123): 0 repeats. The numbers of each maths and reasoning question were also compared directly.
+- Same fact asked the other way round: book names can be written with or without a hyphen, so search names with spaces, hyphens and nuqta removed; one reversed repeat showed only that way.
+- In image rotation, check that the short trick also removes the mirrored option.
+- All 75 maths and reasoning answers re-solved (62 by code, 13 figure and logic questions by eye); current affairs facts (August–December 2026) checked by web search.
+- Sources and the new index (4,050 questions) are in the private store (`m13.json`, `mocks.jsonl`).
