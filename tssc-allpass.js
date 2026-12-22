@@ -15,7 +15,7 @@
   'use strict';
   /* TSSC-SYNC-V1: the one list of tssc-pricing.js (every page loads it before this file) */
   var SERIES  = (window.TSSC_SERIES_ALL && window.TSSC_SERIES_ALL.length) ? window.TSSC_SERIES_ALL :
-                ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks'];
+                ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks', 'rrb-group-d-mocks'];
   var DISMISS = 'tssc_allup_dismissed';
   var RUPEE   = '₹';
 
@@ -34,12 +34,16 @@
       var o = JSON.parse(sessionStorage.getItem('tssc_ent_v2_' + id) || 'null');
       if (!o || !o.m) return null;
       var n = 0;
-      for (var i = 0; i < SERIES.length; i++) if (o.m[SERIES[i]] === true) n++;
+      for (var i = 0; i < SERIES.length; i++) {
+        if (o.m[SERIES[i]] === undefined) return null;               // saved before a newer course was added: wait for a fresh read
+        if (o.m[SERIES[i]] === true) n++;
+      }
       return n;
     } catch (e) { return null; }
   }
   function mainPage() {
     var p = location.pathname;
+    if (/rrb-group-d/.test(p)) return 'rrb-group-d-mock-test.html';
     if (/rrb-station-master/.test(p)) return 'rrb-station-master-mock-test.html';
     if (/rrb-ntpc-ug/.test(p)) return 'rrb-ntpc-ug-mock-test.html';   /* TSSC-NTPCUG-V1 */
     if (/rrb-ntpc/.test(p)) return 'rrb-ntpc-mock-test.html';

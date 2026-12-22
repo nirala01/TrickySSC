@@ -24,11 +24,12 @@
   var SEEN = 'tssc_rp_seen';
   var H = 'https://trickyssc.com/';
   /* TSSC-SYNC-V2 (2026-12-06): every mock series (NTPC UG was missing, so a UG holder was treated as a free user) */
-  var S5 = (window.TSSC_SERIES_ALL && window.TSSC_SERIES_ALL.length) ? window.TSSC_SERIES_ALL.slice() : ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks'];
+  var S5 = (window.TSSC_SERIES_ALL && window.TSSC_SERIES_ALL.length) ? window.TSSC_SERIES_ALL.slice() : ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks', 'rrb-group-d-mocks'];
   var R = '\u20B9';
 
   function seriesOf(exam) {
     var e = String(exam || '').toLowerCase();
+    if (/group-?d|rrbgd/.test(e)) return 'rrb-group-d-mocks';
     if (/rrb-sm|station/.test(e)) return 'rrb-sm-mocks';
     if (/ntpc-ug|ntpcug/.test(e)) return 'rrb-ntpc-ug-mocks';
     if (/ntpc/.test(e)) return 'rrb-ntpc-mocks';
