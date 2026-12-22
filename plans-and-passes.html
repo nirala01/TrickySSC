@@ -284,6 +284,9 @@ function tsscHideDrop(li){ var m=li.querySelector('.nav-drop-menu'); if(m)m.styl
   }
   P.load().then(function (cat) {
     if (!cat || cat.fallback) return;                       // keep the fallback cards
+    /* the retired Dashboard Pro key still sits in the CGL pass and Full Access; it is not a mock series, so leave it out here
+       (with it, both cards were dropped from this page) */
+    cat.products.forEach(function (p) { p.grants = p.grants.filter(function (k) { return k !== 'ssc-cgl-dashboard'; }); });
     var list = cat.products.filter(function (p) {
       if (p.live === false || P.isUpgrade(p) || !(p.price > 0) || !p.grants.length) return false;
       return p.grants.every(function (k) { return k === 'all-mocks' || PAGE[k]; });
