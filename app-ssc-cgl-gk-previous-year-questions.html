@@ -359,6 +359,7 @@ var TSSC_SUBJ_RENDER = (function(){
     var map = {};
     (cards||[]).forEach(function(c){
       if(!c || String(c.exam||'').toLowerCase()!=='ssc-cgl' || !c.paperId) return;
+      if(/_tier2_(quant|english)_/i.test(c.paperId)) return;   /* TSSC-T2OLD-V1: a CGL 2019-2021 Tier II paper is already one subject */
       var year = String(c.year||'').trim(); if(!/^\d{4}$/.test(year)) return;
       var tier = normTier(c.tier), shift = normShift(c.shift), heldOn = String(c.heldOn||'').trim();
       var key = year+'|'+tier+'|'+shift+'|'+heldOn;
