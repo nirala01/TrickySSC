@@ -157,3 +157,18 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); 6 current affairs facts (November–December 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 38 images, 0 errors.
 - Sources and the new index (2,400 questions) are in the private store (`s06.json`, `mocks.jsonl`).
+## Chapter-wise tests (Constable and SI, shared, free)
+
+| # | Chapter | chapterId | Tests × Q | Level per test (E/M/H) | Answers A/B/C/D | Notes gaps | Dedup | CSVs + checks | Uploaded |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Counting Figures | reason.counting-figures | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/37/38/38 | 0 | 0 repeats, 3 looked at and kept | passed | not yet |
+| 2 | Awards and Honours | upch.awards-honours | 6 × 25 | same | 38/36/38/38 | 27 | 0 repeats, 15 looked at and kept | passed | not yet |
+| 3 | Important Days | upch.important-days | 6 × 25 | same | 38/38/37/37 | 29 | 0 repeats, 12 looked at and kept | passed | not yet |
+
+### 2026-12-22 – chapters 1-3
+- Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
+- Counting Figures: 150 figure and formula questions; every answer counted twice (exact and raster counter) and every stem figure looked at by eye; part-wise solution figures. 1 replaced in dedup (a formula question that repeated a chapter-page example).
+- Awards and Honours: 150 written; 11 replaced in dedup (repeats of Mocks 4, 6, 7, Sectional Sets 2-5, the Group D store and Important Days); Pass 2 (separate solve from question and options only): 150/150 matched the key, 3 wordings tightened; 3 facts dropped while writing.
+- Important Days: 150 written; 14 replaced in dedup (repeats of Mocks 4-7, Sectional Sets 2-5 and the Group D store, and near matches of UP Police PYQs); Pass 2: 150/150 matched the key; 11 facts dropped while writing.
+- Dedup was run against the bank (39,590), every UP Police Constable and SI mock in the private stores (2,250 with the chapters), and the private Group D and Station Master stores (12,300). Two mocks and one sectional set were added to the store while the chapters were being built; the chapters were checked again after each.
+- Sources and the new index are in the private store (`ch-counting-figures.json`, `ch-awards-honours.json`, `ch-important-days.json`, `mocks.jsonl`). Mock chats now also check against these 450 questions.

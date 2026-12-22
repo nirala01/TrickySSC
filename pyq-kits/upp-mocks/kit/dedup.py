@@ -5,6 +5,8 @@
   (mNN = full mock, sNN = sectional set: both go through the same index)
   python3 kit/dedup.py check mNN        compare mocks/mNN with the bank, with every mock already added, and with itself
   python3 kit/dedup.py add mNN          (only after a clean check) put mocks/mNN into kit/index/mocks.jsonl
+  python3 kit/dedup.py check ch-KEY     the same for a chapter-test folder chapters/KEY (all its tests together); inside a chapter a LOOK
+                                        pair is listed as "Qa/Qb" and needs a reason under that key in dedup_ok.json
   python3 kit/dedup.py find "text"      nearest questions in the bank to a piece of text (use it while writing)
 
 Two levels:
@@ -18,6 +20,9 @@ import os, re, json, gzip, glob, html, subprocess, ast, math, importlib.util
 from collections import Counter, defaultdict
 KIT = os.path.dirname(os.path.abspath(__file__)); BASE = os.path.dirname(KIT); REPO = os.path.abspath(f'{BASE}/../..')
 BANK, MOCKS = f'{KIT}/index/bank.jsonl.gz', f'{KIT}/index/mocks.jsonl'
+SIMOCKS = f'{KIT}/index/si-mocks.jsonl'      # the UP SI mocks (private page "UPSI mock store"), read too when present
+def folder(mid):      # ch-<key> = a chapter-test folder (chapters/<key>), else a mock or sectional set (mocks/<mid>)
+    return f'{BASE}/chapters/{mid[3:]}' if mid.startswith('ch-') else f'{BASE}/mocks/{mid}'
 
 # ---------- reading ----------
 def clean(t):
@@ -50,7 +55,7 @@ def src_records(folder, tag):
         t = d.get('H') or d.get('EN', ''); hi = '' if 'H' in d else d.get('HI', '')
         if 'H' in d and '@PASSAGE' in t: t = t.split('||')[-1]
         a = ops['ABCD'.index(ans)] if ans in ('A', 'B', 'C', 'D') else ''
-        out.append(dict(id=f'{tag} Q{n}', ch=ch, t=clean(t), h=clean(hi), o=[clean(x) for x in ops], a=clean(a)))
+        out.append(dict(id=f'{tag} Q{n}', ch=ch, t=clean(t), h=clean(hi), o=[clean(x) for x in ops], a=clean(a), **({'f': 1} if '[FIGURE-BASED]' in t else {})))
     return out
 
 def build_index():
@@ -119,6 +124,8 @@ def load():
     B = [json.loads(x) for x in gzip.open(BANK, 'rt', encoding='utf-8')]
     if not os.path.exists(MOCKS): sys.exit('STOP: kit/index/mocks.jsonl is missing, so the earlier mocks would not be checked. Save it from the private page "UPP mock store" first (kit/README.md).')
     B += [json.loads(x) for x in open(MOCKS, encoding='utf-8') if x.strip()]
+    if os.path.exists(SIMOCKS): B += [json.loads(x) for x in open(SIMOCKS, encoding='utf-8') if x.strip()]
+    elif any(a.startswith('ch-') for a in sys.argv): sys.exit('STOP: kit/index/si-mocks.jsonl is missing (mocks.jsonl of the private page "UPSI mock store"); chapter tests are shared with SI, so they are checked against the SI mocks too.')
     return B
 
 class Index:
@@ -141,6 +148,7 @@ class Index:
 
 def verdict(r, b, sim):
     """-> ('REPEAT'|'LOOK', reason) or None"""
+    if r.get('f') and r['ch'] == 'reason.counting-figures': return None      # the words of a counting question are the same in every paper: the figure is the question, compared by the chapter's own figure check
     if norm(r['t']) == norm(b['t']) or (r['h'] and norm(r['h']) == norm(b['h'])):
         if sorted(map(norm, r['o'])) == sorted(map(norm, b['o'])) or len(norm(r['t'])) > 30: return 'REPEAT', 'same text'
     ch = r['ch']; nr, nb = nums(r['t']), nums(b['t'])
@@ -157,7 +165,7 @@ def verdict(r, b, sim):
         same = sum((Counter(nr) & Counter(nb)).values())
         if len(nr) >= 2 and nr == nb and sim > .35: return 'REPEAT', 'same numbers, same kind of question'
         if len(nr) >= 3 and same >= len(nr) - 1 and len(nb) <= len(nr) + 1 and sim > .55: return 'LOOK', 'almost the same numbers'
-        if sim > .86: return 'LOOK', 'almost the same wording'
+        if sim > .86 and not (r.get('f') and ch == 'reason.counting-figures'): return 'LOOK', 'almost the same wording'      # a counting question's words are the same in every paper: the figure is the question (compared by chapters/counting-figures, never two alike)
         return None
     # GK and Hindi: the fact is the question
     parts = lambda x: {p for p in map(norm, x.split(' | ')) if p}                          # "Article 40 | अनुच्छेद 40" must also match a bank that has one language only
@@ -169,7 +177,7 @@ def verdict(r, b, sim):
     return None
 
 def check(mid, quiet=False):
-    D = f'{BASE}/mocks/{mid}'; R = src_records(D, mid); ok = {}
+    D = folder(mid); R = src_records(D, mid); ok = {}; CH = mid.startswith('ch-')
     if os.path.exists(f'{D}/dedup_ok.json'): ok = json.load(open(f'{D}/dedup_ok.json', encoding='utf-8'))
     B = [b for b in load() if not b['id'].startswith(mid + ' ')]; I = Index(B); bad = []; look = []
     for r in R:
@@ -184,6 +192,7 @@ def check(mid, quiet=False):
             if i > k:
                 v = verdict(r, R[i], sim)
                 if v and (v[0] == 'REPEAT') and r['ch'] != 'hindi.gadyansh': bad.append((r['id'].split('Q')[-1], (*v, sim, R[i]), r))
+                elif v and CH and r['id'].split('Q')[-1] + '/' + R[i]['id'].split('Q')[-1] not in ok: look.append((r['id'].split('Q')[-1] + '/' + R[i]['id'].split('Q')[-1], (*v, sim, R[i]), r))      # a chapter asks no fact twice
     open_look = [x for x in look if x[0] not in ok]
     for name, L in (('REPEAT', bad), ('LOOK', open_look)):
         for n, (_, why, sim, b), r in L: print(f'{name} Q{n} [{why}, {sim:.2f}]\n   mock: {r["t"][:230]} => {r["a"][:60]}\n   {b["id"]}: {b["t"][:230]} => {(b["a"] or " / ".join(b["o"]))[:110]}')
@@ -199,7 +208,7 @@ if __name__ == '__main__':
         if not check(mid): sys.exit('not added: clear the repeats first')
         old = [x for x in open(MOCKS, encoding='utf-8')] if os.path.exists(MOCKS) else []
         old = [x for x in old if x.strip() and not json.loads(x)['id'].startswith(mid + ' ')]
-        new = src_records(f'{BASE}/mocks/{mid}', mid)
+        new = src_records(folder(mid), mid)
         open(MOCKS, 'w', encoding='utf-8').writelines(old + [json.dumps(r, ensure_ascii=False) + '\n' for r in new]); print('added', mid, len(new), '| mock questions in the index:', len(old) + len(new))
     elif cmd == 'find':
         B = load(); I = Index(B)
