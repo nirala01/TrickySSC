@@ -51,8 +51,9 @@
 | 18 | GK 18, Hindi 68, Numerical 118, Reasoning 168 | 91/51/8 | 2026-12-22 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 | 19 | GK 19, Hindi 69, Numerical 119, Reasoning 169 | 91/51/8 | 2026-12-22 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
 | 20 | GK 20, Hindi 70, Numerical 120, Reasoning 170 | 91/51/8 | 2026-12-22 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
+| 21 | GK 21, Hindi 71, Numerical 121, Reasoning 171 | 91/51/8 | 2026-12-23 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 21** (`s21`, ids 21 / 71 / 121 / 171), level 91/51/8.
+**Next set: Sectional Set 22** (`s22`, ids 22 / 72 / 122 / 172), level 91/51/8.
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -479,3 +480,14 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved (71 by code, 4 option-figure questions by eye); 6 current affairs facts (August–October 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 39 images, 0 errors.
 - Sources and the new index (7,250 mock and chapter questions) are in the private store (`s20.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Sectional Set 21
+- GK 38, Hindi 37, maths 34, reasoning 41; 21 question figure images (6 questions), 18 solution figures; answers A38 B38 C37 D37.
+- Dedup: the first check had 9 repeats and 16 to look at; about 35 questions were replaced or given new numbers over several rounds. Final check 0 repeats against 74,260 questions, 11 looked at and kept. No store changed while this set was being built.
+- That count takes in the bank, all UPP mocks (up to Mock 22), sets and chapter tests, the private mock stores of RRB Group D (up to Mock 24 and Sectional Set 24), UP Police SI (up to Mock 2) and RRB Station Master (up to Mock 125, and the live mocks), and the RRB Group D PYQ kits (2022, 2024, 2025). The numbers of each maths and reasoning question were compared directly, and the three nearest questions of all 150 were read.
+- Lesson: current affairs of November–December 2026 are mostly used in the Group D store already, and `dedup.py` misses the same event when it is worded differently (4 cases here). Search each event in the stores by two or three different words (the name, the place and the thing), and read the whole list of hits.
+- Lesson: cheque questions (bounced, crossed), screen-sharing apps and the 3 × 3 shapes-and-dots figure are used up.
+- Lesson: in letters-for-signs questions do not use the letter Q before a number; `checks.py` reads it as a question number.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 option-figure questions by eye); 6 current affairs facts (September–December 2026) checked by web search.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 39 images, 0 errors.
+- Sources and the new index (7,400 mock and chapter questions) are in the private store (`s21.json`, `mocks.jsonl`).
