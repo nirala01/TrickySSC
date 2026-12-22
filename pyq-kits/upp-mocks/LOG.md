@@ -19,8 +19,9 @@
 | 2 | GK 2, Hindi 52, Numerical 102, Reasoning 152 | 105/41/4 | 2026-12-22 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 | 3 | GK 3, Hindi 53, Numerical 103, Reasoning 153 | 105/41/4 | 2026-12-22 | 0 repeats, 15 looked at and kept, added to the index | passed | not yet |
 | 4 | GK 4, Hindi 54, Numerical 104, Reasoning 154 | 105/41/4 | 2026-12-22 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
+| 5 | GK 5, Hindi 55, Numerical 105, Reasoning 155 | 105/41/4 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 5** (`s05`, ids 5 / 55 / 105 / 155), level 105/41/4.
+**Next set: Sectional Set 6** (`s06`, ids 6 / 56 / 106 / 156), level 105/41/4.
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -129,3 +130,12 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Dedup: about 45 questions replaced or given new words and numbers (repeats, and near matches read by eye); 15 of them because Sectional Set 4 was added to the store while this mock was being built. Final check 0 repeats against 40,940 questions, 8 looked at and kept.
 - All 75 maths and reasoning answers re-solved (68 by code, 7 by eye); 6 current affairs facts (July–December 2026) checked by web search.
 - Sources and the new index (1,500 mock questions) are in the private store (`m06.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Sectional Set 5
+- GK 38, Hindi 37, Numerical 34, Reasoning 41; 22 question figure images (7 questions), 18 solution figures; answers A37 B39 C37 D37.
+- Dedup: ideas checked before writing; about 30 questions replaced or given new words and numbers after the first check, and 14 more because Mock 6 was added to the store while this set was being built. Final check 0 repeats against 41,090 questions, 9 looked at and kept.
+- Also compared with the private mock stores of RRB Group D, UP Police SI and RRB Station Master, and the Group D 2024 and 2025 PYQ kits (60,210 questions with the kit's own bank): 0 repeats.
+- The tool does not see the same fact asked the other way round (answer in the question): read the new mock's GK and Hindi list by eye as well.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 figure questions by eye); 7 current affairs facts (June–December 2026) checked by web search.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, times and marks, 300 question documents, 40 images, 0 errors.
+- Sources and the new index (1,650 mock questions) are in the private store (`s05.json`, `mocks.jsonl`).
