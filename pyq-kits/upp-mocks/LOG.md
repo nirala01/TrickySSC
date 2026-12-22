@@ -416,3 +416,13 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved (71 by code, 4 option-figure questions by eye); 6 current affairs facts (July–October 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 39 images, 0 errors.
 - Sources and the new index (6,350 mock and chapter questions) are in the private store (`s17.json`, `mocks.jsonl`).
+
+## 2026-12-22 – Sectional Set 18
+- GK 38, Hindi 37, maths 34, reasoning 41; 21 question figure images (6 questions), 18 solution figures; answers A40 B38 C36 D36.
+- Dedup: ideas were checked before writing; after writing, 14 questions were changed (1 GK, 2 Hindi, 7 maths, 4 reasoning). The script marked 2 of them as repeats and most others as "to look at"; two maths questions were found only by the direct number comparison and by reading. Final check 0 repeats against 45,940 questions, 8 looked at and kept.
+- Also compared with the private mock stores of RRB Group D (up to Mock 23 and Sectional Set 23), UP Police SI (up to Mock 2), RRB Station Master (up to Mock 125, and the live mocks) and the RRB Group D PYQ kits (2022, 2024, 2025): 0 repeats (72,660 questions in all, and the 100 of Set 23 after that). The numbers of each maths and reasoning question were also compared directly.
+- Group D Mock 23 and Sectional Set 23 were saved while this set was being finished; both were read by eye before saving.
+- Lesson: "a number times a, less b, is c more than the number" is used in several series now; the same goes for compound interest for 2 years at 6% and 8%, and for speed × 3 h 45 min. Choose a new kind of statement, not only new numbers.
+- All 75 maths and reasoning answers re-solved (69 by code; 4 option-figure questions, 1 family relation and 1 statement–conclusion by reading); 6 current affairs facts (August–October 2026) checked by web search.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 39 images, 0 errors.
+- Sources and the new index (6,500 mock and chapter questions) are in the private store (`s18.json`, `mocks.jsonl`).
