@@ -31,8 +31,20 @@ Numbers only. Never write question text here: this repo is public.
 | 6 | 6 / 56 / 106 / 156 | 108/44/8 | 2026-12-23 | 0 repeats, 21 looked at and kept, added to the index | passed | not yet |
 | 7 | 7 / 57 / 107 / 157 | 108/44/8 | 2026-12-23 | 0 repeats, 19 looked at and kept, added to the index | passed | not yet |
 | 8 | 8 / 58 / 108 / 158 | 108/44/8 | 2026-12-23 | 0 repeats, 16 looked at and kept, added to the index | passed | not yet |
+| 9 | 9 / 59 / 109 / 159 | 104/47/9 | 2026-12-23 | 0 repeats, 13 looked at and kept, added to the index | passed | not yet |
 
-**Next sectional set: Set 9 (s09)** – ids 9 / 59 / 109 / 159, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+**Next sectional set: Set 10 (s10)** – ids 10 / 60 / 110 / 160, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+
+## 2026-12-23 – Sectional Set 9
+- 4 x 40 questions; hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 22 solution figures.
+- Dedup against 96,090 records (own bank, Constable, Group D, Station Master, Group D PYQs): ideas searched before writing, nearest three of all 160 read by eye; more than 30 written questions replaced or given new numbers after that; final check 0 repeats, 13 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. 2 current affairs facts (October 2026) and the changed laws checked by web search.
+- Uploader test with a test database: 4 tests, 320 question docs, 44 images, right ids, 0 errors.
+- SI Mock 12, Constable Mock 38 and Set 35, Group D Mocks 47 and 48 came in during the build; all read by eye, 3 questions changed because of them (one algebra pair, one graph question, one idiom). The script marked only the algebra pair. All four stores checked again just before saving: no change.
+- Lesson: easy Constitution questions are nearly full. One place needed six new ideas, because each fact was already in the stores in other words, and the check did not mark them. Search the fact by its nouns ("retires", "both Houses", "own script") and also run the finished question through the nearest list.
+- Lesson: discount, LCM and sum-of-cubes numbers at round values are used. Let code pick free numbers first. Even a price pair that looked odd was in the Station Master live papers.
+- Lesson: "Which Article ..." and "Under Article N, who ..." on the same fact are the same question. Replace, even if the check is silent.
+- Lesson: right triangles 84-245-259 and 96-280-296 are used now. Walk orders West-R-L-L-L, East-R-L-R-L, East-L-L-R-R, West-L-L-R-L and the turn order North-R-L-R-R-L are used once each.
 
 ## 2026-12-23 – Mock 12
 - 160 questions, same topic at the same place as T4 (40, 40, 40, 40); hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 23 question images on 11 questions, 19 solution figures.
