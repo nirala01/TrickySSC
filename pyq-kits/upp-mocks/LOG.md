@@ -638,3 +638,15 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: for a sign-change question compare the expression after the change too, not only the one that is printed.
 - Turned/mirrored objects used now: police jeep (water), toy aeroplane (90° clockwise). Matrix: huts with roof, door and window.
 - Sources and the new index (9,350 mock and chapter questions) are in the private store (`m29.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Sectional Set 28 (third set of band B)
+- GK 38, Hindi 37, maths 34, reasoning 41; 21 question figure images (6 questions), 18 solution figures; answers A40 B38 C36 D36.
+- Dedup: about 20 written questions were replaced or given new numbers or a new scene, besides the ideas dropped before writing. Final check 0 repeats against 90,340 records (bank, all UPP mocks up to Mock 29, sets, chapter tests, Group D up to Mock 34 / Set 25, UP Police SI up to Mock 3, Station Master, Group D PYQs 2022, 2024, 2025), 13 looked at and kept.
+- Group D Mock 34 and UP Police SI Mock 3 came into the stores while this set was being built; both were read by eye. One partnership question was changed because of Group D Mock 34 (same ratio of capitals, same months); the kit check did not mark it.
+- Lesson: everyday-science and farming ideas that look new are often used under another heading (hand pump, onion, silver leaf, ear tag). Run the nearest-question list on every GK draft, not only the word search.
+- Lesson: "two angles, one is N more than the other" for 90° and for 180° with double N is the same question (all numbers doubled).
+- Lesson: the scene repeats too: houses with a tap, saplings of schools, blood camps, seeds sown in beds and queues for ration have all been used several times. Look for the scene of a table or bar graph as well as its numbers.
+- 71 of the 75 maths and reasoning answers re-solved by code (blood relation and statement by reading), the 4 option-figure questions by looking at the figures, none wrong; current affairs facts checked on the web; checks.py: none failed.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 39 images, 0 errors.
+- Turned/mirrored objects used now: toy fire engine (mirror), hair dryer (90° anticlockwise). Figure series: cups with steam lines, handle and colour.
+- Sources and the new index (9,500 mock and chapter questions) are in the private store (`s28.json`, `mocks.jsonl`).
