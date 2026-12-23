@@ -901,7 +901,8 @@ Future<void> openAttemptSolutions(BuildContext context, Exam exam, Map<String, d
   try {
     final p = chapter
         ? await _loadChapterAttemptPaper(a)
-        : await loadPaper(mockId, lang, partD: pd.isEmpty || subject.isNotEmpty ? null : pd, title: subject.isEmpty ? '${a['examName'] ?? ''}' : '', subject: subject.isEmpty ? null : subject);
+        : await loadPaper(mockId, lang, partD: pd.isEmpty || subject.isNotEmpty ? null : pd, title: subject.isEmpty ? '${a['examName'] ?? ''}' : '', subject: subject.isEmpty ? null : subject,
+            mixed: subject.isEmpty && QOrder.isPaper(mockId) ? await QOrder.last(mockId) : null); // TSSC-QORDER-V1
     useOldVersions(p.questions, a); // TSSC-QVERSIONS-V1: questions as they were in this attempt
     final pr = Progress();
     final byQ = <String, Map>{};

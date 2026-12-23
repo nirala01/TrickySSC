@@ -243,8 +243,11 @@ class Paper {
   ChapterInfo? chapter; // set for chapter tests
   AicRun? aic; // set for an All India Challenge paper: the live Sunday attempt or the free mock
   RevRun? rev; // TSSC-REVISION-V1: set for a practice mock made from My Revision (never saved as an attempt)
-  bool canMix = false; // TSSC-NTPCUG-MIXED-V1: an RRB NTPC UG full mock, where the student can choose Section-wise or Mixed order
-  bool mixed = false; // TSSC-NTPCUG-MIXED-V1: the questions are in the mixed (real exam) order
+  // TSSC-QORDER-V1: RRB NTPC / NTPC UG full mocks and previous-year papers, where the student can choose Mixed or Section-wise order
+  bool canMix = false;
+  bool mixed = false; // the questions are in the mixed order now
+  bool storedMixed = false; // the paper is stored in mixed order (Graduate); false = in subject blocks (UG)
+  List<int> movedTo = const []; // stored position -> position now (empty = nothing moved)
   Paper(this.rules, this.questions, this.sections, this.units, this.title, this.partD);
 
   int unitSecs(int i) => units[i].seconds > 0 ? units[i].seconds : rules.unitSeconds;
@@ -514,20 +517,27 @@ int subjectMockMinutes(String mockId, String subject) {
   return examOfPaper(mockId)?.secTest(subject)?.min ?? examOfPaper(mockId)?.subjMin[subject] ?? 15;
 }
 
-// ---------------------------------------------------------------- TSSC-NTPCUG-MIXED-V1
-// RRB NTPC UG mocks: the student chooses the question order before starting. "Section-wise" = the three subject
-// tabs (as the mock is stored). "Mixed" = the same 100 questions as ONE mixed section, as in the real RRB paper.
-// The mixed order is fixed for each mock (seeded by the mock id) and is the same as on the website
-// (mock-test.html, ugMixed), so resume, ranks and review stay consistent. Answers are saved by question number.
+// ---------------------------------------------------------------- TSSC-QORDER-V1
+// RRB NTPC Graduate and NTPC UG, full mocks and previous-year papers, CBT 1 and CBT 2: the student chooses the
+// question order before starting. "Mixed" (default) = one mixed section. "Section-wise" = three tabs (General
+// Awareness, Mathematics, Reasoning) on the same single clock. Same rules as the website (/tssc-qorder.js):
+// a paper stored mixed (Graduate) keeps its order in Mixed and is sorted by subject for Section-wise; a paper
+// stored in subject blocks (UG) gets one fixed mixed order, seeded by the paper id. Answers are saved by question
+// number, so marks, ranks and review do not depend on the order.
+// Takes over from TSSC-NTPCUG-MIXED-V1 (UG mocks only, section-wise by default).
 
-/// The student's remembered choice (website key: tssc_ntpcug_order).
-class UgOrder {
-  static const _key = 'tssc_ntpcug_order';
+class QOrder {
+  static const _key = 'tssc_ntpcug_order'; // the student's choice (same key as V1)
+  static const _last = 'tssc_qord_'; // + paper id: the order of the last attempt on this phone, for its solutions
+
+  static bool isPaper(String mockId) => (mockId.startsWith('rrb-ntpc_') || mockId.startsWith('rrb-ntpc-ug_')) && !mockId.contains('__');
+
+  /// The remembered choice; Mixed until the student picks Section-wise.
   static Future<bool> mixed() async {
     try {
-      return (await SharedPreferences.getInstance()).getString(_key) == 'mixed';
+      return (await SharedPreferences.getInstance()).getString(_key) != 'section';
     } catch (_) {
-      return false;
+      return true;
     }
   }
 
@@ -536,7 +546,25 @@ class UgOrder {
       await (await SharedPreferences.getInstance()).setString(_key, mixed ? 'mixed' : 'section');
     } catch (_) {}
   }
+
+  static Future<void> remember(String mockId, bool mixed) async {
+    try {
+      await (await SharedPreferences.getInstance()).setString('$_last${qOrderSeed(mockId)}', mixed ? 'm' : 's');
+    } catch (_) {}
+  }
+
+  /// Order of the last attempt of this paper on this phone (null = not known: the stored order).
+  static Future<bool?> last(String mockId) async {
+    try {
+      final v = (await SharedPreferences.getInstance()).getString('$_last${qOrderSeed(mockId)}');
+      return v == null ? null : v == 'm';
+    } catch (_) {
+      return null;
+    }
+  }
 }
+
+String qOrderSeed(String mockId) => mockId.toLowerCase().replaceFirst(RegExp(r'[_-](en|hi|english|hindi)$'), '');
 
 int _ugMul(int a, int b) => (((a & 0xFFFF) * b) + ((((a >> 16) * b) & 0xFFFF) << 16)) & 0xFFFFFFFF;
 
@@ -553,26 +581,36 @@ int _ugHash(String s) {
   return h & 0xFFFFFFFF;
 }
 
-/// Only a full UG mock stored in subject blocks (GA / Maths / Reasoning) offers the choice.
-bool ugOrderAvailable(String mockId, List<Question> qs) {
-  if (!mockId.startsWith('rrb-ntpc-ug_') || mockId.startsWith('rrb-ntpc-ug_cbt2_') || mockId.contains('__') || isPyqId(mockId) || qs.length < 30) return false; // TSSC-UGCBT2-V1: CBT 2 stays in section order, as in the real paper
-  const ok = {'Gen. Awareness', 'Quant', 'Reasoning'};
+const _qSubjects = ['Gen. Awareness', 'Quant', 'Reasoning'];
+const _qLabels = {'Gen. Awareness': 'General Awareness', 'Quant': 'Mathematics', 'Reasoning': 'Reasoning'};
+
+/// How many times the subject changes in the stored paper (20 or more = stored mixed); 0 = no choice of order here.
+int qOrderRuns(String mockId, List<Question> qs) {
+  if (!QOrder.isPaper(mockId) || qs.length < 30) return 0;
   var runs = 0;
   String? prev;
+  final seen = <String>{};
   for (final q in qs) {
     final s = canonSubject(q.subjectRaw);
-    if (!ok.contains(s)) return false;
+    if (!_qSubjects.contains(s)) return 0;
+    seen.add(s);
     if (s != prev) {
       runs++;
       prev = s;
     }
   }
-  return runs > 1 && runs <= 4;
+  return seen.length < 2 ? 0 : runs;
 }
 
+List<Question> ntpcSectionOrder(List<Question> qs) => [
+      for (final s in _qSubjects)
+        for (final q in qs)
+          if (canonSubject(q.subjectRaw) == s) q,
+    ];
+
 /// Questions that share one passage / data set / figure (same long opening text or same image) stay together.
-List<Question> ugMixedOrder(String mockId, List<Question> qs) {
-  final seed = mockId.toLowerCase().replaceFirst(RegExp(r'[_-](en|hi|english|hindi)$'), '');
+List<Question> ntpcMixedOrder(String mockId, List<Question> qs) {
+  final seed = qOrderSeed(mockId);
   String txt(Question q) => q.text.replaceAll(RegExp(r'<[^>]*>'), ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
   final groups = <(int, int, List<Question>)>[];
   for (var i = 0; i < qs.length; i++) {
@@ -599,7 +637,7 @@ List<Question> ugMixedOrder(String mockId, List<Question> qs) {
   return [for (final g in groups) ...g.$3];
 }
 
-Future<Paper> loadPaper(String mockId, String lang, {String? partD, String title = '', String? subject, bool mixed = false}) async {
+Future<Paper> loadPaper(String mockId, String lang, {String? partD, String title = '', String? subject, bool? mixed}) async {
   final rules = Rules(subject == null ? mockId : '${mockId}__$subject');
   var qs = await _fetch(mockId);
   if (qs.isEmpty) throw 'This paper has no questions yet.';
@@ -657,10 +695,18 @@ Future<Paper> loadPaper(String mockId, String lang, {String? partD, String title
 
   if (title.isEmpty && rules.aic) title = (aicSeriesOf(mockId) ?? aicCgl).title(aicRoundOf(mockId));
 
-  // TSSC-NTPCUG-MIXED-V1: RRB NTPC UG mock in the mixed (real exam) order when the student chose it
-  final canMix = ugOrderAvailable(mockId, qs);
-  final isMixed = canMix && mixed;
-  if (isMixed) qs = ugMixedOrder(mockId, qs);
+  // TSSC-QORDER-V1: an RRB NTPC paper in the order the student chose ([mixed] null = as it is stored)
+  final runs = qOrderRuns(mockId, qs);
+  final canMix = runs > 0, storedMixed = runs >= 20;
+  final isMixed = canMix && (mixed ?? storedMixed);
+  var movedTo = const <int>[];
+  if (canMix) {
+    final stored = qs;
+    qs = isMixed ? (storedMixed ? stored : ntpcMixedOrder(mockId, stored)) : ntpcSectionOrder(stored);
+    final at = {for (var i = 0; i < qs.length; i++) qs[i]: i};
+    final moved = [for (final q in stored) at[q]!];
+    if (Iterable<int>.generate(moved.length).any((i) => moved[i] != i)) movedTo = moved;
+  }
 
   // sections: consecutive questions of one subject
   final sections = <Section>[];
@@ -762,20 +808,9 @@ Future<Paper> loadPaper(String mockId, String lang, {String? partD, String title
     if (cut > 0) units.add(Unit('Session I', 0, cut - 1));
     if (cut < qs.length) units.add(Unit('Session II', cut, qs.length - 1));
   } else if (rules.ntpc) {
-    // TSSC-NTPCUG-TABS-V1 (2026-12-12): NTPC UG shows its subject blocks as section tabs (like Testbook's UG paper)
-    // on the same single 90-minute clock; NTPC Graduate stays one mixed section
-    const ugLbl = {'Gen. Awareness': 'General Awareness', 'Quant': 'Mathematics', 'Reasoning': 'Reasoning'};
-    final ugTabs = rules.mockId.startsWith('rrb-ntpc-ug_') && !rules.mockId.contains('__') &&
-        sections.length > 1 && sections.length <= 4 && sections.every((s) => ugLbl.containsKey(canonSubject(s.label)));
-    if (ugTabs) {
-      for (var i = 0; i < sections.length; i++) {
-        sections[i] = Section(ugLbl[canonSubject(sections[i].label)]!, sections[i].from, sections[i].to);
-      }
-    } else {
-      sections
-        ..clear()
-        ..add(Section('All Questions', 0, qs.length - 1));
-    }
+    sections
+      ..clear()
+      ..add(Section('All Questions', 0, qs.length - 1));
     units.add(Unit('${rules.ex!.name} Paper', 0, qs.length - 1));
   } else if (rules.oneClock) {
     units.add(Unit('${rules.ex!.name} Paper', 0, qs.length - 1, rules.ex!.fullMin * 60));
@@ -784,9 +819,25 @@ Future<Paper> loadPaper(String mockId, String lang, {String? partD, String title
       units.add(Unit(s.label, s.from, s.to));
     }
   }
+  if (canMix) {
+    // TSSC-QORDER-V1: one mixed section, or three section tabs, on the paper's single clock (CBT 1 and CBT 2)
+    sections.clear();
+    if (isMixed) {
+      sections.add(Section('All Questions', 0, qs.length - 1));
+    } else {
+      for (var i = 0; i < qs.length; i++) {
+        final label = _qLabels[canonSubject(qs[i].subjectRaw)]!;
+        if (sections.isNotEmpty && sections.last.label == label) continue;
+        if (sections.isNotEmpty) sections.last.to = i - 1;
+        sections.add(Section(label, i, qs.length - 1));
+      }
+    }
+  }
   return Paper(rules, qs, sections, units, title, pd)
     ..canMix = canMix
-    ..mixed = isMixed;
+    ..mixed = isMixed
+    ..storedMixed = storedMixed
+    ..movedTo = movedTo;
 }
 
 /// English version of each question of a Hindi paper, by question number (for "View in English").
@@ -832,7 +883,7 @@ class Progress {
   bool untimed = false; // chapter tests can be taken without a clock
   Set<int> seen = {}; // TSSC-PRACTICE-V1: untimed practice, questions whose solution was opened (answer locked)
   int startedAt = 0; // All India Challenge, live: server time of the first start (the 2 h 25 min hard stop runs from it)
-  bool mixed = false; // TSSC-NTPCUG-MIXED-V1: the answers belong to the mixed question order
+  bool? mixed; // TSSC-QORDER-V1: the order the answers belong to (null = saved before this choice: the stored order)
 
   Map<String, dynamic> toJson() => {
         'a': answers.map((k, v) => MapEntry('$k', v)),
@@ -845,7 +896,7 @@ class Progress {
         'ut': untimed,
         if (seen.isNotEmpty) 'ps': seen.toList(),
         if (startedAt > 0) 'st': startedAt,
-        if (mixed) 'o': 1,
+        if (mixed != null) 'o': mixed! ? 1 : 0,
         'at': DateTime.now().millisecondsSinceEpoch,
       };
 
@@ -861,8 +912,20 @@ class Progress {
     p.untimed = j['ut'] == true;
     p.seen = {for (final x in (j['ps'] as List? ?? [])) (x as num).toInt()};
     p.startedAt = (j['st'] as num? ?? 0).toInt();
-    p.mixed = j['o'] == 1;
+    p.mixed = j['o'] == null ? null : j['o'] == 1;
     return p;
+  }
+
+  /// TSSC-QORDER-V1: moves everything saved by position from the stored order to the paper's present order.
+  void moveTo(List<int> to) {
+    if (to.isEmpty) return;
+    int at(int i) => i >= 0 && i < to.length ? to[i] : i;
+    answers = {for (final e in answers.entries) at(e.key): e.value};
+    marked = {for (final i in marked) at(i)};
+    visited = {for (final i in visited) at(i)};
+    qMs = {for (final e in qMs.entries) at(e.key): e.value};
+    seen = {for (final i in seen) at(i)};
+    current = at(current);
   }
 }
 
