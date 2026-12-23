@@ -11,8 +11,9 @@ Numbers only. Never write question text here: this repo is public.
 | 5 | T1 | 108/44/8 | 2026-12-23 | 0 repeats, 25 looked at and kept, added to the index | passed | not yet |
 | 6 | T2 | 108/44/8 | 2026-12-23 | 0 repeats, 22 looked at and kept, added to the index | passed | not yet |
 | 7 | T3 | 108/44/8 | 2026-12-23 | 0 repeats, 15 looked at and kept, added to the index | passed | not yet |
+| 8 | T4 | 108/44/8 | 2026-12-23 | 0 repeats, 17 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 8** – template T4 (15 March 2026 Shift 2, `../upsi/2026/s4`), level 108/44/8.
+**Next: Mock 9** – template T1 (14 March 2026 Shift 1, `../upsi/2026/s1`), first mock of the band 9-17: level 104/47/9 in BLUEPRINT.md and checks.py.
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -24,6 +25,16 @@ Numbers only. Never write question text here: this repo is public.
 | 4 | 4 / 54 / 104 / 154 | 108/44/8 | 2026-12-23 | 0 repeats, 18 looked at and kept, added to the index | passed | not yet |
 
 **Next sectional set: Set 5 (s05)** – ids 5 / 55 / 105 / 155, level band of Sets 1-8 (Hindi 27/11/2, Law-GK 25/11/4, Numerical 28/12/0, Reasoning 28/10/2).
+
+## 2026-12-23 – Mock 8
+- 160 questions, same topic at the same place as T4 (40, 40, 40, 40 of 40); hard by section 2 / 5 / 0 / 1; answers A40 B40 C40 D40; 19 question images on 11 questions, 19 solution figures.
+- Dedup against 92,750 questions (own bank, Constable, Group D, Station Master, Group D PYQs): nearest old questions of all 160 read; more than 35 written questions replaced or given new numbers, a new rule or a new scene; final check 0 repeats, 17 kept with a written reason.
+- Maths and reasoning re-solved: 74 by code, 6 family and image questions by eye. Current affairs and changed laws checked by web search.
+- Uploader test with a test database: 160 + 160 questions, 38 images, right ids, 0 errors.
+- Constable Mock 34 and Sectional Set 31 and Group D Mock 41 came in during the build; read by the nearest-question list, 2 direction questions replaced because of them.
+- Lesson: write every series, odd-number, odd-cluster and sign rule as a function and list the rules no old question uses BEFORE writing. Seven of ours used an old rule with new numbers, and the kit check marked none of them for that.
+- Lesson: a walk question repeats when the start direction and the order of left / right turns are the same, whatever the distances are. Test start + turn order by script.
+- Lesson: in a solution line "T +4 = X" reads as a trick line; do not begin a line with the letter T, S or F and a space.
 
 ## 2026-12-23 – Sectional Set 4
 - 4 x 40 questions; hard by section 2 / 4 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 23 solution figures.
