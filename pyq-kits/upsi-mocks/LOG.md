@@ -35,8 +35,21 @@ Numbers only. Never write question text here: this repo is public.
 | 8 | 8 / 58 / 108 / 158 | 108/44/8 | 2026-12-23 | 0 repeats, 16 looked at and kept, added to the index | passed | not yet |
 | 9 | 9 / 59 / 109 / 159 | 104/47/9 | 2026-12-23 | 0 repeats, 13 looked at and kept, added to the index | passed | not yet |
 | 10 | 10 / 60 / 110 / 160 | 104/47/9 | 2026-12-23 | 0 repeats, 13 looked at and kept, added to the index | passed | not yet |
+| 11 | 11 / 61 / 111 / 161 | 104/47/9 | 2026-12-23 | 0 repeats, 17 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next sectional set: Set 11 (s11)** – ids 11 / 61 / 111 / 161, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+**Next sectional set: Set 12 (s12)** – ids 12 / 62 / 112 / 162, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+
+## 2026-12-23 – Sectional Set 11
+- 4 x 40 questions; hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 24 solution figures, all looked at.
+- Dedup against 97,530 records: ideas searched before writing, nearest matches of all 160 read by eye; about 30 written questions replaced or given new numbers after that; final check 0 repeats, 17 kept with a written reason.
+- Maths and reasoning re-solved: 73 by code, 7 by eye (3 figure questions, 3 family questions, 1 word question). 2 current affairs facts (October and November 2026) and the changed laws checked by web search.
+- Uploader test with a test database: 4 tests, 320 question docs, 46 images, right ids, 0 errors.
+- SI Mock 14, Constable Mock 40 and Set 37 came in during the build; all 160 run against the new rows only. 8 questions changed because of them or their logs. All four stores checked again just before saving: no change.
+- Lesson: search the fact, not only the Article or Section number. Most repeats found late had the same fact without the number in the text (a State Article against its Parliament twin, a rule told as a story).
+- Lesson: read the "Used now" line of a log that arrives during the build before the last check; one right triangle was taken that way.
+- Lesson: in a letter and number series do not use a term that starts with Q before a number; checks.py reads it as a question number.
+- Lesson: "interchange two signs and two numbers" and "odd one out" share pairs often. Search the pair of signs together with the pair of numbers.
+- Used now: right triangles 120-391-409 and 145-408-433; walk orders South-L-R-R-L-L, North-R-R-L-R-L, East-L-L-R-L-R, West-L-R-R-L-R; turn order West-L-L-R-L-L; number rules n(n-4), n + product of digits, 5a-b, 5n-1, twice the place from the end, sum of the first two letters.
 
 ## 2026-12-23 – Mock 14
 - 160 questions, template T2 (same topic at the same place), 104/47/9; hard by section 2/5/0/2; answers 40 each. 22 question images on 10 questions, 22 solution figures, all looked at. `verify.py` solved 78 of 80, the mirror and water image by eye. `checks: none failed`.
