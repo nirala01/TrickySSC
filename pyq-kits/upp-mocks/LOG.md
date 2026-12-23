@@ -523,3 +523,14 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: a question with only one number (such as a polygon angle) is not caught by the number comparison. Search it by "number + answer"; one such repeat was found in the Group D 2022 PYQs.
 - All 75 maths and reasoning answers re-solved (72 by code, 3 figure questions by eye); current affairs facts checked by web search; checks.py: none failed.
 - Sources and the new index (7,850 mock and chapter questions) are in the private store (`m24.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Sectional Set 23
+- GK 38, Hindi 37, maths 34, reasoning 41; 21 question figure images (6 questions), 17 solution figures; answers A40 B38 C36 D36.
+- Dedup: final check 0 repeats against 75,360 questions, 4 looked at and kept. Mock 24 and Group D Mocks 27–28 came into the stores while this set was being built; they were read, and 4 questions were changed because of Mock 24. The kit check was not enough here: they were found by reading the mock.
+- That count takes in the bank, all UPP mocks (up to Mock 24), sets and chapter tests, the private mock stores of RRB Group D (up to Mock 28 and Sectional Set 25), UP Police SI (up to Mock 2) and RRB Station Master (up to Mock 125, and the live mocks), and the RRB Group D PYQ kits (2022, 2024, 2025). The numbers of each maths and reasoning question were compared directly, and the nearest questions of all 150 were read.
+- Lesson: in "day N days ago" questions compare the remainder after dividing by 7, the starting day and the answer; a different N can be the same question.
+- Lesson: common lokoktis and one-word questions on village trades are nearly used up. Two chats picked the same lokokti and the same trade word on the same day.
+- Lesson: rope wound on a round post or trunk, and a cloth on a round table, are used up in mensuration.
+- All 75 maths and reasoning answers re-solved (70 by code, 5 by eye: 4 option-figure questions and 1 statement question); 6 current affairs facts (August–December 2026) checked by web search.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 39 images, 0 errors.
+- Sources and the new index (8,000 mock and chapter questions) are in the private store (`s23.json`, `mocks.jsonl`).
