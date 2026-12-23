@@ -37,8 +37,22 @@ Numbers only. Never write question text here: this repo is public.
 | 9 | 9 / 59 / 109 / 159 | 104/47/9 | 2026-12-23 | 0 repeats, 13 looked at and kept, added to the index | passed | not yet |
 | 10 | 10 / 60 / 110 / 160 | 104/47/9 | 2026-12-23 | 0 repeats, 13 looked at and kept, added to the index | passed | not yet |
 | 11 | 11 / 61 / 111 / 161 | 104/47/9 | 2026-12-23 | 0 repeats, 17 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 12 | 12 / 62 / 112 / 162 | 104/47/9 | 2026-12-23 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next sectional set: Set 12 (s12)** – ids 12 / 62 / 112 / 162, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+**Next sectional set: Set 13 (s13)** – ids 13 / 63 / 113 / 163, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+
+## 2026-12-23 – Sectional Set 12
+- 4 x 40 questions; hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 25 solution figures, all looked at.
+- Dedup against 98,600 records: ideas searched before writing, nearest matches of all 160 read by eye; about 35 written questions replaced or given new numbers after that; final check 0 repeats, 11 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. The two current affairs facts (September and November-December 2026) and the changed laws checked by web search.
+- Uploader test with a test database: 4 tests, 320 question docs, 47 images, right ids, 0 errors.
+- SI Mock 15, Constable Mock 41, Set 38 and three chapter tests (910 new rows) came in during the build; all 160 run against the new rows only. 4 questions changed because of them (one poem, one Article, one letter series, one letter-number series). All four stores looked at again just before saving: no change.
+- Lesson: the nearest list on finished maths drafts is the most useful step. Nine drafts had the numbers of an old question and only its story had changed, or the other way round (three investments, an investment with a withdrawal, a mixed series, an average of even numbers, a difference with a product, the largest multiple).
+- Lesson: `dedup.py` marks every code word and every base word that was used before, whatever the rule is. List words with no capital-letter hit in the bank by script first, then choose from that list.
+- Lesson: an idiom comes back with another word for the same thing (eyes / sight). Search the meaning as well as the idiom.
+- Lesson: a letter-number series is compared by its numbers alone; test the four numbers on all old series before choosing letters, and never use a term with Q.
+- Lesson: a syllogism repeats by its frame (all, some, no, with the same three conclusions), not by its nouns.
+- Used now: right triangles 297-304-425 and 132-475-493; walk orders East-R-L-R-R-L, South-R-R-L-R-L, North-R-R-L-R-R, West-R-R-R-L-L; turn order West-R-L-R-R-R; number rules 7n-2, n(n+8), (n+3)^2+2, ab+7, 4 x place - 3, last two digits = 3 x first; codes +1/+5 by turns, backwards then +5, place of the middle letter, vowel to the next vowel with consonants -2, +5/+3 by turns; series x2 / +6, second difference 4 from 9, fall 52 by 4 less, 3n-8, letters +8/-5, letters -5 with +11, mixed +8 / -6, letter groups +5 -4 +2; odd letters +8 -2.
 
 ## 2026-12-23 – Mock 15
 - 160 questions, template T3 (same topic at the same place), 104/47/9; hard by section 2/5/0/2; answers 40 each. 27 question images on 11 questions, 28 solution figures, all looked at. `verify.py` covers 70 of 80; the 10 figure questions by asserts in `draw.py` and by eye. `checks: none failed`.
