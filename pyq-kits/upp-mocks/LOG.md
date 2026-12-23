@@ -63,6 +63,7 @@
 | 24 | GK 24, Hindi 74, Numerical 124, Reasoning 174 | 91/51/8 | 2026-12-23 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 | 25 | GK 25, Hindi 75, Numerical 125, Reasoning 175 | 91/51/8 | 2026-12-23 | 0 repeats, 13 looked at and kept, added to the index | passed | not yet |
 | 26 | GK 26, Hindi 76, Numerical 126, Reasoning 176 | 80/58/12 | 2026-12-23 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
+| 27 | GK 27, Hindi 77, Numerical 127, Reasoning 177 | 80/58/12 | 2026-12-23 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 
 **Next set: Sectional Set 27** (`s27`, ids 27 / 77 / 127 / 177), level 80/58/12.
 
@@ -614,3 +615,14 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: in partnership also compare capitals that are exactly half or double (9:16 thousand and 18:32 thousand with the same months are the same question).
 - Turned/mirrored objects used now: road roller (mirror), frying pan with an egg (90° clockwise). Matrix: masks with cap, mouth and eyes.
 - Sources and the new index (9,050 mock and chapter questions) are in the private store (`m28.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Sectional Set 27 (second set of band B)
+- GK 38, Hindi 37, maths 34, reasoning 41; 21 question figure images (6 questions), 17 solution figures; answers A40 B38 C36 D36.
+- Dedup: 14 written questions were replaced or given new numbers, besides the ideas dropped before writing. Final check 0 repeats against 77,060 questions (bank, all UPP mocks up to Mock 28, sets, chapter tests, Group D up to Mock 33 / Set 25, UP Police SI, Station Master, Group D PYQs 2022, 2024, 2025), 8 looked at and kept.
+- Mock 28 and Group D Mock 33 came into the stores while this set was being built; both were read by eye. One rank question and the scene of one seating question were changed because of Mock 28.
+- Lesson: "largest of four fractions" is nearly used up; the same four fractions came back three times in other words (race, ratios, marks out of a total). Compare the set of numbers, not the text.
+- Lesson: in direction questions compare the final right triangle (two sides + distance), not the walked lengths; one repeat had other lengths but the same triangle.
+- Lesson: for "3 times A = 4 times B = 6 times C" and similar, compare the three multipliers alone; only the sum of money was different in the repeat.
+- 71 of the 75 maths and reasoning answers re-solved by code (blood relation and statement by reading), the 4 option-figure questions by looking at the figures, none wrong; current affairs facts checked on the web; checks.py: none failed.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 38 images, 0 errors.
+- Sources and the new index (9,200 mock and chapter questions) are in the private store (`s27.json`, `mocks.jsonl`).
