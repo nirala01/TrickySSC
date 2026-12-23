@@ -26,8 +26,9 @@
 | 22 | T4 | 91/51/8 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 23 | T5 | 91/51/8 | 2026-12-23 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
 | 24 | T6 | 91/51/8 | 2026-12-23 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
+| 25 | T1 | 91/51/8 | 2026-12-23 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 25** – template T1 (Numerical core → GK → Hindi → Mixed), level 91/51/8.
+**Next: Mock 26** – template T2 (Mixed part → Hindi → GK → Numerical core → Mixed rest), level 80/58/12 (first mock of band B).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -534,3 +535,14 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved (70 by code, 5 by eye: 4 option-figure questions and 1 statement question); 6 current affairs facts (August–December 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 39 images, 0 errors.
 - Sources and the new index (8,000 mock and chapter questions) are in the private store (`s23.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Mock 25
+- Template T1, level 91/51/8 (last mock of band A): GK 38, Hindi 37, maths 33, reasoning 42; 22 question images (7 questions), 75 solution images (every maths and reasoning question); answers A38 B37 C38 D37.
+- Checked against 66,510 stored questions (bank, Mocks 1–24, Sectional Sets 1–23, chapter tests, private Group D up to Mock 28 and Set 25, UP Police SI and Station Master stores) and 9,000 questions of the RRB Group D PYQ kits: 0 repeats, 4 looked at and kept.
+- The first kit check had 7 repeats and 8 to look at; about 35 questions were changed after reading the nearest old questions.
+- Sectional Set 23 and Group D Mocks 27–28 came into the stores while this mock was being made. Ten questions were changed because of Set 23; the kit check found 4 of them, the others (same festival object, same day, same person's escape, same organisation, same lokokti, same direction figure) were found by reading the set.
+- Lesson: when a mock and a set are built at the same time, both chats pick the same stories. Read the new set in full before saving; keep a few spare facts ready.
+- Lesson: a code word (SHELF, CAVE and so on) already used in any store counts as a repeat even with another rule. Search every word before writing the question.
+- Lesson: `gen.py` must not leave all figure questions with the same answer letter; it now forces four different letters for the four figure-option questions.
+- All 75 maths and reasoning answers re-solved (72 by code, 3 figure questions by eye); current affairs facts checked by web search; checks.py: none failed.
+- Sources and the new index (8,150 mock and chapter questions) are in the private store (`m25.json`, `mocks.jsonl`).
