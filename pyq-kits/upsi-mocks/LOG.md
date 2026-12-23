@@ -11,6 +11,25 @@ Numbers only. Never write question text here: this repo is public.
 
 **Next: Mock 5** – template T1 (14 March 2026 Shift 1, `../upsi/2026/s1`), level 108/44/8.
 
+### Sectional sets (one set = 4 tests of 40)
+
+| Set | Test ids (Hindi / Law-GK / Numerical / Reasoning) | Level (E/M/H) | Built | Dedup | CSVs + checks | Uploaded |
+|---|---|---|---|---|---|---|
+| 1 | 1 / 51 / 101 / 151 | 108/44/8 | 2026-12-23 | 0 repeats, 20 looked at and kept, added to the index | passed | not yet |
+
+**Next sectional set: Set 2 (s02)** – ids 2 / 52 / 102 / 152, level band of Sets 1-8 (Hindi 27/11/2, Law-GK 25/11/4, Numerical 28/12/0, Reasoning 28/10/2).
+
+## 2026-12-23 – Sectional support + Set 1
+- Kit: `build_mock.py`, `checks.py`, `dedup.py`, `store.py` accept `sNN`; rules in `kit/README.md`, "Sectional sets". `dedup.py` also reads the files in `kit/index/ext/` (git-ignored) for the wider check.
+- Site (TSSC-UPSI-SEC-V1): uploader (one set = 4 tests), test page (40 Q, 30 min, own title, no 35% / 50% check), analysis page, `update_mock_live.py`, the four section lists, the hub, app catalogue v56. SI full mocks, SI PYQs and the Constable pages tested again.
+- Not changed: `.github/workflows/update-mock-live.yml` has a fixed page list without the four SI section pages.
+- Set 1: 4 x 40 questions; hard by section 2 / 4 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 24 solution figures.
+- Dedup against 78,180 questions (own bank, Constable, Group D, Station Master, Group D PYQs): final check 0 repeats, 20 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. 2 current affairs facts and the changed sections of law checked by web search.
+- Uploader test with a test database: 4 tests, 320 question docs, 46 images, right ids, 0 errors.
+- Lesson: other chats added SI Mocks 3 and 4, Constable Mocks 29 and 30 and Set 28, and Group D Mocks 34 and 35 during this build. About 17 finished questions clashed and were replaced. Two chats that build from the same PYQs pick the same facts, so read the new questions by eye and save at once after the last check.
+- Lesson: the script misses the same fact asked the other way round, the same news asked for the other half, and the same sum with new numbers. More than half of the late clashes were found only by eye.
+
 ## 2026-12-23 – Mock 4
 - Mock 4: Hindi 40, law 22 + GK 18, maths 27 + reasoning 13, reasoning 32 + maths 8; every topic at the same place as in the real shift; hard by section 2 / 5 / 0 / 1; answers A40 B40 C40 D40.
 - 19 question images on 11 questions (as many as the real shift), 19 solution figures.
