@@ -247,6 +247,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 7 | Sandhi, Samas, Upsarg, Pratyay | upch.sandhi-samas-upsarg-pratyay | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/37/37/39 | 18 | 0 repeats, 17 looked at and kept | passed | not yet |
 | 8 | UP at a Glance: Divisions, Districts, Police | upch.up-gk-introduction-administration | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/37/38 | 24 | 0 repeats, 16 looked at and kept | passed | not yet |
 | 9 | BNS: Offences and Punishments (SI) | upch.si-bns-offences-punishments | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 19 | 0 repeats, 2 looked at and kept | passed | not yet |
+| 11 | BNSS: Procedure, Arrest and Bail (SI) | upch.si-bnss-procedure-arrest-bail | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 29 | 0 repeats, 3 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1000,3 +1001,17 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: a Hindi name that is also a word (such as "only" or "life") spoils the first line of a case; read each case once in Hindi alone.
 - Lesson: "a receipt" can be a valuable security (Section 338); for simple forgery use another paper.
 - Sources and the new index (13,250 mock and chapter questions) are in the private store (`ch-si-bns-offences-punishments.json`, `mocks.jsonl`).
+
+### 2026-12-24 – chapter 11 (lane B: law), BNSS: Procedure, Arrest and Bail
+- Number 10 is left for Varnamala, Sangya, Avyay (Lane A): it was already in the private store when this chapter was saved.
+- PYQ count: 20 questions of `law.bnss` (17 in the SI papers of 2021, 3 in March 2026), so 6 tests. Level and wording of March 2026.
+- 150 written; 3 replaced (arrest of a woman at night, grounds of arrest, final authority for a mercy petition: all already asked, two of them only in Constable mocks under `ga.polity` without the word BNSS); 2 reworded after the second solve.
+- Sections read in the India Code text; 17 questions (definitions in Section 2, Sections 6, 22, 37, 39, 53(3), 213, 218) in the Gazette text on prsindia.org, because India Code did not open for them (marked in `SRC`). No central amendment of the BNSS found up to 24 Dec 2026; the Bill of 2026 is for Maharashtra only. The First Schedule entry for BNS Section 106(2) is still not in force.
+- Second solve from question and options only (same chat): 150/150 matched the key.
+- Dedup: 0 repeats against 90,830 records (bank, UPP mocks up to Mock 41 and Set 38, chapters 1-10, UP Police SI up to Mock 15 / Set 12, Group D, Station Master); `revcheck.py` 10 flags read, none the same fact.
+- Notes gap here = the section is not in the notes sheet (29).
+- Notes sheet to correct (`up-notes/src/si_bnss_procedure.py`, police custody row): an offence of exactly 10 years belongs to the 90-day / first-60-days group (Section 187: "ten years or more"), not to the 40-day group.
+- Lesson: list law facts by words such as arrest, custody, accused and convict in every store, not only by the chapter id `law.*`.
+- Lesson: Section 187 has two windows (40 and 60 days), Section 163 two periods (2 and 6 months): name the case fully so that only one fits.
+- Left for later chapters: old-to-new section numbers (`si-ipc-crpc-conversion-bsa`).
+- Sources and the new index (13,550 mock and chapter questions) are in the private store (`ch-si-bnss-procedure-arrest-bail.json`, `mocks.jsonl`).
