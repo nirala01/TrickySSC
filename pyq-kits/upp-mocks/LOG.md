@@ -41,8 +41,9 @@
 | 37 | T1 | 70/64/16 | 2026-12-23 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
 | 38 | T2 | 70/64/16 | 2026-12-23 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
 | 39 | T3 | 70/64/16 | 2026-12-23 | 0 repeats, 15 looked at and kept, added to the index | passed | not yet |
+| 40 | T4 | 70/64/16 | 2026-12-23 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 40** – template T4 (Mixed → Hindi → GK → Numerical core), level 70/64/16 (fifth mock of band C).
+**Next: Mock 41** – template T5 (Hindi → Mixed (part) → GK → Numerical core → Mixed (rest)), level 70/64/16 (sixth mock of band C).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -901,3 +902,18 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Letter codes used now: −5/+3 by turns; second and fifth letters change places. Number code: middle letter × number of letters. Series rules: sum of the last two − 3; next = last + 2 × the one before it + 1. Letter series: +6/−4; +4/−2/+1; letter −2 with number +17. Blanks: group of five with the middle letter three times. Two signs and two numbers interchanged together. Equal multiples 6, 9, 10. Syllogism: all, no, all with only the second conclusion right. Seating: three planks of two in a boat.
 - Free letter shifts by turns, tested by code: +5/−3, +5/−4, −4/+3, +3/−5, +4/+5, +3/+5, +5/+3.
 - Sources and the new index (12,200 mock and chapter questions) are in the private store (`s36.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Mock 40 done (fifth mock of band C)
+
+- T4, 150 questions: GK 38, Hindi 37, maths 33, reasoning 42; level 70/64/16; answers A38 B37 C38 D37; UP GK 3, cyber 1, science news 1; 22 question figures (7 questions), 75 solution figures (one for every maths and reasoning question), all looked at. All 75 answers re-solved by code or by the drawing.
+- Dedup: last check 0 repeats against 76,430 records, wider list 83,884 records (bank, all UPP mocks up to Mock 39, sets up to 36, chapter tests, Group D up to Mock 50 / Set 25, UP Police SI up to Mock 14 / Set 10, Station Master, Group D PYQs 2022, 2024, 2025); 8 looked at and kept with a written reason. The kit marked 5 repeats in the first draft; reading the nearest four of every question showed about 25 more, all replaced.
+- Three sets came into the stores during the work and all were read by eye. UPP Set 36 and UP Police SI Set 10 hit 7 picks that had been free an hour before (3 GK, 2 Hindi, 1 passage theme, 1 distance logic); UP Police SI Mock 14 hit 5 more (1 book, 1 gender word, 1 blood relation, 1 series rule, 1 probability). The kit check had marked none of these 12.
+- Lesson: everyday-economics ideas, one-word substitutions and synonyms now collide between chats on the same evening. Keep two spare ideas for each of them.
+- Lesson: `checks.py` stops a field with two dollar signs. Write π, √, ∛ in plain Unicode and only fractions and powers inside \( \).
+- Lesson: small powers written as Unicode are not read as numbers by the kit check and give a false match; powers inside \( \) are read correctly.
+- Turned / mirrored objects now used: toy hedgehog on wheels (mirror on the left), axe with a log (90° anticlockwise); matrix: buckets (colour, handle, drops).
+- Direction set-ups: W-R-L-R 290 m NW; E-L-L-R-R 273 m NE; S-R 210 m; two persons, one E only and one W-R, 373 m; S-W-N places → NW; turns from E: −135, +225, −180 → N.
+- Code and sign rules used: letters +2, +6 by turns; +2, −1, +3 repeated (asked backwards); number = greatest letter place + number of letters; sign 5a − 3b. Series: × 3 minus squares; two series in one (× 2 and − 7); letter pairs +6, −4; letter groups −4, +5, +3; letter-number-letter +4 and −4 with number gaps 5, 8, 11, 14. Blanks: group of five.
+- Seating: six round a triangular table, three at corners. Puzzle: four wrestlers, towns, weights. Clock 9:34.
+- Still free (test again before use): sign rules 5a − 2b, 4a − 3b, (a + 2)(b + 1). Longest sides free in direction questions: 325, 365, 409. Letter shifts by turns: see the list of Sectional Set 36.
+- Sources and the new index (12,350 mock and chapter questions) are in the private store (`m40.json`, `mocks.jsonl`).
