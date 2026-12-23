@@ -74,8 +74,9 @@
 | 29 | GK 29, Hindi 79, Numerical 129, Reasoning 179 | 80/58/12 | 2026-12-23 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
 | 30 | GK 30, Hindi 80, Numerical 130, Reasoning 180 | 80/58/12 | 2026-12-23 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
 | 31 | GK 31, Hindi 81, Numerical 131, Reasoning 181 | 80/58/12 | 2026-12-23 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
+| 32 | GK 32, Hindi 82, Numerical 132, Reasoning 182 | 80/58/12 | 2026-12-23 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 32** (`s32`, ids 32 / 82 / 132 / 182), level 80/58/12.
+**Next set: Sectional Set 33** (`s33`, ids 33 / 83 / 133 / 183), level 80/58/12.
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -764,3 +765,15 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Turned/mirrored objects used now: toy snail (mirror on its right), trumpet with a small flag (90° anticlockwise). Matrix: drums with colour, marks and small bells.
 - Direction turn used now: South-East, 315° clockwise, 135° anticlockwise (net half turn). Number code: highest letter place − lowest letter place.
 - Sources and the new index (10,700 mock and chapter questions) are in the private store (`m34.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Sectional Set 32 (seventh set of band B)
+- GK 38, Hindi 37, maths 34, reasoning 41 (80/58/12); 21 question figure images (6 questions), 17 solution figures; answers A40 B38 C36 D36. UP GK 1, cyber 1, science news 1.
+- Final check 0 repeats against 81,470 records (bank, all UPP mocks up to Mock 34, sets, chapter tests, Group D up to Mock 43, UP Police SI up to Mock 8 / Set 5, Station Master) and the Group D PYQs 2022, 2024, 2025; 9 looked at and kept.
+- UPP Mock 34, Group D Mocks 42 and 43, UP Police SI Mock 8 and Set 5 came into the stores while this set was being built; all were read by eye. Questions were replaced because of them after the set was already clean; the kit check marked only some of these.
+- Lesson: an idiom with one more word put in the middle is missed by a phrase search; run the nearest list on every replacement too.
+- Lesson: the source word of a coding question can be free in the news stores and still be used in an old set with another rule; the kit check finds it. Dress, food and tool words are getting used up.
+- Lesson: use the full chapter ids of the bank for idioms and words of many meanings (`-lokoktiyan`, `-shabd`); checks.py finds a short one.
+- 71 of the 75 maths and reasoning answers re-solved by code, the 4 option-figure questions by looking at the figures, none wrong; current affairs facts checked on the web; checks.py: none failed.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 38 images, 0 errors.
+- Turned/mirrored objects used now: toy squirrel (mirror), slingshot (90° anticlockwise). Figure series: snowmen with buttons, scarf colour and broom. Turn question: net 45° clockwise from the South-East.
+- Sources and the new index (10,850 mock and chapter questions) are in the private store (`s32.json`, `mocks.jsonl`).
