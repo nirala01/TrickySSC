@@ -83,6 +83,7 @@
 | 33 | GK 33, Hindi 83, Numerical 133, Reasoning 183 | 80/58/12 | 2026-12-23 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 | 34 | GK 34, Hindi 84, Numerical 134, Reasoning 184 | 80/58/12 | 2026-12-23 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
 | 35 | GK 35, Hindi 85, Numerical 135, Reasoning 185 | 80/58/12 | 2026-12-23 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
+| 36 | GK 36, Hindi 86, Numerical 136, Reasoning 186 | 70/64/16 | 2026-12-23 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
 
 **Next set: Sectional Set 36** (`s36`, ids 36 / 86 / 136 / 186), level 70/64/16 (first set of band C).
 
@@ -886,3 +887,17 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Seating: six round a mat, facing the centre. Puzzle: four boatmen, boat colours, order of coming.
 - Still free (test again before use): letter shifts by turns +2/+5, −1/+4, +3/+5; number codes last × last-but-one, max + number of letters; signs 5a − 2b, 5a − 3b, 4a − 3b, (a + 2)(b + 1). Longest sides free: 204, 210, 220, 226, 234, 270, 273, 285, 290. UP Police SI Mock 13 used 257.
 - Sources and the new index (12,050 mock and chapter questions) are in the private store (`m39.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Sectional Set 36 (first set of band C)
+- GK 38, Hindi 37, maths 34, reasoning 41 (70/64/16); 21 question figure images (6 questions), 16 solution figures; answers A40 B38 C36 D36. UP GK 1, cyber 1, science news 1.
+- Final kit check 0 repeats against 75,960 records, wider list 84,929 records (bank, all UPP mocks up to Mock 39, sets, chapter tests, Group D up to Mock 50 / Set 25, UP Police SI up to Mock 13 / Set 9, Station Master, Group D PYQs 2022, 2024, 2025); 4 looked at and kept.
+- UP Police SI Mock 13 and Set 9, Group D Mocks 49 and 50 and UPP Mock 39 came into the stores during the work; all were read by eye. 2 questions had to be changed because of them (equal multiples in a sharing question, letter shift).
+- Lesson: the kit check passed 6 finished questions that were repeats in other words (4 GK, 2 Hindi). In GK a true repeat scores only about 0.17–0.32 in the nearest list, so read the first 6 hits of every GK and Hindi draft, whatever the score, and search the word for the thing in both languages.
+- Lesson: for polity and everyday economics, look at 6 hits per idea, not 2. The rights of a foreigner, live translation in the House, a member leaving a party, the mandi agent and token money are all used.
+- Clock: 191 clock times are used in all stores; let code list the free ones first.
+- 71 of the 75 maths and reasoning answers re-solved by code, the 4 option-figure questions by looking at the figures, none wrong; current affairs facts checked on the web; checks.py: none failed.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 37 images, 0 errors.
+- Turned/mirrored objects used now: toy pig (mirror on the right), electric plug with a wire (90° anticlockwise). Figure series: socks with stripes, toe colour and side. Turn question: North, 135° clockwise, 180° clockwise (net 45° anticlockwise). Walks: N R L, S R R L, W L R R; two persons N L and S L. Right triangles: longest sides 377, 389, 397, 404.
+- Letter codes used now: −5/+3 by turns; second and fifth letters change places. Number code: middle letter × number of letters. Series rules: sum of the last two − 3; next = last + 2 × the one before it + 1. Letter series: +6/−4; +4/−2/+1; letter −2 with number +17. Blanks: group of five with the middle letter three times. Two signs and two numbers interchanged together. Equal multiples 6, 9, 10. Syllogism: all, no, all with only the second conclusion right. Seating: three planks of two in a boat.
+- Free letter shifts by turns, tested by code: +5/−3, +5/−4, −4/+3, +3/−5, +4/+5, +3/+5, +5/+3.
+- Sources and the new index (12,200 mock and chapter questions) are in the private store (`s36.json`, `mocks.jsonl`).
