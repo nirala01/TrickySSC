@@ -989,6 +989,7 @@ html.tssc-dark .rv-diff.easy,body.tssc-dark .rv-diff.easy{color:#4ADE80;}html.ts
 </style>
 <!-- TSSC-LOGINMODAL-V1: in-place login popup -->
 <script src="/tssc-resume.js"></script>   <!-- TSSC-RESUME-V1 -->
+<script src="/tssc-qorder.js"></script>   <!-- TSSC-QORDER-V1: question order, Mixed (default) or Section-wise -->
 <script src="/tssc-shorttrick.js" defer></script>   <!-- TSSC-SHORTTRICK-V1 -->
 <script src="/tssc-solve-again.js" defer></script>   <!-- TSSC-SOLVEAGAIN-V1: Read solutions / Solve again -->
 <script type="module" src="/tssc-revision.js"></script>   <!-- TSSC-REVISION-V1: Save for revision on every solution -->
@@ -1138,8 +1139,8 @@ html.tssc-dark .rv-diff.easy,body.tssc-dark .rv-diff.easy{color:#4ADE80;}html.ts
 
         <div class="instr-section-title">&#128218; Sections</div>
         <ol class="instr-list" start="9">
-          <li>This paper is <strong>one section of <span class="tssc-nq">100</span> questions</strong>, as in the real RRB NTPC <span class="tssc-stage">CBT-1</span>: General Awareness, Mathematics and General Intelligence &amp; Reasoning come mixed together, in the order the paper was set.</li>
-          <li>There are no separate section tabs; use <strong>Next &rarr;</strong> or the question palette to move through the paper.</li>
+          <li>This paper is <strong>one section of <span class="tssc-nq">100</span> questions</strong>, as in the real RRB NTPC <span class="tssc-stage">CBT-1</span>: General Awareness, Mathematics and General Intelligence &amp; Reasoning come mixed together.</li>
+          <li class="tssc-notabs">There are no separate section tabs; use <strong>Next &rarr;</strong> or the question palette to move through the paper.</li>
           <li>The <strong>Mark for Review</strong> status indicates you want to revisit a question. If answered and marked, the answer <strong>will be evaluated</strong> unless the status is modified by you.</li>
         </ol>
 
@@ -1466,10 +1467,11 @@ window.__tsscResumeAdapter={
   id:()=>'',
   count:()=>questions.length,
   busy:()=>!!isSubmitting,
-  snap:()=>({a:answers,m:markedForReview,q:currentQ,ts:curTS,tr:tsRemaining,sb:tsSubmitted,qt:_qtime}),
+  snap:()=>({a:answers,m:markedForReview,q:currentQ,ts:curTS,tr:tsRemaining,sb:tsSubmitted,qt:_qtime,od:qOrder?qOrder.mode:''}),   /* TSSC-QORDER-V1: od = question order the answers belong to */
   restore:(s)=>{
     if(!Array.isArray(s.tr)||s.tr.length!==tsRemaining.length) return false;
     const ts=parseInt(s.ts,10)||0; if(ts<0||ts>=s.tr.length) return false;
+    if(qOrder) s=qOrder.resume(s);   /* TSSC-QORDER-V1: go on in the order it was started in */
     const put=()=>{
       answers=Object.assign({},s.a||{}); markedForReview=Object.assign({},s.m||{});
       tsRemaining=s.tr.map(x=>Math.max(0,parseInt(x,10)||0)); if(tsRemaining[ts]<1) tsRemaining[ts]=1;
@@ -1487,6 +1489,9 @@ window.__tsscResumeAdapter={
 /* TSSC-NTPC-PYQ-V1 — RRB NTPC CBT-1 previous-year papers: ONE mixed section of 100 questions on a single 90-minute clock, +1 / −1/3. Ported from the SSC GD engine (13 Nov 2026). */
 const SECTION_DUR=90*60; // RRB NTPC: one 90-minute clock for the whole paper
 let curTS=0, tsRemaining=[], tsSubmitted=[];
+/* TSSC-QORDER-V1: the timed unit is always the whole paper; `sections` are only the tabs inside it (three in Section-wise order) */
+let SESSIONS=[];
+function TU(){ return SESSIONS.length?SESSIONS:sections; }
 const SUBJECT_SHORT={
   'General Intelligence & Reasoning':'Reasoning',
   'General Intelligence and Reasoning':'Reasoning',
@@ -2097,6 +2102,7 @@ async function loadTest(){
 
     // ── Prepare test, show instructions first ──
     currentQ=0;
+    try{ qOrderInit(); }catch(e){ qOrder=null; console.warn('[TrickySSC] qOrderInit',e&&e.message); }   /* TSSC-QORDER-V1 */
     buildSections();buildSectionBar();buildGrid();
     currentQ=(sections[0]?sections[0].from:0);
     updateSubmitBtn();
@@ -2116,6 +2122,7 @@ async function loadTest(){
     document.getElementById('loader').style.display='none';
     document.getElementById('instrScreen').style.display='flex';
     try{ tsscPartDSelector(); }catch(e){}   /* TSSC-GD-PARTD-V1 */
+    try{ if(qOrder) qOrder.ui(); }catch(e){}   /* TSSC-QORDER-V1 */
 
   }catch(e){
     clearTimeout(_hardTimeout);
@@ -2236,6 +2243,7 @@ window.beginTest=function(){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     renderQ();
     updateSubmitBtn();
+    try{ if(qOrder) qOrder.remember(); }catch(e){}   /* TSSC-QORDER-V1 */
     if(!timerInterval) startTimer();
   }));
 };
@@ -2343,7 +2351,7 @@ function renderQ(){_qtTick();
 
   // Blur + disable Next on the last question of the section, Prev on the first.
   // (Navigation is locked within the active section, so use its bounds.)
-  const _ts=sections[curTS];
+  const _ts=TU()[curTS];
   const _lo=_ts?_ts.from:0, _hi=_ts?_ts.to:questions.length-1;
   const _nb=document.getElementById('nextBtn');
   if(_nb){ const atEnd=currentQ>=_hi; _nb.disabled=atEnd; _nb.style.opacity=atEnd?'0.4':''; _nb.style.cursor=atEnd?'not-allowed':''; }
@@ -2356,8 +2364,8 @@ function renderQ(){_qtTick();
 
 window.selectOpt=o=>{ if(answers[currentQ]===o) delete answers[currentQ]; else answers[currentQ]=o; renderQ(); };   /* TSSC-EXAMUI-V1: tap again to unselect */
 window.clearResponse=()=>{ if(answers[currentQ]!==undefined){ delete answers[currentQ]; } renderQ(); };
-window.nextQ=()=>{const ts=sections[curTS];const lim=ts?ts.to:questions.length-1;if(currentQ<lim){currentQ++;renderQ();}};
-window.prevQ=()=>{const ts=sections[curTS];const lo=ts?ts.from:0;if(currentQ>lo){currentQ--;renderQ();}};
+window.nextQ=()=>{const ts=TU()[curTS];const lim=ts?ts.to:questions.length-1;if(currentQ<lim){currentQ++;renderQ();}};
+window.prevQ=()=>{const ts=TU()[curTS];const lo=ts?ts.from:0;if(currentQ>lo){currentQ--;renderQ();}};
 window.goQ=i=>{if(!inActiveTS(i))return;currentQ=i;renderQ();};
 window.markForReview=()=>{markedForReview[currentQ]=!markedForReview[currentQ];renderQ();};
 /* TSSC-EDQ-V1: read-only view of the live test for /tssc-eduquity.js (New SSC exam screen) */
@@ -2614,6 +2622,21 @@ function canonSubject(raw){
   return s; // unknown — keep as-is rather than mis-bucket
 }
 
+/* TSSC-QORDER-V1 (2026-12-23) — RRB NTPC Graduate and NTPC UG previous-year papers, CBT-1 and CBT-2: the student
+   chooses the question order before the test starts, Mixed (default) or Section-wise. All of it is in /tssc-qorder.js.
+   null = the file did not load: the paper keeps its stored order. */
+let qOrder=null;
+function qOrderInit(){
+  qOrder=null;
+  if(!window.TsscQOrder) return;
+  const _sp=new URLSearchParams(location.search), _id=_sp.get('paperId')||_sp.get('mockId')||(questions[0]||{}).paperId||'';
+  if(!/^rrb-ntpc/i.test(_id)) return;
+  qOrder=window.TsscQOrder.create({ id:_id, real:!/^rrb-ntpc-ug_\d{4}_(cbt|tier)-?2_/i.test(_id), canon:canonSubject, questions,
+    review:()=>!!REVIEW_ID, running:()=>!!timerInterval,
+    changed:()=>{ answers={}; markedForReview={}; showEnglishQ={}; currentQ=0; buildSections(); buildSectionBar(); buildGrid(); updateSubmitBtn(); } });
+  qOrder.init();
+}
+
 // ── Section metadata ──
 function buildSections(){
   sections=[];
@@ -2627,17 +2650,20 @@ function buildSections(){
       prev=subj;
     }
   });
-  if(questions.length>0)   /* TSSC-NTPC-PYQ-V1: subjects are mixed, so the whole paper is one section */
-    sections=[{name:'',label:'All Questions',from:0,to:questions.length-1}];
-  // Sectional timing: each subject section gets its own 15-min timer
-  tsRemaining=sections.map(()=>SECTION_DUR);
-  tsSubmitted=sections.map(()=>false);
+  /* TSSC-NTPC-PYQ-V1 / TSSC-QORDER-V1: one mixed section, or three section tabs in Section-wise order; one 90-minute clock in both */
+  SESSIONS=[];
+  if(questions.length>0){
+    sections=(qOrder&&qOrder.sections())||[{name:'',label:'All Questions',from:0,to:questions.length-1}];
+    SESSIONS=[{name:'Paper',label:'Full Paper',from:0,to:questions.length-1}];
+  }
+  tsRemaining=TU().map(()=>SECTION_DUR);
+  tsSubmitted=TU().map(()=>false);
   curTS=0;
 }
 
 // True if question index i is inside the currently active (unlocked) section
 function inActiveTS(i){
-  const t=sections[curTS];
+  const t=TU()[curTS];
   return !!t && i>=t.from && i<=t.to;
 }
 
@@ -2747,7 +2773,7 @@ function startTimer(){
     if(t<=120){ if(tw)tw.style.borderColor='#FCA5A5'; if(tEl)tEl.style.color='#DC2626'; }
     else { if(tw)tw.style.borderColor=''; if(tEl)tEl.style.color=''; }
     const nameEl=document.getElementById('secTimerName');
-    if(nameEl) nameEl.textContent=(sections[curTS]?sections[curTS].label:'');
+    if(nameEl) nameEl.textContent=(TU()[curTS]?TU()[curTS].label:'');
     if(t<=0){clearInterval(timerInterval);timerInterval=null;onSectionTimeUp();}
   }
   tick(); // update display immediately, don't wait 1s
@@ -2755,20 +2781,20 @@ function startTimer(){
 }
 
 function onSectionTimeUp(){
-  if(curTS>=sections.length-1){ submitTest(); }
+  if(curTS>=TU().length-1){ submitTest(); }
   else {
-    tsscToast('⏱ Time is up for '+(sections[curTS]?sections[curTS].label:'this section')+'. Moving to the next section.');
+    tsscToast('⏱ Time is up for '+(TU()[curTS]?TU()[curTS].label:'this section')+'. Moving to the next section.');
     advanceSection();
   }
 }
 
 // Lock current section, move to the next one, restart its timer
 function advanceSection(){
-  if(curTS>=sections.length-1){ submitTest(); return; }
+  if(curTS>=TU().length-1){ submitTest(); return; }
   tsSubmitted[curTS]=true;
   if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
   curTS++;
-  currentQ=sections[curTS].from;
+  currentQ=TU()[curTS].from;
   buildGrid();
   renderQ();
   updateSubmitBtn();
@@ -2777,17 +2803,17 @@ function advanceSection(){
 
 window.confirmSubmitSection=()=>{
   if(typeof isSubmitting!=='undefined' && isSubmitting) return;
-  const last=(curTS>=sections.length-1);
+  const last=(curTS>=TU().length-1);
   if(last){
     if(confirm('Submit the test? This ends the exam and you cannot change any answers.')) submitTest();
   } else {
-    const nm=sections[curTS]?sections[curTS].label:'this section';
+    const nm=TU()[curTS]?TU()[curTS].label:'this section';
     if(confirm('Submit '+nm+'? You will NOT be able to return to it, and its remaining time will be lost.')) advanceSection();
   }
 };
 
 function updateSubmitBtn(){
-  const last=(curTS>=sections.length-1);
+  const last=(curTS>=TU().length-1);
   const label=last?'Submit Test ✓':'Submit Section →';
   const b1=document.getElementById('submitSectionBtn');
   const b2=document.getElementById('sidebarSubmitBtn');
@@ -2796,7 +2822,7 @@ function updateSubmitBtn(){
   const note=document.getElementById('sbSubmittedNote');
   if(note){
     const done=tsSubmitted.filter(Boolean).length;
-    note.textContent=done>0?('Submitted: '+done+' of '+sections.length+' sections'):'';
+    note.textContent=done>0?('Submitted: '+done+' of '+TU().length+' sections'):'';
   }
 }
 

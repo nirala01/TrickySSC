@@ -1239,6 +1239,7 @@ window.imgFail = function (el) {
 </script>
 <!-- TSSC-LOGINMODAL-V1: in-place login popup -->
 <script src="/tssc-resume.js"></script>   <!-- TSSC-RESUME-V1 -->
+<script src="/tssc-qorder.js"></script>   <!-- TSSC-QORDER-V1: RRB NTPC question order, Mixed (default) or Section-wise -->
 <script src="/tssc-shorttrick.js" defer></script>   <!-- TSSC-SHORTTRICK-V1 -->
 <script src="/tssc-solve-again.js" defer></script>   <!-- TSSC-SOLVEAGAIN-V1: Read solutions / Solve again -->
 <script type="module" src="/tssc-revision.js"></script>   <!-- TSSC-REVISION-V1: Save for revision on every solution -->
@@ -1682,16 +1683,14 @@ window.__tsscResumeAdapter={
   id:()=>'',
   count:()=>questions.length,
   busy:()=>!!isSubmitting,
-  snap:()=>({a:answers,m:markedForReview,q:currentQ,ts:curTS,tr:tsRemaining,sb:tsSubmitted,qt:_qtime,o:ugOrder}),   /* TSSC-NTPCUG-MIXED-V1: o = question order the answers belong to */
+  snap:()=>({a:answers,m:markedForReview,q:currentQ,ts:curTS,tr:tsRemaining,sb:tsSubmitted,qt:_qtime,od:qOrder?qOrder.mode:''}),   /* TSSC-QORDER-V1: od = question order the answers belong to */
   restore:(s)=>{
     /* TSSC-GD60-V1: a GD mock left half-way on the old four 15-minute clocks goes on with the time left in its unfinished sections */
     if(GD_TIMED&&Array.isArray(s.tr)&&s.tr.length>1&&tsRemaining.length===1){ const _o=parseInt(s.ts,10)||0;
       s=Object.assign({},s,{ts:0,sb:[false],tr:[s.tr.reduce((t,x,i)=>i<_o?t:t+Math.max(0,parseInt(x,10)||0),0)]}); }
     if(!Array.isArray(s.tr)||s.tr.length!==tsRemaining.length) return false;
     const ts=parseInt(s.ts,10)||0; if(ts<0||ts>=s.tr.length) return false;
-    /* TSSC-NTPCUG-MIXED-V1: a saved NTPC UG test is resumed in the order it was started in */
-    if(TG_IS_NTPCUG&&_ugBase){ const _want=(s.o==='mixed')?'mixed':'section';
-      if(_want!==ugOrder){ ugSetOrder(_want); if(ugOrder!==_want) return false; buildSections(); try{ ugOrderPaint(); }catch(e){} } }
+    if(qOrder) s=qOrder.resume(s);   /* TSSC-QORDER-V1: go on in the order it was started in */
     const put=()=>{
       answers=Object.assign({},s.a||{}); markedForReview=Object.assign({},s.m||{});
       tsRemaining=s.tr.map(x=>Math.max(0,parseInt(x,10)||0)); if(tsRemaining[ts]<1) tsRemaining[ts]=1;
@@ -2504,7 +2503,7 @@ async function loadTest(){
 
     // ── Prepare test, show instructions first ──
     currentQ=0;
-    try{ ugOrderInit(); }catch(e){ console.warn('[TrickySSC] ugOrderInit',e&&e.message); }   /* TSSC-NTPCUG-MIXED-V1 */
+    try{ qOrderInit(); }catch(e){ qOrder=null; console.warn('[TrickySSC] qOrderInit',e&&e.message); }   /* TSSC-QORDER-V1 */
     buildSections();buildSectionBar();buildGrid();
     currentQ=(sections[0]?sections[0].from:0);
     updateSubmitBtn();
@@ -2523,7 +2522,7 @@ async function loadTest(){
     document.getElementById('loader').style.display='none';
     document.getElementById('instrScreen').style.display='flex';
     try{ tsscPartDSelector(); }catch(e){}   /* TSSC-GD-PARTD-V1 */
-    try{ ugOrderUI(); }catch(e){}   /* TSSC-NTPCUG-MIXED-V1 */
+    try{ if(qOrder) qOrder.ui(); }catch(e){}   /* TSSC-QORDER-V1 */
 
   }catch(e){
     clearTimeout(_hardTimeout);
@@ -2644,6 +2643,7 @@ window.beginTest=function(){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     renderQ();
     updateSubmitBtn();
+    try{ if(qOrder) qOrder.remember(); }catch(e){}   /* TSSC-QORDER-V1 */
     if(!timerInterval) startTimer();
   }));
 };
@@ -3091,129 +3091,17 @@ function canonSubject(raw){
   return s; // unknown — keep as-is rather than mis-bucket
 }
 
-/* TSSC-NTPCUG-MIXED-V1 (2026-12-16) — RRB NTPC UG mocks: the student chooses the question order on the
-   instruction sheet (and in the "Ready to start?" popup). "Section-wise" = the three subject tabs (as the
-   mock is stored). "Mixed" = the same 100 questions as ONE mixed section, as in the real RRB paper.
-   The mixed order is fixed for each mock (seeded by the mock id: same on the website and in the app, same
-   for English and Hindi), so resume, ranks and review stay consistent. Answers are logged by qNum, so
-   marks, solutions and analysis do not depend on the order. The choice is remembered on the device. */
-const UG_ORDER_KEY='tssc_ntpcug_order';
-let ugOrder='section', _ugBase=null;
-function ugHash(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h=Math.imul((h^(s.charCodeAt(i)&255))>>>0,16777619)>>>0; }
-  h^=h>>>16; h=Math.imul(h,0x85ebca6b)>>>0; h^=h>>>13; h=Math.imul(h,0xc2b2ae35)>>>0; h^=h>>>16; return h>>>0; }
-function ugSeed(){ return String(new URLSearchParams(location.search).get('mockId')||'').toLowerCase().replace(/[_-](en|hi|english|hindi)$/,''); }
-function ugOrderPref(){ try{ return localStorage.getItem(UG_ORDER_KEY)==='mixed'?'mixed':'section'; }catch(e){ return 'section'; } }
-/* only for a full UG mock stored in subject blocks (GA / Maths / Reasoning) — never in review replay */
-function ugOrderAvail(){
-  if(!TG_IS_NTPCUG||TG_IS_UGC2||REVIEW_ID||!_ugBase||_ugBase.length<30) return false;   /* TSSC-UGCBT2-V1: CBT 2 stays in section order, as in the real paper */
-  const ok={'Gen. Awareness':1,'Quant':1,'Reasoning':1}; let runs=0, prev=null;
-  for(const q of _ugBase){ const s=canonSubject(q.subject||q.section||''); if(!ok[s]) return false; if(s!==prev){ runs++; prev=s; } }
-  return runs>1&&runs<=4;
-}
-/* questions that share one passage / data set / figure (same long opening text or same image) stay together */
-function ugMixed(base){
-  const seed=ugSeed();
-  const subj=q=>canonSubject(q.subject||q.section||'');
-  const txt=q=>String(q.text||q.question||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
-  const qn=(q,i)=>parseInt(q.qNum,10)||(i+1);
-  const groups=[];
-  base.forEach((q,i)=>{
-    const p=i?base[i-1]:null, g=groups[groups.length-1]; let link=false;
-    if(p&&g&&g.qs.length<5&&subj(p)===subj(q)){
-      const a=txt(p), b=txt(q); let n=0; const m=Math.min(a.length,b.length,90);
-      while(n<m&&a.charCodeAt(n)===b.charCodeAt(n)) n++;
-      if(n>=90) link=true;
-      const ia=String(p.imageUrl||''), ib=String(q.imageUrl||''); if(ia&&ia===ib) link=true;
-    }
-    if(link) g.qs.push(q); else groups.push({k:ugHash(seed+'|'+qn(q,i)),n:qn(q,i),qs:[q]});
-  });
-  groups.sort((x,y)=>(x.k-y.k)||(x.n-y.n));
-  const out=[]; groups.forEach(g=>g.qs.forEach(q=>out.push(q)));
-  return out;
-}
-function ugSetOrder(mode){
-  if(!_ugBase) return;
-  ugOrder=(mode==='mixed'&&ugOrderAvail())?'mixed':'section';
-  const arr=ugOrder==='mixed'?ugMixed(_ugBase):_ugBase;
-  questions.length=0; arr.forEach(q=>questions.push(q));
-}
-function ugOrderInit(){
-  _ugBase=questions.slice(); ugOrder='section';
-  if(ugOrderAvail()&&ugOrderPref()==='mixed') ugSetOrder('mixed');
-}
-/* the student's tap: only before the test starts (nothing answered yet) */
-function ugOrderSwitch(mode){
-  if(!ugOrderAvail()||timerInterval) return;
-  const scr=document.getElementById('instrScreen'); if(!scr||scr.style.display==='none') return;
-  mode=(mode==='mixed')?'mixed':'section';
-  try{ localStorage.setItem(UG_ORDER_KEY,mode); }catch(e){}
-  if(mode!==ugOrder){
-    ugSetOrder(mode);
-    answers={}; markedForReview={}; showEnglishQ={}; currentQ=0;
-    buildSections(); buildSectionBar(); buildGrid();
-    currentQ=(sections[0]?sections[0].from:0); updateSubmitBtn();
-  }
-  ugOrderPaint();
-}
-function ugOrderPaint(){
-  const mixed=ugOrder==='mixed';
-  document.querySelectorAll('#ugOrdPick label,#ugOrdQS button').forEach(el=>{
-    const me=(el.getAttribute('data-v')==='mixed')===mixed; el.classList.toggle('on',me);
-    const i=el.querySelector('input'); if(i) i.checked=me; });
-  document.querySelectorAll('.instr-list li').forEach(li=>{
-    if(/100 questions in 3 sections|one mixed section of 100 questions/.test(li.textContent))
-      li.innerHTML=mixed
-        ?'This test is <strong>one mixed section of 100 questions</strong>, as in the real RRB NTPC exam: General Awareness 40, Mathematics 30 and General Intelligence &amp; Reasoning 30, mixed together. There are no separate section tabs. (You chose the Mixed order.)'
-        :'This test has <strong>100 questions in 3 sections</strong>: General Awareness (40), Mathematics (30) and General Intelligence &amp; Reasoning (30). Click a section name in the top bar to go to it; you can move between sections at any time.';
-  });
-}
-function ugOrderUI(){
-  if(!ugOrderAvail()) return;
-  if(!document.getElementById('ugOrdCSS')){
-    const st=document.createElement('style'); st.id='ugOrdCSS';
-    st.textContent='#ugOrdPick{margin:18px 0 6px;padding:14px;border:1.5px solid #FED7AA;border-radius:14px;background:#FFF7ED;}'
-      +'#ugOrdPick .t{font-weight:800;font-size:15px;color:#0F172A;margin-bottom:4px;}'
-      +'#ugOrdPick .d{font-size:12.5px;color:#64748B;line-height:1.45;}'
-      +'#ugOrdPick label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin-top:8px;border:1.5px solid #E2E8F0;border-radius:11px;background:#fff;cursor:pointer;}'
-      +'#ugOrdPick label.on{border-color:#FF6B00;background:#FFF1E6;}'
-      +'#ugOrdPick input{margin-top:3px;width:18px;height:18px;accent-color:#FF6B00;flex:none;}'
-      +'#ugOrdPick b{display:block;color:#0F172A;font-size:14px;}'
-      +'#ugOrdPick small{display:block;color:#64748B;font-size:12.5px;line-height:1.45;margin-top:2px;}'
-      +'#ugOrdQS{margin:12px 0 4px;}'
-      +'#ugOrdQS .l{font-size:12.5px;font-weight:800;color:#334155;margin-bottom:8px;text-align:center;letter-spacing:.3px;text-transform:uppercase;}'
-      +'#ugOrdQS .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;}'
-      +'#ugOrdQS .seg button{font:inherit;border:2px solid #E2E8F0;border-radius:12px;padding:9px 6px;background:#fff;color:#334155;cursor:pointer;line-height:1.2;text-align:center;}'
-      +'#ugOrdQS .seg .nm{display:block;font-size:15px;font-weight:900;color:#0F172A;}'
-      +'#ugOrdQS .seg .sb{display:block;font-size:11.5px;font-weight:700;color:#64748B;margin-top:2px;}'
-      +'#ugOrdQS .seg button.on{border-color:#FF6B00;background:#FFF1E6;box-shadow:0 4px 12px rgba(255,107,0,.18);}';
-    document.head.appendChild(st);
-  }
-  if(!document.getElementById('ugOrdPick')){
-    const foot=document.querySelector('#instrScreen .instr-footer');
-    if(foot&&foot.parentNode){
-      const box=document.createElement('div'); box.id='ugOrdPick';
-      box.innerHTML='<div class="t">&#128256; Choose the question order</div>'
-        +'<div class="d">Same 100 questions, same 90-minute clock and same marking in both. Your choice is remembered for the next mock.</div>'
-        +'<label data-v="section"><input type="radio" name="ugord" value="section"><span><b>Section-wise</b>'
-        +'<small>Three section tabs: General Awareness, Mathematics and Reasoning. Move between them at any time.</small></span></label>'
-        +'<label data-v="mixed"><input type="radio" name="ugord" value="mixed"><span><b>Mixed &middot; real exam pattern</b>'
-        +'<small>All 100 questions in one mixed section, as they come in the real RRB NTPC exam. Best for practising time management.</small></span></label>';
-      foot.parentNode.insertBefore(box,foot);
-      box.addEventListener('change',e=>{ if(e.target&&e.target.name==='ugord') ugOrderSwitch(e.target.value); });
-    }
-  }
-  if(!document.getElementById('ugOrdQS')){
-    const btns=document.getElementById('tqsBtns');
-    if(btns&&btns.parentNode){
-      const d=document.createElement('div'); d.id='ugOrdQS';
-      d.innerHTML='<div class="l">Question order</div><div class="seg">'
-        +'<button type="button" data-v="section"><span class="nm">Section-wise</span><span class="sb">3 section tabs</span></button>'
-        +'<button type="button" data-v="mixed"><span class="nm">Mixed</span><span class="sb">Real exam pattern</span></button></div>';
-      btns.parentNode.insertBefore(d,btns);
-      d.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('button'); if(b) ugOrderSwitch(b.getAttribute('data-v')); });
-    }
-  }
-  ugOrderPaint();
+/* TSSC-QORDER-V1 (2026-12-23) — RRB NTPC Graduate and NTPC UG mocks, CBT 1 and CBT 2: the student chooses the
+   question order before the test starts, Mixed (default) or Section-wise. All of it is in /tssc-qorder.js.
+   null = not an NTPC mock (or the file did not load): the paper keeps its stored order. */
+let qOrder=null;
+function qOrderInit(){
+  qOrder=null;
+  if(!TG_IS_NTPC||!window.TsscQOrder) return;
+  qOrder=window.TsscQOrder.create({ id:new URLSearchParams(location.search).get('mockId')||'', real:!TG_IS_UGC2, canon:canonSubject, questions,
+    review:()=>!!REVIEW_ID, running:()=>!!timerInterval,
+    changed:()=>{ answers={}; markedForReview={}; showEnglishQ={}; currentQ=0; buildSections(); buildSectionBar(); buildGrid(); updateSubmitBtn(); } });
+  qOrder.init();
 }
 
 // ── Section metadata ──
@@ -3241,12 +3129,8 @@ function buildSections(){
     if(_cut<questions.length) SESSIONS.push({name:'Session II',label:'Session II',from:_cut,to:questions.length-1});
   }
   if(NTPC_TIMED&&questions.length>0){   /* TSSC-NTPC-MOCK-V1: one section, one 90-minute unit */
-    /* TSSC-NTPCUG-TABS-V1 (2026-12-12): NTPC UG shows its subject blocks as section tabs (like Testbook's UG
-       paper) on the same single 90-minute clock, with free movement between tabs. Graduate stays one mixed section. */
-    const _ugLbl={'Gen. Awareness':'General Awareness','Quant':'Mathematics','Reasoning':'Reasoning'};
-    if(TG_IS_NTPCUG&&sections.length>1&&sections.length<=4&&sections.every(s=>_ugLbl[s.name])) sections.forEach(s=>{ s.label=_ugLbl[s.name]; });
-    else
-    sections=[{name:'',label:'All Questions',from:0,to:questions.length-1}];
+    /* TSSC-QORDER-V1: three section tabs in Section-wise order, one mixed section in Mixed; one 90-minute clock in both */
+    sections=(qOrder&&qOrder.sections())||[{name:'',label:'All Questions',from:0,to:questions.length-1}];
     SESSIONS=[{name:'Paper',label:(TG_IS_NTPCUG?'RRB NTPC UG Paper':'RRB NTPC Paper'),from:0,to:questions.length-1}];
   }
   if(SM_TIMED&&questions.length>0){   /* TSSC-SM-MOCK-V1: three section tabs, one 120-minute unit */
