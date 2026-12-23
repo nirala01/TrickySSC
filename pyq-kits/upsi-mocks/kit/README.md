@@ -36,8 +36,8 @@ Read them with the artifact file tool (`read_file` with `paths`), add new ones w
 
 | Mocks | Band | Easy | Moderate | Hard |
 |---|---|---|---|---|
-| 1–8 | A | 108 | 44 | 8 |
-| 9–17 | A | 104 | 47 | 9 |
+| 1–9 | A | 108 | 44 | 8 |
+| 10–17 | A | 104 | 47 | 9 |
 | 18–25 | A | 99 | 51 | 10 |
 | 26–35 | B | 90 | 57 | 13 |
 | 36–50 | C | 80 | 64 | 16 |

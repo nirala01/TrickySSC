@@ -12,8 +12,9 @@ Numbers only. Never write question text here: this repo is public.
 | 6 | T2 | 108/44/8 | 2026-12-23 | 0 repeats, 22 looked at and kept, added to the index | passed | not yet |
 | 7 | T3 | 108/44/8 | 2026-12-23 | 0 repeats, 15 looked at and kept, added to the index | passed | not yet |
 | 8 | T4 | 108/44/8 | 2026-12-23 | 0 repeats, 17 looked at and kept, added to the index | passed | not yet |
+| 9 | T1 | 108/44/8 | 2026-12-23 | 0 repeats, 24 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 9** – template T1 (14 March 2026 Shift 1, `../upsi/2026/s1`), first mock of the band 9-17: level 104/47/9 in BLUEPRINT.md and checks.py.
+**Next: Mock 10** – template T2 (14 March 2026 Shift 2, `../upsi/2026/s2`), first mock of the band 10-17: level 104/47/9 in BLUEPRINT.md and checks.py.
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -26,6 +27,17 @@ Numbers only. Never write question text here: this repo is public.
 | 5 | 5 / 55 / 105 / 155 | 108/44/8 | 2026-12-23 | 0 repeats, 16 looked at and kept, added to the index | passed | not yet |
 
 **Next sectional set: Set 6 (s06)** – ids 6 / 56 / 106 / 156, level band of Sets 1-8 (Hindi 27/11/2, Law-GK 25/11/4, Numerical 28/12/0, Reasoning 28/10/2).
+
+## 2026-12-23 – Mock 9
+- 160 questions, same topic at the same place as T1 (40, 40, 40, 40 of 40); hard by section 2 / 5 / 0 / 1; answers A40 B40 C40 D40; 20 question images on 12 questions, 23 solution figures.
+- Level band changed on his word: Mocks 1-9 are 108/44/8 and Mocks 10-17 are 104/47/9 (checks.py, BLUEPRINT.md, kit/README.md).
+- Dedup against 93,570 records (own bank, Constable, Group D, Station Master, Group D PYQs): ideas searched before writing, nearest three of all 160 read by eye, about 45 written questions replaced or given new numbers; final check 0 repeats, 24 kept with a written reason (standard stems and usual types).
+- Maths and reasoning re-solved: 78 by code, 2 image questions by eye. 2 current affairs facts (September-October and November 2026) and the changed laws checked by web search.
+- Uploader test with a test database: 160 + 160 question docs, 43 images, right ids, 0 errors.
+- SI Sectional Set 5, Constable Set 32 and Mock 35, Group D Mocks 42 and 43 came in during the build; all read by eye, 10 questions changed because of them.
+- Lesson: the easy facts of December 2026 are nearly used up. Take September-November facts first and search them before a web check.
+- Lesson: the script stops at the first repeat it finds for a code word. Look up every word of a coding question in the stores before writing it.
+- Lesson: the script did not mark three same-day clashes (a poet's book, an idiom, the same two ratios with other names). Read the rows of the new mocks.
 
 ## 2026-12-23 – Sectional Set 5
 - 4 x 40 questions; hard by section 2 / 4 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 24 solution figures.

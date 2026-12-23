@@ -76,7 +76,7 @@ for s, k in enumerate(same):      # a sectional set follows no template
     if k < 30 and not SET: bad(f'section {s + 1}: only {k} of 40 questions have the topic of the same place in T{tpl} (2026/s{tpl}); 30 wanted')
 
 # ---- difficulty (BLUEPRINT section 4) ----
-LEVEL = [(1, 8, 108, 44, 8), (9, 17, 104, 47, 9), (18, 25, 99, 51, 10), (26, 35, 90, 57, 13), (36, 50, 80, 64, 16)]
+LEVEL = [(1, 9, 108, 44, 8), (10, 17, 104, 47, 9), (18, 25, 99, 51, 10), (26, 35, 90, 57, 13), (36, 50, 80, 64, 16)]
 d = Counter(v[2] for v in M.values()); want = next(x[2:] for x in LEVEL if x[0] <= num <= x[1])
 # a sectional set: each section is a test of its own, so each has its own level (README, "Sectional sets")   (Hindi, Law/GK, Numerical, Reasoning)
 SETLEVEL = [(1, 8, (27, 11, 2), (25, 11, 4), (28, 12, 0), (28, 10, 2)), (9, 17, (26, 12, 2), (24, 11, 5), (27, 13, 0), (27, 11, 2)), (18, 25, (25, 13, 2), (23, 12, 5), (26, 13, 1), (25, 13, 2)),

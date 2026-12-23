@@ -169,8 +169,8 @@ Real 2021 papers: easy 66–98, moderate 51–84, hard 8–22 (average 77 / 69 /
 
 | Band | Mocks | Easy | Moderate | Hard | Target feel |
 |---|---|---|---|---|---|
-| A — same as March 2026 | 1–8 | 108 | 44 | 8 | the easier March 2026 shifts |
-| A | 9–17 | 104 | 47 | 9 | the middle of March 2026 |
+| A — same as March 2026 | 1–9 | 108 | 44 | 8 | the easier March 2026 shifts |
+| A | 10–17 | 104 | 47 | 9 | the middle of March 2026 |
 | A | 18–25 | 99 | 51 | 10 | the hardest March 2026 shift (15 Mar S2) |
 | B — a bit harder | 26–35 | 90 | 57 | 13 | between March 2026 and 2021 |
 | C — hardest | 36–50 | 80 | 64 | 16 | the 2021 papers |
