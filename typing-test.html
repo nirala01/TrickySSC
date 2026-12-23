@@ -107,6 +107,7 @@ html.tt-on .tnv,html.tt-on #tsscGetAppBar,html.tt-on .tgf,html.tt-on .ytf{displa
 #box{flex:1 0 110px;resize:none;width:100%;border-width:2px;background:#FFFCF2}
 .foot button{flex:none}.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14.5px;color:#475569}
 #go{position:fixed;inset:0;background:#EDF0F4;display:grid;place-items:center;padding:16px;overflow:auto;z-index:5}#go>div{background:#fff;border:1px solid #CBD5E1;border-radius:16px;padding:26px 30px;max-width:620px;width:100%}#go h2{font-size:28px;font-weight:800}#go p{color:#475569;margin:4px 0 12px}#go ol{margin:0 0 20px;padding-left:22px;font-size:16.5px;line-height:1.75}#go section{display:flex;gap:10px;justify-content:flex-end}
+.out{display:none}html.tssc-auth-out .out{display:block}
 #ask{position:fixed;inset:0;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:16px}
 #ask div{background:#fff;border-radius:12px;padding:22px;max-width:400px}#ask p{margin:6px 0 18px}#ask h2{font-size:24px}#ask section{display:flex;gap:8px;justify-content:flex-end}
 @media(max-width:600px){#box{flex-basis:32%}.bar b{order:9;flex-basis:100%;font-size:14px}#time{margin-left:auto}}
@@ -347,7 +348,7 @@ function tests(e){
   <div class="opts"><h2>${isNet?'Tests':s.title+' practice'}</h2>${isNet?`<label><input type="checkbox" id="bk"${back?' checked':''}>Allow Backspace</label>`:`<label>Your category <select id="ct">${CATS.map(c=>`<option${c===cfg.cat?' selected':''}>${c}</option>`).join('')}</select></label><label><input type="checkbox" id="sc"${scribe?' checked':''}>Scribe: add 5 minutes</label>`}</div>
   <div class="cards">${ofSet(tab).map(p=>{const a=st[p.id],g=a&&gradeOf(p,a);
     return`<article class="tc"><span class="st ${g||''}">${a?`${isNet?(g==='r'?'Below standard':'Standard met'):g==='r'?'Not qualified':g==='a'?'Most posts':'Qualified'}: ${esc(a.show||a.err+'% errors')}`:'Not attempted'}</span><h3>${esc(p.name)}</h3><p>${esc(p.topic)}</p><small>${words(p.text).length} words, ${L(p.text.length)} key depressions</small><div class="b">${a?`<button data-r="${p.id}">Result</button>`:''}<button class="p" data-s="${p.id}">${a?'Re-attempt':'Start test'}</button></div></article>`}).join('')}</div>
-  <div class="acc"><p class="kb">Use a laptop or a computer with a real keyboard. Phone typing will not prepare you for this test.</p>`+
+  <div class="acc"><p class="kb out">Login is needed to start a test. It is free.</p><p class="kb">Use a laptop or a computer with a real keyboard. Phone typing will not prepare you for this test.</p>`+
   (isNet?'':`<details><summary>Errors allowed for each category</summary><div class="in"><table><tr><th>Category</th><th>${s.high?'Most posts':'Limit'}</th>${s.high?'<th>Stricter posts</th>':''}</tr>${CATS.map(c=>`<tr><td>${c}</td><td>${s.lim[c]}%</td>${s.high?`<td>${s.high[c]}%</td>`:''}</tr>`).join('')}</table>${s.high?`<p style="margin-top:12px">The stricter limits are the CGL 2025 figures. SSC fixes the 2026 ones with the result.</p><p style="margin-top:8px"><b>Stricter posts:</b> ${s.highFor}</p>`:'<p style="margin-top:12px">These are the limits SSC used in its CHSL 2018 result.</p>'}</div></details>`)+
   (s.about?`<details><summary>About the DEST, from the SSC CGL 2026 notice</summary><div class="in"><dl>${s.about.map(a=>`<dt>${a[0]}</dt><dd>${a[1]}</dd>`).join('')}</dl></div></details>`:'')+
   `<details><summary>How mistakes are counted</summary><div class="in"><ul><li><b>Full mistake:</b> a word left out, added, repeated, misspelt, half typed or replaced by another word.</li><li><b>Half mistake:</b> wrong capital or small letter, wrong or missing punctuation, wrong spacing, two words in the wrong order.</li>
@@ -361,7 +362,17 @@ function tests(e){
 const route=()=>{const e=EXAMS.find(x=>'#'+x.id===location.hash);e?tests(e):hub()};
 let cur,S,left,tick,endAt,fs=19,lock=false;
 const box=$('box');
-function start(id){
+/* TSSC-TYPING-LOGIN-V1: a test needs a login, like the mocks. The shared popup opens here and the test follows. */
+let asking=false;
+async function start(id){
+  if(asking)return;asking=true;
+  try{
+    for(let i=0;i<30&&!window.tsscLogin;i++)await new Promise(f=>setTimeout(f,100));
+    if(!window.tsscLogin){try{localStorage.setItem('loginReturnTo',location.href)}catch(e){}location.href='/login.html';return}
+    if(await window.tsscLogin.require({title:'Login to start this typing test 🔒',sub:'It is free. Your result is saved to your account.'}))rules(id);
+  }finally{asking=false}
+}
+function rules(id){
   cur=by(id);S=SETS[cur.set];lock=S.mode==='net'&&!back;left=total=(S.mins+(scribe&&S.mode==='err'?5:0))*60;clearInterval(tick);tick=0;
   $('tName').textContent=(exam?exam.name:'')+' · '+cur.name;$('pass').textContent=cur.text;$('pass').scrollTop=0;
   $('hint').textContent=lock?'Backspace is off, as in the RRB test. If you finish, start the passage again.':S.mode==='net'?'Backspace is on for practice. If you finish, start the passage again.':'You can use Backspace and click anywhere to correct. Copy and paste is off.';
@@ -378,7 +389,9 @@ function finish(){
   const used=tick?Math.max(1,total-left):0;clearInterval(tick);tick=0;$('ask').hidden=true;unfull();
   const o=load(),was=o[cur.id],isNet=S.mode==='net',m=isNet?net(cur.text,box.value,S):markIt(cur.text,box.value);
   const h=(was?was.hist||[isNet?parseFloat(was.show)||0:Math.max(0,100-was.err)]:[]).concat(isNet?m.net:Math.max(0,Math.round((100-m.err)*100)/100)).slice(-8);
-  o[cur.id]={text:box.value,used,err:m.err,show:isNet?m.net+' wpm net':m.err+'% errors',at:Date.now(),hist:h};save(o);box.value='';result(cur.id,true);
+  o[cur.id]={text:box.value,used,err:m.err,show:isNet?m.net+' wpm net':m.err+'% errors',at:Date.now(),hist:h};save(o);
+  logTry({at:o[cur.id].at,p:cur.id,e:m.err,w:isNet?m.net:Math.round(box.value.length/5/Math.max(used,1)*600)/10,g:isNet?(m.ok?'g':'r'):grade(S,m.err),u:used,k:box.value.length});
+  box.value='';result(cur.id,true);
 }
 const NAME={wrong:'Misspelt or wrong',left:'Left out',added:'Added or repeated',notreached:'Not reached',capital:'Capital letter',punct:'Punctuation',space:'Spacing',order:'Word order'},FULL=['wrong','left','added','notreached'];
 const TIP={wrong:'Spelling costs you most. Slow down a little: one wrong letter makes the whole word a full mistake.',left:'You are skipping words. Keep your eyes on the passage, not on the keys.',added:'You are adding or repeating words. Read up to the next comma, then type it.',notreached:'The passage was not finished, and every word you did not reach is a full mistake. Work on finishing first.',capital:'Capital letters cost you most. Hold Shift with the opposite hand and check the start of every sentence.',punct:'Punctuation costs you most. Watch commas and full stops as you read ahead.',space:'Spacing costs you most. Press the space bar once, after every word and every punctuation mark.',order:'Some words are swapped. Read three or four words at a time, not a full line.'};
@@ -426,6 +439,15 @@ function result(id,fresh){
   $('res').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{setCat(b.dataset.c);const y=scrollY;result(id);scrollTo(0,y);$('res').querySelector(`[data-c="${cfg.cat}"]`).focus({preventScroll:true})});
   show('vRes');const n=$('ndl'),to=`rotate(${n.dataset.a}deg)`;if(fresh)setTimeout(()=>{n.style.transform=to},60);else{n.style.transition='none';n.style.transform=to}
 }
+/* ---------- attempts waiting to be saved to the student's record (TSSC-TYPING-LOG-V1); the script below sends them once signed in ---------- */
+const QKEY='tssc_typing_q';
+function logTry(t){
+  try{const q=JSON.parse(localStorage.getItem(QKEY)||'[]');q.push(t);localStorage.setItem(QKEY,JSON.stringify(q.slice(-50)))}catch(e){}
+  try{if(window.gtag)gtag('event','typing_test_submit',{test_id:t.p})}catch(e){}
+  try{dispatchEvent(new Event('tssc-typing'))}catch(e){}
+}
+/* attempts given before this was added: queue the last one of each test, once */
+try{if(!localStorage.getItem(QKEY)){const o=load(),q=[];for(const id in o){const p=by(id),a=o[id];if(!p||!a.at||!a.text)continue;const s=SETS[p.set],N=s.mode==='net',m=N?net(p.text,a.text,s):null;q.push({at:a.at,p:id,e:a.err,w:N?m.net:Math.round(a.text.length/5/Math.max(a.used,1)*600)/10,g:gradeOf(p,a),u:a.used,k:a.text.length})}localStorage.setItem(QKEY,JSON.stringify(q))}}catch(e){}
 /* ---------- events ---------- */
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.t?(tab=b.dataset.t,tests(exam),$('list').querySelector('[aria-selected=true]').focus()):b.dataset.s?start(b.dataset.s):b.dataset.r&&result(b.dataset.r)};
 box.addEventListener('input',run);
@@ -448,6 +470,29 @@ addEventListener('hashchange',()=>{if(!tick)return route();if(exam&&location.has
 document.addEventListener('click',e=>{const a=e.target.closest('[data-in]');if(!a)return;e.preventDefault();const h=a.getAttribute('href').slice(1);if(location.hash.slice(1)===h)route();else location.hash=h;});
 route();
 }
+</script>
+<script type="module" src="/login-modal.js"></script>
+<script type="module">
+/* TSSC-TYPING-LOG-V1 (2026-12-23): typing attempts go to the student's own record, users/{uid}.typing.a["<time in ms>"] = {p test, e error %, w wpm, g result, u seconds, k keys}.
+   candidates.html counts them. Not written to `attempts`, so dashboards, averages and the app are not touched. */
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, initializeFirestore, doc, setDoc, serverTimestamp, increment } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+const CFG={apiKey:"AIzaSyC4kjEYEZ6Zit9su9V5xpUhMd7vLhE90zA",authDomain:"trickyssc-17bb3.firebaseapp.com",projectId:"trickyssc-17bb3",storageBucket:"trickyssc-17bb3.firebasestorage.app",messagingSenderId:"450627057220",appId:"1:450627057220:web:366267bf437d94f20c6e11"};
+const app=getApps().length?getApps()[0]:initializeApp(CFG);
+let db;try{db=initializeFirestore(app,{experimentalForceLongPolling:true})}catch(e){db=getFirestore(app)}
+const Q='tssc_typing_q',read=()=>{try{return JSON.parse(localStorage.getItem(Q)||'[]')}catch(e){return[]}};
+let user=null,busy=false;
+async function send(){
+  if(!user||busy)return;const q=read();if(!q.length)return;busy=true;
+  try{
+    const a={};q.forEach(({at,...t})=>{a[at]=t});
+    await setDoc(doc(db,'users',user.uid),{typing:{n:increment(q.length),last:serverTimestamp(),a},lastActive:serverTimestamp()},{merge:true});
+    const sent=new Set(q.map(t=>t.at));localStorage.setItem(Q,JSON.stringify(read().filter(t=>!sent.has(t.at))));busy=false;if(read().length)send();
+  }catch(e){busy=false;console.warn('[typing] attempt not saved yet:',e&&e.message)}
+}
+onAuthStateChanged(getAuth(app),u=>{user=u;send()});
+addEventListener('tssc-typing',send);
 </script>
 </body>
 </html>

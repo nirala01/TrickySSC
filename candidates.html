@@ -133,6 +133,7 @@ body{font-family:'Noto Sans',sans-serif;background:var(--bg);color:var(--text);m
 .drill-tag{display:inline-block;font-family:'Rajdhani',sans-serif;font-size:0.68rem;font-weight:700;padding:0.05rem 0.4rem;border-radius:4px;margin-right:0.4rem;vertical-align:1px;}
 .drill-tag.pyq{background:rgba(255,107,0,0.15);color:var(--orange);}
 .drill-tag.mock{background:rgba(0,196,122,0.15);color:var(--green);}
+.drill-tag.typing{background:rgba(255,107,0,0.18);color:var(--orange);}
 .drill-tag.chapter{background:rgba(78,142,255,0.15);color:var(--blue);}
 .drill-tag.pyqch{background:rgba(168,85,247,0.18);color:#C084FC;}   /* TSSC-PYQCH-V1: chapter-wise PYQ */
 .stat-val.purple{color:#C084FC;}
@@ -365,6 +366,12 @@ body{font-family:'Noto Sans',sans-serif;background:var(--bg);color:var(--text);m
       <div class="stat-val green" id="mockToday">—</div>
       <div class="stat-sub" id="mockTodaySub">—</div>
     </div>
+    <!-- TSSC-TYPING-LOG-V1 -->
+    <div class="stat-card clickable" tabindex="0" onclick="showDrill('typing')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDrill('typing');}">
+      <div class="stat-label">⌨ Typing Tests Today</div>
+      <div class="stat-val orange" id="typingToday">—</div>
+      <div class="stat-sub" id="typingTodaySub">—</div>
+    </div>
     <div class="stat-card clickable" tabindex="0" onclick="showDrill('chapter')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showDrill('chapter');}">
       <div class="stat-label">Chapter Tests Today</div>
       <div class="stat-val blue" id="chapterToday">—</div>
@@ -432,7 +439,7 @@ body{font-family:'Noto Sans',sans-serif;background:var(--bg);color:var(--text);m
     <!-- TSSC-COURSEMOCK-V1: mock tests today, course by course — candidates, of whom new / paid / free -->
     <div class="stat-card course-card">
       <div class="stat-head">
-        <div class="stat-label" style="margin-bottom:0;">📚 Mock Tests by Course Today</div>
+        <div class="stat-label" style="margin-bottom:0;">📚 Mock &amp; Typing Tests by Course Today</div>
         <div class="course-via-wrap">
           <!-- TSSC-VIA-V1: web / app split -->
           <select class="filter-select course-via" id="via_mock" onchange="setCourseVia('mock',this.value)" title="Show attempts given on the website or in the app">
@@ -621,6 +628,7 @@ function isPyqChapterAttempt(a){   // TSSC-PYQCH-V1: chapter-wise previous-year-
 }
 
 function attemptType(a){
+  if(a.type === 'typing') return 'typing';   // TSSC-TYPING-LOG-V1
   // Chapter-wise PYQ first (its type also contains 'chapter'), then chapter tests.
   if(isPyqChapterAttempt(a)) return 'pyqch';
   // Checked FIRST: before this card existed, every chapter test fell through to
@@ -688,8 +696,23 @@ const MOCK_COURSES = [
   { key:'sm',       label:'RRB Station Master',            re:/^rrb-sm_/i,              module:'rrb-sm-mocks' },
   { key:'groupd',   label:'RRB Group D',                   re:/^rrb-(group-?d|grpd)_/i, module:'rrb-group-d-mocks' },
   { key:'upp',      label:'UP Police Constable',           re:/^up-police-constable_/i, module:'up-police-constable-mocks' },
-  { key:'upsi',     label:'UP Police SI',                  re:/^up-police-si_/i,        module:'up-police-si-mocks' }
+  { key:'upsi',     label:'UP Police SI',                  re:/^up-police-si_/i,        module:'up-police-si-mocks' },
+  // TSSC-TYPING-LOG-V1: typing tests (typing-test.html), free, listed under the mocks
+  { key:'typ-cgl',  label:'⌨ Typing test · SSC CGL',       re:/^typing_cgl/i,           module:'ssc-cgl-mocks' },
+  { key:'typ-chsl', label:'⌨ Typing test · SSC CHSL',      re:/^typing_(ldc|deoa?)/i,   module:'ssc-chsl-mocks' },
+  { key:'typ-ntpc', label:'⌨ Typing test · RRB NTPC',      re:/^typing_ntpc/i,          module:'rrb-ntpc-mocks' }
 ];
+const TYPING_SET = { cgl:'CGL DEST', ldc:'CHSL LDC/JSA', deo:'CHSL DEO', deoa:'CHSL DEO 15,000 speed', ntpc:'RRB NTPC' };
+// users/{uid}.typing.a["<ms>"] = {p,e,w,g,u,k}, written by typing-test.html. Read from the user
+// docs this page loads anyway (a typing test also stamps lastActive), so it costs no extra reads.
+function typingAttempts(u){
+  const m = u && u.typing && u.typing.a; if(!m) return [];
+  return Object.entries(m).filter(([ms,t]) => +ms && t && t.p).map(([ms,t]) => {
+    const at = new Date(+ms), set = String(t.p).split('-')[0], no = parseInt(String(t.p).split('-')[1],10) || '';
+    return { id:'typing_'+(u.uid||u.id)+'_'+ms, uid:u.uid||u.id, type:'typing', via:'web', mockId:'typing_'+t.p, typing:t,
+      mockName:'Typing Test · '+(TYPING_SET[set]||set)+' · Test '+no, timestamp:{ toDate:() => at } };
+  });
+}
 const COURSE_BY_KEY = Object.fromEntries(MOCK_COURSES.map(c => [c.key, c]));
 const COURSE_EXAM_FALLBACK = { 'ssc-cgl':'cgl-t1', 'ssc-chsl':'chsl-t1', 'ssc-gd':'gd', 'ssc-mts':'mts', 'ssc-cpo':'cpo', 'rrb-ntpc':'ntpc', 'rrb-ntpc-ug':'ntpc-ug', 'rrb-sm':'sm', 'up-police-constable':'upp', 'up-police-si':'upsi', 'rrb-group-d':'groupd' };
 
@@ -780,6 +803,7 @@ function attemptVia(a){
 }
 // Dropdown choice on each "by course" card: '' (all) | 'web' | 'app'.
 const courseVia = { mock:'', pyq:'' };
+const inCard = (a, type) => { const t = attemptType(a); return t === type || (type === 'mock' && t === 'typing'); };   // TSSC-TYPING-LOG-V1
 const viaOk = (a, type) => !courseVia[type] || attemptVia(a) === courseVia[type];
 window.setCourseVia = (type, v) => { courseVia[type] = v || ''; renderCourseCard(); };
 
@@ -831,6 +855,10 @@ function testLabel(a){
 
 // Score line for an attempt: marks when the paper is marks-based, else percentage.
 function scoreLabel(a){
+  if(a.type === 'typing'){
+    const t = a.typing, net = /^ntpc/.test(t.p), mm = Math.floor((t.u||0)/60)+':'+String((t.u||0)%60).padStart(2,'0');
+    return (net ? t.w+' wpm net' : t.e+'% errors · '+t.w+' wpm') + ' · ' + mm + ' min · ' + ({g:net?'Standard met':'Qualified', a:'Most posts', r:net?'Below standard':'Not qualified'}[t.g] || '—');
+  }
   const parts = [];
   if(a.marks !== undefined && a.marks !== null && a.marks !== '') parts.push((parseFloat(a.marks)||0).toFixed(1)+'/200');
   else if(a.percentage !== undefined && a.percentage !== null && a.percentage !== '') parts.push((parseFloat(a.percentage)||0)+'%');
@@ -1163,6 +1191,13 @@ window.loadStats = async () => {
     // Primary number = unique candidates; sub-line = total attempts.
     const todaysAttempts = [];
     attSnap.forEach(d => { const a = {id:d.id, ...d.data()}; if(inDay(_td(a.timestamp))) todaysAttempts.push(a); });
+    // TSSC-TYPING-LOG-V1: today's typing tests, and this month's for the card
+    const typUsersToday = new Set(), typUsersMonth = new Set(); let typAttToday = 0, typAttMonth = 0;
+    mobileSeen.forEach(u => typingAttempts(u).forEach(a => {
+      const at = _td(a.timestamp);
+      if(inMonth(at)){ typAttMonth++; typUsersMonth.add(a.uid); }
+      if(inDay(at)){ typAttToday++; typUsersToday.add(a.uid); todaysAttempts.push(a); }
+    }));
 
     const pyqUsersToday = new Set(), mockUsersToday = new Set(), chapterUsersToday = new Set(), pyqchUsersToday = new Set();
     const paidMockUsers = new Set(), freeMockUsers = new Set();
@@ -1179,6 +1214,7 @@ window.loadStats = async () => {
         else if(p==='free'){ freeMockAttempts++; freeMockUsers.add(a.uid); }
         else untaggedMockAttempts++;
       }
+      else if(t==='typing'){ /* counted above */ }
       else if(t==='chapter'){ chapterUsersToday.add(a.uid); chapterAttemptsToday++; }
       else if(t==='pyqch'){ pyqchUsersToday.add(a.uid); pyqchAttemptsToday++; }
       else { pyqUsersToday.add(a.uid); pyqAttemptsToday++; }
@@ -1188,7 +1224,7 @@ window.loadStats = async () => {
     await resolveUsers(todaysAttempts.map(a => a.uid));
 
     // TSSC-COURSEMOCK-V1 — pass status of today's mock takers (30 docs per request).
-    await loadMockEntitlements(todaysAttempts.filter(a => { const t = attemptType(a); return t === 'mock' || t === 'pyq'; }).map(a => a.uid));   // TSSC-COURSEPYQ-V1: PYQ takers too
+    await loadMockEntitlements(todaysAttempts.filter(a => { const t = attemptType(a); return t === 'mock' || t === 'pyq' || t === 'typing'; }).map(a => a.uid));   // TSSC-COURSEPYQ-V1: PYQ takers too
 
     // ── TSSC-INSTALLSRC-V1: app downloads today / yesterday, by source ──
     // appInstallAt = Google Play's own install time (unchanged by updates), so a
@@ -1255,6 +1291,9 @@ window.loadStats = async () => {
       + ' · ' + freeMockUsers.size + ' free'
       + ' <span style="opacity:0.7;">(' + paidMockAttempts + '/' + freeMockAttempts + ' attempts'
       + (untaggedMockAttempts ? ' · ' + untaggedMockAttempts + ' untagged' : '') + ')</span>';
+    document.getElementById('typingToday').textContent = typUsersToday.size;
+    document.getElementById('typingTodaySub').innerHTML = typAttToday+' attempt'+(typAttToday===1?'':'s')+' · <span class="nu">'+newIn(typUsersToday)+' new</span>'
+      + '<br><span style="color:var(--green);font-weight:600;">'+typUsersMonth.size+' this month</span> <span style="opacity:0.7;">('+typAttMonth+' attempts · signed-in only)</span>';
     document.getElementById('chapterToday').textContent = chapterUsersToday.size;
     document.getElementById('chapterTodaySub').innerHTML = subLine(chapterAttemptsToday, chapterUsersToday);
     document.getElementById('pyqchToday').textContent = pyqchUsersToday.size;
@@ -1340,7 +1379,7 @@ function courseStats(type, courseOf, yearOf){
   const rows = new Map();
   const bump = (r, a) => { r.attempts++; if(a.uid) r.uids.add(a.uid); };
   todayCtx.attempts.forEach(a => {
-    if(attemptType(a) !== type || !viaOk(a, type)) return;   // TSSC-VIA-V1
+    if(!inCard(a, type) || !viaOk(a, type)) return;   // TSSC-VIA-V1
     const c = courseOf(a);
     if(!rows.has(c.key)) rows.set(c.key, { course:c, uids:new Set(), attempts:0, years:new Map() });
     const r = rows.get(c.key);
@@ -1373,7 +1412,7 @@ function paintCourseCard(o){
   if(!body) return;
   const rows = courseStats(o.type, o.courseOf, o.yearOf);
   const allUids = new Set();
-  todayCtx.attempts.forEach(a => { if(attemptType(a) === o.type && viaOk(a, o.type) && a.uid) allUids.add(a.uid); });
+  todayCtx.attempts.forEach(a => { if(inCard(a, o.type) && viaOk(a, o.type) && a.uid) allUids.add(a.uid); });
   const _via = courseVia[o.type];   // TSSC-VIA-V1
   sub.innerHTML = (_via === 'app' ? '📲 App only · ' : _via === 'web' ? '🌐 Website only · ' : '') + rows.length + ' course' + (rows.length===1?'':'s') + ' · ' + allUids.size + ' unique candidate' + (allUids.size===1?'':'s')
     + (entReadFailed ? ' · <span style="color:var(--red);">⚠ pass status not readable — paid shows 0</span>' : '');
@@ -1398,7 +1437,7 @@ function paintCourseCard(o){
 
 function renderCourseCard(){
   paintCourseCard({ type:'mock', courseOf:mockCourse, drill:'course:', bodyId:'courseMockBody', subId:'courseMockSub',
-    empty:'No mock test attempted yet in this report window' });
+    empty:'No mock or typing test attempted yet in this report window' });
   paintCourseCard({ type:'pyq', courseOf:pyqCourse, drill:'pyqcourse:', bodyId:'coursePyqBody', subId:'coursePyqSub',
     yearOf:pyqYear,
     empty:'No PYQ test attempted yet in this report window', paidTip:'Holds the pass of that course (PYQs are free)' });
@@ -1546,7 +1585,7 @@ window.filterTable = () => {
 
 // ── DRILL-DOWN: who is doing what today ─────────────────────────────────────
 const DRILL_TITLES = {
-  active:'Active today', pyq:'PYQ tests today', mock:'Mock tests today',
+  active:'Active today', pyq:'PYQ tests today', mock:'Mock tests today', typing:'Typing tests today',
   chapter:'Chapter tests today', pyqch:'Chapter-wise PYQ tests today', new:'New candidates today', dashboard:'Opened the dashboard today',
   mobile:'Mobile (OTP) logins today', download:'📥 App downloads today', relogin:'🔐 App logins lost today'
 };
@@ -1571,7 +1610,7 @@ function drillAttempts(){
   // TSSC-COURSEMOCK-V1: one course row from the "Mock Tests by Course" card
   if(drillKind.startsWith('course:')){
     const k = drillKind.slice(7);
-    return todayCtx.attempts.filter(a => attemptType(a) === 'mock' && viaOk(a, 'mock') && mockCourse(a).key === k);
+    return todayCtx.attempts.filter(a => inCard(a, 'mock') && viaOk(a, 'mock') && mockCourse(a).key === k);
   }
   // TSSC-COURSEPYQ-V1: one course row from the "PYQ Tests by Course" card
   if(drillKind.startsWith('pyqcourse:')){
@@ -1581,6 +1620,7 @@ function drillAttempts(){
   }
   if(drillKind === 'pyq')     return todayCtx.attempts.filter(a => attemptType(a) === 'pyq');
   if(drillKind === 'mock')    return todayCtx.attempts.filter(a => attemptType(a) === 'mock');
+  if(drillKind === 'typing')  return todayCtx.attempts.filter(a => attemptType(a) === 'typing');
   if(drillKind === 'chapter') return todayCtx.attempts.filter(a => attemptType(a) === 'chapter');
   if(drillKind === 'pyqch')   return todayCtx.attempts.filter(a => attemptType(a) === 'pyqch');
   // Everything today's signups attempted, whichever kind of paper it was.
@@ -1618,7 +1658,7 @@ function attemptTime(a){ return (a.timestamp && a.timestamp.toDate) ? a.timestam
 
 function typeTag(a){
   const t = attemptType(a);
-  const label = t === 'mock' ? 'MOCK' : t === 'chapter' ? 'CHAPTER' : t === 'pyqch' ? 'PYQ · CHAPTER' : 'PYQ';
+  const label = t === 'mock' ? 'MOCK' : t === 'typing' ? 'TYPING' : t === 'chapter' ? 'CHAPTER' : t === 'pyqch' ? 'PYQ · CHAPTER' : 'PYQ';
   const plan = mockPlan(a);
   const planTag = plan ? `<span class="drill-tag ${plan}">${plan.toUpperCase()}</span>` : '';
   return `<span class="drill-tag ${t}">${label}</span>${planTag}`;
@@ -1668,7 +1708,7 @@ window.renderDrill = () => {
   const _py = _pq && drillKind.includes('@') ? decodeURIComponent(drillKind.split('@')[1]) : '';   // TSSC-PYQYEAR-V1
   const _ck = _pq ? pyqCourseByKey(drillKind.slice(10).split('@')[0])
     : drillKind.startsWith('course:') ? (COURSE_BY_KEY[drillKind.slice(7)] || { label:'Other / untagged' }) : null;
-  document.getElementById('drillTitle').textContent = _ck ? _ck.label + (_py ? ' ' + _py : '') + (_pq ? ' — PYQ tests today' : ' — mock tests today') + ({app:' (📲 app)', web:' (🌐 website)'}[courseVia[_pq ? 'pyq' : 'mock']] || '')
+  document.getElementById('drillTitle').textContent = _ck ? _ck.label + (_py ? ' ' + _py : '') + (_pq ? ' — PYQ tests today' : /^typ-/.test(_ck.key || '') ? ' — today' : ' — mock tests today') + ({app:' (📲 app)', web:' (🌐 website)'}[courseVia[_pq ? 'pyq' : 'mock']] || '')
     : (drillKind === 'new' && drillSrc) ? (drillSrc === 'app' ? '📲 New app candidates today' : '🌐 New website candidates today')
     : (drillKind === 'download' && drillSrc) ? (drillSrc === 'website' ? '📥 App downloads today — from trickyssc.com' : '📥 App downloads today — Play Store & others')
     : DRILL_TITLES[drillKind];
