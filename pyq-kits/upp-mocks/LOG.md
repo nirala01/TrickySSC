@@ -29,8 +29,9 @@
 | 25 | T1 | 91/51/8 | 2026-12-23 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
 | 26 | T2 | 80/58/12 | 2026-12-23 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 27 | T3 | 80/58/12 | 2026-12-23 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
+| 28 | T4 | 80/58/12 | 2026-12-23 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 28** – template T4 (Mixed → Hindi → GK → Numerical core), level 80/58/12 (third mock of band B).
+**Next: Mock 29** – template T5 (Hindi → Mixed (part) → GK → Numerical core → Mixed (rest)), level 80/58/12 (fourth mock of band B).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -603,3 +604,13 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - 69 of the 75 maths and reasoning answers re-solved by code, the other 6 (4 option-figure questions, blood relation, statement) by reading, none wrong; current affairs facts checked on the web; checks.py: none failed.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 39 images, 0 errors.
 - Sources and the new index (8,900 mock and chapter questions) are in the private store (`s26.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Mock 28 done (third mock of band B)
+- Template T4, 80/58/12; GK 38, Hindi 37, maths 33, reasoning 42; 21 question images (6 questions: 7, 11, 17, 19, 35, 49), 75 solution images (every maths and reasoning question); answers A38 B37 C38 D37. UP GK 3, cyber 1, science news 1.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 figure-option questions by drawing rule and eye), none wrong; checks.py: none failed.
+- Dedup against 67,810 (bank, Mocks 1–27, Sets 1–26, chapter tests, Group D up to Mock 32 / Set 25, UPSI, Station Master) and the 9,000 Group D PYQs. The first kit check had 4 repeats and 10 to look at; about 45 questions were replaced over several rounds after reading the nearest old questions of all 150. Last check 0 repeats, 6 looked at and kept.
+- Sectional Set 26 and Group D Mock 32 came into the stores while this mock was being made; both were read by eye. Five questions were changed because of the set (one idiom, one fact asked the other way round, one row question, one average, one two-circle count); the kit check marked only 1 of these 5.
+- Lesson: "FREE" from a word search is not proof. Several replacement ideas that looked free were found already used only by the nearest-question list (ear wax, holiday on polling day, two seats won, forced confession, dog between two friends, buses met on the road). Always run the nearest list on the replacements too.
+- Lesson: in partnership also compare capitals that are exactly half or double (9:16 thousand and 18:32 thousand with the same months are the same question).
+- Turned/mirrored objects used now: road roller (mirror), frying pan with an egg (90° clockwise). Matrix: masks with cap, mouth and eyes.
+- Sources and the new index (9,050 mock and chapter questions) are in the private store (`m28.json`, `mocks.jsonl`).
