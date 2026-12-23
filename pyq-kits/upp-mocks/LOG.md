@@ -56,8 +56,10 @@
 | 20 | GK 20, Hindi 70, Numerical 120, Reasoning 170 | 91/51/8 | 2026-12-22 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
 | 21 | GK 21, Hindi 71, Numerical 121, Reasoning 171 | 91/51/8 | 2026-12-23 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 | 22 | GK 22, Hindi 72, Numerical 122, Reasoning 172 | 91/51/8 | 2026-12-22 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
+| 23 | GK 23, Hindi 73, Numerical 123, Reasoning 173 | 91/51/8 | 2026-12-23 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
+| 24 | GK 24, Hindi 74, Numerical 124, Reasoning 174 | 91/51/8 | 2026-12-23 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 23** (`s23`, ids 23 / 73 / 123 / 173), level 91/51/8.
+**Next set: Sectional Set 25** (`s25`, ids 25 / 75 / 125 / 175), level 91/51/8.
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -546,3 +548,14 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: `gen.py` must not leave all figure questions with the same answer letter; it now forces four different letters for the four figure-option questions.
 - All 75 maths and reasoning answers re-solved (72 by code, 3 figure questions by eye); current affairs facts checked by web search; checks.py: none failed.
 - Sources and the new index (8,150 mock and chapter questions) are in the private store (`m25.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Sectional Set 24
+- GK 38, Hindi 37, maths 34, reasoning 41; 21 question figure images (6 questions), 17 solution figures; answers A38 B38 C38 D36.
+- Dedup: the first check had 6 repeats and 17 to look at; about 30 questions were replaced or given new numbers over several rounds. Final check 0 repeats against 75,760 questions, 11 looked at and kept.
+- That count takes in the bank, all UPP mocks (up to Mock 25), sets and chapter tests, the private mock stores of RRB Group D (up to Mock 29 and Sectional Set 25), UP Police SI (up to Mock 2) and RRB Station Master (up to Mock 125, and the live mocks), and the RRB Group D PYQ kits (2022, 2024, 2025). The numbers of each maths and reasoning question were compared directly, and the nearest questions of all 150 were read.
+- Mock 25 and Group D Mock 29 came into the stores while this set was being built; both were read by eye. Four questions were changed because of them (2 GK, 1 lokokti, 1 compound interest); the kit check marked 2 of these 4.
+- Lesson: compound interest for 2 years at 4%, 6% and 8% on round sums is almost used up; 5% still has free sums.
+- Lesson: ABBC blank patterns, "ratio + HCF gives LCM", "five even numbers in a row" and a price on a pressure cooker are used up.
+- All 75 maths and reasoning answers re-solved, by code where the question allows it and otherwise by reading (figure, table, statement, seating and relation questions); current affairs facts (August–October 2026) checked by web search.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 38 images, 0 errors.
+- Sources and the new index (8,300 mock and chapter questions) are in the private store (`s24.json`, `mocks.jsonl`).
