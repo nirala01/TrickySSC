@@ -17,8 +17,9 @@ Numbers only. Never write question text here: this repo is public.
 | 11 | T3 | 104/47/9 | 2026-12-23 | 0 repeats, 16 looked at and kept, added to the index | passed | not yet |
 | 12 | T4 | 104/47/9 | 2026-12-23 | 0 repeats, 20 looked at and kept, added to the index | passed | not yet |
 | 13 | T1 | 104/47/9 | 2026-12-23 | 0 repeats, 24 looked at and kept, added to the index | passed; uploader test NOT run | not yet |
+| 14 | T2 | 104/47/9 | 2026-12-23 | 0 repeats, 25 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 14** – template T2 (14 March 2026 Shift 2, `../upsi/2026/s2`), level 104/47/9 (band 10-17 in BLUEPRINT.md and checks.py).
+**Next: Mock 15** – template T3 (15 March 2026 Shift 1, `../upsi/2026/s3`), level 104/47/9 (band 10-17 in BLUEPRINT.md and checks.py).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -36,6 +37,15 @@ Numbers only. Never write question text here: this repo is public.
 | 10 | 10 / 60 / 110 / 160 | 104/47/9 | 2026-12-23 | 0 repeats, 13 looked at and kept, added to the index | passed | not yet |
 
 **Next sectional set: Set 11 (s11)** – ids 11 / 61 / 111 / 161, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+
+## 2026-12-23 – Mock 14
+- 160 questions, template T2 (same topic at the same place), 104/47/9; hard by section 2/5/0/2; answers 40 each. 22 question images on 10 questions, 22 solution figures, all looked at. `verify.py` solved 78 of 80, the mirror and water image by eye. `checks: none failed`.
+- Uploader test with a stub database: 160 EN + 160 HI, right ids, 44 images, 0 errors.
+- Set 10, Constable Set 36 and Group D Mock 50 came in during the build; all read by eye, 5 questions changed because of them (one Article, one right triangle, one rotation, one number series, one Venn topic). The script marked none of the five.
+- Lesson: the first full nearest list on the finished drafts found more repeats than the search of the ideas: the same city saree under another spelling, the same Current Affairs event in two other stores, a one-word pair turned round, the same letter series written without its symbol, the same letters with other numbers. Search other spellings, and search the letters and the numbers of a mixed series separately.
+- Lesson: test the rule of an odd-number-out question (cube plus the number, and so on) on all old option sets by script; one was used in Station Master. Check too that no wrong option is the only one not divisible by 3, 5 or 7.
+- Lesson: options are shuffled, so a solution must never say "second" or "third" option; name the option by its numbers.
+- Used now: walk orders South-R-R-L-L, North-L-L-L-R, West-L-R-L-R, North-R-L-R-R (no 5-part order is free any more: use 6 walks, or another question form); right triangle 204-253-325; net turn 180 from East (4 turns) and from South (2 turns); codes +3/+5 by halves, vowels -1 and consonants +4, +1 +2 +4 repeated, place +4, 4 times the place, +2 +5 +8 +11 +14; number rules 4n²-3, (n+5)², (a+b)²-c, (a+b)b, cube plus 2.
 
 ## 2026-12-23 – Sectional Set 10
 - 4 x 40 questions; hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 22 solution figures.
