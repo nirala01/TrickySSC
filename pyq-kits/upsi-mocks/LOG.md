@@ -9,8 +9,9 @@ Numbers only. Never write question text here: this repo is public.
 | 3 | T3 | 108/44/8 | 2026-12-23 | 0 repeats, 23 looked at and kept, added to the index | passed | not yet |
 | 4 | T4 | 108/44/8 | 2026-12-23 | 0 repeats, 20 looked at and kept, added to the index | passed | not yet |
 | 5 | T1 | 108/44/8 | 2026-12-23 | 0 repeats, 25 looked at and kept, added to the index | passed | not yet |
+| 6 | T2 | 108/44/8 | 2026-12-23 | 0 repeats, 22 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 6** – template T2 (14 March 2026 Shift 2, `../upsi/2026/s2`), level 108/44/8.
+**Next: Mock 7** – template T3 (15 March 2026 Shift 1, `../upsi/2026/s3`), level 108/44/8.
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -21,6 +22,15 @@ Numbers only. Never write question text here: this repo is public.
 | 3 | 3 / 53 / 103 / 153 | 108/44/8 | 2026-12-23 | 0 repeats, 18 looked at and kept, added to the index | passed | not yet |
 
 **Next sectional set: Set 4 (s04)** – ids 4 / 54 / 104 / 154, level band of Sets 1-8 (Hindi 27/11/2, Law-GK 25/11/4, Numerical 28/12/0, Reasoning 28/10/2).
+
+## 2026-12-23 – Mock 6
+- 160 questions, same topic at the same place as T2 (40 of 40 in every section); hard by section 2 / 5 / 0 / 1; answers A40 B40 C40 D40; 22 question images on 10 questions, 24 solution figures.
+- Dedup against 91,370 questions (own bank, Constable, Group D, Station Master, Group D PYQs): nearest old questions of all 160 read; about 35 written questions replaced or given new numbers; final check 0 repeats, 22 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. 2 current affairs facts and the changed laws checked by web search.
+- Uploader test with a test database: 160 + 160 questions, 46 images, right ids, 0 errors.
+- Group D Mocks 37 and 38, Sectional Set 3 and Constable Mock 32 came in during the build; read by eye, 3 questions replaced because of them.
+- Lesson: search every quoted sentence and every option of the Hindi section in the old questions as plain text. An old correct option can be the new example sentence, and the script does not see it.
+- Lesson: `$` may stand only once in a field, so do not use it as a relation or operation symbol.
 
 ## 2026-12-23 – Sectional Set 3
 - 4 x 40 questions; hard by section 2 / 4 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 25 solution figures.
