@@ -600,6 +600,6 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: compare x, y, sum, product and sum of squares together (the same two hidden numbers come back turned round), and in simple interest compare the scaled sum too (half the money, half the interest, same time).
 - Lesson: the same story with the question the other way round is a repeat (author of a book / relation of the author; from what a thing comes / what makes it). Search the thing, then read the old answer.
 - Lesson: joining two ratios, counting multiples between two hundreds, and "between two places in a row" are nearly used up with small numbers; check the pair of ratios or places first, then write.
-- 71 of the 75 maths and reasoning answers re-solved by code, the 4 option-figure questions by eye, none wrong; current affairs facts checked on the web; checks.py: none failed.
+- 69 of the 75 maths and reasoning answers re-solved by code, the other 6 (4 option-figure questions, blood relation, statement) by reading, none wrong; current affairs facts checked on the web; checks.py: none failed.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 39 images, 0 errors.
 - Sources and the new index (8,900 mock and chapter questions) are in the private store (`s26.json`, `mocks.jsonl`).
