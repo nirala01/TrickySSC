@@ -31,8 +31,9 @@
 | 27 | T3 | 80/58/12 | 2026-12-23 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 28 | T4 | 80/58/12 | 2026-12-23 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
 | 29 | T5 | 80/58/12 | 2026-12-23 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
+| 30 | T6 | 80/58/12 | 2026-12-23 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 30** – template T6 (Hindi → Numerical core → Mixed (part) → GK → Mixed (rest)), level 80/58/12 (fifth mock of band B).
+**Next: Mock 31** – template T1 (Numerical core → GK → Hindi → Mixed), level 80/58/12 (sixth mock of band B).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -650,3 +651,15 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 39 images, 0 errors.
 - Turned/mirrored objects used now: toy fire engine (mirror), hair dryer (90° anticlockwise). Figure series: cups with steam lines, handle and colour.
 - Sources and the new index (9,500 mock and chapter questions) are in the private store (`s28.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Mock 30 done (fifth mock of band B)
+- Template T6, 80/58/12; GK 38, Hindi 37, maths 33, reasoning 42; 22 question images (7 questions: 61, 63, 70, 80, 127, 132, 145), 75 solution images (every maths and reasoning question); answers A38 B37 C38 D37. UP GK 2, cyber 1, science news 1.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 figure-option questions by drawing rule and eye), none wrong; checks.py: none failed.
+- Dedup against 69,030 (bank, Mocks 1–29, Sets 1–28, chapter tests, Group D up to Mock 35 / Set 25, UPSI up to Mock 4, Station Master) and the 9,000 Group D PYQs. The first kit check had 8 repeats and 18 to look at; about 45 written questions were replaced or given new numbers after reading the nearest old questions of all 150. Last check 0 repeats, 11 looked at and kept.
+- Sectional Set 28, Group D Mocks 34 and 35 and UP Police SI Mock 4 came into the stores while this mock was being made; all were read by eye. Five questions were changed because of Set 28 (one award, one handicraft, one sign pattern with the same numbers, one back-to-back direction, one matrix with the same object); the kit check marked none of these 5.
+- Lesson: short direction questions without distances are used up (turns of a searchlight, back to back, face to face, clock on a table, turned map, corner of a square, door, river bank, shadow). Use new distances instead.
+- Lesson: prefixes and suffixes come back with the same word or with the same prefix; list all words used so far before choosing.
+- Lesson: a sign-pattern question is a repeat when the rule is the same, even if the sign and the printed numbers differ. Test the rule on every old pattern question by code.
+- Lesson: code words of food are used up quickly too (roti, idli, dosa, lassi, kulfi, kheer); search each word first.
+- Turned/mirrored objects used now: toy elephant (mirror), anchor with a rope (90° anticlockwise). Matrix: fish with fins and bubbles.
+- Sources and the new index (9,650 mock and chapter questions) are in the private store (`m30.json`, `mocks.jsonl`).
