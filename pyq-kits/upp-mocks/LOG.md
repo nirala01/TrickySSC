@@ -39,8 +39,9 @@
 | 35 | T5 | 80/58/12 | 2026-12-23 | 0 repeats, 5 looked at and kept, added to the index | passed | not yet |
 | 36 | T6 | 70/64/16 | 2026-12-23 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 | 37 | T1 | 70/64/16 | 2026-12-23 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
+| 38 | T2 | 70/64/16 | 2026-12-23 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 38** – template T2 (Mixed (part) → Hindi → GK → Numerical core → Mixed (rest)), level 70/64/16 (third mock of band C).
+**Next: Mock 39** – template T3 (GK → Mixed → Hindi → Numerical core), level 70/64/16 (fourth mock of band C).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -858,3 +859,15 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Turned/mirrored objects used now: tortoise (water), painter's roller brush (90° clockwise). Figure series: radios with buttons, speaker colour and aerial side. Turn question: North-West, 90° anticlockwise, 225° clockwise (net 135° clockwise). Right triangles: longest sides 222, 272, 337, 338.
 - Letter codes used now: +3/+1 by turns; first and third letters change places. Number code: place of the second letter × number of letters. Series rules: differences of one less than a square; next = last + 3 × the one before it. Letter series: +2/−3/+3; +5/−4; letter +2 with number +13. Seating: six players in one line, facing North and South by turns.
 - Sources and the new index (11,750 mock and chapter questions) are in the private store (`s35.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Mock 38 done (third mock of band C)
+
+- T2, 150 questions: GK 38, Hindi 37, maths 33, reasoning 42; level 70/64/16; answers A37 B38 C37 D38; UP GK 3; 22 question figures, 75 solution figures (one for every maths and reasoning question). All 75 answers re-solved by code.
+- Dedup against 64,180 kit records and about 82,000 unique records in the wider index. First draft: 5 repeats and 18 to look at; the nearest-question list showed about 40 more old facts, sentences and number sets that the kit check had passed. Final: 0 repeats, 7 kept with a written reason.
+- Stores moved three times while the mock was being made: Group D 47 and 48, UPSI Set 8, UPP Set 35. Reading them by eye gave 8 more replacements (two history/biology facts, two Hindi questions, four number or puzzle set-ups). The kit check found only one of these. Lesson: after every store change read all new questions by eye, not only the check result, and compare percentages, distance triples and puzzle objects.
+- Lesson: "0 hits" for an idea is not enough for polity. Winning from two seats, voters in the queue at closing time, free speech in the House and one Governor for two states had all been used in other words. Test the finished question with the nearest list.
+- Turned / mirrored objects now used: toy rhinoceros on wheels (mirror on the right), paintbrush with a drop (90° anticlockwise); matrix: lanterns (glass colour, top, beads).
+- Direction set-ups: N-L-R-L 165 m NW; E-R 180 m; S-L-R-R-L 245 m SE; two persons E-L and W-L 225 m; W-R-R 29 m N; turns from NE: −180, +90, +135 → E.
+- Code and sign rules used: letters −1, +5 by turns; letters +1, +4, −3 repeated; number = sum of the last two letters; sign 3a − 2b. Series steps: letter pairs +5, −1; letter groups −3, +4, +5; letter-number-letter +4 and +3 with number gaps 7, 9, 11, 13.
+- Still free (test again before use): letter shifts by turns +2/+5, −1/+4, +3/+5, +5/+1; repeated +3/+2/+1; number codes last × last-but-one, first + third, max + number of letters; signs 5a − 2b, 5a − 3b, 4a − 3b, ab − b, (a + 2)(b + 1). Longest sides free: 190, 204, 208, 210, 220, 226, 234, 246, 259, 270, 273, 285, 290.
+- Not used in real papers as code words so far: TROMBONE, HARNESS, RECIPE, PULLEY, TONGS, SAWMILL, SEHRA, GAJRA, SAFA, BANDHANI.
