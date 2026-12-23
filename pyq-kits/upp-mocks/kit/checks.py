@@ -122,6 +122,7 @@ for a, b, s, t in zip(qe, qh, se, sh):
     if not dev.search(b['text']): bad(n, 'question has no Hindi')
     if sub != 'H' and dev.search(a['text'] + ''.join(a['option_' + L] for L in 'ABCD')): bad(n, 'Hindi inside the English question')
     if sub == 'H' and a['text'] != b['text']: bad(n, 'General Hindi must be the same on both papers')
+    if a['chapterId'] == 'hindi.gadyansh' and len(a['text'].split('||')[0]) < 250: bad(n, 'the passage itself is missing in a gadyansh question')
     if sub == 'G':      # a worded option must be translated
         for L in 'ABCD':
             if re.search(r'[A-Za-z]{4,}', b['option_' + L]) and not dev.search(b['option_' + L]): bad(n, 'option', L, 'has no Hindi')

@@ -35,8 +35,9 @@
 | 31 | T1 | 80/58/12 | 2026-12-23 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 | 32 | T2 | 80/58/12 | 2026-12-23 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 | 33 | T3 | 80/58/12 | 2026-12-23 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
+| 34 | T4 | 80/58/12 | 2026-12-23 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 34** – template T4 (Mixed → Hindi → GK → Numerical core), level 80/58/12 (ninth mock of band B).
+**Next: Mock 35** – template T5 (Hindi → Mixed (part) → GK → Numerical core → Mixed (rest)), level 80/58/12 (tenth and last mock of band B).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -750,3 +751,16 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Turned/mirrored objects used now: toy rabbit (mirror), old telephone receiver with its wire (90° clockwise). Figure series: hot-air balloons with stripes, basket colour and a flag.
 - The set table above had no rows for Sets 28–30; they were added from their own sections.
 - Sources and the new index (10,550 mock and chapter questions) are in the private store (`s31.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Mock 34 done (ninth mock of band B)
+- Template T4 (Q1–56 mixed, 57–93 Hindi, 94–131 GK, 132–150 numerical core), 80/58/12; GK 38, Hindi 37, maths 33, reasoning 42; 21 question images (6 questions: 7, 11, 17, 19, 35, 50), 75 solution images (every maths and reasoning question); answers A37 B38 C37 D38. UP GK 2, cyber 1, science news 1.
+- All 75 maths and reasoning answers re-solved (69 by code, 6 by drawing rule or reading), none wrong; checks.py: none failed.
+- Dedup against 93,520 records (bank, Mocks 1–33, Sets 1–31, chapter tests, Group D up to Mock 41 / Set 25, UP Police SI up to Mock 7 / Set 4, Station Master, Group D PYQs 2022, 2024, 2025). The kit check on the first draft, before any figure, had 4 marked as repeats and 9 to look at; with the nearest-question list more than 45 written questions were replaced or given new numbers. Last check 0 repeats, 10 looked at and kept.
+- Sectional Set 31, Group D Mock 41, UP Police SI Mock 7 and Set 4 came into the stores while this mock was being made; all were read by eye. Twelve questions were changed because of them (2 GK, 2 Hindi, 4 maths, 4 reasoning); the kit check marked only 2 of the 12.
+- Lesson: read the store versions once more BEFORE drawing the solution figures, not only before saving; the twelve late changes cost nine figures.
+- Lesson: the rule "sum of the letter places + number of letters" is used in more than 15 old number codes, and "a × b + a − b" in 3 sign questions; test a rule on all old questions before choosing the words.
+- Lesson: a number series must have a rule without a gap (−1, 0, +1, +2, +3); write the solution of a series before fixing it.
+- Lesson: in a gadyansh the passage stands before the single "||"; checks.py now fails when the passage is missing in one of the three questions.
+- Turned/mirrored objects used now: toy snail (mirror on its right), trumpet with a small flag (90° anticlockwise). Matrix: drums with colour, marks and small bells.
+- Direction turn used now: South-East, 315° clockwise, 135° anticlockwise (net half turn). Number code: highest letter place − lowest letter place.
+- Sources and the new index (10,700 mock and chapter questions) are in the private store (`m34.json`, `mocks.jsonl`).
