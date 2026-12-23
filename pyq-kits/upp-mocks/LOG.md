@@ -30,8 +30,9 @@
 | 26 | T2 | 80/58/12 | 2026-12-23 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 27 | T3 | 80/58/12 | 2026-12-23 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 28 | T4 | 80/58/12 | 2026-12-23 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
+| 29 | T5 | 80/58/12 | 2026-12-23 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 29** – template T5 (Hindi → Mixed (part) → GK → Numerical core → Mixed (rest)), level 80/58/12 (fourth mock of band B).
+**Next: Mock 30** – template T6 (Hindi → Numerical core → Mixed (part) → GK → Mixed (rest)), level 80/58/12 (fifth mock of band B).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -65,7 +66,7 @@
 | 26 | GK 26, Hindi 76, Numerical 126, Reasoning 176 | 80/58/12 | 2026-12-23 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 | 27 | GK 27, Hindi 77, Numerical 127, Reasoning 177 | 80/58/12 | 2026-12-23 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 27** (`s27`, ids 27 / 77 / 127 / 177), level 80/58/12.
+**Next set: Sectional Set 28** (`s28`, ids 28 / 78 / 128 / 178), level 80/58/12.
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -626,3 +627,14 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - 71 of the 75 maths and reasoning answers re-solved by code (blood relation and statement by reading), the 4 option-figure questions by looking at the figures, none wrong; current affairs facts checked on the web; checks.py: none failed.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 38 images, 0 errors.
 - Sources and the new index (9,200 mock and chapter questions) are in the private store (`s27.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Mock 29 done (fourth mock of band B)
+- Template T5, 80/58/12; GK 38, Hindi 37, maths 33, reasoning 42; 22 question images (7 questions: 44, 48, 53, 62, 128, 138, 146), 75 solution images (every maths and reasoning question); answers A38 B37 C38 D37. UP GK 2, cyber 1, science news 1.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 figure-option questions by drawing rule and eye), none wrong; checks.py: none failed.
+- Dedup against 68,210 (bank, Mocks 1–28, Sets 1–27, chapter tests, Group D up to Mock 33 / Set 25, UPSI, Station Master) and the 9,000 Group D PYQs. About 30 written questions were replaced or given new numbers after reading the nearest old questions of all 150. Last check 0 repeats, 8 looked at and kept.
+- Sectional Set 27 and Group D Mock 33 came into the stores while this mock was being made; both were read by eye. Four questions were changed because of the set (one medieval fact, one partnership, one LCM, one largest fraction); the kit check marked only 1 of these 4.
+- Lesson: cyber-safety ideas are nearly used up (clone account, hospital message, public charging point, video-like job, APK card, SIM swap, screen sharing, voice copy, free Wi-Fi are all used). List every cyber question of all stores first, then choose.
+- Lesson: Guinness records of August–November 2026 come back in many sets; search the number of people and the city, not only the name of the group.
+- Lesson: for a sign-change question compare the expression after the change too, not only the one that is printed.
+- Turned/mirrored objects used now: police jeep (water), toy aeroplane (90° clockwise). Matrix: huts with roof, door and window.
+- Sources and the new index (9,350 mock and chapter questions) are in the private store (`m29.json`, `mocks.jsonl`).
