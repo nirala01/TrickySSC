@@ -723,6 +723,13 @@ function validatePaper(p) {
   if (!m.year)   errs.push('year is not set');
   if (!m.shift)  warns.push('no shift — papers with the same exam+year could merge into one card');
   if (!m.heldOn) warns.push('no held-on date — strongly recommended, it separates same-shift papers');
+  /* TSSC-NTPC-CBT2PYQ-V1 */
+  if (/^rrb-ntpc/.test(m.exam)) {
+    const nQ = (p.rows.qEn || []).length;
+    if (m.tier === 'tier2') errs.push('an RRB NTPC second-stage paper must be cbt2, not tier2 — choose cbt2 in the tier box');
+    if (m.tier === 'tier1' && nQ === 120) errs.push('this file has 120 questions, so it is a CBT-2 paper — choose cbt2 in the tier box');
+    if (m.tier === 'cbt2' && nQ && nQ !== 120) errs.push(`a CBT-2 paper has 120 questions, this file has ${nQ}`);
+  } else if (m.tier === 'cbt2') errs.push('cbt2 is only for RRB NTPC papers — choose tier1 or tier2');
   /* TSSC-T2OLD-V1 */
   if (m.exam === 'ssc-cgl' && m.tier === 'tier2') {
     const nQ = (p.rows.qEn || []).length, want = { Quant: 100, English: 200 }[m.shift];

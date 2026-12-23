@@ -49,7 +49,7 @@ List<PyqPaper> _parse(String html) {
     if (en.isEmpty && hi.isEmpty) continue;
     final key = en.isNotEmpty ? en : hi;
     if (!seen.add(key)) continue;
-    out.add(PyqPaper(en, hi, title, (url.contains('tier2') || key.contains('_tier2_')) ? 2 : 1));
+    out.add(PyqPaper(en, hi, title, (url.contains('tier2') || RegExp(r'_(tier|cbt)2_').hasMatch(key)) ? 2 : 1));
   }
   return out;
 }
@@ -80,7 +80,7 @@ Future<List<PyqPaper>> _loadFirestore(String examId, String label) async {
     if (pid.isEmpty) continue;
     final hi = RegExp(r'^(hi|hindi)$', caseSensitive: false).hasMatch(str(r['language'])) || pid.endsWith('_hi');
     final key = [str(r['year']), str(r['shift']), str(r['heldOn']), str(r['tier'])].join('|');
-    final m = map.putIfAbsent(key, () => {'year': str(r['year']), 'shift': str(r['shift']), 'heldOn': str(r['heldOn']), 'en': '', 'hi': ''});
+    final m = map.putIfAbsent(key, () => {'year': str(r['year']), 'shift': str(r['shift']), 'heldOn': str(r['heldOn']), 'tier': str(r['tier']), 'en': '', 'hi': ''});
     if (hi) {
       m['hi'] = m['hi']!.isEmpty ? pid : m['hi']!;
     } else {
@@ -103,7 +103,7 @@ Future<List<PyqPaper>> _loadFirestore(String examId, String label) async {
     });
   return [
     for (final m in list)
-      PyqPaper(m['en']!, m['hi']!, '$label ${m['year']} · ${m['shift']!.isEmpty ? 'Full Paper' : m['shift']} · ${date(m['heldOn']!)}', 1),
+      PyqPaper(m['en']!, m['hi']!, '$label ${m['tier'] == 'cbt2' ? 'CBT-2 ' : ''}${m['year']} · ${m['shift']!.isEmpty ? 'Full Paper' : m['shift']} · ${date(m['heldOn']!)}', m['tier'] == 'cbt2' ? 2 : 1),
   ];
 }
 
@@ -366,7 +366,7 @@ class _PyqTabState extends State<PyqTab> {
         // TSSC-LISTUI-V2
         if (hasT2) ...[
           SoftTabs(
-            items: [('Tier 1 (${all.where((p) => p.tier == 1).length})', Icons.emoji_events_outlined), ('Tier 2 (${all.where((p) => p.tier == 2).length})', Icons.layers_outlined)],
+            items: [('${exam.tier1Name} (${all.where((p) => p.tier == 1).length})', Icons.emoji_events_outlined), ('${exam.tier1Name == 'CBT 1' ? 'CBT 2' : 'Tier 2'} (${all.where((p) => p.tier == 2).length})', Icons.layers_outlined)],
             index: _tier == 2 ? 1 : 0,
             accent: exam.c1,
             onTap: (i) => setState(() => _tier = i + 1),
@@ -419,14 +419,17 @@ class _PyqTabState extends State<PyqTab> {
     final sub = shortMonths(parts.length > 1 ? parts.sublist(1).reversed.join(' · ') : p.shift);
     final a = _sub ? _subLast['${p.base}__$_subject'] : widget.last[p.base];
     final state = paused ? RowState.progress : (done ? RowState.done : RowState.todo);
-    final em = exam.meta.split(' · ');
+    // TSSC-NTPC-CBT2PYQ-V1: an RRB NTPC CBT-2 paper takes its questions and minutes from the catalog paper
+    final own = exam.paperOfId('${p.base}_');
+    final em = (own != null && own.meta.isNotEmpty ? own.meta : exam.meta).split(' · ');
+    final plain = p.tier == 1 || own != null;
     return TestRow(
       tags: const [SoftTag('ORIGINAL PYQ', Color(0xFF1D4ED8), Color(0xFFDBEAFE)), SoftTag.free()],
       title: _sub ? '$title · $_subLabel' : title,
       sub: '$sub${langs.isNotEmpty ? ' · $langs' : ''}',
       meta: [
-        if (state == RowState.done && a != null) (Icons.calendar_today_outlined, attDate(attemptMs(a))) else (Icons.help_outline_rounded, _sub ? 'Sectional' : (p.tier == 1 ? em.first : (oldT2Of(p.base).isEmpty ? 'Tier 2' : (oldT2Of(p.base) == 'english' ? '200 Qs' : '100 Qs')))),
-        (Icons.schedule_rounded, _sub ? '${subjectMockMinutes('${exam.id}_', _subject)} min' : (p.tier == 1 && em.length > 1 ? em[1] : (oldT2Of(p.base).isEmpty ? '135 min' : '120 min'))),
+        if (state == RowState.done && a != null) (Icons.calendar_today_outlined, attDate(attemptMs(a))) else (Icons.help_outline_rounded, _sub ? 'Sectional' : (plain ? em.first : (oldT2Of(p.base).isEmpty ? 'Tier 2' : (oldT2Of(p.base) == 'english' ? '200 Qs' : '100 Qs')))),
+        (Icons.schedule_rounded, _sub ? '${subjectMockMinutes('${exam.id}_', _subject)} min' : (plain && em.length > 1 ? em[1] : (oldT2Of(p.base).isEmpty ? '135 min' : '120 min'))),
       ],
       state: state,
       score: state == RowState.done && a != null ? '${n1(marksOf(a))} / ${n1(maxOf(a))}' : null,

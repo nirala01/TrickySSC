@@ -813,6 +813,9 @@ def build(src_name, tab):
         # Tier II timing and marking. They read data-pid-en / data-pid-hi only, so these papers carry data-opid-*
         # here: old versions do not list them, the versions that know the old pattern read both.
         doc = re.sub(r'\bdata-pid-(en|hi)="(ssc-cgl_\d{4}_tier2_(?:quant|english)_)', r'data-opid-\1="\2', doc)
+        # TSSC-NTPC-CBT2PYQ-V1: an NTPC CBT-2 paper uploaded under the old tier2 id would open in the app with the SSC
+        # Tier II marking and timing, so the app copy does not list it (its id must be cbt2: batch-uploader.html)
+        doc = re.sub(r'\bdata-pid-(en|hi)="(rrb-ntpc(?:-ug)?_\d{4}_tier2_)', r'data-xpid-\1="\2', doc)
     if tab == 'chapters':
         doc = trim_chapters(doc, js, log)
 

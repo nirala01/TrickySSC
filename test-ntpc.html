@@ -3071,7 +3071,7 @@ window.submitTest=async()=>{
   const attemptId=`${currentUser.uid}_${exam||'exam'}_${year||'na'}_${Date.now()}`;
   // Build a readable exam name for dashboard display
   const _examNames={'ssc-cgl':'SSC CGL','ssc-chsl':'SSC CHSL','ssc-mts':'SSC MTS','ssc-cpo':'SSC CPO','ssc-gd':'SSC GD','rrb-ntpc':'RRB NTPC','rrb-ntpc-ug':'RRB NTPC UG','ssc-jht':'SSC JHT','ssc-je':'SSC JE'};
-  const _examLabel = mockMeta?.title || ((_examNames[exam]||(exam||'').toUpperCase().replace(/-/g,' '))+(year?' '+year:''));
+  const _examLabel = mockMeta?.title || ((_examNames[exam]||(exam||'').toUpperCase().replace(/-/g,' '))+(/_(?:tier|cbt)2_/i.test(new URLSearchParams(window.location.search).get('paperId')||'')?' CBT-2':'')+(year?' '+year:''));   /* TSSC-NTPC-CBT2PYQ-V1 */
   const _pid=new URLSearchParams(window.location.search).get('paperId')||'';
   const _mid=new URLSearchParams(window.location.search).get('mockId')||'';
   const payload={uid:currentUser.uid,exam,year:year||'',examName:_examLabel,paperId:_pid,mockId:_mid,total:questions.length,correct,wrong,skip,marks:parseFloat(marks),percentage:pct,subjectStats,subjectMarks:_subjMarks,answers:_ansLog,timeUsed:_timeUsed,analyticsV:1,partD:(window.__tsscPartD||''),timestamp:serverTimestamp(),clientSubmittedAt:new Date().toISOString()};

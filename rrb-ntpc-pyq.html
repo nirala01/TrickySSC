@@ -372,6 +372,11 @@ var o=u&&u.uid?JSON.parse(sessionStorage.getItem('tssc_ent_v2_'+u.uid)||'null'):
 if(o&&o.m&&o.m['rrb-ntpc-mocks'])e.style.display='none';}catch(x){}})();
 </script>
 <!-- TSSC:PYQ-PREMIUM-CTA:END -->
+    <!-- TSSC-NTPC-CBT2PYQ-V1: shown by build_ntpc_pyq_page.py once a CBT-2 paper is uploaded -->
+    <div id="tierTabs" style="display:none;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1.5rem;">
+      <button id="t1-btn" onclick="switchTier('t1')" style="padding:0.9rem 1rem;border-radius:13px;border:2px solid #FF6B00;background:linear-gradient(135deg,#FF6B00,#FF8C38);color:white;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 4px 16px rgba(255,107,0,0.28);display:flex;align-items:center;justify-content:center;gap:0.45rem;">🎯 CBT-1</button>
+      <button id="t2-btn" onclick="switchTier('t2')" style="padding:0.9rem 1rem;border-radius:13px;border:2px solid #E2E8F0;background:#fff;color:#64748B;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.04);display:flex;align-items:center;justify-content:center;gap:0.45rem;">📊 CBT-2</button>
+    </div>
     <div id="pane-t1" style="display:block;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;padding:0 0.1rem;">
         <h2 style="font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:800;color:#1E293B;margin:0;display:flex;align-items:center;gap:0.5rem;"><span style="display:inline-block;width:3px;height:16px;background:linear-gradient(180deg,#FF6B00,#FF8C38);border-radius:2px;flex-shrink:0;"></span>RRB NTPC CBT-1 &mdash; Previous Year Papers</h2>
@@ -439,6 +444,13 @@ if(o&&o.m&&o.m['rrb-ntpc-mocks'])e.style.display='none';}catch(x){}})();
   </div>
 </details>
 <!-- LIST:T1:END --></div>
+    </div>
+    <div id="pane-t2" style="display:none;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;padding:0 0.1rem;">
+        <h2 style="font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:800;color:#1E293B;margin:0;display:flex;align-items:center;gap:0.5rem;"><span style="display:inline-block;width:3px;height:16px;background:linear-gradient(180deg,#6366F1,#8B5CF6);border-radius:2px;flex-shrink:0;"></span>RRB NTPC CBT-2 &mdash; Previous Year Papers</h2>
+        <span id="t2-count" style="font-size:0.75rem;color:#94A3B8;font-weight:600;background:#F1F5F9;padding:0.2rem 0.6rem;border-radius:20px;">0 Papers</span>
+      </div>
+      <div id="t2-list"><!-- LIST:T2:START --><!-- LIST:T2:END --></div>
     </div>
     <div style="margin-top:2.5rem;">
       <h2 style="font-family:'Rajdhani',sans-serif;font-weight:800;font-size:1.25rem;color:#1A202C;margin:0 0 0.8rem;display:flex;align-items:center;gap:0.5rem;"><span style="display:inline-block;width:3px;height:18px;background:linear-gradient(180deg,#FF6B00,#FF8C38);border-radius:2px;"></span>Practice Real RRB NTPC Question Papers, Free</h2>
@@ -550,6 +562,23 @@ if(o&&o.m&&o.m['rrb-ntpc-mocks'])e.style.display='none';}catch(x){}})();
 <!-- Signature of the paper set baked into this page by build_ntpc_pyq_page.py.
      The live script compares it against the `papers` cards and only redraws on a mismatch. -->
 <script>window.__PYQ_SIG = '1j0aiim-40';/*SIG*/</script>
+<script>
+  function switchTier(t) {
+    var p1=document.getElementById('pane-t1'), p2=document.getElementById('pane-t2');
+    var b1=document.getElementById('t1-btn'), b2=document.getElementById('t2-btn');
+    var on='padding:0.9rem 1rem;border-radius:13px;border:2px solid #FF6B00;background:linear-gradient(135deg,#FF6B00,#FF8C38);color:white;font-family:Rajdhani,sans-serif;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 4px 16px rgba(255,107,0,0.28);display:flex;align-items:center;justify-content:center;gap:0.45rem;';
+    var off='padding:0.9rem 1rem;border-radius:13px;border:2px solid #E2E8F0;background:#fff;color:#64748B;font-family:Rajdhani,sans-serif;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.04);display:flex;align-items:center;justify-content:center;gap:0.45rem;';
+    if(t==='t1'){ p1.style.display='block'; p2.style.display='none'; b1.style.cssText=on; b2.style.cssText=off; }
+    else { p2.style.display='block'; p1.style.display='none'; b2.style.cssText=on; b1.style.cssText=off; }
+  }
+  /* rrb-ntpc-pyq.html#cbt-2 opens the CBT-2 list, once it has papers */
+  (function(){
+    function wantT2(){ return /^#(cbt-?2|tier-?2|t2)$/i.test(location.hash) || /[?&]tier=(tier|cbt-?)?2\b/i.test(location.search); }
+    function go(){ var g=document.getElementById('tierTabs'); if(!wantT2()||!g||g.style.display==='none') return; switchTier('t2'); var b=document.getElementById('t2-btn'); if(b && b.scrollIntoView) b.scrollIntoView({block:'center'}); }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', go); else go();
+    window.addEventListener('hashchange', go);
+  })();
+</script>
 
 <!-- Language chooser overlay -->
 <div id="langChooser" onclick="if(event.target===this)closeLangChooser()">
@@ -671,21 +700,21 @@ async function fetchCards(){
 function buildPapers(cards){
   const map={};
   cards.forEach(c=>{
-    if((c.tier||'').toLowerCase().includes('2')) return;           /* CBT-1 only */
-    const key=[c.year,c.shift,c.heldOn].join('|');
-    let p=map[key]; if(!p) p=map[key]={ year:c.year, tier:'t1', tierRaw:c.tier||'tier1', shift:c.shift, heldOn:c.heldOn, en:0, hi:0, pidEn:'', pidHi:'' };
+    const st=(c.tier||'').toLowerCase().includes('2')?'t2':'t1';   /* TSSC-NTPC-CBT2PYQ-V1 */
+    const key=[st,c.year,c.shift,c.heldOn].join('|');
+    let p=map[key]; if(!p) p=map[key]={ year:c.year, tier:st, tierRaw:c.tier||'tier1', shift:c.shift, heldOn:c.heldOn, en:0, hi:0, pidEn:'', pidHi:'' };
     if(normLang(c.language)==='hi'){ p.hi=Math.max(p.hi,c.questionCount||1); if(!p.pidHi) p.pidHi=c.paperId; }
     else { p.en=Math.max(p.en,c.questionCount||1); if(!p.pidEn) p.pidEn=c.paperId; }
   });
   return Object.values(map).filter(p=>p.en||p.hi);
 }
-function paperId(p,lang){ const s=lang==='hi'?p.pidHi:p.pidEn; if(s) return s; return [EXAM,p.year,'tier1',String(p.shift||'').toLowerCase().replace(/\s+/g,'-'),p.heldOn,lang].filter(Boolean).join('_'); }
-function testUrl(p,lang){ const q=new URLSearchParams({exam:EXAM,year:p.year||'',tier:'tier1',shift:p.shift||'',heldOn:p.heldOn||'',lang,paperId:paperId(p,lang)}); return ENGINE+'?'+q.toString(); }
+function paperId(p,lang){ const s=lang==='hi'?p.pidHi:p.pidEn; if(s) return s; return [EXAM,p.year,p.tier==='t2'?'cbt2':'tier1',String(p.shift||'').toLowerCase().replace(/\s+/g,'-'),p.heldOn,lang].filter(Boolean).join('_'); }
+function testUrl(p,lang){ const q=new URLSearchParams({exam:EXAM,year:p.year||'',tier:p.tier==='t2'?'tier2':'tier1',shift:p.shift||'',heldOn:p.heldOn||'',lang,paperId:paperId(p,lang)}); return ENGINE+'?'+q.toString(); }
 function rowHtml(p){
   const qCount=Math.max(p.en,p.hi), marks=qCount*PER_Q, date=fmtDate(p.heldOn), shift=p.shift||'Full Paper';
   const sNum=String(p.shift||'').match(/Shift[- ]?(\d+)/i);
-  const pick=[EXAM,'t1',p.year,(p.shift||'full'),(p.heldOn||'')].join('-').replace(/\s+/g,'-');
-  const title=`${EXAM_NAME} CBT-1 ${p.year} · ${shift}${date?' · '+date:''}`, label=`${EXAM_NAME} CBT-1 ${p.year} ${shift}${date?' ('+date+')':''}`;
+  const stage=p.tier==='t2'?'CBT-2':'CBT-1', pick=[EXAM,p.tier,p.year,(p.shift||'full'),(p.heldOn||'')].join('-').replace(/\s+/g,'-');
+  const title=`${EXAM_NAME} ${stage} ${p.year} · ${shift}${date?' · '+date:''}`, label=`${EXAM_NAME} ${stage} ${p.year} ${shift}${date?' ('+date+')':''}`;
   const enUrl=p.en?testUrl(p,'en'):'', hiUrl=p.hi?testUrl(p,'hi'):'';
   const attrs=['class="pyq-attempt-btn"',`href="${esc(enUrl||hiUrl)}"`,`data-pick="${esc(pick)}"`,
     enUrl?`data-en="${esc(enUrl)}" data-pid-en="${esc(paperId(p,'en'))}"`:'', hiUrl?`data-hi="${esc(hiUrl)}" data-pid-hi="${esc(paperId(p,'hi'))}"`:'',
@@ -696,7 +725,14 @@ function rowHtml(p){
     +`<div class="pyq-actions"><a ${attrs}>▶ Attempt Test</a>${langLinks}</div></div>`;
 }
 function renderAll(papers){
-  const list=document.getElementById('t1-list'), count=document.getElementById('t1-count');
+  const t2=papers.filter(p=>p.tier==='t2');
+  renderTier(papers.filter(p=>p.tier!=='t2'),'t1','CBT-1');
+  if(t2.length){ renderTier(t2,'t2','CBT-2'); const g=document.getElementById('tierTabs'); if(g) g.style.display='grid'; }
+  const hc=document.getElementById('heroCount'); if(hc) hc.textContent=papers.length+' Paper'+(papers.length!==1?'s':'');
+  document.dispatchEvent(new CustomEvent('pyq:rendered'));
+}
+function renderTier(papers,t,stage){
+  const list=document.getElementById(t+'-list'), count=document.getElementById(t+'-count');
   if(!list) return;
   if(!papers.length){ if(count) count.textContent='0 Papers'; return; }
   const grouped={}; papers.forEach(p=>{ (grouped[p.year||'Other']=grouped[p.year||'Other']||[]).push(p); });
@@ -705,14 +741,12 @@ function renderAll(papers){
   years.forEach((year,yi)=>{
     const accent=YEAR_COLORS[yi%YEAR_COLORS.length];
     const rows=grouped[year].sort((a,b)=>String(b.heldOn||'').localeCompare(String(a.heldOn||''))||String(a.shift||'').localeCompare(String(b.shift||''),undefined,{numeric:true}));
-    html+=`<details class="yr-acc"${yi===0?' open':''}><summary class="yr-head"><span class="yr-badge" style="background:${accent};">${esc(year)}</span><span class="yr-title">${EXAM_NAME} CBT-1 ${esc(year)}</span><span class="yr-count">${rows.length} test${rows.length!==1?'s':''}</span><span class="yr-chev" aria-hidden="true">▾</span></summary><div class="yr-body" style="border-left:3px solid ${accent};">`;
+    html+=`<details class="yr-acc"${yi===0?' open':''}><summary class="yr-head"><span class="yr-badge" style="background:${accent};">${esc(year)}</span><span class="yr-title">${EXAM_NAME} ${stage} ${esc(year)}</span><span class="yr-count">${rows.length} test${rows.length!==1?'s':''}</span><span class="yr-chev" aria-hidden="true">▾</span></summary><div class="yr-body" style="border-left:3px solid ${accent};">`;
     rows.forEach(p=>{ html+=rowHtml(p); });
     html+=`</div></details>`;
   });
   list.innerHTML=html;
   if(count) count.textContent=papers.length+' Paper'+(papers.length!==1?'s':'');
-  const hc=document.getElementById('heroCount'); if(hc) hc.textContent=papers.length+' Paper'+(papers.length!==1?'s':'');
-  document.dispatchEvent(new CustomEvent('pyq:rendered'));
 }
 (async function loadPYQs(){
   const prerendered = !!document.querySelector('#t1-list [data-pick]');
