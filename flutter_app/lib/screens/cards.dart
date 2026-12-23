@@ -22,6 +22,7 @@ import '../ui/nav.dart';
 import '../ui/soft.dart';
 import '../ui/soft_list.dart';
 import 'dash/logic.dart';
+import 'dash/ui.dart' show cutNote;
 
 const _site = 'https://trickyssc.com/';
 
@@ -227,6 +228,7 @@ class _CardScreenState extends State<CardScreen> {
         ],
         state: state,
         score: state == RowState.done && a != null ? '${n1(marksOf(a))} / ${n1(maxOf(a))}' : null,
+        note: state == RowState.done && a != null ? cutNote(a) : null,
         accent: exam.c1,
         onTap: () => widget.onStart(m),
         onAction: state == RowState.done ? () => widget.onRetake(m) : null,

@@ -16,6 +16,7 @@ import '../test/test_screen.dart';
 import '../ui/nav.dart';
 import '../ui/soft.dart';
 import '../ui/soft_list.dart';
+import 'dash/logic.dart' show chapterLine;
 
 const _pyqBase = 'https://trickyssc.com/pyq-chapters/';
 const _topBase = 'https://trickyssc.com/top-questions/';
@@ -402,6 +403,7 @@ class _TestsScreenState extends State<_TestsScreen> {
                           meta: '${s.$2.length} Qs · ${first == last ? first : '$first → $last'}',
                           action: _paused.containsKey(_key(s.$1)) ? 'Resume' : (isDone ? 'Re-attempt' : 'Start'),
                           resume: _paused.containsKey(_key(s.$1)),
+                          done: isDone ? chapterLine(_key(s.$1)) : '',
                           accent: exam.c1,
                           onTap: () => _open(s.$1, s.$2),
                         );

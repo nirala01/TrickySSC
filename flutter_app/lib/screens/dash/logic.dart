@@ -205,6 +205,33 @@ const cutoffs = <String, Cutoff>{
   'ssc-gd|tier1': Cutoff('SSC GD 2026 CBE (male, overall)', 160, {'GEN': 146.18, 'OBC': 145.56, 'EWS': 144.21, 'SC': 140.95, 'ST': 135.03}),
 };
 
+/// TSSC-ATTLINE-V1: "Cut-off 136.83 · GEN · SSC CGL 2025" for an attempted full paper that has an official cut-off
+/// (website: job 3 of tssc-pyq-sol.js). Null when there is none; [ok] = the marks reach it.
+({String text, bool ok})? cutLine(Att a) {
+  if (!isFullPaper(a)) return null;
+  final c = cutoffs[examTier(a)];
+  if (c == null || maxOf(a) != c.max) return null;
+  final cat = c.cut.containsKey(cutCat) ? cutCat : 'GEN';
+  final v = c.cut[cat]!;
+  final year = RegExp(r'^SSC \w+ \d{4}').stringMatch(c.label) ?? c.label;
+  return (text: 'Cut-off ${v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toStringAsFixed(2)} · $cat · $year${c.merit ? ' final' : ''}', ok: marksOf(a) >= v);
+}
+
+/// "21 Dec 2026 · 40 / 50" for an attempted chapter / current affairs test, '' when it is not known.
+String chapterLine(String lbKey) {
+  final a = lastChapterAttempt[lbKey];
+  return a == null ? '' : '${attDate(attemptMs(a))} · ${n1(marksOf(a))} / ${n1(maxOf(a))}';
+}
+
+/// The same in one short line for the small chapter-test tiles: "33.5/50 · 21 Dec".
+String chapterTile(String lbKey) {
+  final a = lastChapterAttempt[lbKey];
+  if (a == null) return '';
+  final ms = attemptMs(a);
+  final d = DateTime.fromMillisecondsSinceEpoch(ms);
+  return '${n1(marksOf(a))}/${n1(maxOf(a))}${ms == 0 ? '' : ' · ${d.day} ${_mon[d.month - 1]}'}';
+}
+
 double meritMarks(Att a) {
   final c = cutoffs[examTier(a)];
   if (c == null || !c.merit) return marksOf(a);

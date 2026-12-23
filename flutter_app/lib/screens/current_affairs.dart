@@ -14,6 +14,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data.dart';
+import 'dash/logic.dart' show chapterLine;
 
 const _base = 'https://trickyssc.com/ca-archive/';
 const _months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -955,6 +956,7 @@ class _CaTopicTestsScreenState extends State<CaTopicTestsScreen> {
                               meta: '${span.isEmpty ? '' : '$span · '}${t.count} Qs${t.hi.isNotEmpty && t.en.isNotEmpty ? ' · EN · हिंदी' : ''}',
                               action: _paused.containsKey(cwLbKey(pool.keyId, 1, t.num)) ? 'Resume' : (done ? 'Re-attempt' : 'Start'),
                               resume: _paused.containsKey(cwLbKey(pool.keyId, 1, t.num)),
+                              done: done ? chapterLine(cwLbKey(pool.keyId, 1, t.num)) : '',
                               accent: exam.c1,
                               onTap: () => _open(t),
                             );

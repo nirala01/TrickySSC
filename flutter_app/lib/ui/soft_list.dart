@@ -162,7 +162,8 @@ class SoftRow extends StatelessWidget {
   final bool resume;
   final Color accent;
   final VoidCallback onTap;
-  const SoftRow({super.key, required this.badge, this.badgeSub, this.emoji, this.tone, required this.title, this.tags = const [], this.meta = '', required this.action, this.resume = false, required this.accent, required this.onTap});
+  final String done; // date and marks of the last attempt (TSSC-ATTLINE-V1)
+  const SoftRow({super.key, this.done = '', required this.badge, this.badgeSub, this.emoji, this.tone, required this.title, this.tags = const [], this.meta = '', required this.action, this.resume = false, required this.accent, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -218,6 +219,14 @@ class SoftRow extends StatelessWidget {
                           Icon(Icons.help_outline_rounded, size: 15, color: fgc(softMuted)),
                           const SizedBox(width: 4),
                           Flexible(child: Text(meta, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: fgc(const Color(0xFF475569)), fontWeight: FontWeight.w700))),
+                        ]),
+                      ],
+                      if (done.isNotEmpty) ...[
+                        const SizedBox(height: 3),
+                        Row(children: [
+                          Icon(Icons.calendar_today_outlined, size: 14, color: fgc(softMuted)),
+                          const SizedBox(width: 5),
+                          Flexible(child: Text(done, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: fgc(const Color(0xFF1D4ED8)), fontWeight: FontWeight.w800))),
                         ]),
                       ],
                     ]),
@@ -335,6 +344,20 @@ class SubjectCard extends StatelessWidget {
 enum RowState { done, progress, todo, locked }
 
 /// Test list row (Mock tests, PYQs): icon · tags, title, sub line, meta line · status pill over an action button.
+/// TSSC-ATTLINE-V1: the official cut-off under an attempted full test; green when the marks reach it, red when not.
+class CutNote extends StatelessWidget {
+  final String text;
+  final bool ok;
+  const CutNote(this.text, this.ok, {super.key});
+
+  @override
+  Widget build(BuildContext context) => Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+        Icon(ok ? Icons.trending_up_rounded : Icons.trending_down_rounded, size: 16, color: fgc(ok ? const Color(0xFF15803D) : const Color(0xFFB91C1C))),
+        const SizedBox(width: 4),
+        Flexible(child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: fgc(ok ? const Color(0xFF15803D) : const Color(0xFFB91C1C)), fontWeight: FontWeight.w800))),
+      ]);
+}
+
 class TestRow extends StatelessWidget {
   final List<Widget> tags;
   final String title;

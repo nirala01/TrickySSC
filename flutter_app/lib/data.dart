@@ -978,13 +978,33 @@ Future<List<MockItem>> loadMocks(Exam exam) async {
   return [for (final k in keys) map[k]!];
 }
 
+/// TSSC-ATTLINE-V1 (2026-12-23): the latest attempt of each chapter / current affairs test by its lbKey, for the
+/// "date · marks" line on the lists. Filled whenever the attempts are read.
+final Map<String, Map<String, dynamic>> lastChapterAttempt = {};
+void _noteChapter(Map<String, dynamic> a) {
+  final k = a['lbKey'];
+  if (k is! String || k.isEmpty || (a['type'] != 'chapterwise' && a['type'] != 'pyq-chapter')) return;
+  final old = lastChapterAttempt[k];
+  if (old == null || attemptMs(a) >= attemptMs(old)) lastChapterAttempt[k] = a;
+}
+
+/// The category picked on the dashboard (GEN until one is picked), for the cut-off shown on the lists.
+String cutCat = 'GEN';
+Future<void> _loadCutCat() async {
+  try {
+    cutCat = (await SharedPreferences.getInstance()).getString('tssc_cat') ?? 'GEN';
+  } catch (_) {}
+}
+
 /// Ids of the tests this account has attempted (same ids the website uses).
 Future<Set<String>> loadAttempted(String uid) async {
   final out = <String>{};
   try {
     final snap = await FirebaseFirestore.instance.collection('attempts').where('uid', isEqualTo: uid).get();
+    lastChapterAttempt.clear();
     for (final doc in snap.docs) {
-      final a = doc.data();
+      final a = {...doc.data(), 'id': doc.id};
+      _noteChapter(a);
       for (final key in const ['paperId', 'mockId', 'lbKey']) {
         final v = a[key];
         if (v is String && v.isNotEmpty) out.add(v);
@@ -999,8 +1019,11 @@ Future<(Set<String>, Map<String, Map<String, dynamic>>)> loadAttemptInfo(String 
   final ids = <String>{};
   final last = <String, Map<String, dynamic>>{};
   try {
+    await _loadCutCat();
     final list = await loadAttempts(uid);
+    lastChapterAttempt.clear();
     for (final a in list) {
+      _noteChapter(a);
       for (final key in const ['paperId', 'mockId', 'lbKey']) {
         final v = a[key];
         if (v is String && v.isNotEmpty) ids.add(v);

@@ -13,6 +13,7 @@ import '../test/test_screen.dart';
 import '../ui/soft_list.dart';
 import 'dash/logic.dart' show attDate, n1, marksOf, maxOf;
 import 'dash/pages.dart' show showDoneSheet;
+import 'dash/ui.dart' show cutNote;
 
 /// One previous-year paper, read from the website's own PYQ list page.
 class PyqPaper {
@@ -433,6 +434,7 @@ class _PyqTabState extends State<PyqTab> {
       ],
       state: state,
       score: state == RowState.done && a != null ? '${n1(marksOf(a))} / ${n1(maxOf(a))}' : null,
+      note: state == RowState.done && a != null ? cutNote(a) : null,
       accent: exam.c1,
       bar: rowBar(i),
       onTap: () => state == RowState.done ? showDoneSheet(context, user: widget.user, exam: exam, a: a, title: _sub ? '${p.title} · $_subLabel' : p.title, onRetake: () => _start(p)) : _start(p),

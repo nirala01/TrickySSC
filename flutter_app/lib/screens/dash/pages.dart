@@ -33,7 +33,10 @@ class DashCtx {
 }
 
 Future<String> loadCat() async => (await SharedPreferences.getInstance()).getString('tssc_cat') ?? 'GEN';
-Future<void> saveCat(String c) async => (await SharedPreferences.getInstance()).setString('tssc_cat', c);
+Future<void> saveCat(String c) async {
+  cutCat = c; // the lists show this category's cut-off
+  (await SharedPreferences.getInstance()).setString('tssc_cat', c);
+}
 
 bool canOpenSolutions(Att a) {
   if (canOpenChapterSolutions(a)) return true; // TSSC-CWSOL-APP-V1

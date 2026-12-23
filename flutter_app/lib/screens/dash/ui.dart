@@ -5,6 +5,8 @@ import '../../ui/dark.dart';
 import '../../data.dart';
 import '../../ui/nav.dart';
 import '../../ui/soft.dart';
+import '../../ui/soft_list.dart' show CutNote;
+import 'logic.dart' show Att, cutLine;
 
 const cGood = Color(0xFF16A34A);
 const cWarn = Color(0xFFD97706);
@@ -12,6 +14,12 @@ const cBad = Color(0xFFDC2626);
 const cBlue = Color(0xFF2563EB);
 
 Color accColor(double p) => p >= 0.7 ? cGood : (p >= 0.5 ? cWarn : cBad);
+
+/// The cut-off line under an attempted full test in a list, null when that exam has no official cut-off (TSSC-ATTLINE-V1).
+Widget? cutNote(Att a) {
+  final c = cutLine(a);
+  return c == null ? null : CutNote(c.text, c.ok);
+}
 
 class DashPage extends StatelessWidget {
   final Exam exam;

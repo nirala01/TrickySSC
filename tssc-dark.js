@@ -446,7 +446,7 @@
     window.__tsscPyqSol = 1;
     var s = document.createElement('script');
     s.type = 'module';
-    s.src = '/tssc-pyq-sol.js?v=1';
+    s.src = '/tssc-pyq-sol.js?v=2';
     (document.head || document.documentElement).appendChild(s);
   } catch (e) {}
 })();

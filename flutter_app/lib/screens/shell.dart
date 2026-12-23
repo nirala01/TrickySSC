@@ -18,6 +18,7 @@ import 'pyq.dart';
 import 'chapter_pyq.dart';
 import 'dash/logic.dart';
 import 'dash/pages.dart';
+import 'dash/ui.dart' show cutNote;
 import 'course_chapter_tests.dart';
 import 'chapters.dart';
 import 'plans.dart';
@@ -1770,6 +1771,7 @@ class _MockRow extends StatelessWidget {
       meta: meta,
       state: state,
       score: state == RowState.done && a != null ? '${n1(marksOf(a))} / ${n1(maxOf(a))}' : null,
+      note: state == RowState.done && a != null ? cutNote(a) : null,
       accent: exam.c1,
       bar: bar,
       onTap: () => onStart(m),

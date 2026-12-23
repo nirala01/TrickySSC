@@ -12,7 +12,7 @@ import '../test/engine.dart';
 import '../test/test_screen.dart';
 import '../ui/soft.dart';
 import '../ui/soft_list.dart';
-import 'dash/logic.dart' show chapterNames, loadPyqChapterMap;
+import 'dash/logic.dart' show chapterNames, chapterTile, loadPyqChapterMap;
 import 'dash/ui.dart';
 
 class ChSubject {
@@ -549,6 +549,9 @@ class _ChapterTestsScreenState extends State<ChapterTestsScreen> {
                               Text(isPaused ? 'Resume ›' : (isDone ? 'Re-attempt ›' : 'Start ›'),
                                   style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w900, color: fgc(isPaused ? const Color(0xFFD97706) : exam.c1))),
                               const SizedBox(height: 2),
+                              if (isDone && chapterTile(cwLbKey(ch.id, lv.$1, tn, up)).isNotEmpty) // TSSC-ATTLINE-V1: marks and date
+                                FittedBox(fit: BoxFit.scaleDown, child: Text(chapterTile(cwLbKey(ch.id, lv.$1, tn, up)), style: TextStyle(fontSize: 12, color: fgc(const Color(0xFF1D4ED8)), fontWeight: FontWeight.w800)))
+                              else
                               Text(langs.length > 1 ? 'EN · हिंदी' : (langs.contains('hi') ? 'हिंदी' : 'English'), style: TextStyle(fontSize: 12, color: fgc(softMuted), fontWeight: FontWeight.w700)),
                             ]),
                           ),
