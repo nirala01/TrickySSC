@@ -7,8 +7,18 @@ Numbers only. Never write question text here: this repo is public.
 | 1 | T1 | 108/44/8 | 2026-12-19 | 0 repeats, 23 looked at and kept, added to the index | passed | not yet |
 | 2 | T2 | 108/44/8 | 2026-12-20 | 0 repeats, 18 looked at and kept, added to the index | passed | not yet |
 | 3 | T3 | 108/44/8 | 2026-12-23 | 0 repeats, 23 looked at and kept, added to the index | passed | not yet |
+| 4 | T4 | 108/44/8 | 2026-12-23 | 0 repeats, 20 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 4** – template T4 (15 March 2026 Shift 2, `../upsi/2026/s4`), level 108/44/8.
+**Next: Mock 5** – template T1 (14 March 2026 Shift 1, `../upsi/2026/s1`), level 108/44/8.
+
+## 2026-12-23 – Mock 4
+- Mock 4: Hindi 40, law 22 + GK 18, maths 27 + reasoning 13, reasoning 32 + maths 8; every topic at the same place as in the real shift; hard by section 2 / 5 / 0 / 1; answers A40 B40 C40 D40.
+- 19 question images on 11 questions (as many as the real shift), 19 solution figures.
+- Dedup against 89,670 questions (own bank, Constable, Group D, Station Master, Group D PYQs): about 35 repeats and near questions replaced while writing and checking; final check 0 repeats, 20 kept with a written reason.
+- Maths and reasoning re-solved: 65 by code, 15 figure and blood-relation questions by eye. 2 current affairs facts (October and November 2026) and the changed sections of law checked by web search.
+- Uploader test with a test database: 160 + 160 questions, 38 images, right ids, 0 errors.
+- Stores and repo read again twice: 1 Constable sectional and 2 Group D mocks were new, read by eye, no clash. The kit and the uploader also changed that day; files rebuilt and tested again with the new versions.
+- Lesson: compare the number set of each question with the whole bank by script; it found a ratio pair, a fraction and a set of turning angles that the word check did not see.
 
 ## 2026-12-23 – Mock 3
 - Mock 3: Hindi 40, law 23 + GK 17, maths 24 + reasoning 16, reasoning 32 + maths 8; every topic at the same place as in the real shift except one direction question of Section 4, which became the second classification question; hard by section 2 / 5 / 0 / 1; answers A40 B40 C40 D40.
