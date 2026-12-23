@@ -52,6 +52,11 @@ for t in range(1, T + 1):
             for L in 'ABCD':
                 if re.search(r'[A-Za-z]{4,}', b['option_' + L]) and not dev.search(b['option_' + L]) and not re.fullmatch(r'[A-Z0-9 .&()/-]+', b['option_' + L]): bad(tag, 'option', L, 'has no Hindi')
             if n not in getattr(meta, 'SRC', {}): bad(tag, 'no source for the fact (meta.SRC)')
+            if M[n][1].startswith('law.'):      # law chapters (SI): the section is named in both solutions, and an old IPC / CrPC section never stands without the new law
+                for r, l, sec, new in ((a, 'EN', 'Section', r'BNS|BNSS|BSA|Bharatiya|Act'), (b, 'HI', 'धारा', r'BNS|BNSS|BSA|भारतीय|अधिनियम')):
+                    e = r['explanation'] + r['concept']
+                    if sec not in e and sec + 's' not in e and 'Chapter' not in e and 'अध्याय' not in e: bad(tag, l, 'law: no section named in the solution')
+                    if re.search(r'IPC|CrPC', r['text'] + e) and not re.search(new, r['text'] + e): bad(tag, l, 'law: old section without the new one')
         if '[FIGURE-BASED]' in a['text']: figq.append(q)
     if figq:
         dx = f'{P}-figures.docx'

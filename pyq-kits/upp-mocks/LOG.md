@@ -246,6 +246,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 6 | Geography of India | upch.geography-of-india | 10 × 25 | T1-6 18/6/1, T7-8 15/8/2, T9-10 14/9/2 | 63/61/62/64 | 26 | 0 repeats, 35 looked at and kept | passed | not yet |
 | 7 | Sandhi, Samas, Upsarg, Pratyay | upch.sandhi-samas-upsarg-pratyay | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/37/37/39 | 18 | 0 repeats, 17 looked at and kept | passed | not yet |
 | 8 | UP at a Glance: Divisions, Districts, Police | upch.up-gk-introduction-administration | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/37/38 | 24 | 0 repeats, 16 looked at and kept | passed | not yet |
+| 9 | BNS: Offences and Punishments (SI) | upch.si-bns-offences-punishments | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 19 | 0 repeats, 2 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -986,3 +987,16 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Codes and rules used now: length² + last letter; +4/+5 by turns; first and fourth letters change places; sign 6a − 5b. Series: +8/−3; × 3 minus growing even number; +7/−3; letter groups +4/−2/−3; letter −4 with number gaps 6, 10, 14, 18. Blanks: group of six. Syllogism: no, no, all with only the first conclusion right. Seating: six on a merry-go-round. Blood relation: mother's father's brother. Venn: exactly one of two groups.
 - Still free when tested (test again before use): sign rules 4a − b, 4a + 3b, 5a + 2b, 6a − b, 2a + 5b; discount 21%, 27%, 33%; longest sides 291, 292, 303, 447, 466, 471, 507, 509, 541.
 - Sources and the new index (13,100 mock and chapter questions) are in the private store (`s38.json`, `mocks.jsonl`).
+
+### 2026-12-23 – chapter 9 (lane B: law), BNS: Offences and Punishments
+- PYQ count: 21 questions of `law.bns` in the SI papers of 2021, none in March 2026 (that paper asked BNSS, BSA and special Acts); level and wording taken from the law questions of March 2026.
+- 150 written; 1 replaced (its answer number was already in another question of the chapter), 5 cases reworded (two names that read as ordinary words in Hindi, three where a second section could also have applied). Facts dropped: 3.
+- Every section, term, fine and age read in the official text on India Code; no central amendment of the BNS found up to 23 Dec 2026; Section 106(2) still not in force.
+- Pass 2 (separate solve from question and options only): 150/150 matched the key.
+- Dedup: 0 repeats against 90,370 records (bank, all UPP mocks up to Mock 41 and Set 38, chapters 1-8, UP Police SI up to Mock 15 / Set 11, Group D, Station Master); `revcheck.py` and the nearest-question list read by eye. Mock 41, Set 38, SI Mock 15 and chapters 7-8 came in during the work and changed nothing.
+- Kit: `chapter_checks.py` tests law chapters (the section must be named, no old IPC / CrPC section without the new law); `CHAPTERS.md` has a part on law chapters.
+- Notes sheet to correct (`up-notes/src/si_bns_offences.py`): for a terrorist act causing death (Section 113) the Act gives a fine without any lowest amount; the "₹10 lakh" belongs to organised crime (Section 111) only.
+- Lesson: official pages differ on how many fines were raised (82 / 83); do not ask such counts.
+- Lesson: a Hindi name that is also a word (such as "only" or "life") spoils the first line of a case; read each case once in Hindi alone.
+- Lesson: "a receipt" can be a valuable security (Section 338); for simple forgery use another paper.
+- Sources and the new index (13,250 mock and chapter questions) are in the private store (`ch-si-bns-offences-punishments.json`, `mocks.jsonl`).
