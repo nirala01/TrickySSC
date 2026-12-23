@@ -8,8 +8,9 @@ Numbers only. Never write question text here: this repo is public.
 | 2 | T2 | 108/44/8 | 2026-12-20 | 0 repeats, 18 looked at and kept, added to the index | passed | not yet |
 | 3 | T3 | 108/44/8 | 2026-12-23 | 0 repeats, 23 looked at and kept, added to the index | passed | not yet |
 | 4 | T4 | 108/44/8 | 2026-12-23 | 0 repeats, 20 looked at and kept, added to the index | passed | not yet |
+| 5 | T1 | 108/44/8 | 2026-12-23 | 0 repeats, 25 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 5** – template T1 (14 March 2026 Shift 1, `../upsi/2026/s1`), level 108/44/8.
+**Next: Mock 6** – template T2 (14 March 2026 Shift 2, `../upsi/2026/s2`), level 108/44/8.
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -29,6 +30,17 @@ Numbers only. Never write question text here: this repo is public.
 - Uploader test with a test database: 4 tests, 320 question docs, 46 images, right ids, 0 errors.
 - Lesson: other chats added SI Mocks 3 and 4, Constable Mocks 29 and 30 and Set 28, and Group D Mocks 34 and 35 during this build. About 17 finished questions clashed and were replaced. Two chats that build from the same PYQs pick the same facts, so read the new questions by eye and save at once after the last check.
 - Lesson: the script misses the same fact asked the other way round, the same news asked for the other half, and the same sum with new numbers. More than half of the late clashes were found only by eye.
+
+## 2026-12-23 – Mock 5
+- Mock 5: Hindi 40, law 24 + GK 16, maths 25 + reasoning 15, reasoning 33 + maths 7; every topic at the same place as in the real shift; hard by section 2 / 5 / 0 / 1; answers A40 B40 C40 D40.
+- 20 question images on 12 questions, 22 solution figures.
+- Dedup against 90,240 questions (own bank, Constable, Group D, Station Master, Group D PYQs): about 28 written questions replaced or given new numbers, a new rule or a new story after reading the nearest old questions of all 160; final check 0 repeats, 25 kept with a written reason.
+- Maths and reasoning re-solved: 62 by code, 18 figure, word and blood-relation questions by eye. 2 current affairs facts (February and December 2026) and the changed laws checked by web search.
+- Uploader test with a test database: 160 + 160 questions, 42 images, right ids, 0 errors.
+- Stores and repo read again twice: 1 Group D mock was new, read by eye; one number-row question was changed because of it.
+- Lesson: test the RULE of every coding, number-set and letter-number question on all old questions by code; the kit check compares words and numbers only. It found 5 questions with an old rule and new numbers (a set rule, a letter code, a number code, a letter-number shift, a letter series).
+- Lesson: a sign or punctuation question is also a repeat when the old one gives the name and asks the sign.
+- Lesson: for a mirror image, the kit's `partial` option is the same picture as `water`; use `rot`, `reverse` and `water`.
 
 ## 2026-12-23 – Mock 4
 - Mock 4: Hindi 40, law 22 + GK 18, maths 27 + reasoning 13, reasoning 32 + maths 8; every topic at the same place as in the real shift; hard by section 2 / 5 / 0 / 1; answers A40 B40 C40 D40.
