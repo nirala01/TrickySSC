@@ -78,8 +78,9 @@
 | 31 | GK 31, Hindi 81, Numerical 131, Reasoning 181 | 80/58/12 | 2026-12-23 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
 | 32 | GK 32, Hindi 82, Numerical 132, Reasoning 182 | 80/58/12 | 2026-12-23 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 33 | GK 33, Hindi 83, Numerical 133, Reasoning 183 | 80/58/12 | 2026-12-23 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
+| 34 | GK 34, Hindi 84, Numerical 134, Reasoning 184 | 80/58/12 | 2026-12-23 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 33** (`s33`, ids 33 / 83 / 133 / 183), level 80/58/12.
+**Next set: Sectional Set 35** (`s35`, ids 35 / 85 / 135 / 185), level 80/58/12.
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -817,3 +818,16 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Turned/mirrored objects used now: toy penguin with a flag (mirror), spanner with a nut (90° anticlockwise). Matrix: cats' faces with colour, ears and whiskers.
 - Direction turn used now: East, 225° clockwise, 180° anticlockwise (net 45° clockwise). Letter codes: +1/−3 by turns; each half turned round, then +2; first half −1 with second half +2. Number code: places of the 2nd and 4th letters added. Sign rule: (a − 1)(b + 1).
 - Sources and the new index (11,300 mock and chapter questions) are in the private store (`m36.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Sectional Set 34 (ninth set of band B)
+- GK 38, Hindi 37, maths 34, reasoning 41 (80/58/12); 21 question figure images (6 questions), 17 solution figures; answers A40 B38 C36 D36. UP GK 2, cyber 1, science news 1.
+- Final kit check 0 repeats against 63,210 records, wider list 83,010 records (bank, all UPP mocks up to Mock 36, sets, chapter tests, Group D up to Mock 46 / Set 25, UP Police SI up to Mock 10 / Set 7, Station Master, Group D PYQs 2022, 2024, 2025); 6 looked at and kept.
+- UPP Mock 36, Group D Mocks 45 and 46, UP Police SI Mock 10 and Set 7 came into the stores before the figures were drawn; all were read by eye. 11 questions were changed because of them (1 GK, 1 Hindi, 3 maths, 6 reasoning).
+- Lesson: when a new mock comes in, run the test of the letter codes and number codes again too. One letter shift was free in the morning and used by Mock 36 in the afternoon; the nearest list and the kit check did not show it.
+- Lesson: one polity question needed 7 tries. For a chapter that is nearly used up, write 20 short ideas and run the nearest list on all of them at once, then write only the free one.
+- Lesson: search the old answers too, not only the old questions; a term asked for by its meaning stands only in the answer.
+- 71 of the 75 maths and reasoning answers re-solved by code (statement, blood relation and one Venn reading by reading), the 4 option-figure questions by looking at the figures, none wrong; current affairs facts checked on the web; checks.py: none failed.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 38 images, 0 errors.
+- Turned/mirrored objects used now: dog (water), carpenter's hammer (90° anticlockwise). Figure series: caterpillars with rings, head colour and direction. Turn question: net 225° clockwise from the South. Right triangles: longest sides 183, 250, 255, 274.
+- Letter codes used now: +4/+2 by turns; each half with its last letter in front. Number code: number of letters × number of consonants. Series rules: sum of the last two + 4; differences growing by 8. Seating: six rooms on two floors. Free letter shifts now, among others: +2/+5, +4/+3.
+- Sources and the new index (11,450 mock and chapter questions) are in the private store (`s34.json`, `mocks.jsonl`).
