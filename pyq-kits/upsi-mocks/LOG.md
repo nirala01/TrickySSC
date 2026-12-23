@@ -18,8 +18,9 @@ Numbers only. Never write question text here: this repo is public.
 | 12 | T4 | 104/47/9 | 2026-12-23 | 0 repeats, 20 looked at and kept, added to the index | passed | not yet |
 | 13 | T1 | 104/47/9 | 2026-12-23 | 0 repeats, 24 looked at and kept, added to the index | passed; uploader test NOT run | not yet |
 | 14 | T2 | 104/47/9 | 2026-12-23 | 0 repeats, 25 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 15 | T3 | 104/47/9 | 2026-12-23 | 0 repeats, 24 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 15** – template T3 (15 March 2026 Shift 1, `../upsi/2026/s3`), level 104/47/9 (band 10-17 in BLUEPRINT.md and checks.py).
+**Next: Mock 16** – template T4 (`../upsi/2026/s4`), level 104/47/9 (band 10-17 in BLUEPRINT.md and checks.py).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -38,6 +39,15 @@ Numbers only. Never write question text here: this repo is public.
 | 11 | 11 / 61 / 111 / 161 | 104/47/9 | 2026-12-23 | 0 repeats, 17 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 12 (s12)** – ids 12 / 62 / 112 / 162, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+
+## 2026-12-23 – Mock 15
+- 160 questions, template T3 (same topic at the same place), 104/47/9; hard by section 2/5/0/2; answers 40 each. 27 question images on 11 questions, 28 solution figures, all looked at. `verify.py` covers 70 of 80; the 10 figure questions by asserts in `draw.py` and by eye. `checks: none failed`.
+- Dedup against 97,690 records: 0 repeats, 24 kept with a written reason. Uploader test with a stub database: 160 EN + 160 HI, right ids, 55 images, 0 errors.
+- Sectional Set 11 came in during the build; read by eye, 4 questions changed because of it (two Constitution questions, one Lok Sabha Article, one conjunct consonant). The full nearest list on the finished drafts then changed about 12 more.
+- Lesson: a two-meanings word (Hindi) is asked with several stems; before choosing one, check the word itself as an ANSWER in the whole bank, not only the stem.
+- Lesson: the Act "main purpose" questions, the idioms for a place ("the place where ...") and the Governor / MP Articles are nearly used up: search the Act or the Article number first.
+- Lesson: the Constitution (107th Amendment) Act is in force from 12 December 2026 (Lok Sabha at most 850 = 815 States + 35 Union territories). Any question on 550 / 530 / 20 / 500 is out of date.
+- Used now: 6-walk orders East-L-L-R-L-R and South-L-R-R-L-L; right triangles 72-154-170, 30-224-226; turns NE -225 -45 +135; codes +7 +5 +3 +1 -1, +4/+2 by halves, first letter to the end and +2, place +6, place + position; number rules 8n+3, product minus sum of digits, 71 times the last digit; second differences 5 7 9 11 13.
 
 ## 2026-12-23 – Sectional Set 11
 - 4 x 40 questions; hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 24 solution figures, all looked at.
