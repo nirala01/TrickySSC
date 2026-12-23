@@ -85,8 +85,9 @@
 | 34 | GK 34, Hindi 84, Numerical 134, Reasoning 184 | 80/58/12 | 2026-12-23 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
 | 35 | GK 35, Hindi 85, Numerical 135, Reasoning 185 | 80/58/12 | 2026-12-23 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
 | 36 | GK 36, Hindi 86, Numerical 136, Reasoning 186 | 70/64/16 | 2026-12-23 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
+| 37 | GK 37, Hindi 87, Numerical 137, Reasoning 187 | 70/64/16 | 2026-12-23 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 36** (`s36`, ids 36 / 86 / 136 / 186), level 70/64/16 (first set of band C).
+**Next set: Sectional Set 38** (`s38`, ids 38 / 88 / 138 / 188), level 70/64/16 (third set of band C).
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -917,3 +918,16 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Seating: six round a triangular table, three at corners. Puzzle: four wrestlers, towns, weights. Clock 9:34.
 - Still free (test again before use): sign rules 5a − 2b, 4a − 3b, (a + 2)(b + 1). Longest sides free in direction questions: 325, 365, 409. Letter shifts by turns: see the list of Sectional Set 36.
 - Sources and the new index (12,350 mock and chapter questions) are in the private store (`m40.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Sectional Set 37 (second set of band C)
+- GK 38, Hindi 37, maths 34, reasoning 41 (70/64/16); 21 question figure images (6 questions), 16 solution figures; answers A40 B38 C36 D36. UP GK 1, cyber 1, science news 1.
+- Final kit check 0 repeats against 85,580 records (bank, all UPP mocks up to Mock 40, sets, chapter tests, Group D up to Mock 50 / Set 25, UP Police SI up to Mock 14 / Set 10, Station Master, Group D PYQs 2022, 2024, 2025); 7 looked at and kept.
+- UPP Mock 40, UP Police SI Mock 14 and Set 10 came in during the work; all were read by eye and 7 finished questions (4 GK, 3 reasoning) were replaced because of them.
+- Lesson: short idea lines miss repeats that the full draft shows, so run the nearest list on the finished draft too.
+- Lesson: number series and letter-number series must also be searched backwards: two finished series were old ones read from the other end. Percentages with two changes (price up, bill up): search the pair of numbers in the stores of the other exams.
+- 71 maths and reasoning answers re-solved by code, the 4 option-figure questions by looking at the figures, none wrong; current affairs facts checked on the web; checks.py: none failed.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 37 images, 0 errors.
+- Turned/mirrored objects used now: teapot (90° clockwise), kangaroo with a baby (water image). Matrix: owls (belly colour, eye shape, feathers). Turn question: South-West, 45° clockwise, 225° anticlockwise (net 180°). Walks: S L R, E L L L, N L L R; two persons E R and W R. Right triangles: longest sides 327, 356, 449, 461 (Mock 40 used 373). Clock 5:18.
+- Codes and rules used now: last × last-but-one letter; +5/−4 by turns; third and fifth letters change places; sign 5a − 2b. Series: × 2 / − 5; × 2 + growing odd number; +3/−1; letter groups +4/−5/+2; letter +5 with number −13. Seating: six on a see-saw. Price up 44%, bill up 8%.
+- Longest sides that looked free when tested: 291, 292, 298, 303, 314, 447, 466, 471, 507, 509, 521, 533, 541 (test again before use).
+- Sources and the new index (12,500 mock and chapter questions) are in the private store (`s37.json`, `mocks.jsonl`).
