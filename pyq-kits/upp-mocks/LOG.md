@@ -80,8 +80,9 @@
 | 32 | GK 32, Hindi 82, Numerical 132, Reasoning 182 | 80/58/12 | 2026-12-23 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 33 | GK 33, Hindi 83, Numerical 133, Reasoning 183 | 80/58/12 | 2026-12-23 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 | 34 | GK 34, Hindi 84, Numerical 134, Reasoning 184 | 80/58/12 | 2026-12-23 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
+| 35 | GK 35, Hindi 85, Numerical 135, Reasoning 185 | 80/58/12 | 2026-12-23 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 35** (`s35`, ids 35 / 85 / 135 / 185), level 80/58/12.
+**Next set: Sectional Set 36** (`s36`, ids 36 / 86 / 136 / 186), level 70/64/16 (first set of band C).
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -845,3 +846,15 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Letter codes: −3/+2 by turns; first half +2 with second half −3. Number code: places of the first two letters multiplied. Sign rule: (a + 3)(b − 1). Series steps: +3/−5; +1/−3/+4; +3/−4 with a growing number between.
 - Seating: two benches face to face. Puzzle: four doctors, four days.
 - Sources and the new index (11,600 mock and chapter questions) are in the private store (`m37.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Sectional Set 35 (tenth and last set of band B)
+- GK 38, Hindi 37, maths 34, reasoning 41 (80/58/12); 21 question figure images (6 questions), 15 solution figures; answers A40 B38 C36 D36. UP GK 3, cyber 1, science news 1.
+- Final kit check 0 repeats against 74,830 records, wider list 83,980 records (bank, all UPP mocks up to Mock 37, sets, chapter tests, Group D up to Mock 48 / Set 25, UP Police SI up to Mock 11 / Set 8, Station Master, Group D PYQs 2022, 2024, 2025); 4 looked at and kept.
+- UP Police SI Set 8 and Group D Mock 47 came into the stores before the figures were drawn, Group D Mock 48 just before saving; all were read by eye. 3 questions were changed because of them (1 Hindi, 2 direction).
+- Lesson: whole-number pairs for "two workers together" are nearly used up; use worker-days or a new form instead. For pair and percentage questions let code pick free numbers first, then write the scene.
+- Lesson: right triangles with a whole longest side up to 320 are almost finished; free ones now start above 320 (377, 389, 397, 404, 406, 421, 442 and others).
+- 71 of the 75 maths and reasoning answers re-solved by code (statement, blood relation and one Venn reading by reading), the 4 option-figure questions by looking at the figures, none wrong; current affairs facts checked on the web; checks.py: none failed.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 36 images, 0 errors.
+- Turned/mirrored objects used now: tortoise (water), painter's roller brush (90° clockwise). Figure series: radios with buttons, speaker colour and aerial side. Turn question: North-West, 90° anticlockwise, 225° clockwise (net 135° clockwise). Right triangles: longest sides 222, 272, 337, 338.
+- Letter codes used now: +3/+1 by turns; first and third letters change places. Number code: place of the second letter × number of letters. Series rules: differences of one less than a square; next = last + 3 × the one before it. Letter series: +2/−3/+3; +5/−4; letter +2 with number +13. Seating: six players in one line, facing North and South by turns.
+- Sources and the new index (11,750 mock and chapter questions) are in the private store (`s35.json`, `mocks.jsonl`).
