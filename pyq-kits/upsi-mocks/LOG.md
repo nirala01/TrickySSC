@@ -6,8 +6,18 @@ Numbers only. Never write question text here: this repo is public.
 |---|---|---|---|---|---|---|
 | 1 | T1 | 108/44/8 | 2026-12-19 | 0 repeats, 23 looked at and kept, added to the index | passed | not yet |
 | 2 | T2 | 108/44/8 | 2026-12-20 | 0 repeats, 18 looked at and kept, added to the index | passed | not yet |
+| 3 | T3 | 108/44/8 | 2026-12-23 | 0 repeats, 23 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 3** – template T3 (15 March 2026 Shift 1), level 108/44/8. T3 has only 1 classification question in Section 4; the blueprint wants 2.
+**Next: Mock 4** – template T4 (15 March 2026 Shift 2, `../upsi/2026/s4`), level 108/44/8.
+
+## 2026-12-23 – Mock 3
+- Mock 3: Hindi 40, law 23 + GK 17, maths 24 + reasoning 16, reasoning 32 + maths 8; every topic at the same place as in the real shift except one direction question of Section 4, which became the second classification question; hard by section 2 / 5 / 0 / 1; answers A40 B40 C40 D40.
+- 27 question images on 11 questions, 26 solution figures.
+- Dedup against 49,260 questions, and a wider check against 39,900 of Group D, Station Master and the Group D PYQs: 10 repeats and about 20 near questions replaced; final check 0 repeats, 23 kept with a written reason.
+- Maths and reasoning re-solved: 67 by code, 13 figure and blood-relation questions by eye. 2 current affairs / new law facts (October 2026) and the changed sections of law checked by web search.
+- Uploader test with a test database: 160 + 160 questions, 53 images, 0 errors.
+- Lesson: other chats add mocks during the build. The re-read before the final dedup found one number series and one code word that had just been used in a new Constable sectional; both were replaced. Always do this re-read.
+- Lesson: `kit/dedup.py` does not see the same story told with other names, or the same fact asked the other way round; read the three nearest questions of every question by eye.
 
 ## 2026-12-20 – Mock 2
 - Mock 2: Hindi 40, law 24 + GK 16, maths 25 + reasoning 15, reasoning 31 + maths 9; every topic at the same place as in the real shift; hard by section 2 / 5 / 0 / 1; answers A40 B40 C40 D40.
