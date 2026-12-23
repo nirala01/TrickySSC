@@ -151,9 +151,11 @@
     <p class="hint">
       Select or drag in all files at once — as many mocks as you like. Files are grouped into mocks automatically by
       their filename prefix (e.g. <span class="mono">up-police-si-2026-mock-04-</span>).
-      This uploader is for <b>UP Police SI full mocks only</b> (TSSC-UPSI-MOCK-V1) — every mock is saved with exam <span class="mono">up-police-si</span>, tier <span class="mono">tier1</span> and a mockId like
+      This uploader is for <b>UP Police SI mocks only: full mocks and sectional sets</b> (TSSC-UPSI-MOCK-V1) — every full mock is saved with exam <span class="mono">up-police-si</span>, tier <span class="mono">tier1</span> and a mockId like
       <span class="mono">up-police-si_tier1_mock4_en</span>, which is what <span class="mono">up-police-si-mock-test.html</span>, the test page and the Android app look for. Mock 1 and 2 are free; the rest sit behind the <span class="mono">up-police-si-mocks</span> pass.
       A mock has <b>160 questions</b> on one 120-minute clock, in four sections of 40 in the order of the March 2026 papers: General Hindi (Q1&ndash;40), Basic Law, Constitution &amp; General Knowledge (Q41&ndash;80), Numerical &amp; Mental Ability (Q81&ndash;120), Mental Aptitude, IQ &amp; Reasoning (Q121&ndash;160). +2.5 each, no negative marking.
+      <br><b>Sectional set</b> (TSSC-UPSI-SEC-V1): files named like <span class="mono">up-police-si-2026-sec-set-01-&hellip;</span> hold 160 questions grouped by section (Hindi Q1&ndash;40, Law/GK Q41&ndash;80, Numerical Q81&ndash;120, Reasoning Q121&ndash;160). Drop the same 4 CSVs + docx: the set is split here into <b>4 sectional tests</b> of 40 questions and 30 minutes, each numbered from Q1.
+      Set N is Test N of every section. Saved ids: <span class="mono">up-police-si_sec_mockN_en</span> with N = 1&ndash;50 Hindi, 51&ndash;100 Law/GK, 101&ndash;150 Numerical, 151&ndash;200 Reasoning. Test 1 of every section is free.
       <b>The HI file is the same paper on the same key</b>; the General Hindi questions are the same Hindi text on both.
       Each mock wants 4 CSVs (<span class="mono">questions-EN / questions-HI / solutions-EN / solutions-HI</span>) and its figures <span class="mono">.docx</span>.
     </p>
@@ -207,8 +209,8 @@
   <div class="card" id="runCard" style="display:none">
     <h2><span class="step-n">3</span> Run</h2>
     <p class="hint">
-      For each selected mock this writes all 320 question documents
-      (160 EN + 160 HI) with their options, answer key, explanation, trick, concept, image URLs and
+      For each selected mock or sectional test this writes all its question documents
+      (160 EN + 160 HI for a full mock or a whole set) with their options, answer key, explanation, trick, concept, image URLs and
       <span class="mono">mockId</span> already merged in — plus both <span class="mono">mock_tests</span> cards.
       Writes go out in batches, and document IDs are derived from the mockId, so a re-run repairs a mock
       instead of duplicating it.
@@ -227,7 +229,7 @@
       <span class="hint" style="margin:0">For reworking a mock that is already live. Only the qNums in the CSVs are rewritten (EN + HI, with solutions); every other question, the mock card, its question count and marks stay as they are. A replaced question that is no longer figure-based has its old figure removed, and its old difficulty, Short trick and solution-figure markers are cleared so the tricks and figures pages treat it as new. A figures .docx may also carry figures for questions that are not in the CSVs: those get the figure only, their text is not touched. Nothing is ever deleted in this mode.</span>
     </div>
     <div class="toolbar">
-      <span class="muted" style="font-size:12px">UP Police SI paper (160 questions, one 120-min clock):</span>
+      <span class="muted" style="font-size:12px">UP Police SI full mock (160 questions, one 120-min clock; a sectional test always gets its own 30 minutes):</span>
       <label class="fld">duration (min) <input class="narrow" type="number" id="optDuration1" value="120" min="1"></label>
       <label class="fld">+marks <input class="narrow" type="number" id="optMarks1" value="2.5" min="0.5" step="0.5"></label>
       <label class="fld">−marks <input class="narrow" type="number" id="optNeg1" value="0" min="0" step="0.01"></label>
@@ -378,6 +380,8 @@ function metaFromPrefix(prefix) {
 
   const mk = p.match(/mock[-_ ]?(?:test[-_ ]?)?(\d{1,3})/) || p.match(/[-_]m(\d{1,3})(?:$|[-_])/);
   if (mk) meta.mockNum = String(parseInt(mk[1]));
+  const st = p.match(/sec(?:tional)?[-_ ]?set[-_ ]?(\d{1,3})/);      /* TSSC-UPSI-SEC-V1: a sectional set, split into 4 tests after loading */
+  if (st) { meta.isSet = true; meta.mockNum = String(parseInt(st[1])); }
 
   return meta;
 }
@@ -389,16 +393,18 @@ function metaFromDocxTitle(title) {
   const yr = t.match(/(20\d{2})/); if (yr) out.year = yr[1];
   const mk = t.match(/mock[-_ ]?(?:test[-_ ]?)?(\d{1,3})/);
   if (mk) out.mockNum = String(parseInt(mk[1]));
-  // single paper, no tier in the docx heading
+  const st = t.match(/sectional[-_ ]?set[-_ ]?(\d{1,3})/);      /* TSSC-UPSI-SEC-V1 */
+  if (st) { out.isSet = true; out.mockNum = String(parseInt(st[1])); }
   return out;
 }
 
 /** exam_tier_mockN_lang — the exact shape admin-mock.html and uploader.html use. */
 function buildMockId(m, lang) {
-  return `${m.exam}_${m.tier}_mock${m.mockNum}_${lang}`.toLowerCase().replace(/\s+/g, '-');
+  return `${m.exam}_${uppStoredTier(m)}_mock${uppSec(m) ? uppStoredNum(m) : m.mockNum}_${lang}`.toLowerCase().replace(/\s+/g, '-');
 }
 
 function defaultTitle(m) {
+  if (uppSec(m)) return `UP Police SI — ${uppSec(m).name} Sectional Test ${m.mockNum}`;   /* TSSC-UPSI-SEC-V1 */
   return `UP Police SI — Mock Test ${m.mockNum}`;   /* TSSC-UPSI-MOCK-V1 */
 }
 
@@ -407,7 +413,7 @@ function tierOpts(tier) {
   const t = '1';
   const num = (id, d) => { const v = parseFloat((document.getElementById(id) || {}).value); return isNaN(v) ? d : v; };
   return {
-    duration: parseInt(num('optDuration' + t, 120)) || 120,
+    duration: UPP_SEC[tier] ? UPP_SEC[tier].min : (parseInt(num('optDuration' + t, 120)) || 120),
     perMark: num('optMarks' + t, 2),
     negMark: num('optNeg' + t, 0)
   };
@@ -425,6 +431,43 @@ const CANON_SET = new Set(UPP_SUBJECTS);
 /* How many questions of each subject a mock holds (the block order changes from mock to mock and maths is mixed into the reasoning block, so there are no sections by number). */
 const UPP_SPLIT = { 'General Hindi': [40, 40], 'Basic Law, Constitution & General Knowledge': [40, 40], 'Numerical & Mental Ability': [40, 40], 'Mental Aptitude, IQ & Reasoning': [40, 40] };
 const UPP_QCOUNT = 160, UPP_FREE_UPTO = 2;
+/* TSSC-UPSI-SEC-V1 — sectional tests. A set file numbers its questions 1–160 grouped by section: "from" = the section's first
+   number in the set, q = how many, min = its clock. Stored as tier "sec" with one running number (off + test number), the id
+   rule of an app card list with tabs (flutter_app/CATALOG.md). Test 1 of every section is free. */
+const UPP_SEC = {
+  'sec-hindi':     { key: 'hindi',     name: 'General Hindi',     subject: 'General Hindi',                              from: 1,   q: 40, min: 30, off: 0 },
+  'sec-law':       { key: 'law',       name: 'Law & GK',          subject: 'Basic Law, Constitution & General Knowledge', from: 41,  q: 40, min: 30, off: 50 },
+  'sec-numerical': { key: 'numerical', name: 'Numerical Ability', subject: 'Numerical & Mental Ability',                 from: 81,  q: 40, min: 30, off: 100 },
+  'sec-reasoning': { key: 'reasoning', name: 'Reasoning',         subject: 'Mental Aptitude, IQ & Reasoning',            from: 121, q: 40, min: 30, off: 150 }
+};
+const uppSec = m => UPP_SEC[m.tier] || null;
+const uppStoredTier = m => uppSec(m) ? 'sec' : m.tier;
+const uppStoredNum = m => (uppSec(m) ? uppSec(m).off : 0) + (parseInt(m.mockNum) || 0);
+/** One set (4 CSVs + docx) -> its 4 sectional tests, every one numbered from Q1. */
+function splitSet(set) {
+  const out = [];
+  for (const [tier, d] of Object.entries(UPP_SEC)) {
+    const inside = n => n >= d.from && n < d.from + d.q;
+    const rows = {};
+    for (const k of ['qEn','qHi','sEn','sHi']) {
+      if (!set.rows[k]) continue;
+      rows[k] = set.rows[k].filter(r => inside(parseInt(r.qNum))).map(r => {
+        const o = { ...r, qNum: String(parseInt(r.qNum) - d.from + 1) };
+        if (o.text) o.text = o.text.replace(/(Refer to the figure of Q\.)(\d+)/gi, (_, a, n) => a + (inside(parseInt(n)) ? parseInt(n) - d.from + 1 : n));
+        return o;
+      });
+    }
+    if (!Object.values(rows).some(r => r.length)) continue;          // a patch may touch one subject only
+    let docx = null;
+    if (set.docx) docx = { title: set.docx.title, blobs: set.docx.blobs, unassigned: set.docx.unassigned,
+      questions: set.docx.questions.filter(q => inside(q.qNum)).map(q => ({ ...q, qNum: q.qNum - d.from + 1 })) };
+    out.push({ prefix: `${set.prefix} · ${d.key}`, setPrefix: set.prefix, setRows: (set.rows.qEn || []).length,
+      setStray: [...new Set(['qEn','qHi','sEn','sHi'].flatMap(k => (set.rows[k] || []).map(r => parseInt(r.qNum))).filter(n => !(n >= 1 && n <= UPP_QCOUNT)))],
+      meta: { exam: set.meta.exam, tier, mockNum: set.meta.mockNum, year: set.meta.year, title: '' },
+      files: set.files, docxFile: set.docxFile, docx, rows, issues: [], existing: null, selected: true, dupMode: 'overwrite', done: false });
+  }
+  return out;
+}
 /* TSSC-PYQCH-V1 — chapter names, same list as batch-uploader.html: a chapterId column tags the question. */
 const PYQCH_NAMES = {"law.constitution":"Indian Constitution (Articles, Schedules, Amendments)","law.bns":"Bharatiya Nyaya Sanhita (BNS) & IPC","law.bnss":"Bharatiya Nagarik Suraksha Sanhita (BNSS) & CrPC","law.bsa":"Bharatiya Sakshya Adhiniyam (BSA) & Evidence Act","law.special-acts":"Special & Minor Acts (IT, Environment, Income Tax, POCSO, SC/ST)","law.police-acts":"Police Acts & Police Organisation","law.human-rights":"Human Rights","law.general":"General Law & Legal Terms","apt.public-dealing":"Public Interest & Public Dealing","apt.communal-harmony":"Communal Harmony","apt.crime-control":"Crime Control","apt.rule-of-law":"Rule of Law & Law and Order","hindi.sandhi":"संधि एवं संधि-विच्छेद (Sandhi)","hindi.samas":"समास (Samas)","hindi.upsarg-pratyay":"उपसर्ग एवं प्रत्यय (Upsarg & Pratyay)","hindi.paryayvachi":"पर्यायवाची शब्द (Synonyms)","hindi.vilom":"विलोम शब्द (Antonyms)","hindi.anek-shabd":"वाक्यांश के लिए एक शब्द (One Word Substitution)","hindi.muhavare-lokoktiyan":"मुहावरे एवं लोकोक्तियाँ (Idioms & Proverbs)","hindi.vartani":"शुद्ध वर्तनी (Spelling)","hindi.vakya-shuddhi":"वाक्य शुद्धि / अशुद्ध वाक्य (Sentence Correction)","hindi.rikt-sthan":"रिक्त स्थान की पूर्ति (Fill in the Blanks)","hindi.vakya-kram":"वाक्य क्रम / वाक्य विन्यास (Sentence Rearrangement)","hindi.gadyansh":"अपठित गद्यांश (Reading Comprehension)","hindi.shabd-bhed":"तत्सम-तद्भव, देशज-विदेशज शब्द (Word Origin)","hindi.anekarthi-shabd":"अनेकार्थी एवं समश्रुत भिन्नार्थक शब्द (Homonyms)","hindi.vyakaran":"संज्ञा, सर्वनाम, विशेषण, क्रिया, लिंग, वचन, कारक, काल (Grammar)","hindi.vakya-bhed":"वाक्य भेद एवं रचनांतरण (Sentence Types)","hindi.other":"अन्य / अवर्गीकृत हिंदी (Other Hindi)","reason.analogy":"Analogy (Word / Letter / Number)","reason.analogy-word":"Word Analogy","reason.analogy-letter":"Letter Analogy","reason.analogy-number":"Number Analogy","reason.analogy-number-set":"Number-Set & Triad Analogy","reason.analogy-mixed":"Mixed Analogy (Letter–Number & Coded)","reason.classification":"Classification (Odd One Out)","reason.classification-word":"Word Classification","reason.classification-letter":"Letter Classification","reason.classification-number":"Number Classification","reason.classification-number-pair":"Number-Pair & Triad Classification","reason.classification-mixed":"Word-Pair & Mixed Classification","reason.series":"Number & Letter Series","reason.coding-decoding":"Letter & Number Coding","reason.blood-relation":"Family Relations","reason.direction-distance":"Direction Sense & Distance","reason.ranking-arrangement":"Ranking, Order & Day Sequence","reason.seating-arrangement":"Seating Arrangement","reason.syllogism":"Syllogism","reason.statement-conclusion":"Statement & Conclusion / Inference","reason.venn-diagram":"Venn Diagram","reason.mathematical-operations":"Mathematical Operations (BODMAS / Symbols)","reason.word-formation":"Alphabet & Dictionary Order","reason.missing-number":"Missing Number (Matrix)","reason.puzzle":"Puzzle / Data Arrangement","reason.calendar-clock":"Calendar & Clock","reason.mirror-image":"Mirror & Water Image","reason.water-image":"Water Image","reason.paper-folding":"Paper Folding, Embedded & Figure Completion","reason.embedded-figure":"Embedded / Hidden Figures","reason.figure-completion":"Figure / Pattern Completion","reason.figure-series":"Figure Series, Classification, Analogy & Counting","reason.figure-classification":"Figure Classification","reason.figure-analogy":"Figure Analogy","reason.counting-figures":"Counting of Figures (Triangles etc.)","reason.dice":"Dice, Cube, Cuboid & Dot Situation","reason.cube-cuboid":"Cube & Cuboid","reason.dot-situation":"Dot Situation","reason.other":"Other / Uncategorized Reasoning","ga.history-ancient":"History: Ancient India","ga.history-medieval":"History: Medieval India","ga.history-modern":"History: Modern India & Freedom Struggle","ga.art-culture":"Art & Culture","ga.geography-india":"Geography: India","ga.geography-world":"Geography: World & Physical","ga.polity":"Polity & Constitution","ga.economics":"Economics","ga.physics":"Science: Physics","ga.chemistry":"Science: Chemistry","ga.biology":"Science: Biology","ga.computer":"Computer & Technology","ga.static-books-authors":"Static: Books & Authors","ga.static-awards":"Static: Awards & Honours","ga.static-days-events":"Static: Important Days & Events","ga.static-sports":"Static: Sports","ga.static-schemes":"Govt Schemes","ga.static-organizations":"National & International Organizations","ga.static-misc":"Static GK: Misc (Dances, Festivals, Symbols, Superlatives)","ga.current-affairs":"Current Affairs","ga.other":"Other / Uncategorized GA","quant.number-system":"Number System","quant.divisibility":"Rule of Divisibility","quant.remainder-theorem":"Remainder Theorem","quant.decimal-fraction":"Decimal & Fraction","quant.lcm-hcf":"LCM & HCF","quant.square-cube-root":"Square, Square Root & Cube, Cube Root","quant.series-ap-gp":"Series (AP & GP)","quant.simplification":"Power, Indices & Surds","quant.algebraic-formula":"Algebraic Formula","quant.algebraic-result":"Algebraic Result","quant.percentage":"Percentage","quant.profit-loss":"Profit & Loss","quant.discount":"Discount","quant.simple-interest":"Simple Interest","quant.compound-interest":"Compound Interest","quant.ratio-proportion":"Ratio & Proportion","quant.partnership":"Partnership","quant.average":"Average","quant.ages":"Age","quant.mixture-alligation":"Mixture & Alligation","quant.time-work":"Time & Work","quant.pipe-cistern":"Pipe & Cistern","quant.time-speed-distance":"Time, Speed, Distance & Train","quant.algebra":"Algebraic Expression & Identities","quant.quadratic-equation":"Quadratic Equation","quant.boat-stream":"Boat & Stream","quant.race":"Race","quant.trigonometry":"Trigonometry","quant.height-distance":"Height & Distance","quant.geometry":"Geometry & Circle","quant.mensuration":"Mensuration (2D & 3D)","quant.coordinate-geometry":"Co-ordinate Geometry","quant.probability":"Probability","quant.statistics":"Statistics","quant.data-interpretation":"Data Interpretation","quant.other":"Other / Uncategorized Quant","eng.error-spotting":"Spot the Error","eng.sentence-improvement":"Sentence Improvement","eng.fill-blanks":"Fill in the Blanks","eng.active-passive":"Active & Passive Voice","eng.narration":"Direct & Indirect Narration","eng.para-jumbles":"Sentence Rearrangement / Para Jumbles","eng.synonyms":"Synonyms","eng.antonyms":"Antonyms","eng.spelling":"Spelling Correction","eng.idioms-phrases":"Idioms & Phrases","eng.one-word":"One Word Substitution","eng.homonyms":"Homonyms","eng.cloze-test":"Cloze Test","eng.reading-comprehension":"Reading Comprehension","eng.other":"Other / Uncategorized English","computer.fundamentals":"Computer Fundamentals & Organization (CPU, I/O, Ports, Generations)","computer.memory-storage":"Memory & Storage Devices","computer.os-windows":"Operating System & Windows (Explorer, Shortcuts)","computer.ms-office":"MS Office (Word, Excel, PowerPoint)","computer.internet-email":"Internet, Web Browsing & E-mail (incl. e-Banking)","computer.networking":"Networking (Devices & Protocols)","computer.cyber-security":"Cyber Security (Virus, Hacking, Threats)","computer.other":"Other / Uncategorized Computer","statistics.data-collection":"Collection, Classification & Presentation of Data","statistics.central-tendency":"Measures of Central Tendency","statistics.dispersion":"Measures of Dispersion","statistics.moments-skewness-kurtosis":"Moments, Skewness & Kurtosis","statistics.correlation-regression":"Correlation & Regression","statistics.probability":"Probability Theory","statistics.random-variable":"Random Variable & Probability Distributions","statistics.sampling":"Sampling Theory","statistics.inference":"Statistical Inference (Estimation & Testing)","statistics.anova":"Analysis of Variance (ANOVA)","statistics.time-series":"Time Series Analysis","statistics.index-numbers":"Index Numbers","statistics.other":"Other / Uncategorized Statistics","fineco.accounting-fundamentals":"Financial Accounting: Nature, Concepts & Conventions (GAAP)","fineco.accounting-basics":"Basic Accounting: Single/Double Entry, Journal, Ledger, Trial Balance","fineco.bank-reconciliation":"Bank Reconciliation Statement","fineco.rectification-errors":"Rectification of Errors","fineco.final-accounts":"Final Accounts (Trading, P&L, Balance Sheet)","fineco.capital-revenue":"Capital & Revenue Expenditure","fineco.depreciation":"Depreciation Accounting","fineco.inventory-valuation":"Valuation of Inventories","fineco.non-profit-accounts":"Non-Profit Org Accounts (Receipts & Payments, Income & Expenditure)","fineco.bills-exchange":"Bills of Exchange","fineco.self-balancing-ledgers":"Self-Balancing Ledgers","fineco.constitutional-bodies":"Constitutional Bodies: CAG & Finance Commission","fineco.economics-basics":"Basic Concepts & Micro Economics Intro (PPC, Central Problems)","fineco.demand-supply":"Theory of Demand & Supply (Elasticity, Consumer Behaviour)","fineco.production-cost":"Theory of Production & Cost (Returns to Scale)","fineco.market-forms":"Forms of Market & Price Determination","fineco.indian-economy":"Indian Economy: Sectors (Agriculture, Industry, Services)","fineco.national-income":"National Income (Concepts & Measurement)","fineco.population":"Population & Growth","fineco.poverty-unemployment":"Poverty & Unemployment","fineco.infrastructure":"Infrastructure (Energy, Transport, Communication)","fineco.economic-reforms":"Economic Reforms since 1991 (LPG & Disinvestment)","fineco.money-banking":"Money & Banking (RBI, Commercial Banks, Monetary Policy)","fineco.budget-fiscal":"Budget, Fiscal Deficit, BoP & FRBM Act","fineco.it-governance":"Role of IT in Governance","fineco.other":"Other / Uncategorized Finance & Economics"};
 function canonSubject(s) {
@@ -574,6 +617,7 @@ async function parseFiguresDocx(file) {
 /* ══════════════════════════════════════════════════════════
    State
    ══════════════════════════════════════════════════════════ */
+let sets = {};          // TSSC-UPSI-SEC-V1: whole sectional sets by prefix; the table shows the 4 tests each one is split into
 let mocks = [];         // [{prefix, meta, files:{qEn,qHi,sEn,sHi}, docxFile, docx, rows:{}, issues, existing, selected, dupMode}]
 let looseDocx = [];     // docx files not matched by prefix
 let report = [];
@@ -592,7 +636,7 @@ drop.addEventListener('drop', e => ingest([...e.dataTransfer.files]));
 document.getElementById('fileInput').addEventListener('change', e => ingest([...e.target.files]));
 
 window.resetAll = () => {
-  mocks = []; looseDocx = []; report = [];
+  mocks = []; sets = {}; looseDocx = []; report = [];
   document.getElementById('fileInput').value = '';
   document.getElementById('manifestCard').style.display = 'none';
   document.getElementById('runCard').style.display = 'none';
@@ -608,7 +652,9 @@ async function ingest(fileList) {
   document.getElementById('fileCount').textContent = fileList.length + ' files';
 
   const byPrefix = {};
+  mocks = mocks.filter(p => !p.setPrefix);                        /* TSSC-UPSI-SEC-V1: tests of a set are made again from the whole set below */
   for (const p of mocks) byPrefix[p.prefix] = p;
+  for (const p of Object.values(sets)) byPrefix[p.prefix] = p;
 
   let skipped = 0;
   for (const f of csvs) {
@@ -639,7 +685,7 @@ async function ingest(fileList) {
     if (!target) {
       const dm = metaFromDocxTitle(parsed.title);
       target = mocks.find(p =>
-        dm.mockNum && dm.mockNum === p.meta.mockNum &&
+        dm.mockNum && dm.mockNum === p.meta.mockNum && !!dm.isSet === !!p.meta.isSet &&
         (!dm.year || dm.year === p.meta.year) &&
         (!dm.tier || dm.tier === p.meta.tier) && !p.docxFile);
     }
@@ -662,6 +708,16 @@ async function ingest(fileList) {
       catch (e) { log(`Failed to read ${f.name}: ${e.message}`, 'err'); }
     }
   }
+  /* TSSC-UPSI-SEC-V1: a sectional set becomes its 4 tests */
+  sets = {};
+  mocks = mocks.flatMap(p => {
+    if (!p.meta.isSet) return [p];
+    sets[p.prefix] = p;
+    const tests = splitSet(p);
+    log(`${p.prefix}: sectional set ${p.meta.mockNum} → ${tests.map(t => `${uppSec(t.meta).name} ${(t.rows.qEn || []).length} Qs`).join(' · ')}`, tests.length === 4 ? 'ok' : 'warn');
+    if (!tests.length) log(`${p.prefix}: no question rows found in this set`, 'err');
+    return tests;
+  });
 
   document.getElementById('mockCount').textContent = mocks.length + ' mocks';
   if (skipped) log(`${skipped} file(s) skipped.`, 'warn');
@@ -688,7 +744,8 @@ function renderManifest() {
     const docxOpts = ['<option value="">— none —</option>']
       .concat(looseDocx.map((d, di) =>
         `<option value="${di}" ${p.docxFile === d.file ? 'selected' : ''}>${cleanName(d.file.name)}</option>`));
-    const docxCell = p.docxFile && !looseDocx.some(d => d.file === p.docxFile)
+    const docxCell = p.setPrefix && !p.docxFile ? '<span class="muted">none yet — drop the set\'s .docx in step 1</span>'
+      : p.docxFile && !looseDocx.some(d => d.file === p.docxFile)
       ? `<span class="mono">${cleanName(p.docxFile.name)}</span><br>
          <span class="muted mono">${p.docx ? p.docx.questions.length + ' fig Qs' : ''}</span>`
       : `<select onchange="assignDocx(${i}, this.value)">${docxOpts.join('')}</select>`;
@@ -701,7 +758,7 @@ function renderManifest() {
             ${EXAMS.includes(p.meta.exam) ? '' : `<option value="${p.meta.exam}" selected>${p.meta.exam} ✗</option>`}
           </select></td>
       <td><select onchange="setMeta(${i},'tier',this.value)">
-            <option value="tier1" selected>tier1 (full mock)</option>
+            ${p.setPrefix ? `<option value="${p.meta.tier}" selected>${p.meta.tier} (${uppSec(p.meta).min} min)</option>` : '<option value="tier1" selected>tier1 (full mock)</option>'}
           </select></td>
       <td><input type="number" min="1" value="${p.meta.mockNum}" onchange="setMeta(${i},'mockNum',this.value)"></td>
       <td><input value="${p.meta.year}" onchange="setMeta(${i},'year',this.value)"></td>
@@ -728,6 +785,7 @@ window.toggleAll = (el) => {
 };
 window.setMeta = (i, k, v) => {
   mocks[i].meta[k] = v.trim();
+  if (k === 'mockNum') mocks[i].existing = null;
   document.getElementById('mid-' + i).textContent = buildMockId(mocks[i].meta, 'en');
 };
 window.setDup = (i, v) => { mocks[i].dupMode = v; };
@@ -746,7 +804,17 @@ function validateMock(p) {
   const m = p.meta;
   if (!m.exam)    errs.push('exam is not set');
   else if (m.exam !== 'up-police-si') errs.push(`these look like ${m.exam} files — this uploader is for UP Police SI mocks only`);
-  if (m.tier !== 'tier1') errs.push('tier must be tier1 — the UP Police SI mocks are one paper');
+  const sec = uppSec(m);      /* TSSC-UPSI-SEC-V1 */
+  if (!sec && m.tier !== 'tier1') errs.push('tier must be tier1 (full mock), or the files must be a sectional set');
+  if (sec) {
+    if (!(parseInt(m.mockNum) >= 1 && parseInt(m.mockNum) <= 50)) errs.push('the set number must be 1 to 50');
+    if (!isPatch() && p.setRows !== UPP_QCOUNT) errs.push(`the set has ${p.setRows} questions — a sectional set has ${UPP_QCOUNT}`);
+    if (p.setStray.length) errs.push(`question number(s) outside 1–160 in the set: ${p.setStray.join(', ')}`);
+    for (const k of ['qEn','qHi']) {
+      const wrong = (p.rows[k] || []).filter(r => canonSubject(r.subject) !== sec.subject);
+      if (wrong.length) errs.push(`${k === 'qEn' ? 'EN' : 'HI'}: set Q${wrong.slice(0, 10).map(r => parseInt(r.qNum) + sec.from - 1).join(', Q')}${wrong.length > 10 ? '…' : ''} should be ${sec.subject} — a set is grouped Hindi 1–40, Law/GK 41–80, Numerical 81–120, Reasoning 121–160`);
+    }
+  }
   const canonSet = CANON_SET;
   if (!m.mockNum) errs.push('mock number is not set — it is what the mockId is built from');
   else if (!/^\d{1,3}$/.test(m.mockNum)) errs.push('mock number must be a whole number');
@@ -784,7 +852,7 @@ function validateMock(p) {
       return hiKey[n] && hiKey[n] !== (r.correct || '').trim(); });
     if (clash.length) errs.push(`answer key differs between EN and HI at Q${clash.map(r => r.qNum).join(', Q')}`);
   }
-  const want = UPP_QCOUNT;
+  const want = sec ? sec.q : UPP_QCOUNT;
   if (isPatch()) {
     /* TSSC-PATCH-V1 */
     warns.push(`PATCH MODE — only Q${qEn.map(r => parseInt(r.qNum)).join(', Q')} will be rewritten; the mock card is not touched`);
@@ -794,7 +862,7 @@ function validateMock(p) {
       const rndP = (p.existing.en.random || 0) + (p.existing.hi.random || 0);
       if (rndP) errs.push(`patch mode: ${rndP} existing question(s) have random IDs, so single rows cannot be replaced safely — re-upload the full mock instead`);
     }
-  } else if (qEn.length && qEn.length !== want) errs.push(`${qEn.length} questions — a UP Police SI mock has ${want}`);
+  } else if (qEn.length && qEn.length !== want) errs.push(`${qEn.length} questions — a UP Police SI ${sec ? sec.name + ' sectional test' : 'mock'} has ${want}`);
   /* TSSC-UPSI-MOCK-V1 — numbering 1–160 with no gap, and the four sections of 40 of the March 2026 papers (full uploads only). */
   if (!isPatch()) for (const [rows, label] of [[qEn,'EN'],[qHi,'HI']]) {
     if (rows.length !== want) continue;
@@ -802,7 +870,7 @@ function validateMock(p) {
     for (let n = 1; n <= want; n++) if (!have.has(n)) gap.push(n);
     if (gap.length) errs.push(`${label}: Q${gap.slice(0, 10).join(', Q')} missing from the numbering`);
     const cnt = {}; rows.forEach(r => { const s = canonSubject(r.subject); cnt[s] = (cnt[s] || 0) + 1; });
-    for (const [s, [lo, hi]] of Object.entries(UPP_SPLIT)) {
+    if (!sec) for (const [s, [lo, hi]] of Object.entries(UPP_SPLIT)) {
       const c = cnt[s] || 0;
       if (c < lo || c > hi) warns.push(`${label}: ${c} ${s} questions — the paper has ${lo === hi ? lo : lo + '–' + hi}`);
     }
@@ -1046,7 +1114,7 @@ function buildDocs(p, lang, imgUrls, isNew, patch) {
   const sol = {}; sRows.forEach(r => sol[parseInt(r.qNum)] = r);
   const m = p.meta;
   const mid = buildMockId(m, lang);
-  const num = parseInt(m.mockNum);
+  const num = uppStoredNum(m);   /* the stored number (TSSC-UPSI-SEC-V1) */
   const now = new Date();
 
   return qRows.map(r => {
@@ -1059,7 +1127,7 @@ function buildDocs(p, lang, imgUrls, isNew, patch) {
 
     const data = {
       mockId: mid,
-      exam: m.exam, tier: m.tier, type: 'mock',
+      exam: m.exam, tier: uppStoredTier(m), type: 'mock',
       language: lang, lang,
       mockNum: num, mockSeriesNum: num,
       qNum,
@@ -1263,8 +1331,9 @@ window.runAll = async () => {
           const subCounts = {};
           rows.forEach(r => { const s = canonSubject(r.subject); subCounts[s] = (subCounts[s] || 0) + 1; });
           const card = {
-            mockId: mid, exam: p.meta.exam, tier: p.meta.tier, lang, language: lang,
-            seriesNum: parseInt(p.meta.mockNum), mockNum: parseInt(p.meta.mockNum),
+            mockId: mid, exam: p.meta.exam, tier: uppStoredTier(p.meta), lang, language: lang,
+            seriesNum: uppStoredNum(p.meta), mockNum: uppStoredNum(p.meta), testNum: parseInt(p.meta.mockNum),
+            kind: uppSec(p.meta) ? 'sectional' : 'full', sectionKey: uppSec(p.meta) ? uppSec(p.meta).key : '',
             title: p.meta.title || defaultTitle(p.meta),
             totalQuestions: rows.length, subjectCounts: subCounts,
             duration: tierOpts(p.meta.tier).duration,
@@ -1274,8 +1343,8 @@ window.runAll = async () => {
             series: 'up-police-si-2026', paywallModule: 'up-police-si-mocks',
             sessions: [{ from: 1, to: rows.length, minutes: tierOpts(p.meta.tier).duration, negative: tierOpts(p.meta.tier).negMark }],   /* one clock */
             sections: [{ name: 'All Questions', from: 1, to: rows.length }],
-            mixedOrder: true,
-            isFree: parseInt(p.meta.mockNum) <= UPP_FREE_UPTO,
+            mixedOrder: !uppSec(p.meta),
+            isFree: parseInt(p.meta.mockNum) <= (uppSec(p.meta) ? 1 : UPP_FREE_UPTO),
             isPublished: publish, updatedAt: new Date()
           };
           if (p.meta.year) card.year = p.meta.year;

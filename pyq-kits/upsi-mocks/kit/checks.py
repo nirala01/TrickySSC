@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fails (exit 1) if a built mock breaks BLUEPRINT.md.   usage: python3 kit/checks.py mNN
+"""Fails (exit 1) if a built mock breaks BLUEPRINT.md.   usage: python3 kit/checks.py mNN (full mock)  |  sNN (sectional set)
 python3 kit/checks.py --real   tests the topic ranges below on the four real March 2026 shifts (must print 'ok' four times)"""
 import sys; sys.dont_write_bytecode = True
 import csv, glob, os, re
@@ -62,7 +62,7 @@ if sys.argv[1] == '--real':
         err.clear(); topics(meta(f'{PYQ}/2026/s{i}')); print(f'2026/s{i}:', err or 'ok')
     sys.exit()
 
-mid = sys.argv[1]; num = int(mid[1:]); D = os.path.abspath(f'{KIT}/../mocks/{mid}'); P = f'up-police-si-2026-mock-{num:02d}'; M = meta(D); topics(M)
+mid = sys.argv[1]; num = int(mid[1:]); SET = mid[0] == 's'; D = os.path.abspath(f'{KIT}/../mocks/{mid}'); P = f'up-police-si-2026-{"sec-set" if SET else "mock"}-{num:02d}'; M = meta(D); topics(M)
 def rd(k): return list(csv.DictReader(open(f'{D}/out/{P}-{k}.csv', encoding='utf-8-sig')))
 qe, qh, se, sh = rd('questions-EN'), rd('questions-HI'), rd('solutions-EN'), rd('solutions-HI')
 for k, r in (('questions-EN', qe), ('questions-HI', qh), ('solutions-EN', se), ('solutions-HI', sh)):
@@ -72,15 +72,22 @@ if [r['chapterId'] for r in qe] != [M[n][1] for n in sorted(M)]: bad('CSVs are o
 # ---- template: the real shift this mock copies ----
 tpl = (num - 1) % 4 + 1; real = meta(f'{PYQ}/2026/s{tpl}')
 same = [sum(M[n][1] == real[n][1] for n in range(s * 40 + 1, s * 40 + 41)) for s in range(4)]
-for s, k in enumerate(same):
-    if k < 30: bad(f'section {s + 1}: only {k} of 40 questions have the topic of the same place in T{tpl} (2026/s{tpl}); 30 wanted')
+for s, k in enumerate(same):      # a sectional set follows no template
+    if k < 30 and not SET: bad(f'section {s + 1}: only {k} of 40 questions have the topic of the same place in T{tpl} (2026/s{tpl}); 30 wanted')
 
 # ---- difficulty (BLUEPRINT section 4) ----
 LEVEL = [(1, 8, 108, 44, 8), (9, 17, 104, 47, 9), (18, 25, 99, 51, 10), (26, 35, 90, 57, 13), (36, 50, 80, 64, 16)]
 d = Counter(v[2] for v in M.values()); want = next(x[2:] for x in LEVEL if x[0] <= num <= x[1])
-if (d['easy'], d['moderate'], d['hard']) != want: bad('difficulty', dict(d), 'expected easy/moderate/hard', want)
+# a sectional set: each section is a test of its own, so each has its own level (README, "Sectional sets")   (Hindi, Law/GK, Numerical, Reasoning)
+SETLEVEL = [(1, 8, (27, 11, 2), (25, 11, 4), (28, 12, 0), (28, 10, 2)), (9, 17, (26, 12, 2), (24, 11, 5), (27, 13, 0), (27, 11, 2)), (18, 25, (25, 13, 2), (23, 12, 5), (26, 13, 1), (25, 13, 2)),
+            (26, 35, (23, 14, 3), (20, 14, 6), (24, 15, 1), (23, 14, 3)), (36, 50, (20, 16, 4), (19, 15, 6), (20, 18, 2), (21, 15, 4))]
+if SET:
+    for s, w in enumerate(next(x[2:] for x in SETLEVEL if x[0] <= num <= x[1])):
+        c = Counter(M[n][2] for n in range(s * 40 + 1, s * 40 + 41)); c = (c['easy'], c['moderate'], c['hard'])
+        if c != w: bad('section', s + 1, 'difficulty', c, 'expected easy/moderate/hard', w)
+elif (d['easy'], d['moderate'], d['hard']) != want: bad('difficulty', dict(d), 'expected easy/moderate/hard', want)
 hard = [sum(M[n][2] == 'hard' for n in range(s * 40 + 1, s * 40 + 41)) for s in range(4)]
-if num <= 25 and not (4 <= hard[1] <= 6 and 2 <= hard[0] <= 3 and hard[2] <= 1 and 1 <= hard[3] <= 2): bad('hard questions by section', hard, '(Hindi 2-3, Law/GK 4-6, Numerical 0-1, Reasoning 1-2)')
+if num <= 25 and not SET and not (4 <= hard[1] <= 6 and 2 <= hard[0] <= 3 and hard[2] <= 1 and 1 <= hard[3] <= 2): bad('hard questions by section', hard, '(Hindi 2-3, Law/GK 4-6, Numerical 0-1, Reasoning 1-2)')
 
 # ---- answers ----
 ks = ''.join(r['correct'] for r in qe); key = Counter(ks)
@@ -88,7 +95,16 @@ for x in 'ABCD':
     if not 33 <= key[x] <= 47: bad('answer', x, 'used', key[x], 'times (33-47 wanted)')
     for s in range(4):
         if not 6 <= ks[s * 40:s * 40 + 40].count(x) <= 14: bad('answer', x, 'in section', s + 1, 'used', ks[s * 40:s * 40 + 40].count(x), 'times')
-if re.search(r'(.)\1\1\1', ks): bad('the same answer four times in a row')
+if any(re.search(r'(.)\1\1\1', ks[s * 40:s * 40 + 40]) for s in range(4)) or (not SET and re.search(r'(.)\1\1\1', ks)): bad('the same answer four times in a row')
+if SET:
+    for s in range(4):
+        for x in 'ABCD':
+            if not 9 <= ks[s * 40:s * 40 + 40].count(x) <= 11: bad('answer', x, 'in section', s + 1, 'used', ks[s * 40:s * 40 + 40].count(x), 'times (9-11 wanted in a sectional set)')
+        for n in range(s * 40 + 1, s * 40 + 39):      # topics are mixed: never three of one chapter in a row (the passage stays together)
+            if M[n][1] == M[n + 1][1] == M[n + 2][1] != 'hindi.gadyansh': bad(n, 'three questions of one chapter in a row', M[n][1])
+    for k, rows in (('questions', qe + qh), ('solutions', se + sh)):      # the uploader numbers every test from Q1
+        for r in rows:
+            if re.search(r'\b(Q\.?\s?\d+|[Qq]uestion (no\.?\s?)?\d+)\b|प्रश्न (संख्या )?\d+|प्र\.\s?\d+', ' '.join(v for c, v in r.items() if c not in ('qNum',))): bad(r['qNum'], k, 'mentions a question number')
 
 # ---- every row ----
 dev = re.compile(r'[\u0900-\u097F]')
@@ -144,5 +160,5 @@ for r in qe:
     if r['chapterId'] in SOLCH and f"Q{r['qNum']}_sol.png" not in SOL: bad(r['qNum'], 'solution figure missing', r['chapterId'])
 if not os.path.exists(f'{D}/out/{P}-figures.docx'): bad('figures docx missing')
 
-print(mid, f'| T{tpl}, same topic at the same place {same}', '| level', dict(d), 'hard by section', hard, '| answers', dict(sorted(key.items())), '| question images', len(QF), 'on', len(FQ), 'questions | solution figures', len(SOL))
+print(mid, '| sectional set' if SET else f'| T{tpl}, same topic at the same place {same}', '| level', dict(d), 'hard by section', hard, '| answers', dict(sorted(key.items())), '| question images', len(QF), 'on', len(FQ), 'questions | solution figures', len(SOL))
 print('ERRORS:' if err else 'checks: none failed'); [print('  -', e) for e in err]; sys.exit(1 if err else 0)

@@ -1077,10 +1077,10 @@ html.tssc-dark .rv-diff.easy,body.tssc-dark .rv-diff.easy{color:#4ADE80;}html.ts
 
         <div class="instr-section-title">&#9201; Time &amp; Submission</div>
         <ol class="instr-list">
-          <li>This test runs on a <strong>single 120-minute timer</strong> for all 160 questions, as in the real exam. There is no sectional timing.</li>
+          <li>This test runs on a <strong>single <span id="instrMins">120</span>-minute timer</strong> for all <span class="instrQn">160</span> questions, as in the real exam. There is no sectional timing.</li>
           <li>When the timer reaches zero, the test is submitted automatically and your result is shown.</li>
           <li>You can finish early using the <strong>Submit Test</strong> button. Once submitted you <strong>cannot change</strong> any answer.</li>
-          <li>You may move freely between all 160 questions and attempt them in any order.</li>
+          <li>You may move freely between all <span class="instrQn">160</span> questions and attempt them in any order.</li>
         </ol>
 
         <div class="instr-section-title">&#128202; Question Palette</div>
@@ -1140,9 +1140,9 @@ html.tssc-dark .rv-diff.easy,body.tssc-dark .rv-diff.easy{color:#4ADE80;}html.ts
 
         <div class="instr-section-title">&#128218; Sections</div>
         <ol class="instr-list" start="9">
-          <li>This paper has <strong>160 questions on one clock</strong> in four sections of 40 questions and 100 marks each: General Hindi, Basic Law, Constitution &amp; General Knowledge, Numerical &amp; Mental Ability, and Mental Aptitude, IQ &amp; Reasoning.</li>
-          <li>To qualify, a candidate needs <strong>35% in each section</strong> and <strong>50% overall</strong>. Your result shows this check section by section.</li>
-          <li>Use the section tabs, <strong>Next &rarr;</strong> or the question palette to move anywhere in the paper at any time.</li>
+          <li id="instrSecLi">This paper has <strong>160 questions on one clock</strong> in four sections of 40 questions and 100 marks each: General Hindi, Basic Law, Constitution &amp; General Knowledge, Numerical &amp; Mental Ability, and Mental Aptitude, IQ &amp; Reasoning.</li>
+          <li id="instrQualLi">To qualify, a candidate needs <strong>35% in each section</strong> and <strong>50% overall</strong>. Your result shows this check section by section.</li>
+          <li id="instrTabsLi">Use the section tabs, <strong>Next &rarr;</strong> or the question palette to move anywhere in the paper at any time.</li>
           <li>The <strong>Mark for Review</strong> status indicates you want to revisit a question. If answered and marked, the answer <strong>will be evaluated</strong> unless the status is modified by you.</li>
         </ol>
 
@@ -1490,7 +1490,7 @@ window.__tsscResumeAdapter={
 
 /* TSSC-UPSI-PYQ-V1 (2026-12-14) — UP Police SI PYQ engine (exam up-police-si): 160 questions in 4 sections of 40 on a single 120-minute clock, +2.5, no negative marking, ported from test-upp.html.
    Earlier note: TSSC-SM-PYQ-V1 — RRB Station Master PYQ engine (exam rrb-sm): the RRB Section Controller CBT papers of 2026, 100 questions on a single 120-minute clock, +1 / −1/3. Ported from test-ntpc.html (18 Nov 2026). */
-const SECTION_DUR=120*60; // one 120-minute clock for the whole paper
+let SECTION_DUR=120*60; // one 120-minute clock for the whole paper; a sectional mock sets its own (TSSC-UPSI-SEC-V1)
 let curTS=0, tsRemaining=[], tsSubmitted=[];
 const SUBJECT_SHORT={
   'Basic Law, Constitution & General Knowledge':'Law & GK','Basic Law, Constitution and General Knowledge':'Law & GK','मूलविधि, संविधान एवं सामान्य ज्ञान':'Law & GK',
@@ -1563,7 +1563,17 @@ if(/^ssc-(cgl|chsl)_aic_mock\d+/i.test(mockId||'')){ location.replace('/mock-tes
 
 /* TSSC-UPSI-MOCK-V1 (2026-12-19) — this page also runs the UP Police SI full mocks:
    mockId up-police-si_tier1_mockN_<lang>. Any other series' mock goes to its own player, which has its own pass check. */
-const UPP_MOCK_N=(()=>{ const m=/^up-police-si_tier1_mock(\d{1,3})_(en|hi)$/.exec(mockId||''); return m?parseInt(m[1],10):0; })();
+const UPP_MOCK=(()=>{ const m=/^up-police-si_(tier1|sec)_mock(\d{1,3})_(en|hi)$/.exec(mockId||''); return m?{tier:m[1],n:parseInt(m[2],10)}:null; })();
+/* TSSC-UPSI-SEC-V1 (2026-12-23) — sectional mocks: up-police-si_sec_mockN_<lang>, separate 40-question tests with their own questions.
+   Stored N: 1-50 General Hindi, 51-100 Law/GK, 101-150 Numerical, 151-200 Reasoning; every section counts from Test 1. */
+const UPP_SEC=(UPP_MOCK&&UPP_MOCK.tier==='sec'&&UPP_MOCK.n>=1&&UPP_MOCK.n<=200)?[
+  {name:'General Hindi',hi:'सामान्य हिंदी',min:30,page:'up-police-si-hindi-mock-test.html'},
+  {name:'Law & GK',hi:'मूल विधि, संविधान एवं सामान्य ज्ञान',min:30,page:'up-police-si-law-gk-mock-test.html'},
+  {name:'Numerical Ability',hi:'संख्यात्मक योग्यता',min:30,page:'up-police-si-numerical-ability-mock-test.html'},
+  {name:'Reasoning',hi:'तर्कशक्ति',min:30,page:'up-police-si-reasoning-mock-test.html'}][Math.floor((UPP_MOCK.n-1)/50)]:null;
+const UPP_MOCK_N=!UPP_MOCK?0:(UPP_MOCK.tier==='sec'?(UPP_SEC?((UPP_MOCK.n-1)%50)+1:0):UPP_MOCK.n);   /* the number the student sees: Mock N, or Test N of the section */
+const UPP_MOCK_TITLE=UPP_SEC?('UP Police SI — '+UPP_SEC.name+' Sectional Test '+UPP_MOCK_N):('UP Police SI — Mock Test '+UPP_MOCK_N);
+if(UPP_SEC) SECTION_DUR=UPP_SEC.min*60;
 if(mockId&&!UPP_MOCK_N){ location.replace(/^up-police-constable_/i.test(mockId)?'/test-upp.html'+location.search:/^up-police/i.test(mockId)?'/up-police-si-mock-test.html':'/mock-test.html'+location.search); throw new Error('Not a UP Police SI mock'); }
 
 /* TSSC:PYQ-MOCKOFFER (TSSC-PYQCARDS-V1, 2026-11-02) — once a previous-year paper is finished, show the mock
@@ -1713,7 +1723,7 @@ function getStoredUser(){
    Full Access or All Access, read fresh from entitlements/{uid}. It fails closed: no pass, or a
    read that fails three times, never loads the questions. Previous year papers are never checked.
 =========================================================================== */
-const TG_MODULE='up-police-si-mocks', TG_FREE_UP_TO=2, TG_BUY_URL='up-police-si-mock-test.html';
+const TG_MODULE='up-police-si-mocks', TG_FREE_UP_TO=UPP_SEC?1:2, TG_BUY_URL=UPP_SEC?UPP_SEC.page:'up-police-si-mock-test.html';   /* TSSC-UPSI-SEC-V1: Test 1 of every section is free */
 let tgReadFailed=false, tgGateShown=false;
 function tgNeedsCheck(){ return UPP_MOCK_N>TG_FREE_UP_TO; }
 function tgGrantActive(g){
@@ -1749,7 +1759,7 @@ async function tgAllowed(uid){
   if(!tgNeedsCheck()) return true;
   if(await tgOwns(uid)) return true;
   if(tgReadFailed) tgCard('&#128260;','Could not verify your access','Your connection dropped while we were checking. If you have already unlocked the mocks, nothing is lost &mdash; just try again.','javascript:location.reload()','Try again');
-  else tgCard('&#128274;','Pass available soon<br><span lang="hi">पास जल्द उपलब्ध होगा</span>','The pass for Mock Test '+UPP_MOCK_N+' will be available soon. Mock 1 and 2 are free.<br><span lang="hi">मॉक टेस्ट '+UPP_MOCK_N+' का पास जल्द उपलब्ध होगा। मॉक 1 और 2 फ्री हैं।</span>',TG_BUY_URL,'See the mocks / मॉक देखें');
+  else tgCard('&#128274;','Pass available soon<br><span lang="hi">पास जल्द उपलब्ध होगा</span>',UPP_SEC?('The pass for '+UPP_SEC.name+' Sectional Test '+UPP_MOCK_N+' will be available soon. Test 1 of every section is free.<br><span lang="hi">'+UPP_SEC.hi+' सेक्शनल टेस्ट '+UPP_MOCK_N+' का पास जल्द उपलब्ध होगा। हर सेक्शन का टेस्ट 1 फ्री है।</span>'):('The pass for Mock Test '+UPP_MOCK_N+' will be available soon. Mock 1 and 2 are free.<br><span lang="hi">मॉक टेस्ट '+UPP_MOCK_N+' का पास जल्द उपलब्ध होगा। मॉक 1 और 2 फ्री हैं।</span>'),TG_BUY_URL,'See the mocks / मॉक देखें');
   return false;
 }
 
@@ -2064,7 +2074,7 @@ async function loadTest(){
         /* TSSC-UPSI-MOCK-V1: the card gives the title; the questions never fall back to exam + year */
         exam='up-police-si';
         try{ const snap=await Promise.race([getDoc(doc(db,'mock_tests',mockId)),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),5000))]); if(snap.exists()) mockMeta=snap.data(); }catch(e){console.warn('mock card failed',e.message);}
-        if(!mockMeta) mockMeta={title:'UP Police SI — Mock Test '+UPP_MOCK_N};
+        if(!mockMeta) mockMeta={title:UPP_MOCK_TITLE};
       } else if(allDocs.length===0 && (year||mNum)){
         const yv=year||mNum;
         allDocs=await fetchByYearSDK(exam,yv,heldOn)||await fetchByYearREST(exam,yv,heldOn);
@@ -2174,6 +2184,7 @@ async function loadTest(){
     if(_instrUser) _instrUser.textContent=currentUser?.displayName||'Student';
     const _instrMax=document.getElementById('instrMaxMarks');
     if(_instrMax) _instrMax.textContent=questions.length*2.5;
+    if(UPP_SEC) try{ document.querySelectorAll('.instrQn').forEach(x=>{ x.textContent=questions.length; }); document.getElementById('instrMins').textContent=UPP_SEC.min; document.getElementById('instrQualLi').style.display='none'; document.getElementById('instrTabsLi').innerHTML='Use <strong>Next &rarr;</strong> or the question palette to move anywhere in the test at any time.'; document.getElementById('instrSecLi').innerHTML='This is a <strong>'+UPP_SEC.name.replace('&','&amp;')+' sectional test</strong> of '+questions.length+' questions with its own questions: none of them is taken from the full mocks. <span lang="hi">यह '+UPP_SEC.hi+' का अलग टेस्ट है; इसके प्रश्न फुल मॉक से नहीं लिए गए हैं।</span>'; }catch(_){}   /* TSSC-UPSI-SEC-V1 */
     if(REVIEW_ID){ await tsscEnterReview(); return; }   /* TSSC-REVIEW-V1 */
     document.getElementById('loader').style.display='none';
     document.getElementById('instrScreen').style.display='flex';
@@ -2900,7 +2911,7 @@ window.togglePause=function(){_qtTick();
 /* TSSC-UPSI-QUAL-V1 — UP Police SI qualifying check: 35% in each of the four sections and 50% overall */
 function upsiQualify(stats,marks,maxMarks){
   const box=document.getElementById('upsiQual'); if(!box) return;
-  const names=Object.keys(stats); if(names.length<2){ box.style.display='none'; return; }
+  const names=Object.keys(stats); if(UPP_SEC||names.length<2){ box.style.display='none'; return; }
   const n1=v=>String(+(+v).toFixed(2));
   const row=(name,got,max,need,bold)=>{ const p=max?got/max*100:0, ok=got>=need-1e-9;
     return {ok:ok,html:'<div class="uq-row'+(bold?' tot':'')+'"><span class="uq-n">'+name+'</span><span class="uq-bar"><i class="'+(ok?'ok':'no')+'" style="width:'+Math.max(2,Math.min(100,p))+'%"></i><b style="left:'+(max?need/max*100:0)+'%"></b></span><span class="uq-m">'+n1(got)+' / '+n1(max)+'</span><span class="uq-t '+(ok?'ok':'no')+'">'+(ok?'✓ Cleared':'✕ Need '+n1(need))+'</span></div>'}; };

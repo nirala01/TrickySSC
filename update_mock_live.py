@@ -76,13 +76,18 @@ SERIES = {
     # TSSC-UPP-SEC-V1: UP Police Constable sectional mocks, 50 a subject, same one-running-number rule (cards data-mock="up-police-constable_sec_mockN")
     ("up-police-constable", "sec"): ["up-police-constable-gk-mock-test.html", "up-police-constable-hindi-mock-test.html",
                                      "up-police-constable-numerical-ability-mock-test.html", "up-police-constable-reasoning-mock-test.html"],
+    # TSSC-UPSI-SEC-V1: UP Police SI sectional mocks, 50 a section, same rule (cards data-mock="up-police-si_sec_mockN")
+    ("up-police-si", "sec"): ["up-police-si-hindi-mock-test.html", "up-police-si-law-gk-mock-test.html",
+                              "up-police-si-numerical-ability-mock-test.html", "up-police-si-reasoning-mock-test.html"],
 }
 # TSSC-RRBGD-V1: a "sec" page lists only these stored numbers; test 1 of each block of SEC_BLOCK is the free one
 SEC_PAGE_RANGE = {"rrb-group-d-maths-mock-test.html": (1, 25), "rrb-group-d-reasoning-mock-test.html": (26, 50),
                   "rrb-group-d-general-science-mock-test.html": (51, 75), "rrb-group-d-gk-mock-test.html": (76, 100),
                   "up-police-constable-gk-mock-test.html": (1, 50), "up-police-constable-hindi-mock-test.html": (51, 100),
-                  "up-police-constable-numerical-ability-mock-test.html": (101, 150), "up-police-constable-reasoning-mock-test.html": (151, 200)}
-SEC_BLOCK = {"rrb-group-d": 25, "up-police-constable": 50}   # tests in each subject's block
+                  "up-police-constable-numerical-ability-mock-test.html": (101, 150), "up-police-constable-reasoning-mock-test.html": (151, 200),
+                  "up-police-si-hindi-mock-test.html": (1, 50), "up-police-si-law-gk-mock-test.html": (51, 100),
+                  "up-police-si-numerical-ability-mock-test.html": (101, 150), "up-police-si-reasoning-mock-test.html": (151, 200)}
+SEC_BLOCK = {"rrb-group-d": 25, "up-police-constable": 50, "up-police-si": 50}   # tests in each subject's block
 # pages that show the "N Live" status bar for an exam's tiers
 BAR_PAGES = {
     "ssc-cgl":  ["ssc-cgl-mock-test.html", "ssc-cgl-tier-2-mock-test.html",

@@ -44,6 +44,27 @@ Read them with the artifact file tool (`read_file` with `paths`), add new ones w
 
 Hard questions in band A: Hindi 2–3, Law/GK 4–6, Numerical 0–1, Reasoning 1–2.
 
+## Sectional sets (sNN)
+
+A set is built like a full mock: same steps, source format, checks, dedup and private store. Only these things differ:
+
+- Folder `mocks/sNN`, set number 01–50. All commands take `sNN` in place of `mNN` (`build_mock.py s01`, `checks.py s01`, `dedup.py check s01`, `dedup.py add s01`, `store.py pack s01`).
+- 160 **new** questions: General Hindi Q1–40, Law / Constitution / GK Q41–80, Numerical Q81–120, Reasoning Q121–160. Never a full mock cut into sections.
+- Topic counts: blueprint section 3. No template: inside each section the topics are mixed (never three of one chapter in a row; only the passage stays together).
+- Each section is a test of its own: the four answers are spread evenly inside it (9–11 each), it has its own level, and no question or solution may mention another question's number (the uploader numbers every test from Q1).
+
+| Sets | Hindi (E/M/H) | Law/GK | Numerical | Reasoning |
+|---|---|---|---|---|
+| 1–8 | 27/11/2 | 25/11/4 | 28/12/0 | 28/10/2 |
+| 9–17 | 26/12/2 | 24/11/5 | 27/13/0 | 27/11/2 |
+| 18–25 | 25/13/2 | 23/12/5 | 26/13/1 | 25/13/2 |
+| 26–35 | 23/14/3 | 20/14/6 | 24/15/1 | 23/14/3 |
+| 36–50 | 20/16/4 | 19/15/6 | 20/18/2 | 21/15/4 |
+
+- **Wider dedup:** put the other private stores in `kit/index/ext/` (`groupd.jsonl`, `sm.jsonl`, `smlive.jsonl`; not in the repo). `dedup.py` then also reads them and the RRB Group D papers of 2022, 2024 and 2025. The script does not see a fact asked the other way round, the same logic with new names, or the same figure object: read the nearest questions of all 160 by eye.
+- Files: `up-police-si-2026-sec-set-NN-questions-EN.csv` (and the rest). Drop all five in `batch-uploader-upsi-mock.html`: it splits the set into 4 tests of 40 questions and 30 minutes.
+- Ids: `up-police-si_sec_mockN_en` / `_hi`, one running number: N = set number for Hindi, +50 Law/GK, +100 Numerical, +150 Reasoning. Students see Test 1–50 in every section. +2.5 / 0. Test 1 of every section is free.
+
 ## Names
 
 - Files: `up-police-si-2026-mock-NN-questions-EN.csv` (and questions-HI, solutions-EN, solutions-HI, figures.docx)

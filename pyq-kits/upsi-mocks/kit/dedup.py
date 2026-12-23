@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Strict dedup for the UP Police SI mocks. Same method and same verdicts as the Constable kit (it runs pyq-kits/upp-mocks/kit/dedup.py).
 
+  (mNN = full mock, sNN = sectional set: both go through the same index)
   python3 kit/dedup.py check mNN        compare mocks/mNN with everything below, and with itself
   python3 kit/dedup.py add mNN          (only after a clean check) put mocks/mNN into kit/index/mocks.jsonl
   python3 kit/dedup.py find "text" ...  nearest questions already used (use it while writing)
@@ -11,12 +12,14 @@
 Compared with:
   ../upp-mocks/kit/index/bank.jsonl.gz  in the repo: all UP Police SI and Constable PYQs and the other banks of the Constable kit
   kit/index/upp-mocks.jsonl             every Constable mock = "mocks.jsonl" of the private page "UPP mock store"   (private, not in the repo)
-  kit/index/mocks.jsonl                 every SI mock built so far = "mocks.jsonl" of the private page "UPSI mock store" (private, not in the repo)
+  kit/index/mocks.jsonl                 every SI mock and sectional set built so far = "mocks.jsonl" of the private page "UPSI mock store" (private, not in the repo)
+  kit/index/ext/*.jsonl                 wider check, read when present: Group D, Station Master and other private stores (private, not in the repo)
+  ../groupd2022, groupd2024, groupd2025 wider check, in the repo: the RRB Group D papers (read when kit/index/ext/ has a file)
 
 REPEAT -> replace the question, always.   LOOK -> replace it, or write the reason in mocks/mNN/dedup_ok.json {"<qNum>": "why it is a different question"}.
 """
 import sys; sys.dont_write_bytecode = True
-import os, json, gzip, importlib.util
+import os, glob, json, gzip, importlib.util
 KIT = os.path.dirname(os.path.abspath(__file__)); BASE = os.path.dirname(KIT); UPP = os.path.abspath(f'{BASE}/../upp-mocks/kit')
 sp = importlib.util.spec_from_file_location('upp_dedup', f'{UPP}/dedup.py'); E = importlib.util.module_from_spec(sp); sp.loader.exec_module(E)
 MOCKS, UPPM = f'{KIT}/index/mocks.jsonl', f'{KIT}/index/upp-mocks.jsonl'
@@ -30,6 +33,15 @@ def load():
         if not os.path.exists(path): sys.exit(f'STOP: {os.path.relpath(path, BASE)} is missing, so earlier mocks would not be checked. Save it from the private page "{page}" first (kit/README.md).')
         for x in open(path, encoding='utf-8'):
             if x.strip(): r = json.loads(x); r['id'] = tag + r['id']; B.append(r)        # UPP-m01 Q5 = Constable Mock 1
+    ext = sorted(glob.glob(f'{KIT}/index/ext/*.jsonl'))
+    for path in ext:
+        for x in open(path, encoding='utf-8'):
+            if x.strip():
+                r = json.loads(x)
+                if not r['id'].startswith(('UPPmock/', 'UPSImock/')): r['id'] = os.path.basename(path)[:-6] + '/' + r['id']; B.append(r)      # those two are already read above
+    if ext:
+        for k in ('groupd2022', 'groupd2024', 'groupd2025'):
+            for d in sorted(glob.glob(f'{BASE}/../{k}/*/src_a.txt')): B += [r for r in E.src_records(os.path.dirname(d), f'{k}/{d.split("/")[-2]}') if len(r['t']) > 8]
     return B
 class Index(E.Index):      # stems like 'कौन-सा शब्द तत्सम है?' have dozens of equal matches: look at all of them, not only the first 25
     def near(s, r, k=12): return super().near(r, 600 if k == 25 else k)
