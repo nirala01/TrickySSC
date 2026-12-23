@@ -18,8 +18,19 @@ Numbers only. Never write question text here: this repo is public.
 |---|---|---|---|---|---|---|
 | 1 | 1 / 51 / 101 / 151 | 108/44/8 | 2026-12-23 | 0 repeats, 20 looked at and kept, added to the index | passed | not yet |
 | 2 | 2 / 52 / 102 / 152 | 108/44/8 | 2026-12-23 | 0 repeats, 17 looked at and kept, added to the index | passed | not yet |
+| 3 | 3 / 53 / 103 / 153 | 108/44/8 | 2026-12-23 | 0 repeats, 18 looked at and kept, added to the index | passed | not yet |
 
-**Next sectional set: Set 3 (s03)** – ids 3 / 53 / 103 / 153, level band of Sets 1-8 (Hindi 27/11/2, Law-GK 25/11/4, Numerical 28/12/0, Reasoning 28/10/2).
+**Next sectional set: Set 4 (s04)** – ids 4 / 54 / 104 / 154, level band of Sets 1-8 (Hindi 27/11/2, Law-GK 25/11/4, Numerical 28/12/0, Reasoning 28/10/2).
+
+## 2026-12-23 – Sectional Set 3
+- 4 x 40 questions; hard by section 2 / 4 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 25 solution figures.
+- Dedup against 91,060 questions (own bank, Constable, Group D, Station Master, Group D PYQs): nearest old questions of all 160 read; final check 0 repeats, 18 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. 2 current affairs facts (July and November 2026) and the changed laws checked by web search.
+- Uploader test with a test database: 4 tests, 320 question docs, 47 images, right ids, 0 errors.
+- Group D Mocks 37 and 38 came in during the build; read by eye, 2 questions replaced because of them.
+- Lesson: check the right triangle of a direction question as a mirror image too (left turns against right turns); two were found that way.
+- Lesson: a family question with a man in place of a woman is the same question. Compare the chain, not the names.
+- Lesson: in `raw_c` / `raw_d` no body line may begin with the letter T, S or F and a space (also in letter-code solutions); `build_mock.py` stops on it.
 
 ## 2026-12-23 – Sectional support + Set 1
 - Kit: `build_mock.py`, `checks.py`, `dedup.py`, `store.py` accept `sNN`; rules in `kit/README.md`, "Sectional sets". `dedup.py` also reads the files in `kit/index/ext/` (git-ignored) for the wider check.
