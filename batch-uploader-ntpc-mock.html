@@ -153,7 +153,8 @@
       their filename prefix (e.g. <span class="mono">rrb-ntpc-grad-2026-mock-01-</span>).
       This uploader is for <b>RRB NTPC only</b> — every mock is saved with exam <span class="mono">rrb-ntpc</span>, tier <span class="mono">cbt1</span> and a mockId like
       <span class="mono">rrb-ntpc_cbt1_mock1_en</span>, which is what the NTPC mock pages and the subject-wise tests look for. Mock 1, 2 and 3 are free; the rest sit behind the <span class="mono">rrb-ntpc-mocks</span> pass.
-      An NTPC mock has <b>100 questions in ONE mixed section</b>: General Awareness 40, Mathematics 30 and General Intelligence and Reasoning 30, in the file order (the real exam order), on one 90-minute clock; +1 each, −1/3 per wrong answer.
+      <b>CBT 2 mocks (TSSC-GRADCBT2-V1):</b> a file name with <span class="mono">cbt2</span> in it (e.g. <span class="mono">rrb-ntpc-grad-cbt2-2026-mock-01-questions-EN.csv</span>) is saved with tier <span class="mono">cbt2</span> and a mockId like <span class="mono">rrb-ntpc_cbt2_mock1_en</span>: <b>120 questions in ONE mixed section</b> (General Awareness 50, Mathematics 35, Reasoning 35, in the file order, as in the real paper), 90 minutes. Stored Mock 1-30 = Selection Level Mock 1-30, 31-50 = Topper Level Mock 1-20; Mock 1, 2 and 31 (Topper Level Mock 1) are free. Any other count or subject split is blocked.<br>
+      A CBT 1 mock has <b>100 questions in ONE mixed section</b>: General Awareness 40, Mathematics 30 and General Intelligence and Reasoning 30, in the file order (the real exam order), on one 90-minute clock; +1 each, −1/3 per wrong answer.
       The subject of every question is read from its own row, so the rows are <b>not</b> expected in subject blocks.
       <b>The HI file is the whole paper in Hindi on the same key</b>, so the EN/HI answer key and subject must match on all 100.
       Each mock wants 4 CSVs (<span class="mono">questions-EN / questions-HI / solutions-EN / solutions-HI</span>).
@@ -373,7 +374,8 @@ function metaFromPrefix(prefix) {
   const exam = p.match(/ssc[-_]?(cgl|chsl|mts|gd|cpo|jht|je)/);
   meta.exam = /rrb[-_]?ntpc/.test(p) ? 'rrb-ntpc' : (exam ? 'ssc-' + exam[1] : 'rrb-ntpc');   // NTPC uploader: default to NTPC when the prefix names no exam
 
-  // NTPC mocks are CBT-1 papers: tier is always cbt1
+  // TSSC-GRADCBT2-V1: "cbt2" / "cbt-2" in the file name = a CBT 2 mock (120 Qs); every other file is CBT 1
+  if (/cbt[-_ ]?2/.test(p)) meta.tier = 'cbt2';
 
   const yr = p.match(/(20\d{2})/);
   if (yr) meta.year = yr[1];
@@ -400,7 +402,13 @@ function buildMockId(m, lang) {
   return `${m.exam}_${m.tier}_mock${m.mockNum}_${lang}`.toLowerCase().replace(/\s+/g, '-');
 }
 
+/* TSSC-GRADCBT2-V1 — the CBT 2 series: stored Mock 1-30 = Selection Level, 31-50 = Topper Level Mock 1-20 */
+const GC2_TOPPER_FROM = 31, GC2_TOTAL = 50;
+const isC2 = m => (m && m.tier) === 'cbt2';
+const gc2Free = n => n === 1 || n === 2 || n === GC2_TOPPER_FROM;
 function defaultTitle(m) {
+  if (isC2(m)) { const n = parseInt(m.mockNum) || 0;
+    return n >= GC2_TOPPER_FROM ? `RRB NTPC Graduate CBT 2 Topper Level Mock ${n - GC2_TOPPER_FROM + 1}` : `RRB NTPC Graduate CBT 2 Selection Level Mock ${n || ''}`; }
   const examName = (m.exam || '').replace('ssc-', 'SSC ').replace('rrb-', 'RRB ').toUpperCase();
   return `${examName} — Mock Test ${m.mockNum}`;
 }
@@ -437,7 +445,8 @@ const CANON_SET_T1 = new Set(['General Awareness','Mathematics','General Intelli
 const CANON_SET_T2 = CANON_SET_T1;
 const CANON_SET = CANON_SET_T1;
 const NTPC_WANT = { 'General Awareness': 40, 'Mathematics': 30, 'General Intelligence and Reasoning': 30 };
-const CHSL_QCOUNT = { cbt1: 100, tier1: 100, tier2: 100 };
+const NTPC_WANT_C2 = { 'General Awareness': 50, 'Mathematics': 35, 'General Intelligence and Reasoning': 35 };   /* TSSC-GRADCBT2-V1 */
+const CHSL_QCOUNT = { cbt1: 100, cbt2: 120, tier1: 100, tier2: 100 };
 function canonSubject(s) {
   const k = (s || '').trim().toLowerCase();
   return SUBJECT_CANON[k] || s || '';
@@ -711,7 +720,8 @@ function renderManifest() {
             ${EXAMS.map(e => `<option value="${e}" ${p.meta.exam === e ? 'selected' : ''}>${e}</option>`).join('')}
           </select></td>
       <td><select onchange="setMeta(${i},'tier',this.value)">
-            <option value="cbt1" selected>cbt1 (NTPC CBT-1)</option>
+            <option value="cbt1" ${p.meta.tier !== 'cbt2' ? 'selected' : ''}>cbt1 (NTPC CBT-1 · 100 Qs)</option>
+            <option value="cbt2" ${p.meta.tier === 'cbt2' ? 'selected' : ''}>cbt2 (NTPC CBT-2 · 120 Qs)</option>
           </select></td>
       <td><input type="number" min="1" value="${p.meta.mockNum}" onchange="setMeta(${i},'mockNum',this.value)"></td>
       <td><input value="${p.meta.year}" onchange="setMeta(${i},'year',this.value)"></td>
@@ -757,7 +767,12 @@ function validateMock(p) {
   if (!m.exam)    errs.push('exam is not set');
   else if (/ntpc[-_]?ug/i.test(p.prefix || '')) errs.push('this looks like an RRB NTPC UG mock (prefix has "ntpc-ug") — upload it with batch-uploader-ntpc-ug-mock.html, not here');   /* TSSC-NTPCUG-V1 */
   else if (m.exam !== 'rrb-ntpc') errs.push(`exam is "${m.exam}" — this uploader is for RRB NTPC only; use the CGL / CHSL / GD / MTS uploaders for other exams`);
-  if (m.tier !== 'cbt1') errs.push('tier must be cbt1 — the RRB NTPC mocks are CBT-1 papers');
+  if (m.tier !== 'cbt1' && m.tier !== 'cbt2') errs.push('tier must be cbt1 or cbt2');
+  /* TSSC-GRADCBT2-V1 — the file name and the tier must agree, so a CBT 2 paper is never saved over a CBT 1 mock (or the other way) */
+  const nameC2 = /cbt[-_ ]?2/i.test(p.prefix || '');
+  if (m.tier === 'cbt2' && !nameC2) errs.push('tier is cbt2 but the file names have no "cbt2" — CBT 2 files are named rrb-ntpc-grad-cbt2-2026-mock-NN-…');
+  if (m.tier === 'cbt1' && nameC2) errs.push('the file names say cbt2 but tier is cbt1 — set tier to cbt2');
+  if (m.tier === 'cbt2' && m.mockNum && (parseInt(m.mockNum) < 1 || parseInt(m.mockNum) > GC2_TOTAL)) errs.push(`CBT 2 mock number must be 1 to ${GC2_TOTAL} (1-30 Selection Level, 31-50 Topper Level) — got ${m.mockNum}`);
   const canonSet = m.tier === 'tier2' ? CANON_SET_T2 : CANON_SET_T1;
   if (!m.mockNum) errs.push('mock number is not set — it is what the mockId is built from');
   else if (!/^\d{1,3}$/.test(m.mockNum)) errs.push('mock number must be a whole number');
@@ -805,14 +820,15 @@ function validateMock(p) {
       const rndP = (p.existing.en.random || 0) + (p.existing.hi.random || 0);
       if (rndP) errs.push(`patch mode: ${rndP} existing question(s) have random IDs, so single rows cannot be replaced safely — re-upload the full mock instead`);
     }
-  } else if (qEn.length && qEn.length !== want) warns.push(`${qEn.length} questions — an RRB NTPC mock has ${want} (GA 40 + Maths 30 + Reasoning 30)`);
+  } else if (qEn.length && qEn.length !== want) (isC2(m) ? errs : warns).push(`${qEn.length} questions — an RRB NTPC ${isC2(m) ? 'CBT 2' : 'CBT 1'} mock has ${want} (${isC2(m) ? 'GA 50 + Maths 35 + Reasoning 35' : 'GA 40 + Maths 30 + Reasoning 30'})`);
   /* TSSC-NTPC-MOCK-V1 — one mixed section: check the COUNT of each subject (not its position),
      and that every question carries the same subject on the EN and the HI paper. */
   for (const [rows, label] of [[qEn,'EN'],[qHi,'HI']]) {
     if (!rows.length || isPatch()) continue;   // TSSC-PATCH-V1: a patch carries only some rows, so counts do not apply
     const c = {}; rows.forEach(r => { const s = canonSubject(r.subject); c[s] = (c[s] || 0) + 1; });
-    const off = Object.keys(NTPC_WANT).filter(k => (c[k] || 0) !== NTPC_WANT[k]);
-    if (off.length) warns.push(`${label}: subject counts are ${Object.keys(NTPC_WANT).map(k => k + ' ' + (c[k] || 0)).join(', ')} — an RRB NTPC mock has GA 40, Mathematics 30, Reasoning 30`);
+    const WANT = isC2(m) ? NTPC_WANT_C2 : NTPC_WANT;   /* TSSC-GRADCBT2-V1 */
+    const off = Object.keys(WANT).filter(k => (c[k] || 0) !== WANT[k]);
+    if (off.length) (isC2(m) ? errs : warns).push(`${label}: subject counts are ${Object.keys(WANT).map(k => k + ' ' + (c[k] || 0)).join(', ')} — an RRB NTPC ${isC2(m) ? 'CBT 2 mock has GA 50, Mathematics 35, Reasoning 35' : 'mock has GA 40, Mathematics 30, Reasoning 30'}`);
   }
   if (qEn.length && qHi.length) {
     const hiSub = {}; qHi.forEach(r => hiSub[parseInt(r.qNum)] = canonSubject(r.subject));
@@ -1268,7 +1284,9 @@ window.runAll = async () => {
             series: 'rrb-ntpc-grad-2026', paywallModule: 'rrb-ntpc-mocks',
             sessions: [{ from: 1, to: rows.length, minutes: tierOpts(p.meta.tier).duration, negative: tierOpts(p.meta.tier).negMark }],   /* TSSC-NTPC-MOCK-V1: one section, one clock */
             mixedOrder: true,
-            isFree: parseInt(p.meta.mockNum) <= 3,
+            isFree: isC2(p.meta) ? gc2Free(parseInt(p.meta.mockNum)) : parseInt(p.meta.mockNum) <= 3,
+            ...(isC2(p.meta) ? { paper: 'cbt2', level: parseInt(p.meta.mockNum) >= GC2_TOPPER_FROM ? 'topper' : 'selection',
+                                 levelNum: parseInt(p.meta.mockNum) >= GC2_TOPPER_FROM ? parseInt(p.meta.mockNum) - GC2_TOPPER_FROM + 1 : parseInt(p.meta.mockNum) } : {}),
             isPublished: publish, updatedAt: new Date()
           };
           if (p.meta.year) card.year = p.meta.year;

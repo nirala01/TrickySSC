@@ -827,9 +827,9 @@ letter-spacing:.04em;color:#FDE68A;text-shadow:0 1px 4px rgba(0,0,0,.5);margin-t
       <span class="tb-icon">&#127942;</span>
       <span class="tb-main">
         <span class="tb-title">RRB NTPC CBT 2 Mock Test Series &mdash; Full Length</span>
-        <span class="tb-sub">40 tests · 120 Qs · 120 marks · 90 min · included in the pass</span>
+        <span class="tb-sub">50 tests (30 Selection Level + 20 Topper Level) · 120 Qs · 120 marks · 90 min · included in the pass</span>
       </span>
-      <span class="tb-status" style="background:#EEF2FF;color:#4338CA;">Feb 2027</span>
+      <span class="tb-status" id="barCbt2" style="background:#EEF2FF;color:#4338CA;">Adding now</span>
       <span class="tb-arrow">›</span>
     </a>
   </div>
@@ -840,11 +840,11 @@ letter-spacing:.04em;color:#FDE68A;text-shadow:0 1px 4px rgba(0,0,0,.5);margin-t
     
     <div class="mock-explain" id="explain-tier1" data-tsa-hide><div class="me-col me-practice"><div class="me-h"><span class="me-ico">&#127919;</span>Mock 1&ndash;50 &middot; Practice</div><p>Pitched at the real RRB NTPC Graduate level &mdash; Mock 1&ndash;20 at the June 2025 shifts, Mock 21&ndash;50 at the March 2026 shifts &mdash; spread across every topic of the three subjects.</p></div><div class="me-col me-chal"><div class="me-h"><span class="me-ico">&#128293;</span>Mock 51&ndash;60 &middot; Challenge</div><p>Set at the level of the hardest real NTPC shift, never above it. Same question types, harder versions &mdash; if you can hold your score here, the real exam will feel calm.</p></div></div>
 
-    <div class="price-note"><span class="pn-tag">&#127915;</span><span class="pn-txt"><b>RRB NTPC Premium pass &mdash; one payment for the whole series.</b><span class="pn-app">100 mocks · 60 CBT 1 + 40 CBT 2 · Mock 1–3 free</span><br><b class="pn-cbt">100 mocks: 60 CBT 1 + 40 CBT 2</b> (CBT 2 mocks available in February 2027). Mock 1, Mock 2 and Mock 3 are free with a TrickySSC account. The pass unlocks all 100 full-length mocks and every subject-wise test (sections of the same mocks) &mdash; nothing more to pay as new mocks release. <span lang="hi">&#2350;&#2377;&#2325; 1&ndash;3 &#2347;&#2381;&#2352;&#2368;; &#2346;&#2370;&#2352;&#2368; &#2360;&#2368;&#2352;&#2368;&#2332;&#2364; (100 &#2350;&#2377;&#2325;) &#8212; CBT 1 &#2325;&#2375; 60 + CBT 2 &#2325;&#2375; 40 (CBT 2 &#2347;&#2364;&#2352;&#2357;&#2352;&#2368; 2027 &#2360;&#2375;) &#8212; &#2319;&#2325; &#2346;&#2366;&#2360; &#2350;&#2375;&#2306;&#2404;</span></span></div>
+    <div class="price-note"><span class="pn-tag">&#127915;</span><span class="pn-txt"><b>RRB NTPC Premium pass &mdash; one payment for the whole series.</b><span class="pn-app">110 mocks · 60 CBT 1 + 50 CBT 2 · Mock 1–3 free</span><br><b class="pn-cbt">110 mocks: 60 CBT 1 + 50 CBT 2</b> (CBT 2: 30 Selection Level + 20 Topper Level, being added now). Mock 1, Mock 2 and Mock 3 are free with a TrickySSC account. The pass unlocks all 100 full-length mocks and every subject-wise test (sections of the same mocks) &mdash; nothing more to pay as new mocks release. <span lang="hi">&#2350;&#2377;&#2325; 1&ndash;3 &#2347;&#2381;&#2352;&#2368;; &#2346;&#2370;&#2352;&#2368; &#2360;&#2368;&#2352;&#2368;&#2332;&#2364; (100 &#2350;&#2377;&#2325;) &#8212; CBT 1 &#2325;&#2375; 60 + CBT 2 &#2325;&#2375; 40 (CBT 2 &#2347;&#2364;&#2352;&#2357;&#2352;&#2368; 2027 &#2360;&#2375;) &#8212; &#2319;&#2325; &#2346;&#2366;&#2360; &#2350;&#2375;&#2306;&#2404;</span></span></div>
 
     <div class="tier-tabs" style="position:static;">   <!-- TSSC-NTPCCBT2-V1: CBT 1 / CBT 2 -->
       <button class="tier-tab active" id="tt1" onclick="switchTier('tier1')">CBT 1 <span class="tc">60 mocks</span></button>
-      <button class="tier-tab" id="tt2" onclick="switchTier('cbt2')">CBT 2 <span class="tc">Feb 2027</span></button>
+      <button class="tier-tab" id="tt2" onclick="switchTier('cbt2')">CBT 2 <span class="tc">50 mocks</span></button>
     </div>
 
     <div class="search-row">
@@ -2294,14 +2294,1264 @@ letter-spacing:.04em;color:#FDE68A;text-shadow:0 1px 4px rgba(0,0,0,.5);margin-t
 </div>
       </div>
     </div>
-    <div class="tier-pane" id="pane-cbt2">   <!-- TSSC-NTPCCBT2-V1 -->
-      <div class="c2-soon">
+    <div class="tier-pane" id="pane-cbt2">   <!-- TSSC-NTPCCBT2-V1, TSSC-GRADCBT2-V1 (2026-12-23): 50 CBT 2 mocks. data-mock keeps the STORED number (31 = Topper Level Mock 1); data-n is the number shown. Free: Selection Level Mock 1, 2 and Topper Level Mock 1. -->
+      <style>#pane-cbt2 .mock-card[data-level="top"]:not(.tssc-lv-on){display:none!important;}</style><!-- Topper cards stay hidden until /tssc-mock-years.js turns them on -->
+      <div class="c2-soon" id="c2Note">
         <div class="c2-ico">&#128197;</div>
-        <div class="c2-h">40 CBT 2 mocks &middot; available in February 2027</div>
-        <p>120 questions &middot; 120 marks &middot; 90 minutes &middot; General Awareness 50, Mathematics 35, Reasoning 35 &middot; +1 / &minus;1/3 &middot; Hindi &amp; English &middot; step-by-step solutions.</p>
-        <div class="c2-lv"><span>Mock 1&ndash;10 &middot; Exam level</span><span>Mock 11&ndash;30 &middot; One notch above</span><span>Mock 31&ndash;40 &middot; Topper level</span></div>
-        <p>Included in the RRB NTPC pass &mdash; nothing more to pay. The CBT 2 mocks open here in February 2027, with fresh current affairs, in time for CBT 2.</p>
-        <p lang="hi">CBT 2 &#2325;&#2375; 40 &#2350;&#2377;&#2325; &#2347;&#2364;&#2352;&#2357;&#2352;&#2368; 2027 &#2350;&#2375;&#2306; &#2351;&#2361;&#2368;&#2306; &#2326;&#2369;&#2354;&#2375;&#2306;&#2327;&#2375; &#8212; &#2311;&#2360;&#2368; &#2346;&#2366;&#2360; &#2350;&#2375;&#2306; &#2358;&#2366;&#2350;&#2367;&#2354;&#2404;</p>
+        <div class="c2-h">50 CBT 2 mocks &middot; 30 Selection Level + 20 Topper Level &middot; being added now</div>
+        <p>120 questions &middot; 120 marks &middot; 90 minutes &middot; General Awareness 50, Mathematics 35, Reasoning 35 in one mixed section, as in the real CBT 2 paper &middot; +1 / &minus;1/3 &middot; Hindi &amp; English &middot; step-by-step solutions.</p>
+        <p><b>Selection Level</b> (30 mocks) is set at the level of the real RRB NTPC Graduate CBT 2 paper of July 2026 and follows it question type by question type. <b>Topper Level</b> (20 mocks) is a notch harder, for a higher score. Selection Level Mock 1, Mock 2 and Topper Level Mock 1 are free.</p>
+        <p>Included in the RRB NTPC pass &mdash; nothing more to pay. A mock opens here the day it is uploaded, with current affairs up to that day.</p>
+        <p lang="hi">CBT 2 &#2325;&#2375; 50 &#2350;&#2377;&#2325; (30 Selection Level + 20 Topper Level) &#2309;&#2348; &#2332;&#2379;&#2337;&#2364;&#2375; &#2332;&#2366; &#2352;&#2361;&#2375; &#2361;&#2376;&#2306; &#8212; &#2311;&#2360;&#2368; &#2346;&#2366;&#2360; &#2350;&#2375;&#2306; &#2358;&#2366;&#2350;&#2367;&#2354;&#2404;</p>
+      </div>
+      <div class="mock-grid" id="grid-cbt2">
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock1" data-tier="cbt2" data-n="1" id="c2-mock-1">
+  <div class="mc-top">
+    <div class="mc-num">Mock 1</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 1</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=1&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock1_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=1&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock1_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=1&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock1_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock1_en" data-pid-hi="rrb-ntpc_cbt2_mock1_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 1"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-free-tag"><span><i class="mc-ico">&#10004;</i>Free</span></div>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock2" data-tier="cbt2" data-n="2" id="c2-mock-2">
+  <div class="mc-top">
+    <div class="mc-num">Mock 2</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 2</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=2&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock2_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=2&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock2_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=2&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock2_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock2_en" data-pid-hi="rrb-ntpc_cbt2_mock2_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 2"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-free-tag"><span><i class="mc-ico">&#10004;</i>Free</span></div>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock3" data-tier="cbt2" data-n="3" id="c2-mock-3">
+  <div class="mc-top">
+    <div class="mc-num">Mock 3</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 3</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=3&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock3_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=3&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock3_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=3&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock3_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock3_en" data-pid-hi="rrb-ntpc_cbt2_mock3_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 3"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock4" data-tier="cbt2" data-n="4" id="c2-mock-4">
+  <div class="mc-top">
+    <div class="mc-num">Mock 4</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 4</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=4&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock4_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=4&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock4_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=4&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock4_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock4_en" data-pid-hi="rrb-ntpc_cbt2_mock4_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 4"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock5" data-tier="cbt2" data-n="5" id="c2-mock-5">
+  <div class="mc-top">
+    <div class="mc-num">Mock 5</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 5</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=5&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock5_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=5&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock5_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=5&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock5_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock5_en" data-pid-hi="rrb-ntpc_cbt2_mock5_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 5"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock6" data-tier="cbt2" data-n="6" id="c2-mock-6">
+  <div class="mc-top">
+    <div class="mc-num">Mock 6</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 6</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=6&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock6_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=6&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock6_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=6&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock6_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock6_en" data-pid-hi="rrb-ntpc_cbt2_mock6_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 6"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock7" data-tier="cbt2" data-n="7" id="c2-mock-7">
+  <div class="mc-top">
+    <div class="mc-num">Mock 7</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 7</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=7&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock7_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=7&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock7_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=7&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock7_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock7_en" data-pid-hi="rrb-ntpc_cbt2_mock7_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 7"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock8" data-tier="cbt2" data-n="8" id="c2-mock-8">
+  <div class="mc-top">
+    <div class="mc-num">Mock 8</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 8</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=8&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock8_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=8&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock8_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=8&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock8_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock8_en" data-pid-hi="rrb-ntpc_cbt2_mock8_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 8"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock9" data-tier="cbt2" data-n="9" id="c2-mock-9">
+  <div class="mc-top">
+    <div class="mc-num">Mock 9</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 9</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=9&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock9_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=9&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock9_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=9&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock9_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock9_en" data-pid-hi="rrb-ntpc_cbt2_mock9_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 9"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock10" data-tier="cbt2" data-n="10" id="c2-mock-10">
+  <div class="mc-top">
+    <div class="mc-num">Mock 10</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 10</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=10&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock10_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=10&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock10_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=10&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock10_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock10_en" data-pid-hi="rrb-ntpc_cbt2_mock10_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 10"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock11" data-tier="cbt2" data-n="11" id="c2-mock-11">
+  <div class="mc-top">
+    <div class="mc-num">Mock 11</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 11</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=11&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock11_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=11&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock11_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=11&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock11_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock11_en" data-pid-hi="rrb-ntpc_cbt2_mock11_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 11"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock12" data-tier="cbt2" data-n="12" id="c2-mock-12">
+  <div class="mc-top">
+    <div class="mc-num">Mock 12</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 12</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=12&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock12_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=12&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock12_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=12&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock12_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock12_en" data-pid-hi="rrb-ntpc_cbt2_mock12_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 12"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock13" data-tier="cbt2" data-n="13" id="c2-mock-13">
+  <div class="mc-top">
+    <div class="mc-num">Mock 13</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 13</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=13&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock13_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=13&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock13_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=13&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock13_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock13_en" data-pid-hi="rrb-ntpc_cbt2_mock13_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 13"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock14" data-tier="cbt2" data-n="14" id="c2-mock-14">
+  <div class="mc-top">
+    <div class="mc-num">Mock 14</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 14</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=14&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock14_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=14&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock14_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=14&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock14_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock14_en" data-pid-hi="rrb-ntpc_cbt2_mock14_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 14"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock15" data-tier="cbt2" data-n="15" id="c2-mock-15">
+  <div class="mc-top">
+    <div class="mc-num">Mock 15</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 15</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=15&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock15_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=15&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock15_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=15&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock15_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock15_en" data-pid-hi="rrb-ntpc_cbt2_mock15_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 15"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock16" data-tier="cbt2" data-n="16" id="c2-mock-16">
+  <div class="mc-top">
+    <div class="mc-num">Mock 16</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 16</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=16&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock16_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=16&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock16_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=16&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock16_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock16_en" data-pid-hi="rrb-ntpc_cbt2_mock16_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 16"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock17" data-tier="cbt2" data-n="17" id="c2-mock-17">
+  <div class="mc-top">
+    <div class="mc-num">Mock 17</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 17</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=17&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock17_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=17&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock17_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=17&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock17_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock17_en" data-pid-hi="rrb-ntpc_cbt2_mock17_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 17"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock18" data-tier="cbt2" data-n="18" id="c2-mock-18">
+  <div class="mc-top">
+    <div class="mc-num">Mock 18</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 18</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=18&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock18_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=18&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock18_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=18&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock18_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock18_en" data-pid-hi="rrb-ntpc_cbt2_mock18_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 18"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock19" data-tier="cbt2" data-n="19" id="c2-mock-19">
+  <div class="mc-top">
+    <div class="mc-num">Mock 19</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 19</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=19&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock19_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=19&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock19_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=19&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock19_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock19_en" data-pid-hi="rrb-ntpc_cbt2_mock19_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 19"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock20" data-tier="cbt2" data-n="20" id="c2-mock-20">
+  <div class="mc-top">
+    <div class="mc-num">Mock 20</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 20</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=20&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock20_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=20&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock20_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=20&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock20_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock20_en" data-pid-hi="rrb-ntpc_cbt2_mock20_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 20"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock21" data-tier="cbt2" data-n="21" id="c2-mock-21">
+  <div class="mc-top">
+    <div class="mc-num">Mock 21</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 21</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=21&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock21_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=21&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock21_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=21&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock21_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock21_en" data-pid-hi="rrb-ntpc_cbt2_mock21_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 21"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock22" data-tier="cbt2" data-n="22" id="c2-mock-22">
+  <div class="mc-top">
+    <div class="mc-num">Mock 22</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 22</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=22&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock22_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=22&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock22_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=22&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock22_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock22_en" data-pid-hi="rrb-ntpc_cbt2_mock22_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 22"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock23" data-tier="cbt2" data-n="23" id="c2-mock-23">
+  <div class="mc-top">
+    <div class="mc-num">Mock 23</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 23</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=23&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock23_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=23&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock23_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=23&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock23_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock23_en" data-pid-hi="rrb-ntpc_cbt2_mock23_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 23"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock24" data-tier="cbt2" data-n="24" id="c2-mock-24">
+  <div class="mc-top">
+    <div class="mc-num">Mock 24</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 24</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=24&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock24_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=24&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock24_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=24&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock24_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock24_en" data-pid-hi="rrb-ntpc_cbt2_mock24_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 24"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock25" data-tier="cbt2" data-n="25" id="c2-mock-25">
+  <div class="mc-top">
+    <div class="mc-num">Mock 25</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 25</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=25&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock25_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=25&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock25_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=25&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock25_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock25_en" data-pid-hi="rrb-ntpc_cbt2_mock25_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 25"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock26" data-tier="cbt2" data-n="26" id="c2-mock-26">
+  <div class="mc-top">
+    <div class="mc-num">Mock 26</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 26</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=26&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock26_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=26&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock26_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=26&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock26_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock26_en" data-pid-hi="rrb-ntpc_cbt2_mock26_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 26"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock27" data-tier="cbt2" data-n="27" id="c2-mock-27">
+  <div class="mc-top">
+    <div class="mc-num">Mock 27</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 27</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=27&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock27_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=27&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock27_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=27&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock27_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock27_en" data-pid-hi="rrb-ntpc_cbt2_mock27_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 27"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock28" data-tier="cbt2" data-n="28" id="c2-mock-28">
+  <div class="mc-top">
+    <div class="mc-num">Mock 28</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 28</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=28&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock28_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=28&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock28_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=28&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock28_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock28_en" data-pid-hi="rrb-ntpc_cbt2_mock28_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 28"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock29" data-tier="cbt2" data-n="29" id="c2-mock-29">
+  <div class="mc-top">
+    <div class="mc-num">Mock 29</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 29</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=29&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock29_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=29&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock29_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=29&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock29_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock29_en" data-pid-hi="rrb-ntpc_cbt2_mock29_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 29"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock30" data-tier="cbt2" data-n="30" id="c2-mock-30">
+  <div class="mc-top">
+    <div class="mc-num">Mock 30</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#C2410C;">&#127919; Selection Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Selection Level Mock 30</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=30&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock30_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=30&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock30_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=30&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock30_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock30_en" data-pid-hi="rrb-ntpc_cbt2_mock30_hi"
+        data-title="RRB NTPC Graduate CBT 2 Selection Level Mock 30"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock31" data-tier="cbt2" data-n="1" data-level="top" id="c2-mock-31">
+  <div class="mc-top">
+    <div class="mc-num">Mock 1</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#5B21B6;">&#127942; Topper Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Topper Level Mock 1</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=31&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock31_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=31&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock31_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=31&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock31_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock31_en" data-pid-hi="rrb-ntpc_cbt2_mock31_hi"
+        data-title="RRB NTPC Graduate CBT 2 Topper Level Mock 1"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-free-tag"><span><i class="mc-ico">&#10004;</i>Free</span></div>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock32" data-tier="cbt2" data-n="2" data-level="top" id="c2-mock-32">
+  <div class="mc-top">
+    <div class="mc-num">Mock 2</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#5B21B6;">&#127942; Topper Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Topper Level Mock 2</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=32&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock32_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=32&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock32_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=32&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock32_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock32_en" data-pid-hi="rrb-ntpc_cbt2_mock32_hi"
+        data-title="RRB NTPC Graduate CBT 2 Topper Level Mock 2"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock33" data-tier="cbt2" data-n="3" data-level="top" id="c2-mock-33">
+  <div class="mc-top">
+    <div class="mc-num">Mock 3</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#5B21B6;">&#127942; Topper Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Topper Level Mock 3</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=33&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock33_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=33&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock33_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=33&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock33_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock33_en" data-pid-hi="rrb-ntpc_cbt2_mock33_hi"
+        data-title="RRB NTPC Graduate CBT 2 Topper Level Mock 3"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock34" data-tier="cbt2" data-n="4" data-level="top" id="c2-mock-34">
+  <div class="mc-top">
+    <div class="mc-num">Mock 4</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#5B21B6;">&#127942; Topper Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Topper Level Mock 4</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=34&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock34_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=34&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock34_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=34&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock34_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock34_en" data-pid-hi="rrb-ntpc_cbt2_mock34_hi"
+        data-title="RRB NTPC Graduate CBT 2 Topper Level Mock 4"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock35" data-tier="cbt2" data-n="5" data-level="top" id="c2-mock-35">
+  <div class="mc-top">
+    <div class="mc-num">Mock 5</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#5B21B6;">&#127942; Topper Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Topper Level Mock 5</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=35&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock35_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=35&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock35_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=35&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock35_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock35_en" data-pid-hi="rrb-ntpc_cbt2_mock35_hi"
+        data-title="RRB NTPC Graduate CBT 2 Topper Level Mock 5"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock36" data-tier="cbt2" data-n="6" data-level="top" id="c2-mock-36">
+  <div class="mc-top">
+    <div class="mc-num">Mock 6</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#5B21B6;">&#127942; Topper Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Topper Level Mock 6</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=36&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock36_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=36&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock36_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=36&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock36_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock36_en" data-pid-hi="rrb-ntpc_cbt2_mock36_hi"
+        data-title="RRB NTPC Graduate CBT 2 Topper Level Mock 6"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock37" data-tier="cbt2" data-n="7" data-level="top" id="c2-mock-37">
+  <div class="mc-top">
+    <div class="mc-num">Mock 7</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#5B21B6;">&#127942; Topper Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Topper Level Mock 7</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=37&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock37_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=37&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock37_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=37&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock37_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock37_en" data-pid-hi="rrb-ntpc_cbt2_mock37_hi"
+        data-title="RRB NTPC Graduate CBT 2 Topper Level Mock 7"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock38" data-tier="cbt2" data-n="8" data-level="top" id="c2-mock-38">
+  <div class="mc-top">
+    <div class="mc-num">Mock 8</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#5B21B6;">&#127942; Topper Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Topper Level Mock 8</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=38&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock38_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=38&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock38_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=38&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock38_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock38_en" data-pid-hi="rrb-ntpc_cbt2_mock38_hi"
+        data-title="RRB NTPC Graduate CBT 2 Topper Level Mock 8"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock39" data-tier="cbt2" data-n="9" data-level="top" id="c2-mock-39">
+  <div class="mc-top">
+    <div class="mc-num">Mock 9</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#5B21B6;">&#127942; Topper Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Topper Level Mock 9</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=39&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock39_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=39&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock39_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=39&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock39_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock39_en" data-pid-hi="rrb-ntpc_cbt2_mock39_hi"
+        data-title="RRB NTPC Graduate CBT 2 Topper Level Mock 9"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock40" data-tier="cbt2" data-n="10" data-level="top" id="c2-mock-40">
+  <div class="mc-top">
+    <div class="mc-num">Mock 10</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#5B21B6;">&#127942; Topper Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Topper Level Mock 10</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=40&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock40_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=40&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock40_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=40&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock40_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock40_en" data-pid-hi="rrb-ntpc_cbt2_mock40_hi"
+        data-title="RRB NTPC Graduate CBT 2 Topper Level Mock 10"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock41" data-tier="cbt2" data-n="11" data-level="top" id="c2-mock-41">
+  <div class="mc-top">
+    <div class="mc-num">Mock 11</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#5B21B6;">&#127942; Topper Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Topper Level Mock 11</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=41&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock41_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=41&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock41_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=41&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock41_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock41_en" data-pid-hi="rrb-ntpc_cbt2_mock41_hi"
+        data-title="RRB NTPC Graduate CBT 2 Topper Level Mock 11"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock42" data-tier="cbt2" data-n="12" data-level="top" id="c2-mock-42">
+  <div class="mc-top">
+    <div class="mc-num">Mock 12</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#5B21B6;">&#127942; Topper Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Topper Level Mock 12</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=42&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock42_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=42&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock42_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=42&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock42_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock42_en" data-pid-hi="rrb-ntpc_cbt2_mock42_hi"
+        data-title="RRB NTPC Graduate CBT 2 Topper Level Mock 12"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock43" data-tier="cbt2" data-n="13" data-level="top" id="c2-mock-43">
+  <div class="mc-top">
+    <div class="mc-num">Mock 13</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#5B21B6;">&#127942; Topper Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Topper Level Mock 13</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=43&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock43_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=43&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock43_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=43&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock43_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock43_en" data-pid-hi="rrb-ntpc_cbt2_mock43_hi"
+        data-title="RRB NTPC Graduate CBT 2 Topper Level Mock 13"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock44" data-tier="cbt2" data-n="14" data-level="top" id="c2-mock-44">
+  <div class="mc-top">
+    <div class="mc-num">Mock 14</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#5B21B6;">&#127942; Topper Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Topper Level Mock 14</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=44&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock44_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=44&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock44_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=44&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock44_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock44_en" data-pid-hi="rrb-ntpc_cbt2_mock44_hi"
+        data-title="RRB NTPC Graduate CBT 2 Topper Level Mock 14"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock45" data-tier="cbt2" data-n="15" data-level="top" id="c2-mock-45">
+  <div class="mc-top">
+    <div class="mc-num">Mock 15</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#5B21B6;">&#127942; Topper Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Topper Level Mock 15</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=45&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock45_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=45&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock45_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=45&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock45_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock45_en" data-pid-hi="rrb-ntpc_cbt2_mock45_hi"
+        data-title="RRB NTPC Graduate CBT 2 Topper Level Mock 15"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock46" data-tier="cbt2" data-n="16" data-level="top" id="c2-mock-46">
+  <div class="mc-top">
+    <div class="mc-num">Mock 16</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#5B21B6;">&#127942; Topper Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Topper Level Mock 16</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=46&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock46_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=46&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock46_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=46&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock46_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock46_en" data-pid-hi="rrb-ntpc_cbt2_mock46_hi"
+        data-title="RRB NTPC Graduate CBT 2 Topper Level Mock 16"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock47" data-tier="cbt2" data-n="17" data-level="top" id="c2-mock-47">
+  <div class="mc-top">
+    <div class="mc-num">Mock 17</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#5B21B6;">&#127942; Topper Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Topper Level Mock 17</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=47&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock47_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=47&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock47_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=47&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock47_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock47_en" data-pid-hi="rrb-ntpc_cbt2_mock47_hi"
+        data-title="RRB NTPC Graduate CBT 2 Topper Level Mock 17"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock48" data-tier="cbt2" data-n="18" data-level="top" id="c2-mock-48">
+  <div class="mc-top">
+    <div class="mc-num">Mock 18</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#5B21B6;">&#127942; Topper Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Topper Level Mock 18</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=48&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock48_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=48&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock48_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=48&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock48_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock48_en" data-pid-hi="rrb-ntpc_cbt2_mock48_hi"
+        data-title="RRB NTPC Graduate CBT 2 Topper Level Mock 18"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock49" data-tier="cbt2" data-n="19" data-level="top" id="c2-mock-49">
+  <div class="mc-top">
+    <div class="mc-num">Mock 19</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#5B21B6;">&#127942; Topper Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Topper Level Mock 19</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=49&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock49_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=49&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock49_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=49&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock49_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock49_en" data-pid-hi="rrb-ntpc_cbt2_mock49_hi"
+        data-title="RRB NTPC Graduate CBT 2 Topper Level Mock 19"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
+<div class="mock-card locked" data-mock="rrb-ntpc_cbt2_mock50" data-tier="cbt2" data-n="20" data-level="top" id="c2-mock-50">
+  <div class="mc-top">
+    <div class="mc-num">Mock 20</div>
+    <div class="mc-tier">CBT-2</div><div class="mc-chal" style="background:#5B21B6;">&#127942; Topper Level</div>
+  </div>
+  <div class="mc-body">
+    <div class="mc-title">RRB NTPC Graduate CBT 2 Topper Level Mock 20</div>
+    <div class="mc-stats">
+      <span class="mc-stat"><b class="mc-q">120</b> Qs</span>
+      <span class="mc-stat"><b>120</b> marks</span>
+      <span class="mc-stat"><b>90</b> min</span>
+    </div>
+    <div class="mc-foot">
+      <span class="mc-langs"></span>
+      <a class="mc-attempt" href="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=50&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock50_en"
+        data-en="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=50&amp;lang=en&amp;mockId=rrb-ntpc_cbt2_mock50_en" data-hi="https://trickyssc.com/mock-test.html?exam=rrb-ntpc&amp;tier=cbt2&amp;series=50&amp;lang=hi&amp;mockId=rrb-ntpc_cbt2_mock50_hi"
+        data-pid-en="rrb-ntpc_cbt2_mock50_en" data-pid-hi="rrb-ntpc_cbt2_mock50_hi"
+        data-title="RRB NTPC Graduate CBT 2 Topper Level Mock 20"
+        onclick="openLangChooser(this);return false;">&#9654; Attempt Test</a>
+    </div>
+  </div>
+  <div class="mc-lock mc-paid-tag"><span><i class="mc-coin">&#129689;</i>Premium</span></div>
+  <button class="mc-locktag" type="button" aria-label="Premium mock — unlock to attempt"><i>&#128274;</i>Unlock</button>
+  <div class="mc-lock"><span>&#128197; Releasing soon</span></div>
+</div>
       </div>
     </div>
 
@@ -2424,13 +3674,14 @@ setTimeout(()=>{document.querySelectorAll('.mock-card:not(.resolved)').forEach(c
 (async () => {
   try {
     const snap = await getDocs(query(collection(db,'mock_tests'), where('exam','==',EXAM)));
-    const live = {}, cnt = new Set();
+    const live = {}, cnt = new Set(), cnt2 = new Set();
     snap.docs.forEach(d => {
       const m = d.data();
       if (!m.isPublished) return;
       if (m.tier === 'tier2') return;                 /* NTPC has one paper; ignore anything mis-tagged */
-      cnt.add(Number(m.seriesNum || m.mockNum));
-      const base = `${m.exam}_cbt1_mock${m.seriesNum || m.mockNum}`;
+      const c2 = m.tier === 'cbt2';                   /* TSSC-GRADCBT2-V1: CBT 2 mocks have their own cards and count */
+      (c2 ? cnt2 : cnt).add(Number(m.seriesNum || m.mockNum));
+      const base = `${m.exam}_${c2 ? 'cbt2' : 'cbt1'}_mock${m.seriesNum || m.mockNum}`;
       live[base] = live[base] || {en:false, hi:false};
       if ((m.lang || m.language) === 'hi') live[base].hi = true; else live[base].en = true;
     });
@@ -2439,6 +3690,13 @@ setTimeout(()=>{document.querySelectorAll('.mock-card:not(.resolved)').forEach(c
       const n = cnt.size;
       if (n > 0) { b.className = 'tb-status live'; b.innerHTML = '<span class="tb-live-dot"></span>' + n + ' Live'; }
       else { b.className = 'tb-status soon'; b.textContent = SOON; }
+    }
+    /* TSSC-GRADCBT2-V1: once a CBT 2 mock is uploaded, the bar and the tab show the live count and the note goes */
+    if (cnt2.size > 0) {
+      const b2 = document.getElementById('barCbt2');
+      if (b2) { b2.removeAttribute('style'); b2.className = 'tb-status live'; b2.innerHTML = '<span class="tb-live-dot"></span>' + cnt2.size + ' Live'; }
+      const t2 = document.querySelector('#tt2 .tc'); if (t2) t2.textContent = cnt2.size + ' live';
+      const nt = document.getElementById('c2Note'); if (nt) nt.style.display = 'none';
     }
     let n = 0;
     document.querySelectorAll('.mock-card').forEach(card => {
@@ -2849,7 +4107,9 @@ const enforcing = () => {
 function classify() {
   document.querySelectorAll('.mock-card').forEach(c => {
     const n = parseInt(c.getAttribute('data-n') || '0', 10);
-    c.classList.add(n > CFG.freeUpTo ? 'tssc-premium' : 'tssc-free');
+    /* TSSC-GRADCBT2-V1: CBT 2 — Selection Level Mock 1 and 2 free, Topper Level Mock 1 free (same as NTPC UG) */
+    const free = c.getAttribute('data-tier') === 'cbt2' ? (c.getAttribute('data-level') === 'top' ? 1 : 2) : CFG.freeUpTo;
+    c.classList.add(n > free ? 'tssc-premium' : 'tssc-free');
   });
 }
 
@@ -3134,7 +4394,7 @@ async function openBuy(card) {
   const upsell = allPass ? null : combos.filter(c => c.grants.indexOf(upKey) !== -1).sort((a, b) => a.price - b.price)[0] || null;
   document.getElementById('mbpPerks').innerHTML =
     (lead.blurb ? '<li>' + lead.blurb + '</li>' : '') +
-    ((typeof allPass !== 'undefined' && allPass) ? '' : '<li><b>100 mocks: 60 CBT 1 + 40 CBT 2</b> \u2014 CBT 2 mocks available in February 2027</li>') +   /* TSSC-NTPCCBT2-V1 */
+    ((typeof allPass !== 'undefined' && allPass) ? '' : '<li><b>110 mocks: 60 CBT 1 + 50 CBT 2</b> \u2014 CBT 2 mocks are being added now</li>') +   /* TSSC-NTPCCBT2-V1 */
     '<li>One payment — not per test</li>' +
     '<li>Access for ' + (lead.durationDays || 365) + ' days</li>' +
     combos.filter(c => c !== upsell).map(c =>
@@ -3190,7 +4450,7 @@ function paintUpsell(up, lead, cat, upgraded) {
     const reg = (window.TSSC_PRICING && window.TSSC_PRICING.bestFor) ? window.TSSC_PRICING.bestFor(cat, CFG.module) : null;
     box.innerHTML =
       '<span class="mbp-up-h">\u2705 You already hold a TrickySSC mock series</span>' +
-      'So you get all <b>100 RRB NTPC mocks</b> (60 CBT 1 + 40 CBT 2, CBT 2 from Feb 2027) + every subject-wise test (sections of the same mocks) for just <b>\u20b9' + lead.price + '</b>' +
+      'So you get all <b>110 RRB NTPC mocks</b> (60 CBT 1 + 50 CBT 2) + every subject-wise test (sections of the same mocks) for just <b>\u20b9' + lead.price + '</b>' +
       (reg && reg.price > lead.price ? ' instead of <s>\u20b9' + reg.price + '</s>' : '') + ', for a full year.' +
       '<button type="button" class="mbp-up-go" id="mbpUpGo">Pay \u20b9' + lead.price + ' for RRB NTPC &rarr;</button>' +
       '<span class="mbp-up-f">Special price for TrickySSC students.</span>';
@@ -3211,7 +4471,7 @@ function paintUpsell(up, lead, cat, upgraded) {
   const apart = other ? lead.price + other.price : 0;
   box.innerHTML =
     '<span class="mbp-up-h">🚆 Applying for RRB Station Master too?</span>' +
-    '<b>₹' + up.price + '</b> gets you all <b>100 RRB NTPC mocks</b> (60 CBT 1 + 40 CBT 2) <b>and</b> the ' +
+    '<b>₹' + up.price + '</b> gets you all <b>110 RRB NTPC mocks</b> (60 CBT 1 + 50 CBT 2) <b>and</b> the ' +
     '<b>' + up.label + '</b> for a year, in one payment' +
     (apart > up.price ? ', instead of <s>₹' + apart + '</s> for the two separately.' : '.') +
     '<button type="button" class="mbp-up-go" id="mbpUpGo">Choose the ₹' + up.price +

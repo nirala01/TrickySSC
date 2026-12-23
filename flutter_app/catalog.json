@@ -1,5 +1,5 @@
 {
-  "v": 56,
+  "v": 57,
   "note": "The courses of the TrickySSC app. The app reads this file when it opens (trickyssc.com/flutter_app/catalog.json), so a course added here appears without an app update. Raise v with every change. The trickyssc-play Worker reads the same file.",
   "aic": {"on": true, "first": "2026-11-29T09:00:00+05:30", "lastRound": 8, "note": "SSC CGL Tier-2 All India Challenge Mock: on = show it; first = round 1 (Sunday 9 am IST), then every 7 days; lastRound 8 = Sun 17 Jan 2027 (0 = no end)."},
   "aicChsl": {"on": true, "first": "2026-11-28T09:00:00+05:30", "lastRound": 5, "note": "SSC CHSL Tier 1 All India Challenge Mock: every Saturday 9 am IST from first; lastRound 5 = 26 Dec 2026."},
@@ -81,15 +81,16 @@
     },
     {
       "mockYears": [{"y": "2026-27", "from": 1}],
+      "mockLevels": [{"y": "2026-27", "list": "cbt2", "topper": 31, "sel": 30, "top": 20, "topFree": 1, "sect": "separate", "topNew": true, "show": true, "listAll": true, "nextSel": [], "nextTop": []}],
       "cards": [{"key": "topq", "title": "Top Questions", "sub": "Last moment revision", "icon": "star", "c1": "F59E0B", "c2": "EA580C", "tag": "NEW", "open": "topq", "url": "https://trickyssc.com/top-questions.html", "details": ["The PYQs of SSC and Railway exams that students get wrong most.", "Chapter-wise, with every question type of each chapter covered.", "Free · English & हिंदी · refreshed every week."]}, {"key": "notes", "title": "Study Notes", "sub": "132 chapters · Maths, Reasoning, GK", "icon": "book", "c1": "FFD700", "c2": "FF6B00", "tag": "FREE", "details": ["Every subject, chapter by chapter: Maths (35), Reasoning (18), General Awareness (Polity, History, Geography, Economy, Physics, Chemistry, Biology, Static GK), English and Computer (23).", "Read inside the app. English first; switch to हिंदी inside a chapter where the Hindi notes are ready.", "The notes only, no practice questions: the tests are in the other cards.", "More English chapters are being added.", "Free for everyone. सभी के लिए फ्री।"], "list": {"tag": "notes", "name": "Notes", "item": "Chapter", "sub": "", "qs": 25, "min": 20, "pos": 2, "neg": 0, "free": 9999, "timing": "single", "soon": "Notes are on the way.", "read": "flutter_app/notes/ssc"}, "open": "notes"}],
       "k": "ntpc", "id": "rrb-ntpc", "name": "RRB NTPC", "sub": "Railway · Graduate", "icon": "🚆", "icon3d": "train",
       "pass": "rrb-ntpc-mocks", "passName": "RRB NTPC Mock Test Series", "play": "pass_rrb_ntpc",
-      "mocks": "100 mocks · 60 CBT 1 + 40 CBT 2", "free": 3, "c1": "#1E3FAE", "c2": "#60A5FA", "meta": "100 Qs · 90 min", "tier2": false,
+      "mocks": "110 mocks · 60 CBT 1 + 50 CBT 2", "free": 3, "c1": "#1E3FAE", "c2": "#60A5FA", "meta": "100 Qs · 90 min", "tier2": false,
       "tierTag": "cbt1", "pos": 1, "neg": 0.3333333333333333, "timing": "single", "unitMin": 90,
       "maths": true, "canonStats": true,
       "subjects": ["quant", "reasoning", "gk"],
       "subjMin": {"quant": 27, "reasoning": 27, "gk": 36},
-      "extraPapers": [{"tag": "cbt2", "name": "CBT 2", "sub": "CBT 2 · Mixed (All Subjects)", "parts": [{"name": "All Questions", "from": 1, "to": 120}], "qs": 120, "min": 90, "pos": 1, "neg": 0.3333333333333333, "free": 2, "timing": "single", "soon": "40 CBT 2 mocks open here in February 2027 — included in the pass.", "levels": [{"to": 10, "name": "Exam level"}, {"to": 30, "name": "One notch above"}, {"to": 40, "name": "Topper level"}]}], "pyqPages": ["app-rrb-ntpc-pyq.html"]
+      "extraPapers": [{"tag": "cbt2", "name": "CBT 2", "sub": "CBT 2 · Mixed (All Subjects)", "parts": [{"name": "All Questions", "from": 1, "to": 120}], "qs": 120, "min": 90, "pos": 1, "neg": 0.3333333333333333, "free": 2, "timing": "single", "soon": "50 CBT 2 mocks (30 Selection Level + 20 Topper Level) are being added now — included in the pass."}], "pyqPages": ["app-rrb-ntpc-pyq.html"]
     },
     {
       "mockYears": [{"y": "2026-27", "from": 1}],

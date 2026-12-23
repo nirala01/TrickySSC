@@ -1887,6 +1887,7 @@ const TG_IS_GD       = /^ssc-gd_/i.test(new URLSearchParams(location.search).get
 const TG_IS_MTS      = /^ssc-mts_/i.test(new URLSearchParams(location.search).get('mockId')||'');
 const TG_IS_NTPCUG   = /^rrb-ntpc-ug_/i.test(new URLSearchParams(location.search).get('mockId')||'');   /* TSSC-NTPCUG-V1 (2026-11-25): RRB NTPC Undergraduate, mockId rrb-ntpc-ug_cbt1_mockN_<lang>, pass key rrb-ntpc-ug-mocks, Mock 1-3 free, +1 / −1/3; same paper shape as the Graduate CBT-1 */
 const TG_IS_UGC2     = /^rrb-ntpc-ug_cbt2_/i.test(new URLSearchParams(location.search).get('mockId')||'');   /* TSSC-UGCBT2-V1 (2026-12-21): RRB NTPC UG CBT 2, mockId rrb-ntpc-ug_cbt2_mockN_<lang>: 120 Qs in section order (GA 50, Maths 35, Reasoning 35), 90 min; stored Mock 1-30 Selection Level, 31-50 Topper Level; free: Mock 1, 2 and Topper Level Mock 1 */
+const TG_IS_GC2      = /^rrb-ntpc_cbt2_/i.test(new URLSearchParams(location.search).get('mockId')||'');   /* TSSC-GRADCBT2-V1 (2026-12-23): RRB NTPC Graduate CBT 2, mockId rrb-ntpc_cbt2_mockN_<lang>: 120 Qs in ONE mixed section (GA 50, Maths 35, Reasoning 35), 90 min; stored Mock 1-30 Selection Level, 31-50 Topper Level; free: Mock 1, 2 and Topper Level Mock 1 */
 const TG_IS_NTPC     = /^rrb-ntpc(-ug)?_/i.test(new URLSearchParams(location.search).get('mockId')||'');   /* TSSC-NTPC-MOCK-V1: mockId rrb-ntpc_cbt1_mockN_<lang>, pass key rrb-ntpc-mocks, Mock 1-3 free, +1 / −1/3 */
 const TG_IS_SM       = /^rrb-sm_/i.test(new URLSearchParams(location.search).get('mockId')||'');     /* TSSC-SM-MOCK-V1: mockId rrb-sm_cbt1_mockN_<lang>, pass key rrb-sm-mocks, Mock 1-3 free, +1 / −1/3 */
 const TG_POS         = (TG_IS_NTPC||TG_IS_SM) ? 1 : TG_IS_MTS ? 3 : 2;               /* marks for a correct answer */
@@ -1902,10 +1903,10 @@ const TG_MODULE      = TG_IS_SM ? 'rrb-sm-mocks' : TG_IS_NTPC ? (TG_IS_NTPCUG ? 
 const TG_CHSL_FREE_ALL = false;   /* TSSC-CHSLPAY-V1 2026-10-05: CHSL pass ON, Mock 1-2 free */
 const TG_GD_FREE_ALL   = false;   /* TSSC-GDFREE-V1 2026-11-04: Mock 1-2 free, Mock 3+ need the GD pass once TG_ENFORCE_FROM passes (every GD mock free till 7 Nov) */
 const TG_MTS_FREE_ALL  = false;   /* TSSC-MTS-MOCK-V1: Mock 1-2 free, Mock 3+ need the SSC MTS pass. Set true to open every MTS mock. */
-const TG_FREE_UP_TO  = TG_IS_UGC2 ? 2 : (TG_IS_NTPC||TG_IS_SM) ? 3 : TG_IS_MTS ? (TG_MTS_FREE_ALL ? 999 : 2) : (TG_IS_GD ? (TG_GD_FREE_ALL ? 999 : 2) : (TG_IS_CHSL ? (TG_CHSL_FREE_ALL ? 999 : 2) : 4));
+const TG_FREE_UP_TO  = (TG_IS_UGC2||TG_IS_GC2) ? 2 : (TG_IS_NTPC||TG_IS_SM) ? 3 : TG_IS_MTS ? (TG_MTS_FREE_ALL ? 999 : 2) : (TG_IS_GD ? (TG_GD_FREE_ALL ? 999 : 2) : (TG_IS_CHSL ? (TG_CHSL_FREE_ALL ? 999 : 2) : 4));
 /* TSSC-LEVELS-V1 (2026-12-11) — Topper Level mocks are stored after the Selection Level ones (SSC CHSL Tier 1: stored Mock 51 = Topper Level Mock 1);
    the first two of them are free, like flutter_app/catalog.json "mockLevels" says for the app. */
-const TG_TOPPER_FROM = TG_IS_UGC2 ? 31 : /^ssc-chsl_tier1_mock\d+/i.test(new URLSearchParams(location.search).get('mockId')||'') ? 51 : (/^rrb-sm_cbt1_mock\d+/i.test(new URLSearchParams(location.search).get('mockId')||'') ? 101 : 0);   /* TSSC-SM-TOPPER-V1: Station Master stored Mock 101 = Topper Level Mock 1 */
+const TG_TOPPER_FROM = (TG_IS_UGC2||TG_IS_GC2) ? 31 : /^ssc-chsl_tier1_mock\d+/i.test(new URLSearchParams(location.search).get('mockId')||'') ? 51 : (/^rrb-sm_cbt1_mock\d+/i.test(new URLSearchParams(location.search).get('mockId')||'') ? 101 : 0);   /* TSSC-SM-TOPPER-V1: Station Master stored Mock 101 = Topper Level Mock 1 */
 const TG_TOPPER_FREE = (TG_TOPPER_FROM === 101 || TG_TOPPER_FROM === 31) ? 1 : 2;   /* Station Master: only Topper Level Mock 1 is free */
 function tgIsFreeN(n){ return (TG_TOPPER_FROM && n>=TG_TOPPER_FROM) ? n<TG_TOPPER_FROM+TG_TOPPER_FREE : n<=TG_FREE_UP_TO; }
 const TG_ENFORCE_FROM= (TG_IS_GD || TG_IS_MTS || TG_IS_NTPC || TG_IS_SM) ? null : (TG_IS_CHSL ? null : '2026-08-25T00:00:00+05:30');   // null = enforce now; TSSC-GDPAY-NOW-V1: GD pass live from 7 Nov 2026
@@ -1952,6 +1953,9 @@ if (TG_IS_NTPC) { try {
     if (TG_IS_UGC2 && /4 sections/.test(li.textContent)) li.innerHTML = 'This test has <strong>120 questions in 3 sections</strong>, in the order of the real RRB NTPC UG CBT 2: General Awareness (50), Mathematics (35) and General Intelligence &amp; Reasoning (35). Click a section name in the top bar to go to it; you can move between sections at any time.';
     else if (TG_IS_UGC2 && /15-minute/.test(li.textContent)) li.innerHTML = 'This test runs on a <strong>single 90-minute timer</strong> for all 120 questions, as in the real RRB NTPC CBT 2. There is no sectional timing.';
     else if (TG_IS_UGC2 && /currently active section/.test(li.textContent)) li.innerHTML = 'You may move freely between all 120 questions and attempt them in any order.';
+    else if (TG_IS_GC2 && /4 sections/.test(li.textContent)) li.innerHTML = 'This test is <strong>one section of 120 questions</strong>, as in the real RRB NTPC Graduate CBT 2: General Awareness 50, Mathematics 35 and General Intelligence &amp; Reasoning 35, mixed together. There are no separate section tabs.';   /* TSSC-GRADCBT2-V1 */
+    else if (TG_IS_GC2 && /15-minute/.test(li.textContent)) li.innerHTML = 'This test runs on a <strong>single 90-minute timer</strong> for all 120 questions, as in the real RRB NTPC CBT 2. There is no sectional timing.';
+    else if (TG_IS_GC2 && /currently active section/.test(li.textContent)) li.innerHTML = 'You may move freely between all 120 questions and attempt them in any order.';
     else if (/4 sections/.test(li.textContent)) li.innerHTML = TG_IS_NTPCUG ? 'This test has <strong>100 questions in 3 sections</strong>: General Awareness (40), Mathematics (30) and General Intelligence &amp; Reasoning (30). Click a section name in the top bar to go to it; you can move between sections at any time.' : 'This test is <strong>one section of 100 questions</strong>, as in the real RRB NTPC Graduate CBT-1: General Awareness 40, Mathematics 30 and General Intelligence &amp; Reasoning 30, mixed together. There are no separate section tabs.';   /* TSSC-NTPCUG-TABS-V1 */
     else if (/15-minute/.test(li.textContent)) li.innerHTML = 'This test runs on a <strong>single 90-minute timer</strong> for all 100 questions, as in the real RRB NTPC exam. There is no sectional timing.';
     else if (/When a section/.test(li.textContent)) li.innerHTML = 'When the timer reaches zero, the test is submitted automatically.';
@@ -2068,7 +2072,7 @@ function tgShowLocked(mockNum){
     +'margin-bottom:0.6rem;">'+((TG_TOPPER_FROM&&mockNum>=TG_TOPPER_FROM)?'Topper Level Mock '+(mockNum-TG_TOPPER_FROM+1):'Mock Test '+mockNum)+' is part of Premium</div>'
     +'<div style="font-size:0.9rem;opacity:0.9;line-height:1.65;margin-bottom:1.5rem;">'
     +((TG_TOPPER_FROM&&mockNum>=TG_TOPPER_FROM&&TG_TOPPER_FREE>0)?(TG_TOPPER_FREE===1?'Topper Level Mock 1 is':'Topper Level Mock 1 and 2 are'):'Mock 1 to '+TG_FREE_UP_TO+' are')+' free to attempt. Unlock the full series &mdash; '
-    +(TG_IS_SM?'all 125 RRB Station Master mocks &mdash; with one payment.':TG_IS_NTPC?(TG_IS_NTPCUG?'all 110 RRB NTPC UG mocks (60 CBT 1 + 50 CBT 2) and every subject-wise test (sections of the CBT 1 mocks) &mdash; with one payment.':'all 60 RRB NTPC mocks and every subject-wise test (sections of the same mocks) &mdash; with one payment.'):TG_IS_MTS?'all 60 SSC MTS mocks and every subject-wise test (sections of the same mocks) &mdash; with one payment.':TG_IS_GD?'all 60 SSC GD mocks and every subject-wise test (sections of the same mocks) &mdash; for &#8377;49 a year.':'all Tier I and Tier II mocks &mdash; with one payment.')+'</div>'
+    +(TG_IS_SM?'all 125 RRB Station Master mocks &mdash; with one payment.':TG_IS_NTPC?(TG_IS_NTPCUG?'all 110 RRB NTPC UG mocks (60 CBT 1 + 50 CBT 2) and every subject-wise test (sections of the CBT 1 mocks) &mdash; with one payment.':'all 110 RRB NTPC mocks (60 CBT 1 + 50 CBT 2) and every subject-wise test (sections of the CBT 1 mocks) &mdash; with one payment.'):TG_IS_MTS?'all 60 SSC MTS mocks and every subject-wise test (sections of the same mocks) &mdash; with one payment.':TG_IS_GD?'all 60 SSC GD mocks and every subject-wise test (sections of the same mocks) &mdash; for &#8377;49 a year.':'all Tier I and Tier II mocks &mdash; with one payment.')+'</div>'
     +'<a href="'+TG_BUY_URL+'" style="display:inline-block;background:white;color:#FF6B00;'
     +'font-family:\'Rajdhani\',sans-serif;font-weight:700;font-size:1rem;padding:0.7rem 2rem;'
     +'border-radius:10px;text-decoration:none;margin-bottom:1rem;">Unlock all mocks &rarr;</a><br>'
@@ -2772,7 +2776,7 @@ window.__tsscEdq={get q(){return questions;},get a(){return answers;},get m(){re
 function tsscOtherLangOk(q,n){ const s=String((q&&(q.subject||q.section))||'').trim();
   if(/english|comprehension|hindi|language|अंग्रे|हिंदी|हिन्दी|भाषा/i.test(s)) return false;
   if(s) return n>=1;
-  return n>=1 && n<=((TG_IS_NTPC||TG_IS_SM)?100:TG_IS_MTS?65:(TG_IS_GD?60:75)); }
+  return n>=1 && n<=((TG_IS_NTPC||TG_IS_SM)?((TG_IS_UGC2||TG_IS_GC2)?120:100):TG_IS_MTS?65:(TG_IS_GD?60:75)); }
 function TSSC_EN2HI(){ try{ if(typeof CW!=='undefined'&&CW&&CW.lang) return CW.lang!=='hi'; }catch(_){} return new URLSearchParams(location.search).get('lang')!=='hi'; }
 function tsscHiOk(n){ let ok=true; try{ ok=(typeof CW!=='undefined')||!!enFetchParams; }catch(_){} return ok && !(enMapLoaded && !enQMap[n]); }
 function tsscToast(msg){
@@ -3624,7 +3628,7 @@ window.imgFail = function (el) {
     // Per-solution EN/HI toggle: available for Q1–75 when an English counterpart
     // solution exists in enQMap. Q76–100 are English-only, so no toggle there.
     const _qn=parseInt(q.qNum)||(i+1);
-    const _enDoc=(_qn>=1&&_qn<=((TG_IS_NTPC||TG_IS_SM)?100:TG_IS_MTS?65:(TG_IS_GD?60:75)))?(enQMap&&enQMap[_qn]):null;   /* TSSC-GD-MOCK-V1 / TSSC-MTS-MOCK-V1 */
+    const _enDoc=(_qn>=1&&_qn<=((TG_IS_NTPC||TG_IS_SM)?((TG_IS_UGC2||TG_IS_GC2)?120:100):TG_IS_MTS?65:(TG_IS_GD?60:75)))?(enQMap&&enQMap[_qn]):null;   /* TSSC-GD-MOCK-V1 / TSSC-MTS-MOCK-V1 */
     const _hasEnSol=!!(_enDoc&&(_enDoc.explanation||'').trim());
     const _enExp=_hasEnSol?_enDoc.explanation:'';
     const _enTrk=(_enDoc&&_enDoc.trick)||'';

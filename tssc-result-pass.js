@@ -153,7 +153,7 @@
         '<span class="rp-pr"><span class="rp-was">' + R + '98</span><span class="rp-now">' + R + '79</span><span class="rp-sv">SAVE ' + R + '19</span></span>' +
       '</a>' +
       '<div class="rp-sgs rp-rails">' +
-        single('ntpc', 'rrb-ntpc-mocks', '', 'rrb-ntpc-mock-test.html', 'RRB NTPC', '100 mocks \u00B7 60 CBT 1 + 40 CBT 2')   /* TSSC-NTPCCBT2-V1: CBT 2 from Feb 2027 */ +
+        single('ntpc', 'rrb-ntpc-mocks', '', 'rrb-ntpc-mock-test.html', 'RRB NTPC', '110 mocks \u00B7 60 CBT 1 + 50 CBT 2')   /* TSSC-GRADCBT2-V1: 50 CBT 2 mocks, added from 23 Dec 2026 */ +
         single('sm', 'rrb-sm-mocks', '', 'rrb-station-master-mock-test.html', 'Station Master', '125 mocks \u00B7 25 Topper by 31 Dec') +
       '</div>' +
       '<div class="rp-lbl" data-rp-lbl="combo">COMBO OFFERS \u00B7 2 EXAMS</div>' +
