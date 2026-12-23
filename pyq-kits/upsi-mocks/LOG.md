@@ -27,8 +27,20 @@ Numbers only. Never write question text here: this repo is public.
 | 4 | 4 / 54 / 104 / 154 | 108/44/8 | 2026-12-23 | 0 repeats, 18 looked at and kept, added to the index | passed | not yet |
 | 5 | 5 / 55 / 105 / 155 | 108/44/8 | 2026-12-23 | 0 repeats, 16 looked at and kept, added to the index | passed | not yet |
 | 6 | 6 / 56 / 106 / 156 | 108/44/8 | 2026-12-23 | 0 repeats, 21 looked at and kept, added to the index | passed | not yet |
+| 7 | 7 / 57 / 107 / 157 | 108/44/8 | 2026-12-23 | 0 repeats, 19 looked at and kept, added to the index | passed | not yet |
 
-**Next sectional set: Set 7 (s07)** – ids 7 / 57 / 107 / 157, level band of Sets 1-8 (Hindi 27/11/2, Law-GK 25/11/4, Numerical 28/12/0, Reasoning 28/10/2).
+**Next sectional set: Set 8 (s08)** – ids 8 / 58 / 108 / 158, level band of Sets 1-8 (Hindi 27/11/2, Law-GK 25/11/4, Numerical 28/12/0, Reasoning 28/10/2).
+
+## 2026-12-23 – Sectional Set 7
+- 4 x 40 questions; hard by section 2 / 4 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 22 solution figures.
+- Dedup against 94,550 records (own bank, Constable, Group D, Station Master, Group D PYQs): ideas searched before writing, nearest two of all 160 looked at; about 45 written questions replaced or given new numbers; final check 0 repeats, 19 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. 2 current affairs facts (September-October 2026) and the changed laws checked by web search.
+- Uploader test with a test database: 4 tests, 320 question docs, 44 images, right ids, 0 errors.
+- SI Mock 10, Constable Mock 36 and Set 33, Group D Mocks 44 and 45 came in during the build; their Hindi, law and GK questions were read by eye, the maths and reasoning ones matched by script. 2 questions changed because of SI Mock 10. Stores checked again just before saving: no change.
+- Lesson: right triangles with the longest side 305 and 353 are used now. Walk orders South-R-L-R-L, North-L-R-L-R-R, West-R-R-L-L and East-R-L-L-L are used once each.
+- Lesson: search one-line maths (third proportional, largest multiple, missing digit, same start date) by its two numbers before writing. Most small pairs are used, and the Group D bank has many of them.
+- Lesson: a repeat can hide in the solution word, not in the question: search what the answer SAYS (hairs, roots, suffix), in Hindi and English, not only the topic name.
+- Lesson: for suffixes, print the list of all answers in the stores first and take one that is not in it.
 
 ## 2026-12-23 – Mock 10
 - 160 questions, same topic at the same place as T2 (40, 40, 40, 40 of 40); first mock at level 104/47/9, hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 22 solution figures.
