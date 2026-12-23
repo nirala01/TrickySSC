@@ -34,8 +34,9 @@
 | 30 | T6 | 80/58/12 | 2026-12-23 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 | 31 | T1 | 80/58/12 | 2026-12-23 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 | 32 | T2 | 80/58/12 | 2026-12-23 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
+| 33 | T3 | 80/58/12 | 2026-12-23 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 33** – template T3 (GK → Mixed → Hindi → Numerical core), level 80/58/12 (eighth mock of band B).
+**Next: Mock 34** – template T4 (Mixed → Hindi → GK → Numerical core), level 80/58/12 (ninth mock of band B).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -719,3 +720,15 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 38 images, 0 errors.
 - Turned/mirrored objects used now: toy tortoise (mirror), comb with a handle (90° anticlockwise). Figure series: clouds with raindrops, colour and a wind arrow.
 - Sources and the new index (10,250 mock and chapter questions) are in the private store (`s30.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Mock 33 done (eighth mock of band B)
+- Template T3 (Q1–38 GK, 39–94 mixed, 95–131 Hindi, 132–150 numerical core), 80/58/12; GK 38, Hindi 37, maths 33, reasoning 42; 21 question images (6 questions: 45, 46, 52, 66, 74, 82), 75 solution images (every maths and reasoning question); answers A38 B37 C38 D37. UP GK 1, cyber 1, science news 1.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 by drawing rule or reading), none wrong; checks.py: none failed.
+- Dedup against 83,800 records (bank, Mocks 1–32, Sets 1–30, chapter tests, Group D up to Mock 40, UP Police SI up to Mock 6 / Set 3, Station Master) and the Group D PYQs 2022, 2024, 2025. The kit check on the first draft, before any figure, had 3 repeats and 12 to look at; after reading the nearest old questions of all 150, more than 25 written questions were replaced or given new numbers. Last check 0 repeats, 7 looked at and kept.
+- Sectional Set 30 and Group D Mocks 39 and 40 came into the stores while this mock was being made; all were read by eye. Three questions were changed because of Set 30 (the same award winner, the same story book scene, the same toy animal); the kit check marked only 1 of the 3.
+- Lesson: compare the final direction too: start direction + net turn of every old turning question by code, and then the turns in their order. For a new one use a pair that is free in both lists.
+- Lesson: for dictionary-order questions count every word in all old dictionary questions first; most Can-, Mon-, Pla-, Dri-, Gra- and She- words are used.
+- Lesson: in "ratio, then take away" questions search ratio + answer: the same ratio and the same sum came back from an LCM question.
+- Lesson: raw files with a key for each question (h1, g1 …) and the paper order fixed in gen.py make a replacement easy; draw.py, draw_sol.py and resolve.py read the numbers from the same key list.
+- Turned/mirrored objects used now: goat (water), hand bell with a ribbon (90° clockwise). Matrix: mushrooms with cap colour, marks and grass blades.
+- Sources and the new index (10,400 mock and chapter questions) are in the private store (`m33.json`, `mocks.jsonl`).
