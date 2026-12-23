@@ -10,8 +10,9 @@ Numbers only. Never write question text here: this repo is public.
 | 4 | T4 | 108/44/8 | 2026-12-23 | 0 repeats, 20 looked at and kept, added to the index | passed | not yet |
 | 5 | T1 | 108/44/8 | 2026-12-23 | 0 repeats, 25 looked at and kept, added to the index | passed | not yet |
 | 6 | T2 | 108/44/8 | 2026-12-23 | 0 repeats, 22 looked at and kept, added to the index | passed | not yet |
+| 7 | T3 | 108/44/8 | 2026-12-23 | 0 repeats, 15 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 7** – template T3 (15 March 2026 Shift 1, `../upsi/2026/s3`), level 108/44/8.
+**Next: Mock 8** – template T4 (15 March 2026 Shift 2, `../upsi/2026/s4`), level 108/44/8.
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -22,6 +23,16 @@ Numbers only. Never write question text here: this repo is public.
 | 3 | 3 / 53 / 103 / 153 | 108/44/8 | 2026-12-23 | 0 repeats, 18 looked at and kept, added to the index | passed | not yet |
 
 **Next sectional set: Set 4 (s04)** – ids 4 / 54 / 104 / 154, level band of Sets 1-8 (Hindi 27/11/2, Law-GK 25/11/4, Numerical 28/12/0, Reasoning 28/10/2).
+
+## 2026-12-23 – Mock 7
+- 160 questions, same topic at the same place as T3 (40, 40, 40, 39 of 40); hard by section 2 / 5 / 0 / 1; answers A40 B40 C40 D40; 27 question images on 11 questions, 26 solution figures.
+- Dedup against 92,030 questions (own bank, Constable, Group D, Station Master, Group D PYQs): nearest old questions of all 160 read; about 30 written questions replaced or given new numbers; final check 0 repeats, 15 kept with a written reason.
+- Maths and reasoning re-solved: 67 by code, 13 figure and family questions by eye. Current affairs and changed laws checked by web search.
+- Uploader test with a test database: 160 + 160 questions, 53 images, right ids, 0 errors.
+- Constable Mock 33 and Sectional Set 30, Group D Mocks 39 and 40 came in during the build; read by eye, 4 questions replaced because of them.
+- Lesson: a quoted verse has to be searched line by line, also in our own older mocks of the same template; two verses had to be changed.
+- Lesson: read the three nearest questions again after every replacement. Five replacements were themselves near an old question.
+- Lesson: tense, prefix and samas questions run out of forms. List every form already asked before writing one.
 
 ## 2026-12-23 – Mock 6
 - 160 questions, same topic at the same place as T2 (40 of 40 in every section); hard by section 2 / 5 / 0 / 1; answers A40 B40 C40 D40; 22 question images on 10 questions, 24 solution figures.
