@@ -76,6 +76,7 @@
 | 30 | GK 30, Hindi 80, Numerical 130, Reasoning 180 | 80/58/12 | 2026-12-23 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
 | 31 | GK 31, Hindi 81, Numerical 131, Reasoning 181 | 80/58/12 | 2026-12-23 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
 | 32 | GK 32, Hindi 82, Numerical 132, Reasoning 182 | 80/58/12 | 2026-12-23 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
+| 33 | GK 33, Hindi 83, Numerical 133, Reasoning 183 | 80/58/12 | 2026-12-23 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 
 **Next set: Sectional Set 33** (`s33`, ids 33 / 83 / 133 / 183), level 80/58/12.
 
@@ -790,3 +791,16 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Turned/mirrored objects used now: toy dinosaur (water), badminton racket with a shuttlecock (90° clockwise). Matrix: umbrellas with colour, handle and raindrops.
 - Direction turn used now: South-West, 225° anticlockwise, 45° anticlockwise (net 90° clockwise). Letter codes: +2/+4 by turns; vowel → next vowel with consonant +1. Number code: place of the last letter × number of letters. Sign rule: (a + 1)(b + 1).
 - Sources and the new index (11,000 mock and chapter questions) are in the private store (`m35.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Sectional Set 33 (eighth set of band B)
+- GK 38, Hindi 37, maths 34, reasoning 41 (80/58/12); 21 question figure images (6 questions), 17 solution figures; answers A40 B38 C36 D36. UP GK 2, cyber 1, science news 1.
+- Final kit check 0 repeats against 73,190 records, wider list 82,190 records (bank, all UPP mocks up to Mock 35, sets, chapter tests, Group D up to Mock 44 / Set 25, UP Police SI up to Mock 9 / Set 6, Station Master, Group D PYQs 2022, 2024, 2025); 8 looked at and kept.
+- UPP Mock 35, Group D Mock 44, UP Police SI Mock 9 and Set 6 came into the stores after everything was drawn; all were read by eye. 4 questions were replaced because of them (one bank account question, two right triangles, one HCF-LCM pair that was the same after scaling); the kit check marked none of the 4.
+- Lesson: a word search that prints only the first few hits hides old repeats. Of the first GK drafts 8 of 38 were repeats, all found only by the nearest list on the real draft.
+- Lesson: for "one number, HCF and LCM given" compare the two numbers divided by the HCF. Free pairs are getting few; 5 : 8 was used now.
+- Lesson: for "average of the first and last halves" compare the count and the two gaps from the average, not the averages; the same gaps with other averages is the same sum.
+- 71 of the 75 maths and reasoning answers re-solved by code, the 4 option-figure questions by looking at the figures, none wrong; current affairs facts checked on the web; checks.py: none failed.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 38 images, 0 errors.
+- Turned/mirrored objects used now: toy camel (mirror), spray bottle (90° clockwise). Figure series: houses with windows, roof colour and chimney side. Turn question: net 90° clockwise from the South. Seating: five tents in a plus sign.
+- Letter codes used now: −3/+4 by turns; letters taken from the left and the right by turns. Number code: sum of the places of the vowels.
+- Sources and the new index (11,150 mock and chapter questions) are in the private store (`s33.json`, `mocks.jsonl`).
