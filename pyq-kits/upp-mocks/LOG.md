@@ -40,8 +40,9 @@
 | 36 | T6 | 70/64/16 | 2026-12-23 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 | 37 | T1 | 70/64/16 | 2026-12-23 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
 | 38 | T2 | 70/64/16 | 2026-12-23 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
+| 39 | T3 | 70/64/16 | 2026-12-23 | 0 repeats, 15 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 39** – template T3 (GK → Mixed → Hindi → Numerical core), level 70/64/16 (fourth mock of band C).
+**Next: Mock 40** – template T4 (Mixed → Hindi → GK → Numerical core), level 70/64/16 (fifth mock of band C).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -871,3 +872,17 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Code and sign rules used: letters −1, +5 by turns; letters +1, +4, −3 repeated; number = sum of the last two letters; sign 3a − 2b. Series steps: letter pairs +5, −1; letter groups −3, +4, +5; letter-number-letter +4 and +3 with number gaps 7, 9, 11, 13.
 - Still free (test again before use): letter shifts by turns +2/+5, −1/+4, +3/+5, +5/+1; repeated +3/+2/+1; number codes last × last-but-one, first + third, max + number of letters; signs 5a − 2b, 5a − 3b, 4a − 3b, ab − b, (a + 2)(b + 1). Longest sides free: 190, 204, 208, 210, 220, 226, 234, 246, 259, 270, 273, 285, 290.
 - Not used in real papers as code words so far: TROMBONE, HARNESS, RECIPE, PULLEY, TONGS, SAWMILL, SEHRA, GAJRA, SAFA, BANDHANI.
+
+## 2026-12-23 – Mock 39 done (fourth mock of band C)
+
+- T3, 150 questions: GK 38, Hindi 37, maths 33, reasoning 42; level 70/64/16; answers A37 B38 C37 D38; UP GK 2, cyber 1, science news 1; 22 question figures (7 questions), 75 solution figures (one for every maths and reasoning question), all looked at. All 75 answers re-solved by code or by the drawing.
+- Dedup: last check 0 repeats against 97,430 records (bank, all UPP mocks and sets, chapter tests, Group D up to Mock 49, UP Police SI up to Mock 13 / Set 9, Station Master, Group D PYQs 2022, 2024, 2025); 15 looked at and kept with a written reason. The first draft had 10 marked repeats; the nearest list showed more, all replaced.
+- UP Police SI Set 9 and Group D Mock 49 came in before the drawing and changed 3 questions (1 GK, 1 Hindi, 1 letter code); UP Police SI Mock 13 came in just before saving and changed none. The kit check had found none of these 3.
+- Lesson: most December 2026 news is already used by the Group D mocks. For a used event ask another fact of it (how it works, meaning of the word, place) and search that fact.
+- Lesson: before a line graph is drawn, no two lines may have nearly the same value in one year, or the labels cover each other; choose the values with a gap of 5 or more.
+- Turned / mirrored objects now used: toy crocodile on wheels (water), garden spade with a stone (90° clockwise); matrix: robots (colour, head shape, buttons).
+- Direction set-ups: E-R-L-R 246 m SE; S-L 208 m; E-L-L-R-L 190 m NW; two persons N-R and S-R 259 m; W-N-E places → NE; turns from W: −45, +270, −90 → NE.
+- Code and sign rules used: letters +5, +1 by turns; +3, +2, +1 repeated; number = first + third letter; sign ab − b. Series steps: × n − 1; +3, × 2; letter pairs −4, +3; letter groups +5, −2, −3; letter-number-letter +5 and +3 with number gaps 3, 6, 9, 12.
+- Seating: six round a mat, facing the centre. Puzzle: four boatmen, boat colours, order of coming.
+- Still free (test again before use): letter shifts by turns +2/+5, −1/+4, +3/+5; number codes last × last-but-one, max + number of letters; signs 5a − 2b, 5a − 3b, 4a − 3b, (a + 2)(b + 1). Longest sides free: 204, 210, 220, 226, 234, 270, 273, 285, 290. UP Police SI Mock 13 used 257.
+- Sources and the new index (12,050 mock and chapter questions) are in the private store (`m39.json`, `mocks.jsonl`).
