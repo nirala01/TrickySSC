@@ -28,8 +28,9 @@
 | 24 | T6 | 91/51/8 | 2026-12-23 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 25 | T1 | 91/51/8 | 2026-12-23 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
 | 26 | T2 | 80/58/12 | 2026-12-23 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
+| 27 | T3 | 80/58/12 | 2026-12-23 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 27** – template T3 (GK → Mixed → Hindi → Numerical core), level 80/58/12 (second mock of band B).
+**Next: Mock 28** – template T4 (Mixed → Hindi → GK → Numerical core), level 80/58/12 (third mock of band B).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -580,3 +581,13 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved, by code where the question allows it and otherwise by reading; current affairs facts checked on the web.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 38 images, 0 errors.
 - Sources and the new index (8,600 mock and chapter questions) are in the private store (`s25.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Mock 27 done (second mock of band B)
+- Template T3, 80/58/12; GK 38, Hindi 37, maths 33, reasoning 42; 21 question images (6 questions: 45, 46, 50, 64, 71, 81), 75 solution images (every maths and reasoning question); answers A37 B38 C37 D38. UP GK 3, cyber 1, science news 1, defence 1.
+- All 75 maths and reasoning answers re-solved (72 by code, 3 figure questions by eye), none wrong; current affairs facts checked by web search; checks.py: none failed.
+- Dedup against 67,410 (bank, Mocks 1–26, Sets 1–25, chapter tests, Group D up to Mock 31 / Set 25, UPSI, Station Master) and the 9,000 Group D PYQs. The first kit check had 7 repeats and 15 to look at; about 30 questions were replaced after reading the nearest old questions of all 150. Last check 0 repeats, 9 looked at and kept.
+- Sectional Set 25 and Group D Mock 31 came into the stores while this mock was being made; both were read by eye, no clash.
+- Lesson: a replacement can itself be a repeat. Several second drafts (nominee, community service, floating ship, five-times-in-a-month, last Sunday) were already in some store; search a new idea before writing it, not after.
+- Lesson: in series, check the short number run (4 terms) against all stores, with and without letters. The rules ×2+1, ×2−1, ×2+3 and ×3+1 from small starting numbers are used up; gaps that are prime numbers were still free.
+- Lesson: in partnership, compare the ratio of the capitals and the months, not only the rupees; 40:60 and 54:81 are the same question.
+- Sources and the new index (8,750 mock and chapter questions) are in the private store (`m27.json`, `mocks.jsonl`).
