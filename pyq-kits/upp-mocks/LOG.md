@@ -42,8 +42,9 @@
 | 38 | T2 | 70/64/16 | 2026-12-23 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
 | 39 | T3 | 70/64/16 | 2026-12-23 | 0 repeats, 15 looked at and kept, added to the index | passed | not yet |
 | 40 | T4 | 70/64/16 | 2026-12-23 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
+| 41 | T5 | 70/64/16 | 2026-12-23 | 0 repeats, 5 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 41** – template T5 (Hindi → Mixed (part) → GK → Numerical core → Mixed (rest)), level 70/64/16 (sixth mock of band C).
+**Next: Mock 42** – template T6 (Hindi → Numerical core → Mixed (part) → GK → Mixed (rest)), level 70/64/16 (seventh mock of band C).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -931,3 +932,20 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Codes and rules used now: last × last-but-one letter; +5/−4 by turns; third and fifth letters change places; sign 5a − 2b. Series: × 2 / − 5; × 2 + growing odd number; +3/−1; letter groups +4/−5/+2; letter +5 with number −13. Seating: six on a see-saw. Price up 44%, bill up 8%.
 - Longest sides that looked free when tested: 291, 292, 298, 303, 314, 447, 466, 471, 507, 509, 521, 533, 541 (test again before use).
 - Sources and the new index (12,500 mock and chapter questions) are in the private store (`s37.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Mock 41 done (sixth mock of band C)
+
+- T5, 150 questions: GK 38, Hindi 37, maths 33, reasoning 42; level 70/64/16; answers A37 B38 C37 D38; UP GK 2, cyber 1, science news 1, defence news 1; 22 question figures (7 questions), 75 solution figures (one for every maths and reasoning question), all looked at. All 75 answers re-solved by code or by the drawing.
+- Dedup: last check 0 repeats against 89,770 records (bank, all UPP mocks up to Mock 40, sets up to 37, chapter tests, Group D up to Mock 50 / Set 25, UP Police SI up to Mock 15 / Set 11, Station Master); wider list 84,657 different records with the Group D PYQs 2022, 2024, 2025; 5 looked at and kept with a written reason. The kit marked 9 repeats in the first draft; the nearest lists showed about 30 more, all replaced.
+- UP Police SI Set 11 and Mock 15 came into the stores during the work and were read by eye. Each hit one finished question (1 double-meaning word, 1 one-word substitution).
+- Lesson: replacements repeat too. 8 replacements had to be changed a second or third time (HCF–LCM pair used with the same three numbers in three stores, roof kept wet, mirror embroidery, one tense sentence, one gender pair asked the other way round). Run the kit check and the nearest list after every round of replacements.
+- Lesson: for HCF–LCM questions search the pair "HCF + LCM" before writing; round LCMs (HCF × 60, HCF × 90) are nearly all used.
+- Lesson: read the "used now" lines of the last sectional sets in this log for turn questions: a turn with the same start and the same net turn as Set 37 was found only there.
+- Lesson: every four-leg walk order (start and three turns) is used at least once, so compare the distance triple and the end direction, and use a new pair of paths for two persons.
+- Turned / mirrored objects now used: scarecrow with a hat, bird and pot (water image), table fan with a wire (90° clockwise); matrix: flower pots (colour, mark, flowers). Venn: chain of three circles.
+- Direction set-ups: W-L-R-L 260 m SW; E-R-R-L-R 286 m SE; E-L 230 m; two persons E-L and S-R 365 m; E-S-W places → SW; turns from S: −90, +225, +45 → N (net 180).
+- Free pairs of start and net turn, tested by code: North with net 45, 90, 135, 225 or 270; East with net 90.
+- Code and sign rules used: letters +5, +3 by turns; +4, −2, +1 repeated (asked backwards); number = greatest + smallest letter place; sign 4a − 3b. Series: × 3 / − 7; × 2 + 1 / × 3 − 1; letter pairs +3, +7; letter groups +2, +5, −4; letter-number-letter −4, × 2 − 4, +6. Blanks: group of four with a double letter in the middle.
+- Seating: five round a fire. Puzzle: four constables, duty places, years of service. Clock 5:38. Average-replacement, men-or-women, Venn "one or another but not the third".
+- Still free (test again before use): letter pairs with ±7 (−2/+7, +5/+7, +2/+7), letter shifts by turns −4/+5, −5/+4, +4/+3, +3/+5, +2/+5; number codes length² + last letter, last letter²; sign rules 2a − b, 4a − b, 2a + b. Longest sides: 291, 292, 298, 303, 312–315, 318–320, 351, 357.
+- Sources and the new index (12,650 mock and chapter questions) are in the private store (`m41.json`, `mocks.jsonl`).
