@@ -25,8 +25,9 @@
 | 21 | T3 | 91/51/8 | 2026-12-22 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
 | 22 | T4 | 91/51/8 | 2026-12-22 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 23 | T5 | 91/51/8 | 2026-12-23 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
+| 24 | T6 | 91/51/8 | 2026-12-23 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 24** – template T6 (Hindi → Numerical core → Mixed (part) → GK → Mixed (rest)), level 91/51/8.
+**Next: Mock 25** – template T1 (Numerical core → GK → Hindi → Mixed), level 91/51/8.
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -512,3 +513,13 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved (71 by code or step by step, 4 option-figure questions by eye); 6 current affairs facts (May–December 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 39 images, 0 errors.
 - Sources and the new index (7,700 mock and chapter questions) are in the private store (`s22.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Mock 24
+- Template T6, level 91/51/8: GK 38, Hindi 37, maths 33, reasoning 42; 22 question images (7 questions), 71 solution images; answers A38 B37 C38 D37.
+- Checked against 66,010 stored questions (bank, Mocks 1–23, Sectional Sets 1–22, chapter tests, private Group D up to Mock 26, UP Police SI and Station Master stores) and 9,000 questions of the RRB Group D PYQ kits: 0 repeats, 9 looked at and kept.
+- The first kit check had 6 repeats; about 25 more questions were changed after reading the nearest old questions.
+- Sectional Set 22 and Group D Mock 26 came into the stores while this mock was being made. Eight questions were changed because of Set 22; the kit check found 4 of them, the others were found by reading the set.
+- Lesson: look for an idiom or a book by a part of its name with the spelling folded (space, nuqta, chandrabindu). A whole-word search missed two old ones.
+- Lesson: a question with only one number (such as a polygon angle) is not caught by the number comparison. Search it by "number + answer"; one such repeat was found in the Group D 2022 PYQs.
+- All 75 maths and reasoning answers re-solved (72 by code, 3 figure questions by eye); current affairs facts checked by web search; checks.py: none failed.
+- Sources and the new index (7,850 mock and chapter questions) are in the private store (`m24.json`, `mocks.jsonl`).
