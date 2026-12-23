@@ -36,8 +36,9 @@
 | 32 | T2 | 80/58/12 | 2026-12-23 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 | 33 | T3 | 80/58/12 | 2026-12-23 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
 | 34 | T4 | 80/58/12 | 2026-12-23 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
+| 35 | T5 | 80/58/12 | 2026-12-23 | 0 repeats, 5 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 35** – template T5 (Hindi → Mixed (part) → GK → Numerical core → Mixed (rest)), level 80/58/12 (tenth and last mock of band B).
+**Next: Mock 36** – template T6 (Hindi → Numerical core → Mixed (part) → GK → Mixed (rest)), level 70/64/16 (first mock of band C).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -777,3 +778,15 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 38 images, 0 errors.
 - Turned/mirrored objects used now: toy squirrel (mirror), slingshot (90° anticlockwise). Figure series: snowmen with buttons, scarf colour and broom. Turn question: net 45° clockwise from the South-East.
 - Sources and the new index (10,850 mock and chapter questions) are in the private store (`s32.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Mock 35 done (tenth and last mock of band B)
+- Template T5 (Q1–37 Hindi, 38–63 mixed, 64–101 GK, 102–120 numerical core, 121–150 mixed), 80/58/12; GK 38, Hindi 37, maths 33, reasoning 42; 21 question images (6 questions: 42, 48, 54, 123, 131, 137), 75 solution images (every maths and reasoning question); answers A37 B38 C37 D38. UP GK 2, cyber 1, science news 1.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 by drawing rule or reading), none wrong; checks.py: none failed.
+- Kit check against 61,820 records, wider list 81,591 records (bank, Mocks 1–34, Sets 1–32, chapter tests, Group D up to Mock 43 / Set 25, UP Police SI up to Mock 8 / Set 5, Station Master, Group D PYQs 2022, 2024, 2025). The first draft had 5 marked as repeats; many more were found by reading and replaced. Last check 0 repeats, 5 looked at and kept.
+- Group D Mocks 42 and 43, UP Police SI Mock 8 and Set 5, and Sectional Set 32 came into the stores while this mock was being made; all were read by eye. Set 32 came in after everything was drawn: 2 Hindi questions were changed because of it (the same poem, the same verb); the kit check marked only 1 of the 2.
+- Lesson: run codetest.py BEFORE drawing the solution figures. The alternating letter shift of one coding question was in an old sectional set with another word and was found only at the end.
+- Lesson: for two alternating letter shifts list all pairs used in the old questions by code and take a free pair. Free now, among others: +1/−3, +1/−4, +1/+5, −5/+1.
+- Lesson: poems and stories of the school books are nearly used up; search the title first, then the author.
+- Turned/mirrored objects used now: toy dinosaur (water), badminton racket with a shuttlecock (90° clockwise). Matrix: umbrellas with colour, handle and raindrops.
+- Direction turn used now: South-West, 225° anticlockwise, 45° anticlockwise (net 90° clockwise). Letter codes: +2/+4 by turns; vowel → next vowel with consonant +1. Number code: place of the last letter × number of letters. Sign rule: (a + 1)(b + 1).
+- Sources and the new index (11,000 mock and chapter questions) are in the private store (`m35.json`, `mocks.jsonl`).
