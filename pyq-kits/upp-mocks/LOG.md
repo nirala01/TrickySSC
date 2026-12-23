@@ -704,3 +704,18 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: for poems and story books, the same title is asked with a new hint; search the title before writing the hint.
 - Turned/mirrored objects used now: toy giraffe (mirror), fishing rod with a fish (90° anticlockwise). Matrix: boats with sail colour, flag shape and waves.
 - Sources and the new index (10,100 mock and chapter questions) are in the private store (`m32.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Sectional Set 30 (fifth set of band B)
+- GK 38, Hindi 37, maths 34, reasoning 41 (80/58/12); 21 question figure images (6 questions), 17 solution figures; answers A40 B38 C36 D36. UP GK 1, cyber 1, science news 1.
+- Dedup: about 50 written questions were replaced or given new numbers, words or a new scene, besides the ideas dropped before writing. Final check 0 repeats against 83,450 records (bank, all UPP mocks up to Mock 32, sets, chapter tests, Group D up to Mock 38 / Set 25, UP Police SI up to Mock 6 / Set 3, Station Master) and the Group D PYQs 2022, 2024, 2025; 10 looked at and kept.
+- UPP Mock 32, Group D Mocks 37 and 38, UP Police SI Mock 6 and Set 3 came into the stores while this set was being built; all were read by eye. Twelve questions were changed because of them (4 GK, 3 Hindi, 5 reasoning), eleven of these because of UPP Mock 32; the kit check marked only 3 of the 12.
+- Lesson: look at the store version once more after the last check, not only before it. Mock 32 came in between, with the same toy in the mirror, the same novel scene, the same festival, the same one-word answer and the same poem.
+- Lesson: a turn of 315° clockwise is the same as 45° anticlockwise (270° and 90° in the same way). Compare start direction + net turns by 360° of every old question by code.
+- Lesson: for coded words test also the rearranging rules (halves turned round, pairs exchanged, odd places first), not only the letter shifts.
+- Lesson: a number series with letters added is still the same series; search the numbers alone.
+- Lesson: when one circle is inside another and the third cuts both, the third group (red things, silk, left-handed people) comes back; search the third group too.
+- Lesson: in "letter + number" series do not use the letter Q before a number: checks.py reads it as a question number.
+- 71 of the 75 maths and reasoning answers re-solved by code (blood relation and statement by reading), the 4 option-figure questions by looking at the figures, none wrong; current affairs facts checked on the web; checks.py: none failed.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 38 images, 0 errors.
+- Turned/mirrored objects used now: toy tortoise (mirror), comb with a handle (90° anticlockwise). Figure series: clouds with raindrops, colour and a wind arrow.
+- Sources and the new index (10,250 mock and chapter questions) are in the private store (`s30.json`, `mocks.jsonl`).
