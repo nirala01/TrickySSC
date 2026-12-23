@@ -69,8 +69,12 @@
 | 25 | GK 25, Hindi 75, Numerical 125, Reasoning 175 | 91/51/8 | 2026-12-23 | 0 repeats, 13 looked at and kept, added to the index | passed | not yet |
 | 26 | GK 26, Hindi 76, Numerical 126, Reasoning 176 | 80/58/12 | 2026-12-23 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 | 27 | GK 27, Hindi 77, Numerical 127, Reasoning 177 | 80/58/12 | 2026-12-23 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
+| 28 | GK 28, Hindi 78, Numerical 128, Reasoning 178 | 80/58/12 | 2026-12-23 | 0 repeats, 13 looked at and kept, added to the index | passed | not yet |
+| 29 | GK 29, Hindi 79, Numerical 129, Reasoning 179 | 80/58/12 | 2026-12-23 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
+| 30 | GK 30, Hindi 80, Numerical 130, Reasoning 180 | 80/58/12 | 2026-12-23 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
+| 31 | GK 31, Hindi 81, Numerical 131, Reasoning 181 | 80/58/12 | 2026-12-23 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 28** (`s28`, ids 28 / 78 / 128 / 178), level 80/58/12.
+**Next set: Sectional Set 32** (`s32`, ids 32 / 82 / 132 / 182), level 80/58/12.
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -732,3 +736,17 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: raw files with a key for each question (h1, g1 …) and the paper order fixed in gen.py make a replacement easy; draw.py, draw_sol.py and resolve.py read the numbers from the same key list.
 - Turned/mirrored objects used now: goat (water), hand bell with a ribbon (90° clockwise). Matrix: mushrooms with cap colour, marks and grass blades.
 - Sources and the new index (10,400 mock and chapter questions) are in the private store (`m33.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Sectional Set 31 (sixth set of band B)
+- GK 38, Hindi 37, maths 34, reasoning 41 (80/58/12); 21 question figure images (6 questions), 17 solution figures; answers A40 B38 C36 D36. UP GK 3, cyber 1, science news 1.
+- Dedup: more than 45 written questions were replaced or given new numbers, words or a new scene, besides the ideas dropped before writing. Final check 0 repeats against 60,850 records of the kit check (bank, UPP mocks up to Mock 33, sets, chapter tests, Group D up to Mock 41 / Set 25, UP Police SI up to Mock 7 / Set 4, Station Master); the wider list (80,800 records with the Station Master mocks of the site and the Group D PYQs 2022, 2024, 2025) was used for the nearest-question list of all 150; 4 looked at and kept.
+- UPP Mock 33, Group D Mocks 40 and 41, UP Police SI Mock 7 and Set 4 came into the stores while this set was being built; all were read by eye. Five questions were changed because of them (1 GK, 1 Hindi, 3 reasoning); the kit check marked only 1 of the 5.
+- Lesson: number codes have few simple rules (all letters, consonants alone, consonants × vowels, first and last letter). Write the rule as a function and test it on every old word = number pair before choosing the words.
+- Lesson: in blood relation search the answer from both sides (A to B and B to A), also in Hindi; the uncle, his wife and the nephew are the same family again.
+- Lesson: before drawing, list all direction answers of all stores and take a right triangle whose longest side is in no old question.
+- Lesson: in "who is second" ranking questions the chain A > B > C with two more names comes back with other things; give the clues in another way ("not the first", "not the last").
+- 71 of the 75 maths and reasoning answers re-solved by code (blood relation and statement by reading), the 4 option-figure questions by looking at the figures, none wrong; current affairs facts checked on the web; checks.py: none failed.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 38 images, 0 errors.
+- Turned/mirrored objects used now: toy rabbit (mirror), old telephone receiver with its wire (90° clockwise). Figure series: hot-air balloons with stripes, basket colour and a flag.
+- The set table above had no rows for Sets 28–30; they were added from their own sections.
+- Sources and the new index (10,550 mock and chapter questions) are in the private store (`s31.json`, `mocks.jsonl`).
