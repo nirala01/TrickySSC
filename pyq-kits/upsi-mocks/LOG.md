@@ -23,8 +23,19 @@ Numbers only. Never write question text here: this repo is public.
 | 2 | 2 / 52 / 102 / 152 | 108/44/8 | 2026-12-23 | 0 repeats, 17 looked at and kept, added to the index | passed | not yet |
 | 3 | 3 / 53 / 103 / 153 | 108/44/8 | 2026-12-23 | 0 repeats, 18 looked at and kept, added to the index | passed | not yet |
 | 4 | 4 / 54 / 104 / 154 | 108/44/8 | 2026-12-23 | 0 repeats, 18 looked at and kept, added to the index | passed | not yet |
+| 5 | 5 / 55 / 105 / 155 | 108/44/8 | 2026-12-23 | 0 repeats, 16 looked at and kept, added to the index | passed | not yet |
 
-**Next sectional set: Set 5 (s05)** – ids 5 / 55 / 105 / 155, level band of Sets 1-8 (Hindi 27/11/2, Law-GK 25/11/4, Numerical 28/12/0, Reasoning 28/10/2).
+**Next sectional set: Set 6 (s06)** – ids 6 / 56 / 106 / 156, level band of Sets 1-8 (Hindi 27/11/2, Law-GK 25/11/4, Numerical 28/12/0, Reasoning 28/10/2).
+
+## 2026-12-23 – Sectional Set 5
+- 4 x 40 questions; hard by section 2 / 4 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 24 solution figures.
+- Dedup against 93,010 records (own bank, Constable, Group D, Station Master, Group D PYQs): nearest old questions of the maths and reasoning part read by eye, every law / GK / Hindi idea searched before writing; about 40 written questions replaced or given new numbers; final check 0 repeats, 16 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. 2 current affairs facts (November and December 2026) and the changed laws checked by web search.
+- Uploader test with a test database: 4 tests, 320 question docs, 46 images, right ids, 0 errors.
+- SI Mock 8, Constable Mock 34 and Sectional Set 31, Group D Mock 41 came in during the build; read by eye, 13 questions changed because of them (4 from SI Mock 8, 7 from the two Constable papers, 2 from Group D Mock 41). The script marked only one of these as a repeat or a look for the right reason. Group D Mock 42 came in just after saving: read by eye, no clash.
+- Lesson: chats that build on the same day choose the same facts (the same new-law section, the same old magazine, the same verse). Read the new mock's rows before the final build, not only the script's list.
+- Lesson: right triangles with the longest side 197, 221, 229, 233, 265 and 269 are used now. Walks with the turn orders South-R-L-R, South-R-R-R and West-L-R-R are used once each.
+- Lesson: the same table topic can arrive with another question on it. Search the object of every table and graph.
 
 ## 2026-12-23 – Mock 8
 - 160 questions, same topic at the same place as T4 (40, 40, 40, 40 of 40); hard by section 2 / 5 / 0 / 1; answers A40 B40 C40 D40; 19 question images on 11 questions, 19 solution figures.
