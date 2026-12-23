@@ -27,8 +27,9 @@
 | 23 | T5 | 91/51/8 | 2026-12-23 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
 | 24 | T6 | 91/51/8 | 2026-12-23 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 25 | T1 | 91/51/8 | 2026-12-23 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
+| 26 | T2 | 80/58/12 | 2026-12-23 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 26** – template T2 (Mixed part → Hindi → GK → Numerical core → Mixed rest), level 80/58/12 (first mock of band B).
+**Next: Mock 27** – template T3 (GK → Mixed → Hindi → Numerical core), level 80/58/12 (second mock of band B).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -559,3 +560,11 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - All 75 maths and reasoning answers re-solved, by code where the question allows it and otherwise by reading (figure, table, statement, seating and relation questions); current affairs facts (August–October 2026) checked by web search.
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 38 images, 0 errors.
 - Sources and the new index (8,300 mock and chapter questions) are in the private store (`s24.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Mock 26 done (first mock of band B)
+- Template T2, 80/58/12; GK 38, Hindi 37, maths 33, reasoning 42; 22 question images (7 questions: 8, 19, 22, 26, 129, 138, 146), 74 solution images; answers A37 B38 C37 D38. UP GK 1, cyber/GST 2, science news 1.
+- All 75 maths/reasoning answers re-solved by code, none wrong. checks.py: none failed.
+- Dedup against 66,910 (bank, Mocks 1–25, Sets 1–24, chapter tests, Group D up to Mock 29 / Set 25, UPSI, Station Master) and the 9,000 Group D PYQs: 22 questions were replaced after the first full draft, last check 0 repeats, 9 looked at and kept.
+- Set 24 came into the store while Mock 26 was being built. The kit check found 2 clashes with it; reading the set by eye found 4 more (same order of clues in a ranking question, same turning-figure object, same bar-graph question type, same object in a mensuration question). Always read a newly added set by eye before saving.
+- Lessons: a poem or book title must be searched by its longest single word, because a comma inside the title hides it from a phrase search. The same everyday fact comes back with another story (siphon, pump, smaller packet), so search the idea by the answer words too. For turning-figure and mirror questions, first list all objects used so far.
+- Band B was made harder by one more step in moderate questions and by wrong options taken from the common mistake, not by bigger numbers.
