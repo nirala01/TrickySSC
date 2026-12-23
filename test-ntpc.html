@@ -1075,10 +1075,10 @@ html.tssc-dark .rv-diff.easy,body.tssc-dark .rv-diff.easy{color:#4ADE80;}html.ts
 
         <div class="instr-section-title">&#9201; Time &amp; Submission</div>
         <ol class="instr-list">
-          <li>This test runs on a <strong>single 90-minute timer</strong> for all 100 questions, as in the real RRB NTPC CBT-1. There is no sectional timing.</li>
+          <li>This test runs on a <strong>single 90-minute timer</strong> for all <span class="tssc-nq">100</span> questions, as in the real RRB NTPC <span class="tssc-stage">CBT-1</span>. There is no sectional timing.</li>
           <li>When the timer reaches zero, the test is submitted automatically and your result is shown.</li>
           <li>You can finish early using the <strong>Submit Test</strong> button. Once submitted you <strong>cannot change</strong> any answer.</li>
-          <li>You may move freely between all 100 questions and attempt them in any order.</li>
+          <li>You may move freely between all <span class="tssc-nq">100</span> questions and attempt them in any order.</li>
         </ol>
 
         <div class="instr-section-title">&#128202; Question Palette</div>
@@ -1138,7 +1138,7 @@ html.tssc-dark .rv-diff.easy,body.tssc-dark .rv-diff.easy{color:#4ADE80;}html.ts
 
         <div class="instr-section-title">&#128218; Sections</div>
         <ol class="instr-list" start="9">
-          <li>This paper is <strong>one section of 100 questions</strong>, as in the real RRB NTPC CBT-1: General Awareness, Mathematics and General Intelligence &amp; Reasoning come mixed together, in the order the paper was set.</li>
+          <li>This paper is <strong>one section of <span class="tssc-nq">100</span> questions</strong>, as in the real RRB NTPC <span class="tssc-stage">CBT-1</span>: General Awareness, Mathematics and General Intelligence &amp; Reasoning come mixed together, in the order the paper was set.</li>
           <li>There are no separate section tabs; use <strong>Next &rarr;</strong> or the question palette to move through the paper.</li>
           <li>The <strong>Mark for Review</strong> status indicates you want to revisit a question. If answered and marked, the answer <strong>will be evaluated</strong> unless the status is modified by you.</li>
         </ol>
@@ -2081,8 +2081,9 @@ async function loadTest(){
     // ── Build title ──
     const examNames={'ssc-cgl':'SSC CGL','ssc-chsl':'SSC CHSL','ssc-mts':'SSC MTS','ssc-cpo':'SSC CPO','ssc-gd':'SSC GD Constable','rrb-ntpc':'RRB NTPC','rrb-ntpc-ug':'RRB NTPC UG','ssc-je':'SSC JE','ssc-jht':'SSC JHT'};
     const tierLabels={'tier1':'Tier I','tier-1':'Tier I','tier2':'Tier II','tier-2':'Tier II'};
+    const _ntpcC2=/^rrb-ntpc/.test(exam||'')&&/(cbt|tier)-?2/i.test(tier+' '+paperId);   /* TSSC-UGCBT2-PYQ-V1: a CBT-2 previous-year paper, 120 questions */
     const eName=mockMeta?.title||(examNames[exam]||(exam||'').toUpperCase().replace(/-/g,' '));
-    const tLabel=tier?(tierLabels[tier.toLowerCase()]||tier):'';
+    const tLabel=_ntpcC2?'CBT-2':tier?(tierLabels[tier.toLowerCase()]||tier):'';
     const lLabel=lang==='hi'?'🇮🇳 Hindi':lang==='en'?'🇬🇧 English':'';
     let title=eName;
     if(tLabel) title+=' · '+tLabel;
@@ -2110,6 +2111,7 @@ async function loadTest(){
     if(_instrUser) _instrUser.textContent=currentUser?.displayName||'Student';
     const _instrMax=document.getElementById('instrMaxMarks');
     if(_instrMax) _instrMax.textContent=questions.length*1;
+    if(_ntpcC2){ document.querySelectorAll('.tssc-nq').forEach(n=>{n.textContent=questions.length;}); document.querySelectorAll('.tssc-stage').forEach(n=>{n.textContent='CBT-2';}); }   /* TSSC-UGCBT2-PYQ-V1 */
     if(REVIEW_ID){ await tsscEnterReview(); return; }   /* TSSC-REVIEW-V1 */
     document.getElementById('loader').style.display='none';
     document.getElementById('instrScreen').style.display='flex';

@@ -12,7 +12,7 @@ What it does (TSSC-NTPC-PYQ-V1, 2026-11-13)
 * Reads the `papers` collection (one small card per paper per language) over the
   public Firestore REST API — NOT the `questions` collection. The CHSL builder
   scans ~7,600 question docs on every run; this one reads ~2 docs per paper.
-* Writes every RRB NTPC CBT-1 shift into rrb-ntpc-ug-pyq.html as ordinary <a href> links
+* Writes every RRB NTPC UG shift (CBT-1, and CBT-2 since 23 Dec 2026) into rrb-ntpc-ug-pyq.html as ordinary <a href> links
   between <!-- LIST:T1:START/END -->, so the crawl path is
       NTPC PYQ hub -> every shift's test-ntpc.html URL -> questions
 * Rebakes the same shifts as Maths / Reasoning / GK tests into the three
@@ -135,12 +135,13 @@ def build_papers(cards):
     for c in cards:
         if is_mock(c):
             continue
-        if "2" in (c["tier"] or "").lower():       # CBT-1 only; a CBT-2 card (tier with a 2) is left out
-            continue
-        key = (c["year"], c["shift"], c["heldOn"])
+        # TSSC-UGCBT2-PYQ-V1 (23 Dec 2026): a card whose tier has a 2 (cbt2) is a CBT-2 paper: 120 questions, listed
+        # in its own group of the hub. The three subject pages stay CBT-1 only (their clocks are CBT-1 clocks).
+        t2 = "2" in (c["tier"] or "").lower()
+        key = (c["year"], c["shift"], c["heldOn"], t2)
         p = papers.get(key)
         if p is None:
-            p = papers[key] = {"year": c["year"], "tier": "t1", "tierRaw": c["tier"] or "tier1",
+            p = papers[key] = {"year": c["year"], "tier": "t2" if t2 else "t1", "tierRaw": c["tier"] or "tier1",
                                "shift": c["shift"], "heldOn": c["heldOn"],
                                "en": 0, "hi": 0, "pidEn": "", "pidHi": ""}
         n = c["questionCount"] or 1
@@ -171,16 +172,24 @@ def signature(papers):
 
 
 # ── Markup (must match rowHtml() in the page) ─────────────────────────────────
+def stage(p):
+    return "CBT-2" if p["tier"] == "t2" else "CBT-1"
+
+
+def url_tier(p):
+    return p["tierRaw"].strip().lower() if p["tier"] == "t2" else "tier1"
+
+
 def paper_id(p, lang):
     stored = p["pidHi"] if lang == "hi" else p["pidEn"]
     if stored:
         return stored
-    parts = [EXAM, p["year"], "tier1", re.sub(r"\s+", "-", (p["shift"] or "").lower()), p["heldOn"], lang]
+    parts = [EXAM, p["year"], url_tier(p), re.sub(r"\s+", "-", (p["shift"] or "").lower()), p["heldOn"], lang]
     return "_".join(x for x in parts if x)
 
 
 def test_url(p, lang):
-    q = urllib.parse.urlencode({"exam": EXAM, "year": p["year"], "tier": "tier1",
+    q = urllib.parse.urlencode({"exam": EXAM, "year": p["year"], "tier": url_tier(p),
                                 "shift": p["shift"], "heldOn": p["heldOn"], "lang": lang,
                                 "paperId": paper_id(p, lang)})
     return f"{ENGINE}?{q}"
@@ -203,9 +212,9 @@ def row_html(p):
     date = fmt_date(p["heldOn"])
     shift = p["shift"] or "Full Paper"
     s_num = re.search(r"Shift[- ]?(\d+)", p["shift"] or "", re.I)
-    pick = re.sub(r"\s+", "-", "-".join([EXAM, "t1", p["year"], p["shift"] or "full", p["heldOn"] or ""]))
-    title = f"{EXAM_NAME} CBT-1 {p['year']} · {shift}" + (f" · {date}" if date else "")
-    label = f"{EXAM_NAME} CBT-1 {p['year']} {shift}" + (f" ({date})" if date else "")
+    pick = re.sub(r"\s+", "-", "-".join([EXAM, p["tier"], p["year"], p["shift"] or "full", p["heldOn"] or ""]))
+    title = f"{EXAM_NAME} {stage(p)} {p['year']} · {shift}" + (f" · {date}" if date else "")
+    label = f"{EXAM_NAME} {stage(p)} {p['year']} {shift}" + (f" ({date})" if date else "")
     en_url = test_url(p, "en") if p["en"] else ""
     hi_url = test_url(p, "hi") if p["hi"] else ""
     attrs = ['class="pyq-attempt-btn"', f'href="{e(en_url or hi_url)}"', f'data-pick="{e(pick)}"']
@@ -250,6 +259,13 @@ def empty_html(what):
 def list_html(papers):
     if not papers:
         return empty_html("CBT-1 shifts")
+    # CBT-2 (one or two papers a year) goes on top, so it is not buried under the CBT-1 shifts
+    t2 = [p for p in papers if p["tier"] == "t2"]
+    t1 = [p for p in papers if p["tier"] != "t2"]
+    return (year_groups(t2, "CBT-2") if t2 else "") + (year_groups(t1, "CBT-1") if t1 else "")
+
+
+def year_groups(papers, stage_name):
     grouped = defaultdict(list)
     for p in papers:
         grouped[p["year"] or "Other"].append(p)
@@ -261,7 +277,7 @@ def list_html(papers):
         out.append(f'<details class="yr-acc"{" open" if yi == 0 else ""}>\n'
                    f'  <summary class="yr-head">\n'
                    f'    <span class="yr-badge" style="background:{accent};">{e(year)}</span>\n'
-                   f'    <span class="yr-title">{EXAM_NAME} CBT-1 {e(year)}</span>\n'
+                   f'    <span class="yr-title">{EXAM_NAME} {stage_name} {e(year)}</span>\n'
                    f'    <span class="yr-count">{len(rows)} test{"s" if len(rows) != 1 else ""}</span>\n'
                    f'    <span class="yr-chev" aria-hidden="true">▾</span>\n'
                    f'  </summary>\n'
@@ -276,7 +292,7 @@ def item_list_json(papers):
     items = []
     for i, p in enumerate(papers[:300], start=1):
         date = fmt_date(p["heldOn"]) or p["year"]
-        name = f"{EXAM_NAME} CBT-1 {date} {p['shift']} — Free Online Test"
+        name = f"{EXAM_NAME} {stage(p)} {date} {p['shift']} — Free Online Test"
         items.append({"@type": "ListItem", "position": i, "name": re.sub(r"\s+", " ", name).strip(),
                       "url": test_url(p, "en" if p["en"] else "hi")})
     payload = {"@context": "https://schema.org", "@type": "ItemList",
@@ -405,7 +421,10 @@ def build(page_path, sitemap_path=None, dry_run=False, subject_pages=True):
     span = f"{years[0]}–{years[-1]}" if len(years) > 1 else (str(years[0]) if years else "")
     html = set_text(html, "t1-count", f"{len(papers)} Paper{'s' if len(papers) != 1 else ''}")
     html = set_text(html, "heroCount", f"{len(papers)} Paper{'s' if len(papers) != 1 else ''}")
-    html = set_text(html, "heroSub", f"CBT-1{' · ' + span if span else ''} · Shift-wise with solutions")
+    stages = "CBT-1 &amp; CBT-2" if any(p["tier"] == "t2" for p in papers) else "CBT-1"
+    html = re.sub(r"RRB NTPC UG CBT-1(?: &amp; CBT-2)? &mdash; Previous Year Papers</h2>",
+                  f"RRB NTPC UG {stages} &mdash; Previous Year Papers</h2>", html, count=1)
+    html = set_text(html, "heroSub", f"{stages}{' · ' + span if span else ''} · Shift-wise with solutions")
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     html = re.sub(r"<!-- built:[^>]*-->\n?", "", html)
     html = html.replace("</body>", f"<!-- built: {stamp} · {len(papers)} papers · sig {sig} -->\n</body>")
@@ -417,7 +436,7 @@ def build(page_path, sitemap_path=None, dry_run=False, subject_pages=True):
         print(f"[build] wrote {page_path}")
 
     if subject_pages:
-        bake_subject_pages(papers, os.path.dirname(os.path.abspath(page_path)), dry_run)
+        bake_subject_pages([p for p in papers if p["tier"] == "t1"], os.path.dirname(os.path.abspath(page_path)), dry_run)
 
     if sitemap_path:
         urls = [f"{SITE}/{PAGE}"]
