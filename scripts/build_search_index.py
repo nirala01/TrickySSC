@@ -60,6 +60,8 @@ def paper_entry(url):
     d = {'2022-03-06': '2023-03-06', '2022-03-07': '2023-03-07'}.get(g('heldOn'), g('heldOn'))   # TSSC-HELDFIX: CGL 2022 Tier II, uploaded with the wrong year
     if g('exam') == 'ssc-chsl' and g('tier') == 'tier2':
         d = {'2022-06-26': '2023-06-26', '2023-01-10': '2024-01-10'}.get(d, d)                      # TSSC-HELDFIX: the same for two CHSL Tier II papers
+    if g('exam') == 'ssc-chsl' and g('tier') != 'tier2' and d.startswith('2022-03-'):
+        d = '2023' + d[4:]                                                                          # CHSL 2022 Tier I was held in March 2023
     try:
         y, m, dd = d.split('-'); ds = '%d %s %s' % (int(dd), MON[int(m) - 1], y)
     except Exception:

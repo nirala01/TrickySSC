@@ -2067,8 +2067,8 @@ const isPaper23 = a => /(^|_)paper[23](_|$)/i.test(String(a.mockId||'')+'_'+Stri
 const paperNo = a => { const m=(String(a.mockId||'')+'_'+String(a.paperId||'')+'_'+String(a.tier||'')).match(/paper([23])/i); return m?m[1]:''; };
 const examTier = a => (a.exam||'ssc-cgl')+'|'+(t2Old(a)?'tier2old':isPaper23(a)?'paper'+paperNo(a):isTier2(a)?'tier2':'tier1');   /* Paper II / III are their own group: no Tier II cut-off, their own trend */
 /* TSSC-DASHNAV-V2: the full name of the test as the student saw it (date/shift or mock number kept) */
-/* TSSC-HELDFIX: two SSC CHSL Tier II papers were uploaded with the wrong year; the paper id stays, the shown year is the real one */
-function tsscRealYear(id,y){ id=String(id).toLowerCase(); return /^ssc-chsl_2022_tier2_.*2022-06-26/.test(id)?'2023':/^ssc-chsl_2023_tier2_.*2023-01-10/.test(id)?'2024':y; }
+/* TSSC-HELDFIX: two SSC CHSL Tier II papers and the CHSL 2022 Tier I papers were uploaded with the wrong year; the paper id stays, the shown year is the real one */
+function tsscRealYear(id,y){ id=String(id).toLowerCase(); return /^ssc-chsl_2022_(tier2_.*2022-06-26|tier1_.*2022-03-)/.test(id)?'2023':/^ssc-chsl_2023_tier2_.*2023-01-10/.test(id)?'2024':y; }
 function fullTestName(a){
   const n=String(a.examName||'').replace(/\s+/g,' ').trim() || ((a.exam||'Test')+(a.year?' '+a.year:''));
   if(isChapter(a)){ const c=a.chapterName||n; return c+(a.type!=='pyq-chapter'&&a.level?' · Level '+(parseInt(a.level)||1):'')+(a.testNum?' · Test '+(parseInt(a.testNum)||1):''); }

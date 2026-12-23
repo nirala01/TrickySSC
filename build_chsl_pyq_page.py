@@ -312,9 +312,10 @@ def fmt_date(d):
     return f"{int(m.group(3))} {MONTHS[int(m.group(2)) - 1]} {m.group(1)}"
 
 
-# TSSC-HELDFIX: these two SSC CHSL Tier II papers were uploaded with the wrong year. heldOn stays as stored
+# TSSC-HELDFIX: two SSC CHSL Tier II papers and the CHSL 2022 Tier I papers (March 2023) were uploaded with the wrong year. heldOn stays as stored
 # (paperIds, test links and saved attempts use it); only the date shown and the sort order use the real date.
-HELD_FIX = {("t2", "2022-06-26"): "2023-06-26", ("t2", "2023-01-10"): "2024-01-10"}
+HELD_FIX = {("t2", "2022-06-26"): "2023-06-26", ("t2", "2023-01-10"): "2024-01-10",
+            **{("t1", f"2022-03-{d:02d}"): f"2023-03-{d:02d}" for d in range(9, 22)}}
 
 
 def real_date(p):

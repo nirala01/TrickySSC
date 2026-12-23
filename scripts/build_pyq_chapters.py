@@ -164,6 +164,7 @@ HELD_FIX_CHSL2 = {"2022-06-26": "2023-06-26", "2023-01-10": "2024-01-10"}   # TS
 def pretty_date(held, exam="", tier=""):
     held = HELD_FIX.get(str(held or "")[:10], held)
     if exam == "ssc-chsl" and "2" in str(tier): held = HELD_FIX_CHSL2.get(str(held or "")[:10], held)
+    if exam == "ssc-chsl" and "2" not in str(tier) and str(held or "").startswith("2022-03-"): held = "2023" + str(held)[4:]   # CHSL 2022 Tier I was held in March 2023
     try:
         d = dt.date.fromisoformat(str(held)[:10]); return d.strftime("%d %b %Y").lstrip("0")
     except Exception:
