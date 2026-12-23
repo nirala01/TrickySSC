@@ -29,8 +29,20 @@ Numbers only. Never write question text here: this repo is public.
 | 5 | 5 / 55 / 105 / 155 | 108/44/8 | 2026-12-23 | 0 repeats, 16 looked at and kept, added to the index | passed | not yet |
 | 6 | 6 / 56 / 106 / 156 | 108/44/8 | 2026-12-23 | 0 repeats, 21 looked at and kept, added to the index | passed | not yet |
 | 7 | 7 / 57 / 107 / 157 | 108/44/8 | 2026-12-23 | 0 repeats, 19 looked at and kept, added to the index | passed | not yet |
+| 8 | 8 / 58 / 108 / 158 | 108/44/8 | 2026-12-23 | 0 repeats, 16 looked at and kept, added to the index | passed | not yet |
 
-**Next sectional set: Set 8 (s08)** – ids 8 / 58 / 108 / 158, level band of Sets 1-8 (Hindi 27/11/2, Law-GK 25/11/4, Numerical 28/12/0, Reasoning 28/10/2).
+**Next sectional set: Set 9 (s09)** – ids 9 / 59 / 109 / 159, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+
+## 2026-12-23 – Sectional Set 8
+- 4 x 40 questions; hard by section 2 / 4 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 22 solution figures.
+- Dedup against 95,270 records (own bank, Constable, Group D, Station Master, Group D PYQs): ideas and numbers searched before writing, nearest old questions of all 160 looked at; more than 30 written questions replaced or given new numbers; final check 0 repeats, 16 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. 2 current affairs facts (October and November 2026) and the changed laws checked by web search.
+- Uploader test with a test database: 4 tests, 320 question docs, 44 images, right ids, 0 errors.
+- SI Mock 11, Constable Mock 37 and Set 34, Group D Mock 46 came in during the build; all read by eye, 8 questions changed because of them. The script marked only three of the eight. Stores checked again just before saving: no change.
+- Lesson: when other chats build on the same day, the new rows are the biggest danger. Two proverbs and grammar points had been picked by two chats at once. Read every new row, do not trust the script.
+- Lesson: a "which one is different" number question must have a second odd and a second even number, or the only even one is also an answer. A number pair such as 6 : 66 also fits "times 11", so give two pairs.
+- Lesson: right triangles with the longest side 293 and 317 are used now. Walk orders North-R-L-R-L, South-L-R-L-R, East-R-L-L-R, West-R-L-R-R and the facing order East-L-L-R-L are used once each.
+- Lesson: compound interest at round sums is nearly full (Group D has the amount for most of them). Search the sum and the rate together.
 
 ## 2026-12-23 – Mock 11
 - 160 questions, same topic at the same place as T3 (40, 40, 40, 39 of 40; one place in Section 4 is a classification question, as the blueprint wants); hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 27 question images on 11 questions, 27 solution figures.
