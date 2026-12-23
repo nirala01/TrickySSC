@@ -37,7 +37,7 @@ Numbers only. Never write question text here: this repo is public.
 - Dedup against 90,240 questions (own bank, Constable, Group D, Station Master, Group D PYQs): about 28 written questions replaced or given new numbers, a new rule or a new story after reading the nearest old questions of all 160; final check 0 repeats, 25 kept with a written reason.
 - Maths and reasoning re-solved: 62 by code, 18 figure, word and blood-relation questions by eye. 2 current affairs facts (February and December 2026) and the changed laws checked by web search.
 - Uploader test with a test database: 160 + 160 questions, 42 images, right ids, 0 errors.
-- Stores and repo read again twice: 1 Group D mock was new, read by eye; one number-row question was changed because of it.
+- Stores and repo read again: 1 Group D mock was new, one number-row question was changed because of it. Constable Set 29 came in at the same minute as the save; all 150 read by eye and the check run again (90,390 questions), no clash.
 - Lesson: test the RULE of every coding, number-set and letter-number question on all old questions by code; the kit check compares words and numbers only. It found 5 questions with an old rule and new numbers (a set rule, a letter code, a number code, a letter-number shift, a letter series).
 - Lesson: a sign or punctuation question is also a repeat when the old one gives the name and asks the sign.
 - Lesson: for a mirror image, the kit's `partial` option is the same picture as `water`; use `rot`, `reverse` and `water`.
