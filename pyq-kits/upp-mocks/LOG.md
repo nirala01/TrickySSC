@@ -244,6 +244,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 5 | Organisations and Headquarters | upch.organisations-headquarters | 6 × 25 (notes too thin for 10) | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 15 | 0 repeats, 19 looked at and kept | passed | not yet |
 | 6 | Geography of India | upch.geography-of-india | 10 × 25 | T1-6 18/6/1, T7-8 15/8/2, T9-10 14/9/2 | 63/61/62/64 | 26 | 0 repeats, 35 looked at and kept | passed | not yet |
 | 7 | Sandhi, Samas, Upsarg, Pratyay | upch.sandhi-samas-upsarg-pratyay | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/37/37/39 | 18 | 0 repeats, 17 looked at and kept | passed | not yet |
+| 8 | UP at a Glance: Divisions, Districts, Police | upch.up-gk-introduction-administration | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/37/38 | 24 | 0 repeats, 16 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -960,3 +961,13 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: number words (three, seven, eight, months, years, annas) are nearly used up in dvigu; words with the same second part in a mock count as repeats.
 - `batch-uploader-chapter.html` has no `hindi` subject and no `upch.*` chapters yet, so none of the `upch.*` chapters can be uploaded with it until it is extended (outside this folder, needs Ashish's yes).
 - Sources and the new index (12,800 mock and chapter questions) are in the private store (`ch-sandhi-samas-upsarg-pratyay.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Chapter-wise tests: UP introduction and administration (Lane C, first UP GK chapter)
+- 150 questions in 6 tests, EN + HI, Constable June 2026 pattern: names and basics, symbols, location, borders, 18 divisions, district headquarters and old names, units of administration, legislature, firsts, office holders, police, Census 2011 and 2027. No figures.
+- Dedup: 4 written questions replaced (1 found in a mock, 1 near an old paper question, 1 because sources differ on it, 1 near an old law-year question) and 1 reworded. Last check 0 repeats against 99,070 records (bank, UPP mocks up to Mock 41 and Set 37, UP Police SI up to Mock 15 and Set 11, chapter tests, Group D up to Mock 50 / Set 25 with `others.jsonl`, Station Master mocks and live list, Group D PYQs 2022, 2024, 2025); `revcheck.py` flags read, none the same fact.
+- Solved again from question and options only: 150/150 matched the key; the one question replaced after that was checked by itself.
+- Counts of tehsils, blocks, area and density come from the state's Statistical Diary 2022 (updes.up.nic.in, 31 March 2022). Office holders are those of December 2026.
+- Left out on purpose: number of districts on the Delhi border (books say 2 or 3), police headquarters city (old answer Prayagraj, office now in Lucknow), headquarters of the Chitrakoot division, first deputy chief minister, first central jail, slowest-growing district, number of gram panchayats (changed by the 2025 delimitation), Chief Secretary (retires on 31 January 2027).
+- Lesson: district-wise facts (division, headquarters, tehsils, blocks) are almost unused in the stores; the national form of a census question (India's sex ratio, density, SC share) makes the script mark the UP form, so read those pairs by eye.
+- Re-check before upload if it is after January 2027: Leader of Opposition, Speaker and Deputy Chief Ministers (Vidhan Sabha election due early 2027).
+- Sources and the new index (12,950 mock and chapter questions) are in the private store (`ch-up-gk-introduction-administration.json`, `mocks.jsonl`).
