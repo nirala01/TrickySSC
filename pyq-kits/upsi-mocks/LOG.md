@@ -17,8 +17,9 @@ Numbers only. Never write question text here: this repo is public.
 | Set | Test ids (Hindi / Law-GK / Numerical / Reasoning) | Level (E/M/H) | Built | Dedup | CSVs + checks | Uploaded |
 |---|---|---|---|---|---|---|
 | 1 | 1 / 51 / 101 / 151 | 108/44/8 | 2026-12-23 | 0 repeats, 20 looked at and kept, added to the index | passed | not yet |
+| 2 | 2 / 52 / 102 / 152 | 108/44/8 | 2026-12-23 | 0 repeats, 17 looked at and kept, added to the index | passed | not yet |
 
-**Next sectional set: Set 2 (s02)** – ids 2 / 52 / 102 / 152, level band of Sets 1-8 (Hindi 27/11/2, Law-GK 25/11/4, Numerical 28/12/0, Reasoning 28/10/2).
+**Next sectional set: Set 3 (s03)** – ids 3 / 53 / 103 / 153, level band of Sets 1-8 (Hindi 27/11/2, Law-GK 25/11/4, Numerical 28/12/0, Reasoning 28/10/2).
 
 ## 2026-12-23 – Sectional support + Set 1
 - Kit: `build_mock.py`, `checks.py`, `dedup.py`, `store.py` accept `sNN`; rules in `kit/README.md`, "Sectional sets". `dedup.py` also reads the files in `kit/index/ext/` (git-ignored) for the wider check.
@@ -30,6 +31,16 @@ Numbers only. Never write question text here: this repo is public.
 - Uploader test with a test database: 4 tests, 320 question docs, 46 images, right ids, 0 errors.
 - Lesson: other chats added SI Mocks 3 and 4, Constable Mocks 29 and 30 and Set 28, and Group D Mocks 34 and 35 during this build. About 17 finished questions clashed and were replaced. Two chats that build from the same PYQs pick the same facts, so read the new questions by eye and save at once after the last check.
 - Lesson: the script misses the same fact asked the other way round, the same news asked for the other half, and the same sum with new numbers. More than half of the late clashes were found only by eye.
+
+## 2026-12-23 – Sectional Set 2
+- 4 x 40 questions; hard by section 2 / 4 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 24 solution figures.
+- Dedup against 90,700 questions (own bank, Constable, Group D, Station Master, Group D PYQs): about 45 written questions replaced or given new numbers after reading the nearest old questions of all 160; final check 0 repeats, 17 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. 2 current affairs facts (January and December 2026) and the changed laws checked by web search.
+- Uploader test with a test database: 4 tests, 320 question docs, 46 images, right ids, 0 errors.
+- Stores and repo read again three times: SI Mock 5, Constable Set 29 and Mock 31, and Group D Mock 36 were new. All read by eye; 15 finished questions were replaced because of them or because their first replacements clashed too. Saved with no change in the SI store after the last check.
+- Lesson: run the word search on a replacement fact BEFORE writing it, in the same step; four replacements were already used and had to be replaced again.
+- Lesson: the script did not see one sum with the same three numbers in another order, nor a fact whose wording had changed. Compare number sets for every maths question, also for replacements.
+- Lesson: a chat that builds an SI full mock on the same day picks the same law facts (6 clashes with Mock 5). Save soon after the last check.
 
 ## 2026-12-23 – Mock 5
 - Mock 5: Hindi 40, law 24 + GK 16, maths 25 + reasoning 15, reasoning 33 + maths 7; every topic at the same place as in the real shift; hard by section 2 / 5 / 0 / 1; answers A40 B40 C40 D40.
