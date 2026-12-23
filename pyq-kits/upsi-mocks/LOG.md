@@ -21,8 +21,20 @@ Numbers only. Never write question text here: this repo is public.
 | 1 | 1 / 51 / 101 / 151 | 108/44/8 | 2026-12-23 | 0 repeats, 20 looked at and kept, added to the index | passed | not yet |
 | 2 | 2 / 52 / 102 / 152 | 108/44/8 | 2026-12-23 | 0 repeats, 17 looked at and kept, added to the index | passed | not yet |
 | 3 | 3 / 53 / 103 / 153 | 108/44/8 | 2026-12-23 | 0 repeats, 18 looked at and kept, added to the index | passed | not yet |
+| 4 | 4 / 54 / 104 / 154 | 108/44/8 | 2026-12-23 | 0 repeats, 18 looked at and kept, added to the index | passed | not yet |
 
-**Next sectional set: Set 4 (s04)** – ids 4 / 54 / 104 / 154, level band of Sets 1-8 (Hindi 27/11/2, Law-GK 25/11/4, Numerical 28/12/0, Reasoning 28/10/2).
+**Next sectional set: Set 5 (s05)** – ids 5 / 55 / 105 / 155, level band of Sets 1-8 (Hindi 27/11/2, Law-GK 25/11/4, Numerical 28/12/0, Reasoning 28/10/2).
+
+## 2026-12-23 – Sectional Set 4
+- 4 x 40 questions; hard by section 2 / 4 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 23 solution figures.
+- Dedup against 80,390 records (own bank, Constable, Group D, Station Master, Group D PYQs): nearest old questions of all 160 read; about 50 written questions replaced or given new numbers; final check 0 repeats, 18 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. 2 current affairs facts (December 2026) and the changed laws checked by web search.
+- Uploader test with a test database: 4 tests, 320 question docs, 45 images, right ids, 0 errors.
+- SI Mock 7, Constable Mock 33 and Sectional Set 30, Group D Mocks 39 and 40 came in during the build; read by eye, 7 questions changed because of them (4 from Constable Mock 33, 3 from SI Mock 7); the script marked only one of the 7.
+- Mistake found in Set 3: Hindi Q12-15 had lost the passage in the CSVs. In src_a.txt the instruction and the passage must be ONE part before the first `||`; otherwise `@PASSAGE` copies only the instruction. checks.py now stops on this. Set 3 questions-EN and questions-HI were built again and sent on 2026-12-23; `s03.json` in the store still has the old source (join the two parts in raw_a.py before a rebuild).
+- Lesson: right triangles for direction questions are nearly used up. Look for the longest side in the old answers first (197 and 221 are used now as well).
+- Lesson: "second word is the same word asked for another form" (synonym, prefix, suffix) is common in Hindi. Search the right option too, not only the question word.
+- Lesson: do not start a solution body line with a letter + number such as "S 19": the kit reads "S " as a new step.
 
 ## 2026-12-23 – Mock 7
 - 160 questions, same topic at the same place as T3 (40, 40, 40, 39 of 40); hard by section 2 / 5 / 0 / 1; answers A40 B40 C40 D40; 27 question images on 11 questions, 26 solution figures.

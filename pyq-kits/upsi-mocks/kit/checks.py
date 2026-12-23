@@ -120,6 +120,7 @@ for a, b, s, t in zip(qe, qh, se, sh):
         if len(set(o)) < 4 or any(not x.strip() for x in o) or not row['text'].strip(): bad(n, lang, 'options / text')
         if row['text'].count('\\(') != row['text'].count('\\)'): bad(n, lang, 'katex in the question')
         if '@PASSAGE' in row['text']: bad(n, lang, 'passage missing')
+        if a['chapterId'] == 'hindi.gadyansh' and len(row['text']) < 300: bad(n, lang, 'passage missing: in src_a.txt the instruction and the passage must be one part, before the first ||')
     if not dev.search(b['text']): bad(n, 'question has no Hindi')
     if sub != 'H' and dev.search(a['text'] + ''.join(a['option_' + x] for x in 'ABCD')): bad(n, 'Hindi inside the English question')
     if sub == 'H' and a['text'] != b['text']: bad(n, 'General Hindi must be the same on both papers')
