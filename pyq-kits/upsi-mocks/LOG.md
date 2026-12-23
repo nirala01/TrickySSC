@@ -16,8 +16,9 @@ Numbers only. Never write question text here: this repo is public.
 | 10 | T2 | 104/47/9 | 2026-12-23 | 0 repeats, 22 looked at and kept, added to the index | passed | not yet |
 | 11 | T3 | 104/47/9 | 2026-12-23 | 0 repeats, 16 looked at and kept, added to the index | passed | not yet |
 | 12 | T4 | 104/47/9 | 2026-12-23 | 0 repeats, 20 looked at and kept, added to the index | passed | not yet |
+| 13 | T1 | 104/47/9 | 2026-12-23 | 0 repeats, 24 looked at and kept, added to the index | passed; uploader test NOT run | not yet |
 
-**Next: Mock 13** – template T1 (14 March 2026 Shift 1, `../upsi/2026/s1`), level 104/47/9 (band 10-17 in BLUEPRINT.md and checks.py).
+**Next: Mock 14** – template T2 (14 March 2026 Shift 2, `../upsi/2026/s2`), level 104/47/9 (band 10-17 in BLUEPRINT.md and checks.py).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -34,6 +35,16 @@ Numbers only. Never write question text here: this repo is public.
 | 9 | 9 / 59 / 109 / 159 | 104/47/9 | 2026-12-23 | 0 repeats, 13 looked at and kept, added to the index | passed | not yet |
 
 **Next sectional set: Set 10 (s10)** – ids 10 / 60 / 110 / 160, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+
+## 2026-12-23 – Mock 13
+- 160 questions, same topic at the same place as T1 (40, 40, 40, 40); hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 20 question images on 12 questions, 23 solution figures.
+- Dedup against 96,350 records (own bank, Constable, Group D, Station Master, Group D PYQs): ideas searched before writing, about 40 ideas or written questions replaced or given new numbers; final check 0 repeats, 24 kept with a written reason.
+- Maths and reasoning re-solved: 78 by code, 2 figure-option questions by eye. 2 current affairs facts (October and November 2026) and the changed laws checked by web search.
+- Uploader test with a test database: NOT run for this mock. checks.py passed. Look at the preview in the uploader before pressing Run.
+- SI Sectional Set 9 and Group D Mock 49 came in during the build; read, 1 question changed because of them (same turn order and same trick as in Set 9).
+- Lesson: the turn orders East-L-L-R-R, East-R-L-R-L and West-L-L-R-L are used (Set 9); East-R-R-R-L and West-L-R-L-L are used now. Rebuild the list of used orders after every refresh of the stores.
+- Lesson: HCF-LCM pairs with 17 and 19 and "x% of a number exceeds y%" come back with the very same numbers. Search the numbers together before writing.
+- Lesson: right triangle 32-255-257 is used now. Codes "26 - place", "2 x place - 1" and "half of the sum" are used once each.
 
 ## 2026-12-23 – Sectional Set 9
 - 4 x 40 questions; hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 22 solution figures.
