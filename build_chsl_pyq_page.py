@@ -312,6 +312,15 @@ def fmt_date(d):
     return f"{int(m.group(3))} {MONTHS[int(m.group(2)) - 1]} {m.group(1)}"
 
 
+# TSSC-HELDFIX: these two SSC CHSL Tier II papers were uploaded with the wrong year. heldOn stays as stored
+# (paperIds, test links and saved attempts use it); only the date shown and the sort order use the real date.
+HELD_FIX = {("t2", "2022-06-26"): "2023-06-26", ("t2", "2023-01-10"): "2024-01-10"}
+
+
+def real_date(p):
+    return HELD_FIX.get((p["tier"], p["heldOn"]), p["heldOn"])
+
+
 def e(s):
     return escape(str(s if s is not None else ""), quote=True)
 
@@ -320,7 +329,7 @@ def row_html(p):
     meta = TIER_META[p["tier"]]
     q_count = max(p["en"], p["hi"])
     marks = q_count * meta["perQ"]
-    date = fmt_date(p["heldOn"])
+    date = fmt_date(real_date(p))
     shift = p["shift"] or "Full Paper"
     s_num = re.search(r"Shift[- ]?(\d+)", p["shift"] or "", re.I)
     pick = re.sub(r"\s+", "-", "-".join([EXAM, p["tier"], p["year"],
@@ -366,7 +375,7 @@ def sort_rows(rows):
     def shift_num(p):
         m = re.search(r"(\d+)", p["shift"] or "")
         return int(m.group(1)) if m else 0
-    return sorted(rows, key=lambda p: (p["heldOn"] or "", -shift_num(p)), reverse=True)
+    return sorted(rows, key=lambda p: (real_date(p) or "", -shift_num(p)), reverse=True)
 
 
 def tier_html(tk, papers):
@@ -408,7 +417,7 @@ def item_list_json(papers):
     items = []
     for i, p in enumerate(papers[:300], start=1):
         meta = TIER_META[p["tier"]]
-        date = fmt_date(p["heldOn"]) or p["year"]
+        date = fmt_date(real_date(p)) or p["year"]
         name = f"{EXAM_NAME} {meta['label']} {date} {p['shift']} — Free Online Test"
         items.append({"@type": "ListItem", "position": i,
                       "name": re.sub(r"\s+", " ", name).strip(),
@@ -447,7 +456,7 @@ def subj_url(p, lang, key):
 
 def subj_row_html(p, key, label, q, mins, per_q):
     meta = TIER_META[p["tier"]]
-    date = fmt_date(p["heldOn"])
+    date = fmt_date(real_date(p))
     shift = p["shift"] or "Full Paper"
     s_num = re.search(r"Shift[- ]?(\d+)", p["shift"] or "", re.I)
     pick = re.sub(r"\s+", "-", "-".join([EXAM, p["tier"], p["year"], p["shift"] or "full", p["heldOn"] or "", key]))

@@ -1699,7 +1699,7 @@ function prettyPaper(id, fallback){
   const tier = low.match(/tier[-_]?(\d)/);
   const shift = low.match(/shift[-_]?(\d)/);
   const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  let dateStr=''; const dm = raw.match(/(20\d{2})[-_]?(\d{2})[-_]?(\d{2})/);
+  let dateStr=''; const dm = raw.match(/(20\d{2})[-_]?(\d{2})[-_]?(\d{2})/); if(dm) dm[1]=tsscRealYear(raw,dm[1]);
   if(dm){ const mo=parseInt(dm[2],10), d=parseInt(dm[3],10);
     if(mo>=1&&mo<=12&&d>=1&&d<=31) dateStr=String(d).padStart(2,'0')+' '+months[mo-1]+' '+dm[1]; }
   let year=''; if(!dateStr){ const ym=raw.match(/(20\d{2})/); if(ym) year=ym[1]; }
@@ -2022,6 +2022,8 @@ const isPaper23 = a => /(^|_)paper[23](_|$)/i.test(String(a.mockId||'')+'_'+Stri
 const paperNo = a => { const m=(String(a.mockId||'')+'_'+String(a.paperId||'')+'_'+String(a.tier||'')).match(/paper([23])/i); return m?m[1]:''; };
 const examTier = a => (a.exam||'ssc-cgl')+'|'+(t2Old(a)?'tier2old':isPaper23(a)?'paper'+paperNo(a):isTier2(a)?'tier2':'tier1');   /* Paper II / III are their own group: no Tier II cut-off, their own trend */
 /* TSSC-DASHNAV-V2: the full name of the test as the student saw it (date/shift or mock number kept) */
+/* TSSC-HELDFIX: two SSC CHSL Tier II papers were uploaded with the wrong year; the paper id stays, the shown year is the real one */
+function tsscRealYear(id,y){ id=String(id).toLowerCase(); return /^ssc-chsl_2022_tier2_.*2022-06-26/.test(id)?'2023':/^ssc-chsl_2023_tier2_.*2023-01-10/.test(id)?'2024':y; }
 function fullTestName(a){
   const n=String(a.examName||'').replace(/\s+/g,' ').trim() || ((a.exam||'Test')+(a.year?' '+a.year:''));
   if(isChapter(a)){ const c=a.chapterName||n; return c+(a.type!=='pyq-chapter'&&a.level?' · Level '+(parseInt(a.level)||1):'')+(a.testNum?' · Test '+(parseInt(a.testNum)||1):''); }
@@ -2029,7 +2031,7 @@ function fullTestName(a){
   const id=String(a.paperId||''); const low=id.toLowerCase(); const bits=[]; let head=n;
   if(id && !isMock(a)){   // PYQ: the saved name is only "SSC CGL 2025" — tier, date and shift are in the paper id
     const t=low.match(/tier[-_]?(\d)/); if(t && !/tier/i.test(n) && (t[1]==='2'||TIERED[a.exam])) head+=' Tier '+(t[1]==='2'?'II':'I');   /* only SSC CGL and CHSL have tiers */
-    const dm=id.match(/(20\d{2})[-_](\d{2})[-_](\d{2})/);
+    const dm=id.match(/(20\d{2})[-_](\d{2})[-_](\d{2})/); if(dm) dm[1]=tsscRealYear(id,dm[1]);
     if(dm){ const mo=parseInt(dm[2],10), d=parseInt(dm[3],10); const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; if(mo>=1&&mo<=12&&d>=1&&d<=31) bits.push(d+' '+M[mo-1]+' '+dm[1]); }
     const sh=low.match(/shift[-_]?(\d)/); if(sh) bits.push('Shift '+sh[1]);
     const od=t2Old(a); if(od) bits.push(od==='quant'?'Quant':'English');

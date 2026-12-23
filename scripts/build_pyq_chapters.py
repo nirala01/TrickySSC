@@ -159,8 +159,11 @@ def norm_exam(v):
 
 HELD_FIX = {"2022-03-06": "2023-03-06", "2022-03-07": "2023-03-07"}   # TSSC-HELDFIX: CGL 2022 Tier II, uploaded with the wrong year (heldOn itself is unchanged)
 
-def pretty_date(held):
+HELD_FIX_CHSL2 = {"2022-06-26": "2023-06-26", "2023-01-10": "2024-01-10"}   # TSSC-HELDFIX: SSC CHSL Tier II only (other exams really had papers on 10 Jan 2023)
+
+def pretty_date(held, exam="", tier=""):
     held = HELD_FIX.get(str(held or "")[:10], held)
+    if exam == "ssc-chsl" and "2" in str(tier): held = HELD_FIX_CHSL2.get(str(held or "")[:10], held)
     try:
         d = dt.date.fromisoformat(str(held)[:10]); return d.strftime("%d %b %Y").lstrip("0")
     except Exception:
@@ -182,7 +185,7 @@ def paper_key(exam, p):
 
 def paper_label(exam, c):
     tier = f" · {TIER_LABEL[c['tier']]}" if exam_meta(exam)["tiered"] else ""
-    return f"{exam_name(exam)} {c['year']}{tier} · {pretty_date(c['heldOn'])} · {c['shift']}".replace(" ·  ·", " ·").strip(" ·")
+    return f"{exam_name(exam)} {c['year']}{tier} · {pretty_date(c['heldOn'], exam, c['tier'])} · {c['shift']}".replace(" ·  ·", " ·").strip(" ·")
 
 def build_all(papers, qs):
     # paper cards → one per exam/year/tier/shift/date (ignore mocks)
