@@ -38,8 +38,9 @@
 | 34 | T4 | 80/58/12 | 2026-12-23 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
 | 35 | T5 | 80/58/12 | 2026-12-23 | 0 repeats, 5 looked at and kept, added to the index | passed | not yet |
 | 36 | T6 | 70/64/16 | 2026-12-23 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
+| 37 | T1 | 70/64/16 | 2026-12-23 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 37** – template T1 (Numerical core → GK → Hindi → Mixed), level 70/64/16 (second mock of band C).
+**Next: Mock 38** – template T2 (Mixed (part) → Hindi → GK → Numerical core → Mixed (rest)), level 70/64/16 (third mock of band C).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -831,3 +832,16 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Turned/mirrored objects used now: dog (water), carpenter's hammer (90° anticlockwise). Figure series: caterpillars with rings, head colour and direction. Turn question: net 225° clockwise from the South. Right triangles: longest sides 183, 250, 255, 274.
 - Letter codes used now: +4/+2 by turns; each half with its last letter in front. Number code: number of letters × number of consonants. Series rules: sum of the last two + 4; differences growing by 8. Seating: six rooms on two floors. Free letter shifts now, among others: +2/+5, +4/+3.
 - Sources and the new index (11,450 mock and chapter questions) are in the private store (`s34.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Mock 37 done (second mock of band C)
+- Template T1 (Q1–19 numerical core, 20–57 GK, 58–94 Hindi, 95–150 mixed), 70/64/16; GK 38, Hindi 37, maths 33, reasoning 42; 22 question images (7 questions), 75 solution images (every maths and reasoning question); answers A37 B38 C37 D38. UP GK 3, cyber 1, science news 1.
+- All 75 maths and reasoning answers re-solved by code or by the drawing, none wrong; checks.py: none failed. All images looked at.
+- Kit check against 86,880 records, wider list 95,880 records (bank, Mocks 1–36, Sets 1–34, chapter tests, Group D up to Mock 46 / Set 25, UP Police SI up to Mock 10 / Set 7, Station Master, Group D PYQs 2022, 2024, 2025). The first draft had 8 marked as repeats; 49 questions were replaced after reading the nearest list, and several of the new ones again. Last check 0 repeats, 6 looked at and kept.
+- UP Police SI Set 7, Group D Mock 46 and Sectional Set 34 came into the stores during the work; all were read by eye. 6 questions were changed because of them (3 GK, 2 Hindi, 1 reasoning). The kit check marked only two of these.
+- Lesson: most well-known folk dances, embroideries, awards, proverbs and Uttar Pradesh news of December 2026 are used up. A search with one Hindi or English spelling showed 0 hits for some words that were there in another spelling (taali / tali); search by a part of the fact (community, object, person) too.
+- Lesson: search the person's name and the turn order of an easy direction question too; Set 34 had the same name and the same turns.
+- Turned/mirrored objects used now: toy whale (water), magnifying glass with a star (90° clockwise). Matrix: beetles with colour, spots and feelers.
+- Direction turn used now: South, 90° anticlockwise, 180° clockwise, 135° anticlockwise (net 45° anticlockwise). Walks: W L R L, N R L L, S L R L R. Right triangles: longest sides 50, 215, 247, 261, 267.
+- Letter codes: −3/+2 by turns; first half +2 with second half −3. Number code: places of the first two letters multiplied. Sign rule: (a + 3)(b − 1). Series steps: +3/−5; +1/−3/+4; +3/−4 with a growing number between.
+- Seating: two benches face to face. Puzzle: four doctors, four days.
+- Sources and the new index (11,600 mock and chapter questions) are in the private store (`m37.json`, `mocks.jsonl`).
