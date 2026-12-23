@@ -663,3 +663,17 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: code words of food are used up quickly too (roti, idli, dosa, lassi, kulfi, kheer); search each word first.
 - Turned/mirrored objects used now: toy elephant (mirror), anchor with a rope (90° anticlockwise). Matrix: fish with fins and bubbles.
 - Sources and the new index (9,650 mock and chapter questions) are in the private store (`m30.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Sectional Set 29 (fourth set of band B)
+- GK 38, Hindi 37, maths 34, reasoning 41 (80/58/12); 21 question figure images (6 questions), 19 solution figures; answers A40 B38 C36 D36. UP GK 2, cyber 1, science news 1.
+- Dedup: about 55 written questions were replaced or given new numbers, words or a new scene, besides the ideas dropped before writing. Final check 0 repeats against 78,440 records (bank, all UPP mocks up to Mock 30, sets, chapter tests, Group D up to Mock 36 / Set 25, UP Police SI up to Mock 4 / Set 1, Station Master, Group D PYQs 2022, 2024, 2025), 10 looked at and kept.
+- UPP Mock 30, Group D Mock 36, UP Police SI Mock 4 and Set 1 came into the stores while this set was being built; all were read by eye. Eleven questions were changed because of them (4 GK, 2 Hindi, 5 maths and reasoning); the kit check marked only 3 of these 11.
+- Lesson: two chats choose the same new idea on the same day (same news item, same invention, same tree, same proverb, same jumbled word, same toy for the figure). Read the newest mock of every store before writing, and again before saving.
+- Lesson: run the nearest-question list with the real drafts, not with the idea words: 11 of the first 38 GK drafts were repeats although the word search had been clean.
+- Lesson: test the rule of a sign-pattern question on all old pattern questions by code (this set's first rule had been used twice).
+- Lesson: for one-word, synonym, prefix and suffix questions list all the old answers first and choose a word that is not in the list.
+- Lesson: the time-work pair "one leaves N days before the end" has been used with 24/40, 28/42, 30/45 and 36/45 days; the pairs of days repeat even when the names differ.
+- 71 of the 75 maths and reasoning answers re-solved by code (blood relation and statement by reading), the 4 option-figure questions by looking at the figures, none wrong; current affairs facts checked on the web; checks.py: none failed.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 40 images, 0 errors.
+- Turned/mirrored objects used now: swan (water), wheelbarrow (90° clockwise). Figure series: cakes with candles, colour and a star in the corner.
+- Sources and the new index (9,800 mock and chapter questions) are in the private store (`s29.json`, `mocks.jsonl`).
