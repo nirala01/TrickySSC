@@ -37,8 +37,9 @@
 | 33 | T3 | 80/58/12 | 2026-12-23 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
 | 34 | T4 | 80/58/12 | 2026-12-23 | 0 repeats, 10 looked at and kept, added to the index | passed | not yet |
 | 35 | T5 | 80/58/12 | 2026-12-23 | 0 repeats, 5 looked at and kept, added to the index | passed | not yet |
+| 36 | T6 | 70/64/16 | 2026-12-23 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 36** – template T6 (Hindi → Numerical core → Mixed (part) → GK → Mixed (rest)), level 70/64/16 (first mock of band C).
+**Next: Mock 37** – template T1 (Numerical core → GK → Hindi → Mixed), level 70/64/16 (second mock of band C).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -804,3 +805,15 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Turned/mirrored objects used now: toy camel (mirror), spray bottle (90° clockwise). Figure series: houses with windows, roof colour and chimney side. Turn question: net 90° clockwise from the South. Seating: five tents in a plus sign.
 - Letter codes used now: −3/+4 by turns; letters taken from the left and the right by turns. Number code: sum of the places of the vowels.
 - Sources and the new index (11,150 mock and chapter questions) are in the private store (`s33.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Mock 36 done (first mock of band C)
+- Template T6 (Q1–37 Hindi, 38–56 numerical core, 57–84 mixed, 85–122 GK, 123–150 mixed), 70/64/16; GK 38, Hindi 37, maths 33, reasoning 42; 21 question images (6 questions), 75 solution images (every maths and reasoning question); answers A37 B38 C37 D38. UP GK 3, cyber 1, science news 1.
+- All 75 maths and reasoning answers re-solved, none wrong; checks.py: none failed. All images looked at.
+- Kit check against 62,540 records, wider list 82,340 records (bank, Mocks 1–35, Sets 1–33, chapter tests, Group D up to Mock 44 / Set 25, UP Police SI up to Mock 9 / Set 6, Station Master, Group D PYQs 2022, 2024, 2025). The first draft had 11 marked as repeats; about 40 questions were replaced in all, most of them found by reading. Last check 0 repeats, 8 looked at and kept.
+- Sectional Set 33 came into the store while this mock was being made: the passage theme, a direction turn, a weight-ordering question and some words had to be changed because of it. The kit check did not mark them all.
+- Lesson: a short word search shows only the first hits and hides old repeats. Run the nearest-question list on the real draft, not only on the ideas.
+- Lesson: test every code rule on the chapter tests too; two rules of the first draft were already used there.
+- Lesson: compare the theme of the Hindi passage with the newest mock and set before writing its questions.
+- Turned/mirrored objects used now: toy penguin with a flag (mirror), spanner with a nut (90° anticlockwise). Matrix: cats' faces with colour, ears and whiskers.
+- Direction turn used now: East, 225° clockwise, 180° anticlockwise (net 45° clockwise). Letter codes: +1/−3 by turns; each half turned round, then +2; first half −1 with second half +2. Number code: places of the 2nd and 4th letters added. Sign rule: (a − 1)(b + 1).
+- Sources and the new index (11,300 mock and chapter questions) are in the private store (`m36.json`, `mocks.jsonl`).
