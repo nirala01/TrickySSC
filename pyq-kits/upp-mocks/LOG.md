@@ -32,8 +32,9 @@
 | 28 | T4 | 80/58/12 | 2026-12-23 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
 | 29 | T5 | 80/58/12 | 2026-12-23 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 | 30 | T6 | 80/58/12 | 2026-12-23 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
+| 31 | T1 | 80/58/12 | 2026-12-23 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 31** – template T1 (Numerical core → GK → Hindi → Mixed), level 80/58/12 (sixth mock of band B).
+**Next: Mock 32** – template T2 (Mixed (part) → Hindi → GK → Numerical core → Mixed (rest)), level 80/58/12 (seventh mock of band B).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -677,3 +678,16 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 40 images, 0 errors.
 - Turned/mirrored objects used now: swan (water), wheelbarrow (90° clockwise). Figure series: cakes with candles, colour and a star in the corner.
 - Sources and the new index (9,800 mock and chapter questions) are in the private store (`s29.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Mock 31 done (sixth mock of band B)
+- Template T1, 80/58/12; GK 38, Hindi 37, maths 33, reasoning 42; 21 question images (6 questions: 99, 101, 107, 117, 124, 132), 75 solution images (every maths and reasoning question); answers A38 B37 C38 D37. UP GK 2, cyber 1, science news 1.
+- All 75 maths and reasoning answers re-solved (71 by code, 4 figure-option questions by drawing rule and eye), none wrong; checks.py: none failed.
+- Dedup against 69,750 (bank, Mocks 1–30, Sets 1–29, chapter tests, Group D up to Mock 36 / Set 25, UP Police SI up to Mock 5 / Set 1, Station Master) and the 9,000 Group D PYQs. The first kit check had 5 repeats and 14 to look at; after reading the nearest old questions of all 150, more than 40 written questions were replaced or given new numbers. Last check 0 repeats, 11 looked at and kept.
+- Sectional Set 29, Group D Mock 36 and UP Police SI Mock 5 came into the stores while this mock was being made; all were read by eye. Seven questions were replaced because of Set 29 (5 GK, 1 plural, 1 code word), and one name was changed; the kit check marked only 2 of the 7.
+- Lesson: the same UNESCO meeting, the same book scene and the same old find were chosen in two chats on one day. Take news and book ideas last, just before saving, or read the newest set first.
+- Lesson: everyday physics (spoon, siphon, cycle pump, empty room, rope walker, solar cooker) is nearly used up. A clean word search is not enough: write the draft and run the nearest list.
+- Lesson: for direction questions list start direction + order of turns of every old question by code, and choose an order that is not in the list.
+- Lesson: for coded words test the shift row (or the number rule) on every old coding question by code.
+- Lesson: "x% of a number is N, what is y%" and "HCF, LCM and one number" come back with the same pair of per cents or with the two numbers changed over; search both ways.
+- Turned/mirrored objects used now: ice-cream cart (water), open safety pin (90° clockwise). Matrix: lanterns with glass colour, handle and lines.
+- Sources and the new index (9,950 mock and chapter questions) are in the private store (`m31.json`, `mocks.jsonl`).
