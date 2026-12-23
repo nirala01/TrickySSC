@@ -33,8 +33,21 @@ Numbers only. Never write question text here: this repo is public.
 | 7 | 7 / 57 / 107 / 157 | 108/44/8 | 2026-12-23 | 0 repeats, 19 looked at and kept, added to the index | passed | not yet |
 | 8 | 8 / 58 / 108 / 158 | 108/44/8 | 2026-12-23 | 0 repeats, 16 looked at and kept, added to the index | passed | not yet |
 | 9 | 9 / 59 / 109 / 159 | 104/47/9 | 2026-12-23 | 0 repeats, 13 looked at and kept, added to the index | passed | not yet |
+| 10 | 10 / 60 / 110 / 160 | 104/47/9 | 2026-12-23 | 0 repeats, 13 looked at and kept, added to the index | passed | not yet |
 
-**Next sectional set: Set 10 (s10)** – ids 10 / 60 / 110 / 160, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+**Next sectional set: Set 11 (s11)** – ids 11 / 61 / 111 / 161, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+
+## 2026-12-23 – Sectional Set 10
+- 4 x 40 questions; hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 22 solution figures.
+- Dedup against 96,910 records (own bank, Constable, Group D, Station Master, Group D PYQs): ideas searched before writing, nearest matches of all 160 read by eye; more than 20 written questions replaced or given new numbers after that; final check 0 repeats, 13 kept with a written reason.
+- Maths and reasoning re-solved: 72 by code, 8 by eye (3 figure questions, 4 family questions, 1 word question). 2 current affairs facts (October 2026) and the changed laws checked by web search.
+- Uploader test with a test database: 4 tests, 320 question docs, 44 images, right ids, 0 errors.
+- SI Mock 13, Constable Mock 39 and Set 36, Group D Mocks 49 and 50 came in during the build; all read by eye, 5 questions changed because of them (two book questions, one grammar question, one walk, one Venn topic). The script marked none of the five as a repeat. All four stores checked again just before saving: no change.
+- Lesson: after every refresh, run all 160 against the NEW rows only and read that list. Repeats from new mocks are easy to miss in the full list.
+- Lesson: two people walking from one point and ending on one line is now in several stores. Avoid it for some sets.
+- Lesson: coded family chains repeat with other signs. Compare the chain of relations, not the signs or letters.
+- Lesson: the State is now Keralam (since 25 August 2026).
+- Lesson: right triangles 180-299-349 and 135-352-377 are used now. Walk orders East-L-R-L-R-L, South-L-R-L-L-L, East-L-L-L-R-L, West-R-R-L-L-R and the turn order East-R-R-L-R-L are used once each.
 
 ## 2026-12-23 – Mock 13
 - 160 questions, same topic at the same place as T1 (40, 40, 40, 40); hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 20 question images on 12 questions, 23 solution figures.
