@@ -61,6 +61,7 @@
 | 23 | GK 23, Hindi 73, Numerical 123, Reasoning 173 | 91/51/8 | 2026-12-23 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
 | 24 | GK 24, Hindi 74, Numerical 124, Reasoning 174 | 91/51/8 | 2026-12-23 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
 | 25 | GK 25, Hindi 75, Numerical 125, Reasoning 175 | 91/51/8 | 2026-12-23 | 0 repeats, 13 looked at and kept, added to the index | passed | not yet |
+| 26 | GK 26, Hindi 76, Numerical 126, Reasoning 176 | 80/58/12 | 2026-12-23 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 
 **Next set: Sectional Set 25** (`s25`, ids 25 / 75 / 125 / 175), level 91/51/8.
 
@@ -591,3 +592,14 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: in series, check the short number run (4 terms) against all stores, with and without letters. The rules ×2+1, ×2−1, ×2+3 and ×3+1 from small starting numbers are used up; gaps that are prime numbers were still free.
 - Lesson: in partnership, compare the ratio of the capitals and the months, not only the rupees; 40:60 and 54:81 are the same question.
 - Sources and the new index (8,750 mock and chapter questions) are in the private store (`m27.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Sectional Set 26 (first set of band B)
+- GK 38, Hindi 37, maths 34, reasoning 41; 21 question figure images (6 questions), 18 solution figures; answers A40 B38 C36 D36.
+- Dedup: about 35 first drafts were replaced or given new numbers. Final check 0 repeats against 76,660 questions (bank, all UPP mocks up to Mock 27, sets, chapter tests, Group D up to Mock 32 / Set 25, UP Police SI, Station Master, Group D PYQs 2022, 2024, 2025), 8 looked at and kept.
+- Mock 27 and Group D Mock 32 came into the stores while this set was being built; both were read by eye. Five questions were changed because of them; the kit check marked only 1 of these 5.
+- Lesson: compare x, y, sum, product and sum of squares together (the same two hidden numbers come back turned round), and in simple interest compare the scaled sum too (half the money, half the interest, same time).
+- Lesson: the same story with the question the other way round is a repeat (author of a book / relation of the author; from what a thing comes / what makes it). Search the thing, then read the old answer.
+- Lesson: joining two ratios, counting multiples between two hundreds, and "between two places in a row" are nearly used up with small numbers; check the pair of ratios or places first, then write.
+- 71 of the 75 maths and reasoning answers re-solved by code, the 4 option-figure questions by eye, none wrong; current affairs facts checked on the web; checks.py: none failed.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 39 images, 0 errors.
+- Sources and the new index (8,900 mock and chapter questions) are in the private store (`s26.json`, `mocks.jsonl`).
