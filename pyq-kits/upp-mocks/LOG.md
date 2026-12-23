@@ -539,7 +539,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 ## 2026-12-23 – Mock 25
 - Template T1, level 91/51/8 (last mock of band A): GK 38, Hindi 37, maths 33, reasoning 42; 22 question images (7 questions), 75 solution images (every maths and reasoning question); answers A38 B37 C38 D37.
 - Checked against 66,510 stored questions (bank, Mocks 1–24, Sectional Sets 1–23, chapter tests, private Group D up to Mock 28 and Set 25, UP Police SI and Station Master stores) and 9,000 questions of the RRB Group D PYQ kits: 0 repeats, 4 looked at and kept.
-- The first kit check had 7 repeats and 8 to look at; about 35 questions were changed after reading the nearest old questions.
+- The first kit check had 7 repeats and 8 to look at; 30 questions were changed after reading the nearest old questions.
 - Sectional Set 23 and Group D Mocks 27–28 came into the stores while this mock was being made. Ten questions were changed because of Set 23; the kit check found 4 of them, the others (same festival object, same day, same person's escape, same organisation, same lokokti, same direction figure) were found by reading the set.
 - Lesson: when a mock and a set are built at the same time, both chats pick the same stories. Read the new set in full before saving; keep a few spare facts ready.
 - Lesson: a code word (SHELF, CAVE and so on) already used in any store counts as a repeat even with another rule. Search every word before writing the question.
