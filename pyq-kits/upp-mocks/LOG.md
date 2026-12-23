@@ -59,6 +59,7 @@
 | 22 | GK 22, Hindi 72, Numerical 122, Reasoning 172 | 91/51/8 | 2026-12-22 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
 | 23 | GK 23, Hindi 73, Numerical 123, Reasoning 173 | 91/51/8 | 2026-12-23 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
 | 24 | GK 24, Hindi 74, Numerical 124, Reasoning 174 | 91/51/8 | 2026-12-23 | 0 repeats, 11 looked at and kept, added to the index | passed | not yet |
+| 25 | GK 25, Hindi 75, Numerical 125, Reasoning 175 | 91/51/8 | 2026-12-23 | 0 repeats, 13 looked at and kept, added to the index | passed | not yet |
 
 **Next set: Sectional Set 25** (`s25`, ids 25 / 75 / 125 / 175), level 91/51/8.
 
@@ -568,3 +569,14 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Set 24 came into the store while Mock 26 was being built. The kit check found 2 clashes with it; reading the set by eye found 4 more (same order of clues in a ranking question, same turning-figure object, same bar-graph question type, same object in a mensuration question). Always read a newly added set by eye before saving.
 - Lessons: a poem or book title must be searched by its longest single word, because a comma inside the title hides it from a phrase search. The same everyday fact comes back with another story (siphon, pump, smaller packet), so search the idea by the answer words too. For turning-figure and mirror questions, first list all objects used so far.
 - Band B was made harder by one more step in moderate questions and by wrong options taken from the common mistake, not by bigger numbers.
+
+## 2026-12-23 – Sectional Set 25 (last set of band A)
+- GK 38, Hindi 37, maths 34, reasoning 41; 21 question figure images (6 questions), 17 solution figures; answers A38 B36 C38 D38.
+- Dedup: about 40 first drafts were replaced or given new numbers over several rounds. Final check 0 repeats against 76,260 questions, 13 looked at and kept.
+- That count takes in the bank, all UPP mocks (up to Mock 26), sets and chapter tests, the private mock stores of RRB Group D (up to Mock 31), UP Police SI (up to Mock 2) and RRB Station Master (up to Mock 125, and the live mocks), and the RRB Group D PYQ kits (2022, 2024, 2025).
+- Mock 26 and Group D Mocks 30 and 31 came into the stores while this set was being built; all three were read by eye. Five questions were changed because of them (2 GK, 1 Hindi literature, 1 train, 1 row); the kit check marked only 1 of these 5.
+- Lesson: names of new species are spelt in different ways in the stores. Search the place and the kind of animal, not only the scientific name.
+- Lesson: dictionary-order word groups come back often (same five words in another order). Compare the whole group with every earlier group, not one word. "The Sun behind / on one side, then a turn", the shadow in the morning, and the minute-hand turn in degrees are used up.
+- All 75 maths and reasoning answers re-solved, by code where the question allows it and otherwise by reading; current affairs facts checked on the web.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 38 images, 0 errors.
+- Sources and the new index (8,600 mock and chapter questions) are in the private store (`s25.json`, `mocks.jsonl`).
