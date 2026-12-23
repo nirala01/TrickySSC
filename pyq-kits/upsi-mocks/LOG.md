@@ -13,8 +13,9 @@ Numbers only. Never write question text here: this repo is public.
 | 7 | T3 | 108/44/8 | 2026-12-23 | 0 repeats, 15 looked at and kept, added to the index | passed | not yet |
 | 8 | T4 | 108/44/8 | 2026-12-23 | 0 repeats, 17 looked at and kept, added to the index | passed | not yet |
 | 9 | T1 | 108/44/8 | 2026-12-23 | 0 repeats, 24 looked at and kept, added to the index | passed | not yet |
+| 10 | T2 | 104/47/9 | 2026-12-23 | 0 repeats, 22 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 10** – template T2 (14 March 2026 Shift 2, `../upsi/2026/s2`), first mock of the band 10-17: level 104/47/9 in BLUEPRINT.md and checks.py.
+**Next: Mock 11** – template T3 (15 March 2026 Shift 1, `../upsi/2026/s3`), level 104/47/9 (band 10-17 in BLUEPRINT.md and checks.py).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -28,6 +29,17 @@ Numbers only. Never write question text here: this repo is public.
 | 6 | 6 / 56 / 106 / 156 | 108/44/8 | 2026-12-23 | 0 repeats, 21 looked at and kept, added to the index | passed | not yet |
 
 **Next sectional set: Set 7 (s07)** – ids 7 / 57 / 107 / 157, level band of Sets 1-8 (Hindi 27/11/2, Law-GK 25/11/4, Numerical 28/12/0, Reasoning 28/10/2).
+
+## 2026-12-23 – Mock 10
+- 160 questions, same topic at the same place as T2 (40, 40, 40, 40 of 40); first mock at level 104/47/9, hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 22 solution figures.
+- Dedup against 94,390 records (own bank, Constable, Group D, Station Master, Group D PYQs): ideas searched before writing, nearest three of all 160 read by eye, about 40 written questions replaced or given new numbers; final check 0 repeats, 22 kept with a written reason.
+- Maths and reasoning re-solved: 78 by code, 2 image questions by eye. 2 current affairs facts (August-September 2026) and the changed laws checked by web search.
+- Uploader test with a test database: 160 + 160 question docs, 44 images, right ids, 0 errors.
+- SI Sectional Set 6, Constable Set 33 and Mock 36, Group D Mocks 44 and 45 came in during the build; all read by eye, 4 questions changed because of them (2 from SI Set 6, 2 from Constable Set 33).
+- Lesson: almost every Directive Principle has been asked by its Article number, some only in the RRB sets. Ask by clause, and search the subject words as well as the number.
+- Lesson: a series rule can come back in the opposite order (times 2 then minus 5 = plus 5 then half). Test both directions.
+- Lesson: all nine full exchanges of the four signs are used; only the numbers and the equations can be new. Three-turn walks are all used too; four turns still have free orders.
+- Lesson: right triangle with the longest side 289 is used now.
 
 ## 2026-12-23 – Sectional Set 6
 - 4 x 40 questions; hard by section 2 / 4 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 22 solution figures.
