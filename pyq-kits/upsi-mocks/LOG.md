@@ -25,8 +25,20 @@ Numbers only. Never write question text here: this repo is public.
 | 3 | 3 / 53 / 103 / 153 | 108/44/8 | 2026-12-23 | 0 repeats, 18 looked at and kept, added to the index | passed | not yet |
 | 4 | 4 / 54 / 104 / 154 | 108/44/8 | 2026-12-23 | 0 repeats, 18 looked at and kept, added to the index | passed | not yet |
 | 5 | 5 / 55 / 105 / 155 | 108/44/8 | 2026-12-23 | 0 repeats, 16 looked at and kept, added to the index | passed | not yet |
+| 6 | 6 / 56 / 106 / 156 | 108/44/8 | 2026-12-23 | 0 repeats, 21 looked at and kept, added to the index | passed | not yet |
 
-**Next sectional set: Set 6 (s06)** – ids 6 / 56 / 106 / 156, level band of Sets 1-8 (Hindi 27/11/2, Law-GK 25/11/4, Numerical 28/12/0, Reasoning 28/10/2).
+**Next sectional set: Set 7 (s07)** – ids 7 / 57 / 107 / 157, level band of Sets 1-8 (Hindi 27/11/2, Law-GK 25/11/4, Numerical 28/12/0, Reasoning 28/10/2).
+
+## 2026-12-23 – Sectional Set 6
+- 4 x 40 questions; hard by section 2 / 4 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 22 solution figures.
+- Dedup against 93,730 records (own bank, Constable, Group D, Station Master, Group D PYQs): nearest old questions of all 160 read by eye; about 50 written questions replaced or given new numbers; final check 0 repeats, 21 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. 2 current affairs facts (December 2026) and the changed laws checked by web search.
+- Uploader test with a test database: 4 tests, 320 question docs, 44 images, right ids, 0 errors.
+- SI Mock 9, Constable Mock 35 and Sectional Set 32, and Group D Mock 43 came in during the build; all read by eye, 7 questions changed because of them (4 from the two Constable papers, 3 from SI Mock 9). The script marked only one of the seven. All stores read again just before saving: no change.
+- Lesson: right triangles with the longest side 185, 205 and 281 are used now as well (277 too). Walks of five parts with the turn orders North-R-L-L-R, East-L-R-L-R and West-L-R-R-L are used once each.
+- Lesson: most tatsam-tadbhav pairs have been asked, some as a synonym. Run a list of 30-40 pairs through the stores in one go and take one whose two words never stand together.
+- Lesson: for "can / cannot be formed from the letters" and "put the numbers in order", check the base word and also its letters in any order; four base words were already used.
+- Lesson: "two shares / rounds of wire / train and a walking man / one sack taken away" are used-up stories for sectionals. Choose a new story and a new question together.
 
 ## 2026-12-23 – Mock 9
 - 160 questions, same topic at the same place as T1 (40, 40, 40, 40 of 40); hard by section 2 / 5 / 0 / 1; answers A40 B40 C40 D40; 20 question images on 12 questions, 23 solution figures.
