@@ -87,6 +87,7 @@
 | 35 | GK 35, Hindi 85, Numerical 135, Reasoning 185 | 80/58/12 | 2026-12-23 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
 | 36 | GK 36, Hindi 86, Numerical 136, Reasoning 186 | 70/64/16 | 2026-12-23 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
 | 37 | GK 37, Hindi 87, Numerical 137, Reasoning 187 | 70/64/16 | 2026-12-23 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
+| 38 | GK 38, Hindi 88, Numerical 138, Reasoning 188 | 70/64/16 | 2026-12-23 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
 
 **Next set: Sectional Set 38** (`s38`, ids 38 / 88 / 138 / 188), level 70/64/16 (third set of band C).
 
@@ -971,3 +972,17 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: district-wise facts (division, headquarters, tehsils, blocks) are almost unused in the stores; the national form of a census question (India's sex ratio, density, SC share) makes the script mark the UP form, so read those pairs by eye.
 - Re-check before upload if it is after January 2027: Leader of Opposition, Speaker and Deputy Chief Ministers (Vidhan Sabha election due early 2027).
 - Sources and the new index (12,950 mock and chapter questions) are in the private store (`ch-up-gk-introduction-administration.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Sectional Set 38 (third set of band C)
+- GK 38, Hindi 37, maths 34, reasoning 41 (70/64/16); 21 question figure images (6 questions), 17 solution figures; answers A40 B38 C36 D36. UP GK 1, cyber 1, science news 1.
+- Final kit check 0 repeats against 99,220 records (bank, all UPP mocks up to Mock 41, sets, chapter tests, the two newest included, Group D up to Mock 50 / Set 25, UP Police SI up to Mock 15 / Set 11, Station Master, Group D PYQs 2022, 2024, 2025); 6 looked at and kept.
+- UP Police SI Set 11 and Mock 15, UPP Mock 41 and two chapter tests came in during the work; all were read by eye. 13 finished questions were replaced or changed because of them (3 GK, 1 Hindi, 2 maths, 7 reasoning). The kit check marked only 1 of these.
+- Lesson: two chats on band C pick the same "still free" rules from this log in the same hour (sign rule, number code, end date of the calendar question). Take a rule from the middle of the free list, not the first one, and test it again just before saving.
+- Lesson: discount questions must be compared as a ratio (sale price ÷ marked price), not as numbers: two drafts were scaled copies. Same per cent = same ratio.
+- Lesson: punctuation (viram) questions are almost used up: 9 ideas were tried before one was free. Ask about a sign in a new kind of place.
+- 71 maths and reasoning answers re-solved by code, the 4 option-figure questions by looking at the figures, none wrong; current affairs facts checked on the web; checks.py: none failed.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 38 images, 0 errors.
+- Turned/mirrored objects used now: pencil with an eraser (90° anticlockwise), rocking horse (mirror on the left). Matrix: lorries (box colour, mark, wheels). Turn question: North, 135° anticlockwise, 180° clockwise (net +45). Walks: W R L, S L R L, E L L L R; two persons N R and W L. Right triangles: longest sides 298, 314, 521, 533. Clock 10:34.
+- Codes and rules used now: length² + last letter; +4/+5 by turns; first and fourth letters change places; sign 6a − 5b. Series: +8/−3; × 3 minus growing even number; +7/−3; letter groups +4/−2/−3; letter −4 with number gaps 6, 10, 14, 18. Blanks: group of six. Syllogism: no, no, all with only the first conclusion right. Seating: six on a merry-go-round. Blood relation: mother's father's brother. Venn: exactly one of two groups.
+- Still free when tested (test again before use): sign rules 4a − b, 4a + 3b, 5a + 2b, 6a − b, 2a + 5b; discount 21%, 27%, 33%; longest sides 291, 292, 303, 447, 466, 471, 507, 509, 541.
+- Sources and the new index (13,100 mock and chapter questions) are in the private store (`s38.json`, `mocks.jsonl`).
