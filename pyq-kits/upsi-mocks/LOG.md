@@ -14,8 +14,9 @@ Numbers only. Never write question text here: this repo is public.
 | 8 | T4 | 108/44/8 | 2026-12-23 | 0 repeats, 17 looked at and kept, added to the index | passed | not yet |
 | 9 | T1 | 108/44/8 | 2026-12-23 | 0 repeats, 24 looked at and kept, added to the index | passed | not yet |
 | 10 | T2 | 104/47/9 | 2026-12-23 | 0 repeats, 22 looked at and kept, added to the index | passed | not yet |
+| 11 | T3 | 104/47/9 | 2026-12-23 | 0 repeats, 16 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 11** – template T3 (15 March 2026 Shift 1, `../upsi/2026/s3`), level 104/47/9 (band 10-17 in BLUEPRINT.md and checks.py).
+**Next: Mock 12** – template T4 (15 March 2026 Shift 2, `../upsi/2026/s4`), level 104/47/9 (band 10-17 in BLUEPRINT.md and checks.py).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -30,6 +31,18 @@ Numbers only. Never write question text here: this repo is public.
 | 7 | 7 / 57 / 107 / 157 | 108/44/8 | 2026-12-23 | 0 repeats, 19 looked at and kept, added to the index | passed | not yet |
 
 **Next sectional set: Set 8 (s08)** – ids 8 / 58 / 108 / 158, level band of Sets 1-8 (Hindi 27/11/2, Law-GK 25/11/4, Numerical 28/12/0, Reasoning 28/10/2).
+
+## 2026-12-23 – Mock 11
+- 160 questions, same topic at the same place as T3 (40, 40, 40, 39 of 40; one place in Section 4 is a classification question, as the blueprint wants); hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 27 question images on 11 questions, 27 solution figures.
+- Dedup against 95,110 records (own bank, Constable, Group D, Station Master, Group D PYQs): ideas searched before writing, nearest three of all 160 read by eye, about 50 written questions replaced or given new numbers; final check 0 repeats, 16 kept with a written reason.
+- Maths and reasoning re-solved: 69 by code, 11 figure questions by asserts and by eye. 2 current affairs facts (March and October 2026) and the changed laws checked by web search.
+- Uploader test with a test database: 160 + 160 question docs, 54 images, right ids, 0 errors.
+- SI Sectional Set 7, Constable Set 34 and Mock 37, Group D Mock 46 came in during the build; all read by eye, 5 questions changed because of them. The script marked only one of the five.
+- Lesson: the Jan Vishwas Act 2026 (Act 8 of 2026) changed many Motor Vehicles Act penalties from 15 August 2026. Check every fine amount again before using it.
+- Lesson: the letter-code test must also read the options and the answer, not only the stem; two rules that looked free were used there.
+- Lesson: compare the first four numbers of every series with the stores; an old series began with the same four and then went another way.
+- Lesson: in the solution files a line that starts with one capital letter and a colon is read as a question or option line. Put the letter in brackets at the end.
+- Lesson: right triangles 24-70-74 and 72-96-120 are used now. Walk orders North-L-L-R-L and South-R-L-R-L are used once each.
 
 ## 2026-12-23 – Sectional Set 7
 - 4 x 40 questions; hard by section 2 / 4 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 22 solution figures.
