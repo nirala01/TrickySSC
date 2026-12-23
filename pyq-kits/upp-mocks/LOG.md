@@ -243,6 +243,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 4 | Books and Authors | upch.books-authors | 4 × 25 (notes too thin for 6) | T1-3 18/6/1, T4 15/8/2 | 25/25/24/26 | 20 | 0 repeats, 4 looked at and kept | passed | not yet |
 | 5 | Organisations and Headquarters | upch.organisations-headquarters | 6 × 25 (notes too thin for 10) | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 15 | 0 repeats, 19 looked at and kept | passed | not yet |
 | 6 | Geography of India | upch.geography-of-india | 10 × 25 | T1-6 18/6/1, T7-8 15/8/2, T9-10 14/9/2 | 63/61/62/64 | 26 | 0 repeats, 35 looked at and kept | passed | not yet |
+| 7 | Sandhi, Samas, Upsarg, Pratyay | upch.sandhi-samas-upsarg-pratyay | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/37/37/39 | 18 | 0 repeats, 17 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -949,3 +950,13 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Seating: five round a fire. Puzzle: four constables, duty places, years of service. Clock 5:38. Average-replacement, men-or-women, Venn "one or another but not the third".
 - Still free (test again before use): letter pairs with ±7 (−2/+7, +5/+7, +2/+7), letter shifts by turns −4/+5, −5/+4, +4/+3, +3/+5, +2/+5; number codes length² + last letter, last letter²; sign rules 2a − b, 4a − b, 2a + b. Longest sides: 291, 292, 298, 303, 312–315, 318–320, 351, 357.
 - Sources and the new index (12,650 mock and chapter questions) are in the private store (`m41.json`, `mocks.jsonl`).
+
+## 2026-12-23 – Chapter-wise tests: Sandhi, Samas, Upsarg, Pratyay (Lane A, first General Hindi chapter)
+- 150 questions in 6 tests: sandhi 36, samas 48, upsarg 36, pratyay 30 (6 / 8 / 6 / 5 in each test, mixed). Constable June 2026 pattern. Hindi only, the same on both papers.
+- Kit: General Hindi chapters now work (`SUBJECT = 'hindi'`, one `hindi_sol.py`, see `kit/CHAPTERS.md`); `chapter_checks.py` also wants a note on every option, the nearest wrong option and the rule (नियम) named in every solution.
+- Dedup: 10 questions replaced after writing (one because UPP Mock 41 was added to the store during the work). Last check 0 repeats against 89,920 records (bank, UPP mocks up to Mock 41 and Set 37, UP Police SI up to Mock 15 and Set 11, chapter tests, Group D with its `others.jsonl`, Station Master mocks and live list); `revcheck.py` 16 flags read, none the same fact.
+- Blind solve from question and options only: no difference from the key. One question had a wrong word form (ऋ + अ) and was rewritten before that; one arguable distractor replaced. 6 words dropped while writing because grammar books disagree on their suffix or samas.
+- Lesson: the mocks have used about 680 records of these four topics, so search the target word itself (in the question and in the answer), not the question text: the pattern "... शब्द में कौन-सा समास है?" makes the script mark hundreds of harmless pairs and hides a real one (the same word with another spelling scored only 0.37).
+- Lesson: number words (three, seven, eight, months, years, annas) are nearly used up in dvigu; words with the same second part in a mock count as repeats.
+- `batch-uploader-chapter.html` has no `hindi` subject and no `upch.*` chapters yet, so none of the `upch.*` chapters can be uploaded with it until it is extended (outside this folder, needs Ashish's yes).
+- Sources and the new index (12,800 mock and chapter questions) are in the private store (`ch-sandhi-samas-upsarg-pratyay.json`, `mocks.jsonl`).

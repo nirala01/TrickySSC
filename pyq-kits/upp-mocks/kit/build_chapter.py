@@ -29,6 +29,12 @@ SE, SH = {}, {}
 for f in sorted(os.listdir(D)):
     if re.fullmatch(r'sol_en_[a-z]\.py', f): SE.update(load(f[:-3]).S)
     if re.fullmatch(r'sol_hi_[a-z]\.py', f): SH.update(load(f[:-3]).S)
+HN = load('hindi_sol').H if os.path.exists(f'{D}/hindi_sol.py') else {}
+for n, (ctx, notes, trick, near) in HN.items():      # General Hindi: one solution for both papers, one note per option (as in the mocks) + the nearest wrong option
+    d = Q[n]; assert 'H' in d and n not in SE and n not in SH, n
+    texts = [d[L] for L in 'ABCD']; assert sorted(texts) == sorted(notes) and near in texts and near != d[d['ANS']], (n, 'option notes')
+    line = lambda L, t: '-> ' + ('निकटतम गलत विकल्प ' if t == near else 'विकल्प ') + (f'({L}) “{t}” — {notes[t]}' if len(t) <= 60 else f'({L}) — {notes[t]}')
+    SE[n] = SH[n] = dict(raw=ctx + '\n' + '\n'.join(line(L, t) for L, t in zip('ABCD', texts)), trick=trick)
 assert sorted(SE) == sorted(SH) == list(range(1, N + 1)), 'solutions'
 
 def opts(d, lang):

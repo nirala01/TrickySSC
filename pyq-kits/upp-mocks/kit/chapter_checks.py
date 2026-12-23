@@ -8,7 +8,7 @@ sp = importlib.util.spec_from_file_location('meta', f'{D}/meta.py'); meta = impo
 err = []; bad = lambda *a: err.append(' '.join(map(str, a)))
 T = meta.TESTS; VALID = {x.strip() for x in open(f'{KIT}/valid_chapters.txt') if x.strip()}
 if meta.CHAPTER not in VALID: bad('chapterId', meta.CHAPTER, 'is not in kit/valid_chapters.txt')
-if meta.SUBJECT not in ('reasoning', 'gk', 'quant', 'english'): bad('subject', meta.SUBJECT)
+if meta.SUBJECT not in ('reasoning', 'gk', 'quant', 'english', 'hindi'): bad('subject', meta.SUBJECT)
 if T not in (4, 6, 10): bad('tests', T, '(4, 6 or 10 wanted)')
 LV = {4: {4: (15, 8, 2)}, 6: {5: (15, 8, 2), 6: (14, 9, 2)}, 10: {7: (15, 8, 2), 8: (15, 8, 2), 9: (14, 9, 2), 10: (14, 9, 2)}}[T] if T in (4, 6, 10) else {}
 dev = re.compile(r'[\u0900-\u097F]'); allkey = ''
@@ -42,8 +42,10 @@ for t in range(1, T + 1):
             if any(v.count('$') > 1 for v in r.values()): bad(tag, l, 'two $ signs in one field')
             if s in 'NR' and e.count('sol-step') < 4: bad(tag, l, 'steps', e.count('sol-step'))
             if s == 'G' and e.count('sol-bullet"') < 5: bad(tag, l, 'GK points', e.count('sol-bullet"'))
-            if s == 'H' and not r['trick'].startswith('याद रखें'): bad(tag, l, 'याद रखें')
+            if s == 'H' and (e.count('sol-bullet"') < 5 or not r['trick'].startswith('याद रखें')): bad(tag, l, 'Hindi notes / याद रखें')
             if ('Nearest wrong option' if l == 'EN' and s != 'H' else 'निकटतम गलत विकल्प') not in e: bad(tag, l, 'no line on the nearest wrong option')
+        if s == 'H' and any(a[k] != b[k] for k in ('text', 'option_A', 'option_B', 'option_C', 'option_D', 'explanation')): bad(tag, 'General Hindi must be the same on both papers')
+        if s == 'H' and 'नियम' not in b['explanation']: bad(tag, 'the grammar rule is not named')
         if not dev.search(b['text']): bad(tag, 'question has no Hindi')
         if s != 'H' and dev.search(a['text'] + ''.join(a['option_' + L] for L in 'ABCD') + a['explanation'] + a['trick']): bad(tag, 'Hindi inside the English question or solution')
         if s == 'G':

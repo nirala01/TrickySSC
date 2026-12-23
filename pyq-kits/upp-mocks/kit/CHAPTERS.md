@@ -9,12 +9,13 @@ Questions, answers, solutions, figures and CSVs never go into this public repo: 
 - `src_a.txt`, `src_b.txt`, ...: questions numbered **1 to 25 × tests**, in order (Test 1 = Q1-25, Test 2 = Q26-50, ...). Same format as the mocks: `[Qn]`, `EN:`, `HI:` (General Hindi: `H:` only), `A:`-`D:` as `English | हिंदी` (a number or a name that is the same in both: one value), `ANS:`. A figure question starts with `[FIGURE-BASED] `.
 - `meta.py`:
   - `CHAPTER` – the chapterId written to every row (reasoning: `reason.*`; any other chapter: `upch.KEY`)
-  - `SUBJECT` – uploader subject key: `reasoning`, `gk` (`quant`, `english` for the others)
-  - `TESTS` – number of tests (PYQ count of the chapter's ids, the higher of Constable and SI: 50+ = 10, 20-49 = 6, under 20 = 4)
+  - `SUBJECT` – uploader subject key: `reasoning`, `gk`, `hindi` (`quant`, `english` for the others)
+  - `TESTS` – number of tests: 6, or 4 if the chapter is narrow or has under 20 real questions (Ashish, 23 Dec 2026; the first 6 chapters used the older count)
   - `M = {n: (S, bank chapterId, 'easy'|'moderate'|'hard', concept)}` – S = G (GK), H (Hindi), N (maths), R (reasoning)
   - `SRC = {n: 'where the fact was checked'}` – GK, UP GK and law questions only (a web page, or `notes` for a fact only from the notes sheet)
   - `NOTES_GAP = {n: 'fact missing from the notes'}`
 - `sol_en_*.py`, `sol_hi_*.py`: `S = {n: dict(raw=..., trick=...)}`. `raw` lines: `Step k: ...` (reasoning, at least 4 steps) or `-> ...` points (GK, at least 4) and `## Exam Facts` / `## अतिरिक्त तथ्य` with 1-2 points. Every solution names the nearest wrong option in one line (`Nearest wrong option:` / `निकटतम गलत विकल्प:`). `trick` = a short real trick.
+- **General Hindi** has one file `hindi_sol.py` in place of `sol_en_*` and `sol_hi_*` (Hindi on both papers): `H[n] = (points, {option text: note}, 'याद रखें: ...', nearest wrong option)`. `points` = two `-> ` lines; one of them names the grammar rule (the word `नियम` must be there). Every option has a note; the correct one starts with `सही — `. Notes gap in Hindi = a rule or affix missing from the notes, not a new example word.
 - `fig/Qn_stem.png` (and `Qn_sol.png` for a solution figure), drawn by `draw.py`; look at every figure.
 - `dedup_ok.json` – reasons for kept LOOK hits (inside the chapter, the key is `"a/b"`).
 
