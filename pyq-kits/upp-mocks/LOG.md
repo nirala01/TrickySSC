@@ -63,7 +63,7 @@
 | 25 | GK 25, Hindi 75, Numerical 125, Reasoning 175 | 91/51/8 | 2026-12-23 | 0 repeats, 13 looked at and kept, added to the index | passed | not yet |
 | 26 | GK 26, Hindi 76, Numerical 126, Reasoning 176 | 80/58/12 | 2026-12-23 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 25** (`s25`, ids 25 / 75 / 125 / 175), level 91/51/8.
+**Next set: Sectional Set 27** (`s27`, ids 27 / 77 / 127 / 177), level 80/58/12.
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
