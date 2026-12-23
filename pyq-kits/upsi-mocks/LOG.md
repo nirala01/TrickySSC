@@ -15,8 +15,9 @@ Numbers only. Never write question text here: this repo is public.
 | 9 | T1 | 108/44/8 | 2026-12-23 | 0 repeats, 24 looked at and kept, added to the index | passed | not yet |
 | 10 | T2 | 104/47/9 | 2026-12-23 | 0 repeats, 22 looked at and kept, added to the index | passed | not yet |
 | 11 | T3 | 104/47/9 | 2026-12-23 | 0 repeats, 16 looked at and kept, added to the index | passed | not yet |
+| 12 | T4 | 104/47/9 | 2026-12-23 | 0 repeats, 20 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 12** – template T4 (15 March 2026 Shift 2, `../upsi/2026/s4`), level 104/47/9 (band 10-17 in BLUEPRINT.md and checks.py).
+**Next: Mock 13** – template T1 (14 March 2026 Shift 1, `../upsi/2026/s1`), level 104/47/9 (band 10-17 in BLUEPRINT.md and checks.py).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -32,6 +33,17 @@ Numbers only. Never write question text here: this repo is public.
 | 8 | 8 / 58 / 108 / 158 | 108/44/8 | 2026-12-23 | 0 repeats, 16 looked at and kept, added to the index | passed | not yet |
 
 **Next sectional set: Set 9 (s09)** – ids 9 / 59 / 109 / 159, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+
+## 2026-12-23 – Mock 12
+- 160 questions, same topic at the same place as T4 (40, 40, 40, 40); hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 23 question images on 11 questions, 19 solution figures.
+- Dedup against 95,930 records (own bank, Constable, Group D, Station Master, Group D PYQs): ideas searched before writing, nearest three of all 160 read, about 50 written questions replaced or given new numbers; final check 0 repeats, 20 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure-option questions by eye. 2 current affairs facts (September and December 2026) and the laws checked by web search.
+- Uploader test with a test database: 160 + 160 question docs, 42 images, right ids, 0 errors.
+- SI Sectional Set 8, Constable Set 35 and Mock 38, Group D Mocks 47 and 48 came in during the build; all read by eye, 8 questions changed because of them (two of them the same fact as in Set 8, one the same novel as in Mock 38).
+- Lesson: "first + last letter", "number of letters x first letter" and "x last letter" codes are all used. Test every simple code rule by script before writing.
+- Lesson: an old question can be marked only LOOK and still be a repeat (one proverb was the same as in a 2021 paper). Search the proverb itself, not only the stem.
+- Lesson: word-formation options must be counted letter by letter in code; a word that "looks" impossible can often be made.
+- Lesson: right triangle 90-216-234 is used now. Walk order West-R-L-L-L and the turn order North-West +135 -270 +45 are used once each.
 
 ## 2026-12-23 – Sectional Set 8
 - 4 x 40 questions; hard by section 2 / 4 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 22 solution figures.
