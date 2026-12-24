@@ -58,8 +58,19 @@ Numbers only. Never write question text here: this repo is public.
 | 19 | 19 / 69 / 119 / 169 | 99/51/10 | 2026-12-24 | 0 repeats, 21 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 20 | 20 / 70 / 120 / 170 | 99/51/10 | 2026-12-24 | 0 repeats, 16 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 21 | 21 / 71 / 121 / 171 | 99/51/10 | 2026-12-24 | 0 repeats, 12 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 22 | 22 / 72 / 122 / 172 | 99/51/10 | 2026-12-24 | 0 repeats, 12 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next sectional set: Set 22 (s22)** – ids 22 / 72 / 122 / 172, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+**Next sectional set: Set 23 (s23)** – ids 23 / 73 / 123 / 173, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+
+## 2026-12-24 – Sectional Set 22
+- 4 x 40 questions, level band 18-25; hard by section 2 / 5 / 1 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 26 solution figures, all looked at.
+- Dedup against 111,110 records: ideas searched before writing, nearest matches of all 160 read by eye, again after each replacement; final check 0 repeats, 12 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. Current affairs facts and changed laws checked by web search.
+- Uploader test with a stub database: 4 tests of 40, 320 question docs, right ids, 48 images, 0 errors.
+- SI Mock 26, one Constable chapter test and one changed row (261 rows) came in during the build; the whole list of Mock 26 read. 4 questions changed because of it (2 Articles, 1 computer, 1 right triangle). All stores looked at again just before saving.
+- Lesson: read the nearest list on the FINISHED question, not on the idea: about 45 drafts looked free as ideas and were repeats as questions (17 of them in Law-GK).
+- Lesson: nearly used up now: truck or bus distance in hours and minutes, subtract for a divisor, a table fan or lamp with one discount, soap in a carton, flags, "becomes x times", calendar from March, five-word dictionary order with Car, Har, Pil. Every source word of a code question must be new, the example word too.
+- Used now: Articles 2, 47 (medicines), 48 (cattle), 72 (commutation), 133(3), 179, 217(2), 233(2), 235, 243A, 243U(1), 335, 371G; right triangles 243-324-405 and 225-300-375 (free up to 480: 362, 400, 421, 444, 460); walk orders North-R-L-R-R-L, East-L-L-R-R-R, West-L-R-L-R-L, South-R-R-L-L-L; turns NE -270 +135 +90; number rules n(4n+1), 14n+5, 3n^2-4, 6a-b, (a+1)(b+3), a^2-b^2+1, digits multiply to 72; letter = 7 x place + 2; codes +9/-2 by turns, +5 / -2 by halves, 6 x place - 1, +8 +6 +4 +2 0; letter group -3 +8 +2; odd letters +9 -4; series falls from 15 by 9 more, x2 / +9, second difference 13 from 6, +16 / -23, letters +8 with rises 4 8 12 16, letters back by 3 5 7 9, letter groups +9 -1 +4; signs F L T B for x / + -; five vendors with five goods in a row; places that cross in a row; relations father's mother's brother's son, husband's father's brother's wife, sister's son's wife's father, husband's father's brother.
 
 ## 2026-12-24 – Mock 26
 - 160 questions, template T2 (same topic at the same place), 90/57/13, the first mock of band 26-35; hard by section 3/6/1/3; answers 40 each. 22 question images on 10 questions, 21 solution figures, all looked at. `verify.py` checked 78 of the 80 maths and reasoning answers by code; the mirror and water images by eye. `checks: none failed`.
