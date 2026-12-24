@@ -31,8 +31,9 @@ Numbers only. Never write question text here: this repo is public.
 | 25 | T1 | 99/51/10 | 2026-12-24 | 0 repeats, 28 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 26 | T2 | 90/57/13 | 2026-12-24 | 0 repeats, 18 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 27 | T3 | 90/57/13 | 2026-12-24 | 0 repeats, 22 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 28 | T4 | 90/57/13 | 2026-12-24 | 0 repeats, 14 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 28** – template T4 (`../upsi/2026/s4`), level 90/57/13 (band 26-35 in BLUEPRINT.md and checks.py; Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+**Next: Mock 29** – template T1 (`../upsi/2026/s1`), level 90/57/13 (band 26-35 in BLUEPRINT.md and checks.py; Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -64,6 +65,18 @@ Numbers only. Never write question text here: this repo is public.
 | 24 | 24 / 74 / 124 / 174 | 99/51/10 | 2026-12-24 | 0 repeats, 18 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 25 (s25)** – ids 25 / 75 / 125 / 175, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+
+## 2026-12-24 – Mock 28
+- 160 questions, template T4 (same topic at the same place), 90/57/13; hard by section 3/6/1/3; answers 40 each. 23 question images on 11 questions, 25 solution figures, all looked at. Maths and reasoning answers re-solved: 77 by code, 3 figure questions by eye. `checks: none failed`.
+- Dedup against 112,050 records: 0 repeats, 14 kept with a written reason. Three nearest matches of all 160 read by eye, again after replacements.
+- Sectional Set 24 (160 rows) came in during the build; all 160 run against it and the whole list read. 5 questions changed because of it (1 Hindi, 1 Article number, 1 code word, 1 family chain, 1 walk order). All stores looked at again just before saving.
+- Uploader test with a stub database: 160 EN + 160 HI, right ids, 48 images, 0 errors.
+- Current affairs facts, the BNSS, Passports, mining and anti-corruption sections checked by web search. NOT confirmed on the web, general knowledge only: most of the Hindi literature facts and of the older GK facts and Articles.
+- Lesson: about 20 finished drafts were repeats although the idea search had shown nothing: `dedup.py` passed them and only the reading of the nearest matches found them. Search the FACT in the words of a story too (no Article number, no term), and read the nearest list before drawing.
+- Lesson: a reading passage can repeat the theme or the picture of an old passage without sharing a sentence; look at the passage questions of all mocks for the theme first.
+- Lesson: the National Security Act and National Emergency are nearly used up; take another Act or Article at these places.
+- Lesson: in the test storage of the uploader, let the download address fail for files that were not uploaded, or the images are counted as "reused".
+- Used now: right triangle 336-385-511 (free up to 480: 362); walk order North-R-L-R-L-R; turns SE -225 +180 -45; Articles 109, 115, 117(1), 119, 352(7); 22nd and 82nd Amendments; number rules 3a+b^2, first x last + middle^2, x2 + squares, +67/-36, gaps +7 +10 +13; letter = 31 - place, 3 x place + position, first x last place; code +5 with digit +3, first letter of each half to its end; letters -3 with the last two changed, letter pairs -5 / +9 and +6 / +7, letters +2 -3 +4 -5, odd pair 3n-1; number set 7 : 4 : 2; relations wife's father's sister's husband, daughter's husband's mother's brother, brother's wife's mother's brother.
 
 ## 2026-12-24 – Sectional Set 24
 - 4 x 40 questions, level band 18-25; hard by section 2 / 5 / 1 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 26 solution figures, all looked at.
