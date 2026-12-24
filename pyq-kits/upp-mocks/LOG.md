@@ -95,8 +95,13 @@
 | 37 | GK 37, Hindi 87, Numerical 137, Reasoning 187 | 70/64/16 | 2026-12-23 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
 | 38 | GK 38, Hindi 88, Numerical 138, Reasoning 188 | 70/64/16 | 2026-12-23 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
 | 39 | GK 39, Hindi 89, Numerical 139, Reasoning 189 | 70/64/16 | 2026-12-24 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
+| 40 | GK 40, Hindi 90, Numerical 140, Reasoning 190 | 70/64/16 | 2026-12-24 | 0 repeats, 12 looked at and kept, added to the index | passed | not yet |
+| 41 | GK 41, Hindi 91, Numerical 141, Reasoning 191 | 70/64/16 | 2026-12-24 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
+| 42 | GK 42, Hindi 92, Numerical 142, Reasoning 192 | 70/64/16 | 2026-12-24 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
+| 43 | GK 43, Hindi 93, Numerical 143, Reasoning 193 | 70/64/16 | 2026-12-24 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
+| 44 | GK 44, Hindi 94, Numerical 144, Reasoning 194 | 70/64/16 | 2026-12-24 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 40** (`s40`, ids 40 / 90 / 140 / 190), level 70/64/16 (fifth set of band C).
+**Next set: Sectional Set 45** (`s45`, ids 45 / 95 / 145 / 195), level 70/64/16 (tenth set of band C).
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -1531,3 +1536,18 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: do not cut the output of a word search; two repeats were missed the first time because the list was cut.
 - Still open: `batch-uploader-chapter.html` has no `upch.*` chapters (outside this folder, needs Ashish's yes).
 - Sources and the new index (`mocks.jsonl` 14,350 rows, 9.94 MB; `upp-old.jsonl` 4,500 rows) are in the private store (`ch-up-gk-history-1857.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Sectional Set 44 (ninth set of band C)
+- GK 38, Hindi 37, maths 34, reasoning 41 (70/64/16); 21 question figure images (6 questions), 14 solution figures; answers A40 B38 C36 D36. UP GK 2, cyber and GST 2, science news 1, defence news 0.
+- Last kit check 0 repeats against 94,480 records (bank, all UPP mocks up to Mock 47 and Set 43 with `upp-old.jsonl`, all chapters up to 34, UP Police SI up to Mock 21 / Set 18, Group D up to Mock 50 / Set 25, Station Master, Group D PYQs 2022, 2024, 2025); 4 looked at and kept.
+- INDEX: the first step of this set was the split into `upp-old.jsonl` and `mocks.jsonl` (compared byte by byte with the old file, no row lost). Other chats moved some chapter rows back since then; at the last check all 17,450 old ids were still there. `mocks.jsonl` is 10.06 MB (14,500 rows), `upp-old.jsonl` 2.5 MB (4,500 rows). Room for about 8 to 10 more before the next split.
+- UPP Mock 47, several chapters and UP Police SI Mock 21 and Set 18 came in during the work and were read by eye. 5 finished questions were replaced or got new numbers because of Mock 47 (2 Hindi, 3 reasoning). The kit had marked none of the 5.
+- 71 maths and reasoning answers re-solved by code, the 4 option-figure questions by looking at the figures, none wrong; the current affairs facts were checked on the web; checks.py: none failed.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 35 images, 0 errors.
+- Lesson: take `upp-old.jsonl` again too when the store version changes, not only `mocks.jsonl`: other chats move rows between the two files.
+- Lesson: search the asked word of every coding question in all stores; Station Master had asked one of them with another rule. Look at the full list of turned and mirrored objects of all stores: toy helicopter, watering can and torch were already used.
+- Turned/mirrored objects used now: hockey stick with a prize cup (90° anticlockwise), toy crane with a box (mirror on the right). Matrix: school bags (colour, mark, pencils). Turn question: West, 135° + 135° anticlockwise, 45° clockwise, end North-East. Walks: back and forth W E W; S L L; W L R; two persons E L and S straight. Right triangles: longest sides 555, 582, 596, 625. Clock 8:16. Calendar 10 March → 17 August 2027.
+- Codes and rules used now: (largest − smallest letter) × length; +8 and −5 by turns; order of letters 5-3-1-6-4-2; sign a² + b² − ab. Series: +24/−7; gaps n² + 4; letter +3, +6, +9, +12, +15; triples +4/+9/−2; letter −7 with gaps 5, 9, 14, 20, 27. Blanks a b b a c c. Seating: five on a half-round bench. Blood relation: mother's brother's son's daughter. Syllogism: all, no, some with both right. Venn: a small circle in the common part of two; one whole shape; both from neither. Dictionary groups GRE- and SOL-.
+- Maths pairs used now: tiles 17 : 12; same remainder 37; ratio 7 : 18; 13 : 21 → 5 : 9; price +65% / −28%; 44% and 25% of the rest; discounts 35% + 24%; compound interest 26% for two years; partnership 27 : 28 (joining after 4 months); workers 57 → 38, 26 → 39; halts 65 and 52; tank 3/7 → 5/8; cone 21, 72, 75; rhombus 52 and 35.
+- Still free when tested (test again before use): longest sides 362, 452, 507, 514, 519, 530, 538, 543, 545, 577, 586, 595, 606, 610, 613, 615, 617, 623, 629, 637; step pairs +16/−9, +18/−7, +19/−6, +21/−8, +25/−12; gaps 2n² − 1, 3n² − 1, 2n² + n; signs a² − 4b, ab − a + 2b, 3ab − a; codes sum − last letter, first × last − length, half of the sum; order 4-5-1-2-3-6 and 1-3-2-5-4-6; blanks a a b b c c; relation brother's daughter's son was used by UP Police SI Set 18.
+- Sources and the new index (19,000 mock and chapter questions in both files) are in the private store (`s44.json`, `mocks.jsonl`).
