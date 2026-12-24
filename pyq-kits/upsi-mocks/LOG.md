@@ -61,8 +61,19 @@ Numbers only. Never write question text here: this repo is public.
 | 21 | 21 / 71 / 121 / 171 | 99/51/10 | 2026-12-24 | 0 repeats, 12 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 22 | 22 / 72 / 122 / 172 | 99/51/10 | 2026-12-24 | 0 repeats, 12 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 23 | 23 / 73 / 123 / 173 | 99/51/10 | 2026-12-24 | 0 repeats, 13 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 24 | 24 / 74 / 124 / 174 | 99/51/10 | 2026-12-24 | 0 repeats, 18 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next sectional set: Set 24 (s24)** – ids 24 / 74 / 124 / 174, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+**Next sectional set: Set 25 (s25)** – ids 25 / 75 / 125 / 175, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+
+## 2026-12-24 – Sectional Set 24
+- 4 x 40 questions, level band 18-25; hard by section 2 / 5 / 1 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 26 solution figures, all looked at.
+- Dedup against 111,890 records: ideas searched before writing, nearest matches of all 160 read by eye, again after each replacement; final check 0 repeats, 18 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. Current affairs facts and the newer laws checked by web search. NOT confirmed on the web, general knowledge only: most of the Hindi literature facts and of the older GK facts and Articles.
+- Uploader test with a stub database: 4 tests of 40, 320 question docs, right ids, 48 images, 0 errors.
+- SI Mock 27 and Constable Set 50 (310 rows) came in during the build; all 160 run against them, the whole list of Mock 27 read. 4 questions changed because of them (1 Hindi, 1 graph, 1 right triangle, 1 number rule). All stores looked at again just before saving.
+- Lesson: the current-affairs chapter tests are not in the dedup index. Search every current-affairs fact also in `ca-topics/kit/bank/*.csv`; one finished question was a repeat of one there and was replaced. The GK, computer and polity chapter tests linked on 24 December are not in the index either.
+- Lesson: about 45 finished drafts were repeats although the idea had looked free. News of the last two weeks is mostly used in the Group D and Constable stores; look at October and November events that no store has.
+- Used now: Articles 20(3), 39(e), 78(c), 84(a), 123(2), 142(2), 145(4), 208, 243W, 243ZC, 243ZO, 311(2)(b), 317(3); right triangles 144-567-585 and 240-320-400 (free up to 480: 362); walk orders North-L-R-L-L-L, North-L-L-R-L-L, East-L-R-L-L-L, North-R-L-L-R-L; turns N -45 -90 -135; number rules 16n+7, n(n+7), n^3+5n, 8a+5b, 3ab-a, first two digits multiplied = last two; letter = place squared - 3; codes -3/+8 by turns, backwards then -5, 6 x place - 5, +2 +5 +10 +17 +26; letter group -4 +7 +5; odd letters -5 +8; series x3 + 10, x2 / -9, falls from 17 by 9 more, +33 / -20, letters +10 / -6, letters -7 with +13, letter groups +6 -8 +5; signs V K G D for + x - /; six in a row, one facing south; relations mother's mother's sister's son, wife's sister's son's wife, daughter's son's wife's father, brother's son's wife's mother.
 
 ## 2026-12-24 – Mock 27
 - 160 questions, template T3 (same topic at the same place), 90/57/13; hard by section 3/6/1/3; answers 40 each. 27 question images on 11 questions, 29 solution figures, all looked at. Maths and reasoning answers re-solved by code, figure questions by eye. `checks: none failed`.
