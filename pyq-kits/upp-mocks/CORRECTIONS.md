@@ -19,3 +19,18 @@ Numbers and ids only (the repo is public). One row per question fixed after it w
 | 2026-12-22 | upch.awards-honours | 4 | 9 | repeat: a mock saved after the set was sent (Group D or UPP) asks the same fact | yes, replaced before upload |
 | 2026-12-22 | upch.awards-honours | 4 | 12 | repeat: a mock saved after the set was sent (Group D or UPP) asks the same fact | yes, replaced before upload |
 | 2026-12-22 | upch.awards-honours | 6 | 23 | repeat: a mock saved after the set was sent (Group D or UPP) asks the same fact | yes, replaced before upload |
+| 2026-12-23 | upch.awards-honours | 1 | 3 | repeat: a mock saved after the set was sent (Group D, UPP or UPSI) asks the same fact | yes, replaced before upload |
+| 2026-12-23 | upch.awards-honours | 4 | 10 | repeat: a mock saved after the set was sent (Group D, UPP or UPSI) asks the same fact | yes, replaced before upload |
+| 2026-12-23 | upch.important-days | 1 | 4 | repeat: a mock saved after the set was sent (Group D, UPP or UPSI) asks the same fact | yes, replaced before upload |
+| 2026-12-23 | upch.important-days | 3 | 3 | repeat: a mock saved after the set was sent (Group D, UPP or UPSI) asks the same fact | yes, replaced before upload |
+| 2026-12-23 | upch.important-days | 4 | 4 | repeat: a mock saved after the set was sent (Group D, UPP or UPSI) asks the same fact | yes, replaced before upload |
+| 2026-12-23 | upch.important-days | 4 | 18 | repeat: a mock saved after the set was sent (Group D, UPP or UPSI) asks the same fact | yes, replaced before upload |
+| 2026-12-23 | upch.important-days | 5 | 9 | repeat: a mock saved after the set was sent (Group D, UPP or UPSI) asks the same fact | yes, replaced before upload |
+| 2026-12-24 | upch.important-days | 1 | 21 | repeat: a mock saved after the set was sent (Group D, UPP or UPSI) asks the same fact | yes, replaced before upload |
+| 2026-12-24 | upch.important-days | 3 | 12 | repeat: a mock saved after the set was sent (Group D, UPP or UPSI) asks the same fact | yes, replaced before upload |
+| 2026-12-24 | upch.important-days | 3 | 21 | repeat: a mock saved after the set was sent (Group D, UPP or UPSI) asks the same fact | yes, replaced before upload |
+| 2026-12-23 | upch.books-authors | 1 | 1 | repeat: a mock saved after the set was sent (Group D, UPP or UPSI) asks the same fact | yes, replaced before upload |
+| 2026-12-23 | upch.geography-of-india | 7 | 25 | repeat: a mock saved after the set was sent (Group D, UPP or UPSI) asks the same fact | yes, replaced before upload |
+| 2026-12-23 | upch.geography-of-india | 8 | 13 | repeat: a mock saved after the set was sent (Group D, UPP or UPSI) asks the same fact | yes, replaced before upload |
+| 2026-12-23 | upch.geography-of-india | 10 | 10 | repeat: a mock saved after the set was sent (Group D, UPP or UPSI) asks the same fact | yes, replaced before upload |
+| 2026-12-24 | upch.organisations-headquarters | 5 | 20 | repeat: a mock saved after the set was sent (Group D, UPP or UPSI) asks the same fact | yes, replaced before upload |

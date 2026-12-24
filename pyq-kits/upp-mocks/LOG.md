@@ -275,6 +275,9 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 28 | Laws for Women (SI) | upch.si-laws-for-women | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 24 | 0 repeats, 7 looked at and kept | passed | not yet |
 | 29 | Sahitya 2: Modern Poetry | upch.hindi-sahitya-adhunik-kavya | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 24 | 0 repeats, 5 looked at and kept | passed | not yet |
 | 30 | Motor Vehicles Act and Traffic Rules (SI) | upch.si-motor-vehicles-act | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 19 | 0 repeats, 2 looked at and kept | passed | not yet |
+| 31 | World Geography | upch.world-geography | 10 × 25 | T1-6 18/6/1, T7-8 15/8/2, T9-10 14/9/2 | 63/62/62/63 | 22 | 0 repeats, 8 looked at and kept | passed | not yet |
+| 32 | Economy, Banking and GST | upch.economy-banking-gst | 10 × 25 | T1-6 18/6/1, T7-8 15/8/2, T9-10 14/9/2 | 61/60/65/64 | 34 | 0 repeats, 13 looked at and kept | passed | not yet |
+| 33 | Art, Culture, Dance, Festivals | upch.art-culture | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 36/38/38/38 | 19 | 0 repeats, 6 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -438,6 +441,18 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Kit: `dedup.py` now also reads other private stores put in `kit/index/ext/` (Group D, Station Master), so every check covers them.
 - Sources and the new index (5,450 mock and chapter questions) are in the private store (`ch-books-authors.json`, `ch-organisations-headquarters.json`, `ch-geography-of-india.json`, updated `ch-awards-honours.json`, `ch-important-days.json`, `mocks.jsonl`).
 
+
+### 2026-12-24 – chapters 7-9 (GK lane: World Geography, Economy, Art and Culture)
+- PYQ counts: World Geography 91 (Constable 59, SI 32) → 10 tests; Economy, Banking and GST 154 (Constable 86, SI 68) → 10; Art and Culture 67 (Constable 49, SI 18) → 6.
+- Written 250 + 250 + 150, all kept. Two writers per chapter, one source page (SRC) saved for every question. Facts dropped as unconfirmed while writing: about 15 + 16 + 14.
+- Pass 2 (separate solve from question and options only): 650/650 matched the key; 3 replaced (two World Geography capitals, one Kerala dance) and 9 stems or options tightened. Every later replacement was solved the same way and matched.
+- Stores kept moving: UPP Mocks 41-46 and Sets 39-43, UPSI, Group D and other chapter tests were saved while this was built and paused. 52 questions were replaced over three rounds because a newly saved paper asked the same fact (World Geography 16, Economy 11, Art and Culture 8, and in chapters already sent: Awards 2, Important Days 8, Books 1, Geography of India 3, Organisations 1; CORRECTIONS.md).
+- Final check after saving: 0 repeats, 0 to look at in all nine chapters against about 85,800 records (bank, UPP and UPSI mocks and chapters, Group D, Station Master, SM Topper, `upp-old.jsonl`).
+- Kit: `kit/index/ext/upp-old.jsonl` must not hold the chapter's own rows (the copy here has the four chapters that were split there removed, or they match themselves).
+- Lesson: save the chapter to the store as soon as its checks pass. Group D chats do not read the UPP store, so every unsaved day costs repeats.
+- Lesson: a reworded replacement can give the answer away inside its own test (a Türkiye stem named the country); read the 25 stems of the test together after any replacement.
+- Notes discrepancy: the notes give 2001 for the budget time change to 11 am; a news source gives 1999, so the question names no year. Check the notes line.
+- Sources and the new index are in the private store (`ch-world-geography.json`, `ch-economy-banking-gst.json`, `ch-art-culture.json`, updated chapter files 1-6, `mocks.jsonl`).
 ## 2026-12-22 – Sectional Set 15
 - GK 38, Hindi 37, maths 34, reasoning 41; 21 question figure images (6 questions), 19 solution figures; answers A38 B39 C36 D37.
 - Dedup: repeats and near matches replaced over several rounds; 6 questions (1 GK, 2 Hindi, 2 maths, 1 reasoning) were changed at the end because of Mock 16 and Group D Mock 19 / Sectional Set 18, which were added while this set was being built, and because of a last direct comparison of the numbers. Checked again after chapters 4-6 were added. Final check 0 repeats against 45,040 questions, 10 looked at and kept.
