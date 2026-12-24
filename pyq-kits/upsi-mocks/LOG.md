@@ -42,8 +42,21 @@ Numbers only. Never write question text here: this repo is public.
 | 12 | 12 / 62 / 112 / 162 | 104/47/9 | 2026-12-23 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 13 | 13 / 63 / 113 / 163 | 104/47/9 | 2026-12-24 | 0 repeats, 10 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 14 | 14 / 64 / 114 / 164 | 104/47/9 | 2026-12-24 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 15 | 15 / 65 / 115 / 165 | 104/47/9 | 2026-12-24 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next sectional set: Set 15 (s15)** – ids 15 / 65 / 115 / 165, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+**Next sectional set: Set 16 (s16)** – ids 16 / 66 / 116 / 166, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+
+## 2026-12-24 – Sectional Set 15
+- 4 x 40 questions; hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 24 solution figures, all looked at.
+- Dedup against 101,200 records: ideas searched before writing, nearest matches of all 160 read by eye; about 35 written questions replaced or given new numbers after that; final check 0 repeats, 11 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. The two current affairs facts (August 2026) and the changed laws checked by web search.
+- Uploader test with a test database: 4 tests, 320 question docs, right ids, 0 errors.
+- SI Mock 17, Constable Set 40 and three chapter tests (760 rows) came in during the build; all 160 run against the new rows only and the chapter lists read by eye. 7 questions changed because of them (5 Hindi, 1 right triangle, 1 calendar date). All four stores looked at again just before saving: no change.
+- Lesson: a word search that finds nothing is not proof. An answer in figures, a hyphen, or another wording hid about 15 old questions. The nearest list on the finished draft found them.
+- Lesson: "two persons change places in a row" is used more than 30 times. Ask ranks in another way (top rank = 3 x bottom rank).
+- Lesson: poets, books and synonyms are asked at the same time in other chats. Look at new rows of these ids first.
+- Lesson: META id for calendar questions is `reason.calendar-clock`; `build_mock.py` stops on `reason.calendar`.
+- Used now: right triangles 135-324-351 and 207-276-345; walk orders West-L-L-L-R-L, East-R-L-L-R-L, South-R-L-R-L-R, North-L-R-R-R-L; turn order East-R-L-R-L-L; number rules n(n+7), 14n-3, n^3+5, 3a+4b, ab-3, ab-10, digit sum 19; letter = 2 x place from the end + 1; codes +7/-1 by turns, 3 x sum of the vowels, +3 -1 -1 repeated, first half +4 and second half -1, -4 +3 +7; series second difference 6 from 9, fall 21 by 3 less, x2 with +2 +4 +6, +4 / x3-5, letters +10/-3, letters -5 with +3 / x2, letter groups +4 -5 +3; odd letters +5 -3 +6; signs as letters J K L M; numbers 8 and 12 exchanged.
 
 ## 2026-12-24 – Mock 17
 - 160 questions, template T1 (same topic at the same place), 104/47/9; hard by section 3/5/0/1; answers 40 each. 20 question images on 12 questions, 23 solution figures, all looked at. `verify.py` solved 78 of 80; the mirror and water image by eye. `checks: none failed`.
