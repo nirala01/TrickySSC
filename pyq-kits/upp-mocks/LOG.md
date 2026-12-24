@@ -255,6 +255,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 12 | IPC to BNS, CrPC to BNSS, and the BSA (SI) | upch.si-ipc-crpc-conversion-bsa | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 21 | 0 repeats, 3 looked at and kept | passed | not yet |
 | 13 | Ling, Vachan, Karak, Vachya, Viram | upch.ling-vachan-karak | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/37/38 | 28 | 0 repeats, 13 looked at and kept | passed | not yet |
 | 14 | Constitution: Amendments (SI) | upch.si-constitution-amendments | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/37/38 | 22 | 0 repeats, 6 looked at and kept | passed | not yet |
+| 15 | Vilom and Samshrut Bhinnarthak | upch.vilom-shabd | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 8 | 0 repeats, 9 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1133,3 +1134,15 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Codes and rules used now: first + last letter + length; +6/−1 by turns; first letter of each half goes to the end of the half; sign b² − 2a. Series: +17/−6; × 3 minus 1, 4, 9, 16, 25; +7/−4; letter groups +5/−3/+2; letter +6 with prime numbers. Blanks: group of five like a b a c b. Syllogism: some, some, no, only the first right. Seating: six in a boat, two planks of three. Blood relation: daughter's husband's sister. Venn: three circles that all cut each other; two but not the third; both from per cent. Ranking: moving up a list; same place from both ends; third in a race.
 - Still free when tested (test again before use): longest sides 447, 477, 522, 548, 551; relations daughter's daughter's husband, brother's daughter's daughter, sister's husband's sister.
 - Sources and the new index (14,600 mock and chapter questions) are in the private store (`s40.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Chapter-wise tests: Vilom Shabd, Samshrut Bhinnarthak (Lane A, fourth General Hindi chapter)
+- 150 questions in 6 tests: vilom 90, samshrut bhinnarthak 60 (15 / 10 in each test, mixed). Split from the papers: vilom comes in almost every SI paper and in June 2026, word pairs in almost every 2024 Constable paper. Hindi only, the same on both papers. No figures.
+- Kinds: direct opposite, opposite of a word in a sentence, right or wrong pair of opposites, which prefix makes the opposite; for word pairs: meaning in order, right word in a blank, correct use in a sentence, which pair is (or is not) samshrut, meaning of one of the two.
+- Dedup: 3 written questions replaced: one word whose meaning an SSC GD mock already asks, one pair whose two words stand together in a mock of words with several meanings, and one opposite that Sectional Set 40 brought in during the work (same word, same answer). Last check 0 repeats against 92,510 records (bank, UPP mocks up to Mock 43 and Set 40, chapters 1-14, UP Police SI up to Mock 16 and Set 14, Group D with its `others.jsonl`, Station Master mocks and live list); `revcheck.py` 6 flags read, none the same fact.
+- Solved again in the same chat from question and options only: 150 of 150 match the key; the one question replaced after that was checked by itself.
+- Word pairs are almost unused in the mocks (they stand mostly in the 2024 Constable papers), so many are still free. Vilom: about 100 words are used in the mocks and 65 in the papers, and now about 100 more here.
+- Left out on purpose: raag (books give dvesh and viraag), anugrah, sarvagya / alpagya, tarani with a short i (sun or boat); aapatti as a wrong option for sampatti (it can also mean trouble), vritt with the option 'news' (it can also mean that).
+- Notes gap here = the rule is not in the notes sheet (su / ku and sa / ka, 'be', poorv / uttar, soft and hard breath letters, nukta).
+- Lesson: for a word list, a search by code is safe only when it looks for both words together AND each word in quotes or as the answer; the office-word questions of the SSC GD mocks (meaning of a word) also count.
+- Lesson: test every wrong option for a second dictionary meaning; two of them would have been right as well.
+- Sources and the index (14,750 mock and chapter questions) are in the private store (`ch-vilom-shabd.json`, `mocks.jsonl`).
