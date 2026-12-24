@@ -290,6 +290,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 37 | National Security Act and Security Laws (SI) | upch.si-national-security-act | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 29 | 0 repeats, 5 looked at and kept | passed | not yet |
 | 38 | Sahitya 4: Prizes | upch.hindi-sahitya-puraskar | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 30 | 0 repeats, 7 looked at and kept | passed | not yet |
 | 39 | UP Art, Culture, Places, Education | upch.up-gk-culture-places-education | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 27 | 0 repeats, 3 looked at and kept | passed | not yet |
+| 40 | Sahitya 5: Dialects, Rajbhasha, Magazines | upch.hindi-boliyan-rajbhasha | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 28 | 0 repeats, 6 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1651,3 +1652,17 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: famous crafts, fairs and monuments of UP are used up in the mocks. Institutes, medical colleges, folk songs, smaller temples and dialects had more room.
 - Still open: `batch-uploader-chapter.html` has no `upch.*` chapters (outside this folder, needs Ashish's yes).
 - Sources and the new index (`mocks.jsonl` 15,400 rows, 10.64 MB; `upp-old.jsonl` 4,500 rows) are in the private store (`ch-up-gk-culture-places-education.json`, `mocks.jsonl`). One text file there can hold 11.53 MB: about 1,200 more rows, then the index has to be split.
+
+## 2026-12-24 – Chapter-wise tests: Sahitya 5, Dialects, Rajbhasha, Magazines (Lane A, chapter 40, fourteenth and last General Hindi chapter)
+- 150 questions, 6 tests of 25, Hindi on both papers; levels T1-4 18/6/1, T5 15/8/2, T6 14/9/2; answers A38 B38 C37 D37. No figures.
+- Parts: growth of the language and language families, dialects (area, other name, a sentence to recognise), script, Rajbhasha (articles, Act of 1963, Rules of 1976, commissions, classical languages), institutions and World Hindi Conferences, magazines and editors.
+- 28 are marked as outside the notes sheet (T1, T2 4 each, T3-6 5 each: script, classical languages, grammarians, software, Hindi abroad). Many single facts of the other questions (areas, editors, rule numbers) are also not on the sheet, only their topic is.
+- Dedup: 0 repeats, 6 looked at and kept (5 more pairs inside the chapter have a reason), against 99,410 records (bank, UPP up to Mock 48 and Set 44, chapters up to 39, UP Police SI up to Mock 22 and Set 18, Group D, Station Master). Every question was also searched by its key words and answer in all stores and the nearest rows were read. `revcheck.py` 24 flags read. Chapter 39 came in during the work and had asked the area of two dialects, so 2 finished questions were replaced; 1 more was changed because its fact was in another question of this chapter.
+- Solved a second time in the same chat from question and options only: no difference with the key. This is not an independent solve. CSVs compared with the source by code (text, options, notes, key): 300 rows, no difference. The right answer alone is the longest option in 34 of 150.
+- Sources: PIB and Rajbhasha Vibhag pages and texts of the Constitution, the Act and the Rules for the law part (the Rules were read on a law site, the official copy could not be opened); Hindi literature sites, Bharatkosh, Wikipedia and newspapers for dialects and magazines. Current to 24 December 2026: 22 scheduled and 11 classical languages, sixth Rajbhasha Sammelan at Navi Mumbai.
+- On common knowledge, no page read that settles them: T1 Q1, 19, 21, 23; T2 Q2, 23; T3 Q15; T4 Q13, 14, 17; T5 Q21, 25. Some extra lines in the solutions are also on common knowledge.
+- Left out because sources differ: number of dialects (17, 18, 19), start year of Chand, Kalyan and Karmaveer, city and year of Pahal, who first proposed the "a ki barahkhadi", city of the World Hindi Secretariat, start of Bharatiya Bhasha Anubhag, start of Hindi Shikshan Yojana, first Kirti winners of 2025-26, number of offices for a Narakas, a dialect with "o" endings when two such are among the options.
+- Lesson: other lanes ask dialect areas too (UP GK). Read the new rows of the store by eye after each refresh; `dedup.py` had marked neither of the two.
+- Lane A is complete: all 14 General Hindi notes files have their chapter tests. Not covered by any chapter: tenses, sentence types and unseen passages.
+- Still open: `batch-uploader-chapter.html` has no `hindi` subject and no `upch.*` chapters (outside this folder, needs Ashish's yes).
+- Sources and the new index (`mocks.jsonl` 15,550 rows, 10.71 MB) are in the private store (`ch-hindi-boliyan-rajbhasha.json`, `mocks.jsonl`).
