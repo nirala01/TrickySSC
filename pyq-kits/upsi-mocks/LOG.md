@@ -22,8 +22,9 @@ Numbers only. Never write question text here: this repo is public.
 | 16 | T4 | 104/47/9 | 2026-12-24 | 0 repeats, 26 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 17 | T1 | 104/47/9 | 2026-12-24 | 0 repeats, 24 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 18 | T2 | 99/51/10 | 2026-12-24 | 0 repeats, 24 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 19 | T3 | 99/51/10 | 2026-12-24 | 0 repeats, 20 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 19** – template T3 (`../upsi/2026/s3`), level 99/51/10 (band 18-25 in BLUEPRINT.md and checks.py).
+**Next: Mock 20** – template T4 (`../upsi/2026/s4`), level 99/51/10 (band 18-25 in BLUEPRINT.md and checks.py).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -47,6 +48,18 @@ Numbers only. Never write question text here: this repo is public.
 | 16 | 16 / 66 / 116 / 166 | 104/47/9 | 2026-12-24 | 0 repeats, 14 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 17 (s17)** – ids 17 / 67 / 117 / 167, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+
+## 2026-12-24 – Mock 19
+- 160 questions, template T3 (158 of 160 on the same topic at the same place; one direction question became a classification question, as BLUEPRINT section 3 wants 2), 99/51/10; hard by section 2/5/1/2; answers 40 each. 27 question images on 11 questions, 28 solution figures, all looked at. `verify.py` solved 70 of the 80 maths and reasoning questions; the other 10 are figure questions, checked in `draw.py` and by eye. `checks: none failed`.
+- Dedup against 103,180 records: 0 repeats, 20 kept with a written reason. Ideas searched before writing; nearest matches of all 160 read by eye; about 40 written questions replaced or given new numbers after that.
+- Uploader test with a stub database: 160 EN + 160 HI, right ids, 55 images, 0 errors.
+- Sectional Set 16, Constable Mock 45, Set 42 and four chapter tests (1,060 rows) came in during the build, in three rounds; all 160 run against the new rows and the close rows read by eye. 6 questions changed because of them (2 Hindi, 1 land acquisition, 1 Panchayat Article, 1 Venn, 1 work). The UPP store changed twice in the last minutes, so the stores were looked at again until nothing was new.
+- The current affairs fact (August 2026), the income-tax rule of 2026, one BNSS Section, one road regulation and the prize question checked by web search.
+- Lesson: read the letters under the seven Venn diagrams of `venn7()` in the picture before you write the answer: (c) is three circles that all meet, (d) is two crossing circles inside a third, (g) is ring in ring.
+- Lesson: a body line of a step must not begin with the letters S, T or F plus a space either (codes and series: write "+4: S -> W"), and a step title needs both languages even when it is only signs.
+- Lesson: chapter tests on land acquisition / revenue (150), income tax (150), ras-chhand-alankar (150) and muhavare-lokoktiyan (150) are now in the UPP store. List their answers before writing those places.
+- Lesson: a remark such as "(A = 1, B = 2)" in a stem makes the dedup see false numbers. Leave it out.
+- Used now: right triangles 220-231-319 and 120-350-370; walk orders East-L-R-R-L-R, South-L-R-R-R-L and West-L-R-R-R-L; turns South-West +45 +270 -90; codes +4 +6 +8 +10 +12, +2 +4 +6 +6 +4 +2, +4 +4 +1 +1 -2 -2, place + 7 written together, place x position; letter pairs as 3 x place; number rules 13n+7 and 13 x sum of digits; series -83, x4 -1 -2 -3 ..., second difference 12 from 3, letters +6/+1 with numbers +21, letter gaps +3/+6, letter gaps 5 4 3 2 1 with 1 2 3 4 5; odd letters -2 +5.
 
 ## 2026-12-24 – Sectional Set 16
 - 4 x 40 questions; hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 24 solution figures, all looked at.
