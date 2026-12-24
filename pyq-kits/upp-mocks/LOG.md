@@ -252,6 +252,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 10 | Varnamala, Sangya to Avyay | upch.varnamala-sangya-avyay | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 25 | 0 repeats, 13 looked at and kept | passed | not yet |
 | 11 | BNSS: Procedure, Arrest and Bail (SI) | upch.si-bnss-procedure-arrest-bail | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 29 | 0 repeats, 3 looked at and kept | passed | not yet |
 | 12 | IPC to BNS, CrPC to BNSS, and the BSA (SI) | upch.si-ipc-crpc-conversion-bsa | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 21 | 0 repeats, 3 looked at and kept | passed | not yet |
+| 13 | Ling, Vachan, Karak, Vachya, Viram | upch.ling-vachan-karak | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/37/38 | 28 | 0 repeats, 13 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1072,3 +1073,14 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: turn a question round if the old section number itself was asked in 2021; ask the new number instead.
 - Lesson: an answer that is a sub-section needs three other sub-sections as options, or it stands out.
 - Sources and the new index (14,000 mock and chapter questions) are in the private store (`ch-si-ipc-crpc-conversion-bsa.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Chapter-wise tests: Ling, Vachan, Karak, Vachya, Viram (Lane A, third General Hindi chapter)
+- 150 questions in 6 tests: ling 42, vachan 30, karak 36, vachya 30, viram chinh 12 (7 / 5 / 6 / 5 / 2 in each test, mixed). Constable June 2026 pattern. Hindi only, the same on both papers. No figures.
+- The notes sheet also has a part on kaal (tenses). It is not in these tests, because the chapter title on the site and the prompt do not name it; no chapter test covers kaal yet.
+- Dedup: 4 drafted questions replaced before the first save because a mock already asks the same fact or the same three meanings of a word (2 on 'ne' and an idiom, 1 on an always-plural word, 1 on a word with several genders); about 8 more changed to stay inside the notes or away from a near pair. Last check 0 repeats against 91,750 records (bank, UPP mocks up to Mock 42 and Set 39, chapters 1-12, UP Police SI up to Mock 16 and Set 13, Group D with its `others.jsonl`, Station Master mocks and live list); `revcheck.py` 44 flags read, none the same fact.
+- Solved again in the same chat from question and options only: 150 of 150 match the key. The use of 'ne' and of 'ko' with the subject was also checked on the web.
+- Left out on purpose: the case of the subject with 'se' in karmavachya, the case of 'bukhar hai' type sentences, 'doodh se dahi' (books differ).
+- Lesson: `dedup.py` marked none of these 4. Two of them sit in `hindi.vakya-shuddhi` (correct the sentence) or in the SSC GD papers, so for ling, vachan and karak read that id too, and search the rule word (the verb, 'ne'), not only the noun in the sentence.
+- Lesson: feminine forms, plural forms and 'se' or 'ko' sentences have many free words left; viram chinh has few: ask where a mark is not used, or its use in a title, an address or a fraction.
+- Lesson: keep each long source file in its own file write; one shell command with several test files is too long to run.
+- Sources and the index (14,150 mock and chapter questions) are in the private store (`ch-ling-vachan-karak.json`, `mocks.jsonl`).
