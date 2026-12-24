@@ -1574,7 +1574,7 @@ onAuthStateChanged(_auth, async user => {
   // single plans that qualify for the add-on price say so and open it.
   /* TSSC-UPGRADEONLY-V1 (2026-11-17) — a pass holder is shown only the upgrade to the All
      Mocks Pass (Rs 49 for 1 series held, Rs 20 for 2); 3 or more held: no popup. */
-  var S5=['ssc-cgl-mocks','ssc-chsl-mocks','ssc-gd-mocks','ssc-mts-mocks','rrb-ntpc-mocks','rrb-ntpc-ug-mocks','rrb-sm-mocks','rrb-group-d-mocks'], held=0;   /* TSSC-SYNC-V2: NTPC UG counted */
+  var S5=['ssc-cgl-mocks','ssc-chsl-mocks','ssc-gd-mocks','ssc-mts-mocks','rrb-ntpc-mocks','rrb-ntpc-ug-mocks','rrb-sm-mocks','rrb-group-d-mocks','up-police-constable-mocks'], held=0;   /* TSSC-SYNC-V2: NTPC UG counted */
   for(var h5=0;h5<S5.length;h5++) if(owns(S5[h5])) held++;
   for(var u5=0;held && u5<S5.length;u5++) if(m[S5[u5]]===undefined) return;   /* saved before a newer course was added: not known yet, so no offer */
   if(owns('all-mocks') || held>=S5.length) return;   /* TSSC-SYNC-V2: 3+ held get the 2-series upgrade */

@@ -1631,7 +1631,7 @@ async function tsscReadEntitlement(){
     const snap=await getDoc(doc(db,'entitlements',u.uid));
     const d=snap.exists()?(snap.data()||{}):{};
     const mods=d.modules||{}, all=act(d.allAccess)||act(mods['all-mocks']);   /* TSSC-ALLPASS-V1 */
-    const m={}; ['ssc-cgl-mocks','ssc-chsl-mocks','ssc-gd-mocks','ssc-mts-mocks','rrb-ntpc-mocks','rrb-ntpc-ug-mocks','rrb-sm-mocks','rrb-group-d-mocks'].forEach(k=>{ m[k]=all||act(mods[k]); });   /* TSSC-SYNC-V1: every series (same map the mock pages cache) */
+    const m={}; ['ssc-cgl-mocks','ssc-chsl-mocks','ssc-gd-mocks','ssc-mts-mocks','rrb-ntpc-mocks','rrb-ntpc-ug-mocks','rrb-sm-mocks','rrb-group-d-mocks','up-police-constable-mocks'].forEach(k=>{ m[k]=all||act(mods[k]); });   /* TSSC-SYNC-V1: every series (same map the mock pages cache) */
     try{ sessionStorage.setItem('tssc_ent_v2_'+u.uid,JSON.stringify({ts:Date.now(),m})); }catch(_){}
     return {signedIn:true,m};
   }catch(e){
@@ -1757,7 +1757,7 @@ async function tgAllowed(uid){
   if(!tgNeedsCheck()) return true;
   if(await tgOwns(uid)) return true;
   if(tgReadFailed) tgCard('&#128260;','Could not verify your access','Your connection dropped while we were checking. If you have already unlocked the mocks, nothing is lost &mdash; just try again.','javascript:location.reload()','Try again');
-  else tgCard('&#128274;','Pass available soon<br><span lang="hi">पास जल्द उपलब्ध होगा</span>',UPP_SEC?('The pass for '+UPP_SEC.name+' Sectional Test '+UPP_MOCK_N+' will be available soon. Test 1 of every subject is free.<br><span lang="hi">'+UPP_SEC.hi+' सेक्शनल टेस्ट '+UPP_MOCK_N+' का पास जल्द उपलब्ध होगा। हर विषय का टेस्ट 1 फ्री है।</span>'):('The pass for Mock Test '+UPP_MOCK_N+' will be available soon. Mock 1 and 2 are free.<br><span lang="hi">मॉक टेस्ट '+UPP_MOCK_N+' का पास जल्द उपलब्ध होगा। मॉक 1 और 2 फ्री हैं।</span>'),TG_BUY_URL,'See the mocks / मॉक देखें');
+  else tgCard('&#128274;','This mock is locked<br><span lang="hi">यह मॉक लॉक है</span>',UPP_SEC?(''+UPP_SEC.name+' Sectional Test '+UPP_MOCK_N+' opens with the UP Police Constable pass. Test 1 of every subject is free.<br><span lang="hi">'+UPP_SEC.hi+' सेक्शनल टेस्ट '+UPP_MOCK_N+' यूपी पुलिस कांस्टेबल पास से खुलेगा। हर विषय का टेस्ट 1 फ्री है।</span>'):('Mock Test '+UPP_MOCK_N+' opens with the UP Police Constable pass. Mock 1 and 2 are free.<br><span lang="hi">मॉक टेस्ट '+UPP_MOCK_N+' यूपी पुलिस कांस्टेबल पास से खुलेगा। मॉक 1 और 2 फ्री हैं।</span>'),TG_BUY_URL+'?buy=1','See the pass / पास देखें');
   return false;
 }
 

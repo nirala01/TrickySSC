@@ -276,9 +276,10 @@ const KEYNAME = {
   'rrb-ntpc-mocks':    'RRB NTPC (Graduate) mock tests',
   'rrb-ntpc-ug-mocks': 'RRB NTPC UG mock tests',
   'rrb-sm-mocks':      'RRB Station Master mock tests',
-  'rrb-group-d-mocks': 'RRB Group D mock tests'
+  'rrb-group-d-mocks': 'RRB Group D mock tests',
+  'up-police-constable-mocks': 'UP Police Constable mock tests (full + sectional)'
 };
-const KEYORDER = ['all-mocks', 'ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks', 'rrb-group-d-mocks'];
+const KEYORDER = ['all-mocks', 'ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks', 'rrb-group-d-mocks', 'up-police-constable-mocks'];
 /* till when Full Access runs on this account (0 = no Full Access now) */
 function fullTill(ent) {
   const live = g => { if (!g || g.active !== true) return 0; const t = ts(g.expiresAt); return t ? (t > Date.now() ? t : 0) : 8640000000000000; };

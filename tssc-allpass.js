@@ -15,7 +15,7 @@
   'use strict';
   /* TSSC-SYNC-V1: the one list of tssc-pricing.js (every page loads it before this file) */
   var SERIES  = (window.TSSC_SERIES_ALL && window.TSSC_SERIES_ALL.length) ? window.TSSC_SERIES_ALL :
-                ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks', 'rrb-group-d-mocks'];
+                ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks', 'rrb-group-d-mocks', 'up-police-constable-mocks'];
   var DISMISS = 'tssc_allup_dismissed';
   var RUPEE   = '₹';
 
@@ -43,6 +43,7 @@
   }
   function mainPage() {
     var p = location.pathname;
+    if (/up-police-constable/.test(p)) return 'up-police-constable-mock-test.html';
     if (/rrb-group-d/.test(p)) return 'rrb-group-d-mock-test.html';
     if (/rrb-station-master/.test(p)) return 'rrb-station-master-mock-test.html';
     if (/rrb-ntpc-ug/.test(p)) return 'rrb-ntpc-ug-mock-test.html';   /* TSSC-NTPCUG-V1 */

@@ -24,11 +24,12 @@
   var SEEN = 'tssc_rp_seen';
   var H = 'https://trickyssc.com/';
   /* TSSC-SYNC-V2 (2026-12-06): every mock series (NTPC UG was missing, so a UG holder was treated as a free user) */
-  var S5 = (window.TSSC_SERIES_ALL && window.TSSC_SERIES_ALL.length) ? window.TSSC_SERIES_ALL.slice() : ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks', 'rrb-group-d-mocks'];
+  var S5 = (window.TSSC_SERIES_ALL && window.TSSC_SERIES_ALL.length) ? window.TSSC_SERIES_ALL.slice() : ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks', 'rrb-group-d-mocks', 'up-police-constable-mocks'];
   var R = '\u20B9';
 
   function seriesOf(exam) {
     var e = String(exam || '').toLowerCase();
+    if (/up-police-constable/.test(e)) return 'up-police-constable-mocks';
     if (/group-?d|rrbgd/.test(e)) return 'rrb-group-d-mocks';
     if (/rrb-sm|station/.test(e)) return 'rrb-sm-mocks';
     if (/ntpc-ug|ntpcug/.test(e)) return 'rrb-ntpc-ug-mocks';
@@ -110,6 +111,7 @@
     '#tsscRP .rp-sg.mts{background:#CCFBF1;color:#134E4A;} #tsscRP .rp-sg.mts b{color:#115E59;}' +
     '#tsscRP .rp-sg.ntpc{background:#DBEAFE;color:#1E3A8A;} #tsscRP .rp-sg.ntpc b{color:#1E40AF;}' +
     '#tsscRP .rp-sg.sm{background:#CFFAFE;color:#164E63;} #tsscRP .rp-sg.sm b{color:#0E7490;}' +
+    '#tsscRP .rp-sg.upc{grid-column:1/-1;background:#FEF3C7;color:#78350F;} #tsscRP .rp-sg.upc b{color:#92400E;}' +
     '#tsscRP .rp-rails{flex:none;}' +
     '#tsscRP .rp-band{margin:0;text-align:center;font-size:14px;font-weight:600;color:#166534;}' +
     '#tsscRP .rp-foot{flex:none;padding:10px 16px 14px;background:#fff;border-top:1px solid #E2E8F0;}' +
