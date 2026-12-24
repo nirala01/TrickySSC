@@ -710,7 +710,7 @@ function typingAttempts(u){
   return Object.entries(m).filter(([ms,t]) => +ms && t && t.p).map(([ms,t]) => {
     const at = new Date(+ms), set = String(t.p).split('-')[0], no = parseInt(String(t.p).split('-')[1],10) || '';
     return { id:'typing_'+(u.uid||u.id)+'_'+ms, uid:u.uid||u.id, type:'typing', via:'web', mockId:'typing_'+t.p, typing:t,
-      mockName:'Typing Test · '+(TYPING_SET[set]||set)+' · Test '+no, timestamp:{ toDate:() => at } };
+      mockName:'Typing Test · '+(TYPING_SET[set]||set)+(/-own$/.test(t.p) ? ' · Own passage' : ' · Test '+no), timestamp:{ toDate:() => at } };
   });
 }
 const COURSE_BY_KEY = Object.fromEntries(MOCK_COURSES.map(c => [c.key, c]));
