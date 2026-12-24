@@ -108,8 +108,9 @@
 | 47 | GK 47, Hindi 97, Numerical 147, Reasoning 197 | 70/64/16 | 2026-12-24 | 0 repeats, 2 looked at and kept, added to the index | passed | not yet |
 | 48 | GK 48, Hindi 98, Numerical 148, Reasoning 198 | 70/64/16 | 2026-12-24 | 0 repeats, 1 looked at and kept, added to the index | passed | not yet |
 | 49 | GK 49, Hindi 99, Numerical 149, Reasoning 199 | 70/64/16 | 2026-12-24 | 0 repeats, 2 looked at and kept, added to the index | passed | not yet |
+| 50 | GK 50, Hindi 100, Numerical 150, Reasoning 200 | 70/64/16 | 2026-12-24 | 0 repeats, 1 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 50** (`s50`, ids 50 / 100 / 150 / 200), level 70/64/16 (fifteenth and last set of band C).
+**All 50 sectional sets of the plan are built (200 sectional tests).** Still open for them: the upload (batch-uploader-upp-mock.html). There is no next set.
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -1972,3 +1973,22 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - The list script and `chapterwise-test.html` looked only for tests of exam `ssc-cgl`; now the UP pages also take `up-police`. The app got the same change; older app builds go on showing SOON for these chapters (`upIds` in `chapter-tests/up-*.json`).
 - Tested in a browser with the CSVs as a stand-in database: every linked chapter, first test EN and last test HI, 25 + 25 questions; an SSC chapter test as control.
 - Still "Tests soon": 11 Constitution chapters, 7 GK chapters, current affairs, Constitution one-liners.
+
+## 2026-12-24 – Sectional Set 50 (fifteenth and last set of band C, LAST set of the series)
+- GK 38, Hindi 37, maths 34, reasoning 41 (70/64/16); 21 question figure images (6 questions), 13 solution figures; answers A40 B38 C36 D36. UP GK 1, cyber and GST 1, science news 1, defence news 0.
+- Last kit check 0 repeats against 99,780 records (bank, all UPP mocks up to Mock 50 and Set 49 with `upp-old.jsonl`, all 50 new chapters, UP Police SI up to Mock 26 / Set 23, Group D up to Mock 50 / Set 25, Station Master, Group D PYQs 2022, 2024, 2025); 1 looked at and kept. `revcheck.py`: about 400 flags, nearly all from one number word; the GK and Hindi flags were read by eye, none the same fact.
+- SI Set 23 came in during the work and was read by eye: one syllogism here had the same pattern and was replaced. It has another question of the kind "turn into the impersonal voice" (like Q59 here, other sentence, kept).
+- The nearest list on the finished drafts found about 40 clashes (12 GK, 6 Hindi, 6 maths, 15 reasoning, 1 calendar start date) that the idea or number search had called free; the kit found 1 more (an HCF-LCM pair with the same HCF and given number). All were replaced or given new numbers or a new scene.
+- 71 maths and reasoning answers re-solved by code (the statement and the blood relation were reasoned by hand), the 4 option-figure questions by looking at the figures, none wrong; checks.py: none failed. The right option alone is the longest in 2 of 38 GK (English) and 9 of 37 Hindi questions.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 34 images, 0 errors.
+- Checked on the web: the 7 current affairs questions (search extracts, not all full pages) and the GST limit of Q14. NOT checked on the web, general knowledge only: the other 30 GK questions and the Hindi literature questions (Q43, 51, 54, 56, 62, 69, 72; one search each for Q51 and Q54 gave no confirmation).
+- Turned/mirrored objects used now: thermos flask with a cup (90° clockwise), toy ostrich (mirror on the right). Matrix: suitcases (colour, sticker, straps). Turn question: North-West, 180° and 45° clockwise, 90° anticlockwise, end East. Walks: S N S on a line; N L R; S L R; three places; two persons E L and S L. Longest sides 421, 626, 797, 821. Clock 2:46. Calendar 27 February → 13 July 2027 (Saturday → Tuesday).
+- Codes and rules used now: twice the last letter − first letter; +9 and −4 in turn; order of letters 3-6-1-5-2-4; sign a² + 5b. Series: +46/−29; four times − 9; letter +13, +9, +5, +1; triples +8/−5/+3; letter −5 with steps 32, 16, 8, 4, 2. Blanks f h h n f r. Seating: half circle. Blood relation: sister's husband. Syllogism all, no, all with only II right. Venn: one inside and one apart; only one of three from the figure; only one from two totals. Dictionary groups DRA- and WOO-. Source words: MUZZLE, MELODY, THRONG, SQUINT, NUGGET, TYRANT, USHER, CORNFIELD, GRAPEVINE, BOULEVARD, BUTLER, WHIRLWIND.
+- Maths pairs used now: LCM of 22, 33, 77; HCF 16 with LCM 3,120 (13 : 15); 201, 349, 534 with an equal remainder; compound interest 33% for two years; simple interest 8.6% for 5 years; discount 46%; one 9 times as fast, 18 hours together; 39 workers, 20 days, 6 join after 5; partnership 8 : 15 (joining after 5 months); 38 years older, after 4 years 3 times; ratios 7 : 10 → 5 : 8 and 3 : 8 : 13; price up 56%, bill up 17%; 5/16 and 2/11 of the rest; CP of 62 = SP of 50; gain 23% / 20% cheaper / 45%; triangle 35, 53, 66; box 75, 48, 37; 15 and 22 km/h; votes 24% / 5% / 55%; 21 numbers with gaps +4 and −3; divisor 203 → 29; to add for 71.
+- Index: `mocks.jsonl` 13,250 rows (10.00 MB), `upp-old.jsonl` 9,450 rows (5.99 MB, unchanged). No split needed. Take BOTH files.
+- Sources and the new index are in the private store (`s50.json`, `mocks.jsonl`).
+
+## Open for the whole series (2026-12-24)
+- Upload: 0 of 50 full mocks and 0 of 50 sectional sets are marked as uploaded in the tables above.
+- Files of Mocks 1 to 3 and Sectional Set 1 made before 21 December must not be uploaded (questions were replaced then).
+- Look once before upload, not checked on the web: the lists in the entries of Mocks 47 to 50 and Sets 45 to 50. Earlier entries name only the current affairs facts as checked.
