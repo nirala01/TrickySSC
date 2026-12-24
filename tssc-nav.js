@@ -27,7 +27,7 @@
     top: S + 'top-questions.html', typ: S + 'typing-test.html', plans: S + 'plans-and-passes.html'
   };
   var cur = /mock-test|sectional|live-mock|mock-list/.test(file) ? 'mock' : /chapter-wise-pyq|pyq-chapterwise/.test(file) ? 'pch' : /chapterwise|chapter-wise/.test(file) ? 'ch' : /pyq|previous-year/.test(file) ? 'pyq' :
-    /notes/.test(file) ? 'notes' : /current-affairs|^\d\d-\d\d-\d{4}/.test(file) ? 'ca' : /top-questions/.test(file) ? 'top' : /^typing-test/.test(file) ? 'typ' : /plans/.test(file) ? 'plans' : /challenge/.test(file) ? 'aic' : /^trickyssc-app/.test(file) ? 'app' : '';
+    /notes/.test(file) ? 'notes' : /current-affairs|^\d\d-\d\d-\d{4}/.test(file) ? 'ca' : /top-questions/.test(file) ? 'top' : /typing-test/.test(file) ? 'typ' : /plans/.test(file) ? 'plans' : /challenge/.test(file) ? 'aic' : /^trickyssc-app/.test(file) ? 'app' : '';
 
   var COURSES = [['SSC exams', [['ssc-cgl', 'SSC CGL', '#C2410C'], ['ssc-chsl', 'SSC CHSL', '#4338CA'], ['ssc-mts', 'SSC MTS', '#0F766E'], ['ssc-gd', 'SSC GD Constable', '#15803D']]],
     ['Railway exams', [['rrb-ntpc', 'RRB NTPC (Graduate)', '#1D4ED8'], ['rrb-ntpc-ug', 'RRB NTPC UG (12th Level)', '#4338CA', 1], ['rrb-station-master', 'RRB Station Master', '#0E7490', 1], ['rrb-group-d', 'RRB Group D', '#1D4ED8', 1]]],
