@@ -278,6 +278,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 31 | World Geography | upch.world-geography | 10 × 25 | T1-6 18/6/1, T7-8 15/8/2, T9-10 14/9/2 | 63/62/62/63 | 22 | 0 repeats, 8 looked at and kept | passed | not yet |
 | 32 | Economy, Banking and GST | upch.economy-banking-gst | 10 × 25 | T1-6 18/6/1, T7-8 15/8/2, T9-10 14/9/2 | 61/60/65/64 | 34 | 0 repeats, 13 looked at and kept | passed | not yet |
 | 33 | Art, Culture, Dance, Festivals | upch.art-culture | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 36/38/38/38 | 19 | 0 repeats, 6 looked at and kept | passed | not yet |
+| 34 | UP History and 1857 | upch.up-gk-history-1857 | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 17 | 0 repeats, 4 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1519,3 +1520,14 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: many first breaches are now a warning or a civil penalty, so an old answer from before 15 August 2026 can be wrong. The old amount or period makes a good wrong option.
 - Lesson: "30 days", "three months" and "five years" are the answer many times in this Act. Let code assign the questions to the tests, so that one test does not hold the same answer too often or give one away.
 - Sources and the new index (`mocks.jsonl` 13,000 rows, 9.18 MB; `upp-old.jsonl` 5,050 rows) are in the private store (`ch-si-motor-vehicles-act.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Chapter-wise tests: UP History and 1857 (Lane C, second UP GK chapter, chapter 34)
+- 150 questions, 6 tests of 25, EN+HI; levels T1-4 18/6/1, T5 15/8/2, T6 14/9/2; answers A38 B37 C38 D37; 17 outside the notes sheet (T1 0, T2 2, T3 2, T4 3, T5 5, T6 5). No figures. Parts: ancient, medieval, 1857, freedom movement in UP.
+- Dedup: 0 repeats, 4 looked at and kept, against 97,730 records (bank, UPP up to Mock 47 and Set 43, all chapters up to 33, UP Police SI up to Mock 20 / Set 17, Group D, Station Master); nearest list of all 150 read by eye; `revcheck.py` 0 flags in the last run. 3 finished questions replaced and 1 reworded: 2 were in old mocks, 2 in the Art and Culture and Economy chapters that came in during the work.
+- Solved a second time in the same chat from question and options only: no difference with the key. This is not an independent solve. One question written and one reworded after that were checked by themselves. The CSVs were compared with the sources: 300 rows, no difference.
+- Sources: 75 answers were seen on a web page or in a search extract (government pages, but also Wikipedia, GKToday, Byju's, newspapers); 75 rest on the notes sheet only and were not checked on the web: T1 Q1, 3, 6, 8, 12, 14, 15, 17, 19, 20, 21, 22; T2 Q2, 6, 8, 9, 11, 14, 16, 17, 18, 20, 22, 23, 24, 25; T3 Q1, 4, 7, 9, 11, 12, 13, 14, 16, 17, 18, 21, 24; T4 Q3, 6, 9, 11, 12, 13, 14, 16, 18, 19, 22, 23; T5 Q2, 3, 5, 6, 9, 11, 12, 21, 22, 23, 24, 25; T6 Q1, 3, 5, 6, 7, 8, 9, 14, 16, 17, 20, 21.
+- Not in the dedup index: the live SSC history chapter tests (Ancient, Medieval, Modern). If those are linked to this course, compare them with this chapter first.
+- Lesson: the kit check did not mark 3 of the 4 cases (the same fact asked the other way round, or in new words). Read the nearest list of every question and all rows that came in during the work.
+- Lesson: do not cut the output of a word search; two repeats were missed the first time because the list was cut.
+- Still open: `batch-uploader-chapter.html` has no `upch.*` chapters (outside this folder, needs Ashish's yes).
+- Sources and the new index (`mocks.jsonl` 14,350 rows, 9.94 MB; `upp-old.jsonl` 4,500 rows) are in the private store (`ch-up-gk-history-1857.json`, `mocks.jsonl`).
