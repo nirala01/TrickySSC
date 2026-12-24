@@ -264,6 +264,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 19 | Ek Shabd, Tatsam, Tadbhav | upch.ek-shabd-tatsam-tadbhav | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 16 | 0 repeats, 8 looked at and kept | passed | not yet |
 | 20 | Income Tax Law (SI) | upch.si-income-tax | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 20 | 0 repeats, 6 looked at and kept | passed | not yet |
 | 21 | Muhavare and Lokoktiyan | upch.muhavare-lokoktiyan | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 22 | 0 repeats, 1 looked at and kept | passed | not yet |
+| 22 | Land Acquisition and UP Land Revenue (SI) | upch.si-land-acquisition-revenue | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 30 | 0 repeats, 6 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1288,3 +1289,19 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Seating: six in a ring facing outside. Puzzle: four owners, cows and litres of milk. Clock 7:22; a clock that loses 8 minutes in 5 hours; calendar 18 February → 26 October 2027. Blood relation: daughter's daughter's husband. Syllogism: all, no, some → both. Passage: a dispenser who draws pictures on medicine packets.
 - Still free when tested (test again before use): sign rules a² + 3b, ab − 2b, a² − 4b, 2a² − b; number codes length² − last letter, first letter × length + last; blanks a b a c b c.
 - Sources and the new index (16,250 mock and chapter questions) are in the private store (`m45.json`, `mocks.jsonl`).
+
+### 2026-12-24 – chapter 22 (lane B: law), Land Acquisition and UP Land Revenue
+- 150 written: land acquisition Act of 2013 with its Schedules 58, UP Revenue Code, 2006 and Rules of 2016 63, consolidation and ceiling Acts 13, Abadi Records Act 2, zamindari abolition, land revenue history and Bhoodan 6, Constitution and Supreme Court cases 6, registration and stamp duty 2. Each test mixes them.
+- No question replaced as a repeat. After the first draft one stem that hinted at its own answer, one unclear stem and four solution lines were corrected.
+- Law position on 23 December 2026: Revenue Code read on India Code (copy amended up to UP Act 10 of 2026). That copy does not yet show the two changes of April 2026 in sections 80 and 76: read in Bill 54 of 2026 and Ordinance 13 of 2026 on prsindia.org; the Acts of August 2026 were seen only in summary. No later amendment was found.
+- 2013 Act: read in the High Court copy of the official text (thc.nic.in); amendments made by other States left out. It is not in the Schedule of the Jan Vishwas Act 2026 (Gazette). Ceiling Act: India Code. Consolidation Act: LBSNAA copy. Rules of 2016: legitquest.com copy, not official: compare the house-site and mutation limits (T5 Q11, T5 Q13) once with the Gazette.
+- To correct in the notes sheet (`land_acquisition_revenue.py`): classes of tenure holders are in Section 74 of the Revenue Code, not Section 129.
+- Second solve (same chat, from question and options only): 150/150 matched the key. In-test check by code and by reading: no answer given away in the same test.
+- Dedup: 0 repeats against 94,650 records (bank, UPP mocks up to Mock 45 and Set 41, chapters 1-21, UP Police SI up to Mock 18 / Set 16, Group D, Station Master); nearest list of all 150 and the `revcheck.py` flags read by eye. SI Set 16, chapter 21 and Mock 45 came in during the work and changed nothing.
+- Notes gap here = the whole topic is not in the notes sheet (wills and heirs, private lease, abandonment, allotment order, recovery, arrest and auction, appeal and revision, three Supreme Court cases). Counted by topic, not by section.
+- Left out on purpose: the new penalty of section 229 of the Revenue Code (UP Act 10 of 2026 starts on a notified date; none was found), the UP rules under the 2013 Act and the State's rural factor (no clear official text opened), section 61 on tanks (the India Code text looks faulty).
+- Re-check before upload: sections 108 and 110 of the Revenue Code (a proposal of September 2025 would give married daughters an equal right; T1 Q13, T4 Q14), the women's stamp duty limit (T4 Q6).
+- Lesson: the Revenue Code still has room (time limits, officers, appeals, recovery). In the 2013 Act the Second Schedule and sections 33 to 108 are now largely used.
+- Lesson: India Code can be behind; look for this year's State Acts on prsindia.org too.
+- Lesson: old Rules can lag behind the Code (Rule 96 has a 3-year lease, section 94 has 15 years). Follow the Code.
+- Sources and the new index (16,250 mock and chapter questions) are in the private store (`ch-si-land-acquisition-revenue.json`, `mocks.jsonl`).
