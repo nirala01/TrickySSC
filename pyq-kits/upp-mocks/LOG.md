@@ -274,6 +274,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 27 | Laws for Children, SC, ST and Backward Classes (SI) | upch.si-laws-for-children-sc-st | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/37/38/38 | 24 | 0 repeats, 10 looked at and kept | passed | not yet |
 | 28 | Laws for Women (SI) | upch.si-laws-for-women | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 24 | 0 repeats, 7 looked at and kept | passed | not yet |
 | 29 | Sahitya 2: Modern Poetry | upch.hindi-sahitya-adhunik-kavya | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 24 | 0 repeats, 5 looked at and kept | passed | not yet |
+| 30 | Motor Vehicles Act and Traffic Rules (SI) | upch.si-motor-vehicles-act | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 19 | 0 repeats, 2 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1488,3 +1489,18 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - The index is in two files now: `mocks.jsonl` 9.04 MB (12,850 rows) and `upp-old.jsonl` (5,050 rows). Fetch both.
 - Still open: `batch-uploader-chapter.html` has no `hindi` subject and no `upch.*` chapters (outside this folder, needs Ashish's yes).
 - Sources and the index are in the private store (`ch-hindi-sahitya-adhunik-kavya.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Chapter-wise tests: Motor Vehicles Act and Traffic Rules (Lane B, chapter 30)
+- 150 questions, 6 tests of 25, EN+HI; levels T1-4 18/6/1, T5 15/8/2, T6 14/9/2; answers A38 B38 C37 D37; 19 outside the notes sheet. No figures.
+- Law position on 23 December 2026: the Jan Vishwas Act, 2026 (Act 8 of 2026) changes the Motor Vehicles Act from 15 August 2026 by S.O. 4100(E) of 24 July 2026; the Gazette notification was seen only as a search extract. All questions follow the changed text.
+- Texts, read as extracts by the reading tool, not word by word: Motor Vehicles Act as on 15 August 2026 (India Code text, but a copy on legalyouth.in, because the India Code address did not open), Jan Vishwas Act (ecourtsindia copy, PRS), Driving Regulations 2017 (Gazette copy, keralapolice.gov.in), Central Rules 1989 (older copy, cgtransport.gov.in), speed notification S.O. 1522(E) of 6 April 2018 (Gazette copy, acma.in).
+- Not official: UP Motor Vehicles Rules 1998 and the hit and run scheme 2022 (legitquest), Rule 21 change of January 2026 (teamleaseregtech), accident report rules (taxguru), UP compounding fee for a phone (policybazaar, trafficchallan), validity of the International Driving Permit (notes only).
+- Re-check before upload: the UP compounding fee question (Test 4 Q11; the April 2025 notification was not opened, and the list in section 200 changed on 15 August 2026, so UP may issue a new one); the October 2025 change of the hit and run scheme (Test 5 Q25); the April 2018 speed limits (Test 4 Q16, Test 5 Q19, Test 6 Q21; a Madras High Court ruling of 2021 on later limits was not checked).
+- Left out on purpose: validity of the pollution certificate, periods of the fitness certificate, the new challan procedure of Rule 167, other UP fees, 2026 orders on Tribunal area and an interim order on insurance. The sources were not clear enough or not final.
+- All 150 were solved a second time in the same chat from question and options only: no difference with the key. This is not an independent solve.
+- Dedup: 0 repeats against 96,930 records (bank, UPP up to Mock 47 and Set 43, chapters 1-29, UP Police SI up to Mock 20 / Set 17, Group D, Station Master); nearest list of all 150 and `revcheck.py` flags read. 3 questions replaced after the first draft (two on road signs and markings, one on the audit of the accident fund).
+- Notes sheet: `mv_cov1.py` should say that a red number plate is a dealer's trade certificate (temporary registration is red letters on yellow) and that section 198A is now up to 50 lakh. To add: permits, UP school vehicle rules, accident reports (FAR, DAR), compensation judgments, details of the Driving Regulations.
+- Lesson: two repeats on road signs were missed by the first word search. Add board, signal, crossing, lane, road and the Hindi words to the list, not only vehicle and driver.
+- Lesson: many first breaches are now a warning or a civil penalty, so an old answer from before 15 August 2026 can be wrong. The old amount or period makes a good wrong option.
+- Lesson: "30 days", "three months" and "five years" are the answer many times in this Act. Let code assign the questions to the tests, so that one test does not hold the same answer too often or give one away.
+- Sources and the new index (`mocks.jsonl` 13,000 rows, 9.18 MB; `upp-old.jsonl` 5,050 rows) are in the private store (`ch-si-motor-vehicles-act.json`, `mocks.jsonl`).
