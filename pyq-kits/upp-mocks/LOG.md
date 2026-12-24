@@ -284,6 +284,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 32 | Economy, Banking and GST | upch.economy-banking-gst | 10 × 25 | T1-6 18/6/1, T7-8 15/8/2, T9-10 14/9/2 | 61/60/65/64 | 34 | 0 repeats, 13 looked at and kept | passed | not yet |
 | 33 | Art, Culture, Dance, Festivals | upch.art-culture | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 36/38/38/38 | 19 | 0 repeats, 6 looked at and kept | passed | not yet |
 | 34 | UP History and 1857 | upch.up-gk-history-1857 | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 17 | 0 repeats, 4 looked at and kept | passed | not yet |
+| 35 | Sahitya 3: Prose | upch.hindi-sahitya-gadya | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 30 | 0 repeats, 4 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1551,3 +1552,22 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Maths pairs used now: tiles 17 : 12; same remainder 37; ratio 7 : 18; 13 : 21 → 5 : 9; price +65% / −28%; 44% and 25% of the rest; discounts 35% + 24%; compound interest 26% for two years; partnership 27 : 28 (joining after 4 months); workers 57 → 38, 26 → 39; halts 65 and 52; tank 3/7 → 5/8; cone 21, 72, 75; rhombus 52 and 35.
 - Still free when tested (test again before use): longest sides 362, 452, 507, 514, 519, 530, 538, 543, 545, 577, 586, 595, 606, 610, 613, 615, 617, 623, 629, 637; step pairs +16/−9, +18/−7, +19/−6, +21/−8, +25/−12; gaps 2n² − 1, 3n² − 1, 2n² + n; signs a² − 4b, ab − a + 2b, 3ab − a; codes sum − last letter, first × last − length, half of the sum; order 4-5-1-2-3-6 and 1-3-2-5-4-6; blanks a a b b c c; relation brother's daughter's son was used by UP Police SI Set 18.
 - Sources and the new index (19,000 mock and chapter questions in both files) are in the private store (`s44.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Chapter-wise tests: Sahitya 3, Prose (Lane A, chapter 35, twelfth General Hindi chapter)
+- 150 questions in 6 tests; each test has 8 novels, 4 stories, 5 plays and ekanki, 4 essays, criticism and satire, 3 life-writing, travel and reportage, 1 genre or movement (48 / 24 / 30 / 24 / 18 / 6). Hindi only, the same on both papers. No figures.
+- Kinds: work to author (more than half), character, place or theme of a famous work, Urdu title, pen name, definition of a prose genre, first of its kind with the critic named.
+- Prizes are left for Sahitya 4, magazines, dialects and Rajbhasha for Sahitya 5.
+- Dedup: before writing, about 930 prose rows of the stores and the bank were listed and read, and about 900 titles, characters and authors were searched. Last check 0 repeats against 98,900 records (bank, UPP mocks up to Mock 47 and Set 44, chapters 1-34, UP Police SI up to Mock 21 and Set 18, Group D with `others.jsonl`, Station Master mocks and live list).
+- Set 44 came in during the work and had 4 of the drafted titles; a 2021 SI paper had one more fact the other way round. All 5 were replaced. `dedup.py` showed only 2 of the 5 as "close" and called none a repeat; one more was a `revcheck.py` flag; the other two were found only by searching every quoted title of the chapter in the new rows. Do this title search after every refresh of the stores.
+- Solved again from question and options with the key hidden, in the same chat: 144 of 145 the same; the one difference (T2 Q24) was a slip of the solver, the key stands on the lists of the author's books. The 5 replaced questions were written after that and not solved blind.
+- The right answer alone is the longest option in 33 of 150 and alone the shortest in 20, so nothing was reworded for length.
+- The CSVs were compared with the sources by code (text, options, key, level, notes, rule, trick): 300 rows, no difference.
+- Checked on the web: work-to-author facts on INFLIBNET lessons, hindisarang.com lists, hindwi.org, hindisamay.com, Wikipedia and publishers' pages. These 10 plot or character facts had no page seen that settles them and stand on textbook knowledge: T1 Q2; T2 Q15; T3 Q2; T4 Q1, Q17, Q18, Q23; T5 Q11; T6 Q7, Q20. Look at these 10 first before upload. Some one-line descriptions of less known books in the stems also stand on general knowledge.
+- Left out on purpose: years on which sources differ, "first story" and "first novel" claims without the critic's name, quotations from prose under copyright.
+- One web list gives a play of Lakshminarayan Mishra to Lakshminarayan Lal; the two names are not used as options against each other there.
+- Notes gap here = the author or term is not on the notes sheet; exactly 5 in every test.
+- Lesson: "whose work" on the famous novels and stories is used up, but their characters, villages, Urdu titles and the second-line books of the same authors were almost all free.
+- Lesson: the mocks are now taking the second-line novels too (Set 44 used five), so test each title again just before saving.
+- The index: `mocks.jsonl` 10.13 MB (14,650 rows) and `upp-old.jsonl` (5,050 rows). Room for only about 1.4 MB more: the next split (step 8 of `kit/README.md`) is near.
+- Still open: `batch-uploader-chapter.html` has no `hindi` subject and no `upch.*` chapters (outside this folder, needs Ashish's yes).
+- Sources and the index are in the private store (`ch-hindi-sahitya-gadya.json`, `mocks.jsonl`).
