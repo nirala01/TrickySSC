@@ -394,8 +394,30 @@ CWX={'number-letter-series':[('reason.series','')],
  'square-cube-root':[('quant.square-cube-root','Square and cube root'),('quant.simplification','Simplification')]}
 for _s in 'coding-decoding word-formation blood-relation direction-distance calendar-clock venn-diagram syllogism statement-conclusion'.split(): CWX[_s]=[('reason.'+_s,'')]
 for _s in 'number-system lcm-hcf decimal-fraction percentage ratio-proportion average ages profit-loss discount simple-interest compound-interest partnership mixture-alligation time-work pipe-cistern time-speed-distance boat-stream mensuration data-interpretation series-ap-gp probability statistics'.split(): CWX[_s]=[('quant.'+_s,'')]
-def cw_of(f):
-    m=re.match(r'up-police-(.+)-notes$',f or ''); return CWX.get(m[1]) if m else None
+# TSSC-UPCW-V2 (24 Dec 2026): the UP Police chapter tests (questions: exam up-police), uploaded on 24 Dec 2026.
+# notes slug = chapter id after "upch."; the Constable copies of a notes page ("constable-...") use the same tests
+UPH='varnamala-sangya-avyay sandhi-samas-upsarg-pratyay ling-vachan-karak vilom-shabd paryayvachi-anekarthi ek-shabd-tatsam-tadbhav muhavare-lokoktiyan ras-chhand-alankar vartani-vakya-shuddhi hindi-sahitya-adikal-ritikal hindi-sahitya-adhunik-kavya hindi-sahitya-gadya hindi-sahitya-puraskar hindi-boliyan-rajbhasha'.split()
+UPG=('awards-honours important-days books-authors organisations-headquarters geography-of-india world-geography economy-banking-gst art-culture '
+ 'up-gk-introduction-administration up-gk-history-1857 up-gk-geography up-gk-culture-places-education up-gk-economy-transport '
+ 'si-bns-offences-punishments si-bnss-procedure-arrest-bail si-ipc-crpc-conversion-bsa si-constitution-amendments si-it-act-cyber-crime si-environment-wildlife-acts '
+ 'si-income-tax si-land-acquisition-revenue si-motor-vehicles-act si-national-security-act si-rti-corruption-lokpal si-laws-for-women si-laws-for-children-sc-st si-other-acts '
+ 'human-rights-nhrc police-acts-system-pil mental-aptitude-law-order-rule-of-law mental-aptitude-communal-harmony-gender mental-aptitude-police-profession-conduct').split()
+for _s in UPH+UPG: assert _s not in CWX,_s; CWX[_s]=[('upch.'+_s,'')]
+CWX['constitution-amendments']=CWX['si-constitution-amendments']; CWX['counting-figures']=[('reason.counting-figures','')]
+# reasoning chapters that have tests but no notes page yet: shown on the test pages only, after Statement and Conclusion
+XROW=[('Statement and Argument','कथन और तर्क','reason.statement-argument'),('Statement and Assumption','कथन और पूर्वधारणा','reason.statement-assumption'),('Common Sense and Decision Making','सामान्य समझ और निर्णय क्षमता','reason.decision-making')]
+XID={en:[(i,'')] for en,hi,i in XROW}
+UPB={i[0] for s in UPH+UPG for i in CWX[s]}|{'reason.counting-figures'}|{r[2] for r in XROW}     # stored with exam up-police
+def with_x(cs):
+    o=[]
+    for c in cs:
+        o.append(c)
+        if c[2]=='up-police-statement-conclusion-notes': o+=[(en,hi,'','') for en,hi,i in XROW]
+    return o
+def cw_of(c):
+    if not c[2]: return XID.get(c[0])
+    m=re.match(r'up-police-(?:constable-)?(.+)-notes$',c[2]); return CWX.get(m[1]) if m else None
+def sub_of(i): return 'quant' if i.startswith('quant') else ('hindi' if i[5:] in UPH else ('gk' if i.startswith('upch.') else 'reasoning'))
 def tests_block(p):
     o=f'<!-- TSSC-UPCH-SECTIONS -->\n  <h2 style="{H2S}">Chapters, section by section <span lang="hi" style="font:500 0.95rem Hind,sans-serif;color:#64748B;">खंड-वार अध्याय</span></h2>\n'
     o+='  <p style="font-size:0.92rem;color:#4A5568;line-height:1.6;margin:0 0 0.8rem;">The tests follow the four sections of the written exam. Open a section to see its chapters; each chapter has its notes and its tests. <span lang="hi">टेस्ट लिखित परीक्षा के चारों खंडों के क्रम में हैं। हर अध्याय के सामने उसके नोट्स और टेस्ट हैं।</span></p>\n'
@@ -403,12 +425,12 @@ def tests_block(p):
         o+=f'  <div id="s{n}" style="display:flex;gap:0.7rem;align-items:center;background:#FFF1E6;border-left:6px solid #FF6B00;border-radius:10px;padding:0.7rem 0.9rem;margin:1.2rem 0 0.5rem;scroll-margin-top:76px;"><span style="font:800 0.8rem Rajdhani,sans-serif;letter-spacing:0.04em;color:#fff;background:#1F2A44;border-radius:8px;padding:0.3rem 0.55rem;white-space:nowrap;">SECTION {n}</span><div><div style="font:800 1.15rem/1.25 Rajdhani,Hind,sans-serif;color:#1A202C;">{en}</div><div lang="hi" style="font-size:0.9rem;color:#475569;">खंड {n}: {hi}</div></div></div>\n'
         for k,gen,ghi,cs in gs:
             if len(gs)==1: gen,ghi='All chapters','सभी अध्याय'
-            rows=''
+            rows=''; cs=with_x(cs)
             for i,c in enumerate(cs,1):
                 two=c[2] and (c[2] in TRK or len(COUNT.get(c[2],(0,[0]))[1])>1)
                 nt=f'<a href="{S}{c[2]}{"-hi" if two else ""}.html" style="font-size:0.82rem;font-weight:700;color:#C2500F;text-decoration:none;border:1.5px solid #FFD0AE;border-radius:999px;padding:0.2rem 0.7rem;white-space:nowrap;">Notes</a>' if c[2] else ''
-                cw=cw_of(c[2])
-                dc=f'data-sub="{"quant" if cw[0][0].startswith("quant") else "reasoning"}" data-cw="{",".join(a+"|"+b for a,b in cw)}"' if cw else ''
+                cw=cw_of(c)
+                dc=f'data-sub="{sub_of(cw[0][0])}" data-cw="{",".join(a+"|"+b for a,b in cw)}"' if cw else ''
                 tb='<button type="button" class="upch-b" disabled>Tests…</button><div class="upch-p" hidden></div>' if cw else '<span class="upch-t" style="font-size:0.8rem;font-weight:600;color:#64748B;white-space:nowrap;">Tests soon</span>'
                 rows+=f'<li id="ch-{c[2] or re.sub(r"[^a-z0-9]+","-",c[0].lower())}" {dc} style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;padding:0.6rem 0.9rem;border-top:1px solid #E6EBF2;"><span style="font-weight:700;color:#C2500F;min-width:1.5rem;">{i}</span><span style="flex:1;min-width:0;"><b style="display:block;font-size:0.98rem;color:#1A202C;">{c[0]}</b><span lang="hi" style="font-size:0.88rem;color:#475569;">{c[1]}</span></span>{nt}{tb}</li>'
             o+=f'  <details id="{k}" style="background:#fff;border:1px solid #DDE4EE;border-radius:12px;margin:0.5rem 0;overflow:hidden;"><summary style="cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:0.8rem 1rem;background:#1F2A44;color:#fff;"><span><b style="display:block;font:800 1.08rem/1.25 Rajdhani,Hind,sans-serif;">{gen}</b><span lang="hi" style="font-size:0.88rem;color:#CBD5E1;">{ghi}</span></span><span style="font-size:0.84rem;color:#FFD9BF;white-space:nowrap;">{len(cs)} chapters</span></summary><ol style="list-style:none;margin:0;padding:0;">{rows}</ol></details>\n'
@@ -428,9 +450,9 @@ for p,d in (('con','up-constable'),('si','up-si')):
     for n,en,hi,meta,gs,note in SECS[p]:
         chs=[]
         for k,gen,ghi,cs in gs:
-            for c in cs:
-                cw=cw_of(c[2]) or []
-                chs.append({'g':gen if len(gs)>1 else '','en':c[0],'hi':c[1],'sub':('quant' if cw[0][0].startswith('quant') else 'reasoning') if cw else '','ids':[[a_,b_] for a_,b_ in cw]})
+            for c in with_x(cs):
+                cw=cw_of(c) or []; up=[x for x in cw if x[0] in UPB]; cw=[x for x in cw if x[0] not in UPB]
+                chs.append({'g':gen if len(gs)>1 else '','en':c[0],'hi':c[1],'sub':sub_of((cw+up)[0][0]) if cw+up else '','ids':[[a_,b_] for a_,b_ in cw],**({'upIds':[[a_,b_] for a_,b_ in up]} if up else {})})   # upIds: read by app builds from 24 Dec 2026; older builds look for SSC tests only and keep showing SOON
         secs.append({'n':n,'en':en,'hi':hi,'chapters':chs})
     open(f'{OUT}/chapter-tests/{d}.json','w',encoding='utf8').write(_json.dumps({'up':p,'sections':secs},ensure_ascii=False,separators=(',',':')))
-    print('chapter-tests',d,sum(len(s['chapters']) for s in secs),'chapters,',sum(1 for s in secs for c in s['chapters'] if c['ids']),'with tests')
+    print('chapter-tests',d,sum(len(s['chapters']) for s in secs),'chapters,',sum(1 for s in secs for c in s['chapters'] if c['ids'] or c.get('upIds')),'with tests')

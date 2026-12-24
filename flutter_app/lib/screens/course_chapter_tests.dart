@@ -6,6 +6,7 @@
 //    "sections": [{"n": 3, "en": "...", "hi": "...",
 //      "chapters": [{"g": "group name (optional)", "en": "Percentage", "hi": "प्रतिशत", "sub": "quant",
 //                    "ids": [["quant.percentage", ""], ...]}]}]}        ids empty = tests coming soon
+// "upIds" (TSSC-UPCW-V2, 24 Dec 2026): the same, for tests stored with exam "up-police" (older builds cannot open those).
 // "ids" are chapter ids of the chapter-test bank (questions: type chapterwise); only Level 1 is shown, and the
 // test is marked the course's way (UP Police: no negative marking). A second name in an id pair is shown when
 // one chapter has several parts (Analogy: word, letter, number...).
@@ -75,7 +76,7 @@ class _CourseChapterTestsScreenState extends State<CourseChapterTestsScreen> {
       for (final c in (s['chapters'] as List? ?? const [])) {
         if (c is! Map) continue;
         final ids = <(String, String)>[];
-        for (final x in (c['ids'] as List? ?? const [])) {
+        for (final x in [...(c['ids'] as List? ?? const []), ...(c['upIds'] as List? ?? const [])]) {
           if (x is List && x.isNotEmpty && '${x[0]}'.isNotEmpty) ids.add(('${x[0]}', x.length > 1 ? '${x[1]}' : ''));
         }
         rows.add(_Row('${c['g'] ?? ''}', '${c['en'] ?? ''}', '${c['hi'] ?? ''}', '${c['sub'] ?? ''}', ids));

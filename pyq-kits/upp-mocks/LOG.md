@@ -1965,3 +1965,10 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: search the name of every toy or thing in the figure questions of all stores before drawing (a toy dinosaur had a water image, a scooter a mirror image). Old scenes most often met again were crane, telescope, sweeper, moneylender and guava baskets. After saving, look once more at the other stores and at `git log`.
 - Index: `mocks.jsonl` 13,100 rows (9.86 MB), `upp-old.jsonl` 9,450 rows (5.99 MB, unchanged). No split needed. Take BOTH files.
 - Sources and the new index are in the private store (`s49.json`, `mocks.jsonl`).
+
+## 2026-12-24 – All 50 chapters uploaded by Ashish and linked (TSSC-UPCW-V2, with his yes)
+- He reported all 50 chapters uploaded. The database was not readable from the workspace, so the counts were not checked there; the live pages count the tests themselves and show "Tests soon" for a chapter that has none.
+- `build_web.py` links them: 50 chapters (308 tests) on the SI page, 37 chapters (230 tests) on the Constable page (all except the 13 law chapters; the Amendments chapter is on both). Three reasoning rows without notes were added after Statement and Conclusion.
+- The list script and `chapterwise-test.html` looked only for tests of exam `ssc-cgl`; now the UP pages also take `up-police`. The app got the same change; older app builds go on showing SOON for these chapters (`upIds` in `chapter-tests/up-*.json`).
+- Tested in a browser with the CSVs as a stand-in database: every linked chapter, first test EN and last test HI, 25 + 25 questions; an SSC chapter test as control.
+- Still "Tests soon": 11 Constitution chapters, 7 GK chapters, current affairs, Constitution one-liners.

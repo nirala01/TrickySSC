@@ -401,7 +401,7 @@ class _ChapterTestsScreenState extends State<ChapterTestsScreen> {
     try {
       final snap = await FirebaseFirestore.instance
           .collection('questions')
-          .where('exam', isEqualTo: 'ssc-cgl')
+          .where('exam', isEqualTo: bankExamOf(widget.chapter.id))
           .where('type', isEqualTo: 'chapterwise')
           .where('chapterId', isEqualTo: widget.chapter.id)
           .where('qNum', isEqualTo: 1)

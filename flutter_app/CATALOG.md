@@ -242,6 +242,7 @@ Each chapter row lists the chapter ids of the chapter-test bank it uses (`ids`);
 Only Level 1 tests are shown, marked the course's way (UP Police: +2 Constable / +2.5 SI, no negative, 20 minutes),
 and saved as that course's own attempts (`exam` = the course id, `up` = con / si, key ends `_UPCON` / `_UPSI`).
 To give a chapter its tests later: add its ids to `CWX` in `build_web.py`, rebuild, push. No app update.
+Tests stored with exam `up-police` go into `upIds` instead of `ids` (TSSC-UPCW-V2; the builder does it from `UPH`, `UPG` and `XROW`): app builds before 24 Dec 2026 cannot open them and show SOON.
 An older app shows the card's `list.soon` line instead.
 
 ### Study Notes for SSC and Railway (TSSC-SSCNOTES-APP-V1, 21 Dec 2026)

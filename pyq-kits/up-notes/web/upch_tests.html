@@ -57,9 +57,9 @@
     (function next(){ var part=rows.slice(i,i+6); i+=6; if(!part.length) return; part.forEach(paintRow); setTimeout(next,250); })(); }
 
   function tests(id){
-    var ck='tsscChTests:'+id+':1', hit=cget(ck); if(hit) return Promise.resolve(hit);
+    var ck='tsscUpChTests:'+id+':1', hit=cget(ck); if(hit) return Promise.resolve(hit);
     return post('runQuery',{structuredQuery:{from:[{collectionId:'questions'}],where:{compositeFilter:{op:'AND',filters:[
-      eq('exam','ssc-cgl'),eq('type','chapterwise'),eq('chapterId',id),eq('level',1),eq('qNum',1)]}},
+      eq('type','chapterwise'),eq('chapterId',id),eq('level',1),eq('qNum',1)]}},
       select:{fields:[{fieldPath:'testNum'},{fieldPath:'language'}]}}}).then(function(j){
         var t={}; (j||[]).forEach(function(r){ var f=r&&r.document&&r.document.fields; if(!f) return;
           var tn=parseInt((f.testNum&&(f.testNum.integerValue||f.testNum.stringValue))||0,10); if(!tn) return;
