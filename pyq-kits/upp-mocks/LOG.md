@@ -267,6 +267,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 22 | Land Acquisition and UP Land Revenue (SI) | upch.si-land-acquisition-revenue | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 30 | 0 repeats, 6 looked at and kept | passed | not yet |
 | 23 | Ras, Chhand, Alankar | upch.ras-chhand-alankar | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 30 | 0 repeats, 2 looked at and kept | passed | not yet |
 | 24 | Vartani and Vakya Shuddhi | upch.vartani-vakya-shuddhi | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 19 | 0 repeats, 26 looked at and kept | passed | not yet |
+| 25 | RTI, Corruption, Lokpal, Lokayukta, CVC and CBI (SI) | upch.si-rti-corruption-lokpal | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/37/38/38 | 22 | 0 repeats, 3 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1352,3 +1353,20 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: more than 100 tested spellings are still free (upasthiti, purusharth, damaru, ghunghroo, rasayan, phalgun, kumudini and others); in sentences fixed gender words, 'ne' with other verbs and joining pairs are partly free.
 - Still open: `batch-uploader-chapter.html` has no `hindi` subject and no `upch.*` chapters (outside this folder, needs Ashish's yes).
 - Sources and the index (16,700 mock and chapter questions) are in the private store (`ch-vartani-vakya-shuddhi.json`, `mocks.jsonl`).
+
+### 2026-12-24 – chapter 25 (lane B: law), RTI, Corruption, Lokpal, Lokayukta, CVC and CBI
+- 150 written: RTI Act 47 (with the 2019 Rules and the clause changed by the DPDP Act), UP RTI Rules, 2015 11, Prevention of Corruption Act 29 (one on the split verdict on section 17A), Lokpal Act 17, UP Lokayukta Act 11, CVC Act 8, DSPE Act and CBI 6, Whistle Blowers Act 6, other Supreme Court cases 5, history, office holders, PMLA and the UN convention 10. Each test mixes them.
+- No question replaced as a repeat. After the first draft 4 stems were reworded because they hinted at another answer of the same test.
+- Law position on 23 December 2026: RTI Act as changed in 2019 and by section 44(3) of the DPDP Act (in force from 13 November 2025, under challenge, no stay found). Prevention of Corruption Act as on India Code (21 May 2025), no later amendment found. Section 17A: split verdict of 13 January 2026, larger Bench awaited. UP Lokayukta: 5 years or 70 since UP Act 3 of 2024. No Bill on these Acts in the list of the Winter Session 2026; the Jan Vishwas Act 2026 was not read section by section for these Acts.
+- Texts: India Code opened by the reading tool for the Prevention of Corruption Act and the UP Lokayukta Act; Lokpal Act on legislative.gov.in; RTI Act on the Ministry of Heavy Industries copy; UP RTI Rules on uppolice.gov.in; Whistle Blowers Act on the Bombay High Court site; CVC Act on indiankanoon.org and DSPE Act on legitquest.com (not official). All were read as detailed extracts by the reading tool, not word by word. Compare the CVC and DSPE questions once with India Code before upload.
+- Whistle Blowers Act, 2014: no start date was found, and a 2025 article says it is not in force. The questions ask what the Act says.
+- To correct in the notes sheet (`rc_old.py`, trick box): it says the President appoints all four; the CBI Director is appointed by the Central Government (section 4A, DSPE Act). To add: UP Lokayukta term, the split verdict on section 17A, UP RTI Rules, Whistle Blowers Act.
+- Second solve (same chat, from question and options only): 150/150 matched the key; one reworded question was checked again with its key. In-test check by code and by reading.
+- Dedup: 0 repeats against 95,410 records (bank, UPP mocks up to Mock 45 and Set 42, chapters 1-24, UP Police SI up to Mock 19 / Set 16, Group D, Station Master); nearest list and `revcheck.py` flags read. Set 42, SI Mock 19 and chapter 24 came in during the work and changed nothing.
+- Notes gap here = the whole topic is not in the notes sheet (UP RTI Rules, Whistle Blowers Act, Supreme Court cases).
+- Left out on purpose: online-only second appeals in UP since June 2026 (only a secondary page was seen), the 2019 change of the UP RTI Rules (only a news report), Lokpal and High Court judges (pending in the Supreme Court), the present CVC (acting).
+- Re-check before upload: section 17A larger Bench, the case on section 8(1)(j), holder of the Chief Information Commissioner's post (T6).
+- Lesson: about 50 RTI and corruption questions existed; most asked the PIO penalty, 30 / 48 / 90 limits and minimum terms. Maximum terms, ranks, committees, UP Rules and the UP Lokayukta Act were free.
+- Lesson: the same number (7 years, 5 years or 70) is the answer in several of these Acts; keep two such "whichever is earlier" questions with the same answer in different tests.
+- Lesson: run the in-test check with the answer text in both languages; "President", "Governor" and "Commission" slip into other stems.
+- Sources and the new index (16,850 mock and chapter questions) are in the private store (`ch-si-rti-corruption-lokpal.json`, `mocks.jsonl`).
