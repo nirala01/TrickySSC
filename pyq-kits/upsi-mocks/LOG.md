@@ -40,8 +40,21 @@ Numbers only. Never write question text here: this repo is public.
 | 11 | 11 / 61 / 111 / 161 | 104/47/9 | 2026-12-23 | 0 repeats, 17 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 12 | 12 / 62 / 112 / 162 | 104/47/9 | 2026-12-23 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 13 | 13 / 63 / 113 / 163 | 104/47/9 | 2026-12-24 | 0 repeats, 10 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 14 | 14 / 64 / 114 / 164 | 104/47/9 | 2026-12-24 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next sectional set: Set 14 (s14)** – ids 14 / 64 / 114 / 164, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+**Next sectional set: Set 15 (s15)** – ids 15 / 65 / 115 / 165, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+
+## 2026-12-24 – Sectional Set 14
+- 4 x 40 questions; hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 24 solution figures, all looked at.
+- Dedup against 100,130 records: ideas searched before writing, nearest matches of all 160 read by eye; about 45 written questions replaced or given new numbers after that; final check 0 repeats, 11 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. The two current affairs facts (September and November 2026) and the changed laws checked by web search.
+- Uploader test with a test database: 4 tests, 320 question docs, 46 images, right ids, 0 errors.
+- SI Mock 16 and four chapter tests (760 rows) came in during the build; all 160 run against the new rows only. 6 questions changed because of them or of the last look by eye (2 Hindi grammar, 1 Constitution, 2 family relations, 1 ratio). The script marked none of these six. All four stores looked at again just before saving: no change.
+- Lesson: when a chapter test comes in, read its whole list of questions and answers by eye beside the same section. Two Hindi questions were the same as two new chapter questions, and the word score was low for both.
+- Lesson: compare family questions by the CHAIN (father, husband, daughter ...), not by names or by words. Three drafts had the chain of an old question told in another way.
+- Lesson: "Q" as a letter of a letter-number series ("Q22") is read as a question number by checks.py. Start the series at another letter.
+- Lesson: a body line that begins with a code letter S or T stops build_mock.py; put two words before it.
+- Used now: right triangles 63-280-287 and 98-336-350; walk orders South-L-R-R-L-R, West-R-L-L-R-L, South-R-L-R-R-L, West-L-R-R-L-L; turn order East-L-L-R-R-R; number rules 15n-2, n^2-6, (n+4)^2, 5a+2b, 11(a-b), ends = 3 x middle, 3 less than a square; letter = 5 x place from the end; codes +2/+5 by turns, 3 x (first + last), last letter to the front then -1, first half +5 and second half +2, +4 -2 +6; series second difference 3 from 8 and 4 from 10, x3 / -2, x3 / x2, letters +8/-3, letters -3 with +6 +10 +14, letter groups +3 -4 +6; odd letters -2 +5 -2; signs + and × exchanged.
 
 ## 2026-12-24 – Mock 16
 - 160 questions, template T4 (same topic at the same place), 104/47/9; hard by section 2/5/0/2; answers 40 each. 23 question images on 11 questions, 19 solution figures, all looked at. `verify.py` solved 74 of 80; the figure options and the family questions by eye. `checks: none failed`.
