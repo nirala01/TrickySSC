@@ -45,8 +45,9 @@
 | 41 | T5 | 70/64/16 | 2026-12-23 | 0 repeats, 5 looked at and kept, added to the index | passed | not yet |
 | 42 | T6 | 70/64/16 | 2026-12-24 | 0 repeats, 5 looked at and kept, added to the index | passed | not yet |
 | 43 | T1 | 70/64/16 | 2026-12-24 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
+| 44 | T2 | 70/64/16 | 2026-12-24 | 0 repeats, 3 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 44** – template T2 (Mixed → Hindi → GK → Numerical core → Mixed), level 70/64/16 (ninth mock of band C).
+**Next: Mock 45** – template T3 (GK → Mixed → Hindi → Numerical core), level 70/64/16 (tenth mock of band C).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -1177,3 +1178,19 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: in a "two blanks" question do not write 'rikt sthan' in a test that asks a synonym of 'khaali'.
 - Still open: `batch-uploader-chapter.html` has no `hindi` subject and no `upch.*` chapters (outside this folder, needs Ashish's yes).
 - Sources and the index (15,050 mock and chapter questions) are in the private store (`ch-paryayvachi-anekarthi.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Mock 44 done (ninth mock of band C)
+
+- T2, 150 questions: maths 33, GK 38, Hindi 37, reasoning 42; level 70/64/16; answers A38 B37 C38 D37; UP GK 2, GST 1 (no cyber question), science news 1, defence news 0; 22 question figures, 75 solution figures (one for every maths and reasoning question), all looked at. 71 answers re-solved by code, the 4 figure questions checked by eye.
+- Dedup: last kit check 0 repeats against 93,280 records (bank, all UPP mocks up to Mock 43, sets up to 40, chapter tests, Group D up to Mock 50 / Set 25, UP Police SI up to Mock 17 / Set 15, Station Master); the nearest lists also had the Group D PYQs 2022, 2024, 2025; 3 looked at and kept with a written reason. The first draft had 6 marked as repeats and 12 to look at; about 45 questions were replaced or got new numbers in all.
+- Sectional Set 40, three chapter tests (vilom, IT Act, paryayvachi and anekarthi), SI Mock 17 and SI Set 15 came in during the work; all were compared. A code word, a proverb meaning, a one-word substitution, a double-meaning word and one distance triple had to change because of them.
+- Lesson: the wording of a cyber-safety idea is not enough for a search. Three ideas in a row (a call-forwarding code, masked Aadhaar, a rented bank account) looked free and were all used. First print every question with phone, app, website, card, Aadhaar or OTP in it, then choose. When nothing is free, a GST question fills the same place.
+- Lesson: in the search helper `&` binds before `|`, so "a b|c&d" is not "a b OR (c and d)". Search each idea in its own query.
+- Lesson: for calendar questions list all used pairs of day numbers by code and take a free pair; the kit marked four pairs one after another.
+- Lesson: the store of UP Police SI changed even while Mock 44 was being saved; read its version once more after the push as well.
+- Turned / mirrored objects now used: sitar (90° anticlockwise), toy hen on a wheeled board (mirror on the right); matrix: shirts (colour, pocket, buttons). Venn: a circle in a circle and a third that cuts both; "two things but not the third".
+- Direction set-ups: E-L 477 m; N-R-L-L 292 m NW; E-R-L-R-L 541 m SE; two persons N-R and S-R 447 m; N/E/S places → SE; turns from East: +135, −90, +135 → West (net 180).
+- Code and sign rules used: letters +6, −3 by turns; +3, −1, +4 repeated (asked backwards); number = first letter × number of vowels; sign (a − b)² + a. Series: +17 / −8; gaps n³ + 1; letter pairs −2, +7; letter groups +5, +1, −3; letter-number −5 with gaps 9, 12, 15, 18. Blanks: a group of six.
+- Seating: six cots in a line from West to East. Puzzle: four tailors on four floors. Clock 8:34; a clock that gains 4 minutes in 5 hours (true time asked); calendar 3 July → 23 December 2027. Blood relation: wife of the father's sister's son. Syllogism: no, some, all → only I. Passage: a bus conductor who lends forgotten umbrellas.
+- Still free when tested (test again before use): longest sides 522, 548, 551; sign rules a² − 3b, a² + 3b, ab − 2b, b² − a.
+- Sources and the new index (15,200 mock and chapter questions) are in the private store (`m44.json`, `mocks.jsonl`).
