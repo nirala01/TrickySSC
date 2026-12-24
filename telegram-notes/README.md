@@ -16,6 +16,7 @@ Subject rotation: Mon Quant · Tue Reasoning · Wed English · Thu GK · Fri Qua
 | Batch | Dates | Chapters |
 |---|---|---|
 | 1 | 15–28 Dec 2026 | Seating Arrangement, Spotting Errors, Polity (Constitution), Percentage, Blood Relation, Computer Fundamentals, Profit & Loss, Direction & Distance, Active–Passive Voice, Physics (units/laws), Time & Work, Coding-Decoding, Networking & Internet, Ratio & Proportion |
+| English | Wed and Fri, 6 Jan – 10 Feb 2027 | Sentence Improvement, Fill in the Blanks, Synonyms, Antonyms, Idioms & Phrases, One Word Substitution, Spelling Correction, Direct & Indirect Speech, Cloze Test, Reading Comprehension, Para Jumbles |
 
 ## UP Police notes (TSSC-UPNOTES-TG-V1)
 

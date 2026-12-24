@@ -488,6 +488,108 @@ def svg_letter_pairs(word, pairs, label="", w=520, gap=44):
     return _svg(w, top + 50, "".join(s))
 
 
+# ---------- English chapter helpers (vocabulary tables, MCQs, root tree, tense shift, sentence links) ----------
+STAR = f'<span style="color:{ORANGE}">★</span>'
+
+def vocab(head, items, pairs=2, first_bold=True):
+    """Compact vocabulary table: items (tuples, all the same length as head) set `pairs` side by side in each row."""
+    n = len(head); rows = []; per = -(-len(items) // pairs)          # read down the first half, then the second
+    for r in range(per):
+        row = []
+        for k in range(pairs):
+            i = r + k * per
+            it = list(items[i]) if i < len(items) else [""] * n
+            if first_bold and it[0]:
+                it[0] = f"<b>{it[0]}</b>"
+            row += it
+        rows.append(row)
+    return table(list(head) * pairs, rows)
+
+def mcq(q, options, br=True):
+    """Question text with its options (a) (b) (c) (d)."""
+    o = " &nbsp; ".join((f'<span style="white-space:nowrap">(<b>{"abcde"[i]}</b>) {x}</span>' if len(x) < 45 else f"(<b>{'abcde'[i]}</b>)&nbsp;{x}")
+                       for i, x in enumerate(options))
+    if max(len(re.sub(r"<[^>]+>", "", x)) for x in options) >= 45:      # long options: one on each line
+        o = "<br>".join(f"(<b>{'abcde'[i]}</b>) {x}" for i, x in enumerate(options))
+    return f"{q}{'<br>' if br else ' '}{o}"
+
+def solved(title, q, sol):
+    """One solved example that never splits across pages."""
+    return box("ex", title, f"{q}<br>→ {sol}")
+
+def examples(items, lang):
+    """Solved examples from shared data: (title_en, title_hi, question, options or None, solution_en, solution_hi)."""
+    out = ""
+    for i, (te, th, q, op, se, sh) in enumerate(items):
+        t = f"Example {i+1} — {te}" if lang == "en" else f"उदाहरण {i+1} — {th}"
+        out += solved(t, mcq(q, op) if op else q, se if lang == "en" else sh)
+    return out
+
+def practice_mcq(items, lang):
+    """Practice MCQs from shared data: (question, options, right option index, reason_en, reason_hi)."""
+    return practice([mcq(x[0], x[1]) for x in items], "Answers:" if lang == "en" else "उत्तर:",
+                    [f"({'abcde'[x[2]]}) {x[3] if lang == 'en' else x[4]}" for x in items])
+
+def tidy(body, short=7):
+    """Page-break care: a short table stays in one piece with its heading; a long one never leaves a lone row behind."""
+    def fix(m):
+        head, tab = m.group(1) or "", m.group(2)
+        rows = tab.count("<tr>")
+        if rows <= short:
+            return f'<div class="keep">{head}{tab}</div>'
+        parts = tab.split("<tr>")
+        for i in range(1, len(parts)):
+            if i <= 2:
+                parts[i] = '<tr style="break-after:avoid">' + parts[i]
+            elif i >= len(parts) - 2:
+                parts[i] = '<tr style="break-before:avoid">' + parts[i]
+            else:
+                parts[i] = "<tr>" + parts[i]
+        return head + "".join(parts)
+    return re.sub(r'(<h[23]>(?:(?!</h[23]>).)*</h[23]>\s*(?:<p>(?:(?!</p>).)*</p>\s*)?)?(<table>.*?</table>)', fix, body, flags=re.S)
+
+def svg_root_tree(root, sub, branches, w=520, bw=None):
+    """A root in the centre-top box with its words below. branches: list of (word, meaning)."""
+    n = len(branches); gap = (w - 10) / n; bw = bw or gap - 8; s = []
+    rw = max(130, 7.4 * len(root + sub) + 30)
+    s.append(f'<rect x="{w/2-rw/2}" y="4" width="{rw}" height="28" rx="6" fill="{NAVY}"/>')
+    s.append(_t(w / 2, 23, f"{root} = {sub}", 13, "#fff", True))
+    for i, (wd, mn) in enumerate(branches):
+        x = 5 + gap * (i + 0.5)
+        s.append(f'<path d="M{w/2},32 C{w/2},50 {x:.1f},42 {x:.1f},60" fill="none" stroke="{ORANGE}" stroke-width="1.6"/>')
+        s.append(f'<rect x="{x-bw/2:.1f}" y="60" width="{bw:.1f}" height="42" rx="5" fill="#fff3ea" stroke="{ORANGE}"/>')
+        s.append(_t(f"{x:.1f}", 78, wd, 11.5, NAVY, True)); s.append(_t(f"{x:.1f}", 94, mn, 9.5, GREY))
+    return _svg(w, 108, "".join(s))
+
+def svg_shift(rows, heads, w=520, lw=190):
+    """Two columns of boxes joined by arrows (what changes into what). rows: (left, right); heads: (left title, right title)."""
+    x1 = 40; x2 = w - 40 - lw; s = [_t(x1 + lw / 2, 13, heads[0], 11, GREY, True), _t(x2 + lw / 2, 13, heads[1], 11, GREY, True)]
+    for i, (a, b) in enumerate(rows):
+        y = 20 + i * 32
+        s.append(f'<rect x="{x1}" y="{y}" width="{lw}" height="25" rx="4" fill="#eaf2fb" stroke="{NAVY}"/>' + _t(x1 + lw / 2, y + 17, a, 11.5, NAVY, True))
+        s.append(f'<rect x="{x2}" y="{y}" width="{lw}" height="25" rx="4" fill="#fff3ea" stroke="{ORANGE}"/>' + _t(x2 + lw / 2, y + 17, b, 11.5, NAVY, True))
+        s.append(f'<line x1="{x1+lw+4}" y1="{y+12.5}" x2="{x2-9}" y2="{y+12.5}" stroke="{ORANGE}" stroke-width="2"/>')
+        s.append(f'<path d="M{x2-11},{y+8} L{x2-3},{y+12.5} L{x2-11},{y+17} z" fill="{ORANGE}"/>')
+    return _svg(w, 22 + 32 * len(rows), "".join(s))
+
+def svg_links(items, links, w=520, label=""):
+    """Sentences in their right order (top to bottom) with the linking word written on each arrow.
+    items: (tag, short text); links: text for the gap after item i."""
+    s = []; top = 20 if label else 4; bw = w - 60
+    if label:
+        s.append(_t(w / 2, 13, label, 11, GREY))
+    for i, (tag, tx) in enumerate(items):
+        y = top + i * 50
+        s.append(f'<rect x="30" y="{y}" width="{bw}" height="26" rx="5" fill="{"#fff3ea" if i == 0 else "#eaf2fb"}" stroke="{ORANGE if i == 0 else NAVY}"/>')
+        s.append(f'<circle cx="46" cy="{y+13}" r="9.5" fill="{ORANGE if i == 0 else NAVY}"/>' + _t(46, y + 17, tag, 10.5, "#fff", True))
+        s.append(_t(63, y + 17, tx, 11, NAVY, anchor="start"))
+        if i < len(items) - 1:
+            s.append(f'<line x1="{w/2-90}" y1="{y+27}" x2="{w/2-90}" y2="{y+43}" stroke="{ORANGE}" stroke-width="2"/>')
+            s.append(f'<path d="M{w/2-94.5},{y+41} L{w/2-90},{y+49} L{w/2-85.5},{y+41} z" fill="{ORANGE}"/>')
+            s.append(_t(w / 2 - 78, y + 42, links[i], 10, ORANGE, True, "start"))
+    return _svg(w, top + 50 * len(items) - 20, "".join(s))
+
+
 # ---------- TSSC-SSCCLEAN-V1 (21 Dec 2026) ----------
 # Some reasoning chapters were written for the UP Police courses too. The SSC study-notes pages and the
 # daily SSC Telegram PDFs show them with every UP Police SI / Constable mention taken out; the UP Police
