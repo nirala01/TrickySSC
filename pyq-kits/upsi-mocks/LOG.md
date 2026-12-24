@@ -25,8 +25,9 @@ Numbers only. Never write question text here: this repo is public.
 | 19 | T3 | 99/51/10 | 2026-12-24 | 0 repeats, 20 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 20 | T4 | 99/51/10 | 2026-12-24 | 0 repeats, 16 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 21 | T1 | 99/51/10 | 2026-12-24 | 0 repeats, 24 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 22 | T2 | 99/51/10 | 2026-12-24 | 0 repeats, 26 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 22** – template T2 (`../upsi/2026/s2`), level 99/51/10 (band 18-25 in BLUEPRINT.md and checks.py).
+**Next: Mock 23** – template T3 (`../upsi/2026/s3`), level 99/51/10 (band 18-25 in BLUEPRINT.md and checks.py).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -52,6 +53,18 @@ Numbers only. Never write question text here: this repo is public.
 | 18 | 18 / 68 / 118 / 168 | 99/51/10 | 2026-12-24 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 19 (s19)** – ids 19 / 69 / 119 / 169, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+
+## 2026-12-24 – Mock 22
+- 160 questions, template T2 (same topic at the same place), 99/51/10; hard by section 2/5/1/2; answers 40 each. 22 question images on 10 questions, 21 solution figures, all looked at. `verify.py` solved 78 of the 80 maths and reasoning questions by code; the 2 image questions by eye. `checks: none failed`.
+- Dedup against 107,330 records: 0 repeats, 26 kept with a written reason. Ideas searched before writing; nearest matches of all 160 read by eye, again after each replacement.
+- Uploader test with a stub database: 160 EN + 160 HI, right ids, 43 images, 0 errors.
+- Sectional Set 18, Constable Mock 48, Set 44 and five chapter tests (1,210 rows) came in during the build, in two rounds; all 160 run against the new rows only and the close rows read by eye. 11 questions changed because of the first round (5 Hindi, 6 maths and reasoning); none because of the last one. All stores looked at again just before saving: no change.
+- Current affairs facts (June 2026), the Income-tax Rules 2026, the UP Revenue Code and the Public Liability Insurance Act checked by web search.
+- Lesson: an idiom can be used with another word of the same family (another verb or another object with the same meaning). Search the meaning as an answer, too.
+- Lesson: a place in the GK section can be asked from both ends (the state of a place, the place of a state). Search the place name alone.
+- Lesson: for "odd number" questions look for a second reading (only prime, only square, only even number) before keeping the four numbers.
+- Lesson: in the raw files a body line must not begin with a single capital letter and a space (S, T, F), also in letter codes.
+- Used now: right triangle 165-396-429; walk orders South-L-L-R-L-R, North-L-L-R-R-L, West-R-L-L-R-R, East-R-L-R-L-R; turns SE +135 -45 +90 -225 and NW -45 -135; number rules 4n^2+1, n(n+10), n^3+7, a^2+b^2+12, (a+c)^2-b on digits; letter = 6 x place; codes 2 x place + 5, +5 +8 +2 repeated, +2 +6 -1 repeated, +1 +5 +9 +13 +17, +7/+3 by turns, letters -4 with the number x3; series second difference 8 from 11, second difference 8 from 9 with letters -7, /2 / +12, +14 / -19, letter pairs +8 +6 +4 +2 / -7 -5 -3 -1; mixed -3 / +9; odd letters +3 +8; signs + - x / turned to / + - x; relations daughter's husband's mother, son's son's wife, mother's father's father.
 
 ## 2026-12-24 – Sectional Set 18
 - 4 x 40 questions; first set of the 18-25 band; hard by section 2 / 5 / 1 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 24 solution figures, all looked at.
