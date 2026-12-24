@@ -29,8 +29,9 @@ Numbers only. Never write question text here: this repo is public.
 | 23 | T3 | 99/51/10 | 2026-12-24 | 0 repeats, 19 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 24 | T4 | 99/51/10 | 2026-12-24 | 0 repeats, 17 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 25 | T1 | 99/51/10 | 2026-12-24 | 0 repeats, 28 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 26 | T2 | 90/57/13 | 2026-12-24 | 0 repeats, 18 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 26** – template T2 (`../upsi/2026/s2`), level 90/57/13 (band 26-35 in BLUEPRINT.md and checks.py; Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+**Next: Mock 27** – template T3 (`../upsi/2026/s3`), level 90/57/13 (band 26-35 in BLUEPRINT.md and checks.py; Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -59,6 +60,17 @@ Numbers only. Never write question text here: this repo is public.
 | 21 | 21 / 71 / 121 / 171 | 99/51/10 | 2026-12-24 | 0 repeats, 12 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 22 (s22)** – ids 22 / 72 / 122 / 172, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+
+## 2026-12-24 – Mock 26
+- 160 questions, template T2 (same topic at the same place), 90/57/13, the first mock of band 26-35; hard by section 3/6/1/3; answers 40 each. 22 question images on 10 questions, 21 solution figures, all looked at. `verify.py` checked 78 of the 80 maths and reasoning answers by code; the mirror and water images by eye. `checks: none failed`.
+- Dedup against 110,950 records: 0 repeats, 18 kept with a written reason. Ideas searched before writing; nearest matches read by eye, again after replacements. About 25 maths and reasoning drafts and several GK ideas were replaced.
+- One Constable chapter test (100 rows) and one changed row came in during the build; all 160 run against them: no change needed. All stores looked at again just before saving.
+- Uploader test with a stub database: 160 EN + 160 HI, right ids, 43 images, 0 errors.
+- Current affairs facts and changed laws checked by web search.
+- Lesson: "x% less, how much more" is nearly full (36, 68 and 84 are used); the same T2 place in m02, m06, m10, m14, m18 and m22 has the closest questions, so look at those six first.
+- Lesson: no `$` sign in a row of symbols or as a new sign: checks.py reads two of them as a formula.
+- Lesson: "which element is midway" is used; ask how many elements stand between a letter and a digit.
+- Used now: Articles 25(2)(b), 51A(j), 117(3), 118(3), 226(2), 360(3), 112(3)(d); right triangle 237-316-395 (free up to 480: 362); walk orders of 7 walks North-L-L-R-R-R-L, South-R-L-R-R-L-R, East-L-R-R-L-R-L, West-R-L-R-L-L-R; turns NE -90 -45 +225 and NW -45 -225; number rules 5n^2+4, 11n+4, n^3-2, a^2+4b, (a+b)(b+c) on digits, 4 x place - 1; letter = 7 x place; codes +4 -3 +8 repeated, +4/+9 by turns, letters -7 with the number x4; letter group +7 +1 -6 repeated, -2 -5 -8 -11 -14; mixed +5 with x2; series second difference 9 from 12, second difference 6 from 13 with letters -6, x3 / -16, +13 / -16, letter pairs +2 +4 +6 +8 / -3 -4 -5 -6; odd letters +9 +4; signs + - x / turned to - / + x; signs Z F D R for + / - x; seven in a row facing south; relations mother's sister's husband's father, daughter's husband's sister's son, sister's husband's father's brother.
 
 ## 2026-12-24 – Sectional Set 21
 - 4 x 40 questions, level band 18-25; hard by section 2 / 5 / 1 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 26 solution figures, all looked at.
