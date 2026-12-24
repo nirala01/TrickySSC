@@ -59,8 +59,20 @@ Numbers only. Never write question text here: this repo is public.
 | 20 | 20 / 70 / 120 / 170 | 99/51/10 | 2026-12-24 | 0 repeats, 16 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 21 | 21 / 71 / 121 / 171 | 99/51/10 | 2026-12-24 | 0 repeats, 12 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 22 | 22 / 72 / 122 / 172 | 99/51/10 | 2026-12-24 | 0 repeats, 12 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 23 | 23 / 73 / 123 / 173 | 99/51/10 | 2026-12-24 | 0 repeats, 13 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next sectional set: Set 23 (s23)** – ids 23 / 73 / 123 / 173, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+**Next sectional set: Set 24 (s24)** – ids 24 / 74 / 124 / 174, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+
+## 2026-12-24 – Sectional Set 23
+- 4 x 40 questions, level band 18-25; hard by section 2 / 5 / 1 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 27 solution figures, all looked at.
+- Dedup against 111,420 records: ideas searched before writing, nearest matches of all 160 read by eye, again after each replacement; final check 0 repeats, 13 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. Current affairs facts and the newer laws checked by web search. NOT confirmed on the web, general knowledge only: the Hindi literature facts and most of the older GK facts and Articles.
+- Uploader test with a stub database: 4 tests of 40, 320 question docs, right ids, 49 images, 0 errors.
+- 3 changed rows of Constable Set 49 came in during the build and were read; no clash. All stores looked at again just before saving.
+- Lesson: about 35 finished drafts were repeats although the idea had looked free, among them exact numbers (largest number for a divisor, a discount pair, an equation pair, a clock time). Run the numbers of every maths draft through all stores before writing the text. The same numbers come to mind again.
+- Lesson: draw Venn shapes so that every region is one clear piece (test the regions after shrinking them a little); a thin neck makes a region without a number.
+- Lesson: a letter Q followed by a number in a series or a sign question trips the question-number check; choose other letters.
+- Used now: Articles 14 (foreigner), 53(2), 55(3), 64, 71(4), 135, 181(2), 187, 243ZD, 292, 295, 313, 324(4); right triangles 144-420-444 and 276-368-460 (free up to 480: 362, 400, 421); walk orders North-R-L-R-R-R, East-R-R-R-L-L, North-L-L-L-R-L, West-R-R-L-R-R; turns NW +135 +180 -45; number rules 19n-4, n^2+(n+1)^2, square to cube plus root, 2a+9b, ab+2(a+b), middle digit squared = the two ends; letter = 9 x place + 4; codes +8/-4 by turns, -4 / +7 by halves, 50 - 2 x place, +1 +3 +6 +10 +15; letter group -6 +4 +9; odd letters +6 +9; series rises from 10 by 15 more, plus its own digit sum, falls from 19 by 8 more, +31 / -18, letters +11 / -7, letters -8 with rises 4 9 14 19, letter groups -4 +9 +6; signs U S E Y for / x + -; signs / and + exchanged; six in a circle, two facing outside; middle of a row; clock 9:42; relations father's brother's wife's father, brother's wife's brother's wife, son's daughter's husband's father, daughter's husband's sister's husband.
 
 ## 2026-12-24 – Sectional Set 22
 - 4 x 40 questions, level band 18-25; hard by section 2 / 5 / 1 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 26 solution figures, all looked at.
