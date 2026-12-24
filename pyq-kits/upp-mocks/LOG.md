@@ -285,6 +285,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 33 | Art, Culture, Dance, Festivals | upch.art-culture | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 36/38/38/38 | 19 | 0 repeats, 6 looked at and kept | passed | not yet |
 | 34 | UP History and 1857 | upch.up-gk-history-1857 | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 17 | 0 repeats, 4 looked at and kept | passed | not yet |
 | 35 | Sahitya 3: Prose | upch.hindi-sahitya-gadya | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 30 | 0 repeats, 4 looked at and kept | passed | not yet |
+| 36 | UP Geography | upch.up-gk-geography | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 21 | 0 repeats, 10 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1571,3 +1572,16 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - The index: `mocks.jsonl` 10.13 MB (14,650 rows) and `upp-old.jsonl` (5,050 rows). Room for only about 1.4 MB more: the next split (step 8 of `kit/README.md`) is near.
 - Still open: `batch-uploader-chapter.html` has no `hindi` subject and no `upch.*` chapters (outside this folder, needs Ashish's yes).
 - Sources and the index are in the private store (`ch-hindi-sahitya-gadya.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Chapter-wise tests: UP Geography (Lane C, third UP GK chapter, chapter 36)
+- 150 questions, 6 tests of 25, EN+HI; levels T1-4 18/6/1, T5 15/8/2, T6 14/9/2; answers A37 B38 C38 D37; 21 outside the notes sheet (T1 2, T2-5 4 each, T6 3). No figures. Parts: natural regions 15, rivers 39, dams, lakes and canals 22, climate 9, soils 9, forests 12, wildlife 26, Ramsar sites 7, minerals 11.
+- Dedup: 0 repeats, 10 looked at and kept, against 98,500 records (bank, UPP up to Mock 47 and Set 44, chapters up to 35, UP Police SI up to Mock 21 and Set 18, Group D with `others.jsonl`, Station Master mocks and live list); nearest list of all 150 read by eye; `revcheck.py` 79 flags read, none the same fact. After the first draft 3 questions were replaced and 2 turned to another answer. Set 44, SI Set 18 and Sahitya 3 came in during the work: read, no clash.
+- Solved a second time in the same chat from question and options only: no difference with the key. This is not an independent solve. The CSVs were compared with the sources by code (text, options, key): 300 rows, no difference. The right answer alone is the longest option in 47 of 150.
+- Sources of the answers: 97 were seen on a web page or in a search extract, mostly exam-notes sites (Drishti IAS, LotusArise, Testbook, Byju's), Wikipedia and newspapers; government pages (IBM yearbook, PIB, NTCA, CWC, newsonair) for 14. 50 rest on the notes sheet only: T1 Q2, 5, 6, 9, 11, 13, 14, 15, 19; T2 Q4, 5, 13, 17, 18, 19; T3 Q2, 4, 7, 8, 13, 14, 16, 18, 20, 23; T4 Q2, 4, 5, 7, 10, 12, 18, 19, 21; T5 Q4, 5, 7, 10, 13, 14, 18, 20; T6 Q2, 6, 9, 11, 19, 21, 22, 23. 3 are plain map facts, not looked up: T4 Q22, T5 Q1, T6 Q10. The extra facts inside the solutions were not all checked on the web.
+- Re-check before upload: number of Ramsar sites of UP (T4 Q1: 14 in December 2026, may grow); T4 Q20, where one site gives another meeting place of the Ramganga (Hardoi side); T4 Q6 and T5 Q25 (highest and lowest rainfall district: old book figures, the amounts differ from site to site); T1 Q21 and T6 Q12 (forest by district, older report).
+- Notes sheet to correct (`up-notes/src/ug_cov1.py`, `ug_old.py`): UP has 14 Ramsar sites, not 11, and India 103, not 98. Added after January 2026: Shekha Jheel (Aligarh, April), Surha Tal (Ballia, June), Sauj Jheel (Mainpuri, October). Katarniaghat joined the Dudhwa Tiger Reserve in 2000, not in 1987.
+- Left out on purpose: length of the Ganga in UP (900 or 1,000 km), source of the Varuna, highest point of the state (no source found), number of wildlife sanctuaries (24 to 26).
+- Lesson: "which district is it in" and "on which river is the city" are used up for the famous places, but canals, dams, soils of Bundelkhand, forest figures, sanctuary years and minerals of UP were almost untouched.
+- Lesson: in "which pair is NOT correct" and "correct order" questions the options give away other answers. Keep them out of the same test by a list in the code.
+- Still open: `batch-uploader-chapter.html` has no `upch.*` chapters (outside this folder, needs Ashish's yes).
+- Sources and the new index (`mocks.jsonl` 14,800 rows, 10.21 MB; `upp-old.jsonl` 4,500 rows) are in the private store (`ch-up-gk-geography.json`, `mocks.jsonl`).
