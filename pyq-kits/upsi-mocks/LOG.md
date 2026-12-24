@@ -27,8 +27,9 @@ Numbers only. Never write question text here: this repo is public.
 | 21 | T1 | 99/51/10 | 2026-12-24 | 0 repeats, 24 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 22 | T2 | 99/51/10 | 2026-12-24 | 0 repeats, 26 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 23 | T3 | 99/51/10 | 2026-12-24 | 0 repeats, 19 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 24 | T4 | 99/51/10 | 2026-12-24 | 0 repeats, 17 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 24** – template T4 (`../upsi/2026/s4`), level 99/51/10 (band 18-25 in BLUEPRINT.md and checks.py).
+**Next: Mock 25** – template T1 (`../upsi/2026/s1`), level 99/51/10 (band 18-25 in BLUEPRINT.md and checks.py).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -56,6 +57,17 @@ Numbers only. Never write question text here: this repo is public.
 | 20 | 20 / 70 / 120 / 170 | 99/51/10 | 2026-12-24 | 0 repeats, 16 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 21 (s21)** – ids 21 / 71 / 121 / 171, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+
+## 2026-12-24 – Mock 24
+- 160 questions, template T4 (same topic at the same place), 99/51/10; hard by section 2/5/1/2; answers 40 each. 23 question images on 11 questions, 19 solution figures, all looked at. `verify.py` solved 72 of the 80 maths and reasoning questions by code; the 8 figure and relation questions by eye. `checks: none failed`.
+- Dedup against 109,620 records: 0 repeats, 17 kept with a written reason. Ideas searched before writing; nearest matches of all 160 read by eye, again after each replacement.
+- Uploader test with a stub database: 160 EN + 160 HI, right ids, 42 images, 0 errors.
+- Constable Mock 50 and two chapter tests (450 rows) came in during the build; all 160 run against the new rows only and the close rows read by eye. 2 questions (both on PIL) changed because of them. All stores looked at again just before saving: no change.
+- Current affairs facts and changed laws checked by web search.
+- Lesson: PIL is nearly full (cases, words, who may file, costs, pioneers). Search the case name and the subject of the case before writing.
+- Lesson: three-link family relations are used up in both directions; use chains of four links and look up the answer in both directions.
+- Lesson: `git fetch --depth 1` in the shallow clone breaks the fast-forward; `git fetch --deepen=30` repairs it.
+- Used now: right triangle 280-294-406 (free up to 480: 362, 395); walk order South-R-L-R-R-R; turns South -45 +135 +135; number rules a^2+b on places, ab+10, last two digits multiplied less the first, 2 x place + 3, +268, multiples of 31, ratio 12:9:4; codes place + 20, 2 x place + 7, sum + 7, letters and digit -6, last half reversed in front; letter group +8 +3 with the last letter first; series falls of 21 with letters +5 +6, gaps 7 9 11 13 15 with letters +6 +5 +4 +3 +2, +3 -4 +5 -2, +64 -27, x5 less 3, +171, +167, letter pairs -4 +6, opposite letters -5; letters unchanged in a mirror; letters -2 with x3; signs P W J C for / x + -; relations sister's husband's brother's wife, wife's sister's father-in-law, mother's mother's father, wife's mother's brother's wife.
 
 ## 2026-12-24 – Sectional Set 20
 - 4 x 40 questions, level band 18-25; hard by section 2 / 5 / 1 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 26 solution figures, all looked at.
