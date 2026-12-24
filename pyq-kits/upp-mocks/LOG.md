@@ -268,6 +268,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 23 | Ras, Chhand, Alankar | upch.ras-chhand-alankar | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 30 | 0 repeats, 2 looked at and kept | passed | not yet |
 | 24 | Vartani and Vakya Shuddhi | upch.vartani-vakya-shuddhi | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 19 | 0 repeats, 26 looked at and kept | passed | not yet |
 | 25 | RTI, Corruption, Lokpal, Lokayukta, CVC and CBI (SI) | upch.si-rti-corruption-lokpal | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/37/38/38 | 22 | 0 repeats, 3 looked at and kept | passed | not yet |
+| 26 | Sahitya 1: Adikal to Ritikal | upch.hindi-sahitya-adikal-ritikal | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/39/38/36 | 21 | 0 repeats, 4 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1370,3 +1371,19 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: the same number (7 years, 5 years or 70) is the answer in several of these Acts; keep two such "whichever is earlier" questions with the same answer in different tests.
 - Lesson: run the in-test check with the answer text in both languages; "President", "Governor" and "Commission" slip into other stems.
 - Sources and the new index (16,850 mock and chapter questions) are in the private store (`ch-si-rti-corruption-lokpal.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Chapter-wise tests: Sahitya 1, Adikal to Ritikal (Lane A, tenth General Hindi chapter)
+- 150 questions in 6 tests; each test has 5 on the division into periods and the critics, 6 Adikal, 9 Bhaktikal, 5 Ritikal (30 / 36 / 54 / 30). Hindi only, the same on both papers. No figures.
+- Dedup: before writing, all literature rows of the bank and the stores were listed (1,344) and the 675 on the periods before the modern one were read; every poet, work and line was searched in question, answer and options, both ways round. Last check 0 repeats against 95,560 records (bank, UPP mocks up to Mock 45 and Set 42, chapters 1-25, UP Police SI up to Mock 19 and Set 16, Group D with `others.jsonl`, Station Master mocks and live list). 2 questions were replaced after the first check: a verse already used in an SI mock and a fact close to a sectional set. The store versions were the same before the last check, before saving and before the push.
+- Every quoted verse was compared by its consonants alone with all stores and with `ch-ras-chhand-alankar`.
+- Solved again in the same chat from question and options with the key hidden: 150 of 150 match.
+- The right answer alone is the longest option in 37 of 150 and alone the shortest in 18, so nothing was reworded for length.
+- The CSVs were compared with the drafts by code (text, options, key, level, notes, rule, trick): 300 rows, no difference; nukta, chandrabindu and half letters are kept.
+- Checked on the web: 141 of 150 (Shukla's chapters on hindwi.org, INFLIBNET lessons, bharatdiscovery and others; some only as search extracts). For 9 no page was seen that settles the asked point, so they stand on common textbook knowledge: T1 Q7, T2 Q7, T3 Q7 (the poet was seen, the praise of the king was not), T4 Q10, T5 Q7, T6 Q11, T6 Q14 (the derivation was seen, not that it is Tasi's), T6 Q16 (seen under a shorter title), T6 Q22. Look at these once before upload.
+- Facts with more than one opinion name the historian (Shukla on the title of Bhushan and on 'raso', Grierson, Tasi, Varma, Mishrabandhu, Rasal, V.P. Mishra).
+- Left out on purpose: disputed dates, birthplaces and authorship; the Thakur line first drafted (not found on the web); who gave Bhushan his title without naming Shukla (sources differ).
+- Notes gap here = the poet, critic or term is not on the notes sheet.
+- Lesson: about 675 questions on these periods already existed; the famous lines and the plain work-to-poet pairs are nearly used up. Free ground was the critics and their books, names of periods, sects and gurus, terms, and less quoted lines.
+- `mocks.jsonl` is now 11.34 MB; the store's reading tool gives one text file only up to 11.53 MB. There is room for about 2-3 more chapters or mocks. After that the index must be split into two files and `dedup.py` told to read both.
+- Still open: `batch-uploader-chapter.html` has no `hindi` subject and no `upch.*` chapters (outside this folder, needs Ashish's yes).
+- Sources and the index (17,000 mock and chapter questions) are in the private store (`ch-hindi-sahitya-adikal-ritikal.json`, `mocks.jsonl`).
