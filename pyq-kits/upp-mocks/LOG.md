@@ -266,6 +266,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 21 | Muhavare and Lokoktiyan | upch.muhavare-lokoktiyan | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 22 | 0 repeats, 1 looked at and kept | passed | not yet |
 | 22 | Land Acquisition and UP Land Revenue (SI) | upch.si-land-acquisition-revenue | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 30 | 0 repeats, 6 looked at and kept | passed | not yet |
 | 23 | Ras, Chhand, Alankar | upch.ras-chhand-alankar | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 30 | 0 repeats, 2 looked at and kept | passed | not yet |
+| 24 | Vartani and Vakya Shuddhi | upch.vartani-vakya-shuddhi | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 19 | 0 repeats, 26 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1334,3 +1335,20 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Maths pairs used now: HCF-LCM 11 : 18; same remainder with HCF 43; partnership 7 : 10, joining after 5 months; discount 28 with gain 17; spending 42% and 24%; exam 62, 55 and 20; trains 184 m and 266 m; workers 33 → 44; work 24, 10, 45 → 60; CI–SI 17%; incomes 11 : 8 with spending 7 : 5; cost of 63 = price of 50.
 - Still free when tested (test again before use): longest sides 477, 522, 548, 551, 577; step pairs +15/−8, +16/−9, +18/−7, +19/−6, +21/−8; number codes last letter × length − first letter, 2 × (first + last); blanks a a b a c c; signs 2a² − b, a² − 4b; relation brother's daughter's son.
 - Sources and the new index (16,550 mock and chapter questions) are in the private store (`s42.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Chapter-wise tests: Vartani and Vakya Shuddhi (Lane A, ninth General Hindi chapter)
+- 150 questions in 6 tests: vartani 78, vakya shuddhi 72 (13 / 12 in each test, one after the other). Hindi only, the same on both papers. No figures. Types of sentences and unseen passages stand on the same notes sheet but are not in these tests.
+- Kinds: right spelling out of four, spelling by meaning, spelling in a blank, wrong word among four, right or wrong pair or group, place of the reph, spelling rules (doubling, nukta letter at the start, visarga, two noun suffixes); for sentences: right or wrong sentence, corrected form, wrong part, type of mistake, word to remove, word order, blank (case mark, joining word, fitting word).
+- Dedup: before writing, all 167 different questions of the two ids and 296 more of the stores and the bank that hold 'shuddh', 'vartani' and the like were listed and read, and about 230 words and 100 sentence ideas were tested in right and wrong spelling. UPP mocks ask neither topic under these ids; SI mocks ask 4 or 5 sentences a paper; spellings stand in the SI 2021 papers and the SSC GD Hindi part. After the first draft 4 sentences were changed because a mock has nearly the same line. Last check 0 repeats against 95,260 records (bank, UPP mocks up to Mock 45 and Set 42, chapters 1-23, UP Police SI up to Mock 19 and Set 16, Group D with its `others.jsonl`, Station Master mocks and live list). Set 42 and SI Mock 19 came in during the work; their new Hindi rows were read, no clash.
+- Solved again in the same chat from question and options with the key hidden: 150 of 150 match; 3 wrong options that could also be read as right were replaced after that reading.
+- The right answer alone is the longest option in 13 of 150 and alone the shortest in 15, so nothing was reworded for length.
+- The CSVs were compared with the drafts by code (text, options, key, level, notes, rule, trick): 300 rows, no difference; nukta, chandrabindu and half letters are kept.
+- Checked on the web: about 12 of the rarer or most disputed spellings (sangriheet, drashta, valmiki, bhartsana, aanuvanshik, sahasra, triteeya and others). The rest are standard dictionary forms and were not looked up one by one.
+- Left out on purpose: 'Vindhyachal parvat' (answer keys on the web disagree), eersha, tyauhar, vyang, vapis, ghanisht, words with a panchamakshar choice, gayi / gai, tattva and mahattva.
+- Notes gap here = the rule is not in the notes sheet (first vowel with -ik, short i inside a samas, visarga, doubling of aspirated letters, nukta letter at the start, case mark tied to a word, right word for a group, an animal's call or a good or bad event).
+- Lesson: `dedup.py` marks the question line only ('choose the right spelling'); the real check is the word or the sentence itself, in question, answer and options.
+- Lesson: `revcheck.py` gives some flags again (29 here), all from words like 'chihn' or 'kyonki' in the question line; none was the same fact.
+- Lesson: read every wrong sentence once for a second meaning: 'mere gareeb par' and 'vah neend nahin aai' are both good Hindi with another sense.
+- Lesson: more than 100 tested spellings are still free (upasthiti, purusharth, damaru, ghunghroo, rasayan, phalgun, kumudini and others); in sentences fixed gender words, 'ne' with other verbs and joining pairs are partly free.
+- Still open: `batch-uploader-chapter.html` has no `hindi` subject and no `upch.*` chapters (outside this folder, needs Ashish's yes).
+- Sources and the index (16,700 mock and chapter questions) are in the private store (`ch-vartani-vakya-shuddhi.json`, `mocks.jsonl`).
