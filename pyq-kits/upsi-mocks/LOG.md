@@ -38,8 +38,21 @@ Numbers only. Never write question text here: this repo is public.
 | 10 | 10 / 60 / 110 / 160 | 104/47/9 | 2026-12-23 | 0 repeats, 13 looked at and kept, added to the index | passed | not yet |
 | 11 | 11 / 61 / 111 / 161 | 104/47/9 | 2026-12-23 | 0 repeats, 17 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 12 | 12 / 62 / 112 / 162 | 104/47/9 | 2026-12-23 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 13 | 13 / 63 / 113 / 163 | 104/47/9 | 2026-12-24 | 0 repeats, 10 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next sectional set: Set 13 (s13)** – ids 13 / 63 / 113 / 163, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+**Next sectional set: Set 14 (s14)** – ids 14 / 64 / 114 / 164, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+
+## 2026-12-24 – Sectional Set 13
+- 4 x 40 questions; hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 24 solution figures, all looked at.
+- Dedup against 99,210 records: ideas searched before writing, nearest matches of all 160 read by eye; about 40 written questions replaced or given new numbers after that; final check 0 repeats, 10 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. The two current affairs facts (September 2026 and a border project) and the changed laws checked by web search.
+- Uploader test with a test database: 4 tests, 320 question docs, 46 images, right ids, 0 errors.
+- Constable Mock 42 and two chapter tests (450 new rows) came in during the build; all 160 run against the new rows only. 2 Hindi questions changed because of them (one-word phrase, kind of noun). All four stores looked at again just before saving: no change.
+- Lesson: compare the SET of numbers of each finished sum with the whole bank. It found a work sum with the same three numbers asked the other way round and a remainder question with the same three divisors.
+- Lesson: `norm()`-style cleaning that removes commas breaks number series ("5, 12, 19" becomes one text). Remove only the comma inside a number, or a rule test shows "free" for every rule.
+- Lesson: a letter-number rule can be asked with numbers alone ("7 : 59"). Test it on number pairs too, not only on letters.
+- Lesson: almost every common code word is used. Have a word with no hit in the bank ready for BOTH words of a coding question.
+- Used now: right triangles 56-390-394 and 198-336-390; walk orders North-L-L-L-R-R, South-L-R-L-L-R, East-L-R-R-L-L, West-R-R-L-R-L; turn order East-R-R-L-L-L; number rules n(n+6), 12n+5, 2n^2+4, 7(a+b), 11 x place - 4, first two digits = 4 x last; codes 0/+6 by turns, gap of the two end letters, steps -2 to +3, halves change places then +4, -4/+3/-2/+5 by turns; series second difference 7 from 5, x3 / +7, fall 71 by 8 less, 2n + 4, 6, 8, letters +9/-4, letters -3 with +14, mixed +11 / -9, letter groups +6 -3 -2; odd letters -6 +4; signs +, ÷, − in the stars, − and ÷ exchanged.
 
 ## 2026-12-23 – Sectional Set 12
 - 4 x 40 questions; hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 25 solution figures, all looked at.
