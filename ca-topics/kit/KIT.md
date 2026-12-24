@@ -107,3 +107,11 @@ Applies to the topic-wise compilation, both Rank Boosters (SSC and Railway) and 
 - The Hindi follows the same rules as the English: same points, same 4 to 5 points per heading, same boxes and tags, same 4 to 5 point explanations, same options in the same order. Style: the standard Hindi of SSC / RRB Hindi papers; digits stay 0-9; official Hindi names of ministries and bodies (गृह मंत्रालय, भारतीय रिज़र्व बैंक); scheme, mission, exercise and award names in Devanagari with the official English in brackets once; common abbreviations (ISRO, RBI, GDP) stay in Latin letters.
 - Write English that translates cleanly: one fact per point, no wordplay, no "the former / the latter".
 - New Rank Booster sections: list them in `ssc-booster.json` / `rrb-booster.json` as before; the workflow picks up their notes and questions by itself.
+
+## 8. UP current affairs (set `up-ca`, 24 Dec 2026)
+- For the UP Police courses. `sets.json` shows it in the app; `up-ca.json` holds the names (English and Hindi), the months and the six sections: `upca.schemes`, `upca.economy`, `upca.projects`, `upca.governance`, `upca.awards-sports`, `upca.places`.
+- Notes `<section id>.json`: one part per quarter, newest first. `month` = the last month of the quarter.
+- Topic list: Drishti IAS "Consolidation (Uttar Pradesh)" of the month (and other UP lists). Same rules as section 3: facts in own words, 4 to 5 points under each heading.
+- Questions `kit/bank/up-2026.csv` (qNum 1-25 in every section, Test 1). Next qNum = 26, testNum 2. The daily practice does not read this file.
+- Dedup against the bank files AND the private UP Police, Group D and Station Master stores before writing: many UP events of 2026 are already asked there.
+- To do: December after the 24th; a second test per section.
