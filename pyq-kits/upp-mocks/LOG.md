@@ -102,8 +102,10 @@
 | 42 | GK 42, Hindi 92, Numerical 142, Reasoning 192 | 70/64/16 | 2026-12-24 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
 | 43 | GK 43, Hindi 93, Numerical 143, Reasoning 193 | 70/64/16 | 2026-12-24 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 44 | GK 44, Hindi 94, Numerical 144, Reasoning 194 | 70/64/16 | 2026-12-24 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
+| 45 | GK 45, Hindi 95, Numerical 145, Reasoning 195 | 70/64/16 | 2026-12-24 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
+| 46 | GK 46, Hindi 96, Numerical 146, Reasoning 196 | 70/64/16 | 2026-12-24 | 0 repeats, 3 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 45** (`s45`, ids 45 / 95 / 145 / 195), level 70/64/16 (tenth set of band C).
+**Next set: Sectional Set 47** (`s47`, ids 47 / 97 / 147 / 197), level 70/64/16 (twelfth set of band C).
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -1760,3 +1762,20 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: before the last save read the whole question list of a chapter that came in meanwhile, not only the tool's list: general history (old charters) is asked in Mental Aptitude too.
 - Still open: `batch-uploader-chapter.html` has no `upch.*` chapters (outside this folder, needs Ashish's yes).
 - Sources and the new index (`mocks.jsonl` 16,450 rows, 11.46 MB; `upp-old.jsonl` 4,500 rows) are in the private store (`ch-human-rights-nhrc.json`, `mocks.jsonl`). NO ROOM LEFT: whoever saves the next mock, set or chapter MUST split first (step 8 in `kit/README.md`), keep the 4,500 rows that are already in `upp-old.jsonl`, and put both files on the private page. After a split every chat must fetch both files again.
+
+## 2026-12-24 – Sectional Set 46 (eleventh set of band C)
+- GK 38, Hindi 37, maths 34, reasoning 41 (70/64/16); 21 question figure images (6 questions), 14 solution figures; answers A40 B38 C36 D36. UP GK 2, cyber and GST 1, science news 1, defence news 0.
+- Last kit check 0 repeats against 97,220 records (bank, all UPP mocks up to Mock 49 and Set 45 with `upp-old.jsonl`, all chapters up to 44, UP Police SI up to Mock 23 / Set 20, Group D up to Mock 50 / Set 25, Station Master, Group D PYQs 2022, 2024, 2025); 3 looked at and kept.
+- UPP Mock 49, chapters 43 and 44, UP Police SI Mock 23 and Sets 19 and 20 came in during the work. The questions of the new mocks and sets were read by eye; chapters 43 and 44 (law topics) were compared by the nearest list and the kit. One finished GK question was in SI Set 20 and was replaced.
+- The nearest list on the finished drafts found more than 20 clashes that the check of the idea lines had called free (15 GK; same names in a Venn question; same pair of per cents in a price question; same scene in fraction, average and row questions). The kit had marked none of them.
+- 71 maths and reasoning answers re-solved by code, the 4 option-figure questions by looking at the figures, none wrong; revcheck.py 0 flags; checks.py: none failed.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 35 images, 0 errors.
+- Checked on the web: the current affairs facts, the festival, Swiss horn, Survey of India and Malwa facts. NOT checked on the web, general knowledge only: the other GK facts and the one-line plots in the Hindi literature questions (Q42, 51, 61, 63, 67, 74; the book and author of Q61 were confirmed, its plot not; Q63 was searched and not confirmed).
+- Turned/mirrored objects used now: toothpaste tube with its cap (90° anticlockwise), toy ship with smoke (mirror on the left). Matrix: gift boxes (colour, mark, loops of ribbon). Turn question: North-East, 45° and 135° anticlockwise, 270° clockwise, end South-East. Walks: back and forth W E W; W L R; E L L; three places; two persons N R and S L. Right triangles: longest sides 689, 697, 701, 769. Clock 7:52. Calendar 26 March → 17 October 2027 (Friday → Sunday).
+- Weekday pairs (start day → answer) never used in "what day will it be" questions: Thursday → Thursday, Thursday → Sunday, Sunday → Sunday. All the others are used at least once.
+- Codes and rules used now: (first + last letter) × number of vowels; vowels +3, consonants −2; order of letters 3-4-1-2-6-5; sign (a + b)² − a. Series: +27/−10; gaps 7, 13, 23, 37; letter +3, +7, +11, +15; triples +6/+3/−8; letter −10 with gaps 6, 10, 16, 24, 34. Blanks k l l t t k. Seating: tables joined like the letter T. Blood relation: father's father's brother. Syllogism all, all, no with only I right. Venn: two separate circles in one; two groups without the third; only one of two. Dictionary groups BUT- and SER-.
+- Maths pairs used now: rods 225 : 405 : 540; add 7 for 15, 28, 42; HCF pair 18 and 7; ages 48 years, 4 years, 5 times; ratios 5 : 9 and 6 : 7; notes 5 : 4 : 3; partnership 13 : 10 (joining after 4 months); workers 27 × 40 = 45 × 24; tank 3/4 → 2/5; compound interest 34% for two years; simple interest 9.5% for 4 years; discounts 14% and 25%; price up 45%, bill up 16%; marks 26% and 47% with 37 and 26; trapezium 47, 65, 30; block 36, 24, 18.
+- Price up + bill up pairs that give a whole answer and are still free: 36/19, 40/12, 40/26, 48/11, 50/35, 52/14, 55/24, 56/17, 60/12, 60/20, 60/28, 64/23, 70/19, 72/29, 75/40 (test again before use).
+- Still free when tested (test again before use): longest sides 362, 452, 514, 519, 538, 543, 577, 586, 595, 606, 613, 615, 617, 663, 673, 677; step pairs +16/−9, +18/−7, +19/−6, +21/−8, +25/−12; gaps 2n² − 1, 3n² − 1, 2n² + n, n² + 5; signs a² − 4b, ab − a + 2b, 3ab − a, 7a + b, 2ab − 3b; codes half of the sum, last² − first, 2 × largest + length; letter +4, +7, +10, +13 and +9, +7, +5, +3.
+- INDEX SPLIT: 4,950 old rows (up to Mock 33 and Set 30) were moved unchanged to `upp-old.jsonl`. Now `mocks.jsonl` has 11,650 rows (8.10 MB) and `upp-old.jsonl` 9,450 rows (5.99 MB). Room for about 25 more mocks, sets or chapters. Every chat must take BOTH files again.
+- Sources and both index files are in the private store (`s46.json`, `mocks.jsonl`, `upp-old.jsonl`).
