@@ -294,6 +294,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 40 | Sahitya 5: Dialects, Rajbhasha, Magazines | upch.hindi-boliyan-rajbhasha | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 28 | 0 repeats, 6 looked at and kept | passed | not yet |
 | 41 | Other Acts Asked (SI) | upch.si-other-acts | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 30 | 0 repeats, 3 looked at and kept | passed | not yet |
 | 42 | UP Economy, Transport, Power, Schemes | upch.up-gk-economy-transport | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/37/38 | 28 | 0 repeats, 3 looked at and kept | passed | not yet |
+| 43 | Mental Aptitude 1: Law and Order, Rule of Law, Public Interest, Crime Control | upch.mental-aptitude-law-order-rule-of-law | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 30 (really 85, see entry) | 0 repeats, 1 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1729,3 +1730,15 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Passage theme: a puncture mender picks nails off the road with a magnet.
 - `mocks.jsonl` is 11.19 MB with 16,150 rows and `upp-old.jsonl` has 4,500 rows. Room for about 2 more mocks, sets or chapters: whoever adds after that must split first (step 8 in `kit/README.md`).
 - Sources and the new index are in the private store (`m49.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Chapter-wise tests: Law and Order, Rule of Law, Public Interest, Crime Control (Lane C, first Mental Aptitude chapter, chapter 43)
+- 150 questions, 6 tests of 25, EN+HI; levels T1-4 18/6/1, T5 15/8/2, T6 14/9/2; answers A38 B38 C37 D37. No figures. Parts: crime control 47, law and order 45, public interest 30, rule of law 28. Short facts and situation questions are mixed, as real papers have almost no pure situation questions.
+- Notes gaps: 30 are marked (5 per test, the kit's limit), but 85 questions are on points that the notes sheet `ma_law_order.py` does not have. The sheet should grow before it is sold with these tests.
+- Dedup: 0 repeats, 1 looked at and kept, against 100,320 records (bank, UPP up to Mock 49 and Set 45, chapters up to 42, UP Police SI up to Mock 22 / Set 19, Group D, Station Master). Nearest list of all 150 read by eye; `revcheck.py` flags read. 4 finished questions replaced after reading by eye; `dedup.py` had marked none of them (they clashed with SI Mock 3, SI Mock 10, SI Set 8 and chapter si-bnss). Mock 49 came in during the work: GK part read, no clash.
+- Solved a second time in the same chat from question and options only: no difference with the key. This is not an independent solve. CSVs compared with the sources by code (text, options, key, level, solution): 300 rows, no difference. The right answer alone is the longest option in 24 of 150 (EN) and 40 of 150 (HI).
+- Sources: 54 list a web page (some are law or news sites, read as extracts). The rest stand on the notes sheet, standard texts or plain police duty. Not opened on the web, so look once before upload: BNSS sections T1 Q14, 19, 20; T2 Q18; T3 Q5, 13; T4 Q10 (Arms Act); T5 Q4; cases and books T1 Q6, 17, 23; T2 Q16; T3 Q10, 14; T4 Q9; T5 Q7, 18, 19.
+- Re-check before upload (can move): rule of law index T3 Q4, T6 Q20; app and services T1 Q24, T2 Q10, T4 Q21; Samadhan Diwas days T1 Q15, T6 Q16; helplines T1 Q21, T2 Q22, T3 Q22, T4 Q25, T5 Q17.
+- Left out on purpose: the exact day UP-100 became 112 (sources give two dates); the fine in s. 34 of the Police Act; whether some later amendments are in force.
+- Lessons: SI mocks and sets have many law and police facts, search them by topic word before writing. In situation questions the right action comes out longest by itself: shorten it, and make the wrong ones full actions.
+- Still open: `batch-uploader-chapter.html` has no `upch.*` chapters (outside this folder, needs Ashish's yes).
+- Sources and the new index (`mocks.jsonl` 16,300 rows, 11.33 MB; `upp-old.jsonl` 4,500 rows) are in the private store (`ch-mental-aptitude-law-order-rule-of-law.json`, `mocks.jsonl`). Not split yet. Room for ONE more mock, set or chapter at most: whoever saves next must check the size, and split (step 8 in `kit/README.md`) if it would pass 11.5 MB. After a split fetch every index file on the private page.
