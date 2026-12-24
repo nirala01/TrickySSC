@@ -43,8 +43,9 @@
 | 39 | T3 | 70/64/16 | 2026-12-23 | 0 repeats, 15 looked at and kept, added to the index | passed | not yet |
 | 40 | T4 | 70/64/16 | 2026-12-23 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 | 41 | T5 | 70/64/16 | 2026-12-23 | 0 repeats, 5 looked at and kept, added to the index | passed | not yet |
+| 42 | T6 | 70/64/16 | 2026-12-24 | 0 repeats, 5 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 42** – template T6 (Hindi → Numerical core → Mixed (part) → GK → Mixed (rest)), level 70/64/16 (seventh mock of band C).
+**Next: Mock 43** – template T1 (Numerical core → GK → Hindi → Mixed), level 70/64/16 (eighth mock of band C).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -1015,3 +1016,17 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: Section 187 has two windows (40 and 60 days), Section 163 two periods (2 and 6 months): name the case fully so that only one fits.
 - Left for later chapters: old-to-new section numbers (`si-ipc-crpc-conversion-bsa`).
 - Sources and the new index (13,550 mock and chapter questions) are in the private store (`ch-si-bnss-procedure-arrest-bail.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Mock 42 done (seventh mock of band C)
+
+- T6, 150 questions: Hindi 37, maths 33, GK 38, reasoning 42; level 70/64/16; answers A38 B37 C38 D37; UP GK 2, cyber 1, science news 1, defence news 0; 22 question figures (7 questions), 75 solution figures (one for every maths and reasoning question), all looked at. 71 answers re-solved by code, the 4 figure questions checked by eye.
+- Dedup: last kit check 0 repeats against 99,980 records (bank, all UPP mocks up to Mock 41, sets up to 38, chapter tests, Group D up to Mock 50 / Set 25, UP Police SI up to Mock 15 / Set 12, Station Master); wider list also has the Group D PYQs 2022, 2024, 2025; 5 looked at and kept with a written reason. The first draft had 2 marked as repeats and 12 to look at; the nearest lists showed more, and 32 questions were replaced or changed in all.
+- The chapter tests on letters, noun and avyay and on BNSS procedure came into the store during the work; they changed nothing.
+- Lesson: "the net turn is free" must be tested on every way of writing a turn ("45 degrees in the clockwise direction" as well as "45° clockwise"); one pair listed as free in the Mock 41 entry (East, net 90) was used in Mock 10.
+- Lesson: search the everyday-chemistry idea by the object and by the act; two replacements in a row (soda, lemon-juice writing) were used before.
+- Turned / mirrored objects now used: toy tractor (mirror on the left), reading lamp with a book (90° anticlockwise); matrix: rockets (colour, window, flames). Venn: all three circles cut each other.
+- Direction set-ups: N-R 291 m; S-R-L-R 357 m SW; W-R-R-L-L 312 m NW; two persons W-R and S-L 466 m; N-W places → SE; turns from E: −45, +225, −45 → SW (net 135).
+- Free pairs of start and net turn, tested by code: North with net 45, 225, 270 or 315; North-East with 45; East with 45 or 270; South with 270 or 315; South-West with 180; North-West with 225.
+- Code and sign rules used: letters +3, +7 by turns; +5, −1, +2 repeated (asked backwards); number = second + last letter; sign 7a − 4b. Series: × 3 / − 6; × 2 + 3 / × 3 − 2; letter pairs +5, +7; letter groups +3, +5, −1; letter-number +5 with gaps 7, 11, 15, 19. Blanks: group of five with a double letter at the end.
+- Seating: five in a row facing South. Puzzle: four women, four shops. Clock 10:26. Average raised by one bar, a fair after every 45 days, Venn "how many more".
+- Sources and the new index (13,700 mock and chapter questions) are in the private store (`m42.json`, `mocks.jsonl`).
