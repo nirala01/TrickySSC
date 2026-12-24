@@ -32,8 +32,9 @@ Numbers only. Never write question text here: this repo is public.
 | 26 | T2 | 90/57/13 | 2026-12-24 | 0 repeats, 18 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 27 | T3 | 90/57/13 | 2026-12-24 | 0 repeats, 22 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 28 | T4 | 90/57/13 | 2026-12-24 | 0 repeats, 14 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 29 | T1 | 90/57/13 | 2026-12-24 | 0 repeats, 20 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 29** – template T1 (`../upsi/2026/s1`), level 90/57/13 (band 26-35 in BLUEPRINT.md and checks.py; Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+**Next: Mock 30** – template T2 (`../upsi/2026/s2`), level 90/57/13 (band 26-35 in BLUEPRINT.md and checks.py; Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -66,6 +67,18 @@ Numbers only. Never write question text here: this repo is public.
 | 25 | 25 / 75 / 125 / 175 | 99/51/10 | 2026-12-24 | 0 repeats, 19 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 26 (s26)** – ids 26 / 76 / 126 / 176, level band of Sets 26-35 (Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+
+## 2026-12-24 – Mock 29
+- 160 questions, template T1 (same topic at the same place), 90/57/13; hard by section 3/6/1/3; answers 40 each. 20 question images on 12 questions, 24 solution figures, all looked at. Maths and reasoning answers re-solved: 78 by code, 2 figure questions by eye. `checks: none failed`.
+- Dedup against 112,370 records: 0 repeats, 20 kept with a written reason. Nearest matches of all 160 read by eye, again after replacements.
+- Sectional Set 25 (160 rows) came in during the build; its whole question list was read and the dedup repeated. 2 questions changed because of it (1 right triangle, 1 family chain). All stores looked at again just before saving.
+- Uploader test with a stub database: 160 EN + 160 HI, right ids, answers equal to the key, 44 images, 0 errors.
+- Current affairs facts, the BNSS and IT Act sections, the Ethics Committee and the cable TV law checked by web search. NOT confirmed on the web, general knowledge only: most of the Hindi literature facts and of the older GK facts, Acts and Articles.
+- Lesson: about 25 finished drafts were repeats that the number and idea search had not shown: the same object with the same discount rate, the same start and turns in another order, the same bells-type story, a calendar question two days away from an old one, the same family chain with one gender changed.
+- Lesson: compare a family chain with the last person's gender changed as well, and turn questions as a set of three turns in any order.
+- Lesson: calendar questions between two dates of 2027 are nearly full; go backwards in time or cross into 2028.
+- Lesson: a quick scan of capital-letter words in all stores gives free code words; short everyday words are still free.
+- Used now: right triangle 235-564-611 (free up to 480: 362); walk orders West-L-L-R-L-L, North-L-R-L-R-R-L; turns SW +270 -45 +180; board turned by -135; Articles 184, 192, 197, 218, 263, 343; Section 401 BNSS; Sections 25 and 63 IT Act; number rules 4n^2-1, twice a cube, a^2+b^2-ab, y(x+3), x2-5, x2+7, gaps 9 +13; signs 3a-b^2, ab+a, a^2-ab+3b; letter = 3 x place + 4, word = 3 x sum + length; code +9 -5 by turns; letter group +5 -4 +7 -5, letter set +9 -6, pairs +10 / +3, letters +5 with -16, letters +4 -7 +5, letter +6 with number x3; relations brother's daughter's husband's father, mother's brother's wife's father, daughter's husband's mother's sister, wife's sister's husband's brother, wife's sister's daughter's son.
 
 ## 2026-12-24 – Sectional Set 25
 - 4 x 40 questions, level band 18-25 (last set of it); hard by section 2 / 5 / 1 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 25 solution figures, all looked at. `checks: none failed`.
