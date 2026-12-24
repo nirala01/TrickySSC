@@ -62,7 +62,7 @@ def inner(e):
         elif 'ap' in k: o+=c.get_text()
         elif 'n' in k: o+=f'<b style="color:#B3261E">{c.get_text()}</b>'
         elif c.name=='br': o+='<br>'
-        elif c.name in('b','i','em','strong','u','sub','sup'): o+=f'<{c.name}>{inner(c)}</{c.name}>'
+        elif c.name in('b','i','em','strong','u','s','sub','sup'): o+=f'<{c.name}>{inner(c)}</{c.name}>'
         else: o+=inner(c)+(' ' if c.name in('div','p') else '')
     return o
 txt=lambda e:e.get_text(' ',strip=True)
@@ -136,7 +136,7 @@ def tricky(page):
         if h and PRAC.search(txt(h)) and x.find('a') and not x.find(['table','ul','ol']) and len(txt(x))<400: x.extract()
     for x in root.select('.box,.callout'):   # "Where it comes in CGL": an SSC line, not for the UP Police notes
         k=x.find(class_=['t','tag'])
-        if k and re.search(r'CGL|SSC',txt(k)): x.extract()
+        if k and 'trick' not in (x.get('class') or []) and re.search(r'CGL|SSC',txt(k)): x.extract()
     for o in root.select('.ov'): o.replace_with(''.join(ch+'\u0305' for ch in o.get_text()))   # recurring-decimal bar: 0.3̅
     for b in root.find_all(['b','strong']):   # "<b>Rule</b><span>text</span>" must not join into one word
         n=b.next_sibling
