@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>TrickySSC — Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#0F1117;--surface:#1A1D27;--surface2:#22263A;--border:#2E3350;--orange:#FF6B00;--orange2:#FF8C38;--green:#00C47A;--red:#FF4757;--blue:#4E8EFF;--text:#E8EAF0;--muted:#8A90A2;}
+body{font-family:'Noto Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;}
+a{color:var(--blue);text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+#authGate{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:100;padding:1rem;}
+.auth-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:2.2rem;width:100%;max-width:380px;text-align:center;}
+.logo{font-family:'Rajdhani',sans-serif;font-weight:700;color:var(--orange);}
+.auth-card .logo{font-size:1.8rem;}
+.auth-sub{font-size:.85rem;color:var(--muted);margin:.25rem 0 1.6rem;}
+.btn{background:var(--orange);color:#fff;border:0;border-radius:10px;padding:.7rem 1.1rem;font-weight:600;font-size:.9rem;}
+.btn:disabled{opacity:.5;cursor:default;}
+.btn.ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border);}
+.btn.sm{padding:.4rem .7rem;font-size:.78rem;border-radius:8px;}
+.err{color:var(--red);font-size:.82rem;margin-top:.9rem;display:none;}
+#topbar{display:none;align-items:center;gap:.8rem;flex-wrap:wrap;padding:.8rem 1rem;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20;}
+#topbar .logo{font-size:1.25rem;}
+#topbar .sp{flex:1;}
+#topbar .who{font-size:.75rem;color:var(--muted);}
+main{display:none;max-width:1180px;margin:0 auto;padding:1rem;}
+.banner{background:#3a2a00;border:1px solid #8a6500;color:#ffd35c;border-radius:10px;padding:.6rem .9rem;margin-bottom:1rem;font-size:.82rem;}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1rem;margin-bottom:1rem;}
+.panel h2{font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.15rem;}
+.panel .hint{font-size:.78rem;color:var(--muted);margin-bottom:.8rem;line-height:1.5;}
+.gate{text-align:center;padding:1.6rem 1rem;}
+.gate .big{font-size:2rem;margin-bottom:.4rem;}
+.gate p{color:var(--muted);font-size:.82rem;max-width:560px;margin:.6rem auto 0;line-height:1.55;}
+.syncrow{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;font-size:.78rem;color:var(--muted);}
+.syncrow .sp{flex:1;}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.7rem;}
+.rule label{display:block;font-size:.74rem;color:var(--muted);margin-bottom:.25rem;}
+.rule input{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:.5rem .6rem;font-size:.9rem;font-family:'JetBrains Mono',monospace;}
+.funnel{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;}
+.fstep{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.7rem;}
+.fstep .v{font-family:'Rajdhani',sans-serif;font-size:1.5rem;font-weight:700;}
+.fstep .l{font-size:.74rem;color:var(--muted);}
+.fstep .p{font-size:.72rem;color:var(--green);margin-top:.15rem;}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.7rem;}
+.card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:.85rem;cursor:pointer;text-align:left;color:var(--text);transition:border-color .15s;}
+.card:hover{border-color:var(--orange2);}
+.card.on{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange) inset;}
+.card .t{font-size:.78rem;font-weight:600;color:var(--orange2);}
+.card .v{font-family:'Rajdhani',sans-serif;font-size:1.9rem;font-weight:700;line-height:1.15;}
+.card .s{font-size:.74rem;color:var(--muted);line-height:1.5;}
+.card .s b{color:var(--text);font-weight:600;}
+.card .x{font-size:.7rem;color:var(--muted);margin-top:.45rem;border-top:1px dashed var(--border);padding-top:.4rem;line-height:1.55;}
+.controls{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem;align-items:center;}
+.controls input,.controls select{background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:.45rem .6rem;font-size:.82rem;font-family:inherit;}
+.controls input{flex:1;min-width:150px;}
+.count{font-size:.78rem;color:var(--muted);}
+.msg textarea,.msg input{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:.55rem .65rem;font-size:.82rem;font-family:inherit;margin-bottom:.45rem;}
+.msg textarea{min-height:120px;line-height:1.5;resize:vertical;}
+.msg .tag{display:inline-block;font-size:.68rem;background:#3a2a00;color:#ffd35c;border-radius:6px;padding:.1rem .4rem;margin-left:.4rem;vertical-align:middle;}
+.row{display:grid;grid-template-columns:1.5fr .7fr .9fr 1.1fr auto;gap:.6rem;align-items:center;padding:.6rem .2rem;border-bottom:1px solid var(--border);}
+.row.head{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;}
+.row .nm{font-weight:600;font-size:.86rem;word-break:break-word;}
+.row .ct{font-size:.72rem;color:var(--muted);word-break:break-all;}
+.row .num{font-family:'JetBrains Mono',monospace;font-size:.82rem;}
+.row .sub{font-size:.7rem;color:var(--muted);}
+.pill{display:inline-block;font-size:.66rem;border-radius:6px;padding:.08rem .38rem;font-weight:600;}
+.pill.paid{background:rgba(0,196,122,.15);color:var(--green);}
+.pill.free{background:rgba(255,255,255,.07);color:var(--muted);}
+.pill.app{background:rgba(78,142,255,.15);color:var(--blue);}
+.acts{display:flex;gap:.35rem;}
+.acts a{display:inline-block;padding:.35rem .55rem;border-radius:8px;font-size:.74rem;font-weight:600;border:1px solid var(--border);background:var(--surface);color:var(--text);}
+.acts a.wa{color:var(--green);}
+.acts a.off{opacity:.3;pointer-events:none;}
+.more{text-align:center;padding:.9rem 0 .2rem;}
+.empty{text-align:center;color:var(--muted);padding:1.6rem 0;font-size:.85rem;}
+@media(max-width:720px){
+  .row{grid-template-columns:1fr auto;}
+  .row.head{display:none;}
+  .row > div:nth-child(2),.row > div:nth-child(3),.row > div:nth-child(4){grid-column:1;}
+  .row .acts{grid-column:2;grid-row:1 / span 4;flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<div id="authGate">
+  <div class="auth-card">
+    <div class="logo">TrickySSC Marketing</div>
+    <div class="auth-sub">Admin sign-in required</div>
+    <button class="btn" id="googleBtn" onclick="googleLogin()">Sign in with Google</button>
+    <div class="err" id="authErr"></div>
+  </div>
+</div>
+
+<div id="topbar">
+  <div class="logo">TrickySSC · Marketing</div>
+  <a href="candidates.html">Candidates</a>
+  <a href="admin-premium.html">Premium</a>
+  <div class="sp"></div>
+  <div class="who" id="whoAmI"></div>
+  <button class="btn ghost sm" onclick="adminLogout()">Logout</button>
+</div>
+
+<main id="main">
+  <div class="banner" id="demoBanner" style="display:none">SAMPLE DATA — made-up candidates for previewing the layout. Nothing here is read from Firestore.</div>
+
+  <div class="panel" id="gatePanel">
+    <div class="gate">
+      <div class="big">📣</div>
+      <h2>Segments are not built yet</h2>
+      <div id="gateCounts" class="count" style="margin:.4rem 0 .9rem">Checking database size…</div>
+      <button class="btn" id="buildBtn" onclick="buildSegments(true)">Build segments</button>
+      <p>The first build reads every candidate and every attempt once, then keeps a summary in this browser. After that, <b>Refresh</b> reads only what changed since the last build. This page only reads; it sends nothing and changes nothing for students.</p>
+      <div class="err" id="buildErr"></div>
+    </div>
+  </div>
+
+  <div id="board" style="display:none">
+    <div class="panel">
+      <div class="syncrow">
+        <span id="syncInfo"></span><span class="sp"></span>
+        <button class="btn sm" id="refreshBtn" onclick="buildSegments(false)">Refresh (new activity only)</button>
+        <button class="btn ghost sm" onclick="if(confirm('Read every candidate and every attempt again?')) buildSegments(true)">Full rebuild</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Funnel</h2>
+      <div class="hint">All registered candidates. The percentage is the share of the step before it.</div>
+      <div class="funnel" id="funnel"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Rules</h2>
+      <div class="hint">Change a number and every group below is counted again. Saved in this browser.</div>
+      <div class="rules">
+        <div class="rule"><label>"Recently active" means seen in the last … days</label><input type="number" min="1" id="rRecent"></div>
+        <div class="rule"><label>"Heavy" means at least … tests given</label><input type="number" min="2" id="rHeavy"></div>
+        <div class="rule"><label>"Gone quiet" means not seen for … days</label><input type="number" min="2" id="rQuiet"></div>
+        <div class="rule"><label>Offer Full Access when free mocks are finished in more than … exams</label><input type="number" min="1" id="rFull"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>By activity</h2>
+      <div class="hint">Every candidate is in exactly one of these groups. Tests = mocks, PYQs, chapter tests and chapter PYQ tests.</div>
+      <div class="cards" id="actCards"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Offer triggers</h2>
+      <div class="hint">Candidates who gave the last free mock of an exam and hold no pass for it. These overlap with the activity groups above.</div>
+      <div class="cards" id="trigCards"></div>
+    </div>
+
+    <div class="panel" id="listPanel" style="display:none">
+      <h2 id="listTitle"></h2>
+      <div class="hint" id="listHint"></div>
+      <div class="msg">
+        <div class="count" style="margin-bottom:.35rem">Message for this group <span class="tag">DRAFT — edit before use</span> &nbsp; {name} {exam} {tests} are filled in per candidate</div>
+        <input id="msgSub" placeholder="Email subject">
+        <textarea id="msgBody"></textarea>
+      </div>
+      <div class="controls">
+        <input id="q" placeholder="Search name, email or mobile">
+        <select id="fExam"></select>
+        <select id="fPay"><option value="">Paid + free</option><option value="free">No pass</option><option value="paid">Has a pass</option></select>
+        <select id="fReach"><option value="">Any contact</option><option value="email">Has email</option><option value="phone">Has mobile</option></select>
+        <select id="fSort"><option value="tests">Most tests first</option><option value="recent">Last seen first</option><option value="joined">Newest first</option></select>
+        <button class="btn ghost sm" onclick="exportCsv()">Export CSV</button>
+      </div>
+      <div class="count" id="listCount"></div>
+      <div class="row head"><div>Candidate</div><div>Tests</div><div>Last seen</div><div>Exams</div><div>Contact</div></div>
+      <div id="rows"></div>
+      <div class="more" id="more"></div>
+    </div>
+  </div>
+</main>
+
+<script type="module">
+// ── TSSC-MARKETING-V1 ───────────────────────────────────────────────────────
+// A read-only admin module, separate from candidates.html. It sorts every
+// registered candidate into activity groups and offer triggers so follow-ups can
+// be aimed at the right people. It writes nothing to Firestore.
+//   ?demo=1 shows made-up candidates and makes no Firestore call at all.
+const DEMO = new URLSearchParams(location.search).get('demo') === '1';
+const IST_TZ = 'Asia/Kolkata';
+const DAY = 86400000;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ── Exams: name, pass key and number of free mocks. Read from the app catalog
+// (flutter_app/catalog.json) so a new course appears here by itself; the list
+// below is only the fallback when that file cannot be read.
+let EXAMS = {
+  'ssc-cgl':{name:'SSC CGL',pass:'ssc-cgl-mocks',free:4}, 'ssc-chsl':{name:'SSC CHSL',pass:'ssc-chsl-mocks',free:2},
+  'ssc-mts':{name:'SSC MTS',pass:'ssc-mts-mocks',free:2}, 'ssc-gd':{name:'SSC GD',pass:'ssc-gd-mocks',free:2},
+  'rrb-ntpc':{name:'RRB NTPC',pass:'rrb-ntpc-mocks',free:3}, 'rrb-ntpc-ug':{name:'RRB NTPC UG',pass:'rrb-ntpc-ug-mocks',free:3},
+  'rrb-sm':{name:'RRB Station Master',pass:'rrb-sm-mocks',free:3}, 'rrb-group-d':{name:'RRB Group D',pass:'rrb-group-d-mocks',free:3},
+  'up-police-constable':{name:'UP Police Constable',pass:'up-police-constable-mocks',free:2},
+  'up-police-si':{name:'UP Police SI',pass:'up-police-si-mocks',free:2}
+};
+async function loadCatalog(){
+  try{
+    const c = await (await fetch('flutter_app/catalog.json', {cache:'no-store'})).json();
+    const m = {};
+    (c.exams || []).forEach(e => { if(e.id && e.pass) m[e.id] = { name:e.name || e.id, pass:e.pass, free:parseInt(e.free,10) || 0 }; });
+    if(Object.keys(m).length) EXAMS = m;
+  }catch(e){ console.warn('[marketing] catalog not read, using built-in exam list:', e.message); }
+}
+const examName = id => (EXAMS[id] && EXAMS[id].name) || (id === 'chapter' ? 'Chapter tests' : id);
+
+// ── What kind of test an attempt is. Mirrors candidates.html so both pages
+// count the same way; if a player starts writing a new field, change both.
+function isChapterAttempt(a){
+  const t = (a.type || a.mode || a.testType || a.category || a.kind || '').toString().toLowerCase();
+  if(t.includes('chapter') || t === 'cw' || t === 'chapterwise') return true;
+  if(a.chapterId || a.chapterName || a.chapterTestId || a.testKey || a.cwId) return true;
+  const ids = [a.testId, a._reportTestId, a.reportTestId, a.mockId, a.paperId].filter(Boolean).join(' ');
+  if(/_l\s*\d+_t\s*\d+/i.test(ids)) return true;
+  const has = v => v !== undefined && v !== null && v !== '';
+  if(has(a.level) && has(a.testNum)) return true;
+  const name = (a.mockName || a.examName || a.exam || a.testName || a.paperName || '').toString().toLowerCase();
+  return name.includes('chapter') || /level\s*\d[^]*test\s*\d/.test(name);
+}
+function isPyqChapterAttempt(a){
+  const t = (a.type || '').toString().toLowerCase();
+  if(t === 'pyq-chapter' || (t.includes('pyq') && t.includes('chapter'))) return true;
+  if(a.src === 'pyq' && (a.chapterId || a.chapter)) return true;
+  return /^cwp_/.test(String(a.lbKey || a.id || a._id || ''));
+}
+function attemptType(a){
+  if(a.type === 'typing') return 'typing';
+  if(isPyqChapterAttempt(a)) return 'pyqch';
+  if(isChapterAttempt(a)) return 'chapter';
+  const t = (a.type || a.mode || a.testType || a.category || '').toString().toLowerCase();
+  if(t.includes('mock')) return 'mock';
+  if(t.includes('pyq') || t.includes('paper')) return 'pyq';
+  if(a.mockId) return 'mock';
+  if(a.paperId) return 'pyq';
+  return (a.mockName || a.examName || a.exam || a.testName || '').toString().toLowerCase().includes('mock') ? 'mock' : 'pyq';
+}
+function mockNumber(a){
+  const raw = [a.mockNum, a.mockSeriesNum, a.mockNumber].find(v => v !== undefined && v !== null && v !== '');
+  const n = parseInt(raw, 10);
+  if(Number.isFinite(n) && n > 0) return n;
+  const m = [a.mockId, a.mockName, a.examName, a.testName, a.paperId].filter(Boolean).join(' ').match(/mock[\s._-]*(\d{1,3})/i);
+  return m ? parseInt(m[1], 10) : null;
+}
+const fixExam = ex => (ex === 'rrb-grpd' || ex === 'rrb-groupd') ? 'rrb-group-d' : ex;
+// Exam of an attempt, and whether it is a full mock of the exam's main list
+// (Tier 1 / CBT 1). Section tests, Tier 2, CBT 2, Paper II/III and the All India
+// Challenge do not count towards "gave the last free mock".
+function attemptExam(a, type){
+  const id = String((type === 'mock' ? (a.baseMockId || a.mockId) : (a.basePaperId || a.paperId)) || '').toLowerCase().trim();
+  const m = id.match(/^([a-z]+(?:-[a-z]+)*)_([a-z0-9-]*)/);
+  let exam = fixExam(m ? m[1] : ''), list = m ? m[2] : '';
+  if(!EXAMS[exam]){ exam = fixExam(String(a.exam || '').toLowerCase().trim()); list = String(a.tier || '').toLowerCase(); }
+  if(!EXAMS[exam]) return { exam:null, main:false };
+  const sectional = /__/.test(String(a.mockId || a.paperId || ''));
+  return { exam, main: type === 'mock' && !sectional && !/tier-?2|cbt-?2|paper|aic|sec/.test(list) };
+}
+const tsMs = x => !x ? 0 : x.toDate ? x.toDate().getTime() : x.seconds ? x.seconds * 1000 : (typeof x === 'number' ? x : (Date.parse(x) || 0));
+
+// ── Compact per-candidate record kept in this browser ───────────────────────
+// {id,n,e,p,c,la,app, t:{mock,pyq,chapter,pyqch,typing}, lt, ex:{exam:count}, fm:{exam:bitmask of main mocks 1-12 given}, g:[pass keys], full}
+function userRec(id, u){
+  return { id, uid:u.uid || id, n:u.name || u.displayName || '', e:u.email || '', p:u.phone || '',
+    c:tsMs(u.createdAt), la:Math.max(tsMs(u.lastActive), tsMs(u.dashboardLastOpened), tsMs(u.lastAppSeen), tsMs(u.lastAppOpen), tsMs(u.lastAppTest)),
+    app:!!u.appUser, t:{mock:0,pyq:0,chapter:0,pyqch:0,typing:0}, lt:0, ex:{}, fm:{}, g:[], full:false };
+}
+function addAttempt(r, a){
+  const type = attemptType(a);
+  r.t[type] = (r.t[type] || 0) + 1;
+  const when = tsMs(a.timestamp);
+  if(when > r.lt) r.lt = when;
+  if(type === 'typing') return;
+  if(type === 'chapter' || type === 'pyqch'){ r.ex.chapter = (r.ex.chapter || 0) + 1; return; }
+  const x = attemptExam(a, type);
+  if(!x.exam) return;
+  r.ex[x.exam] = (r.ex[x.exam] || 0) + 1;
+  if(x.main){ const n = mockNumber(a); if(n && n <= 12) r.fm[x.exam] = (r.fm[x.exam] || 0) | (1 << n); }
+}
+function grantOn(g){
+  if(!g || g.active !== true) return false;
+  const ms = tsMs(g.expiresAt);
+  return !g.expiresAt || !ms || ms > Date.now();
+}
+function applyEntitlement(r, d){
+  r.g = []; r.full = false;
+  if(!d) return;
+  const m = d.modules || {};
+  Object.keys(m).forEach(k => { if(grantOn(m[k])) r.g.push(k); });
+  r.full = grantOn(d.allAccess) || r.g.includes('all-mocks');
+}
+
+// ── Derived fields and groups ────────────────────────────────────────────────
+const DEFAULT_RULES = { recent:14, heavy:10, quiet:30, full:2 };
+let RULES = Object.assign({}, DEFAULT_RULES);
+try{ Object.assign(RULES, JSON.parse(localStorage.getItem('tsscMktRules') || '{}')); }catch(e){}
+
+const tests = r => r.t.mock + r.t.pyq + r.t.chapter + r.t.pyqch;
+const seen  = r => Math.max(r.la, r.lt, r.c);
+const paid  = r => r.full || r.g.length > 0;
+const hasPass = (r, exam) => r.full || (EXAMS[exam] && r.g.includes(EXAMS[exam].pass));
+function topExam(r){
+  let best = '', n = 0;
+  Object.keys(r.ex).forEach(k => { if(k !== 'chapter' && r.ex[k] > n){ n = r.ex[k]; best = k; } });
+  return best || (r.ex.chapter ? 'chapter' : '');
+}
+// Exams where the candidate gave the last free mock and holds no pass for it.
+function finishedFree(r){
+  return Object.keys(r.fm).filter(ex => EXAMS[ex] && EXAMS[ex].free > 0 && (r.fm[ex] & (1 << EXAMS[ex].free)) && !hasPass(r, ex));
+}
+const GROUPS = [
+  { key:'heavy', kind:'act', title:'A · Heavy users', what:() => `Seen in the last ${RULES.recent} days and gave ${RULES.heavy} or more tests.` },
+  { key:'light', kind:'act', title:'B · Light users', what:() => `Seen in the last ${RULES.recent} days and gave 1 to ${RULES.heavy - 1} tests.` },
+  { key:'none',  kind:'act', title:'C · No test yet', what:() => `Seen or registered in the last ${RULES.recent} days, no test given.` },
+  { key:'cool',  kind:'act', title:'Cooling off',     what:() => `Last seen ${RULES.recent + 1} to ${RULES.quiet} days ago.` },
+  { key:'quiet', kind:'act', title:'D · Gone quiet',  what:() => `Not seen for more than ${RULES.quiet} days. They have missed the new exams and features.` },
+  { key:'pass',  kind:'trig', title:'E · Free mocks finished', what:() => `Gave the last free mock in 1 to ${RULES.full} exams, no pass for it. Offer that exam's pass.` },
+  { key:'fullx', kind:'trig', title:'F · Ready for Full Access', what:() => `Gave the last free mock in more than ${RULES.full} exams, no Full Access. Offer Full Access only.` }
+];
+function activityGroup(r, now){
+  const age = (now - seen(r)) / DAY;
+  if(age > RULES.quiet) return 'quiet';
+  if(age > RULES.recent) return 'cool';
+  const n = tests(r);
+  return n >= RULES.heavy ? 'heavy' : n >= 1 ? 'light' : 'none';
+}
+function triggerGroup(r){
+  if(r.full) return '';
+  const n = finishedFree(r).length;
+  return n > RULES.full ? 'fullx' : n >= 1 ? 'pass' : '';
+}
+
+// ── State ────────────────────────────────────────────────────────────────────
+let STATE = null;          // { users:[rec], lastAttemptMs, lastUserMs, builtAt, recentIds:{id:ms}, orphans }
+let BUCKETS = {};          // group key -> [rec]
+let CURRENT = '';          // open group
+let SHOWN = 100;
+
+// IndexedDB: one record holding the whole summary.
+function idb(){
+  return new Promise((ok, no) => {
+    const q = indexedDB.open('tsscMarketing', 1);
+    q.onupgradeneeded = () => q.result.createObjectStore('kv');
+    q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error);
+  });
+}
+async function idbGet(k){ const d = await idb(); return new Promise((ok, no) => { const r = d.transaction('kv').objectStore('kv').get(k); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }); }
+async function idbSet(k, v){ const d = await idb(); return new Promise((ok, no) => { const t = d.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = ok; t.onerror = () => no(t.error); }); }
+
+// ── Firestore (not loaded at all in demo mode) ───────────────────────────────
+let fb = null;
+async function firebase(){
+  if(fb) return fb;
+  const [A, F, U] = await Promise.all([
+    import('https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js'),
+    import('https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js'),
+    import('https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js')
+  ]);
+  const app = A.initializeApp({apiKey:"AIzaSyC4kjEYEZ6Zit9su9V5xpUhMd7vLhE90zA",authDomain:"trickyssc-17bb3.firebaseapp.com",projectId:"trickyssc-17bb3",storageBucket:"trickyssc-17bb3.firebasestorage.app",messagingSenderId:"450627057220",appId:"1:450627057220:web:366267bf437d94f20c6e11"});
+  fb = { F, U, db:F.getFirestore(app), auth:U.getAuth(app) };
+  return fb;
+}
+
+function indexUsers(list){
+  const m = new Map();
+  list.forEach(r => { m.set(r.id, r); if(r.uid) m.set(r.uid, r); });
+  return m;
+}
+
+window.buildSegments = async (full) => {
+  const btns = [$('buildBtn'), $('refreshBtn')];
+  const say = t => { $('syncInfo').textContent = t; $('gateCounts').textContent = t; };
+  $('buildErr').style.display = 'none';
+  btns.forEach(b => b.disabled = true);
+  try{
+    if(DEMO){ STATE = demoState(); }
+    else{
+      const { F, db } = await firebase();
+      const users = F.collection(db, 'users'), atts = F.collection(db, 'attempts');
+      if(full || !STATE){
+        say('Reading candidates…');
+        const list = [];
+        (await F.getDocs(users)).forEach(d => list.push(userRec(d.id, d.data())));
+        const idx = indexUsers(list);
+        say('Reading attempts… (' + list.length.toLocaleString('en-IN') + ' candidates loaded)');
+        let last = 0, orphans = 0; const recent = {}; const cut = Date.now() - 3 * DAY;
+        (await F.getDocs(atts)).forEach(d => {
+          const a = d.data(); a.id = d.id;
+          const r = idx.get(a.uid); if(!r){ orphans++; return; }
+          addAttempt(r, a);
+          const w = tsMs(a.timestamp); if(w > last) last = w; if(w > cut) recent[d.id] = w;
+        });
+        STATE = { users:list, lastAttemptMs:last, lastUserMs:Date.now(), recentIds:recent, orphans };
+      }else{
+        // Only what changed: new attempts, and candidates who signed up or were seen since the last build.
+        say('Reading new activity…');
+        const idx = indexUsers(STATE.users);
+        const since = new Date(STATE.lastUserMs - DAY);
+        const fields = ['createdAt', 'lastActive', 'lastAppSeen', 'dashboardLastOpened'];
+        const snaps = await Promise.all(fields.map(f => F.getDocs(F.query(users, F.where(f, '>=', since))).catch(() => ({ forEach(){} }))));
+        snaps.forEach(s => s.forEach(d => {
+          const fresh = userRec(d.id, d.data()), old = idx.get(d.id);
+          if(old){ ['n','e','p','c','la','app','uid'].forEach(k => old[k] = fresh[k]); }
+          else{ STATE.users.push(fresh); idx.set(fresh.id, fresh); if(fresh.uid) idx.set(fresh.uid, fresh); }
+        }));
+        // Two days of overlap catches attempts that reached Firestore late; ids already counted are skipped.
+        const from = new Date(Math.max(0, STATE.lastAttemptMs - 2 * DAY));
+        const known = STATE.recentIds || {};
+        (await F.getDocs(F.query(atts, F.where('timestamp', '>=', from)))).forEach(d => {
+          if(known[d.id]) return;
+          const a = d.data(); a.id = d.id;
+          const r = idx.get(a.uid); if(!r) return;
+          addAttempt(r, a);
+          const w = tsMs(a.timestamp); known[d.id] = w; if(w > STATE.lastAttemptMs) STATE.lastAttemptMs = w;
+        });
+        const cut = STATE.lastAttemptMs - 3 * DAY;
+        Object.keys(known).forEach(k => { if(known[k] < cut) delete known[k]; });
+        STATE.recentIds = known; STATE.lastUserMs = Date.now();
+      }
+      say('Reading passes…');
+      const idx2 = indexUsers(STATE.users);
+      STATE.users.forEach(r => applyEntitlement(r, null));
+      try{ (await F.getDocs(F.collection(db, 'entitlements'))).forEach(d => { const r = idx2.get(d.id); if(r) applyEntitlement(r, d.data()); }); STATE.passErr = ''; }
+      catch(e){ STATE.passErr = e.message; }
+      STATE.builtAt = Date.now();
+      try{ await idbSet('state', STATE); }catch(e){ console.warn('[marketing] could not save the summary in this browser:', e.message); }
+    }
+    showBoard();
+  }catch(e){
+    const el = $('buildErr'); el.textContent = '⚠️ ' + (e.message || e); el.style.display = 'block';
+    $('syncInfo').textContent = '⚠️ ' + (e.message || e);
+  }
+  btns.forEach(b => b.disabled = false);
+};
+
+// ── Rendering ────────────────────────────────────────────────────────────────
+const fmtN = n => Number(n).toLocaleString('en-IN');
+const fmtDate = ms => ms ? new Date(ms).toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'2-digit', timeZone:IST_TZ}) : '—';
+function ago(ms){
+  if(!ms) return '—';
+  const d = Math.floor((Date.now() - ms) / DAY);
+  return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago';
+}
+function showBoard(){
+  $('gatePanel').style.display = 'none'; $('board').style.display = 'block';
+  $('syncInfo').textContent = fmtN(STATE.users.length) + ' candidates · built ' + new Date(STATE.builtAt).toLocaleString('en-IN', {timeZone:IST_TZ, day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})
+    + (STATE.orphans ? ' · ' + fmtN(STATE.orphans) + ' attempts from deleted accounts left out' : '')
+    + (STATE.passErr ? ' · ⚠️ passes could not be read (' + STATE.passErr + '), so everyone shows as free' : '');
+  ['recent','heavy','quiet','full'].forEach(k => { $('r' + k[0].toUpperCase() + k.slice(1)).value = RULES[k]; });
+  recount();
+}
+function recount(){
+  const now = Date.now();
+  BUCKETS = {}; GROUPS.forEach(g => BUCKETS[g.key] = []);
+  STATE.users.forEach(r => {
+    BUCKETS[activityGroup(r, now)].push(r);
+    const t = triggerGroup(r); if(t) BUCKETS[t].push(r);
+  });
+  const U = STATE.users, n1 = U.filter(r => tests(r) >= 1).length, n3 = U.filter(r => tests(r) >= 3).length,
+        nf = U.filter(r => Object.keys(r.fm).some(ex => EXAMS[ex] && (r.fm[ex] & (1 << EXAMS[ex].free)))).length, np = U.filter(paid).length;
+  const steps = [['Registered', U.length], ['Gave 1 or more tests', n1], ['Gave 3 or more tests', n3], ['Gave the last free mock of an exam', nf], ['Hold a pass', np]];
+  $('funnel').innerHTML = steps.map((s, i) => `<div class="fstep"><div class="v">${fmtN(s[1])}</div><div class="l">${s[0]}</div>${i ? `<div class="p">${steps[i-1][1] ? (s[1] / steps[i-1][1] * 100).toFixed(1) : '0'}% of the step before</div>` : ''}</div>`).join('');
+  const card = g => {
+    const L = BUCKETS[g.key], free = L.filter(r => !paid(r)).length, by = {};
+    L.forEach(r => { const k = topExam(r); if(k) by[k] = (by[k] || 0) + 1; });
+    const top = Object.keys(by).sort((a, b) => by[b] - by[a]).slice(0, 3).map(k => `${esc(examName(k))} ${fmtN(by[k])}`).join(' · ');
+    return `<button class="card${CURRENT === g.key ? ' on' : ''}" onclick="openGroup('${g.key}')"><div class="t">${g.title}</div><div class="v">${fmtN(L.length)}</div>
+      <div class="s"><b>${fmtN(free)}</b> without a pass · ${fmtN(L.length - free)} paid</div><div class="s">${esc(g.what())}</div>${top ? `<div class="x">${top}</div>` : ''}</button>`;
+  };
+  $('actCards').innerHTML = GROUPS.filter(g => g.kind === 'act').map(card).join('');
+  $('trigCards').innerHTML = GROUPS.filter(g => g.kind === 'trig').map(card).join('');
+  if(CURRENT) renderList();
+}
+['rRecent','rHeavy','rQuiet','rFull'].forEach(id => $(id).addEventListener('change', () => {
+  const v = k => Math.max(1, parseInt($(k).value, 10) || 1);
+  RULES = { recent:v('rRecent'), heavy:Math.max(2, v('rHeavy')), quiet:Math.max(v('rRecent') + 1, v('rQuiet')), full:v('rFull') };
+  localStorage.setItem('tsscMktRules', JSON.stringify(RULES));
+  showBoard();
+}));
+
+// ── Message drafts. One per group, editable, kept in this browser. Nothing is
+// sent from this page: Email and WhatsApp open the device's own app, filled in.
+const DRAFTS = {
+  heavy:{ s:'{name}, you have given {tests} tests on TrickySSC', b:'Hi {name},\n\nYou have given {tests} tests on TrickySSC, most of them in {exam}. That puts you among our most regular students.\n\nThe full {exam} mock series, with rank, analysis and solutions for every paper, opens with a pass: https://trickyssc.com/\n\nAll PYQs and chapter tests stay free.\n\nTeam TrickySSC' },
+  light:{ s:'Your next free test on TrickySSC', b:'Hi {name},\n\nYou have started well with {tests} tests on TrickySSC. The quickest way to improve is one test a day.\n\nFree PYQs, chapter tests and the first mocks of every exam are here: https://trickyssc.com/\n\nTeam TrickySSC' },
+  none:{ s:'Start with one free test', b:'Hi {name},\n\nThanks for joining TrickySSC. You have not given a test yet.\n\nStart with one free previous year paper or a short chapter test, with full solutions: https://trickyssc.com/\n\nTeam TrickySSC' },
+  cool:{ s:'Your tests are waiting on TrickySSC', b:'Hi {name},\n\nIt has been a little while since your last visit. New free tests have been added since then: https://trickyssc.com/\n\nTeam TrickySSC' },
+  quiet:{ s:'What is new on TrickySSC', b:'Hi {name},\n\nA lot has been added to TrickySSC since you last visited: new exams, more free PYQs and chapter tests, typing tests, My Revision and the Android app.\n\nTake a look: https://trickyssc.com/\n\nTeam TrickySSC' },
+  pass:{ s:'You have finished the free {exam} mocks', b:'Hi {name},\n\nYou have given all the free {exam} mocks on TrickySSC. The remaining mocks of the series, each with rank, analysis and solutions, open with the {exam} pass: https://trickyssc.com/\n\nAll PYQs and chapter tests stay free.\n\nTeam TrickySSC' },
+  fullx:{ s:'One pass for all your exams', b:'Hi {name},\n\nYou have finished the free mocks of more than one exam on TrickySSC. Instead of separate passes, the All Mocks Pass opens the mock series of every exam it lists: https://trickyssc.com/\n\nAll PYQs and chapter tests stay free.\n\nTeam TrickySSC' }
+};
+let EDITS = {}; try{ EDITS = JSON.parse(localStorage.getItem('tsscMktDrafts') || '{}'); }catch(e){}
+const draft = k => Object.assign({}, DRAFTS[k], EDITS[k] || {});
+['msgSub','msgBody'].forEach(id => $(id).addEventListener('input', () => {
+  if(!CURRENT) return;
+  EDITS[CURRENT] = { s:$('msgSub').value, b:$('msgBody').value };
+  localStorage.setItem('tsscMktDrafts', JSON.stringify(EDITS));
+  renderList();
+}));
+function fill(text, r){
+  const ex = CURRENT === 'pass' || CURRENT === 'fullx' ? (finishedFree(r)[0] || topExam(r)) : topExam(r);
+  return text.replace(/\{name\}/g, (r.n || '').trim().split(/\s+/)[0] || 'Student').replace(/\{exam\}/g, ex && ex !== 'chapter' ? examName(ex) : 'SSC').replace(/\{tests\}/g, tests(r));
+}
+const MOBILE = /Android|iPhone|iPad/i.test(navigator.userAgent);
+function waHref(r, text){
+  let num = String(r.p || '').replace(/\D/g, '');
+  if(num.length === 10) num = '91' + num;
+  if(num.length < 11) return '';
+  return (MOBILE ? 'https://wa.me/' + num + '?text=' : 'https://web.whatsapp.com/send?phone=' + num + '&text=') + encodeURIComponent(text);
+}
+
+// ── The list behind a card ───────────────────────────────────────────────────
+window.openGroup = key => {
+  CURRENT = key; SHOWN = 100;
+  const g = GROUPS.find(x => x.key === key), d = draft(key);
+  $('listPanel').style.display = 'block';
+  $('listTitle').textContent = g.title; $('listHint').textContent = g.what();
+  $('msgSub').value = d.s; $('msgBody').value = d.b;
+  const by = {}; BUCKETS[key].forEach(r => Object.keys(r.ex).forEach(k => by[k] = (by[k] || 0) + 1));
+  $('fExam').innerHTML = '<option value="">All exams</option>' + Object.keys(by).sort((a, b) => by[b] - by[a]).map(k => `<option value="${esc(k)}">${esc(examName(k))} (${fmtN(by[k])})</option>`).join('');
+  recount();
+  $('listPanel').scrollIntoView({ behavior:'smooth', block:'start' });
+};
+function currentRows(){
+  const q = $('q').value.trim().toLowerCase(), ex = $('fExam').value, pay = $('fPay').value, reach = $('fReach').value, sort = $('fSort').value;
+  let L = (BUCKETS[CURRENT] || []).filter(r =>
+    (!q || (r.n + ' ' + r.e + ' ' + r.p).toLowerCase().includes(q)) && (!ex || r.ex[ex]) &&
+    (!pay || (pay === 'paid') === paid(r)) && (!reach || (reach === 'email' ? !!r.e : !!r.p)));
+  const key = sort === 'recent' ? seen : sort === 'joined' ? (r => r.c) : tests;
+  return L.sort((a, b) => key(b) - key(a) || seen(b) - seen(a));
+}
+function renderList(){
+  const L = currentRows(), d = draft(CURRENT);
+  $('listCount').textContent = fmtN(L.length) + ' candidates · ' + fmtN(L.filter(r => r.e).length) + ' with email · ' + fmtN(L.filter(r => r.p).length) + ' with mobile';
+  $('rows').innerHTML = L.length ? L.slice(0, SHOWN).map(r => {
+    const body = fill(d.b, r), sub = fill(d.s, r), wa = waHref(r, body);
+    const exams = Object.keys(r.ex).sort((a, b) => r.ex[b] - r.ex[a]).slice(0, 3).map(k => esc(examName(k)) + ' ' + r.ex[k]).join(' · ') || '—';
+    const fin = finishedFree(r).map(examName).join(', ');
+    const mail = r.e ? 'mailto:' + encodeURIComponent(r.e) + '?subject=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(body) : '#';
+    return `<div class="row">
+      <div><div class="nm">${esc(r.n || 'Unknown')} <span class="pill ${paid(r) ? 'paid' : 'free'}">${r.full ? 'FULL ACCESS' : paid(r) ? 'PASS' : 'FREE'}</span>${r.app ? ' <span class="pill app">APP</span>' : ''}</div><div class="ct">${esc(r.e || r.p || 'no contact')}${r.e && r.p ? ' · ' + esc(r.p) : ''}</div></div>
+      <div><div class="num">${tests(r)}</div><div class="sub">${r.t.mock} mock · ${r.t.pyq} PYQ · ${r.t.chapter + r.t.pyqch} chapter</div></div>
+      <div><div class="num">${ago(seen(r))}</div><div class="sub">joined ${fmtDate(r.c)}</div></div>
+      <div><div class="sub">${exams}</div>${fin ? `<div class="sub" style="color:var(--orange2)">free mocks done: ${esc(fin)}</div>` : ''}</div>
+      <div class="acts"><a class="${r.e ? '' : 'off'}" href="${esc(mail)}">Email</a><a class="wa ${wa ? '' : 'off'}" target="_blank" rel="noopener" href="${esc(wa || '#')}">WhatsApp</a></div>
+    </div>`; }).join('') : '<div class="empty">No candidates match</div>';
+  $('more').innerHTML = L.length > SHOWN ? `<button class="btn ghost sm" onclick="showMore()">Show 100 more (${fmtN(L.length - SHOWN)} left)</button>` : '';
+}
+window.showMore = () => { SHOWN += 100; renderList(); };
+['q','fExam','fPay','fReach','fSort'].forEach(id => $(id).addEventListener(id === 'q' ? 'input' : 'change', () => { SHOWN = 100; renderList(); }));
+window.exportCsv = () => {
+  const cell = v => '"' + String(v == null ? '' : v).replace(/"/g, '""').replace(/^([=+\-@])/, "'$1") + '"';
+  const head = ['Name','Email','Mobile','Tests','Mocks','PYQs','Chapter tests','Last seen','Joined','Main exam','Free mocks finished in','Pass'];
+  const lines = currentRows().map(r => [r.n, r.e, r.p, tests(r), r.t.mock, r.t.pyq, r.t.chapter + r.t.pyqch, fmtDate(seen(r)), fmtDate(r.c), examName(topExam(r)), finishedFree(r).map(examName).join('; '), r.full ? 'Full Access' : r.g.join('; ')].map(cell).join(','));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + head.map(cell).join(',') + '\n' + lines.join('\n')], {type:'text/csv'}));
+  a.download = 'trickyssc-' + CURRENT + '-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
+};
+
+// ── Sample data for ?demo=1 ──────────────────────────────────────────────────
+function demoState(){
+  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const ids = Object.keys(EXAMS), now = Date.now(), list = [];
+  const first = ['Aman','Priya','Rohit','Neha','Vikas','Pooja','Arun','Kavya','Sumit','Anjali','Deepak','Riya'];
+  for(let i = 0; i < 3000; i++){
+    const r = userRec('demo' + i, {});
+    r.n = first[i % 12] + ' ' + String.fromCharCode(65 + i % 26) + '.';
+    if(rnd() < .6) r.e = 'student' + i + '@example.com'; else r.p = '90000' + String(10000 + i);
+    r.c = now - rnd() * 120 * DAY; r.la = Math.min(now, r.c + rnd() * rnd() * (now - r.c) * 1.6); r.app = rnd() < .25;
+    const n = rnd() < .3 ? 0 : Math.floor(Math.pow(rnd(), 3) * 60) + 1, main = ids[Math.floor(rnd() * ids.length)];
+    for(let k = 0; k < n; k++){
+      const ex = rnd() < .75 ? main : ids[Math.floor(rnd() * ids.length)], roll = rnd(), at = r.la - rnd() * 20 * DAY, when = { toDate:() => new Date(at) };
+      if(roll < .35) addAttempt(r, { type:'mock', mockId:ex + '_tier1_mock' + (1 + Math.floor(rnd() * (EXAMS[ex].free + 1))) + '_en', timestamp:when });
+      else if(roll < .75) addAttempt(r, { type:'pyq', paperId:ex + '_2026_tier1_shift-1_en', timestamp:when });
+      else addAttempt(r, { type:'chapter', chapterId:'quant.percentage', timestamp:when });
+    }
+    if(n > 8 && rnd() < .12) applyEntitlement(r, rnd() < .4 ? { allAccess:{active:true} } : { modules:{ [EXAMS[main].pass]:{active:true} } });
+    list.push(r);
+  }
+  return { users:list, lastAttemptMs:now, lastUserMs:now, builtAt:now, recentIds:{}, orphans:0 };
+}
+
+// ── Sign-in gate ─────────────────────────────────────────────────────────────
+// Whether an account is an admin is decided by the Firestore rules, not by a
+// list in this file: after sign-in the page tries to list the entitlements
+// collection, which the rules open to admins only. A refusal signs the account
+// straight back out.
+function openPanel(email){
+  $('authGate').style.display = 'none'; $('topbar').style.display = 'flex'; $('main').style.display = 'block';
+  $('whoAmI').textContent = email;
+}
+function gate(msg){
+  $('authGate').style.display = 'flex'; $('topbar').style.display = 'none'; $('main').style.display = 'none';
+  const e = $('authErr'); e.textContent = msg || ''; e.style.display = msg ? 'block' : 'none'; $('googleBtn').disabled = false;
+}
+window.googleLogin = async () => {
+  $('googleBtn').disabled = true;
+  try{
+    const { U, auth } = await firebase(), provider = new U.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt:'select_account' });
+    await U.setPersistence(auth, U.browserLocalPersistence);
+    try{ await U.signInWithPopup(auth, provider); }
+    catch(e){
+      if(e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') await U.signInWithRedirect(auth, provider);
+      else if(e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request') gate();
+      else throw e;
+    }
+  }catch(e){ gate('⚠️ ' + e.message); }
+};
+window.adminLogout = async () => { if(DEMO) return; const { U, auth } = await firebase(); try{ await U.signOut(auth); }catch(e){} gate(); };
+
+async function start(){
+  await loadCatalog();
+  if(DEMO){ $('demoBanner').style.display = 'block'; openPanel('sample data'); await buildSegments(true); return; }
+  const { F, U, db, auth } = await firebase();
+  U.getRedirectResult(auth).catch(e => gate('⚠️ ' + e.message));
+  U.onAuthStateChanged(auth, async user => {
+    if(!user){ gate(); return; }
+    try{ await F.getDocs(F.query(F.collection(db, 'entitlements'), F.limit(1))); }
+    catch(e){
+      const who = user.email || 'this account';
+      try{ await U.signOut(auth); }catch(e2){}
+      gate(e.code === 'permission-denied' ? '⚠️ ' + who + ' is not authorised to open the admin panel' : '⚠️ ' + e.message); return;
+    }
+    openPanel(user.email || '');
+    try{ const saved = await idbGet('state'); if(saved && saved.users && saved.users.length){ STATE = saved; showBoard(); return; } }catch(e){}
+    try{
+      const [u, a] = await Promise.all([F.getCountFromServer(F.collection(db, 'users')), F.getCountFromServer(F.collection(db, 'attempts'))]);
+      $('gateCounts').textContent = fmtN(u.data().count) + ' candidates and ' + fmtN(a.data().count) + ' attempts will be read once.';
+    }catch(e){ $('gateCounts').textContent = ''; }
+  });
+}
+start();
+</script>
+</body>
+</html>
