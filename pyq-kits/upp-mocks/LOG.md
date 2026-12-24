@@ -256,6 +256,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 13 | Ling, Vachan, Karak, Vachya, Viram | upch.ling-vachan-karak | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/37/38 | 28 | 0 repeats, 13 looked at and kept | passed | not yet |
 | 14 | Constitution: Amendments (SI) | upch.si-constitution-amendments | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/37/38 | 22 | 0 repeats, 6 looked at and kept | passed | not yet |
 | 15 | Vilom and Samshrut Bhinnarthak | upch.vilom-shabd | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 8 | 0 repeats, 9 looked at and kept | passed | not yet |
+| 16 | IT Act 2000 and Cyber Crime (SI) | upch.si-it-act-cyber-crime | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 30 | 0 repeats, 3 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1146,3 +1147,19 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: for a word list, a search by code is safe only when it looks for both words together AND each word in quotes or as the answer; the office-word questions of the SSC GD mocks (meaning of a word) also count.
 - Lesson: test every wrong option for a second dictionary meaning; two of them would have been right as well.
 - Sources and the index (14,750 mock and chapter questions) are in the private store (`ch-vilom-shabd.json`, `mocks.jsonl`).
+
+### 2026-12-24 – chapter 16 (lane B: law), IT Act 2000 and Cyber Crime
+- 150 written: IT Act sections, offences, penalties, authorities and signatures; IT Rules 2009, 2011 and 2021 (with the changes of 2025 and 2026); CERT-In Directions 2022; DPDP Act 2023 and Rules 2025; Supreme Court cases; BNS sections that match (111, 294, 336, 351, 353). Each test mixes all of them.
+- After the first draft 2 stems were turned into cases (identity theft, cyber terrorism), 2 pairs of questions changed tests, 2 Hindi wordings were corrected and one question got Hindi options. No question had to be thrown out as a repeat.
+- Law position on 23 December 2026: Jan Vishwas Act 2023 in force on the IT Act since 30 November 2023 (66A left out; new amounts in 67C, 68, 69B, 70B, 72, 72A); the list of the Jan Vishwas Act 2026 is in order of year and has no Act of 2000 between its Acts of 1997 and 2002; First Schedule as changed on 26 September 2022; IT Rules as on 10 February 2026; DPDP Act in steps, so 43A stays in force till 13 May 2027.
+- India Code did not open from this workspace (tool and shell both refused). The text was read on the PRS copy, legislations.in and the MeitY annexure; legislations.in still shows the old punishment of section 68, the MeitY annexure was followed. Compare once with India Code before upload.
+- To correct in the notes sheet (`it_act_cyber_crime.py`): the First Schedule rows still list the sale of immovable property (left out in 2022), and the 2022 exceptions for negotiable instruments and powers of attorney are missing.
+- Second solve (same chat, from question and options only): 150/150 matched the key. In-test check by code and by reading: no answer in another stem of the same test.
+- Dedup: 0 repeats against 92,820 records (bank, UPP mocks up to Mock 43 and Set 40, chapters 1-15, UP Police SI up to Mock 17 / Set 14, Group D, Station Master); `revcheck.py` flags and the nearest list of all 150 read by eye. SI Mock 17 came in during the work with two IT Act questions (sections 73 and 3A); both ask another side.
+- Notes gap here = the fact is not in the notes sheet (30, five in each test).
+- Left out on purpose: the Digital India Act (not introduced) and the second IT Rules amendment of 2026 (only a draft was seen).
+- Re-check before upload: second IT Rules amendment of 2026, the DPDP dates (43A after 13 May 2027), any new Supreme Court order on child abuse material.
+- Lesson: "Which section deals with X" is used for almost every section of this Act. Ask the punishment, the fine, the time limit, the rank, the exception or a small case.
+- Lesson: old notes and many websites give fines from before 30 November 2023. Take every amount from the 2023 Act's own list.
+- Lesson: names of websites and companies as options also need a Hindi form, or `chapter_checks.py` fails.
+- Sources and the new index (14,900 mock and chapter questions) are in the private store (`ch-si-it-act-cyber-crime.json`, `mocks.jsonl`).
