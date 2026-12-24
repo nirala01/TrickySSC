@@ -261,6 +261,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 17 | Paryayvachi and Anekarthi | upch.paryayvachi-anekarthi | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/37/38 | 12 | 0 repeats, 0 to look at | passed | not yet |
 | 18 | Environment, Wild Life and Pollution Acts (SI) | upch.si-environment-wildlife-acts | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/37/38/38 | 15 | 0 repeats, 2 looked at and kept | passed | not yet |
 | 19 | Ek Shabd, Tatsam, Tadbhav | upch.ek-shabd-tatsam-tadbhav | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 16 | 0 repeats, 8 looked at and kept | passed | not yet |
+| 20 | Income Tax Law (SI) | upch.si-income-tax | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 20 | 0 repeats, 6 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1240,3 +1241,19 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: two chats picked the same ek shabd and the same tatsam word on the same evening; reading the new rows of the stores found both, `dedup.py` only one.
 - Still open: `batch-uploader-chapter.html` has no `hindi` subject and no `upch.*` chapters (outside this folder, needs Ashish's yes).
 - Sources and the index (15,650 mock and chapter questions) are in the private store (`ch-ek-shabd-tatsam-tadbhav.json`, `mocks.jsonl`).
+
+### 2026-12-24 – chapter 20 (lane B: law), Income Tax Law
+- 150 written: Income-tax Act, 2025 (terms, residence, heads, exempt income, clubbing, losses, deductions, rebate, PAN, returns, TDS and TCS, advance tax, cash limits, penalties, prosecution, authorities, search and survey, appeals), 6 old-to-new section pairs, 3 constitutional Articles, wealth tax, CBIC, one question each on the Black Money Act and the Benami Act. Each test mixes them.
+- Replaced after the first draft: 2. The weight of the States' votes in the GST Council is the other side of a 2021 SI question (Centre one-third). The pair for old section 10 was given away by a question of SI Mock 18, which came in during the work.
+- Law position on 23 December 2026: Income-tax Act, 2025 as amended by the Finance Act, 2026, read in the department's own copy (incometaxindia.gov.in). The jail terms, the section 466 penalty and the late-return fee were also compared with the Finance Act text (copy on taxguru.in). The Taxation and Other Laws (Amendment) Act, 2026 (Act 21 of 2026, August) was seen only in summary: exemptions for foreign investors, contract manufacturing and data centres, no section used here.
+- India Code and the Gazette did not open from this workspace; the department's site opened by the reading tool only. Section pairs come from the ICAI table of old and new sections, not from the department's own utility, which did not open: compare the 6 pairs once before upload. The Benami and Black Money facts were read in search extracts (department FAQ for section 53 of the Benami Act).
+- Second solve (same chat, from question and options only): 150/150 matched the key; the later replacement (T2 Q23) was checked against the table only. In-test check by code and by reading: no answer given away in the same test.
+- Dedup: 0 repeats against 94,040 records (bank, UPP mocks up to Mock 44 and Set 41, chapters 1-19, UP Police SI up to Mock 18 / Set 15, Group D, Station Master); nearest list of all questions and the `revcheck.py` flags read by eye.
+- Notes gap here = the whole topic is not in the notes sheet (clubbing, loss set-off, political parties, disability, serious disease, NPS, house and bond reinvestment). Counted by topic, not by section.
+- To add in the notes sheet (`income_tax_law.py`): under the Income-tax Rules, 2026 Form 16 is now Form 130 and Form 26AS is Form 168; a revised return has 12 months; unexplained income is taxed at 30% (it was 60%).
+- Left out on purpose: questions on PAN-quoting limits and new form numbers (only secondary pages were read; two such limits stand in the wrong-option notes of T3 Q17 and T4 Q18), the arrest power of GST officers (Bills of 21 December 2026 pending), section 36 (its text was not read).
+- Re-check before upload: any change by the Budget of 1 February 2027 (slabs, limits, due dates), and the three GST Bills.
+- Lesson: GST and the finance Articles are nearly used up (over 100 questions). For tax, the 2025 Act itself has room: rates, limits, dates, who is liable, small cases.
+- Lesson: the wrong options can use the old figure (before 2024 or 2026); the solution then explains the change.
+- Lesson: search the answer section in the stems of new mocks too; a stem that names "Section 11" spoils a pair question.
+- Sources and the new index (15,800 mock and chapter questions) are in the private store (`ch-si-income-tax.json`, `mocks.jsonl`).
