@@ -49,8 +49,9 @@
 | 45 | T3 | 70/64/16 | 2026-12-24 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 46 | T4 | 70/64/16 | 2026-12-24 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 47 | T5 | 70/64/16 | 2026-12-24 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
+| 48 | T6 | 70/64/16 | 2026-12-24 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 48** – template T6 (Hindi → Numerical core → Mixed (part) → GK → Mixed (rest)), level 70/64/16 (thirteenth mock of band C).
+**Next: Mock 49** – template T1 (Numerical core → GK → Hindi → Mixed), level 70/64/16 (fourteenth mock of band C).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -1623,3 +1624,17 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: do not give the writer away by his famous book in the question; that turns a new prize fact into an old author question.
 - Still open: `batch-uploader-chapter.html` has no `hindi` subject and no `upch.*` chapters (outside this folder, needs Ashish's yes).
 - Sources and the new index (`mocks.jsonl` 15,100 rows, 10.44 MB; `upp-old.jsonl` 4,500 rows) are in the private store (`ch-hindi-sahitya-puraskar.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Mock 48 done (thirteenth mock of band C)
+- T6, 150 questions: blocks Hindi 37, numerical core 19, mixed 26, GK 38, mixed 30; level 70/64/16; answers A38 B37 C38 D37; 22 question figures, 75 solution figures (one for every maths and reasoning question), all looked at. 71 answers re-solved by code, the 4 figure questions checked by eye. UP GK 2, GST 1, no cyber-safety question.
+- Dedup: last kit check 0 repeats against 107,950 records (bank, all UPP mocks up to Mock 47 and Set 44 with `upp-old.jsonl`, chapters up to 38, UP Police SI up to Mock 21 / Set 18, Group D, Station Master, Group D PYQs 2022, 2024, 2025); 9 looked at and kept with a written reason.
+- Set 44, SI Mock 21, SI Set 18 and nine chapters came in during the work and were read or compared; 8 ideas of the draft were in them (5 Hindi titles, a CI rate, a code word, a script question), so these were replaced.
+- The first draft had 7 repeats in the kit check and about 25 more in the nearest list, most of them GK ideas that the word search had called free (an animal, a waterfall, a festival, an economics idea, a medal story). Several replacements were used too. Lesson: a count of hits is not enough; put every idea as "question => answer" into the nearest list and read the rows.
+- Checked on the web: the December 2026 news, the flutes, the plot of two novels and a blog novel. No page was seen that settles the plot of three other works (Q2, Q15, Q27), and part of the general GK stands on common knowledge: look at these once before upload.
+- Turned/mirrored objects now used: syringe with a cotton ball (90° anticlockwise), toy duck on wheels (mirror on the right). Matrix: glass jars (colour, mark, marbles). Turn question: North, +225°, −135°, +180° → West. Two persons W R and E R. Walks: W R; N L R L; W R R L R; 17 N, 28 W, 35 S. Right triangles: longest sides 435, 485, 579, 609. Clock 11:14; a clock that gains 7 minutes in 4 hours. Calendar 21 February → 16 October 2027.
+- Codes and rules used now: letters +7, −4 by turns; +5, −2, +3 repeated (asked backwards); second letter × last letter; sign a² + b² − ab. Series: +25/−7; ×3 less 1 / plus 1 by turns; pairs −6, +9; triples +8, −3, −5; letter −9 with gaps 8, 13, 18, 23. Blanks a b c c b a. Dictionary groups VI- and PE-. Letter words WATCHTOWER, PAPERWEIGHT, HORSESHOE, FERRYMAN, TONGS.
+- Ranking: 28 and 21 with 6 between, places crossing → 41; 24th and 9 to the right of 62 → 30th; five fishermen. Seating: six round a table, facing in and out by turns. Puzzle: four houses and pets. Blood relation: husband's brother's daughter's husband. Syllogism: some, all, no → only I. Statement: last ferry.
+- Number sets used: LCM 28, 35, 49 below 10,000; HCF 39 with the same remainder; HCF 13 with product 4,732; averages 44 × 5 and 54 × 5 with 48 × 9; work 45 and 70 days; pipes 36 and 60; CI 28% for 2 years; SI 7,800 for 6 years at 5.5%; +35% −20%; 23% rise to 1,107; gain 40% at 1,148; 15% and 12% with repair 1,200; train 12 and 27 seconds with 285 m; ratios 4 : 7 and 5 : 6; partnership 6 : 6 : 5; ages 66 and five times; multiples of 11 with one digit missing; cuboid 2.5 × 1.6 × 1.4; wheel 63; bar 42, 65, 53, 74, 36; line 32, 45, 56, 48, 63 / 48, 55, 44, 60, 42.
+- Passage theme: a sweeper of the bus stand hangs lost keys on a board, each with its day and place.
+- `mocks.jsonl` is 10.55 MB with 15,250 rows and `upp-old.jsonl` has 4,500 rows. Room for about 8 more mocks, sets or chapters before the next split (step 8 in `kit/README.md`).
+- Sources and the new index are in the private store (`m48.json`, `mocks.jsonl`).
