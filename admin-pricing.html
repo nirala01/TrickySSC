@@ -129,6 +129,24 @@ letter-spacing:.04em;color:#94A3B8;margin-bottom:.1rem;}}
     <div class="prev" id="preview"></div>
   </div>
 
+  <!-- TSSC-PLAYSYNC-V1 (2026-12-24): admin pricing -> Google Play products -->
+  <div class="card">
+    <h2>Google Play (app)</h2>
+    <p class="hint">
+      The app sells the same passes through Google Play. <b>Save &amp; publish</b> sends this
+      catalog to Play Console by itself: a new live pass or combo is created there, a changed
+      price or label is updated, and a product that is no longer live is switched off (never deleted).
+      It also runs once every night. The two upgrade products are not touched.
+      <b>Check Play</b> only shows what would change.
+    </p>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;">
+      <button class="btn" id="playCheck">Check Play (no changes)</button>
+      <button class="btn-p" id="playSync">Sync to Play now</button>
+      <span class="ver" id="playSt"></span>
+    </div>
+    <div id="playOut" style="margin-top:.8rem;"></div>
+  </div>
+
   <div class="bar">
     <span class="ver" id="ver"></span>
     <button class="btn-p" id="save">Save &amp; publish</button>
@@ -424,11 +442,47 @@ $('save').onclick = async () => {
     say('Published v' + next + '. Live within 10 minutes for everyone ' +
         '(sooner for anyone opening a fresh session).', 'ok');
     render();
+    playRun(false);   // TSSC-PLAYSYNC-V1: the same catalog goes to Google Play
   } catch (e) {
     say('Save failed: ' + e.message +
         '\nIf this says permission denied, publish the firestore.rules that grant admins write on config/pricing.', 'err');
   } finally { btn.disabled = false; btn.textContent = 'Save & publish'; }
 };
+
+/* ---------------------------------------------- TSSC-PLAYSYNC-V1: Google Play products
+   POST /admin-sync-play on the trickyssc-play Worker { idToken, dry }. The Worker reads config/pricing
+   itself, so unsaved edits on this page are not sent. */
+const PLAY_API = 'https://trickyssc-play.nirala01.workers.dev';
+async function playRun(dry) {
+  const st = $('playSt'), out = $('playOut');
+  $('playCheck').disabled = $('playSync').disabled = true;
+  st.textContent = dry ? 'Checking Google Play…' : 'Sending to Google Play…';
+  try {
+    const r = await fetch(PLAY_API + '/admin-sync-play', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ idToken: await auth.currentUser.getIdToken(), dry }) });
+    const j = await r.json();
+    if (!j.products) {
+      st.textContent = '';
+      out.innerHTML = `<div class="msg err">${esc(j.error || 'Google Play sync failed.')}${j.detail ? '<br>' + esc(j.detail) : ''}</div>`;
+      return;
+    }
+    st.textContent = (j.dry ? 'Checked' : 'Synced') + ' at ' + new Date().toLocaleTimeString() + ' · ' +
+      j.changed + (j.dry ? ' to change' : ' changed') + (j.failed ? ' · ' + j.failed + ' failed' : '');
+    const rows = j.products.map(x => `<tr>
+      <td data-l="Play product" style="font-family:monospace;font-size:.78rem;">${esc(x.id)}</td>
+      <td data-l="Label">${esc(x.label)}</td>
+      <td data-l="Price ₹">${x.price == null || Number.isNaN(x.price) ? '' : esc(x.price)}</td>
+      <td data-l="${j.dry ? 'Would do' : 'Done'}" style="color:${x.error ? '#B91C1C' : (x.did[0] === 'same' ? '#64748B' : '#047857')};font-weight:600;">
+        ${x.error ? 'Failed: ' + esc(x.error) : esc(x.did.join('; '))}</td></tr>`).join('');
+    out.innerHTML = `<table><thead><tr><th>Play product</th><th>Label</th><th class="w-num">Price ₹</th><th>${j.dry ? 'Would do' : 'Done'}</th></tr></thead><tbody>${rows}</tbody></table>` +
+      ((j.notes || []).length ? `<div class="msg warn" style="margin-top:.7rem;">${j.notes.map(esc).join('<br>')}</div>` : '');
+  } catch (e) {
+    st.textContent = '';
+    out.innerHTML = `<div class="msg err">Could not reach the Google Play Worker: ${esc(e.message)}</div>`;
+  } finally { $('playCheck').disabled = $('playSync').disabled = false; }
+}
+$('playCheck').onclick = () => playRun(true);
+$('playSync').onclick = () => playRun(false);
 </script>
 </body>
 </html>

@@ -11,7 +11,8 @@
 // One secret, set in Cloudflare (Worker -> Settings -> Variables and Secrets), never in this file:
 //   GOOGLE_SA_JSON = the whole service-account JSON of the Firebase project.
 // The same service account must be added in Play Console -> Users and permissions
-// (permission: "View financial data, orders" + "Manage orders and subscriptions"),
+// (permission: "View financial data, orders" + "Manage orders and subscriptions", and
+// "Manage store presence" for the admin pricing -> Play products sync, TSSC-PLAYSYNC-V1),
 // and the "Google Play Android Developer API" must be enabled in the Google Cloud project.
 
 const PACKAGE = 'com.trickyssc.app';
@@ -52,6 +53,7 @@ let MOCK_KEYS = ['all-mocks', ...Object.values(SHORT).map((v) => v[0])];
 // the built-in courses above are used.
 const CATALOG_URLS = ['https://trickyssc.com/flutter_app/catalog.json', 'https://raw.githubusercontent.com/nirala01/TrickySSC/main/flutter_app/catalog.json'];
 let catalogAt = 0;
+let CAT_ORDER = [];   // TSSC-PLAYSYNC-V1: course codes in the app's order, set only when catalog.json was read
 async function loadCatalog() {
   if (Date.now() - catalogAt < 300000) return;
   for (const u of CATALOG_URLS) {
@@ -68,6 +70,7 @@ async function loadCatalog() {
         SHORT[e.k] = [e.pass, e.name || e.pass];
       }
       MOCK_KEYS = ['all-mocks', ...Object.values(SHORT).map((v) => v[0])];
+      CAT_ORDER = j.exams.filter((e) => e && /^[a-z0-9]+$/.test(e.k || '') && SHORT[e.k] && SHORT[e.k][0] === e.pass).map((e) => e.k);   // TSSC-PLAYSYNC-V1
       catalogAt = Date.now();
       return;
     } catch (e) {}
@@ -775,18 +778,187 @@ async function ucbReport(sa, pid) {
   return out;
 }
 
+// ============================================ TSSC-PLAYSYNC-V1 (2026-12-24) — admin pricing -> Google Play products
+// admin-pricing.html (config/pricing) is the one place passes are edited. This copies it to Play Console's
+// one-time products, so a pass or combo added there can be bought in the app without opening Play Console:
+//   live row, no Play product      -> created from an existing product's settings, then activated
+//   price differs (India, INR)     -> Play prices set again (other countries copied from a product of the same
+//                                     price, or converted by Google)
+//   label changed since last sync  -> Play title changed
+//   row not live / removed         -> Play product deactivated (never deleted)
+// Which Play product a row is: id "p-all-mocks" -> pass_all_mocks; id "p-<course key>" -> that course's pass;
+// a row granting two or more courses (not all) -> combo_<codes in app order>. Upgrade products are left alone.
+// POST /admin-sync-play { idToken, dry } (admins only; dry = only say what would change) and once a day by cron.
+// Play Console: the service account needs "Manage store presence" for the app.
+const GP = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${PACKAGE}`;
+async function gp(tok, method, url, body) {
+  const r = await fetch(url, { method, headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  const text = await r.text();
+  let j = null;
+  try { j = JSON.parse(text); } catch (e) {}
+  return { ok: r.ok, status: r.status, j, text: text.replace(/\s+/g, ' ').slice(0, 300) };
+}
+const moneyNum = (m) => (m ? Number(m.units || 0) + Number(m.nanos || 0) / 1e9 : NaN);
+const inr = (n) => ({ currencyCode: 'INR', units: String(Math.trunc(n)), nanos: Math.round((n - Math.trunc(n)) * 1e9) });
+const buyOpt = (p) => ((p || {}).purchaseOptions || []).find((o) => o.buyOption && o.buyOption.legacyCompatible) || ((p || {}).purchaseOptions || []).find((o) => o.buyOption) || null;
+const inPrice = (p) => { const o = buyOpt(p); const c = o && (o.regionalPricingAndAvailabilityConfigs || []).find((x) => x.regionCode === 'IN'); return c ? moneyNum(c.price) : NaN; };
+const clip = (t, n) => { const x = String(t || '').replace(/\s+/g, ' ').trim(); return x.length <= n ? x : x.slice(0, n - 1).trimEnd() + '…'; };
+// config/pricing rows -> { playId: { label, price, row } } ; null when the course list could not be read
+function playWanted(rows) {
+  if (!CAT_ORDER.length) return null;
+  const passOf = {};   // course key -> Play id
+  for (const [id, v] of Object.entries(PRODUCTS)) if (v.key !== 'all-mocks') passOf[v.key] = id;
+  const want = {}, notes = [];
+  const put = (id, w) => { if (want[id]) notes.push(`${w.id}: same Play product as ${want[id].row} (${id}); the first one is used`); else want[id] = { label: w.label, price: w.price, row: w.id }; };
+  for (const w of rows) {
+    if (!w.live || !w.id || w.id.startsWith('p-upgrade-')) continue;
+    if (!(w.price > 0)) { notes.push(`${w.id}: no price`); continue; }
+    const ks = CAT_ORDER.filter((k) => w.grants.includes(SHORT[k][0]));
+    if (w.id === 'p-all-mocks' || w.grants.includes('all-mocks') || ks.length === CAT_ORDER.length) { put('pass_all_mocks', w); continue; }
+    if (ks.length === 1) { const key = SHORT[ks[0]][0]; if (w.id === 'p-' + key && passOf[key]) put(passOf[key], w); continue; }
+    if (ks.length >= 2) put('combo_' + ks.join('_'), w);
+  }
+  return { want, notes };
+}
+async function playSync(sa, pid, dry, daily = false) {
+  const tok = await accessToken(sa);
+  catalogAt = 0; await loadCatalog();
+  pricingCache = { at: 0, list: null };
+  const rows = await pricing(pid, tok);
+  if (!rows || !rows.length) return { ok: false, error: 'Admin pricing could not be read. Nothing was changed.' };
+  const pw = playWanted(rows);
+  if (!pw || !Object.keys(pw.want).length) return { ok: false, error: 'The app course list (catalog.json) could not be read. Nothing was changed.' };
+  const { want, notes } = pw;
+  // what Play has now
+  const have = {};
+  let page = '';
+  for (let i = 0; i < 5; i++) {
+    const r = await gp(tok, 'GET', `${GP}/oneTimeProducts?pageSize=200${page ? '&pageToken=' + encodeURIComponent(page) : ''}`);
+    if (!r.ok) return { ok: false, error: r.status === 403 ? 'Google Play refused (403): the service account needs the "Manage store presence" permission for the app in Play Console. Nothing was changed.' : `Google Play could not be read (${r.status}). Nothing was changed.`, detail: r.text };
+    for (const p of (r.j || {}).oneTimeProducts || []) have[p.productId] = p;
+    page = (r.j || {}).nextPageToken || '';
+    if (!page) break;
+  }
+  // labels as they were at the last sync (a Play title is changed only when the admin label changed after that)
+  const st = await fsGet(pid, tok, 'config/playSync');
+  if (daily && !st) return { ok: false, error: 'no first sync from the admin page yet' };   // the nightly run starts only after one sync was run and seen by hand
+  const seen = {};
+  for (const [k, v] of Object.entries((((((st || {}).fields || {}).titles || {}).mapValue || {}).fields) || {})) seen[k] = v.stringValue || '';
+  const tpl = Object.values(have).find((p) => buyOpt(p) && buyOpt(p).state === 'ACTIVE') || Object.values(have).find((p) => buyOpt(p)) || null;
+  const out = [], activate = [], deactivate = [];
+  // regional prices for an INR price: copied from an active product of the same price, else converted by Google
+  const regional = async (price) => {
+    const same = Object.values(have).find((p) => buyOpt(p) && buyOpt(p).state === 'ACTIVE' && inPrice(p) === price && (p.regionsVersion || {}).version);
+    if (same) { const o = buyOpt(same); return { configs: o.regionalPricingAndAvailabilityConfigs, other: o.newRegionsConfig, version: same.regionsVersion.version, from: same.productId }; }
+    const r = await gp(tok, 'POST', `${GP}/pricing:convertRegionPrices`, { price: inr(price) });
+    if (!r.ok || !r.j || !r.j.convertedRegionPrices) return null;
+    const configs = Object.values(r.j.convertedRegionPrices).map((c) => ({ regionCode: c.regionCode, price: c.regionCode === 'IN' ? inr(price) : c.price, availability: 'AVAILABLE' }));
+    if (!configs.some((c) => c.regionCode === 'IN')) configs.push({ regionCode: 'IN', price: inr(price), availability: 'AVAILABLE' });
+    const o = r.j.convertedOtherRegionsPrice || {};
+    return { configs, other: o.usdPrice && o.eurPrice ? { usdPrice: o.usdPrice, eurPrice: o.eurPrice, availability: 'AVAILABLE' } : undefined, version: (r.j.regionVersion || {}).version || '', from: 'Google conversion' };
+  };
+  const patch = async (body, mask, version) => gp(tok, 'PATCH', `${GP}/onetimeproducts/${body.productId}?updateMask=${mask}&regionsVersion.version=${encodeURIComponent(version)}&allowMissing=true`, body);
+  for (const [id, w] of Object.entries(want)) {
+    const p = have[id];
+    const row = { id, label: w.label, price: w.price, row: w.row, did: [] };
+    out.push(row);
+    try {
+      if (!p) {
+        const rg = await regional(w.price);
+        if (!rg || !rg.version) { row.error = 'prices for other countries could not be worked out'; continue; }
+        const lang = ((tpl && tpl.listings && tpl.listings[0]) || {}).languageCode || 'en-US';
+        const body = {
+          packageName: PACKAGE, productId: id,
+          listings: [{ languageCode: lang, title: clip(w.label, 55), description: clip(`1-year access to ${w.label.replace(/\s*\(Combo\)\s*$/i, '')} in the TrickySSC app. Hindi and English.`, 200) }],
+          purchaseOptions: [{ ...(tpl ? { ...buyOpt(tpl) } : { purchaseOptionId: 'buy', buyOption: { legacyCompatible: true } }), regionalPricingAndAvailabilityConfigs: rg.configs, newRegionsConfig: rg.other }],
+        };
+        delete body.purchaseOptions[0].state;
+        if (tpl && tpl.taxAndComplianceSettings) body.taxAndComplianceSettings = tpl.taxAndComplianceSettings;
+        row.did.push(`create at ₹${w.price} (other countries from ${rg.from})`);
+        if (!dry) {
+          const r = await patch(body, 'listings,purchaseOptions,taxAndComplianceSettings', rg.version);
+          if (!r.ok) { row.error = `Google Play said ${r.status}: ${r.text}`; continue; }
+          have[id] = r.j;
+        }
+        activate.push([id, body.purchaseOptions[0].purchaseOptionId]);
+        seen[id] = w.label;
+        continue;
+      }
+      const o = buyOpt(p);
+      if (!o) { row.error = 'this Play product has no buy option; fix it in Play Console'; continue; }
+      const now = inPrice(p);
+      if (now !== w.price) {
+        const rg = await regional(w.price);
+        if (!rg || !rg.version) { row.error = 'prices for other countries could not be worked out'; continue; }
+        const po = { ...o, regionalPricingAndAvailabilityConfigs: rg.configs, newRegionsConfig: rg.other };
+        delete po.state;
+        row.did.push(`price ₹${Number.isNaN(now) ? '?' : now} -> ₹${w.price}`);
+        if (!dry) {
+          const r = await patch({ packageName: PACKAGE, productId: id, purchaseOptions: [po, ...p.purchaseOptions.filter((x) => x !== o).map((x) => { const y = { ...x }; delete y.state; return y; })] }, 'purchaseOptions', rg.version);
+          if (!r.ok) { row.error = `Google Play said ${r.status}: ${r.text}`; continue; }
+        }
+      }
+      if (seen[id] === undefined) seen[id] = w.label;   // first sync: the Play title is kept as it is
+      else if (seen[id] !== w.label) {
+        row.did.push(`title -> ${clip(w.label, 55)}`);
+        if (!dry) {
+          const r = await patch({ packageName: PACKAGE, productId: id, listings: (p.listings || []).map((l) => ({ ...l, title: clip(w.label, 55) })) }, 'listings', (p.regionsVersion || {}).version || '');
+          if (!r.ok) { row.error = `Google Play said ${r.status}: ${r.text}`; continue; }
+        }
+        seen[id] = w.label;
+      }
+      if (o.state !== 'ACTIVE') { row.did.push('activate'); activate.push([id, o.purchaseOptionId]); }
+    } catch (e) { row.error = String((e && e.message) || e).slice(0, 160); }
+  }
+  // passes and combos on Play that admin pricing no longer sells
+  for (const [id, p] of Object.entries(have)) {
+    if (want[id] || !/^(pass_|combo_)/.test(id)) continue;
+    const o = buyOpt(p);
+    if (!o || o.state !== 'ACTIVE') continue;
+    out.push({ id, label: ((p.listings || [])[0] || {}).title || id, price: inPrice(p), row: '', did: ['deactivate (not live in admin pricing)'] });
+    deactivate.push([id, o.purchaseOptionId]);
+  }
+  if (!dry && (activate.length || deactivate.length)) {
+    const reqs = [
+      ...activate.filter(([id]) => !out.find((x) => x.id === id).error).map(([id, po]) => ({ activatePurchaseOptionRequest: { packageName: PACKAGE, productId: id, purchaseOptionId: po } })),
+      ...deactivate.map(([id, po]) => ({ deactivatePurchaseOptionRequest: { packageName: PACKAGE, productId: id, purchaseOptionId: po } })),
+    ];
+    if (reqs.length) {
+      const r = await gp(tok, 'POST', `${GP}/oneTimeProducts/-/purchaseOptions:batchUpdateStates`, { requests: reqs });
+      if (!r.ok) for (const x of out) if (x.did.some((d) => /^(create|activate|deactivate)/.test(d)) && !x.error) x.error = `switching on/off failed (${r.status}): ${r.text}`;
+    }
+  }
+  if (!dry) {
+    const titles = {};
+    for (const [k, v] of Object.entries(seen)) if (/^[a-z0-9_]+$/.test(k)) titles[k] = str(v);
+    await fsPatch(pid, tok, 'config/playSync', { titles: { mapValue: { fields: titles } }, at: ts(Date.now()) }, ['titles', 'at']);
+  }
+  for (const x of out) if (!x.error && !x.did.length) x.did.push('same');
+  return { ok: !out.some((x) => x.error), dry: !!dry, products: out, notes, changed: out.filter((x) => !x.error && x.did[0] !== 'same').length, failed: out.filter((x) => x.error).length };
+}
+async function adminSyncPlay(sa, pid, b) {
+  const c = await verifyIdClaims(b.idToken, pid);
+  if (!c || !c.email_verified || !isAdminEmail(String(c.email || '').toLowerCase())) return json({ ok: false, error: 'admins only' }, 403);
+  const o = await playSync(sa, pid, b.dry !== false);
+  console.log('play-sync', c.email, JSON.stringify({ dry: o.dry, changed: o.changed, failed: o.failed, error: o.error }));
+  return json(o);
+}
+
 export default {
   // TSSC-UCB-V1: every 15 minutes, report app Razorpay sales and refunds to Google Play
   async scheduled(event, env, ctx) {
     if (!env.GOOGLE_SA_JSON) return;
     const sa = JSON.parse(env.GOOGLE_SA_JSON);
     ctx.waitUntil(ucbReport(sa, sa.project_id).then((o) => console.log('ucb-run', JSON.stringify(o))).catch((e) => console.log('ucb-run-error', String(e).slice(0, 200))));
+    // TSSC-PLAYSYNC-V1: once a day (about 02:30 IST), in case a Save in admin pricing did not reach Google Play
+    const at = new Date(event.scheduledTime || Date.now());
+    if (at.getUTCHours() === 21 && at.getUTCMinutes() < 15) ctx.waitUntil(playSync(sa, sa.project_id, false, true).then((o) => console.log('play-sync-daily', JSON.stringify({ changed: o.changed, failed: o.failed, error: o.error, products: (o.products || []).filter((x) => x.error || x.did[0] !== 'same') }))).catch((e) => console.log('play-sync-daily-error', String(e).slice(0, 200))));
   },
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     if (req.method === 'GET') return json({ ok: true, service: 'trickyssc-play' });
-    if (req.method !== 'POST' || !['/verify', '/quote', '/upgrade-free', '/rtdn', '/track', '/admin-track', '/admin-sms', '/keep', '/restore'].includes(url.pathname)) return json({ ok: false, error: 'not-found' }, 404);
+    if (req.method !== 'POST' || !['/verify', '/quote', '/upgrade-free', '/rtdn', '/track', '/admin-track', '/admin-sms', '/admin-sync-play', '/keep', '/restore'].includes(url.pathname)) return json({ ok: false, error: 'not-found' }, 404);
     try {
       if (!env.GOOGLE_SA_JSON) return json({ ok: false, error: 'not-configured' }, 500);
       const sa = JSON.parse(env.GOOGLE_SA_JSON);
@@ -797,6 +969,7 @@ export default {
       if (url.pathname === '/track') return trackFromApp(sa, pid, b);         // TSSC-PAYTRACK-V1
       if (url.pathname === '/admin-track') return adminTrack(sa, pid, b);     // TSSC-PAYTRACK-V1
       if (url.pathname === '/admin-sms') return adminSms(env, pid, b);        // TSSC-SMSBAL-V1
+      if (url.pathname === '/admin-sync-play') return adminSyncPlay(sa, pid, b);   // TSSC-PLAYSYNC-V1
       await loadCatalog();
       if (url.pathname !== '/verify' && url.pathname !== '/rtdn') {
         const who = await verifyIdToken(b.idToken, pid);
