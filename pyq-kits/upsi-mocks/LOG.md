@@ -23,8 +23,9 @@ Numbers only. Never write question text here: this repo is public.
 | 17 | T1 | 104/47/9 | 2026-12-24 | 0 repeats, 24 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 18 | T2 | 99/51/10 | 2026-12-24 | 0 repeats, 24 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 19 | T3 | 99/51/10 | 2026-12-24 | 0 repeats, 20 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 20 | T4 | 99/51/10 | 2026-12-24 | 0 repeats, 16 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 20** – template T4 (`../upsi/2026/s4`), level 99/51/10 (band 18-25 in BLUEPRINT.md and checks.py).
+**Next: Mock 21** – template T1 (`../upsi/2026/s1`), level 99/51/10 (band 18-25 in BLUEPRINT.md and checks.py).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -49,6 +50,18 @@ Numbers only. Never write question text here: this repo is public.
 | 17 | 17 / 67 / 117 / 167 | 104/47/9 | 2026-12-24 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 18 (s18)** – ids 18 / 68 / 118 / 168, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+
+## 2026-12-24 – Mock 20
+- 160 questions, template T4 (same topic at the same place), 99/51/10; hard by section 2/5/1/2; answers 40 each. 23 question images on 11 questions, 20 solution figures, all looked at. `verify.py` solved 72 of the 80 maths and reasoning questions; the other 8 (4 blood relations, 4 figure questions) by hand and by eye. `checks: none failed`.
+- Dedup against 104,250 records: 0 repeats, 16 kept with a written reason. Ideas searched before writing; nearest matches of all 160 read by eye; many written questions replaced or given new numbers after that.
+- Uploader test with a stub database: 160 EN + 160 HI, right ids, 43 images, 0 errors.
+- Sectional Set 17, Constable Mock 46 and four chapter tests (910 rows) came in during the build, in two rounds; all 160 run against the new rows only and the close rows read by eye. 5 questions changed because of them (1 Hindi, 1 corruption law, 1 Constitution, 1 partnership, 1 direction walk). All four stores looked at again just before saving: no change.
+- 2 current affairs facts (July 2026) and the new corruption-law Section checked by web search.
+- Lesson: chapter tests on vartani / vakya shuddhi, Hindi sahitya (Adikal to Ritikal), RTI / corruption / Lokpal and laws for children, SC, ST (150 each) are now in the UPP store. For the corruption-law place, list their answers first: nearly every Section is taken.
+- Lesson: one word for a phrase: search the word as an option in the SSC GD mocks and as a question the other way round (word given, phrase asked) too.
+- Lesson: dedup.py does not compare the turn order of a walk. Two walks with other metres and the same start and turns pass it; compare the letters L / R by script after every new batch.
+- Lesson: a body line that begins with a letter sum ("S + 4 = W") is read as a new step. Begin it with words. `gen.py` reports it as "step without body".
+- Used now: right triangle 56-192-200; walk order West-R-R-R-L-R; turns East -90 +225 -90; codes place + 12 written together, 3 x place - 1, sum of all letters but the first, +4 with the digit -2, first half reversed; +4 then the first word backwards; number rules a x (b + 2), square of the later letter minus square of the first, (first + last) x middle; ratio 9:6:4; letter pairs 2 x place + 1; series x4 +7, +58 / -21, +141, +123, numbers +4 +5 +6 +7 +8 with letters +2 +3 +4 +5 +6, -17 with letters +4 / -7, letter pairs -4 / +5, letter groups +3 +4 -2 -3, opposite letters +6; letters +3 with numbers x2.
 
 ## 2026-12-24 – Sectional Set 17
 - 4 x 40 questions; hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 24 solution figures, all looked at.
