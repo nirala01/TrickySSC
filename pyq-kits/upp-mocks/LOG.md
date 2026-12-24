@@ -1119,3 +1119,17 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: for amendments, ask another side of a used one (year, Article, Schedule, exception, court case). "Which Amendment did X" is used for about 30 amendments.
 - Lesson: a number in a stem can answer a counting question of the same test (543 seats, 28 States, half of the States).
 - Sources and the new index (14,300 mock and chapter questions) are in the private store (`ch-si-constitution-amendments.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Sectional Set 40 (fifth set of band C)
+- GK 38, Hindi 37, maths 34, reasoning 41 (70/64/16); 21 question figure images (6 questions), 16 solution figures; answers A40 B38 C36 D36. UP GK 1, cyber 1, science news 1.
+- Last kit check 0 repeats against 88,640 different questions (bank, all UPP mocks up to Mock 43 and Set 39, chapter tests, Group D up to Mock 50 / Set 25, UP Police SI up to Mock 16 / Set 14, Station Master, Group D PYQs 2022, 2024, 2025); 12 looked at and kept.
+- Three chapter tests, UPP Mock 43, UP Police SI Mock 16 and SI Set 14 came in during the work; all were read by eye. 7 finished questions were replaced or got new numbers because of them (1 GK, 1 Hindi, 2 maths, 3 reasoning).
+- Lesson: SI Set 14 had taken the same letter series (+8/−3, same letters) and the same three-step family turned round. A rule from the "still free" list can go at any hour: check it again after every new mock.
+- Lesson: the kit marks a source word of a coding or letter question as a repeat even when the rule is another one; five words had to change after the first check. Look for the word in all questions before writing.
+- Punctuation: of 20 ideas only one was free (the part between two commas that only describes a person).
+- 71 maths and reasoning answers re-solved by code, the 4 option-figure questions by looking at the figures, none wrong; current affairs facts checked on the web; checks.py: none failed.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 37 images, 0 errors.
+- Turned/mirrored objects used now: violin with its bow (90° anticlockwise), toy crab with one big claw (mirror on the right). Matrix: kites (colour, mark, bows on the tail). Turn question: South, 225° + 45° clockwise (net +270). Walks: E R R R, S R L, E L R R; two persons N L and E R. Right triangles: longest sides 427, 451, 457, 505. Clock 3:46.
+- Codes and rules used now: first + last letter + length; +6/−1 by turns; first letter of each half goes to the end of the half; sign b² − 2a. Series: +17/−6; × 3 minus 1, 4, 9, 16, 25; +7/−4; letter groups +5/−3/+2; letter +6 with prime numbers. Blanks: group of five like a b a c b. Syllogism: some, some, no, only the first right. Seating: six in a boat, two planks of three. Blood relation: daughter's husband's sister. Venn: three circles that all cut each other; two but not the third; both from per cent. Ranking: moving up a list; same place from both ends; third in a race.
+- Still free when tested (test again before use): longest sides 447, 477, 522, 548, 551; relations daughter's daughter's husband, brother's daughter's daughter, sister's husband's sister.
+- Sources and the new index (14,600 mock and chapter questions) are in the private store (`s40.json`, `mocks.jsonl`).
