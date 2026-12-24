@@ -46,8 +46,9 @@
 | 42 | T6 | 70/64/16 | 2026-12-24 | 0 repeats, 5 looked at and kept, added to the index | passed | not yet |
 | 43 | T1 | 70/64/16 | 2026-12-24 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 | 44 | T2 | 70/64/16 | 2026-12-24 | 0 repeats, 3 looked at and kept, added to the index | passed | not yet |
+| 45 | T3 | 70/64/16 | 2026-12-24 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 45** – template T3 (GK → Mixed → Hindi → Numerical core), level 70/64/16 (tenth mock of band C).
+**Next: Mock 46** – template T4 (Mixed → Hindi → GK → Numerical core), level 70/64/16 (eleventh mock of band C).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -1274,3 +1275,16 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: in a search helper check that '|' (or) still works after the text is cleaned; the first run here called used lokoktis free.
 - Still open: `batch-uploader-chapter.html` has no `hindi` subject and no `upch.*` chapters (outside this folder, needs Ashish's yes).
 - Sources and the index (15,950 mock and chapter questions) are in the private store (`ch-muhavare-lokoktiyan.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Mock 45 done (tenth mock of band C)
+- T3, 150 questions: maths 33, GK 38, Hindi 37, reasoning 42; level 70/64/16; answers A38 B37 C38 D37; UP GK 2, GST 1 (no cyber question), science news 1; 22 question figures, 75 solution figures (one for every maths and reasoning question), all looked at. 71 answers re-solved by code, the 4 figure questions checked by eye.
+- Dedup: last kit check 0 repeats against 94,650 records (bank, all UPP mocks up to Mock 44 and Set 41, chapter tests, Group D up to Mock 50 / Set 25, UP Police SI up to Mock 18 / Set 16, Station Master); the nearest lists also had the Group D PYQs 2022, 2024, 2025; 9 looked at and kept with a written reason.
+- Set 41, SI Mock 18, SI Set 16 and new chapter tests came in during the work; all were read or compared. SI Set 16 came after the CSVs were built and had the same one-word substitution, the same idiom sentence and the same blood relation as this mock, so these three were replaced and everything was built again.
+- Lesson: `&` and `|` in one search still gave false "0 hits" and hid five repeats. Use one plain pattern a search; trust the nearest list of the real draft.
+- Lesson: search a proverb in both of its forms and by its nouns; a chapter test and a mock often keep different halves of it.
+- Turned / mirrored objects now used: broom with a dustpan (90° clockwise), peacock (mirror on the right); matrix: mushroom houses (cap colour, spots, door). Venn: a circle inside a circle and one apart; "at least two"; both of two.
+- Direction set-ups: N-L 522 m; S-L-R-R 548 m SE; S-R-L-R-R 551 m SW; two persons N-R and W-L 578 m; W/N/E places → NE; turns from South-West: +225, +45, −135 → North (net 135).
+- Code and sign rules used: letters −2, +6 by turns; +2, +5, −1 repeated (asked backwards); number = length² − first letter; sign a² − 3b. Series: +19 / −11; gaps 3n²; letter pairs +8, −3; letter groups +6, +1, −2; letter-number −6 with gaps 9, 12, 15, 18. Blanks: a group of six (a a b a c c).
+- Seating: six in a ring facing outside. Puzzle: four owners, cows and litres of milk. Clock 7:22; a clock that loses 8 minutes in 5 hours; calendar 18 February → 26 October 2027. Blood relation: daughter's daughter's husband. Syllogism: all, no, some → both. Passage: a dispenser who draws pictures on medicine packets.
+- Still free when tested (test again before use): sign rules a² + 3b, ab − 2b, a² − 4b, 2a² − b; number codes length² − last letter, first letter × length + last; blanks a b a c b c.
+- Sources and the new index (16,250 mock and chapter questions) are in the private store (`m45.json`, `mocks.jsonl`).
