@@ -349,8 +349,22 @@ class _PlansTabState extends State<PlansTab> {
     );
   }
 
+  /// TSSC-PASSSOON-V2: a course that is launched but has no pass on sale yet (catalog "passSoon", or no live
+  /// price in admin pricing and no Google Play product). Its card says so and has no Buy button.
+  bool _soon(Exam e) => e.passSoon || (_loaded && _cat[e.pass] == null && _play[productFor(e)] == null);
+
   Widget _examPass(Exam e) {
     final c = _cat[e.pass];
+    if (_soon(e)) {
+      return _card(
+        c1: e.c1,
+        leading: e.icon,
+        title: '${e.name} Mock Pass',
+        sub: '${e.sub} · ${e.meta}',
+        badge: 'Pass available soon · पास जल्द उपलब्ध होगा',
+        points: ['Full Access opens every mock of this course'],
+      );
+    }
     return _card(
       c1: e.c1,
       leading: e.icon,
