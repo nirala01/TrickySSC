@@ -63,8 +63,20 @@ Numbers only. Never write question text here: this repo is public.
 | 22 | 22 / 72 / 122 / 172 | 99/51/10 | 2026-12-24 | 0 repeats, 12 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 23 | 23 / 73 / 123 / 173 | 99/51/10 | 2026-12-24 | 0 repeats, 13 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 24 | 24 / 74 / 124 / 174 | 99/51/10 | 2026-12-24 | 0 repeats, 18 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 25 | 25 / 75 / 125 / 175 | 99/51/10 | 2026-12-24 | 0 repeats, 19 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next sectional set: Set 25 (s25)** – ids 25 / 75 / 125 / 175, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+**Next sectional set: Set 26 (s26)** – ids 26 / 76 / 126 / 176, level band of Sets 26-35 (Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+
+## 2026-12-24 – Sectional Set 25
+- 4 x 40 questions, level band 18-25 (last set of it); hard by section 2 / 5 / 1 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 25 solution figures, all looked at. `checks: none failed`.
+- Dedup against 112,210 records: ideas searched before writing, nearest matches of all 160 read by eye, again for replacements; final check 0 repeats, 19 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. Current affairs facts and the newer laws (BNS, BNSS, Social Security Code, Drone Rules, Boilers Act) checked by web search. NOT confirmed on the web, general knowledge only: most of the Hindi literature facts and of the older GK facts, Acts and Articles.
+- Uploader test with a stub database: 4 tests of 40, 320 question docs, right ids, 48 images, 0 errors.
+- SI Mock 28 (160 rows) came in during the build; its whole question list was read and the dedup repeated. 1 code rule changed because of it. All stores looked at again just before saving.
+- Lesson: `dedup.py` passed about 15 finished drafts that were repeats: the same post or duty asked with another Article, the same syllogism with new names, the same shop and object with other numbers, the same turning object. The second and third nearest matches showed them, not only the first.
+- Lesson: electoral-law ideas are nearly used up (tendered vote, two seats, proxy, paid holiday, draw of lots, open ballot are all asked). Objects that turn (dish, camera, cannon, telescope, crane, searchlight, solar panel, loudspeaker, weathercock) are used too.
+- Lesson: common code words are used up as well; look a word up in all stores first, both the example word and the asked word.
+- Used now: Articles 30(2), 100(2), 108(4), 110(2), 165(3), 189(1), 191(1)(b), 206, 211, 243Z, 243ZM; Union List 26, Concurrent List 37; right triangles 308-495-583 and 190-456-494 (free up to 480: 362); walk orders North-R-L-L-L-R, East-R-R-L-R-R, West-L-R-R-R-R; turn order South-R-R-R-L-L; turns SE -90 +45 +135; number rules 9n-4, 18n+1, n^3-2n, n^2+15, 10a-3b, ab+b+5; letter = place x next place; codes +5 +1 +3 repeated, 5 x place + 1, first half -3 and second half +5, place x position in the word; letter group -3 -4 +8; odd letters -3 +10; series gaps from 13 by 9 more, falls from 8 by 7 more, x3 / -8, +27 / -14, letters +11 with -16, letter groups +5 -1 +4, two letter series +6 / -5; signs J T A W for + x - /; eight at the compass points, all facing the centre; "only" syllogism; relations son's wife's brother's son, wife's mother's brother's daughter, mother's father's brother's son, husband's mother's sister's husband.
 
 ## 2026-12-24 – Mock 28
 - 160 questions, template T4 (same topic at the same place), 90/57/13; hard by section 3/6/1/3; answers 40 each. 23 question images on 11 questions, 25 solution figures, all looked at. Maths and reasoning answers re-solved: 77 by code, 3 figure questions by eye. `checks: none failed`.
