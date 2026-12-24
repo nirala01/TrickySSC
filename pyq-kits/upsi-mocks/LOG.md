@@ -28,8 +28,9 @@ Numbers only. Never write question text here: this repo is public.
 | 22 | T2 | 99/51/10 | 2026-12-24 | 0 repeats, 26 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 23 | T3 | 99/51/10 | 2026-12-24 | 0 repeats, 19 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 24 | T4 | 99/51/10 | 2026-12-24 | 0 repeats, 17 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 25 | T1 | 99/51/10 | 2026-12-24 | 0 repeats, 28 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 25** – template T1 (`../upsi/2026/s1`), level 99/51/10 (band 18-25 in BLUEPRINT.md and checks.py).
+**Next: Mock 26** – template T2 (`../upsi/2026/s2`), level 90/57/13 (band 26-35 in BLUEPRINT.md and checks.py; Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -57,6 +58,17 @@ Numbers only. Never write question text here: this repo is public.
 | 20 | 20 / 70 / 120 / 170 | 99/51/10 | 2026-12-24 | 0 repeats, 16 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 21 (s21)** – ids 21 / 71 / 121 / 171, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+
+## 2026-12-24 – Mock 25
+- 160 questions, template T1 (same topic at the same place), 99/51/10; hard by section 2/5/1/2; answers 40 each. 20 question images on 12 questions, 24 solution figures, all looked at. `verify.py` checked 78 of the 80 maths and reasoning answers by code; the mirror and water images by eye. `checks: none failed`.
+- Dedup against 110,230 records: 0 repeats, 28 kept with a written reason. Ideas searched before writing; nearest matches read by eye, again after replacements.
+- Constable Sectional Set 47 and one chapter test (300 rows) came in during the build; all 160 run against the new rows only and the close rows read by eye: no change needed. All stores looked at again just before saving: no change.
+- Uploader test with a stub database: 160 EN + 160 HI, right ids, 44 images, 0 errors.
+- Current affairs facts and changed laws checked by web search.
+- Lesson: questions on the literary awards (who got it, for which book) are used up; ask essay writers or their books.
+- Lesson: every "how many letters / numbers / symbols come just before and just after" pattern is used; ask what stands between two symbols, and repeat a digit in the row so that dedup does not read two rows as the same numbers.
+- Lesson: a letter-number analogy with one example can have two readings (+5 or x2 less 3); give two examples.
+- Used now: right triangle 258-344-430; walk orders West-R-R-L-L-L and South-L-L-R-R-L-R; turns West -135 +90 +225; number rules 3n^2-2, 2a^2-b, a^3+b^2 on digits, 3 x square, x3.5; codes +3 +8 by turns, 5 x place - 2, 3 x sum less the number of letters; letter group +10 +7 +4 +1; sets -9 +5; pairs +7 -4; letters -7 with 2n-3; letters +11 with -13; three letters -5 +8 -3; gaps 8 19 30 41 52, and 6 17 28 39 50 with letters +9 +8 +7 +6 +5; signs N V K E for / x + -; relations father's brother's daughter's husband, daughter's husband's brother's wife, mother's sister's son's daughter, husband's sister's husband's father, brother's wife's sister's son.
 
 ## 2026-12-24 – Mock 24
 - 160 questions, template T4 (same topic at the same place), 99/51/10; hard by section 2/5/1/2; answers 40 each. 23 question images on 11 questions, 19 solution figures, all looked at. `verify.py` solved 72 of the 80 maths and reasoning questions by code; the 8 figure and relation questions by eye. `checks: none failed`.
