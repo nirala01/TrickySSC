@@ -1992,3 +1992,9 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Upload: 0 of 50 full mocks and 0 of 50 sectional sets are marked as uploaded in the tables above.
 - Files of Mocks 1 to 3 and Sectional Set 1 made before 21 December must not be uploaded (questions were replaced then).
 - Look once before upload, not checked on the web: the lists in the entries of Mocks 47 to 50 and Sets 45 to 50. Earlier entries name only the current affairs facts as checked.
+
+## 2026-12-24 – SSC chapter tests linked under the chapters without UP tests (TSSC-UPCW-V4, asked by Ashish)
+- App card fix first: the app takes a list name of letters and digits only, so `up-constable` / `up-si` had shown "Releasing soon" since 21 December; lists now also saved as `upconstable` / `upsi` and the catalog points there (v61).
+- Linked (exam `ssc-cgl`, Level 1, marked the UP way): ancient, medieval and modern history, physics, chemistry, biology, sports, schemes, six computer chapters, cyber security, and polity as one new row "Constitution: Mixed Practice".
+- NOT DEDUPED: the bank holds the outlines of the maths and reasoning chapter tests only. The GK and computer chapter tests were never compared with the UP mocks, sets or the 50 new chapters, so the same fact can be in both. To do: add the GK and computer pages to "Export chapter test outlines", rebuild the bank in a full clone, re-check.
+- Still "Tests soon": the 11 Constitution topic chapters, Current Affairs 2026, Constitution one-liners.

@@ -407,17 +407,24 @@ CWX['constitution-amendments']=CWX['si-constitution-amendments']; CWX['counting-
 # reasoning chapters that have tests but no notes page yet: shown on the test pages only, after Statement and Conclusion
 XROW=[('Statement and Argument','कथन और तर्क','reason.statement-argument'),('Statement and Assumption','कथन और पूर्वधारणा','reason.statement-assumption'),('Common Sense and Decision Making','सामान्य समझ और निर्णय क्षमता','reason.decision-making')]
 XID={en:[(i,'')] for en,hi,i in XROW}
+# TSSC-UPCW-V4 (24 Dec 2026): chapters with no UP tests of their own show the SSC chapter tests of the same subject (exam ssc-cgl, Level 1)
+CWX.update({'ancient-medieval-history':[('ga.history-ancient','Ancient India'),('ga.history-medieval','Medieval India')],'modern-history':[('ga.history-modern','')],
+ 'general-science':[('ga.physics','Physics'),('ga.chemistry','Chemistry'),('ga.biology','Biology')],'sports':[('ga.static-sports','')],'government-schemes':[('ga.static-schemes','')],
+ 'computer':[('computer.fundamentals','Computer fundamentals'),('computer.memory-storage','Memory and storage'),('computer.os-windows','Operating system and Windows'),('computer.ms-office','MS Office'),('computer.internet-email','Internet and e-mail'),('computer.networking','Networking')],
+ 'cyber-crime-social-media':[('computer.cyber-security','')]})
+XPOL=('Constitution: Mixed Practice','संविधान: मिश्रित अभ्यास'); XID[XPOL[0]]=[('ga.polity','')]     # one SSC chapter for the whole Constitution: its own row after Amendments
 UPB={i[0] for s in UPH+UPG for i in CWX[s]}|{'reason.counting-figures'}|{r[2] for r in XROW}     # stored with exam up-police
 def with_x(cs):
     o=[]
     for c in cs:
         o.append(c)
         if c[2]=='up-police-statement-conclusion-notes': o+=[(en,hi,'','') for en,hi,i in XROW]
+        if c[2].endswith('-constitution-amendments-notes'): o.append(XPOL+('',''))
     return o
 def cw_of(c):
     if not c[2]: return XID.get(c[0])
     m=re.match(r'up-police-(?:constable-)?(.+)-notes$',c[2]); return CWX.get(m[1]) if m else None
-def sub_of(i): return 'quant' if i.startswith('quant') else ('hindi' if i[5:] in UPH else ('gk' if i.startswith('upch.') else 'reasoning'))
+def sub_of(i): return 'quant' if i.startswith('quant') else 'computer' if i.startswith('computer.') else 'gk' if i.startswith('ga.') else ('hindi' if i[5:] in UPH else ('gk' if i.startswith('upch.') else 'reasoning'))
 def tests_block(p):
     o=f'<!-- TSSC-UPCH-SECTIONS -->\n  <h2 style="{H2S}">Chapters, section by section <span lang="hi" style="font:500 0.95rem Hind,sans-serif;color:#64748B;">खंड-वार अध्याय</span></h2>\n'
     o+='  <p style="font-size:0.92rem;color:#4A5568;line-height:1.6;margin:0 0 0.8rem;">The tests follow the four sections of the written exam. Open a section to see its chapters; each chapter has its notes and its tests. <span lang="hi">टेस्ट लिखित परीक्षा के चारों खंडों के क्रम में हैं। हर अध्याय के सामने उसके नोट्स और टेस्ट हैं।</span></p>\n'
