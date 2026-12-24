@@ -148,7 +148,9 @@ class Ucb {
       say?.call('Could not reach the payment server. Please check your internet and try again. You have not been charged.');
       return;
     }
-    Billing.I.step.value = null;
+    // TSSC-RZPWAIT-V1: shown whenever this app is on screen while Razorpay or the UPI app is at work
+    // (for example on the way back from PhonePe), so the student is never left looking at a silent screen
+    Billing.I.step.value = 'Complete the payment in Razorpay or your UPI app.\nAfter paying, come back here and wait. Do not press Back or close the app.';
     _productId = pid;
     Billing.I.track('razorpay-open', pid, where: 'razorpay', gateway: 'razorpay', detail: 'Razorpay checkout opened. Razorpay order ${order['orderId']}, ${order['amount'] is num ? '₹${(order['amount'] as num) / 100}' : ''}.');
     final rzp = _rzp ??= Razorpay();

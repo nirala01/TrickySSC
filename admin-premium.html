@@ -476,6 +476,8 @@ function payRow(p) {
     paymentId: p.paymentId || '',
     refunded: p.refunded === true, refundedAt: ts(p.refundedAt), refundNote: p.refundNote || '',   /* TSSC-PLAYREFUND-V1: flagged by the trickyssc-play Worker; the pass is NOT closed automatically */
     gateway: p.gateway || 'razorpay',                    /* TSSC-PLAYPAY-V1: google-play = bought in the Android app */
+    /* TSSC-APPRZP-V1: Razorpay inside the Android app (user choice billing); the Worker reports each sale to Google */
+    appRzp: p.channel === 'android-ucb', ucbReported: !!p.ucbReportedAt, ucbError: p.ucbReportError || '',
     /* Login method: a Google account carries an email on the payment doc;
        a mobile-OTP account has none, so the mobile is the only identifier. */
     loginMethod: (p.email && String(p.email).trim()) ? 'google' : 'phone',
@@ -761,7 +763,8 @@ function render() {
     <div class="stat orange"><div class="k">Started, not paid</div><div class="v">${abandoned.length}</div></div>
     <div class="stat orange"><div class="k">Students who never paid</div><div class="v">${unpaidPeople.size}</div></div>
     <div class="stat"><div class="k">Test payments</div><div class="v">${paid.length - live.length}</div></div>
-    <div class="stat green"><div class="k">Paid in app (Play)</div><div class="v">${live.filter(r => r.gateway === 'google-play').length}</div></div>${live.some(r => r.refunded) ? `
+    <div class="stat green"><div class="k">Paid in app (Play)</div><div class="v">${live.filter(r => r.gateway === 'google-play').length}</div></div>
+    <div class="stat green"><div class="k">Paid in app (Razorpay)</div><div class="v">${live.filter(r => r.appRzp).length}</div></div>${live.some(r => r.refunded) ? `
     <div class="stat"><div class="k">Refunded on Play (check pass)</div><div class="v" style="color:#B91C1C">${live.filter(r => r.refunded).length}</div></div>` : ''}`;
 
   $('empty').hidden = rows.length > 0;
@@ -799,7 +802,7 @@ function render() {
         <div class="login-id mono">${esc(r.loginId) || '—'}</div>
       </td>
       <td data-l="Place">${esc(r.place) || '—'}</td>
-      <td data-l="Course">${esc(r.productLabel) || '—'}${r.gateway === 'google-play' ? ' <span class="pill p-app" title="Bought in the Android app (Google Play)">📲 App</span>' : ''}</td>
+      <td data-l="Course">${esc(r.productLabel) || '—'}${r.gateway === 'google-play' ? ' <span class="pill p-app" title="Bought in the Android app (Google Play)">📲 App · Google Play</span>' : ''}${r.appRzp ? ' <span class="pill p-app" title="Bought in the Android app, paid through Razorpay">📲 App · Razorpay</span>' + (r.status === 'paid' ? (r.ucbReported ? ' <span class="pill p-app" title="This sale has been reported to Google Play">Google: reported</span>' : ' <span class="pill" style="background:#FEF3C7;color:#92400E" title="' + esc(r.ucbError || 'The Worker reports app Razorpay sales to Google every 15 minutes') + '">Google: ' + (r.ucbError ? 'report failed' : 'report pending') + '</span>') : '') : ''}</td>
       <td data-l="Amount" class="mono">₹${r.amount}</td>
       <td data-l="Status">
         <span class="pill p-${r.status === 'paid' ? 'paid' : 'created'}">${esc(r.status)}</span>
