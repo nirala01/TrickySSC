@@ -1931,3 +1931,9 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: count the unneeded facts against the kind of answer, not only the hedge words.
 - ALL 50 NEW CHAPTERS OF THE PLAN ARE BUILT. Still open for all: 0 of 50 uploaded; `batch-uploader-chapter.html` has only 1 of the 50 chapterIds (counting-figures), no `up-police` in its exam list and no `hindi` or `gk` subject (outside this folder, needs Ashish's yes); the chapter lists of the website and app; the re-check lists and notes-sheet corrections in the entries. The other 18 chapters (Constitution 11, GK 7) were planned to use the existing SSC tests, which have not been checked yet.
 - Sources and the new index are in the private store (`ch-decision-making.json`, `mocks.jsonl` 12,950 rows, 9.72 MB; `upp-old.jsonl` 9,450 rows, 5.99 MB, unchanged). No split needed. Take BOTH files.
+
+## 2026-12-24 – Chapter uploader opened for UP Police (TSSC-UPCH-V1, with Ashish's yes)
+- `batch-uploader-chapter.html` now has all 50 chapterIds of the table above, the exam `up-police` and the subject `hindi`. The "still open" notes on the uploader in the entries above are done. (`gk` was already a subject there; the chapter 50 entry was wrong on that.)
+- New chapters go into `UP_CHAPTERS` in that file (chapterId and name under reasoning, gk or hindi), not into `CANON`.
+- Tested with a stub database and the CSVs of 49 chapters, rebuilt from the store: 302 tests, 0 errors, 15,100 question documents with exam `up-police`. Counting Figures (figures docx) was not tried. Lookups of the SSC chapters are unchanged. The page warns "25 rows, normally 50" on every test: harmless.
+- Still open: the uploads; then the ids in `CWX` of `up-notes/web/build_web.py`, so that the website and the app show the tests.

@@ -356,16 +356,81 @@ function parseCSV(text) {
    ══════════════════════════════════════════════════════════ */
 const CANON = {"version":1,"subjects":{"reasoning":{"chapters":[{"id":"reason.analogy","name":"Analogy (Word / Letter / Number)"},{"id":"reason.analogy-word","name":"Word Analogy"},{"id":"reason.analogy-letter","name":"Letter Analogy"},{"id":"reason.analogy-number","name":"Number Analogy"},{"id":"reason.analogy-number-set","name":"Number-Set & Triad Analogy"},{"id":"reason.analogy-mixed","name":"Mixed Analogy (Letter–Number & Coded)"},{"id":"reason.classification","name":"Classification (Odd One Out)"},{"id":"reason.classification-word","name":"Word Classification"},{"id":"reason.classification-letter","name":"Letter Classification"},{"id":"reason.classification-number","name":"Number Classification"},{"id":"reason.classification-number-pair","name":"Number-Pair & Triad Classification"},{"id":"reason.classification-mixed","name":"Word-Pair & Mixed Classification"},{"id":"reason.series","name":"Number & Letter Series"},{"id":"reason.coding-decoding","name":"Letter & Number Coding"},{"id":"reason.blood-relation","name":"Family Relations"},{"id":"reason.direction-distance","name":"Direction Sense & Distance"},{"id":"reason.ranking-arrangement","name":"Ranking, Order & Day Sequence"},{"id":"reason.seating-arrangement","name":"Seating Arrangement"},{"id":"reason.syllogism","name":"Syllogism"},{"id":"reason.statement-conclusion","name":"Statement & Conclusion / Inference"},{"id":"reason.venn-diagram","name":"Venn Diagram"},{"id":"reason.mathematical-operations","name":"Mathematical Operations (BODMAS / Symbols)"},{"id":"reason.word-formation","name":"Alphabet & Dictionary Order"},{"id":"reason.missing-number","name":"Missing Number (Matrix)"},{"id":"reason.puzzle","name":"Puzzle / Data Arrangement"},{"id":"reason.calendar-clock","name":"Calendar & Clock"},{"id":"reason.mirror-image","name":"Mirror & Water Image"},{"id":"reason.water-image","name":"Water Image"},{"id":"reason.paper-folding","name":"Paper Folding, Embedded & Figure Completion"},{"id":"reason.embedded-figure","name":"Embedded / Hidden Figures"},{"id":"reason.figure-completion","name":"Figure / Pattern Completion"},{"id":"reason.figure-series","name":"Figure Series, Classification, Analogy & Counting"},{"id":"reason.figure-classification","name":"Figure Classification"},{"id":"reason.figure-analogy","name":"Figure Analogy"},{"id":"reason.counting-figures","name":"Counting of Figures (Triangles etc.)"},{"id":"reason.dice","name":"Dice, Cube, Cuboid & Dot Situation"},{"id":"reason.cube-cuboid","name":"Cube & Cuboid"},{"id":"reason.dot-situation","name":"Dot Situation"},{"id":"reason.other","name":"Other / Uncategorized Reasoning"}]},"ga":{"chapters":[{"id":"ga.history-ancient","name":"History: Ancient India"},{"id":"ga.history-medieval","name":"History: Medieval India"},{"id":"ga.history-modern","name":"History: Modern India & Freedom Struggle"},{"id":"ga.art-culture","name":"Art & Culture"},{"id":"ga.geography-india","name":"Geography: India"},{"id":"ga.geography-world","name":"Geography: World & Physical"},{"id":"ga.polity","name":"Polity & Constitution"},{"id":"ga.economics","name":"Economics"},{"id":"ga.physics","name":"Science: Physics"},{"id":"ga.chemistry","name":"Science: Chemistry"},{"id":"ga.biology","name":"Science: Biology"},{"id":"ga.computer","name":"Computer & Technology"},{"id":"ga.static-books-authors","name":"Static: Books & Authors"},{"id":"ga.static-awards","name":"Static: Awards & Honours"},{"id":"ga.static-days-events","name":"Static: Important Days & Events"},{"id":"ga.static-sports","name":"Static: Sports"},{"id":"ga.static-schemes","name":"Govt Schemes"},{"id":"ga.static-organizations","name":"National & International Organizations"},{"id":"ga.static-misc","name":"Static GK: Misc (Dances, Festivals, Symbols, Superlatives)"},{"id":"ga.current-affairs","name":"Current Affairs"},{"id":"ga.other","name":"Other / Uncategorized GA"}]},"quant":{"chapters":[{"id":"quant.number-system","name":"Number System"},{"id":"quant.divisibility","name":"Rule of Divisibility"},{"id":"quant.remainder-theorem","name":"Remainder Theorem"},{"id":"quant.decimal-fraction","name":"Decimal & Fraction"},{"id":"quant.lcm-hcf","name":"LCM & HCF"},{"id":"quant.square-cube-root","name":"Square, Square Root & Cube, Cube Root"},{"id":"quant.series-ap-gp","name":"Series (AP & GP)"},{"id":"quant.simplification","name":"Power, Indices & Surds"},{"id":"quant.algebraic-formula","name":"Algebraic Formula"},{"id":"quant.algebraic-result","name":"Algebraic Result"},{"id":"quant.percentage","name":"Percentage"},{"id":"quant.profit-loss","name":"Profit & Loss"},{"id":"quant.discount","name":"Discount"},{"id":"quant.simple-interest","name":"Simple Interest"},{"id":"quant.compound-interest","name":"Compound Interest"},{"id":"quant.ratio-proportion","name":"Ratio & Proportion"},{"id":"quant.partnership","name":"Partnership"},{"id":"quant.average","name":"Average"},{"id":"quant.ages","name":"Age"},{"id":"quant.mixture-alligation","name":"Mixture & Alligation"},{"id":"quant.time-work","name":"Time & Work"},{"id":"quant.pipe-cistern","name":"Pipe & Cistern"},{"id":"quant.time-speed-distance","name":"Time, Speed, Distance & Train"},{"id":"quant.algebra","name":"Algebraic Expression & Identities"},{"id":"quant.quadratic-equation","name":"Quadratic Equation"},{"id":"quant.boat-stream","name":"Boat & Stream"},{"id":"quant.race","name":"Race"},{"id":"quant.trigonometry","name":"Trigonometry"},{"id":"quant.height-distance","name":"Height & Distance"},{"id":"quant.geometry","name":"Geometry & Circle"},{"id":"quant.mensuration","name":"Mensuration (2D & 3D)"},{"id":"quant.coordinate-geometry","name":"Co-ordinate Geometry"},{"id":"quant.probability","name":"Probability"},{"id":"quant.statistics","name":"Statistics"},{"id":"quant.data-interpretation","name":"Data Interpretation"},{"id":"quant.other","name":"Other / Uncategorized Quant"}]},"english":{"chapters":[{"id":"eng.error-spotting","name":"Spot the Error"},{"id":"eng.sentence-improvement","name":"Sentence Improvement"},{"id":"eng.fill-blanks","name":"Fill in the Blanks"},{"id":"eng.active-passive","name":"Active & Passive Voice"},{"id":"eng.narration","name":"Direct & Indirect Narration"},{"id":"eng.para-jumbles","name":"Sentence Rearrangement / Para Jumbles"},{"id":"eng.synonyms","name":"Synonyms"},{"id":"eng.antonyms","name":"Antonyms"},{"id":"eng.spelling","name":"Spelling Correction"},{"id":"eng.idioms-phrases","name":"Idioms & Phrases"},{"id":"eng.one-word","name":"One Word Substitution"},{"id":"eng.homonyms","name":"Homonyms"},{"id":"eng.cloze-test","name":"Cloze Test"},{"id":"eng.reading-comprehension","name":"Reading Comprehension"},{"id":"eng.other","name":"Other / Uncategorized English"}]},"computer":{"chapters":[{"id":"computer.fundamentals","name":"Computer Fundamentals & Organization (CPU, I/O, Ports, Generations)"},{"id":"computer.memory-storage","name":"Memory & Storage Devices"},{"id":"computer.os-windows","name":"Operating System & Windows (Explorer, Shortcuts)"},{"id":"computer.ms-office","name":"MS Office (Word, Excel, PowerPoint)"},{"id":"computer.internet-email","name":"Internet, Web Browsing & E-mail (incl. e-Banking)"},{"id":"computer.networking","name":"Networking (Devices & Protocols)"},{"id":"computer.cyber-security","name":"Cyber Security (Virus, Hacking, Threats)"},{"id":"computer.other","name":"Other / Uncategorized Computer"}]},"statistics":{"chapters":[{"id":"statistics.data-collection","name":"Collection, Classification & Presentation of Data"},{"id":"statistics.central-tendency","name":"Measures of Central Tendency"},{"id":"statistics.dispersion","name":"Measures of Dispersion"},{"id":"statistics.moments-skewness-kurtosis","name":"Moments, Skewness & Kurtosis"},{"id":"statistics.correlation-regression","name":"Correlation & Regression"},{"id":"statistics.probability","name":"Probability Theory"},{"id":"statistics.random-variable","name":"Random Variable & Probability Distributions"},{"id":"statistics.sampling","name":"Sampling Theory"},{"id":"statistics.inference","name":"Statistical Inference (Estimation & Testing)"},{"id":"statistics.anova","name":"Analysis of Variance (ANOVA)"},{"id":"statistics.time-series","name":"Time Series Analysis"},{"id":"statistics.index-numbers","name":"Index Numbers"},{"id":"statistics.other","name":"Other / Uncategorized Statistics"}]},"finance_economics":{"chapters":[{"id":"fineco.accounting-fundamentals","name":"Financial Accounting: Nature, Concepts & Conventions (GAAP)"},{"id":"fineco.accounting-basics","name":"Basic Accounting: Single/Double Entry, Journal, Ledger, Trial Balance"},{"id":"fineco.bank-reconciliation","name":"Bank Reconciliation Statement"},{"id":"fineco.rectification-errors","name":"Rectification of Errors"},{"id":"fineco.final-accounts","name":"Final Accounts (Trading, P&L, Balance Sheet)"},{"id":"fineco.capital-revenue","name":"Capital & Revenue Expenditure"},{"id":"fineco.depreciation","name":"Depreciation Accounting"},{"id":"fineco.inventory-valuation","name":"Valuation of Inventories"},{"id":"fineco.non-profit-accounts","name":"Non-Profit Org Accounts (Receipts & Payments, Income & Expenditure)"},{"id":"fineco.bills-exchange","name":"Bills of Exchange"},{"id":"fineco.self-balancing-ledgers","name":"Self-Balancing Ledgers"},{"id":"fineco.constitutional-bodies","name":"Constitutional Bodies: CAG & Finance Commission"},{"id":"fineco.economics-basics","name":"Basic Concepts & Micro Economics Intro (PPC, Central Problems)"},{"id":"fineco.demand-supply","name":"Theory of Demand & Supply (Elasticity, Consumer Behaviour)"},{"id":"fineco.production-cost","name":"Theory of Production & Cost (Returns to Scale)"},{"id":"fineco.market-forms","name":"Forms of Market & Price Determination"},{"id":"fineco.indian-economy","name":"Indian Economy: Sectors (Agriculture, Industry, Services)"},{"id":"fineco.national-income","name":"National Income (Concepts & Measurement)"},{"id":"fineco.population","name":"Population & Growth"},{"id":"fineco.poverty-unemployment","name":"Poverty & Unemployment"},{"id":"fineco.infrastructure","name":"Infrastructure (Energy, Transport, Communication)"},{"id":"fineco.economic-reforms","name":"Economic Reforms since 1991 (LPG & Disinvestment)"},{"id":"fineco.money-banking","name":"Money & Banking (RBI, Commercial Banks, Monetary Policy)"},{"id":"fineco.budget-fiscal","name":"Budget, Fiscal Deficit, BoP & FRBM Act"},{"id":"fineco.it-governance","name":"Role of IT in Governance"},{"id":"fineco.other","name":"Other / Uncategorized Finance & Economics"}]}}};
 
+/* TSSC-UPCH-V1 (24 Dec 2026): UP Police chapter tests (kit: pyq-kits/upp-mocks/kit/CHAPTERS.md). Kept apart from CANON,
+   which stays the same copy as in admin-chapterwise.html and chapterwise-test.html. Form subject → [chapterId, name]. */
+const UP_CHAPTERS = {
+  reasoning: [
+    ["reason.statement-argument", "Statement and Argument"],
+    ["reason.statement-assumption", "Statement and Assumption"],
+    ["reason.decision-making", "Common Sense and Decision Making"]
+  ],
+  gk: [
+    ["upch.awards-honours", "Awards and Honours"],
+    ["upch.important-days", "Important Days"],
+    ["upch.books-authors", "Books and Authors"],
+    ["upch.organisations-headquarters", "Organisations and Headquarters"],
+    ["upch.geography-of-india", "Geography of India"],
+    ["upch.up-gk-introduction-administration", "UP at a Glance: Divisions, Districts, Police"],
+    ["upch.si-bns-offences-punishments", "BNS: Offences and Punishments (SI)"],
+    ["upch.si-bnss-procedure-arrest-bail", "BNSS: Procedure, Arrest and Bail (SI)"],
+    ["upch.si-ipc-crpc-conversion-bsa", "IPC to BNS, CrPC to BNSS, and the BSA (SI)"],
+    ["upch.si-constitution-amendments", "Constitution: Amendments (SI)"],
+    ["upch.si-it-act-cyber-crime", "IT Act 2000 and Cyber Crime (SI)"],
+    ["upch.si-environment-wildlife-acts", "Environment, Wild Life and Pollution Acts (SI)"],
+    ["upch.si-income-tax", "Income Tax Law (SI)"],
+    ["upch.si-land-acquisition-revenue", "Land Acquisition and UP Land Revenue (SI)"],
+    ["upch.si-rti-corruption-lokpal", "RTI, Corruption, Lokpal, Lokayukta, CVC and CBI (SI)"],
+    ["upch.si-laws-for-children-sc-st", "Laws for Children, SC, ST and Backward Classes (SI)"],
+    ["upch.si-laws-for-women", "Laws for Women (SI)"],
+    ["upch.si-motor-vehicles-act", "Motor Vehicles Act and Traffic Rules (SI)"],
+    ["upch.world-geography", "World Geography"],
+    ["upch.economy-banking-gst", "Economy, Banking and GST"],
+    ["upch.art-culture", "Art, Culture, Dance, Festivals"],
+    ["upch.up-gk-history-1857", "UP History and 1857"],
+    ["upch.up-gk-geography", "UP Geography"],
+    ["upch.si-national-security-act", "National Security Act and Security Laws (SI)"],
+    ["upch.up-gk-culture-places-education", "UP Art, Culture, Places, Education"],
+    ["upch.si-other-acts", "Other Acts Asked (SI)"],
+    ["upch.up-gk-economy-transport", "UP Economy, Transport, Power, Schemes"],
+    ["upch.mental-aptitude-law-order-rule-of-law", "Mental Aptitude 1: Law and Order, Rule of Law, Public Interest, Crime Control"],
+    ["upch.human-rights-nhrc", "Human Rights and the NHRC"],
+    ["upch.mental-aptitude-communal-harmony-gender", "Mental Aptitude 2: Communal Harmony, Minorities and Weaker Sections, Gender Sensitivity"],
+    ["upch.police-acts-system-pil", "Police Acts, Police System and PIL"],
+    ["upch.mental-aptitude-police-profession-conduct", "Mental Aptitude 3: Police Profession, Discipline, Teamwork, Honesty, Mental Toughness"]
+  ],
+  hindi: [
+    ["upch.sandhi-samas-upsarg-pratyay", "Sandhi, Samas, Upsarg, Pratyay"],
+    ["upch.varnamala-sangya-avyay", "Varnamala, Sangya to Avyay"],
+    ["upch.ling-vachan-karak", "Ling, Vachan, Karak, Vachya, Viram"],
+    ["upch.vilom-shabd", "Vilom and Samshrut Bhinnarthak"],
+    ["upch.paryayvachi-anekarthi", "Paryayvachi and Anekarthi"],
+    ["upch.ek-shabd-tatsam-tadbhav", "Ek Shabd, Tatsam, Tadbhav"],
+    ["upch.muhavare-lokoktiyan", "Muhavare and Lokoktiyan"],
+    ["upch.ras-chhand-alankar", "Ras, Chhand, Alankar"],
+    ["upch.vartani-vakya-shuddhi", "Vartani and Vakya Shuddhi"],
+    ["upch.hindi-sahitya-adikal-ritikal", "Sahitya 1: Adikal to Ritikal"],
+    ["upch.hindi-sahitya-adhunik-kavya", "Sahitya 2: Modern Poetry"],
+    ["upch.hindi-sahitya-gadya", "Sahitya 3: Prose"],
+    ["upch.hindi-sahitya-puraskar", "Sahitya 4: Prizes"],
+    ["upch.hindi-boliyan-rajbhasha", "Sahitya 5: Dialects, Rajbhasha, Magazines"]
+  ]
+};
+CANON.subjects.hindi = { chapters: [] };
+
 // Form subject key ↔ canonical taxonomy key (the form key is what gets stored)
 const SUBJECT_TO_CANON = { reasoning:'reasoning', gk:'ga', quant:'quant', english:'english',
-                           statistics:'statistics', finance:'finance_economics', computer:'computer' };
+                           statistics:'statistics', finance:'finance_economics', computer:'computer',
+                           hindi:'hindi' };
 const CANON_TO_SUBJECT = Object.fromEntries(Object.entries(SUBJECT_TO_CANON).map(([k, v]) => [v, k]));
 const SUBJECT_LABEL = {
   reasoning:'General Intelligence & Reasoning', english:'English Language', quant:'Quantitative Aptitude',
-  gk:'General Awareness', computer:'Computer Knowledge', statistics:'Statistics', finance:'Finance & Economics'
+  gk:'General Awareness', computer:'Computer Knowledge', statistics:'Statistics', finance:'Finance & Economics',
+  hindi:'General Hindi'
 };
+Object.entries(UP_CHAPTERS).forEach(([k, list]) =>
+  CANON.subjects[SUBJECT_TO_CANON[k]].chapters.push(...list.map(([id, name]) => ({ id, name }))));
 const SUBJECT_KEYS = Object.keys(SUBJECT_TO_CANON);
-const EXAMS = ['ssc-cgl','ssc-chsl','ssc-mts','ssc-gd','ssc-cpo','ssc-jht','ssc-je'];
+const EXAMS = ['ssc-cgl','ssc-chsl','ssc-mts','ssc-gd','ssc-cpo','ssc-jht','ssc-je','up-police'];
 const TEST_COUNT = 20;          // matches admin-chapterwise.html and the public test grid
 const LEVELS = [1, 2, 3];
 
@@ -384,6 +449,7 @@ function chaptersFor(subjKey) {
 const norm = s => (s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const CHAPTER_BY_NORM = {};
 Object.keys(CHAPTER_NAME_BY_ID).forEach(id => {
+  if (id.startsWith('upch.')) { CHAPTER_BY_NORM[norm(id)] = id; return; }   // a file name like ArtCulture_Set1 must still mean the SSC chapter
   CHAPTER_BY_NORM[norm(id.split('.').slice(1).join('.'))] = id;   // number-system → quant.number-system
   CHAPTER_BY_NORM[norm(id)] = id;
   const n = norm(CHAPTER_NAME_BY_ID[id]);
@@ -705,7 +771,7 @@ async function ingest(fileList) {
 function chapterOptions(subjKey, selected) {
   const list = chaptersFor(subjKey);
   const opts = ['<option value="">— pick a chapter —</option>'].concat(
-    list.map(c => `<option value="${c.id}" ${c.id === selected ? 'selected' : ''}>${c.name}</option>`));
+    list.map(c => `<option value="${c.id}" ${c.id === selected ? 'selected' : ''}>${c.name}${c.id.startsWith('upch.') ? ' · UP Police' : ''}</option>`));
   if (selected && !list.some(c => c.id === selected))
     opts.push(`<option value="${selected}" selected>${selected} (off-list)</option>`);
   return opts.join('');
