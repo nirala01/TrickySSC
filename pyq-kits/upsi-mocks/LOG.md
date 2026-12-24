@@ -30,8 +30,9 @@ Numbers only. Never write question text here: this repo is public.
 | 24 | T4 | 99/51/10 | 2026-12-24 | 0 repeats, 17 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 25 | T1 | 99/51/10 | 2026-12-24 | 0 repeats, 28 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 26 | T2 | 90/57/13 | 2026-12-24 | 0 repeats, 18 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 27 | T3 | 90/57/13 | 2026-12-24 | 0 repeats, 22 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 27** – template T3 (`../upsi/2026/s3`), level 90/57/13 (band 26-35 in BLUEPRINT.md and checks.py; Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+**Next: Mock 28** – template T4 (`../upsi/2026/s4`), level 90/57/13 (band 26-35 in BLUEPRINT.md and checks.py; Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -62,6 +63,17 @@ Numbers only. Never write question text here: this repo is public.
 | 23 | 23 / 73 / 123 / 173 | 99/51/10 | 2026-12-24 | 0 repeats, 13 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 24 (s24)** – ids 24 / 74 / 124 / 174, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+
+## 2026-12-24 – Mock 27
+- 160 questions, template T3 (same topic at the same place), 90/57/13; hard by section 3/6/1/3; answers 40 each. 27 question images on 11 questions, 29 solution figures, all looked at. Maths and reasoning answers re-solved by code, figure questions by eye. `checks: none failed`.
+- Dedup against 111,730 records: 0 repeats, 22 kept with a written reason. Ideas searched before writing; three nearest matches of all 160 read by eye, again after replacements.
+- Sectional Sets 22 and 23 and Constable Sets 49 and 50 (620 rows) came in during the build; all 160 run against them. 5 questions changed because of them (2 Hindi or GK, 1 box, 1 family chain, 1 right triangle). All stores looked at again just before saving.
+- Uploader test with a stub database: 160 EN + 160 HI, right ids, 56 images, 0 errors.
+- Current affairs facts and changed laws checked by web search.
+- Lesson: search every Hindi word in all its spellings (half letter and full letter, with and without the dot below).
+- Lesson: run the direction-triangle check again after the last store refresh; dedup.py does not see that two walks end in the same triangle.
+- Lesson: in a solution figure keep the labels clear of the dashed answer line.
+- Used now: right triangles 294-392-490 and 264-448-520 (free up to 480: 362); walk orders of 7 walks South-L-R-L-R-R-L, North-R-R-L-L-R-R, West-L-R-R-L-R-R; turns SW -45 -135 +225; number rules 17n+5, 3xy+2, -76, x3 / +7, second difference 11; letter = place + 15, 2 x place + position, 10 x place - 1; codes +8 +5 +2 -1 -4, +3/+6 by turns, +5 +3 -2 repeated; letter pairs +8 / +5, letter pairs +5 / +3 with -6, letters +6 / -2 with +18, letter gap +5 +1; relations husband's father's sister's husband and three more four-link chains (see the store).
 
 ## 2026-12-24 – Sectional Set 23
 - 4 x 40 questions, level band 18-25; hard by section 2 / 5 / 1 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 27 solution figures, all looked at.
