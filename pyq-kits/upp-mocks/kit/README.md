@@ -31,6 +31,8 @@ Read them with the artifact file tool (`read_file` with `paths`, which saves rea
 6. **Build.** `python3 kit/build_mock.py mNN` → `mocks/mNN/out/`: 4 CSVs + figures docx.
 7. **Check.** `python3 kit/checks.py mNN` must say `checks: none failed`. If a question changes after this, repeat 5–7 (`add` replaces the old rows).
 8. **Store.** `python3 kit/store.py pack mNN`, then add `store/mNN.json` and the new `kit/index/mocks.jsonl` (as `mocks.jsonl`) to the private page.
+   - **Size.** The store reads one text file only up to 11,534,336 bytes. If `mocks.jsonl` would pass 11.5 MB, split it before saving: move the oldest rows (about the first 5,000 lines) unchanged to `kit/index/ext/upp-old.jsonl`, keep the rest in `mocks.jsonl`, and add both to the private page (`upp-old.jsonl` and `mocks.jsonl`). `dedup.py` and `revcheck.py` read every file in `kit/index/ext/`.
+   - If the private page has `upp-old.jsonl`, save it to `kit/index/ext/upp-old.jsonl` before step 2, together with `mocks.jsonl`. Without it the oldest mocks are not compared.
 9. Update `../LOG.md` (numbers only, no question text), commit inside `pyq-kits/upp-mocks/` only, check `git status` shows no mock file, send the CSVs and the docx.
 
 ## Level of each mock (easy / moderate / hard)
