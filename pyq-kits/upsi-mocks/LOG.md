@@ -24,8 +24,9 @@ Numbers only. Never write question text here: this repo is public.
 | 18 | T2 | 99/51/10 | 2026-12-24 | 0 repeats, 24 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 19 | T3 | 99/51/10 | 2026-12-24 | 0 repeats, 20 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 20 | T4 | 99/51/10 | 2026-12-24 | 0 repeats, 16 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 21 | T1 | 99/51/10 | 2026-12-24 | 0 repeats, 24 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 21** – template T1 (`../upsi/2026/s1`), level 99/51/10 (band 18-25 in BLUEPRINT.md and checks.py).
+**Next: Mock 22** – template T2 (`../upsi/2026/s2`), level 99/51/10 (band 18-25 in BLUEPRINT.md and checks.py).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -50,6 +51,19 @@ Numbers only. Never write question text here: this repo is public.
 | 17 | 17 / 67 / 117 / 167 | 104/47/9 | 2026-12-24 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 18 (s18)** – ids 18 / 68 / 118 / 168, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+
+## 2026-12-24 – Mock 21
+- 160 questions, template T1 (same topic at the same place), 99/51/10; hard by section 2/5/1/2; answers 40 each. 20 question images on 12 questions, 24 solution figures, all looked at. `verify.py` checked 78 of the 80 maths and reasoning questions (blood relations and figure numbers against the tree and the data by hand, the rest solved by code); the 2 image questions by eye. `checks: none failed`.
+- Dedup against 105,810 records: 0 repeats, 24 kept with a written reason. Ideas searched before writing; nearest matches of all 160 read by eye.
+- Uploader test with a stub database: 160 EN + 160 HI, right ids, 44 images, 0 errors.
+- Constable Mock 47, Set 43 and six chapter tests came in during the build; all 160 run against the new rows and the close rows read by eye. 3 places changed because of them (1 special law, 2 direction questions). All stores looked at again just before saving: no change.
+- Current affairs facts (May-June 2026) and the special laws that could have changed (Jan Vishwas Act 2026) checked by web search.
+- **The UPP store has two index files now:** `mocks.jsonl` -> `kit/index/upp-mocks.jsonl` and `upp-old.jsonl` -> `kit/index/ext/upp-old.jsonl`. With `mocks.jsonl` alone the oldest 5,050 rows are not checked, and `dedup.py` gives no warning. Compare the record count with the last log.
+- Lesson: `dedup.py` missed an average-speed question with the same two speeds as Mock 17. Compare the two main numbers of every such question by script, not only the full number set.
+- Lesson: `dedup.py` does not compare turns in degrees by themselves: the same three turns from another start pass it. Compare the turn list without the start, too.
+- Lesson: for a right triangle compare the longest side and both legs with the answers of all direction questions, also after new rows.
+- Lesson: nearly every Article of the Constitution is used. Quick way: list the Article numbers that do not occur in any record and choose from them.
+- Used now: right triangle 216-405-459; walk orders South-R-L-R-L-L, East-R-R-R-L-R; turns SE +180 -225 -90; codes 4 x place + 3, 3 x sum - 5, +7/+2 by turns, +6 +4 +2 0; number rules (n+1)^2 + 4, a^2 + 2b, n^3 + n^2, sum of the cubes of the digits; series second difference 9 from 7 and 7 from 12, x5/4, numbers +23 with letters -7, letters -6 with +7 +16 +25, letter pairs +5 / -9, letter groups +6 -5 +2; letter sets +7 -4; relations husband's mother's sister's son, mother's brother's wife's brother, husband's brother's son's wife, sister's son's son; average speed 48 and 80.
 
 ## 2026-12-24 – Mock 20
 - 160 questions, template T4 (same topic at the same place), 99/51/10; hard by section 2/5/1/2; answers 40 each. 23 question images on 11 questions, 20 solution figures, all looked at. `verify.py` solved 72 of the 80 maths and reasoning questions; the other 8 (4 blood relations, 4 figure questions) by hand and by eye. `checks: none failed`.

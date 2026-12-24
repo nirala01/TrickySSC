@@ -11,7 +11,7 @@ They are kept in a private Claude page owned by Ashish, **"UPSI mock store"** (l
 - `mocks.jsonl` – every finished SI mock, for the dedup → save as `kit/index/mocks.jsonl`
 - `mNN.json` – sources of mock NN → `python3 kit/store.py unpack mNN.json` puts them in `mocks/mNN/` (Mock 1 is the format example)
 
-The Constable mocks are in his other private page, **"UPP mock store"**: save its `mocks.jsonl` as `kit/index/upp-mocks.jsonl`. `dedup.py` stops if either file is missing.
+The Constable mocks are in his other private page, **"UPP mock store"**: save its `mocks.jsonl` as `kit/index/upp-mocks.jsonl`. That store has a second index file since 24 Dec 2026: save `upp-old.jsonl` (the oldest 5,050 rows) as `kit/index/ext/upp-old.jsonl`; `dedup.py` does not warn when it is missing. `dedup.py` stops if either file is missing.
 Read them with the artifact file tool (`read_file` with `paths`), add new ones with `publish_files` (mode patch).
 
 ## Steps for mock NN (folder `mocks/mNN`)
