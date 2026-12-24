@@ -408,10 +408,22 @@ class _ChapterTestsScreenState extends State<ChapterTestsScreen> {
           .where('chapterId', isEqualTo: widget.chapter.id)
           .where('qNum', isEqualTo: 1)
           .get();
-      final use = pickBank([for (final d in snap.docs) '${d.data()['exam'] ?? ''}'], widget.up, widget.bank);
+      var docs = snap.docs;
+      // TSSC-UPCW-V5: current affairs topics number their questions on through the tests (Test 2 starts at 26), so their later
+      // tests are found by the 8th question (33, 58 ...); a last test of under 8 questions is left out. Other chapters have none of these.
+      if (widget.up.isNotEmpty && RegExp(r'^(ca|rrb-booster|ssc-booster)\.').hasMatch(widget.chapter.id)) {
+        final more = await FirebaseFirestore.instance
+            .collection('questions')
+            .where('type', isEqualTo: 'chapterwise')
+            .where('chapterId', isEqualTo: widget.chapter.id)
+            .where('qNum', whereIn: [for (var i = 1; i <= 30; i++) i * 25 + 8])
+            .get();
+        docs = [...docs, ...more.docs];
+      }
+      final use = pickBank([for (final d in docs) '${d.data()['exam'] ?? ''}'], widget.up, widget.bank);
       _bank = use;
       final by = <int, Map<int, Set<String>>>{};
-      for (final d in snap.docs) {
+      for (final d in docs) {
         final m = d.data();
         if ('${m['exam'] ?? ''}' != use) continue;
         final lv = int.tryParse('${m['level'] ?? ''}') ?? 0, tn = int.tryParse('${m['testNum'] ?? ''}') ?? 0;

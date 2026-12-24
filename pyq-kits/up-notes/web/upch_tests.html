@@ -37,11 +37,15 @@
   function ids(li){ return (li.getAttribute('data-cw')||'').split(',').filter(Boolean).map(function(s){ var p=s.split('|'); return {id:p[0],name:p[1]||''}; }); }
   function norm(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,''); }
 
+  /* TSSC-UPCW-V5: the current affairs topics number their questions on through the tests (Test 2 starts at 26),
+     so a test is found by its 8th question (8, 33, 58 ...): that also leaves out a last test of under 8 questions. */
+  function run(id){ return /^(ca|rrb-booster|ssc-booster)\./.test(id); }
+  function q8(){ var v=[],i; for(i=0;i<30;i++) v.push({integerValue:String(i*25+8)}); return {fieldFilter:{field:{fieldPath:'qNum'},op:'IN',value:{arrayValue:{values:v}}}}; }
   function count(id){
     var c=cget('tsscUpChCnt:'+id); if(c!==null) return Promise.resolve(c);
-    var s=cget('tsscChCounts:'+id); if(s&&typeof s[1]==='number') return Promise.resolve(s[1]);
+    var s=run(id)?null:cget('tsscChCounts:'+id); if(s&&typeof s[1]==='number') return Promise.resolve(s[1]);
     return post('runAggregationQuery',{structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'questions'}],where:{compositeFilter:{op:'AND',filters:[
-      eq('chapterId',id),eq('level',1),eq('language','en'),eq('qNum',1)]}}},aggregations:[{alias:'n',count:{}}]}})
+      eq('chapterId',id),eq('level',1),eq('language','en'),run(id)?q8():eq('qNum',1)]}}},aggregations:[{alias:'n',count:{}}]}})
       .then(function(j){ var row=(j||[]).find(function(x){return x&&x.result;}); var f=row&&row.result.aggregateFields; var n=f?parseInt(f.n.integerValue,10):0; cset('tsscUpChCnt:'+id,n); return n; });
   }
   function paintRow(li){
@@ -59,7 +63,7 @@
   function tests(id){
     var ck='tsscUpChTests:'+id+':1', hit=cget(ck); if(hit) return Promise.resolve(hit);
     return post('runQuery',{structuredQuery:{from:[{collectionId:'questions'}],where:{compositeFilter:{op:'AND',filters:[
-      eq('type','chapterwise'),eq('chapterId',id),eq('level',1),eq('qNum',1)]}},
+      eq('type','chapterwise'),eq('chapterId',id),eq('level',1),run(id)?q8():eq('qNum',1)]}},
       select:{fields:[{fieldPath:'testNum'},{fieldPath:'language'}]}}}).then(function(j){
         var t={}; (j||[]).forEach(function(r){ var f=r&&r.document&&r.document.fields; if(!f) return;
           var tn=parseInt((f.testNum&&(f.testNum.integerValue||f.testNum.stringValue))||0,10); if(!tn) return;
@@ -76,7 +80,7 @@
       if(a.sol) h+='<a class="sol" href="'+href(li,id,tn,a.sol.lang)+'&review='+encodeURIComponent(a.sol.id)+'">Solutions</a>';
       h+='<a class="an" href="/test-analysis.html?id='+encodeURIComponent(a.last.id)+'">Analysis</a>';
     } else {
-      h+='<small>25 questions</small>';
+      h+='<small>'+(run(id)?'Up to 25 questions':'25 questions')+'</small>';
       if(t.en) h+='<a class="go" href="'+href(li,id,tn,'en')+'">English &rarr;</a>';
       if(t.hi) h+='<a class="hi" href="'+href(li,id,tn,'hi')+'">\u0939\u093f\u0902\u0926\u0940 &rarr;</a>';
     }

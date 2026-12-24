@@ -1998,3 +1998,10 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Linked (exam `ssc-cgl`, Level 1, marked the UP way): ancient, medieval and modern history, physics, chemistry, biology, sports, schemes, six computer chapters, cyber security, and polity as one new row "Constitution: Mixed Practice".
 - NOT DEDUPED: the bank holds the outlines of the maths and reasoning chapter tests only. The GK and computer chapter tests were never compared with the UP mocks, sets or the 50 new chapters, so the same fact can be in both. To do: add the GK and computer pages to "Export chapter test outlines", rebuild the bank in a full clone, re-check.
 - Still "Tests soon": the 11 Constitution topic chapters, Current Affairs 2026, Constitution one-liners.
+
+## 24 Dec 2026 – chapter-wise list: Polity and Current Affairs rows (TSSC-UPCW-V5)
+- The 11 Constitution topic rows are one row, Polity, linked to ga.polity (14 tests). Amendments keeps its own 6 tests. One-Liners (Constable) still has none.
+- Current Affairs 2026 is two rows: Yearly MCQs (12 ca.* topics, 70 tests of 8+ questions) and Rank Booster (13 sections, SSC and Railway together).
+- These ids number questions on through the tests, so the list finds a test by its 8th question; a last test of under 8 questions is not listed.
+- App: full list needs the build after this push; older builds show Test 1 of each topic only.
+- NOT DEDUPED against the UP mocks, sets and chapters (same as the V4 links).

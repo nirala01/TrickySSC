@@ -412,19 +412,32 @@ CWX.update({'ancient-medieval-history':[('ga.history-ancient','Ancient India'),(
  'general-science':[('ga.physics','Physics'),('ga.chemistry','Chemistry'),('ga.biology','Biology')],'sports':[('ga.static-sports','')],'government-schemes':[('ga.static-schemes','')],
  'computer':[('computer.fundamentals','Computer fundamentals'),('computer.memory-storage','Memory and storage'),('computer.os-windows','Operating system and Windows'),('computer.ms-office','MS Office'),('computer.internet-email','Internet and e-mail'),('computer.networking','Networking')],
  'cyber-crime-social-media':[('computer.cyber-security','')]})
-XPOL=('Constitution: Mixed Practice','संविधान: मिश्रित अभ्यास'); XID[XPOL[0]]=[('ga.polity','')]     # one SSC chapter for the whole Constitution: its own row after Amendments
+# TSSC-UPCW-V5 (24 Dec 2026): the 11 Constitution topic chapters are one row, Polity, with the SSC polity chapter tests (ga.polity);
+# Current Affairs 2026 is two rows: the yearly topic-wise MCQs (ca.*) and the Rank Booster, SSC and Railway sections together.
+# The current affairs ids number their questions on through the tests (Test 2 starts at 26), so the list script finds their tests by the 8th question of each test.
+XPOL=('Polity (Constitution, 11 topics)','राजव्यवस्था (संविधान के 11 विषय)'); XID[XPOL[0]]=[('ga.polity','')]
+POLT=set('making-of-constitution union-states-citizenship fundamental-rights directive-principles-duties president-governor parliament prime-minister-chief-minister supreme-court-high-court panchayat-municipality centre-state-relations elections-commissions'.split())
+XNOTE={XPOL[0]:'#constitution'}     # Notes button of the Polity row: the Constitution group of the course's notes page
+XCA=[('Current Affairs 2026: Yearly MCQs','करेंट अफेयर्स 2026: वार्षिक MCQ',[('ca.international', 'International'), ('ca.national', 'National'), ('ca.economic', 'Economic'), ('ca.science-tech', 'Science and Technology'), ('ca.sports', 'Sports Affairs'), ('ca.awards', 'Awards and Honours'), ('ca.conferences', 'Conferences and Summits'), ('ca.appointments', 'Election and Appointments'), ('ca.military', 'Operations and Military Exercises'), ('ca.important-days', 'Important Days'), ('ca.economic-survey', 'Economic Survey'), ('ca.budget', 'Budget 2026')]),
+ ('Current Affairs 2026: Rank Booster','करेंट अफेयर्स 2026: रैंक बूस्टर',[('rrb-booster.space', 'Space'), ('rrb-booster.science-tech', 'Science and Technology'), ('rrb-booster.environment', 'Environment and Ecology'), ('rrb-booster.economy', 'Economy and Banking'), ('rrb-booster.international', 'International Affairs and Summits'), ('rrb-booster.defence', 'Defence and Security'), ('rrb-booster.organisations', 'Organisations and Institutions'), ('rrb-booster.schemes', 'Government Schemes'), ('rrb-booster.railways', 'Railway News'), ('ssc-booster.awards', 'Awards and Honours'), ('ssc-booster.sports', 'Sports'), ('ssc-booster.persons', 'Persons in News and Appointments'), ('ssc-booster.reports', 'Reports and Indices and Important Days')])]
+for _e,_h,_i in XCA: XID[_e]=_i
 UPB={i[0] for s in UPH+UPG for i in CWX[s]}|{'reason.counting-figures'}|{r[2] for r in XROW}     # stored with exam up-police
 def with_x(cs):
-    o=[]
+    o=[]; pol=False
     for c in cs:
+        m=re.match(r'up-police-(?:si|constable)-(.+)-notes$',c[2] or '')
+        if m and m[1] in POLT:
+            if not pol: o.append(XPOL+('','')); pol=True
+            continue
+        if not c[2] and c[0]=='Current Affairs 2026': o+=[(en,hi,'','') for en,hi,i in XCA]; continue
         o.append(c)
         if c[2]=='up-police-statement-conclusion-notes': o+=[(en,hi,'','') for en,hi,i in XROW]
-        if c[2].endswith('-constitution-amendments-notes'): o.append(XPOL+('',''))
     return o
+def nt_x(p,h): return f'<a href="{S}up-police-{"si" if p=="si" else "constable"}-notes.html{h}" style="font-size:0.82rem;font-weight:700;color:#C2500F;text-decoration:none;border:1.5px solid #FFD0AE;border-radius:999px;padding:0.2rem 0.7rem;white-space:nowrap;">Notes</a>'
 def cw_of(c):
     if not c[2]: return XID.get(c[0])
     m=re.match(r'up-police-(?:constable-)?(.+)-notes$',c[2]); return CWX.get(m[1]) if m else None
-def sub_of(i): return 'quant' if i.startswith('quant') else 'computer' if i.startswith('computer.') else 'gk' if i.startswith('ga.') else ('hindi' if i[5:] in UPH else ('gk' if i.startswith('upch.') else 'reasoning'))
+def sub_of(i): return 'quant' if i.startswith('quant') else 'computer' if i.startswith('computer.') else 'gk' if i.startswith(('ga.','ca.','rrb-booster.','ssc-booster.')) else ('hindi' if i[5:] in UPH else ('gk' if i.startswith('upch.') else 'reasoning'))
 def tests_block(p):
     o=f'<!-- TSSC-UPCH-SECTIONS -->\n  <h2 style="{H2S}">Chapters, section by section <span lang="hi" style="font:500 0.95rem Hind,sans-serif;color:#64748B;">खंड-वार अध्याय</span></h2>\n'
     o+='  <p style="font-size:0.92rem;color:#4A5568;line-height:1.6;margin:0 0 0.8rem;">The tests follow the four sections of the written exam. Open a section to see its chapters; each chapter has its notes and its tests. <span lang="hi">टेस्ट लिखित परीक्षा के चारों खंडों के क्रम में हैं। हर अध्याय के सामने उसके नोट्स और टेस्ट हैं।</span></p>\n'
@@ -436,6 +449,7 @@ def tests_block(p):
             for i,c in enumerate(cs,1):
                 two=c[2] and (c[2] in TRK or len(COUNT.get(c[2],(0,[0]))[1])>1)
                 nt=f'<a href="{S}{c[2]}{"-hi" if two else ""}.html" style="font-size:0.82rem;font-weight:700;color:#C2500F;text-decoration:none;border:1.5px solid #FFD0AE;border-radius:999px;padding:0.2rem 0.7rem;white-space:nowrap;">Notes</a>' if c[2] else ''
+                if c[0] in XNOTE: nt=nt_x(p,XNOTE[c[0]])
                 cw=cw_of(c)
                 dc=f'data-sub="{sub_of(cw[0][0])}" data-cw="{",".join(a+"|"+b for a,b in cw)}"' if cw else ''
                 tb='<button type="button" class="upch-b" disabled>Tests…</button><div class="upch-p" hidden></div>' if cw else '<span class="upch-t" style="font-size:0.8rem;font-weight:600;color:#64748B;white-space:nowrap;">Tests soon</span>'
