@@ -292,6 +292,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 39 | UP Art, Culture, Places, Education | upch.up-gk-culture-places-education | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 27 | 0 repeats, 3 looked at and kept | passed | not yet |
 | 40 | Sahitya 5: Dialects, Rajbhasha, Magazines | upch.hindi-boliyan-rajbhasha | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 28 | 0 repeats, 6 looked at and kept | passed | not yet |
 | 41 | Other Acts Asked (SI) | upch.si-other-acts | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 30 | 0 repeats, 3 looked at and kept | passed | not yet |
+| 42 | UP Economy, Transport, Power, Schemes | upch.up-gk-economy-transport | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/37/38 | 28 | 0 repeats, 3 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1700,3 +1701,15 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: re-read both stores just before saving. The first save here was refused because Set 45 had come in, and the re-read showed one more clash in SI Set 19.
 - Still open: `batch-uploader-chapter.html` has no `upch.*` chapters (outside this folder, needs Ashish's yes).
 - Sources and the new index (`mocks.jsonl` 15,850 rows, 10.98 MB; `upp-old.jsonl` 4,500 rows) are in the private store (`ch-si-other-acts.json`, `mocks.jsonl`). Room for about 6 more mocks, sets or chapters, then the index has to be split (step 8 in `kit/README.md`).
+
+## 2026-12-24 – Chapter-wise tests: UP Economy, Transport, Power, Schemes (Lane C, fifth UP GK chapter, chapter 42)
+- 150 questions, 6 tests of 25, EN+HI; levels T1-4 18/6/1, T5 15/8/2, T6 14/9/2; answers A38 B37 C37 D38; 28 outside the notes sheet (T1, T2, T5, T6 5 each, T3, T4 4 each). No figures. Parts: expressways 29, power 24, roads-rail-metro-water-air mail 23, industry 17, airports 15, farming 15, budget and economy 14, schemes 13. Two questions on the same fact family are never in one test.
+- Dedup: 0 repeats, 3 looked at and kept, against 100,020 records (bank, UPP up to Mock 48 and Set 45, chapters up to 41, UP Police SI, Group D, Station Master); nearest list of all 150 read by eye; `revcheck.py` flags read. 4 finished questions changed: 1 marked REPEAT and 1 marked LOOK by `dedup.py`, 1 repeat of Mock 45 found only by eye (sim 0.73, `dedup.py` had not marked it), 1 whose Hindi stem gave the answer. Set 45 and chapters 40 and 41 came in during the work: read, no clash.
+- Solved a second time in the same chat from question and options only: no difference with the key. This is not an independent solve. CSVs compared with the sources by code (text, options, key): 300 rows, no difference. The right answer alone is the longest option in 28 of 150.
+- Sources: 143 list a web page or search extract (some are exam-notes sites, Wikipedia and newspapers). 7 rest on the notes sheet only: T1 Q3, 18; T3 Q8; T4 Q5, 11; T5 Q7, 12.
+- Re-check before upload (figures or ranks that can move): T1 Q4; T2 Q11, 22; T4 Q19, 22; T5 Q2, 4, 14; T6 Q16, 19.
+- Notes sheet to correct (`up-notes/src/ue_cov1.py`): 3 places (a crop rank, the total budget, one power plant); details given to Ashish in the chat. The old answer of UPSI 2021 set 14 Q56 is out of date too.
+- Left out on purpose: 5 facts on which sources differ or are unsure.
+- Lesson: expressways, plants and bodies of UP were almost unused in the mocks. `dedup.py` does not mark a same-fact pair when the wording of the answer differs: read by eye.
+- Still open: `batch-uploader-chapter.html` has no `upch.*` chapters (outside this folder, needs Ashish's yes).
+- Sources and the new index (`mocks.jsonl` 16,000 rows, 11.07 MB) are in the private store (`ch-up-gk-economy-transport.json`, `mocks.jsonl`). One text file there can hold 11.53 MB: about 650 more rows, then the index has to be split.
