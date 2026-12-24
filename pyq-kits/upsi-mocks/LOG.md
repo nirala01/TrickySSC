@@ -49,8 +49,22 @@ Numbers only. Never write question text here: this repo is public.
 | 15 | 15 / 65 / 115 / 165 | 104/47/9 | 2026-12-24 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 16 | 16 / 66 / 116 / 166 | 104/47/9 | 2026-12-24 | 0 repeats, 14 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 17 | 17 / 67 / 117 / 167 | 104/47/9 | 2026-12-24 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 18 | 18 / 68 / 118 / 168 | 99/51/10 | 2026-12-24 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next sectional set: Set 18 (s18)** – ids 18 / 68 / 118 / 168, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+**Next sectional set: Set 19 (s19)** – ids 19 / 69 / 119 / 169, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+
+## 2026-12-24 – Sectional Set 18
+- 4 x 40 questions; first set of the 18-25 band; hard by section 2 / 5 / 1 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 24 solution figures, all looked at.
+- Dedup against 106,120 records: ideas searched before writing, nearest matches of all 160 read by eye; about 50 written questions replaced or given new numbers after that; final check 0 repeats, 11 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. The current affairs fact (June 2026) and the law facts checked by web search.
+- Uploader test with a stub database: 4 tests of 40, 320 question docs, right ids, 46 images, 0 errors.
+- SI Mocks 20 and 21, Constable Mock 47, Set 43 and six chapter tests (1,885 rows with the corrections) came in during the build, in two rounds; all 160 run against the new rows only, the close rows read by eye and the lists of the new chapters read. 12 questions changed because of them (6 Hindi, 2 Constitution, 1 Parliament, 1 economics, 1 art, 1 sum). All four stores looked at again just before saving: no change.
+- Lesson: `dedup.py` said 0 repeats and still missed four: the same proverb told as a story, a Parliament term, a money term and an Article asked in other words. Read the answers of all new rows against the answers of the set.
+- Lesson: the word search misses other words for the same thing (BNSS / Sanhita, Speaker / presiding). Use `dedup.py find` with a full sentence, two wordings, and read more than the first hits.
+- Lesson: a list of unused Article numbers is only a start. Search the content too: an Article can be used without its number.
+- Lesson: compare the fractions of "a/b of x" sums by script, without the whole numbers.
+- Lesson: a Venn figure with a rectangle, a circle and a triangle needs exactly one part for each of the seven regions; test it by code before placing the numbers.
+- Used now: right triangles 186-248-310 and 198-264-330; walk orders North-L-R-L-R-L, East-L-L-L-R-R, North-L-L-R-R-R, West-L-L-R-R-R; number rules 15n+2, 8n+5, n^2(n+1), 3a+5b, 7a-3b, 9a-4b, last two digits add to the square of the first; letter = 11 x place - 3; codes -3/+6 by turns, first half -2 and second half +5, +6 -1 -1 repeated, sum of the places + 2 x first; letter pairs +5 +2 -7; series second difference 6 from 11, falls from 17 by 6 more, +5 +9 +19 by a doubling rule, x3 / -13, letters +8 with 100 minus squares, letters -9 with 2x+7, letter groups +3 -5 +6; odd letters +9 -3; signs + - x / turned to - x / +; numbers 6 and 9 exchanged; eight at a long table, four on each side.
 
 ## 2026-12-24 – Mock 21
 - 160 questions, template T1 (same topic at the same place), 99/51/10; hard by section 2/5/1/2; answers 40 each. 20 question images on 12 questions, 24 solution figures, all looked at. `verify.py` checked 78 of the 80 maths and reasoning questions (blood relations and figure numbers against the tree and the data by hand, the rest solved by code); the 2 image questions by eye. `checks: none failed`.
