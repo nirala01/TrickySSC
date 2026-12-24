@@ -18,7 +18,7 @@ import 'ui/sect_note.dart';
 import 'ui/soft.dart';
 
 /// The line under a Buy button: who takes the payment.
-String get payNote => Ucb.I.on ? 'Pay with Google Play or Razorpay (UPI, cards).' : 'Payment is handled by Google Play.';
+String get payNote => Ucb.I.on ? 'Pay with Google Play or TrickySSC. TrickySSC option: UPI and cards, powered by Razorpay.' : 'Payment is handled by Google Play.';
 
 const String playApi = 'https://trickyssc-play.nirala01.workers.dev';
 const String allMocksProduct = 'pass_all_mocks';
