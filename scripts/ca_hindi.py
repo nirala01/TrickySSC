@@ -524,6 +524,9 @@ def chapters():
     ids = [t["id"] for t in (rj(TOP / "index.json", {}) or {}).get("topics", [])]
     for b in ("ssc-booster.json", "rrb-booster.json"):
         ids += [s["id"] for s in (rj(TOP / b, {}) or {}).get("sections", [])]
+    # more sets (UP current affairs): every set named in sets.json
+    for s in (rj(TOP / "sets.json", {}) or {}).get("sets", []):
+        ids += [x["id"] for x in (rj(TOP / f"{s.get('file')}.json", {}) or {}).get("sections", [])]
     return list(dict.fromkeys(i for i in ids if i))
 
 
