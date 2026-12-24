@@ -51,8 +51,21 @@ Numbers only. Never write question text here: this repo is public.
 | 16 | 16 / 66 / 116 / 166 | 104/47/9 | 2026-12-24 | 0 repeats, 14 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 17 | 17 / 67 / 117 / 167 | 104/47/9 | 2026-12-24 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 18 | 18 / 68 / 118 / 168 | 99/51/10 | 2026-12-24 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 19 | 19 / 69 / 119 / 169 | 99/51/10 | 2026-12-24 | 0 repeats, 21 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next sectional set: Set 19 (s19)** – ids 19 / 69 / 119 / 169, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+**Next sectional set: Set 20 (s20)** – ids 20 / 70 / 120 / 170, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+
+## 2026-12-24 – Sectional Set 19
+- 4 x 40 questions, level band 18-25; hard by section 2 / 5 / 1 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 24 solution figures, all looked at.
+- Dedup against 107,640 records: ideas searched before writing, nearest matches of all 160 read by eye, again after each replacement; final check 0 repeats, 21 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. The current affairs fact, the 2026 amending Acts and the changed laws checked by web search.
+- Uploader test with a stub database: 4 tests of 40, 320 question docs, right ids, 46 images, 0 errors.
+- SI Mock 22, Constable Mock 48 and six chapter tests (1,210 rows) came in during the build, in three rounds; all 160 run against the new rows only, the close rows read by eye and the lists of the new chapters read. 8 questions changed because of them (5 Hindi, 2 Constitution, 1 sum). All four stores looked at again just before saving: no change.
+- Lesson: a mock made at the same time can pick the same rare Article or suffix. Read the new mock's whole question list, not only the close rows.
+- Lesson: famous stories and their writers are nearly all used in the old Constable tests. Ask the kind of writing or a pen name instead, and search the name of the character.
+- Lesson: going-and-coming sums, two-speed sums and late/early sums are full. Search the type of sum in two wordings before writing.
+- Lesson: search three-shape figures by the scene (farmers, shops, houses), not only by the objects.
+- Used now: right triangles 144-270-306 and 171-228-285; walk orders West-L-R-L-R-R, South-R-R-L-L-R, East-L-L-R-L-L, East-R-L-L-R-R; number rules 12n-5, 7n-2, n^2+10, 3n^2-n, 6a+5b, 8a-3b, 5a+3b, first x last digit = middle two; codes -5/+4 by turns, first half +3 and second half -6, +3 +1 -6 repeated, 4 x first + last; letter pairs +4 -6 +3; series second difference 8 from 9, falls from 11 by 8 more, x3-4 / +6, x2 less 1 2 3 4, 2x+3 with letters +2 +5 +8 +11, letters +10 with falls of 7 14 21 28, letter groups +5 -2 -4; odd letters +10 -8; signs + - x / turned to x / - +; + and x exchanged; seven floors; relations father's father's sister, sister's husband's father, mother's brother's daughter's son, mother's brother's son.
 
 ## 2026-12-24 – Mock 22
 - 160 questions, template T2 (same topic at the same place), 99/51/10; hard by section 2/5/1/2; answers 40 each. 22 question images on 10 questions, 21 solution figures, all looked at. `verify.py` solved 78 of the 80 maths and reasoning questions by code; the 2 image questions by eye. `checks: none failed`.
