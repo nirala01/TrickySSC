@@ -47,8 +47,9 @@
 | 43 | T1 | 70/64/16 | 2026-12-24 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 | 44 | T2 | 70/64/16 | 2026-12-24 | 0 repeats, 3 looked at and kept, added to the index | passed | not yet |
 | 45 | T3 | 70/64/16 | 2026-12-24 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
+| 46 | T4 | 70/64/16 | 2026-12-24 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 46** – template T4 (Mixed → Hindi → GK → Numerical core), level 70/64/16 (eleventh mock of band C).
+**Next: Mock 47** – template T5 (Hindi → Mixed (part) → GK → Numerical core → Mixed (rest)), level 70/64/16 (twelfth mock of band C).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -1387,3 +1388,18 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - `mocks.jsonl` is now 11.34 MB; the store's reading tool gives one text file only up to 11.53 MB. There is room for about 2-3 more chapters or mocks. After that the index must be split into two files and `dedup.py` told to read both.
 - Still open: `batch-uploader-chapter.html` has no `hindi` subject and no `upch.*` chapters (outside this folder, needs Ashish's yes).
 - Sources and the index (17,000 mock and chapter questions) are in the private store (`ch-hindi-sahitya-adikal-ritikal.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Mock 46 done (eleventh mock of band C)
+- T4, 150 questions: blocks reasoning/mixed 56, Hindi 37, GK 38, numerical core 19; level 70/64/16; answers A38 B37 C38 D37; 22 question figures, 75 solution figures (one for every maths and reasoning question), all looked at. 71 answers re-solved by code, the 4 figure questions checked by eye.
+- Dedup: last kit check 0 repeats against 104,710 records (bank, all UPP mocks up to Mock 45 and Set 42, chapter tests up to Sahitya Adikal-Ritikal, UP Police SI up to Mock 19, Group D up to Mock 50 / Set 25, Station Master); the nearest lists also had the Group D PYQs 2022, 2024, 2025; 9 looked at and kept with a written reason.
+- Set 42, SI Mock 19 and new Hindi chapter tests came in during the work; all were read or compared. They already held seven ideas of the draft (one GST note, one number series, one number code, one blank pattern, one blood relation and two Hindi points), so these were replaced and everything was built again.
+- Lesson: a count by whole words misses hyphenated words; search a part of the word, in question, options and answer together.
+- Lesson: the first free-looking idea for GK was often a repeat in the nearest list although the word search gave 0; the nearest list of the real draft decides.
+- Turned / mirrored objects now used: surahi with a glass (90° anticlockwise), toy bus with luggage (mirror on the right); matrix: trees in pots (crown colour, fruits, mark on the pot).
+- Direction set-ups: 388 m (260, 288), 411 m (264, 315), 464 m (336, 320), 584 m (440, 384); turns from North-West −45, +225, −90 → North-East; 13 E, 26 S, 35 W → South-West.
+- Code and sign rules used: letters +7, −3 by turns; +4, +1, −2 repeated (asked backwards); number = length² − last letter; sign a² + 3b. Series: +18 / −5; gaps 2n² + 1; letter pairs +5, −6; letter groups −3, +5, +2; letter-number +9 with gaps 6, 11, 16, 21. Blanks: a group of six (a b c a c b).
+- Ranking: 45 with 8 leaving; two facing rows of 30; five carts in a line. Seating: six round a fire facing the centre. Puzzle: four women, saplings 12/18/24/30. Clock 6:46; a clock that loses 6 minutes in 4 hours; calendar 9 March → 17 September 2027. Blood relation: mother's sister's son's wife. Syllogism: some, some, all → neither. Statement: five wells.
+- Number sets used: average 6 × 43 + 64; 56% = 392; HCF of 391, 466, 616; LCM 18, 24, 45; interest 6,500 → 8,580; CI 7,500 at 16%; hemisphere 10.5; ratio 9:13 with HCF 14; bar 48, 35, 64, 27, 56; line 48, 60, 54, 72, 66 / 42, 48, 60, 58, 54.
+- Passage theme: a mason and a ticket window that is too high.
+- Still to test for the next mock: sign rules ab − 2b, a² − 4b, 2a² − b; number codes first letter × length − last, (highest − lowest) × 2; blanks a b c b c a, a b c c b a, a a b c b c.
+- Sources and the new index (17,150 mock and chapter questions) are in the private store (`m46.json`, `mocks.jsonl`).
