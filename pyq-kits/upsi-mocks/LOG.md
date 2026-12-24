@@ -26,8 +26,9 @@ Numbers only. Never write question text here: this repo is public.
 | 20 | T4 | 99/51/10 | 2026-12-24 | 0 repeats, 16 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 21 | T1 | 99/51/10 | 2026-12-24 | 0 repeats, 24 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 22 | T2 | 99/51/10 | 2026-12-24 | 0 repeats, 26 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 23 | T3 | 99/51/10 | 2026-12-24 | 0 repeats, 19 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 23** – template T3 (`../upsi/2026/s3`), level 99/51/10 (band 18-25 in BLUEPRINT.md and checks.py).
+**Next: Mock 24** – template T4 (`../upsi/2026/s4`), level 99/51/10 (band 18-25 in BLUEPRINT.md and checks.py).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -54,6 +55,18 @@ Numbers only. Never write question text here: this repo is public.
 | 19 | 19 / 69 / 119 / 169 | 99/51/10 | 2026-12-24 | 0 repeats, 21 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 20 (s20)** – ids 20 / 70 / 120 / 170, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+
+## 2026-12-24 – Mock 23
+- 160 questions, template T3 (same topic at the same place), 99/51/10; hard by section 2/5/1/2; answers 40 each. 27 question images on 11 questions, 27 solution figures, all looked at. `verify.py` solved 64 of the 80 maths and reasoning questions by code; the 16 figure, relation and word questions by eye. `checks: none failed`.
+- Dedup against 108,700 records: 0 repeats, 19 kept with a written reason. Ideas searched before writing; nearest matches of all 160 read by eye, again after each replacement.
+- Uploader test with a stub database: 160 EN + 160 HI, right ids, 54 images, 0 errors.
+- Sectional Set 19, Constable Mock 49, Set 45 and five chapter tests (1,210 rows) came in during the build, in two rounds; all 160 run against the new rows only and the close rows read by eye. 5 questions changed because of the first round; none because of the last one. All stores looked at again just before saving: no change.
+- Current affairs facts and changed laws checked by web search.
+- Lesson: test a right triangle on all direction questions, not only on those with the word "distance" in the stem; two triangles that looked free were used.
+- Lesson: a rule test for number pairs must read only analogy-type questions, or clock times and ratios fill the list.
+- Lesson: in a shallow clone `git pull --ff-only` can fail; `git fetch --deepen=30`, then `git merge --ff-only`.
+- Lesson: a body line that begins with a single S, T or F also stops the build in codes and series; begin with a short word.
+- Used now: right triangles 144-308-340 and 231-392-455; walk orders South-L-R-R-L-R-R, East-L-R-L-L-R-R, West-L-R-L-R-R-L (7 walks); turns NW +315 +45 -135; number rules 2 x place + 1, 15n+4, n + squares of the digits; codes +1 +4 +9 +9 +4 +1, +2 +3 +5 +7 +11, first half -3 and second half +3, place + square of the position, place + 9; series x2 less 5 / plus 5 from 9, second difference 14 from 7, falls of 94, letters +6 -1 with +16, letter pairs +7 -3, +2 / +5 with -4; odd letters +2 +7; signs L M G H for + / x -; x and + exchanged; - and x exchanged with two numbers; relations husband's brother, brother's wife's father, husband of the mother's sister, husband's brother's daughter.
 
 ## 2026-12-24 – Sectional Set 19
 - 4 x 40 questions, level band 18-25; hard by section 2 / 5 / 1 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 24 solution figures, all looked at.
