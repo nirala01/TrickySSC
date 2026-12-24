@@ -48,8 +48,9 @@
 | 44 | T2 | 70/64/16 | 2026-12-24 | 0 repeats, 3 looked at and kept, added to the index | passed | not yet |
 | 45 | T3 | 70/64/16 | 2026-12-24 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 46 | T4 | 70/64/16 | 2026-12-24 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
+| 47 | T5 | 70/64/16 | 2026-12-24 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 47** – template T5 (Hindi → Mixed (part) → GK → Numerical core → Mixed (rest)), level 70/64/16 (twelfth mock of band C).
+**Next: Mock 48** – template T6 (Hindi → Numerical core → Mixed (part) → GK → Mixed (rest)), level 70/64/16 (thirteenth mock of band C).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -1453,3 +1454,19 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: a question on a Rule must also name the section of the Act, or `chapter_checks.py` stops it.
 - INDEX: the store now has two files, `upp-old.jsonl` (oldest 5,050 rows, save it to `kit/index/ext/`) and `mocks.jsonl` (12,550 rows, 8.84 MB). Another chat made the split just before this save; this chapter was added on top of it. Read both before every check. The counter of `dedup.py add` shows only the rows of `mocks.jsonl`.
 - Sources and the new index (17,600 mock and chapter questions in both files) are in the private store (`ch-si-laws-for-women.json`, `mocks.jsonl`, `upp-old.jsonl`).
+
+## 2026-12-24 – Mock 47 done (twelfth mock of band C)
+- T5, 150 questions: blocks Hindi 37, mixed 26, GK 38, numerical core 19, mixed 30; level 70/64/16; answers A37 B38 C37 D38; 22 question figures, 75 solution figures (one for every maths and reasoning question), all looked at. 71 answers re-solved by code, the 4 figure questions checked by eye. UP GK 2, GST 1, no cyber-safety question.
+- Dedup: last kit check 0 repeats against 96,630 records (bank, all UPP mocks up to Mock 46 and Set 43 with `upp-old.jsonl`, chapters up to 28, UP Police SI up to Mock 20 / Set 17, Group D, Station Master); the nearest lists also had the Group D PYQs 2022, 2024, 2025; 6 looked at and kept with a written reason.
+- Set 43, SI Mock 20, SI Set 17 and chapter 28 came in during the work and were read or compared; 4 ideas of the draft were in them (an idiom, a poem, a blood relation, a triangle), so these were replaced.
+- The first draft had many repeats that the word search had called free: 9 GK questions (three December news events, a polity rule, a festival, a Mughal story, an economics word, a tree, a hot-spring country), 2 Hindi titles, and about 25 maths and reasoning number sets. The nearest list with 6 rows showed them all. A word search with a hyphen or another spelling misses the old question.
+- Lesson: the same question type with the same numbers comes back often. Before writing, test with the number search: train length and seconds, principal with rate, HCF with LCM, the pair of work days, the coin ratio, the pair of speeds.
+- Lesson: line graph questions of P and Q (total of five years, rise in per cent, at least 20% more) are used; "two shops together in one year against another year" was free. Bar graph "more than the average" and "equal to the average" are used; "biggest change from the week before" was free.
+- Checked on the web: the December 2026 news, the tank of coins, the whistled language, the mud festival, the mosque plaster, the seal of the Assembly. No page settled the plot of one short story by a Hindi poet (Q7), so it stands on common knowledge: look at it once before upload.
+- Turned/mirrored objects now used: gumboot with a drop of water (90° clockwise), toy steam engine (mirror on the left). Matrix: fish (colour, mark, bubbles). Turn question: South-East, −45°, +225°, +90° → North-East. Two persons E L and W L. Walks: S L; E R L R; N R L L R; 19 E, 24 N, 43 W. Right triangles: longest sides 424, 495, 507, 610. Clock 8:22; a clock that gains 5 minutes in 3 hours. Calendar 18 March → 13 November 2027.
+- Codes and rules used now: letters +8, −3 by turns; +6, −3, +2 repeated (asked backwards); first letter × last letter − number of letters; sign ab + 2(a + b). Series: +22/−8; ×3 less 1, 2, 3, 4, 5; pairs +9, −4; triples +7, −4, +3; letter −8 with gaps 6, 11, 16, 21. Blanks a b b a c c. Dictionary groups SC- and WHE-/WHI-.
+- Ranking: 28 and 17 → 44; middle of a queue 18 → 35; five plaits. Seating: two benches back to back. Puzzle: four guests, transport and gifts. Blood relation: daughter's husband's sister. Syllogism: all, some, no → only II. Statement: letter box.
+- Number sets used: average 24 × 65 with 16 × 55; HCF of 90, 126, 162; LCM 12, 16, 18 from 7,000; HCF 21 with LCM 1,260; coins 3 : 7 : 2; work 30 and 70 days; CI 24% for 2 years; SI 6,600 at 6.5%; speeds 12 and 16; innings 13 and 77; multiples of 29; cone 12.6 and 20; rhombus 56 and 33; bar 45, 60, 38, 73, 54; line 36, 44, 60, 52, 70 / 48, 36, 50, 60, 42.
+- Passage theme: a cobbler's mark that brings a lost old man home.
+- `mocks.jsonl` is 8.97 MB with 12,700 rows and `upp-old.jsonl` has 5,050 rows (17,750 questions in both).
+- Sources and the new index are in the private store (`m47.json`, `mocks.jsonl`).
