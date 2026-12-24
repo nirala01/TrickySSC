@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 60
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      CA_HI_MODEL: claude-haiku-5-5
+      CA_HI_MODEL: claude-sonnet-5-5
       CA_HI_BUDGET_USD: '3'
     steps:
       - uses: actions/checkout@v4
@@ -22,4 +22,4 @@ jobs:
       - run: |
           git config user.email "action@github.com"
           git config user.name "Notes Hindi Bot"
-          git add notes_hi.json && git commit -qm "Hindi notes text" && git push origin HEAD:notes-hi-build
+          git add notes_fix.json && git commit -qm "Hindi notes corrections" && git push origin HEAD:notes-hi-build
