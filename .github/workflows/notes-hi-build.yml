@@ -1,0 +1,25 @@
+name: Notes in Hindi (one-off build)
+on:
+  push:
+    branches: [notes-hi-build]
+    paths: ['scripts/notes_hi.py']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      CA_HI_MODEL: claude-haiku-5-5
+      CA_HI_BUDGET_USD: '3'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install --quiet google-auth requests
+      - run: python scripts/notes_hi.py
+      - run: |
+          git config user.email "action@github.com"
+          git config user.name "Notes Hindi Bot"
+          git add notes_hi.json && git commit -qm "Hindi notes text" && git push origin HEAD:notes-hi-build
