@@ -140,8 +140,8 @@
       '<a class="rp-all" href="' + H + 'ssc-chsl-mock-test.html?pass=all">' +
         '<span class="rp-who"><span class="rp-tag">ALL ACCESS PASS</span>' +
           '<span class="rp-nm">All Mocks Pass \u00B7 1 year</span>' +
-          '<span class="rp-ct">SSC CGL + CHSL + GD + MTS + RRB NTPC + NTPC UG + Station Master \u00B7 725 mocks</span>' +
-          '<span class="rp-up">New mock series join automatically</span></span>' +
+          '<span class="rp-ct">SSC CGL, CHSL, GD, MTS \u00B7 RRB NTPC, NTPC UG, Station Master, Group D \u00B7 UP Police Constable, SI</span>' +
+          '<span class="rp-up">Only these exams are included \u00B7 new series join automatically</span></span>' +
         '<span class="rp-pr"><span class="rp-was">' + R + '294</span><span class="rp-now">' + R + '99</span>' +
           '<span class="rp-sv">SAVE ' + R + '195</span></span>' +
       '</a>' +
@@ -199,7 +199,7 @@
         set('.rp-tag', 'UPGRADE FOR YOU');
         set('.rp-nm', 'Upgrade to All Mocks Pass');
         set('.rp-ct', 'You already hold ' + (held === 1 ? 'a mock pass' : held + ' mock passes') + ' \u2014 pay only the difference');
-        set('.rp-up', 'Every SSC, RRB NTPC and Station Master mock + every new series, for 1 year');
+        set('.rp-up', 'Every SSC, Railway and UP Police mock on TrickySSC + every new series, for 1 year');
         set('.rp-was', R + '99'); set('.rp-now', '+' + R + [49, 20][Math.min(held, 2) - 1]); set('.rp-sv', 'UPGRADE');
       }
       shown++;

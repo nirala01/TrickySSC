@@ -95,8 +95,8 @@
       upP = live(Math.min(held, 3)) || (held >= 3 ? live(2) : null); }
     if (allP && (held === 0 || upP)) {
       allCard = held === 0
-        ? { ic: '⭐', title: 'All Mocks Pass', sub: 'Every exam · valid ' + years(allP), price: R + allP.price, was: allP.mrp > allP.price ? R + allP.mrp : '', href: allHref }
-        : { ic: '⭐', title: 'All Mocks upgrade', sub: 'Every exam · pay only the difference', price: '+' + R + upP.price, was: R + allP.price, href: allHref };
+        ? { ic: '⭐', title: 'All Mocks Pass', sub: 'All courses on TrickySSC · valid ' + years(allP), price: R + allP.price, was: allP.mrp > allP.price ? R + allP.mrp : '', href: allHref }
+        : { ic: '⭐', title: 'All Mocks upgrade', sub: 'All courses on TrickySSC · pay only the difference', price: '+' + R + upP.price, was: R + allP.price, href: allHref };
       allCard.c = '#4338CA'; allCard.c2 = '#818CF8'; allCard.s = 'rgba(79,70,229,.25)';
     }
     if (held > 0) return allCard ? [allCard] : out;                      // TSSC-UPGRADEONLY-V1

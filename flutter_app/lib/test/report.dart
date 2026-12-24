@@ -291,7 +291,7 @@ Future<void> showRatePopup(BuildContext context, {required Exam exam, required P
                         Expanded(
                           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                             Text('Full Access', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
-                            Text('Every mock of every exam · 1 year', style: TextStyle(fontSize: 12, color: fgc(const Color(0xFF64748B)), fontWeight: FontWeight.w700)),
+                            Text('Every mock of all ${exams.length} courses · 1 year', style: TextStyle(fontSize: 12, color: fgc(const Color(0xFF64748B)), fontWeight: FontWeight.w700)),
                           ]),
                         ),
                         Text(priceText, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: fgc(const Color(0xFFD97706)))),

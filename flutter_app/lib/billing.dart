@@ -689,7 +689,7 @@ class Billing with WidgetsBindingObserver {
             const SizedBox(height: 10),
             point('Every mock of ${exams.map((e) => e.name.replaceFirst('SSC ', '').replaceFirst('RRB ', '')).join(', ')}'),
             point('Tier I and Tier II, plus subject-wise mocks (sections of the same mocks)'),
-            point('New mock series added during the year are included'),
+            point('Only these exams are included; new series added during the year join by themselves'),
             point('Hindi & English, solutions and all-India rank'),
             point('Works on the app and trickyssc.com with the same login'),
             const SizedBox(height: 10),

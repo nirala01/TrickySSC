@@ -114,7 +114,7 @@
          asked whether the others were included. Display only - ids, keys and prices are untouched. */
       if (p.grants.indexOf('all-mocks') !== -1 && !isUpgrade(p)) {
         var nm = String(p.label || '').split(/\s+[\u2014\u2013-]\s+/)[0] || 'All Mocks Pass';
-        p.label = nm + ' \u2014 unlocks all SSC & Railway mocks available';
+        p.label = nm + ' \u2014 all SSC, Railway & UP Police mocks on TrickySSC';
       }
       return p;
     });
@@ -235,4 +235,39 @@
     s.defer = true;
     document.head.appendChild(s);
   } catch (e) {}
+})();
+
+/* TSSC-ALLCOVERS-V1 (2026-12-24): what the All Mocks Pass (Full Access) covers, said plainly in the buy popup
+   of every mock page. Some students bought it expecting an exam TrickySSC does not have. The course names come
+   from flutter_app/catalog.json, so a course added there joins this list by itself. */
+(function () {
+  var FALLBACK = ['SSC CGL', 'SSC CHSL', 'SSC MTS', 'SSC GD', 'RRB NTPC', 'RRB NTPC UG', 'RRB Station Master',
+                  'RRB Group D', 'UP Police Constable', 'UP Police SI'];
+  function paint(names) {
+    var next = document.getElementById('mbpNext');
+    if (!next || !next.parentNode) return;
+    var box = document.getElementById('tsscAllCovers');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'tsscAllCovers';
+      box.style.cssText = 'margin:0 0 .8rem;padding:.6rem .75rem;border:1px solid #CBD5E1;border-radius:12px;' +
+        'background:#F8FAFC;color:#334155;font-size:.84rem;line-height:1.45;text-align:left';
+      next.parentNode.insertBefore(box, next);
+    }
+    box.innerHTML = '<b style="color:#0F172A">Full Access (All Mocks Pass) covers these ' + names.length +
+      ' courses:</b> ' + names.join(', ') + '.<br><b style="color:#B91C1C">Only these exams are included.</b> ' +
+      'An exam not listed here is not on TrickySSC yet.';
+  }
+  function start() {
+    if (!document.getElementById('mbpNext')) return;
+    paint(FALLBACK);
+    try {
+      fetch('https://trickyssc.com/flutter_app/catalog.json').then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          var n = ((j && j.exams) || []).map(function (e) { return e && e.name; }).filter(Boolean);
+          if (n.length) paint(n);
+        }).catch(function () {});
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
