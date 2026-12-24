@@ -19,8 +19,9 @@ Numbers only. Never write question text here: this repo is public.
 | 13 | T1 | 104/47/9 | 2026-12-23 | 0 repeats, 24 looked at and kept, added to the index | passed; uploader test NOT run | not yet |
 | 14 | T2 | 104/47/9 | 2026-12-23 | 0 repeats, 25 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 15 | T3 | 104/47/9 | 2026-12-23 | 0 repeats, 24 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 16 | T4 | 104/47/9 | 2026-12-24 | 0 repeats, 26 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 16** – template T4 (`../upsi/2026/s4`), level 104/47/9 (band 10-17 in BLUEPRINT.md and checks.py).
+**Next: Mock 17** – template T1 (`../upsi/2026/s1`), level 104/47/9 (last of band 10-17 in BLUEPRINT.md and checks.py).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -41,6 +42,17 @@ Numbers only. Never write question text here: this repo is public.
 | 13 | 13 / 63 / 113 / 163 | 104/47/9 | 2026-12-24 | 0 repeats, 10 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 14 (s14)** – ids 14 / 64 / 114 / 164, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+
+## 2026-12-24 – Mock 16
+- 160 questions, template T4 (same topic at the same place), 104/47/9; hard by section 2/5/0/2; answers 40 each. 23 question images on 11 questions, 19 solution figures, all looked at. `verify.py` solved 74 of 80; the figure options and the family questions by eye. `checks: none failed`.
+- Dedup against 99,520 records: 0 repeats, 26 kept with a written reason. Ideas searched before writing; nearest matches of all 160 read by eye; about 20 written questions or options replaced after that.
+- Uploader test with a stub database: 160 EN + 160 HI, right ids, 42 images, 0 errors.
+- Sectional Set 13, Constable Mock 42, Set 39 and two chapter tests (760 rows) came in during the build; all 160 run against the new rows. 3 Hindi questions changed because of them (one avyay, one kind of adjective, one novel); files rebuilt and tested again. The store refused the first save because Set 13 had just been saved: read the new file, merge, repeat the dedup, then save.
+- 2 current affairs facts (June 2026) checked by web search. Nearly every October to December 2026 news item is already in a store: look in May to August 2026 first.
+- Lesson: the Constitution amendments are nearly used up. List all old answers that are amendments by script before choosing one.
+- Lesson: check the wrong options of a "correct sentence" question too; one wrong sentence stood word for word in two old questions.
+- Lesson: in raw files a body line must not start with "S " even when S is a letter of the code; build_mock.py stops on it.
+- Used now: right triangle 25-312-313; walk order West-R-L-L-L-R; turns SW +135 -225 +90 (net 0); codes 40 - place, 2 x place + 3, sum of the letters at odd places, -3 for letters and digit, -2 with halves changed, +5 with squares; number rules a(a-b), +389, product minus sum of digits, multiples of 29, ratio 11:8:5; series +134, +137, +76 -39, x5 -2 -4 -6; letters -2/+5, +7/-7, +1 +3 -1 +4, gaps +6 +1, pairs +2 -3 +4.
 
 ## 2026-12-24 – Sectional Set 13
 - 4 x 40 questions; hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 24 solution figures, all looked at.
