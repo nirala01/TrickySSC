@@ -56,8 +56,20 @@ Numbers only. Never write question text here: this repo is public.
 | 18 | 18 / 68 / 118 / 168 | 99/51/10 | 2026-12-24 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 19 | 19 / 69 / 119 / 169 | 99/51/10 | 2026-12-24 | 0 repeats, 21 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 20 | 20 / 70 / 120 / 170 | 99/51/10 | 2026-12-24 | 0 repeats, 16 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 21 | 21 / 71 / 121 / 171 | 99/51/10 | 2026-12-24 | 0 repeats, 12 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next sectional set: Set 21 (s21)** – ids 21 / 71 / 121 / 171, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+**Next sectional set: Set 22 (s22)** – ids 22 / 72 / 122 / 172, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+
+## 2026-12-24 – Sectional Set 21
+- 4 x 40 questions, level band 18-25; hard by section 2 / 5 / 1 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 26 solution figures, all looked at.
+- Dedup against 110,690 records: ideas searched before writing, nearest matches of all 160 read by eye, again after each replacement; final check 0 repeats, 12 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. Both current affairs facts and the changed laws checked by web search.
+- Uploader test with a stub database: 4 tests of 40, 320 question docs, right ids, 48 images, 0 errors.
+- SI Mock 25, Constable Set 48 and two chapter tests (610 rows) came in during the build; all 160 run against the new rows only, the close rows and the lists of the new mock, set and chapters read. 4 questions changed because of them (2 Articles, 1 family relation, 1 sum). All stores looked at again just before saving.
+- Lesson: "x% of a number is N, find y%", HCF of three close numbers, HCF of three fractions, HCF and LCM with one number given, and tiles on a floor are nearly used up; the same three numbers came up by chance three times. Test the exact set of numbers first.
+- Lesson: Articles 28 to 393 are nearly all used once in the sets. Search "Article N" in both languages before writing; use a clause that nobody has asked.
+- Lesson: a name with the same sum of money in two stores looks like a repeat to a student even when the rest differs; change both.
+- Used now: Articles 28(3), 92, 102, 209, 212(2), 222, 239AA, 255, 312(3), 321, 371(2), 372(2), 51A(k); right triangles 256-480-544 and 304-570-646; walk orders North-L-R-L-L-R, South-L-L-L-R-R, West-R-R-L-L-L, East-R-R-L-R-L; turns South-East +225 -45 -45; number rules 13n-5, 3n^2+4, (n+6)^2, 4a+3b, (a+2)(b+2), 4a-3b used twice, b=2a+3c, last two digits = square of the first, 4 x place from the end; codes +6/-5 by turns, 2 x place + 5, pairs turned round +2, +2 -3 +4 -5 +6; letter group +4 -7 +2; odd letters +8 -5; series gaps from 14 by 6 more, falls from 7 by 9 more, x2-11, x3 / -11 by turns, letters by the prime numbers, letters -4 with rises 2 5 8 11 14, letter groups +3 -5 +7; signs K D Y H for / x - +; seven in a row facing north; five leave and three join a queue; relations wife's sister's daughter's husband, husband's sister's daughter's son, wife's brother's wife's brother, son's wife's mother's brother.
 
 ## 2026-12-24 – Mock 25
 - 160 questions, template T1 (same topic at the same place), 99/51/10; hard by section 2/5/1/2; answers 40 each. 20 question images on 12 questions, 24 solution figures, all looked at. `verify.py` checked 78 of the 80 maths and reasoning answers by code; the mirror and water images by eye. `checks: none failed`.
