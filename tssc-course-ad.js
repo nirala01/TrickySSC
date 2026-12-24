@@ -25,7 +25,7 @@
     if(asked||!document.querySelector('[data-cad] .cad'))return;asked=true;
     var redraw=function(){[].forEach.call(document.querySelectorAll('[data-cad]'),function(e){if(S[e.dataset.cad]&&!e.contains(document.activeElement))e.innerHTML=box(e.dataset.cad)})};
     script('/tssc-pricing.js',function(){return window.TSSC_PRICING}).then(function(){return window.TSSC_PRICING.load()}).then(function(cat){
-      if(cat.fallback)return;for(var k in S){var p=(cat.products||[]).filter(function(p){return p.live!==false&&!/^p-upgrade-/.test(p.id)&&p.grants.length===1&&p.grants[0]===S[k].key&&p.price>0})[0];if(p)state.price[S[k].key]={price:p.price,days:p.durationDays}}redraw()}).catch(function(){});
+      if(cat.fallback)return;for(var k in S){var p=(cat.products||[]).filter(function(p){return p.live!==false&&!/^p-upgrade-/.test(p.id)&&p.grants.filter(function(g){return g!=='ssc-cgl-dashboard'}).join()===S[k].key&&p.price>0})[0];if(p)state.price[S[k].key]={price:p.price,days:p.durationDays}}redraw()}).catch(function(){});
     passes().then(function(m){if(m){state.own=m;redraw()}}).catch(function(){});
   }
   function script(src,has){return new Promise(function(ok,no){if(has())return ok();var s=document.createElement('script');s.src=src;s.onload=function(){ok()};s.onerror=no;document.head.appendChild(s)})}
