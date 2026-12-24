@@ -374,7 +374,9 @@ class ChapterTestsScreen extends StatefulWidget {
   final VoidCallback onReturn;
   /// TSSC-UPCW-V1: 'con' / 'si' = opened inside a UP Police course: Level 1 only, that course's marks (no negative), 20 minutes, own attempts.
   final String up;
-  const ChapterTestsScreen({super.key, required this.user, required this.exam, required this.subject, required this.chapter, required this.paid, required this.attempted, required this.onReturn, this.up = ''});
+  /// TSSC-UPCW-V3: the exam the chapter list names for this chapter's rows ('' = found from the rows).
+  final String bank;
+  const ChapterTestsScreen({super.key, required this.user, required this.exam, required this.subject, required this.chapter, required this.paid, required this.attempted, required this.onReturn, this.up = '', this.bank = ''});
 
   @override
   State<ChapterTestsScreen> createState() => _ChapterTestsScreenState();
@@ -383,6 +385,7 @@ class ChapterTestsScreen extends StatefulWidget {
 class _ChapterTestsScreenState extends State<ChapterTestsScreen> {
   Map<int, Map<int, Set<String>>>? _by; // level -> test -> {en, hi}
   bool _failed = false;
+  String _bank = ''; // the exam whose rows are shown (pickBank)
   late Set<String> _attempted = widget.attempted;
   Map<String, List<String>> _paused = {}; // tests left half-way: key -> [lang, partD]
   void _loadPaused() => loadInProgress(widget.user.uid).then((r) {
@@ -401,14 +404,16 @@ class _ChapterTestsScreenState extends State<ChapterTestsScreen> {
     try {
       final snap = await FirebaseFirestore.instance
           .collection('questions')
-          .where('exam', isEqualTo: bankExamOf(widget.chapter.id))
           .where('type', isEqualTo: 'chapterwise')
           .where('chapterId', isEqualTo: widget.chapter.id)
           .where('qNum', isEqualTo: 1)
           .get();
+      final use = pickBank([for (final d in snap.docs) '${d.data()['exam'] ?? ''}'], widget.up, widget.bank);
+      _bank = use;
       final by = <int, Map<int, Set<String>>>{};
       for (final d in snap.docs) {
         final m = d.data();
+        if ('${m['exam'] ?? ''}' != use) continue;
         final lv = int.tryParse('${m['level'] ?? ''}') ?? 0, tn = int.tryParse('${m['testNum'] ?? ''}') ?? 0;
         if (lv == 0 || tn == 0 || (widget.up.isNotEmpty && lv != 1)) continue;
         by.putIfAbsent(lv, () => {}).putIfAbsent(tn, () => {}).add((m['language'] ?? m['lang']) == 'hi' ? 'hi' : 'en');
@@ -469,7 +474,7 @@ class _ChapterTestsScreenState extends State<ChapterTestsScreen> {
         lang: lang,
         paid: widget.paid || hasLivePass,
         title: '${ch.name} · Test $tn',
-        loader: () => loadChapterTest(chapterId: ch.id, chapterName: ch.name, subject: widget.subject.key, level: lv, testNum: tn, lang: lang, up: widget.up),
+        loader: () => loadChapterTest(chapterId: ch.id, chapterName: ch.name, subject: widget.subject.key, level: lv, testNum: tn, lang: lang, up: widget.up, bank: _bank),
       ),
     ));
     widget.onReturn();

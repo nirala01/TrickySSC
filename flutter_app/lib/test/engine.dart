@@ -330,9 +330,16 @@ Future<Paper> loadChapterPyqTest({required String chapterId, required String cha
 
 /// [up] ('con' / 'si', TSSC-UPCW-V1): the same test taken inside a UP Police course has its own key, attempts and leaderboard.
 String cwLbKey(String chapterId, int level, int testNum, [String up = '']) => 'cw_${chapterId.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '')}_L${level}_T$testNum${up.isEmpty ? '' : '_UP${up.toUpperCase()}'}';
-/// TSSC-UPCW-V2: the exam a chapter's questions are stored under: the UP Police chapter tests (24 Dec 2026) or the SSC bank.
-String bankExamOf(String chapterId) =>
-    chapterId.startsWith('upch.') || const {'reason.counting-figures', 'reason.statement-argument', 'reason.statement-assumption', 'reason.decision-making'}.contains(chapterId) ? 'up-police' : 'ssc-cgl';
+/// TSSC-UPCW-V3 (24 Dec 2026): the exam ("bank") whose rows a chapter test uses is found from the rows themselves,
+/// so a new chapter never needs an app update. [bank] = the one named by the chapter list, tried first; then a
+/// UP Police course takes its own rows before the SSC bank; then whatever bank the chapter has.
+String pickBank(Iterable<String> exams, String up, [String bank = '']) {
+  final have = exams.where((e) => e.isNotEmpty).toSet();
+  for (final e in [if (bank.isNotEmpty) bank, if (up.isNotEmpty) 'up-police', 'ssc-cgl']) {
+    if (have.contains(e)) return e;
+  }
+  return have.isEmpty ? '' : (have.toList()..sort()).first;
+}
 String upExamId(String up) => up == 'si' ? 'up-police-si' : 'up-police-constable';
 String upExamName(String up) => up == 'si' ? 'UP Police SI' : 'UP Police Constable';
 /// 'con' / 'si' for an attempt saved from a UP Police course, else ''.
@@ -343,16 +350,18 @@ String upOfAttempt(Map a) {
   return a['type'] == 'chapterwise' ? (e == 'up-police-si' ? 'si' : (e == 'up-police-constable' ? 'con' : '')) : '';
 }
 
-Future<Paper> loadChapterTest({required String chapterId, required String chapterName, required String subject, required int level, required int testNum, required String lang, String up = ''}) async {
+Future<Paper> loadChapterTest({required String chapterId, required String chapterName, required String subject, required int level, required int testNum, required String lang, String up = '', String bank = ''}) async {
   final col = FirebaseFirestore.instance.collection('questions');
   var snap = await col.where('chapterId', isEqualTo: chapterId).where('level', isEqualTo: level).where('testNum', isEqualTo: testNum).get();
   if (snap.docs.isEmpty) {
     snap = await col.where('chapterId', isEqualTo: chapterId).where('level', isEqualTo: '$level').where('testNum', isEqualTo: '$testNum').get();
   }
   final en = <Question>[], hi = <Question>[];
-  for (final d in snap.docs) {
+  final rows = [for (final d in snap.docs) if (d.data()['type'] == 'chapterwise') d];
+  final use = pickBank([for (final d in rows) '${d.data()['exam'] ?? ''}'], up, bank);
+  for (final d in rows) {
     final m = d.data();
-    if (m['type'] != 'chapterwise' || m['exam'] != bankExamOf(chapterId)) continue;
+    if ('${m['exam'] ?? ''}' != use) continue;
     ((m['language'] ?? m['lang']) == 'hi' ? hi : en).add(Question({'id': d.id, ...m}));
   }
   en.sort((a, b) => a.qNum.compareTo(b.qNum));

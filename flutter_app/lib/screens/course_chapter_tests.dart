@@ -7,6 +7,8 @@
 //      "chapters": [{"g": "group name (optional)", "en": "Percentage", "hi": "प्रतिशत", "sub": "quant",
 //                    "ids": [["quant.percentage", ""], ...]}]}]}        ids empty = tests coming soon
 // "upIds" (TSSC-UPCW-V2, 24 Dec 2026): the same, for tests stored with exam "up-police" (older builds cannot open those).
+// TSSC-UPCW-V3: an id entry may carry a third value, the exam its rows are stored under: ["x.y", "", "some-exam"].
+// Without it the app finds the exam from the rows, so any new chapter works with no app update.
 // "ids" are chapter ids of the chapter-test bank (questions: type chapterwise); only Level 1 is shown, and the
 // test is marked the course's way (UP Police: no negative marking). A second name in an id pair is shown when
 // one chapter has several parts (Analogy: word, letter, number...).
@@ -53,6 +55,7 @@ class _CourseChapterTestsScreenState extends State<CourseChapterTestsScreen> {
   String _up = 'con';
   bool _failed = false;
   final _shut = <int>{}; // sections folded by the student
+  final _bank = <String, String>{}; // chapter id -> exam named by the list
   late Set<String> _attempted = widget.attempted;
 
   @override
@@ -76,8 +79,12 @@ class _CourseChapterTestsScreenState extends State<CourseChapterTestsScreen> {
       for (final c in (s['chapters'] as List? ?? const [])) {
         if (c is! Map) continue;
         final ids = <(String, String)>[];
-        for (final x in [...(c['ids'] as List? ?? const []), ...(c['upIds'] as List? ?? const [])]) {
-          if (x is List && x.isNotEmpty && '${x[0]}'.isNotEmpty) ids.add(('${x[0]}', x.length > 1 ? '${x[1]}' : ''));
+        for (final (k, key) in const ['ids', 'upIds'].indexed) {
+          for (final x in (c[key] as List? ?? const [])) {
+            if (x is! List || x.isEmpty || '${x[0]}'.isEmpty) continue;
+            ids.add(('${x[0]}', x.length > 1 ? '${x[1]}' : ''));
+            _bank['${x[0]}'] = x.length > 2 && '${x[2]}'.isNotEmpty ? '${x[2]}' : (k == 0 ? 'ssc-cgl' : 'up-police');
+          }
         }
         rows.add(_Row('${c['g'] ?? ''}', '${c['en'] ?? ''}', '${c['hi'] ?? ''}', '${c['sub'] ?? ''}', ids));
       }
@@ -113,6 +120,7 @@ class _CourseChapterTestsScreenState extends State<CourseChapterTestsScreen> {
         paid: widget.paid,
         attempted: _attempted,
         up: _up,
+        bank: _bank[id.$1] ?? '',
         onReturn: widget.onReturn,
       ),
     ));
