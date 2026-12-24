@@ -44,8 +44,9 @@
 | 40 | T4 | 70/64/16 | 2026-12-23 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 | 41 | T5 | 70/64/16 | 2026-12-23 | 0 repeats, 5 looked at and kept, added to the index | passed | not yet |
 | 42 | T6 | 70/64/16 | 2026-12-24 | 0 repeats, 5 looked at and kept, added to the index | passed | not yet |
+| 43 | T1 | 70/64/16 | 2026-12-24 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 43** – template T1 (Numerical core → GK → Hindi → Mixed), level 70/64/16 (eighth mock of band C).
+**Next: Mock 44** – template T2 (Mixed → Hindi → GK → Numerical core → Mixed), level 70/64/16 (ninth mock of band C).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -1084,3 +1085,18 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: feminine forms, plural forms and 'se' or 'ko' sentences have many free words left; viram chinh has few: ask where a mark is not used, or its use in a title, an address or a fraction.
 - Lesson: keep each long source file in its own file write; one shell command with several test files is too long to run.
 - Sources and the index (14,150 mock and chapter questions) are in the private store (`ch-ling-vachan-karak.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Mock 43 done (eighth mock of band C)
+
+- T1, 150 questions: maths 33, GK 38, Hindi 37, reasoning 42; level 70/64/16; answers A38 B37 C38 D37; UP GK 3, cyber 1, science news 1, defence news 1; 22 question figures, 75 solution figures (one for every maths and reasoning question), all looked at. 71 answers re-solved by code, the 4 figure questions checked by eye.
+- Dedup: last kit check 0 repeats against 92,210 records (bank, all UPP mocks up to Mock 42, sets up to 39, chapter tests, Group D up to Mock 50 / Set 25, UP Police SI up to Mock 16 / Set 14, Station Master); the nearest lists also had the Group D PYQs 2022, 2024, 2025; 8 looked at and kept with a written reason. The first draft had 5 marked as repeats and 18 to look at; the nearest lists showed more, and about 46 questions were replaced or changed in all.
+- Three chapter tests (letters and noun, IPC to BNS, gender-number-case) and the constitution-amendments chapter, UP Police SI Mock 16 and SI Set 14 came in during the work; all were compared. One Hindi gender question and one divisibility question were replaced because of them.
+- Lesson: about ten GK ideas that a word search had called free still fell when the finished draft was put through the nearest list.
+- Lesson: never use the dollar sign as an operation sign; two in one question break the check for maths marks. Use #, @, &, ★, ⊕.
+- Lesson: do not pipe `build_mock.py` into `head`; the figures docx is then left unfinished.
+- Turned / mirrored objects now used: telescope on three legs (water image), school globe with a book (90° clockwise); matrix: butterflies (wing colour, mark, bands). Venn: two circles that cut each other inside a third; "at least two".
+- Direction set-ups: S-R 323 m; N-R-R-L 346 m NE; S-L-R-L-L 407 m SE; two persons E-L and W-L 386 m; SE/W places → S; turns from SE: +45, −135, −90 → NW (net 180).
+- Code and sign rules used: letters +4, +6 by turns; +4, −3, +2 repeated (asked backwards); number = third letter × length; sign a × b + 3a. Series: +15 / −6; gaps n² − 1; letter pairs +6, +5; letter groups +4, +2, −5; letter-number +6 with gaps 5, 8, 11, 14. Blanks: a group of three that moves round.
+- Seating: two benches of three face to face in a train. Puzzle: four guards, four days, four gates. Clock 7:24; a clock that loses 5 minutes in 3 hours; calendar 14 January → 22 May 2027. Blood relation: mother's sister's daughter. Syllogism: all, all, no → both. Passage: a wrestling teacher who teaches boys how to fall. Divisible by 17 between 400 and 900.
+- Still free when tested (test again before use): sign rules a² − 3b, a² + 3b, ab − 2b, b² − a; number codes first + last letter, length² − first letter, largest letter × length, length² − last letter.
+- Sources and the new index (14,450 mock and chapter questions) are in the private store (`m43.json`, `mocks.jsonl`).
