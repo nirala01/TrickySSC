@@ -128,6 +128,13 @@ subject('Computer Awareness', 'कंप्यूटर जागरूकता
 subject('Finance and Accounts', 'वित्त और लेखा', 6, 'Finance and Accounts (AAO, Paper III)', 'वित्त और लेखा (AAO, पेपर III)',
         chap_items('financial-accounting-notes'), only=['ssc-cgl'])
 
+# Hindi of the science chapters (24 Dec 2026): numbered after everything else, so the numbers already on students' phones stay the same
+for s in subjects:
+    if s['en'] in ('Physics', 'Chemistry', 'Biology'):
+        H2 = chap_pages(s['en'].lower() + '-notes-hi')
+        assert len(H2) == len(s['items']), s['en']
+        for it, (t, js) in zip(s['items'], H2): it['hi'] = t; it['hiN'] = put(js)
+
 # ---------------------------------------------------------------- write
 n = 0
 for s in subjects:
