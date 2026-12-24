@@ -289,6 +289,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 36 | UP Geography | upch.up-gk-geography | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 21 | 0 repeats, 10 looked at and kept | passed | not yet |
 | 37 | National Security Act and Security Laws (SI) | upch.si-national-security-act | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 29 | 0 repeats, 5 looked at and kept | passed | not yet |
 | 38 | Sahitya 4: Prizes | upch.hindi-sahitya-puraskar | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 30 | 0 repeats, 7 looked at and kept | passed | not yet |
+| 39 | UP Art, Culture, Places, Education | upch.up-gk-culture-places-education | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 27 | 0 repeats, 3 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1638,3 +1639,15 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Passage theme: a sweeper of the bus stand hangs lost keys on a board, each with its day and place.
 - `mocks.jsonl` is 10.55 MB with 15,250 rows and `upp-old.jsonl` has 4,500 rows. Room for about 8 more mocks, sets or chapters before the next split (step 8 in `kit/README.md`).
 - Sources and the new index are in the private store (`m48.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Chapter-wise tests: UP Art, Culture, Places, Education (Lane C, fourth UP GK chapter, chapter 39)
+- 150 questions, 6 tests of 25, EN+HI; levels T1-4 18/6/1, T5 15/8/2, T6 14/9/2; answers A38 B37 C38 D37; 27 outside the notes sheet (T1, T5, T6 5 each, T2-4 4 each). No figures.
+- Dedup: 0 repeats, 3 looked at and kept, against 99,100 records (bank, UPP up to Mock 48 and Set 44, chapters up to 38, UP Police SI up to Mock 21 and Set 18, Group D, Station Master); nearest list of all 150 read by eye; `revcheck.py` flags read. 8 finished questions replaced after reading by eye: 7 were too close to an old question and in 1 the Hindi stem gave the answer. `dedup.py` had marked none of the 8. Mock 48 and chapters 37 and 38 came in during the work: read, no clash.
+- Solved a second time in the same chat from question and options only: no difference with the key. This is not an independent solve. The CSVs were compared with the sources by code (text, options, key): 300 rows, no difference. The right answer alone is the longest option in 45 of 150.
+- Sources of the answers: 103 were seen on a web page or in a search extract (many on exam-notes sites, Wikipedia and newspapers, not on government pages). 47 rest on the notes sheet only: T1 Q1, 7, 9, 13, 19; T2 Q2, 4, 7, 9, 11, 22, 23, 24; T3 Q11, 12, 14, 16, 21, 22, 23; T4 Q1, 2, 4, 11, 12, 17, 22, 25; T5 Q3, 4, 10, 11, 12, 14, 16, 19, 21, 22, 24; T6 Q1, 6, 7, 10, 11, 12, 18, 23.
+- Re-check before upload: the state with most GI tags (T3 Q9: dated March 2026 in the question), number of central universities in UP (T3 Q13), new universities and new names of institutes.
+- Notes sheet to correct (`up-notes/src/uc_cov1.py`, `uc_old.py`): UP had 81 GI tags of its own (84 with shared ones) on 31 March 2026, not 77.
+- Left out on purpose: district of the Makanpur fair (sources differ), year of the Husainabad clock tower (1881 or 1887), number of state universities, year of the gold on the Kashi Vishwanath temple, builder of the Jama Masjid of Agra.
+- Lesson: famous crafts, fairs and monuments of UP are used up in the mocks. Institutes, medical colleges, folk songs, smaller temples and dialects had more room.
+- Still open: `batch-uploader-chapter.html` has no `upch.*` chapters (outside this folder, needs Ashish's yes).
+- Sources and the new index (`mocks.jsonl` 15,400 rows, 10.64 MB; `upp-old.jsonl` 4,500 rows) are in the private store (`ch-up-gk-culture-places-education.json`, `mocks.jsonl`). One text file there can hold 11.53 MB: about 1,200 more rows, then the index has to be split.
