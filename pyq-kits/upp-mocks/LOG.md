@@ -273,6 +273,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 26 | Sahitya 1: Adikal to Ritikal | upch.hindi-sahitya-adikal-ritikal | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/39/38/36 | 21 | 0 repeats, 4 looked at and kept | passed | not yet |
 | 27 | Laws for Children, SC, ST and Backward Classes (SI) | upch.si-laws-for-children-sc-st | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/37/38/38 | 24 | 0 repeats, 10 looked at and kept | passed | not yet |
 | 28 | Laws for Women (SI) | upch.si-laws-for-women | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 24 | 0 repeats, 7 looked at and kept | passed | not yet |
+| 29 | Sahitya 2: Modern Poetry | upch.hindi-sahitya-adhunik-kavya | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 24 | 0 repeats, 5 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1470,3 +1471,20 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Passage theme: a cobbler's mark that brings a lost old man home.
 - `mocks.jsonl` is 8.97 MB with 12,700 rows and `upp-old.jsonl` has 5,050 rows (17,750 questions in both).
 - Sources and the new index are in the private store (`m47.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Chapter-wise tests: Sahitya 2, Modern Poetry (Lane A, eleventh General Hindi chapter)
+- 150 questions in 6 tests; each test has 3 Bharatendu yug, 4 Dwivedi yug, 3 national poetry, 6 Chhayavad, 2 Halavad and song poets, 3 Pragativad, 4 Prayogvad and Nayi Kavita (18 / 24 / 18 / 36 / 12 / 18 / 24). Hindi only, the same on both papers. No figures.
+- Kinds: work to poet (about half), first or last book, subject or character of a work, number of cantos, pen name and real name, title given to a poet, period and its other names, saptak and its poets, critic and definition, which one is not.
+- Prose works are left for Sahitya 3 and prizes for Sahitya 4.
+- Dedup: before writing, 724 rows of the stores and the bank on modern poets were listed and read, and about 330 works and facts were searched in question, answer and options. After the first draft 2 stems were changed, because they told a fact that a paper or a mock already asks. Last check 0 repeats against 96,780 records (bank, UPP mocks up to Mock 47 and Set 43, chapters 1-28, UP Police SI up to Mock 20 and Set 17, Group D with `others.jsonl`, Station Master mocks and live list). Mock 47 came in during the work; its 37 Hindi rows were read, no clash.
+- Read once more in the same chat from question and options with the key hidden; no answer changed. It was not a second independent solve.
+- The right answer alone is the longest option in 38 of 150 and alone the shortest in 29, so nothing was reworded for length.
+- The CSVs were compared with the sources by code (text, options, key, level, notes, rule, trick): 300 rows, no difference.
+- Checked on the web: most work-to-poet facts (Shukla's history on hindisamay.com, hindwi.org, bharatdiscovery, Wikipedia, lists of works). Not every fact was looked up: the plot, theme and meaning questions and some titles stand on textbook knowledge. These 24 less common ones had no page seen that settles them: T1 Q6, Q9, Q14, Q19, Q21, Q24; T2 Q4, Q8, Q16; T3 Q5, Q7, Q14, Q18, Q19; T4 Q8, Q16, Q20; T5 Q3, Q5, Q6, Q9, Q14, Q19; T6 Q21. Look at these 24 first before upload.
+- Left out on purpose: years on which sources differ (first book of Bachchan: 1929 or 1932), lines of poets still under copyright; only Bharatendu and Prasad are quoted, a few words each.
+- Notes gap here = the poet, critic or term is not on the notes sheet.
+- Lesson: the famous works (Kamayani, Madhushala, Yama, Rashmirathi and others) are used up as "whose work", but second-line books of the same poets were almost all free; about 100 tested ones are still unused (Bachchan's later books, Kedarnath Agrawal, Naresh Mehta, Jagudi, Kunwar Narayan, Raghuvir Sahay, poets after 1970).
+- Lesson: do not name another famous work of the poet in the stem: it repeats an old question and gives the answer away.
+- The index is in two files now: `mocks.jsonl` 9.04 MB (12,850 rows) and `upp-old.jsonl` (5,050 rows). Fetch both.
+- Still open: `batch-uploader-chapter.html` has no `hindi` subject and no `upch.*` chapters (outside this folder, needs Ashish's yes).
+- Sources and the index are in the private store (`ch-hindi-sahitya-adhunik-kavya.json`, `mocks.jsonl`).
