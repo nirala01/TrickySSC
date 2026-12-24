@@ -1164,9 +1164,11 @@ class _HomeTab extends StatelessWidget {
         );
     return ColoredBox(
       color: bgc(_cream),
-      child: ListView(
+      // TSSC-HOMESCROLL-V1: every card is laid out at once, so the list knows its real length. As a lazy list its
+      // length was a guess from the cards built so far, and a swipe stopped at that guess before going on.
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(12, 10, 12, 14),
-        children: [
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           const UpdateStrip(),
           Row(children: [
             stat('Mocks live', num(live), const Color(0xFF1552C4), Icons.assignment_outlined),
@@ -1189,7 +1191,7 @@ class _HomeTab extends StatelessWidget {
           // TSSC-SOCIAL-V1: Telegram and YouTube under the cards
           const SizedBox(height: 6),
           const SocialStrip(),
-        ],
+        ]),
       ),
     );
   }

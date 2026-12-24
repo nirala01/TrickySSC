@@ -13,6 +13,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import '../ui/dark.dart';
+import '../ui/note_parts.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:http/http.dart' as http;
 
@@ -335,7 +336,8 @@ class CardNotesScreen extends StatefulWidget {
 }
 
 class _CardNotesScreenState extends State<CardNotesScreen> {
-  List<(String, String)>? _parts; // title, html
+  List<NotePart>? _parts;
+  bool _openLast = false; // TSSC-NOTEPARTS-V1
   bool _failed = false;
   int _lang = 0; // 0 = path, 1 = pathEn
 
@@ -358,9 +360,10 @@ class _CardNotesScreenState extends State<CardNotesScreen> {
       setState(() => _failed = true);
       return;
     }
-    setState(() => _parts = [
-          for (final x in (j['parts'] as List? ?? const [])) if (x is Map && '${x['html'] ?? ''}'.isNotEmpty) ('${x['title'] ?? ''}', '${x['html']}'),
-        ]);
+    setState(() {
+      _parts = noteParts(j);
+      _openLast = notesOpenLast(j);
+    });
   }
 
   @override
@@ -394,7 +397,7 @@ class _CardNotesScreenState extends State<CardNotesScreen> {
     );
   }
 
-  Widget _content(BuildContext context, Exam exam, List<(String, String)>? parts) => _failed
+  Widget _content(BuildContext context, Exam exam, List<NotePart>? parts) => _failed
             ? Center(
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                   const Text('Could not load these notes. Check your internet.'),
@@ -409,18 +412,6 @@ class _CardNotesScreenState extends State<CardNotesScreen> {
                         padding: EdgeInsets.all(36),
                         child: Center(child: Text('These notes are being added. Please check again soon.', textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: fgc(const Color(0xFF475569))))),
                       ),
-                    for (final p in parts)
-                      Container(
-                        margin: const EdgeInsets.only(bottom: 10),
-                        padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
-                        decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(16), border: Border(left: BorderSide(color: lnc(exam.c1), width: 4))),
-                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          if (p.$1.isNotEmpty) ...[
-                            Text(p.$1, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: fgc(exam.ink), height: 1.25)),
-                            const SizedBox(height: 4),
-                          ],
-                          HtmlWidget(darkHtml(p.$2), textStyle: TextStyle(fontSize: 15, height: 1.45, color: fgc(const Color(0xFF1E293B))), customStylesBuilder: _noteStyles),
-                        ]),
-                      ),
+                    if (parts.isNotEmpty) NotePartsView(key: ValueKey('notes-$_lang'), parts: parts, accent: exam.c1, ink: exam.ink, styles: _noteStyles, openLast: _openLast),
                   ]);
 }

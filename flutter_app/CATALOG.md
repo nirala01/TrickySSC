@@ -254,3 +254,25 @@ An older app shows the card's `list.soon` line instead.
 | `"for": ["ssc-cgl"]` (on a subject) | the subject shows only in those courses (Finance and Accounts = SSC CGL only); an older app shows it in every course |
 
 A page that holds many chapters (Polity, Physics, Chemistry, Biology, Computer, Finance) becomes one app chapter per chapter; practice questions are left out.
+
+### Reorganising notes with no app update (TSSC-NOTEPARTS-V1, app builds from 24 Dec 2026)
+
+Every notes file the app reads (`ca-topics/<id>.json`, `flutter_app/notes/<course>/<n>.json`, a card's `<read>/<n>.json`) is
+`{"parts": [{"title", "html"}]}`. Three optional keys on a part and one on the file change the layout:
+
+```json
+{"open": "last",
+ "parts": [{"tab": "November 2026", "label": "NEWS", "color": "#0E7490", "title": "What's in news", "html": "..."},
+           {"tab": "November 2026", "label": "FACTS", "color": "#1D4ED8", "title": "Facts", "html": "..."},
+           {"tab": "December 2026", "label": "REMEMBER", "color": "#B45309", "title": "Remember", "html": "..."}]}
+```
+
+| key | meaning |
+|---|---|
+| `tab` | parts with the same `tab` stand under one tab (a month, a unit). Two or more tabs = a row of tabs on top; a part with no `tab` shows under every tab |
+| `open` (file) | `"last"` opens the last tab first (the newest month); left out = the first tab |
+| `label` | a small tag above the part's title (NEWS, FACTS, REMEMBER) |
+| `color` | the part's side line and tag colour, `#RRGGBB` |
+
+Inside `html` any headings, lists, tables and bold text work as before. A new month = new parts with that month's `tab`.
+An older app ignores these keys and shows every part one under another, so the same file is safe for every version.

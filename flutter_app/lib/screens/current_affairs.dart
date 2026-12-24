@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import '../ui/dark.dart';
+import '../ui/note_parts.dart';
 import '../ui/nav.dart';
 import '../test/engine.dart';
 import '../test/test_screen.dart';
@@ -117,10 +118,6 @@ Widget caLangSwitch(Exam exam, String lang, ValueChanged<String> onPick) => Padd
       ]),
     );
 
-List<(String, String)> _notesParts(Map<String, dynamic>? j) => [
-      for (final x in (j?['parts'] as List? ?? const []))
-        if (x is Map && '${x['html'] ?? ''}'.isNotEmpty) ('${x['title'] ?? ''}', '${x['html']}'),
-    ];
 
 class CaTopic {
   final String id, name;
@@ -982,8 +979,9 @@ class CaTopicNotesScreen extends StatefulWidget {
 }
 
 class _CaTopicNotesScreenState extends State<CaTopicNotesScreen> {
-  List<(String, String)>? _parts; // title, html (English)
-  List<(String, String)> _hiParts = const [];
+  List<NotePart>? _parts; // English
+  List<NotePart> _hiParts = const [];
+  bool _openLast = false, _hiOpenLast = false; // TSSC-NOTEPARTS-V1
   String _lang = 'en';
   bool _failed = false;
 
@@ -998,13 +996,15 @@ class _CaTopicNotesScreenState extends State<CaTopicNotesScreen> {
     try {
       final got = await Future.wait([_topicJson(widget.topic.id), _topicJson('hi/${widget.topic.id}')]);
       final lang = await caLangGet();
-      final fromSite = _notesParts(got[0]);
-      final hi = _notesParts(got[1]);
+      final fromSite = noteParts(got[0]);
+      final hi = noteParts(got[1]);
       if (fromSite.isNotEmpty) {
         if (mounted) {
           setState(() {
             _parts = fromSite;
             _hiParts = hi;
+            _openLast = notesOpenLast(got[0]);
+            _hiOpenLast = notesOpenLast(got[1]);
             _lang = lang;
           });
         }
@@ -1015,7 +1015,7 @@ class _CaTopicNotesScreenState extends State<CaTopicNotesScreen> {
         final snap = await FirebaseFirestore.instance.collection('ca_notes').where('topic', isEqualTo: widget.topic.id).get();
         docs = [for (final d in snap.docs) d.data()]..sort((a, b) => ((a['order'] as num?) ?? 0).compareTo((b['order'] as num?) ?? 0));
       } catch (_) {}
-      if (mounted) setState(() => _parts = [for (final m in docs) ('${m['title'] ?? ''}', '${m['html'] ?? ''}')]);
+      if (mounted) setState(() => _parts = [for (final m in docs) NotePart('${m['title'] ?? ''}', '${m['html'] ?? ''}')]);
     } catch (_) {
       if (mounted) setState(() => _failed = true);
     }
@@ -1055,19 +1055,8 @@ class _CaTopicNotesScreenState extends State<CaTopicNotesScreen> {
                         padding: EdgeInsets.all(36),
                         child: Center(child: Text('Notes for this topic are being added. Please check again soon.', textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: fgc(const Color(0xFF475569))))),
                       ),
-                    for (final p in parts)
-                      Container(
-                        margin: const EdgeInsets.only(bottom: 10),
-                        padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
-                        decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(16), border: const Border(left: BorderSide(color: Color(0xFF0E7490), width: 4))),
-                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          if (p.$1.isNotEmpty) ...[
-                            Text(p.$1, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: fgc(exam.ink), height: 1.25)),
-                            const SizedBox(height: 4),
-                          ],
-                          HtmlWidget(darkHtml(p.$2), textStyle: TextStyle(fontSize: 15, height: 1.45, color: fgc(const Color(0xFF1E293B))), customStylesBuilder: _caStyles),
-                        ]),
-                      ),
+                    if (parts.isNotEmpty)
+                      NotePartsView(key: ValueKey('ca-$_lang'), parts: parts, accent: const Color(0xFF0E7490), ink: exam.ink, styles: _caStyles, openLast: hasHi && _lang == 'hi' ? _hiOpenLast : _openLast),
                   ]),
       ),
     );
