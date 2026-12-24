@@ -262,6 +262,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 18 | Environment, Wild Life and Pollution Acts (SI) | upch.si-environment-wildlife-acts | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/37/38/38 | 15 | 0 repeats, 2 looked at and kept | passed | not yet |
 | 19 | Ek Shabd, Tatsam, Tadbhav | upch.ek-shabd-tatsam-tadbhav | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 16 | 0 repeats, 8 looked at and kept | passed | not yet |
 | 20 | Income Tax Law (SI) | upch.si-income-tax | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 20 | 0 repeats, 6 looked at and kept | passed | not yet |
+| 21 | Muhavare and Lokoktiyan | upch.muhavare-lokoktiyan | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 22 | 0 repeats, 1 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1257,3 +1258,19 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: the wrong options can use the old figure (before 2024 or 2026); the solution then explains the change.
 - Lesson: search the answer section in the stems of new mocks too; a stem that names "Section 11" spoils a pair question.
 - Sources and the new index (15,800 mock and chapter questions) are in the private store (`ch-si-income-tax.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Chapter-wise tests: Muhavare, Lokoktiyan (Lane A, seventh General Hindi chapter)
+- 150 questions in 6 tests: muhavare 90, lokoktiyan 60 (15 / 10 in each test, mixed). Hindi only, the same on both papers. No figures.
+- Kinds: direct meaning, meaning in a sentence, meaning to muhavara or lokokti, situation to lokokti, blank in a sentence, missing word of a lokokti, right or wrong pair, correct use, which one is a lokokti, rule of use.
+- Dedup: before writing, the 556 different questions of the topic in all the stores and the bank were listed and read, and about 400 muhavare and lokoktis were tested by their main words in question, answer and options. So no written question had to be replaced for a repeat; 4 were changed while writing for other reasons. Last check 0 repeats against 94,190 records (bank, UPP mocks up to Mock 44 and Set 41, chapters 1-20, UP Police SI up to Mock 18 and Set 15, Group D with its `others.jsonl`, Station Master mocks and live list).
+- Read again in the same chat: the first half from question and options with the answer unmarked, the second half together with its key. 2 wrong options that could also have been argued as right were replaced.
+- After the first build the right answer was the longest option in 90 of 150 questions; about 85 options were reworded and it is now 25 of 150.
+- Meanings rest on standard book meanings and the notes sheet. Five of the rarest (raja ke ghar motiyon ka akal, jaise kanta ghar rahe, ulte chhure se moondna, hisab jau-jau, likhe isa padhe moosa) were compared with Rekhta Dictionary extracts on the web and agree; the others were not looked up one by one.
+- Left out on purpose: those whose meaning differs between books (ghar ki khaand kirkiri, angaron par lotna, teen-paanch karna, chakki peesna, phoolkar kuppa hona, aade aana), and sayings that insult a caste or a woman.
+- Notes gap here = the rule is not in the notes sheet (animal, colour or story behind a muhavara, 'khana' as 'to bear', change of 'par' / 'mein', number or old words in a lokokti).
+- Lesson: the topic is not used up. Muhavare are mostly free (about 100 tested ones were never used); lokoktis have about 40 tested free ones left, such as aage daud peechhe chhod, sookhe dhaan par paani, dedh eent ki masjid; test again before use.
+- Lesson: measure the length of the options by code after the first build; the right meaning tends to be written longest.
+- Lesson: `revcheck.py` gives 0 flags for Hindi, because its `norm()` removes the vowel signs; compare Hindi facts with a word-stem list instead.
+- Lesson: in a search helper check that '|' (or) still works after the text is cleaned; the first run here called used lokoktis free.
+- Still open: `batch-uploader-chapter.html` has no `hindi` subject and no `upch.*` chapters (outside this folder, needs Ashish's yes).
+- Sources and the index (15,950 mock and chapter questions) are in the private store (`ch-muhavare-lokoktiyan.json`, `mocks.jsonl`).
