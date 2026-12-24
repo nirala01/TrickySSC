@@ -34,3 +34,9 @@ Numbers and ids only (the repo is public). One row per question fixed after it w
 | 2026-12-23 | upch.geography-of-india | 8 | 13 | repeat: a mock saved after the set was sent (Group D, UPP or UPSI) asks the same fact | yes, replaced before upload |
 | 2026-12-23 | upch.geography-of-india | 10 | 10 | repeat: a mock saved after the set was sent (Group D, UPP or UPSI) asks the same fact | yes, replaced before upload |
 | 2026-12-24 | upch.organisations-headquarters | 5 | 20 | repeat: a mock saved after the set was sent (Group D, UPP or UPSI) asks the same fact | yes, replaced before upload |
+| 2026-12-24 | upch.mental-aptitude-police-profession-conduct | 6 | 16 | the question rested on a clause of the Rules that was deleted long ago | yes, replaced before upload |
+| 2026-12-24 | upch.si-environment-wildlife-acts | 2 | 5 | solution: State position of 2025 added | yes, before upload |
+| 2026-12-24 | upch.si-environment-wildlife-acts | 3 | 21 | solution: State position of 2025 added | yes, before upload |
+| 2026-12-24 | upch.si-environment-wildlife-acts | 6 | 12 | solution: State position of 2025 added | yes, before upload |
+| 2026-12-24 | upch.si-motor-vehicles-act | 5 | 25 | solution: scheme change of March 2026 added | yes, before upload |
+| 2026-12-24 | upch.up-gk-geography | 4 | 20 | solution: meeting place made more exact | yes, before upload |
