@@ -53,8 +53,20 @@ Numbers only. Never write question text here: this repo is public.
 | 17 | 17 / 67 / 117 / 167 | 104/47/9 | 2026-12-24 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 18 | 18 / 68 / 118 / 168 | 99/51/10 | 2026-12-24 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 19 | 19 / 69 / 119 / 169 | 99/51/10 | 2026-12-24 | 0 repeats, 21 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 20 | 20 / 70 / 120 / 170 | 99/51/10 | 2026-12-24 | 0 repeats, 16 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next sectional set: Set 20 (s20)** – ids 20 / 70 / 120 / 170, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+**Next sectional set: Set 21 (s21)** – ids 21 / 71 / 121 / 171, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+
+## 2026-12-24 – Sectional Set 20
+- 4 x 40 questions, level band 18-25; hard by section 2 / 5 / 1 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 26 solution figures, all looked at.
+- Dedup against 108,860 records: ideas searched before writing, nearest matches of all 160 read by eye, again after each replacement; final check 0 repeats, 16 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. Both current affairs facts and the changed laws checked by web search.
+- Uploader test with a stub database: 4 tests of 40, 320 question docs, right ids, 48 images, 0 errors.
+- SI Mock 23, Constable Mock 49 and two chapter tests (610 rows) came in during the build; all 160 run against the new rows only, the close rows and the lists of the new mocks and chapters read. 2 questions changed because of them (1 sum, 1 family relation). All four stores looked at again just before saving: no change.
+- Lesson: common sums (a - b with ab, LCM of three round numbers, successive discounts, path round a garden) are nearly all used. Test the set of numbers first, by a search that shows every hit, then write.
+- Lesson: code words with no capital-letter hit in the bank are few. Count the word in all stores before choosing it; the dedup check stops a word that was only an example in an old question.
+- Lesson: time-limit questions on well-known Acts (registration of a deed, unregistered firm, easement, birth, trade mark, patent, copyright) are used up.
+- Used now: right triangles 155-372-403 and 44-240-244 (free up to 480: 362, 395, 406); walk orders North-R-R-L-L-L, South-L-L-R-L-L, South-R-R-R-L-R, East-R-L-L-L-R; turns West +45 -180 -45; number rules 11n+8, n^3-7, 2n^2+3, 2ab-a, 3ab-7, 9a-2b, 5 x place + 3, two halves make 100; codes +7/-2 by turns, +5 -1 -4 repeated, +3 +6 +9 +12 +15, consonant sum x number of vowels; letter group +6 +2 -3; series falls from 13 by 6 more, x3 less 3 6 9 12, half less 3, two series +11 / -13, letters -2 -4 -6 -8 with x3+1, letters +9 with falls of 6 12 18 24, letter groups +7 -3 +4; odd letters -3 +11; signs G T V W for / x - +; / and - exchanged with two numbers; circle of seven; relations wife's father's brother, father's mother's father, brother's son's son, father's father's sister's daughter.
 
 ## 2026-12-24 – Mock 23
 - 160 questions, template T3 (same topic at the same place), 99/51/10; hard by section 2/5/1/2; answers 40 each. 27 question images on 11 questions, 27 solution figures, all looked at. `verify.py` solved 64 of the 80 maths and reasoning questions by code; the 16 figure, relation and word questions by eye. `checks: none failed`.
