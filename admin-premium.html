@@ -722,6 +722,61 @@ function whyUnpaid(r, paidUids) {
   return `<div class="em" style="margin-top:.25rem;color:#B91C1C">${esc(what)}${esc(tries)}</div>`;
 }
 
+/* TSSC-EARN-V1 — fee taken from each sale, in percent of the amount the student paid.
+   Website Razorpay 2 · Razorpay inside the app 2 + 11 (Google's fee on user choice billing) · Google Play 15.
+   Change a number here if a rate changes; GST on the fees and Google's small TDS are not in these numbers. */
+const EARN_RATES = [
+  { name: 'Website · Razorpay', rate: 2, how: '2%' },
+  { name: 'App · Razorpay', rate: 13, how: '2% + 11% Google' },
+  { name: 'App · Google Play', rate: 15, how: '15%' },
+];
+let EARN = [];
+const earnRs = n => '₹' + (Math.round(n * 100) / 100).toLocaleString('en-IN', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+function earnOpen() {
+  const old = document.getElementById('earnPop');
+  if (old) old.remove();
+  /* a grid, not a <table>: this page's phone styles turn every table into stacked cards */
+  const G = 'display:grid;grid-template-columns:minmax(0,1.5fr) .5fr 1fr 1fr 1fr;gap:.3rem;align-items:center;padding:.45rem .5rem;border-bottom:1px solid #EEF2F7;font-size:.84rem';
+  const R = 'text-align:right;white-space:nowrap';
+  const line = (c, total) => `<div style="${G}${total ? ';font-weight:800;background:#F8FAFC' : ''}">
+      <span>${c.name}${c.how ? `<div style="font-size:.7rem;color:#94A3B8">${c.how}</div>` : ''}</span>
+      <span style="${R}">${c.n}</span><span style="${R}">${earnRs(c.gross)}</span>
+      <span style="${R};color:#B91C1C">${c.fee ? '−' + earnRs(c.fee) : '₹0'}</span>
+      <span style="${R};color:#059669;font-weight:700">${earnRs(c.net)}</span></div>`;
+  const block = ([title, e]) => `
+    <div style="margin:0 0 1.1rem">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:.35rem">
+        <b style="font-size:1rem;color:#0F172A">${title}</b>
+        <span style="font-size:.86rem;color:#475569">Collected <b>${earnRs(e.gross)}</b> · You keep <b style="color:#059669">${earnRs(e.net)}</b></span>
+      </div>
+      <div style="border:1px solid #E8ECF2;border-radius:12px;overflow:hidden">
+        <div style="${G};color:#94A3B8;font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;font-weight:700">
+          <span>Paid through</span><span style="${R}">Sales</span><span style="${R}">Collected</span><span style="${R}">Fees</span><span style="${R}">You keep</span></div>
+        ${e.rows.map(c => line(c)).join('')}
+        ${line({ name: 'Total', how: '', n: e.n, gross: e.gross, fee: e.fee, net: e.net }, true)}
+      </div>
+      ${e.refunded ? `<div style="font-size:.75rem;color:#B91C1C;margin-top:.3rem">${e.refunded} payment${e.refunded > 1 ? 's' : ''} refunded on Google Play left out.</div>` : ''}
+    </div>`;
+  const w = document.createElement('div');
+  w.id = 'earnPop';
+  w.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.55);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto';
+  w.innerHTML = `<div role="dialog" aria-modal="true" aria-label="My earnings" style="background:#fff;border-radius:16px;max-width:640px;width:100%;padding:1.1rem 1.15rem 1rem;box-shadow:0 20px 60px rgba(0,0,0,.3)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.9rem">
+      <b style="font-size:1.15rem;color:#0F172A">My earnings</b>
+      <button type="button" data-earn-x style="border:0;background:#F1F5F9;border-radius:10px;padding:.4rem .7rem;font-weight:700;cursor:pointer">Close</button>
+    </div>
+    ${EARN.map(block).join('')}
+    <div style="font-size:.75rem;color:#64748B;line-height:1.5">Live payments only, on India time. Fees are worked out at the rates shown; GST on the fees and Google's TDS are not included, so the bank amount will be slightly lower. Razorpay sales made in the app: the 11% is billed by Google later by invoice.</div>
+  </div>`;
+  w.addEventListener('click', ev => { if (ev.target === w || ev.target.closest('[data-earn-x]')) w.remove(); });
+  document.body.appendChild(w);
+}
+document.addEventListener('click', ev => { if (ev.target.closest && ev.target.closest('#earnCard')) earnOpen(); });
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape') { const p = document.getElementById('earnPop'); if (p) p.remove(); }
+  if ((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.id === 'earnCard') { ev.preventDefault(); earnOpen(); }
+});
+
 function render() {
   const allRows = filtered();
   const T0 = todayStartIST();                      /* TSSC-TODAYONLY-V1 */
@@ -752,7 +807,33 @@ function render() {
   const dToday = dayStats(todayStart, todayStart + DAY_MS);
   const dYest = dayStats(yestStart, todayStart);
 
+  /* TSSC-EARN-V1 (2026-12-24) — "My earnings" card: what was collected and what is left after the payment
+     fees, by where the student paid. Rates are in EARN_RATES below. A payment Google Play has refunded is
+     left out. Test-mode payments are never counted. */
+  const dIST = new Date(now + IST_MS);
+  const monthStart = Date.UTC(dIST.getUTCFullYear(), dIST.getUTCMonth(), 1) - IST_MS;
+  const earnOf = (from, to) => {
+    const out = EARN_RATES.map(c => ({ ...c, n: 0, gross: 0 }));
+    let refunded = 0;
+    live.forEach(r => {
+      const t = r.paidAt || r.createdAt;
+      if (!t || t < from || t >= to) return;
+      if (r.refunded) { refunded++; return; }
+      const c = out[r.gateway === 'google-play' ? 2 : r.appRzp ? 1 : 0];
+      c.n++; c.gross += r.amount;
+    });
+    out.forEach(c => { c.fee = c.gross * c.rate / 100; c.net = c.gross - c.fee; });
+    const sum = k => out.reduce((x, c) => x + c[k], 0);
+    return { rows: out, n: sum('n'), gross: sum('gross'), fee: sum('fee'), net: sum('net'), refunded };
+  };
+  EARN = [
+    ['Today', earnOf(todayStart, todayStart + DAY_MS)],
+    ['Yesterday', earnOf(yestStart, todayStart)],
+    ['This month', earnOf(monthStart, now + DAY_MS)],
+  ];
+
   $('stats').innerHTML = `
+    <div class="stat green" id="earnCard" role="button" tabindex="0" title="Open my earnings" style="cursor:pointer;border-color:#059669"><div class="k">My earnings · this month ▸</div><div class="v">${earnRs(EARN[2][1].net)}</div><div class="em" style="font-size:.72rem;color:#64748B">of ${earnRs(EARN[2][1].gross)} collected · tap for details</div></div>
     <div class="stat green"><div class="k">Paid (live)</div><div class="v">${live.length}</div></div>
     <div class="stat green"><div class="k">Revenue</div><div class="v">₹${revenue.toLocaleString('en-IN')}</div></div>
     <div class="stat green"><div class="k">Revenue today</div><div class="v">₹${dToday.rev.toLocaleString('en-IN')}</div></div>
