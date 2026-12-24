@@ -89,8 +89,9 @@
 | 36 | GK 36, Hindi 86, Numerical 136, Reasoning 186 | 70/64/16 | 2026-12-23 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
 | 37 | GK 37, Hindi 87, Numerical 137, Reasoning 187 | 70/64/16 | 2026-12-23 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
 | 38 | GK 38, Hindi 88, Numerical 138, Reasoning 188 | 70/64/16 | 2026-12-23 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
+| 39 | GK 39, Hindi 89, Numerical 139, Reasoning 189 | 70/64/16 | 2026-12-24 | 0 repeats, 8 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 38** (`s38`, ids 38 / 88 / 138 / 188), level 70/64/16 (third set of band C).
+**Next set: Sectional Set 40** (`s40`, ids 40 / 90 / 140 / 190), level 70/64/16 (fifth set of band C).
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -1030,3 +1031,18 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Code and sign rules used: letters +3, +7 by turns; +5, −1, +2 repeated (asked backwards); number = second + last letter; sign 7a − 4b. Series: × 3 / − 6; × 2 + 3 / × 3 − 2; letter pairs +5, +7; letter groups +3, +5, −1; letter-number +5 with gaps 7, 11, 15, 19. Blanks: group of five with a double letter at the end.
 - Seating: five in a row facing South. Puzzle: four women, four shops. Clock 10:26. Average raised by one bar, a fair after every 45 days, Venn "how many more".
 - Sources and the new index (13,700 mock and chapter questions) are in the private store (`m42.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Sectional Set 39 (fourth set of band C)
+- GK 38, Hindi 37, maths 34, reasoning 41 (70/64/16); 21 question figure images (6 questions), 17 solution figures; answers A40 B38 C36 D36. UP GK 1, cyber 1, science news 1.
+- Final kit check 0 repeats against 100,290 records (bank, all UPP mocks up to Mock 42 and Set 38, chapter tests up to chapter 11, Group D up to Mock 50 / Set 25, UP Police SI up to Mock 15 / Set 13, Station Master, Group D PYQs 2022, 2024, 2025); 8 looked at and kept.
+- UPP Mock 42, two chapter tests and UP Police SI Set 13 came in during the work; all were read by eye. 6 finished questions were replaced because of them (1 GK, 3 Hindi, 2 reasoning).
+- Lesson: ideas that looked free fell when the finished draft was put through the nearest list: about 15 GK and Hindi drafts, among them three institutes and current affairs already asked the other way round. The list on the finished draft is the real test.
+- Lesson: read the numbers of a letter+number series against the last set as well, not only by code: one draft had the same gaps as Set 38 with other letters.
+- Lesson: blood relations are nearly used up; let code list every relation that has never been an answer, look at both sides of it, then write.
+- Punctuation: 7 more ideas were tried before one was free; every sign has now been asked by name and by use. Only odd places (receipt, form, table) are left.
+- 71 maths and reasoning answers re-solved by code, the 4 option-figure questions by looking at the figures, none wrong; current affairs facts checked on the web; checks.py: none failed.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 38 images, 0 errors.
+- Turned/mirrored objects used now: sword with a round shield (90° clockwise), toy seal with a ball (mirror on the right). Matrix: crowns (colour, jewel, points). Turn question: North-West, 225° clockwise, 135° anticlockwise (net +90). Walks: S L L L, N L R, W L L R; two persons S L and W R. Right triangles: longest sides 471, 481, 509, 557. Clock 2:34.
+- Codes and rules used now: last letter × length + first letter; vowels −2, consonants +3; first two letters go to the end; sign a² + 2b. Series: +12/−7; × 2 plus 3, 6, 9, 12, 15; +9/−2; letter groups −4/+6/+1; letter +5 with number gaps −11, −9, −7, −5. Blanks: group of five that reads the same both ways. Syllogism: some, no, all with both conclusions right. Seating: six round a charpai (two on each long side, one on each short side). Blood relation: daughter's son's wife. Venn: both of two groups; only one of three. Ranking: more/fewer by given numbers.
+- Still free when tested (test again before use): sign rules 4a − b, 4a + 3b, 5a + 2b, 6a − b, 2a + 5b; number codes first + last letter, length² − first letter, largest letter × length; longest sides 292, 303, 447, 507, 541.
+- Sources and the new index (13,850 mock and chapter questions) are in the private store (`s39.json`, `mocks.jsonl`).
