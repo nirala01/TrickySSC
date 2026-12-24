@@ -20,8 +20,9 @@ Numbers only. Never write question text here: this repo is public.
 | 14 | T2 | 104/47/9 | 2026-12-23 | 0 repeats, 25 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 15 | T3 | 104/47/9 | 2026-12-23 | 0 repeats, 24 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 16 | T4 | 104/47/9 | 2026-12-24 | 0 repeats, 26 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 17 | T1 | 104/47/9 | 2026-12-24 | 0 repeats, 24 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 17** – template T1 (`../upsi/2026/s1`), level 104/47/9 (last of band 10-17 in BLUEPRINT.md and checks.py).
+**Next: Mock 18** – template T2 (`../upsi/2026/s2`), level 99/51/10 (first of band 18-25 in BLUEPRINT.md and checks.py).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -43,6 +44,17 @@ Numbers only. Never write question text here: this repo is public.
 | 14 | 14 / 64 / 114 / 164 | 104/47/9 | 2026-12-24 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 15 (s15)** – ids 15 / 65 / 115 / 165, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+
+## 2026-12-24 – Mock 17
+- 160 questions, template T1 (same topic at the same place), 104/47/9; hard by section 3/5/0/1; answers 40 each. 20 question images on 12 questions, 23 solution figures, all looked at. `verify.py` solved 78 of 80; the mirror and water image by eye. `checks: none failed`.
+- Dedup against 100,740 records: 0 repeats, 24 kept with a written reason. Ideas searched before writing; nearest matches of all 160 read by eye; about 20 written questions replaced or given new numbers after that.
+- Uploader test with a stub database: 160 EN + 160 HI, right ids, 43 images, 0 errors.
+- Sectional Set 14, Constable Mock 43, Set 40 and three chapter tests (910 rows) came in during the build; all 160 run against the new rows and the rows read by eye. 2 questions changed because of them (1 Constitution, 1 family relation: the same chain asked from the other end). All four stores looked at again just before saving: no change.
+- 2 current affairs facts (May and July 2026) checked by web search.
+- Lesson: `get_artifact` gives only the version of a store. Use it for the "is anything new" look; the full file list is needed only when the version has changed.
+- Lesson: the script marked a pair of speeds (same two speeds, same answer) that the hand number search had called free. Run `dedup.py check` before drawing, not after.
+- Lesson: a chain of relations can be the same question asked from the other end (A to D, D to A). Compare both ways.
+- Used now: right triangle 108-315-333; walk orders West-L-L-R-R-L and North-R-R-R-L-L; turns West -135 -90 +270; turned map North-West as South; codes +5/+4 by turns, 3 x place + 2, sum + 10, neighbours exchanged then +3; number rules ab-6, x 3/8, tens digit squared + units digit, sum of three squares in a row; series x2 +9, x2.5, second difference 11 from 3 with letters +3 +6 +9, second difference 7 from 3 with letters +6, pairs +4 / -7, groups +7 +6 +5 +4 / -2 / +6 +7 +8 +9; letter set +8 +5; mixed +7 / -3; signs as letters R S M N.
 
 ## 2026-12-24 – Sectional Set 14
 - 4 x 40 questions; hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 24 solution figures, all looked at.
