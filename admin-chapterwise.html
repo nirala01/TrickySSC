@@ -111,8 +111,8 @@ textarea{resize:vertical;min-height:80px;}
 <div id="adminScreen">
   <div class="stats-grid">
     <div class="stat-card"><div class="num" id="statTotal">0</div><div class="lbl">Total Questions</div></div>
-    <div class="stat-card"><div class="num" id="statExams">0</div><div class="lbl">Exams Covered</div></div>
-    <div class="stat-card"><div class="num" id="statChapters">0</div><div class="lbl">Chapters</div></div>
+    <div class="stat-card"><div class="num" id="statExams">–</div><div class="lbl">Exams Covered</div></div>
+    <div class="stat-card"><div class="num" id="statChapters">–</div><div class="lbl">Chapters</div></div>
     <div class="stat-card"><div class="num" id="statToday">0</div><div class="lbl">Added Today</div></div>
   </div>
 
@@ -390,6 +390,12 @@ textarea{resize:vertical;min-height:80px;}
             <button class="btn btn-primary" id="csvImportBtn" onclick="importCSV()">⬆️ Import All</button>
           </div>
         </div>
+      <div id="csvProgress" style="display:none;margin:0 0 1rem;">
+        <div style="background:#1E293B;border-radius:6px;height:8px;overflow:hidden;margin-bottom:0.5rem;">
+          <div id="csvBar" style="height:100%;background:linear-gradient(135deg,#0EA5E9,#38BDF8);width:0%;transition:width 0.3s;"></div>
+        </div>
+        <div id="csvStatus" style="font-size:0.85rem;color:#94A3B8;"></div>
+      </div>
         <div id="csvValidation" style="margin-bottom:0.75rem;"></div>
         <div style="overflow-x:auto;border:1px solid #334155;border-radius:8px;">
           <table style="width:100%;border-collapse:collapse;">
@@ -398,12 +404,6 @@ textarea{resize:vertical;min-height:80px;}
           </table>
         </div>
         <p style="color:#64748B;font-size:0.78rem;margin-top:0.5rem;">Showing first 10 rows for preview.</p>
-      </div>
-      <div id="csvProgress" style="display:none;margin-top:1.25rem;">
-        <div style="background:#1E293B;border-radius:6px;height:8px;overflow:hidden;margin-bottom:0.5rem;">
-          <div id="csvBar" style="height:100%;background:linear-gradient(135deg,#0EA5E9,#38BDF8);width:0%;transition:width 0.3s;"></div>
-        </div>
-        <div id="csvStatus" style="font-size:0.85rem;color:#94A3B8;"></div>
       </div>
     </div>
   </div>
@@ -733,7 +733,7 @@ textarea{resize:vertical;min-height:80px;}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
-import { getFirestore, collection, addDoc, getDocs, deleteDoc, updateDoc, doc, serverTimestamp, query, where } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+import { initializeFirestore, writeBatch, getCountFromServer, collection, addDoc, getDocs, deleteDoc, updateDoc, doc, serverTimestamp, query, where } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyC4kjEYEZ6Zit9su9V5xpUhMd7vLhE90zA",
@@ -745,7 +745,8 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const db = getFirestore(app);
+// TSSC-IMPORT-V2 (24 Dec 2026): ordinary HTTPS long-polling, as on the test page; the streaming channel hangs on some networks
+const db = initializeFirestore(app, { experimentalForceLongPolling: true });
 const provider = new GoogleAuthProvider();
 const ADMIN_EMAILS = ['nirala01@gmail.com', 'ashish@trickyssc.com'];
 
@@ -836,7 +837,17 @@ onAuthStateChanged(auth, async (user) => {
   }
 });
 
-async function loadStats() {
+async function loadStats(full) {
+  if (full !== true) {   // TSSC-IMPORT-V2: only counts; reading every question blocked the import
+    try {
+      const day = new Date(); day.setHours(0,0,0,0);
+      const Q = collection(db,'questions');
+      const [a,b] = await Promise.all([getCountFromServer(query(Q,where('type','==','chapterwise'))), getCountFromServer(query(Q,where('createdAt','>=',day)))]);
+      document.getElementById('statTotal').textContent = a.data().count;
+      document.getElementById('statToday').textContent = b.data().count;
+    } catch(e) { console.warn('stats', e); }
+    return;
+  }
   try {
     const snap = await getDocs(collection(db,'questions'));
     const all = snap.docs.map(d=>d.data());
@@ -1206,56 +1217,62 @@ function parseAndPreviewCSV(text, filename) {
 window.clearCSV=()=>{csvParsedRows=[];document.getElementById('cwCsvFileInput').value='';document.getElementById('csvPreview').style.display='none';document.getElementById('csvProgress').style.display='none';};
 window.importCSV=async()=>{
   if(!csvParsedRows.length)return;
-  const prog=document.getElementById('csvProgress'),bar=document.getElementById('csvBar'),status=document.getElementById('csvStatus');
-  prog.style.display='block';bar.style.width='0%';document.getElementById('csvImportBtn').disabled=true;
-  const ovExam=document.getElementById('cwCsvExam')?.value||'';
-  const ovSubject=document.getElementById('cwCsvSubject')?.value||'';
-  const ovChapter=document.getElementById('cwCsvChapter')?.value||'';
-  const ovLang=document.getElementById('cwCsvLang')?.value||'';
-  const ovLevel=document.getElementById('cwCsvLevel')?.value||'';
-  const ovTest=document.getElementById('cwCsvTest')?.value||'';
+  const $=id=>document.getElementById(id),btn=$('csvImportBtn'),prog=$('csvProgress'),bar=$('csvBar'),status=$('csvStatus');
+  const say=(m,c)=>{status.textContent=m;status.style.color=c||'#94A3B8';};
+  const done=()=>{btn.disabled=false;btn.textContent='⬆️ Import All';btn.style.opacity='';};
+  prog.style.display='block';bar.style.width='0%';btn.disabled=true;btn.textContent='⏳ Importing...';btn.style.opacity='.6';
+  // a database call that gets no answer stops with a message instead of waiting for ever
+  const limit=(p,s,what)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error(what+': no answer from the database in '+s+' seconds')),s*1000))]);
+  const ov={exam:$('cwCsvExam')?.value||'',subject:$('cwCsvSubject')?.value||'',chapter:$('cwCsvChapter')?.value||'',lang:$('cwCsvLang')?.value||'',level:$('cwCsvLevel')?.value||'',test:$('cwCsvTest')?.value||''};
   let saved=0,errors=0,skipped=0;
-  // TSSC-BATCH-CSV: skip questions already in Firestore (same chapterId + same text), so a re-upload never doubles a test
-  const norm=t=>String(t||'').replace(/\s+/g,' ').trim().toLowerCase();
-  const have=new Set();
-  const chs=[...new Set(csvParsedRows.map(r=>ovChapter||r.chapter||'').filter(Boolean))];
-  status.textContent='Checking for questions already uploaded...';
-  for(const ch of chs){
-    try{ const sn=await getDocs(query(collection(db,'questions'),where('chapterId','==',ch))); sn.forEach(d=>have.add(ch+'|'+norm(d.data().text))); }
-    catch(e){ console.warn('duplicate check failed for',ch,e); }
-  }
-  for(let i=0;i<csvParsedRows.length;i++){
-    const r=csvParsedRows[i];
-    const exam=ovExam||r.exam||'';
-    const subject=ovSubject||r.subject||'';
-    const chapter=ovChapter||r.chapter||'';
-    const language=ovLang||r.language||'en';
-    if(!r.text||!r.correct||!exam){errors++;continue;}
-    const key=chapter+'|'+norm(r.text);
-    if(chapter&&have.has(key)){skipped++;bar.style.width=((i+1)/csvParsedRows.length*100)+'%';continue;}
-    have.add(key);
-    try{
-      await addDoc(collection(db,'questions'),{
+  try{
+    // TSSC-BATCH-CSV: skip questions already in Firestore (same chapterId + same text), so a re-upload never doubles a test
+    const norm=t=>String(t||'').replace(/\s+/g,' ').trim().toLowerCase();
+    const have=new Set();
+    const chs=[...new Set(csvParsedRows.map(r=>ov.chapter||r.chapter||'').filter(Boolean))];
+    for(let i=0;i<chs.length;i++){
+      say('Checking for questions already uploaded... '+(i+1)+'/'+chs.length);
+      const sn=await limit(getDocs(query(collection(db,'questions'),where('chapterId','==',chs[i]))),60,'Checking '+chs[i]);
+      if(sn.metadata&&sn.metadata.fromCache)throw new Error('the database is not reachable, check the internet connection');
+      sn.forEach(d=>have.add(chs[i]+'|'+norm(d.data().text)));
+    }
+    const docs=[];
+    for(const r of csvParsedRows){
+      const exam=ov.exam||r.exam||'',subject=ov.subject||r.subject||'',chapter=ov.chapter||r.chapter||'',language=ov.lang||r.language||'en';
+      if(!r.text||!r.correct||!exam){errors++;continue;}
+      const key=chapter+'|'+norm(r.text);
+      if(chapter&&have.has(key)){skipped++;continue;}
+      have.add(key);
+      docs.push({
         text:r.text,exam,tier:r.tier||'tier1',year:r.year||'',
         type:r.type||'chapterwise',subject,chapter,language,
         chapterId:chapter,chapterName:(CHAPTER_NAME_BY_ID[chapter]||r.chapterName||''),
-        level:parseInt(ovLevel||r.level||1)||1,
-        testNum:parseInt(ovTest||r.testNum||r.test||1)||1,
+        level:parseInt(ov.level||r.level||1)||1,
+        testNum:parseInt(ov.test||r.testNum||r.test||1)||1,
         difficulty:r.difficulty||'medium',qNum:parseInt(r.qNum)||0,
         options:{A:r.option_A||'',B:r.option_B||'',C:r.option_C||'',D:r.option_D||''},
         correct:r.correct,explanation:r.explanation||'',trick:r.trick||'',
         imageUrl:r.imageUrl||'',concept:r.concept||'',
         createdAt:serverTimestamp()
       });
-      saved++;
-    }catch(e){errors++;}
-    bar.style.width=((i+1)/csvParsedRows.length*100)+'%';
-    status.textContent=`Importing ${i+1}/${csvParsedRows.length}...`;
+    }
+    // up to 50 questions in one write (rows can hold images, and one write has a size limit)
+    for(let i=0;i<docs.length;){
+      const wb=writeBatch(db);let n=0,size=0;
+      while(i+n<docs.length&&n<50){const s=JSON.stringify(docs[i+n]).length;if(n&&size+s>3000000)break;wb.set(doc(collection(db,'questions')),docs[i+n]);size+=s;n++;}
+      say('Importing '+(i+n)+'/'+docs.length+'...');
+      await limit(wb.commit(),90,'Saving questions '+(i+1)+' to '+(i+n));
+      saved+=n;i+=n;bar.style.width=(i/docs.length*100)+'%';
+    }
+    bar.style.width='100%';
+    say('✅ Imported '+saved+' questions'+(skipped?' · skipped '+skipped+' already uploaded':'')+(errors?' ('+errors+' rows without text, answer or exam)':'')+'.','#34D399');
+    showToast('✅ '+saved+' questions imported'+(skipped?', '+skipped+' skipped':'')+'!','success');
+  }catch(e){
+    console.error('import',e);
+    say('❌ Stopped after '+saved+' questions: '+(e.code?e.code+' - ':'')+e.message+'. Wait a minute and press Import All again: questions already saved are skipped.','#F87171');
+    showToast('Import stopped: '+e.message,'error');
   }
-  status.textContent=`✅ Imported ${saved} questions${skipped?' · skipped '+skipped+' already uploaded':''}${errors?' ('+errors+' errors)':''}.`;
-  showToast(`✅ ${saved} questions imported${skipped?', '+skipped+' skipped':''}!`,'success');
-  document.getElementById('csvImportBtn').disabled=false;
-  loadStats();
+  done();loadStats();
 };
 
 
