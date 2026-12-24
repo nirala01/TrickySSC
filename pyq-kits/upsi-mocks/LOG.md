@@ -44,8 +44,22 @@ Numbers only. Never write question text here: this repo is public.
 | 13 | 13 / 63 / 113 / 163 | 104/47/9 | 2026-12-24 | 0 repeats, 10 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 14 | 14 / 64 / 114 / 164 | 104/47/9 | 2026-12-24 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 15 | 15 / 65 / 115 / 165 | 104/47/9 | 2026-12-24 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 16 | 16 / 66 / 116 / 166 | 104/47/9 | 2026-12-24 | 0 repeats, 14 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next sectional set: Set 16 (s16)** – ids 16 / 66 / 116 / 166, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+**Next sectional set: Set 17 (s17)** – ids 17 / 67 / 117 / 167, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+
+## 2026-12-24 – Sectional Set 16
+- 4 x 40 questions; hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 24 solution figures, all looked at.
+- Dedup against 102,420 records: ideas searched before writing, nearest matches of all 160 read by eye; about 40 written questions replaced or given new numbers after that; final check 0 repeats, 14 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. The two current affairs facts (September 2026) and the changed laws checked by web search.
+- Uploader test with a stub database: 4 tests of 40, 320 question docs, right ids, 0 errors.
+- SI Mock 18, Constable Set 41 and four chapter tests (910 rows) came in during the build; all 160 run against the new rows only and the close rows read by eye. 7 questions changed because of them (4 Hindi, 1 Constitution, 1 bar graph object, 1 compound interest). All four stores looked at again just before saving: no change.
+- Lesson: old series questions may stand without commas ("7 10 19 46 127 ?"). Compare the plain list of numbers, not only the comma form.
+- Lesson: a rule given by two pairs must fit only one simple rule. 3 -> 48 and 5 -> 80 also fits 16 x n; two squares also fit a square rule. Test n x k and a square before you keep the pairs.
+- Lesson: in "odd number out" test division by 3, 4, 8 and 13 too; a wrong option may be odd for another reason.
+- Lesson: famous verses and Articles are nearly all taken. Search a verse by two words of it in all records (the real SI papers too) before writing; ask clause (2) of an Article, not clause (1).
+- `gen.py` of s16 reads Law/GK from a text file (`raw_b.txt`: points `- `, facts `F `, trick `T `), the same way as raw_c and raw_d.
+- Used now: right triangles 176-330-374 and 240-252-348; walk orders South-R-R-L-R-R, East-L-R-L-R-R, West-L-L-R-L-R, North-L-L-R-L-R; net turn from the count of rights and lefts; number rules (n+4)^2-1, 17n-2, 2n^3-1, 9(a-b), 4a-b, 7(b-a), last two digits = 4 x first; letter = 5 x place + 1; codes -2/+6 by turns, 10 x letters + last letter, -1 +4 +2 repeated, first half +6 and second half +1; series second difference 5 from 13, x2 with +4/-4, x2 / +13, x2 with +5 +10 +15, letters +12/-5, letters +9 with x2-3, letter groups +6 -2 +3; letter pairs +3 -4 +6; odd letters +6 -4 +3; signs + - x / turned to - x / +; signs - and x exchanged.
 
 ## 2026-12-24 – Mock 18
 - 160 questions, template T2 (same topic at the same place), 99/51/10; hard by section 2/5/1/2; answers 40 each. 22 question images on 10 questions, 21 solution figures, all looked at. `verify.py` solved 78 of 80; the mirror and water image by eye. `checks: none failed`.
