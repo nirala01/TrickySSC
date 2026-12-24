@@ -249,6 +249,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 7 | Sandhi, Samas, Upsarg, Pratyay | upch.sandhi-samas-upsarg-pratyay | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/37/37/39 | 18 | 0 repeats, 17 looked at and kept | passed | not yet |
 | 8 | UP at a Glance: Divisions, Districts, Police | upch.up-gk-introduction-administration | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/37/38 | 24 | 0 repeats, 16 looked at and kept | passed | not yet |
 | 9 | BNS: Offences and Punishments (SI) | upch.si-bns-offences-punishments | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 19 | 0 repeats, 2 looked at and kept | passed | not yet |
+| 10 | Varnamala, Sangya to Avyay | upch.varnamala-sangya-avyay | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 25 | 0 repeats, 13 looked at and kept | passed | not yet |
 | 11 | BNSS: Procedure, Arrest and Bail (SI) | upch.si-bnss-procedure-arrest-bail | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 29 | 0 repeats, 3 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
@@ -1046,3 +1047,13 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Codes and rules used now: last letter × length + first letter; vowels −2, consonants +3; first two letters go to the end; sign a² + 2b. Series: +12/−7; × 2 plus 3, 6, 9, 12, 15; +9/−2; letter groups −4/+6/+1; letter +5 with number gaps −11, −9, −7, −5. Blanks: group of five that reads the same both ways. Syllogism: some, no, all with both conclusions right. Seating: six round a charpai (two on each long side, one on each short side). Blood relation: daughter's son's wife. Venn: both of two groups; only one of three. Ranking: more/fewer by given numbers.
 - Still free when tested (test again before use): sign rules 4a − b, 4a + 3b, 5a + 2b, 6a − b, 2a + 5b; number codes first + last letter, length² − first letter, largest letter × length; longest sides 292, 303, 447, 507, 541.
 - Sources and the new index (13,850 mock and chapter questions) are in the private store (`s39.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Chapter-wise tests: Varnamala, Sangya, Sarvanam, Visheshan, Kriya, Avyay (Lane A, second General Hindi chapter)
+- 150 questions in 6 tests: varnamala 30, sangya 24, sarvanam 18, visheshan 30, kriya 24, kriya-visheshan and avyay 24 (5 / 4 / 3 / 5 / 4 / 4 in each test, mixed). Constable June 2026 pattern. Hindi only, the same on both papers. No figures.
+- Dedup: 5 written questions replaced, 2 of them because UP Police SI Set 13 came in between the first save and the push (the store file was saved again with the new ones). About 15 source words changed before writing. Last check 0 repeats against 91,290 records (bank, UPP mocks up to Mock 42 and Set 39, chapters 1-9 and 11, UP Police SI up to Mock 15 and Set 13, Group D with its `others.jsonl`, Station Master mocks and live list); `revcheck.py` flags read, none the same fact.
+- Solved again from question and options only: no difference from the key; the 2 last questions were checked by themselves. Terms on which books differ were checked on the web (name of the adjective before its noun, verbs made from a pronoun).
+- Left out on purpose: the class of 'lagatar / nirantar' (time or manner), the count of the alphabet, 'l' as dental or alveolar.
+- Lesson: `dedup.py` marked none of the first 3 repeats and only 1 of the 2 later ones. List every mock question of `hindi.vyakaran` and `hindi.shabd-bhed` and read the list, also the ones without a grammar term in them; for a new set, read its new rows of these two ids.
+- Lesson: read the stores again just before the push too, not only before saving.
+- Lesson: abstract nouns and adjectives made from a noun are the most used idea in the mocks (about 90 source words); ask from pronouns, avyay and less common nouns.
+- Sources and the index (13,850 mock and chapter questions) are in the private store (`ch-varnamala-sangya-avyay.json`, `mocks.jsonl`).
