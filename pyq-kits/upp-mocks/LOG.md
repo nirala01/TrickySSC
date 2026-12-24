@@ -251,6 +251,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 9 | BNS: Offences and Punishments (SI) | upch.si-bns-offences-punishments | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 19 | 0 repeats, 2 looked at and kept | passed | not yet |
 | 10 | Varnamala, Sangya to Avyay | upch.varnamala-sangya-avyay | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 25 | 0 repeats, 13 looked at and kept | passed | not yet |
 | 11 | BNSS: Procedure, Arrest and Bail (SI) | upch.si-bnss-procedure-arrest-bail | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 29 | 0 repeats, 3 looked at and kept | passed | not yet |
+| 12 | IPC to BNS, CrPC to BNSS, and the BSA (SI) | upch.si-ipc-crpc-conversion-bsa | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 21 | 0 repeats, 3 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1057,3 +1058,17 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: read the stores again just before the push too, not only before saving.
 - Lesson: abstract nouns and adjectives made from a noun are the most used idea in the mocks (about 90 source words); ask from pronouns, avyay and less common nouns.
 - Sources and the index (13,850 mock and chapter questions) are in the private store (`ch-varnamala-sangya-avyay.json`, `mocks.jsonl`).
+
+### 2026-12-24 – chapter 12 (lane B: law), IPC to BNS, CrPC to BNSS, and the BSA
+- PYQ count: about 30 real questions that name an IPC / CrPC section or are on the history, maxims and burden of proof in the notes sheet, so 6 tests. Level and wording of March 2026.
+- 150 written: 50 IPC-BNS, 42 CrPC-BNSS, 15 Evidence Act-BSA numbers, 5 on pairs and same-number traps, 30 on the BSA itself, 8 on history and maxims. Old-to-new and new-to-old are mixed, with short cases.
+- 5 replaced or turned round after the first draft: 4 had the old CrPC section as the answer that a 2021 SI paper already asked; 1 was the other side of a mock question on electronic evidence.
+- Conversion numbers read in the official correspondence tables of CAPT Bhopal (BPR&D), BSA sections in the India Code text. No central amendment of the three laws found up to 24 Dec 2026.
+- Second solve (same chat, key not used): 100 conversion questions by code from the numbers typed again from the official table, 50 by reading; 150/150 matched the key.
+- Dedup: 0 repeats against 91,440 records (bank, UPP mocks up to Mock 42 and Set 39, chapters 1-11, UP Police SI up to Mock 15 / Set 13, Group D, Station Master); `revcheck.py` 59 flags read, none the same fact (most are a chapter 9 or 11 question that only names the new section).
+- Not used because a mock or chapter already asks the new number: old 302, 420, 144 of the CrPC, 482, 164, 357C, 436A.
+- Notes gap here = the section is not in the notes sheet (21).
+- Lesson: in a chapter of section numbers one question often gives the answer of another in the same test. Test this by code (does another stem name the answer section of the same law?) and move the question to another test.
+- Lesson: turn a question round if the old section number itself was asked in 2021; ask the new number instead.
+- Lesson: an answer that is a sub-section needs three other sub-sections as options, or it stands out.
+- Sources and the new index (14,000 mock and chapter questions) are in the private store (`ch-si-ipc-crpc-conversion-bsa.json`, `mocks.jsonl`).
