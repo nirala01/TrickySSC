@@ -1211,3 +1211,17 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: `chapter_checks.py` wants a section named in the Hindi points as well, because the concept line is English only.
 - Lesson: other lanes take the next row number while you work; pull before writing the row.
 - Sources and the new index (15,350 mock and chapter questions) are in the private store (`ch-si-environment-wildlife-acts.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Sectional Set 41 (sixth set of band C)
+- GK 38, Hindi 37, maths 34, reasoning 41 (70/64/16); 21 question figure images (6 questions), 16 solution figures; answers A40 B38 C36 D36. UP GK 1, cyber 1, science news 1, defence news 0.
+- Last kit check 0 repeats against 102,580 records (bank, all UPP mocks up to Mock 44 and Set 40, chapter tests, Group D up to Mock 50 / Set 25, UP Police SI up to Mock 17 / Set 15, Station Master, Group D PYQs 2022, 2024, 2025); 9 looked at and kept.
+- UPP Mock 44, four chapter tests (opposites, synonyms, IT Act, environment laws), UP Police SI Mock 17 and SI Set 15 came in during the work; the new questions were read and compared. 3 finished questions were replaced or got new numbers because of them (1 Hindi, 2 reasoning).
+- 71 maths and reasoning answers re-solved by code, the 4 option-figure questions by looking at the figures, none wrong; current affairs facts checked on the web; checks.py: none failed.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 37 images, 0 errors.
+- Lesson: numbers and scenes that come first to mind are already used (a coin ratio, a goats-sheep-cows ratio and a sign puzzle were taken almost word for word). Let code list free numbers first.
+- Lesson: dictionary-order groups that start with CAN, PIL and MAR are used up; list all words of old dictionary questions first.
+- Turned/mirrored objects used now: pickaxe with a bucket (90° clockwise), toy submarine (mirror on the right). Matrix: tortoises (shell colour, mark, eggs). Turn question: North, 315° clockwise, 90° back (net 225). Walks: back and forth on one line; W L R; S L R R; two persons E R and S R. Right triangles: longest sides 565, 569, 593, 601. Clock 5:52. Calendar 6 May → 29 October 2027.
+- Codes and rules used now: largest letter × length; +6/−3 by turns; last two pairs of three change places; sign a² + 4b. Series: +13/−6; × 2 plus 2, 6, 12, 20, 30; +9/−5; letter groups +4/+5/−2; letter +7 with gaps 10, 8, 6, 4, 2. Blanks: group of five like a a b a c. Syllogism: all, some, all, only the second right. Seating: back to back in a tonga. Blood relation: brother's daughter's daughter. Venn: two separate circles cut by a third; one but not the other; neither. Ranking: persons in between; some places behind; heaviest of five.
+- Maths pairs used now: HCF-LCM 7 : 16; partnership capitals 9 : 13; speeds for three equal parts 10, 28, 70; pairs of workers 21, 28, 60; discounts 45 and 40; population −28 and +25; votes 6% and 55%; usual speed 8/11; compound rate 18%.
+- Still free when tested (test again before use): longest sides 477, 522, 548, 551, 577; number codes length² − first letter, length² − last letter, first letter × length + last; blanks a a b a c c, a b a c b c; signs 2a² − b, 2ab + a, a² − 4b; relations daughter's daughter's husband, sister's husband's sister.
+- Sources and the new index (15,500 mock and chapter questions) are in the private store (`s41.json`, `mocks.jsonl`).
