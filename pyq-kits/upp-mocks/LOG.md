@@ -260,6 +260,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 16 | IT Act 2000 and Cyber Crime (SI) | upch.si-it-act-cyber-crime | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 30 | 0 repeats, 3 looked at and kept | passed | not yet |
 | 17 | Paryayvachi and Anekarthi | upch.paryayvachi-anekarthi | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/37/38 | 12 | 0 repeats, 0 to look at | passed | not yet |
 | 18 | Environment, Wild Life and Pollution Acts (SI) | upch.si-environment-wildlife-acts | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/37/38/38 | 15 | 0 repeats, 2 looked at and kept | passed | not yet |
+| 19 | Ek Shabd, Tatsam, Tadbhav | upch.ek-shabd-tatsam-tadbhav | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 16 | 0 repeats, 8 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1225,3 +1226,17 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Maths pairs used now: HCF-LCM 7 : 16; partnership capitals 9 : 13; speeds for three equal parts 10, 28, 70; pairs of workers 21, 28, 60; discounts 45 and 40; population −28 and +25; votes 6% and 55%; usual speed 8/11; compound rate 18%.
 - Still free when tested (test again before use): longest sides 477, 522, 548, 551, 577; number codes length² − first letter, length² − last letter, first letter × length + last; blanks a a b a c c, a b a c b c; signs 2a² − b, 2ab + a, a² − 4b; relations daughter's daughter's husband, sister's husband's sister.
 - Sources and the new index (15,500 mock and chapter questions) are in the private store (`s41.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Chapter-wise tests: Ek Shabd, Tatsam, Tadbhav, Deshaj, Videshi (Lane A, sixth General Hindi chapter)
+- 150 questions in 6 tests: ek shabd 90, origin of words 60 (15 / 10 in each test, mixed). Split from the papers: 87 ek shabd and 62 origin questions. Hindi only, the same on both papers. No figures.
+- Kinds: phrase to word, phrase inside a sentence, word to phrase, right or wrong pair of phrase and word; tadbhav of a tatsam word and the other way round, which word is (or is not) tatsam or tadbhav, right or wrong pair, deshaj, foreign word and its language, word of two languages (sankar), meaning of the term, rule of sound change.
+- Dedup: before writing, all 925 different ek shabd type questions and 191 origin questions in all the stores were read, and about 500 words were tested for use. After the first draft 8 questions were replaced: 4 because the same pair is asked as a synonym or in a word pair (2 of them marked by `dedup.py`), 3 because Sectional Set 41 and SI Set 15 came in during the work (same word, same answer; one more with the same suffix), 1 because books differ on the tatsam form. Last check 0 repeats against 93,730 records (bank, UPP mocks up to Mock 44 and Set 41, chapters 1-18, UP Police SI up to Mock 17 and Set 15, Group D with its `others.jsonl`, Station Master mocks and live list); `revcheck.py` 7 flags read, none the same fact.
+- Solved again in the same chat from question and options only: no difference from the key; the 3 questions replaced after that were read together with their key.
+- Checked on the web: the languages of the main foreign words, the deshaj words, both sankar words and most tatsam-tadbhav pairs. A few pairs (nanad, kaith, kekda, moong, harad) were not on the pages opened and rest on standard dictionary forms.
+- Left out on purpose because books differ: kainchi, qaleen, maut, padosi (three tatsam forms), chawal, phool, mama.
+- Notes gap here = the rule is not in the notes sheet (words of wish ending in -su / -sha, worshipper words with a longer first vowel, sankar words, number words, loss of a consonant).
+- Lesson: a tatsam-tadbhav pair is often already a synonym question; search both words of the pair together in every topic, not only in the origin questions.
+- Lesson: ek shabd is not used up. Village trades, tools and household things are; words for persons, offices, worship, books, land and '-heen', '-gyata', '-dhar' words had many free ones (about 100 tested words were never used). In origin questions about 200 tested pairs were free.
+- Lesson: two chats picked the same ek shabd and the same tatsam word on the same evening; reading the new rows of the stores found both, `dedup.py` only one.
+- Still open: `batch-uploader-chapter.html` has no `hindi` subject and no `upch.*` chapters (outside this folder, needs Ashish's yes).
+- Sources and the index (15,650 mock and chapter questions) are in the private store (`ch-ek-shabd-tatsam-tadbhav.json`, `mocks.jsonl`).
