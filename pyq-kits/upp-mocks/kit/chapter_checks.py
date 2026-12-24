@@ -57,6 +57,8 @@ for t in range(1, T + 1):
                     e = r['explanation'] + r['concept']
                     if M[n][1] == 'law.constitution':      # Constitution chapters: an Article, Part, Schedule or Amendment is named in place of a section
                         if not re.search(r'Article|Part [IVX]|Schedule|Amendment' if l == 'EN' else r'अनुच्छेद|भाग [IVX]|अनुसूची|संशोधन', r['explanation']): bad(tag, l, 'law: no Article, Part, Schedule or Amendment named in the solution')
+                    elif M[n][1] == 'law.human-rights' and not re.search('Protection of Human Rights Act' if l == 'EN' else 'मानव अधिकार संरक्षण अधिनियम', r['text']):      # UN texts and history have no section: the Article, Covenant, Convention, Declaration, Charter, Rules or the UN body is named instead
+                        if not re.search(r'Section|Article|Covenant|Convention|Declaration|Charter|Rules|Protocol|Assembly|Council|Bill of Rights' if l == 'EN' else r'धारा|अनुच्छेद|प्रसंविदा|अभिसमय|घोषणा|चार्टर|नियम|प्रोटोकॉल|महासभा|परिषद|अधिकार पत्र', e + r['text']): bad(tag, l, 'law: no section and no UN text or body named in the solution')
                     elif sec not in e and sec + 's' not in e and 'Chapter' not in e and 'अध्याय' not in e: bad(tag, l, 'law: no section named in the solution')
                     if re.search(r'IPC|CrPC', r['text'] + e) and not re.search(new, r['text'] + e): bad(tag, l, 'law: old section without the new one')
         if '[FIGURE-BASED]' in a['text']: figq.append(q)
