@@ -21,8 +21,9 @@ Numbers only. Never write question text here: this repo is public.
 | 15 | T3 | 104/47/9 | 2026-12-23 | 0 repeats, 24 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 16 | T4 | 104/47/9 | 2026-12-24 | 0 repeats, 26 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 17 | T1 | 104/47/9 | 2026-12-24 | 0 repeats, 24 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 18 | T2 | 99/51/10 | 2026-12-24 | 0 repeats, 24 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 18** – template T2 (`../upsi/2026/s2`), level 99/51/10 (first of band 18-25 in BLUEPRINT.md and checks.py).
+**Next: Mock 19** – template T3 (`../upsi/2026/s3`), level 99/51/10 (band 18-25 in BLUEPRINT.md and checks.py).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -45,6 +46,16 @@ Numbers only. Never write question text here: this repo is public.
 | 15 | 15 / 65 / 115 / 165 | 104/47/9 | 2026-12-24 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 16 (s16)** – ids 16 / 66 / 116 / 166, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+
+## 2026-12-24 – Mock 18
+- 160 questions, template T2 (same topic at the same place), 99/51/10; hard by section 2/5/1/2; answers 40 each. 22 question images on 10 questions, 21 solution figures, all looked at. `verify.py` solved 78 of 80; the mirror and water image by eye. `checks: none failed`.
+- Dedup against 101,960 records: 0 repeats, 24 kept with a written reason. Ideas searched before writing; nearest matches of all 160 read by eye; 23 written questions replaced or given new numbers after that.
+- Uploader test with a stub database: 160 EN + 160 HI, right ids, 43 images, 0 errors.
+- Sectional Set 15, Constable Mock 44, Set 41 and three chapter tests (910 rows) came in during the build; all 160 run against the new rows and the close rows read by eye. 4 questions changed because of them (2 Hindi word origins, 2 environment law). All four stores looked at again just before saving: no change.
+- 2 current affairs facts (July 2026) and the law facts checked by web search.
+- Lesson: a chapter test of 150 environment and wild life questions is now in the UPP store and covers nearly every Section. For template T2 (two such questions) list its answers first, then choose the Section.
+- Lesson: a stub of the uploader needs `currentUser` in auth and `{ref}` from `uploadBytes`; without them the test stops or shows no images.
+- Used now: right triangle 168-270-318; walk orders East-R-R-L-L-R, South-R-L-L-R-R, South-L-L-R-R-L and West-R-L-R-R-L; turns North +135 -90 +225 +90 and West +90 -135; codes +2 +4 +1, +1 -2 +3, +7 / +1 by turns, +1 +4 +7 +10 +13, 30 - place, 3 x place + 1, letters +6 with the number halved; number rules 5n^2+2, (n+6)^2, 2n^2-1, a^2+b x c on digits, a^3+b^2; series second difference 14 from 14, +11 / -17 by turns, x4 -6, second difference 9 from 13 with letters +6, letter gaps +3 +4 +5 +6 / -2 -3 -4 -5; mixed +6 / -4; letter gaps +5 +7.
 
 ## 2026-12-24 – Sectional Set 15
 - 4 x 40 questions; hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 24 solution figures, all looked at.
