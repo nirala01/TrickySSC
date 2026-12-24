@@ -213,7 +213,8 @@ if __name__ == '__main__':
         old = [x for x in open(MOCKS, encoding='utf-8')] if os.path.exists(MOCKS) else []
         old = [x for x in old if x.strip() and not json.loads(x)['id'].startswith(mid + ' ')]
         new = src_records(folder(mid), mid)
-        open(MOCKS, 'w', encoding='utf-8').writelines(old + [json.dumps(r, ensure_ascii=False) + '\n' for r in new]); print('added', mid, len(new), '| mock questions in the index:', len(old) + len(new))
+        open(MOCKS, 'w', encoding='utf-8').writelines(json.dumps(r, ensure_ascii=False, separators=(',', ':')) + '\n' for r in [json.loads(x) for x in old if x.strip()] + new)   # no spaces: the store reads one text file only up to 11.53 MB
+        print('added', mid, len(new), '| mock questions in the index:', len(old) + len(new))
     elif cmd == 'find':
         B = load(); I = Index(B)
         for q in sys.argv[2:]:
