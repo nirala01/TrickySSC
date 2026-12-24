@@ -287,6 +287,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 35 | Sahitya 3: Prose | upch.hindi-sahitya-gadya | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 30 | 0 repeats, 4 looked at and kept | passed | not yet |
 | 36 | UP Geography | upch.up-gk-geography | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 21 | 0 repeats, 10 looked at and kept | passed | not yet |
 | 37 | National Security Act and Security Laws (SI) | upch.si-national-security-act | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 29 | 0 repeats, 5 looked at and kept | passed | not yet |
+| 38 | Sahitya 4: Prizes | upch.hindi-sahitya-puraskar | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 30 | 0 repeats, 7 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1603,3 +1604,22 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: easy law questions tempt one to write silly wrong options. About 40 option sets were rewritten with wrong options that a student could believe; this also brought the share of "right answer is longest" down.
 - Still open: `batch-uploader-chapter.html` has no `upch.*` chapters (outside this folder, needs Ashish's yes).
 - Sources and the new index (`mocks.jsonl` 14,950 rows, 10.36 MB; `upp-old.jsonl` 4,500 rows) are in the private store (`ch-si-national-security-act.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Chapter-wise tests: Sahitya 4, Prizes (Lane A, chapter 38, thirteenth General Hindi chapter)
+- 150 questions in 6 tests, Hindi only, the same on both papers, no figures; levels T1-4 18/6/1, T5 15/8/2, T6 14/9/2; answers A38 B37 C38 D37. Parts: Sahitya Akademi Award 37, Jnanpith 26, Vyas, Saraswati and the Birla Foundation 26, Akademi fellowship 19, Yuva, Bal, translation and Bhasha Samman 8, other prizes and Padma awards 34.
+- Kinds: rules and amounts, founders, "first" facts, one writer or book with two prizes, order of prizes, form or subject of a prize book, fellows, Shalaka, Bharat Bharati, Moortidevi, IFFCO, Dev, Mangalaprasad.
+- Dedup: before writing, 337 prize rows of the stores and the bank were listed and read. Last check 0 repeats against 98,800 records (bank, UPP up to Mock 47 and Set 44, chapters 1-37, UP Police SI up to Mock 21 and Set 18, Group D, Station Master). 7 close to other stores and 9 pairs inside the chapter looked at and kept; `revcheck.py` flags read, none the same fact.
+- 6 drafted questions were replaced: `dedup.py` called 3 a repeat, the other 3 were the author of a prize book that a store already asks, found by title search. 13 more were reworded because the question gave the writer away by a book or name already asked.
+- Chapters 36 and 37 came in during the work: titles and names searched in all 300 new rows, no clash.
+- All 150 solved again from question and options, in the same chat by the same writer: no difference with the key. This is not an independent solve. The CSVs were compared with the sources by code (question, options, key): 300 rows, no difference.
+- The right answer alone is the longest option in 29 of 150, so nothing was reworded for length.
+- Sources: jnanpith.net and the Sahitya Akademi site for lists and rules; Wikipedia, Bharatkosh, newspapers and exam sites for the rest. SA 2025 was given on 31 March 2026; no SA, Yuva or Bal list of 2026 and no Vyas 2025 was found up to today.
+- No page was opened in this work that settles these; they stand on textbook knowledge: poets of the Saptaks (T2 Q5, T5 Q18, T6 Q12), form or subject of prize books (T1 Q3, Q4, Q13; T2 Q1, Q12; T3 Q10; T5 Q12; T6 Q3, Q11, Q23), T1 Q10, T3 Q24. Look at these first. The short facts inside the solutions were not all checked either.
+- One source only or a weak one: Mangalaprasad for a book of criticism (T5 Q16) and the reason given in the solution of T2 Q18 (a new search did not show it).
+- Left out, sources differ or nothing found: Vyas 2007; Bharat Bharati 2007, 2008 and from 2020; Moortidevi 1984; year of the 56th and 57th Jnanpith (number used instead); year of the book Yama; which book got the Seksaria prize; a poet returning his Padma Bhushan in 1967; the foreword of a prize book of 1959.
+- May change: amounts of the prizes (T3 Q13, T4 Q4, Q19, T5 Q14, T6 Q4), the count of Saraswati winners (T6 Q21), the Shalaka name (T2 Q17).
+- Notes gap here = the prize or work is not on the notes sheet; exactly 5 in every test.
+- Lesson: winner and book are used up for almost every year of Sahitya Akademi, Vyas and Jnanpith. Rules, fellows, state prizes and writers with two prizes were almost free.
+- Lesson: do not give the writer away by his famous book in the question; that turns a new prize fact into an old author question.
+- Still open: `batch-uploader-chapter.html` has no `hindi` subject and no `upch.*` chapters (outside this folder, needs Ashish's yes).
+- Sources and the new index (`mocks.jsonl` 15,100 rows, 10.44 MB; `upp-old.jsonl` 4,500 rows) are in the private store (`ch-hindi-sahitya-puraskar.json`, `mocks.jsonl`).
