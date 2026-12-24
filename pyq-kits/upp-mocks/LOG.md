@@ -105,8 +105,10 @@
 | 44 | GK 44, Hindi 94, Numerical 144, Reasoning 194 | 70/64/16 | 2026-12-24 | 0 repeats, 4 looked at and kept, added to the index | passed | not yet |
 | 45 | GK 45, Hindi 95, Numerical 145, Reasoning 195 | 70/64/16 | 2026-12-24 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
 | 46 | GK 46, Hindi 96, Numerical 146, Reasoning 196 | 70/64/16 | 2026-12-24 | 0 repeats, 3 looked at and kept, added to the index | passed | not yet |
+| 47 | GK 47, Hindi 97, Numerical 147, Reasoning 197 | 70/64/16 | 2026-12-24 | 0 repeats, 2 looked at and kept, added to the index | passed | not yet |
+| 48 | GK 48, Hindi 98, Numerical 148, Reasoning 198 | 70/64/16 | 2026-12-24 | 0 repeats, 1 looked at and kept, added to the index | passed | not yet |
 
-**Next set: Sectional Set 47** (`s47`, ids 47 / 97 / 147 / 197), level 70/64/16 (twelfth set of band C).
+**Next set: Sectional Set 49** (`s49`, ids 49 / 99 / 149 / 199), level 70/64/16 (fourteenth set of band C).
 
 ## 2026-12-18 – kit + Mock 1
 - Kit made: build_mock.py, checks.py, dedup.py, index (21,942 questions).
@@ -1878,3 +1880,19 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Still open: `batch-uploader-chapter.html` has no `reason.statement-argument` in its chapter list (outside this folder, needs Ashish's yes).
 - The row of chapter 47 was missing in the table and has been added from its entry.
 - Sources and the new index are in the private store (`ch-statement-argument.json`, `mocks.jsonl` 12,550 rows, 9.04 MB; `upp-old.jsonl` 9,450 rows, 5.99 MB, unchanged). No split needed. Take BOTH files.
+
+## 2026-12-24 – Sectional Set 48 (thirteenth set of band C)
+- GK 38, Hindi 37, maths 34, reasoning 41 (70/64/16); 21 question figure images (6 questions), 13 solution figures; answers A40 B38 C36 D36. UP GK 1, cyber and GST 1, science news 1, defence news 0.
+- Last kit check 0 repeats against 98,590 records (bank, all UPP mocks up to Mock 50 and Set 47 with `upp-old.jsonl`, all chapters up to 48, UP Police SI up to Mock 25 / Set 20, Group D up to Mock 50 / Set 25, Station Master, Group D PYQs 2022, 2024, 2025); 1 looked at and kept.
+- Chapter 48 and SI Mock 25 came in during the work. Chapter 48 (one question type only) was compared by the kit check only, SI Mock 25 was read by eye except its last question; no clash.
+- The nearest list on the finished drafts found about 40 clashes (13 GK, 11 Hindi, 10 maths, 9 reasoning) that the idea search or the number search had called free; the kit found 2 more (a source word, a remainder pair). All were replaced or given new numbers or a new scene.
+- 71 maths and reasoning answers re-solved by code, the 4 option-figure questions by looking at the figures, none wrong; revcheck.py 0 flags; checks.py: none failed. The right option alone is the longest in 4 of 38 GK and 10 of 37 Hindi questions.
+- The five files were tried in the uploader page with a test database: 4 tests, right ids, 300 question documents, 34 images, 0 errors.
+- Checked on the web: the 7 current affairs questions and 1 more GK question (it had to be put into the past tense). NOT checked on the web, general knowledge only: the other 30 GK questions and the Hindi literature questions (Q43, 45, 48, 62, 66, 69, 71; one search for Q71 gave no confirmation).
+- Turned/mirrored objects used now: cactus in a pot with a ball (90° clockwise), toy fox (mirror on the right). Matrix: mittens (colour, shape, stripes). Turn question: West, 135° and 90° clockwise, 90° anticlockwise, end North-East. Walks: N S N on a line; N R L; S R L; three places; two persons E L and W R. Longest sides 452, 514, 519, 617. Clock 10:36. Calendar 6 June → 14 October 2027 (Sunday → Thursday).
+- Codes and rules used now: sum of the vowels + square of the number of letters; +8 and −2 in turn; order of letters 4-5-6-3-2-1; sign 2a² + b. Series: +31/−12; three times − 10; letter +7, +9, +11, +13; triples +9/−4/+7; letter +14 with a number = double − 10. Blanks n n v v n s. Seating: tempo, two in front and two benches face to face. Blood relation: father's brother's son. Syllogism some, all, no with only II right. Venn: middle circle crossing two separate ones; a count from the figure; neither from both. Dictionary groups HOL- and MAG-. Source words: LOFTY, GUILT, PLIGHT, DAMSEL, SNORE, THRONE, CRUTCH, KNAPSACK, GINGERBREAD, BIRDCAGE, EAVESDROP, LIZARD.
+- The rule (first + last letter) × number of consonants is used up (Group D and Station Master mocks). Sign b(a + 3) is an old rule turned round.
+- Maths pairs used now: LCM of 16, 28, 44; HCF 23 with LCM 1,932; 319, 601, 930 with an equal remainder; compound interest 38% for two years; simple interest 7.8% for 5 years; discount 43%; one 5 times as fast, 54 days; 24 workers, 38 days, 3 leave after 10; partnership 12 : 17 (joining after 3 months); 7 times, after 6 years 4 times; ratios 4 : 7 → 11 : 17 and 5 : 8 : 11; price up 72%, bill up 29%; 4/15 and 3/11 of the rest; CP of 47 = SP of 50; gain 24% / 15% cheaper / 40%; parallelogram 53, 24; ring 29, 20; 14 and 18 km/h; votes 16% / 5% / 54%; 15 numbers with gaps +3 and −2; divisor 85 → 17; to add for 53.
+- Still free when tested (test again before use): longest sides 362, 577, 606, 613, 677; compound interest 39%; steps +34/−15, +37/−14, +29/−8, +33/−16, +36/−17; "three times − 9 and − 11", "double − 11"; signs 3ab − 1, ab + 5a, 2ab − a − b, (a + 2)(b + 1), 7a + 4b, 6a − b; objects octopus, porcupine, pineapple, thermos, harmonium, letter box. Look for the last ones in the figures too: the question text does not always name the object.
+- Index: `mocks.jsonl` 12,700 rows (9.18 MB), `upp-old.jsonl` 9,450 rows (5.99 MB, unchanged). No split needed. Take BOTH files.
+- Sources and the new index are in the private store (`s48.json`, `mocks.jsonl`).
