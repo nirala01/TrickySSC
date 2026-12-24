@@ -271,6 +271,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 25 | RTI, Corruption, Lokpal, Lokayukta, CVC and CBI (SI) | upch.si-rti-corruption-lokpal | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/37/38/38 | 22 | 0 repeats, 3 looked at and kept | passed | not yet |
 | 26 | Sahitya 1: Adikal to Ritikal | upch.hindi-sahitya-adikal-ritikal | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/39/38/36 | 21 | 0 repeats, 4 looked at and kept | passed | not yet |
 | 27 | Laws for Children, SC, ST and Backward Classes (SI) | upch.si-laws-for-children-sc-st | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/37/38/38 | 24 | 0 repeats, 10 looked at and kept | passed | not yet |
+| 28 | Laws for Women (SI) | upch.si-laws-for-women | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 24 | 0 repeats, 7 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1437,3 +1438,18 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Still free when tested (test again before use): longest sides 362, 452, 507, 514, 519, 530, 538, 543, 545, 555, 577, 582, 586, 595, 596, 606, 610, 613, 615, 617, 623, 625; step pairs +16/−9, +18/−7, +19/−6, +21/−8; signs 2a² − b, a² − 4b; blanks a a b a c c; relation brother's daughter's son.
 - **`mocks.jsonl` is 11.47 MB now and the store reads one text file only up to 11.53 MB: the next mock, set or chapter does NOT fit.** Whoever adds next first moves the oldest rows to a second file (see step 8 in `kit/README.md`).
 - Sources and the new index (17,450 mock and chapter questions) are in the private store (`s43.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Chapter-wise tests: Laws for Women (Lane B, chapter 28)
+- 150 questions, 6 tests of 25, EN+HI; levels T1-4 18/6/1, T5 15/8/2, T6 14/9/2; answers A38 B37 C38 D37; 24 outside the notes sheet. No figures.
+- Law position on 23 December 2026: none of these Acts was found in the list of the Jan Vishwas Act 2026 (list read on taxguru.in). The list of the 2023 Act was not compared separately. Maternity questions follow the Code on Social Security, 2020, in force since 21 November 2025, with the March 2026 judgment on adoptive mothers; night work follows the OSH Code, 2020.
+- Texts, all read as extracts by the reading tool, not word by word. India Code: Dowry Act, Special Marriage Act, Commission for Women Acts (national and UP), Code on Social Security, BNS. Copies on government or court sites: Domestic Violence Act and Rules, workplace Act and Rules, ITPA, 2019 Act, 1986 Act on indecent pictures, Sati Act, PCPNDT Act, Hindu law Acts. The August 2026 judgment on cruelty in live-in relationships: api.sci.gov.in.
+- Not official: MTP Act (legitquest), MTP Rules 2021 (scconline), Muslim Women Act 1986 (courtbook). Only search extracts: Act of 1939, section 183(6) BNSS, section 48 BSA, Article 332A, section 43 of the OSH Code, the UP dowry officer. UP Dowry Rules 1999: quoted in a High Court order. Older cases (Muthamma, Anuj Garg, Githa Hariharan, Laxmi) stand on standard texts.
+- Re-check before upload: MTP Rules 3A and 3B, medical bonus amount under section 64 of the Code (another amount can be notified), UP Dowry Rule 10, the review position of the 2026 judgments.
+- All 150 were solved a second time from question and options only: no difference with the key.
+- Dedup: 0 repeats against 96,480 records (bank, UPP up to Mock 46 and Set 43, chapters 1-27, UP Police SI up to Mock 20 / Set 17, Group D, Station Master); nearest list and `revcheck.py` flags read. Set 43, SI Mock 20 and SI Set 17 came in during the work and changed nothing.
+- Notes sheet: `wl_cov1.py` calls the December 2026 change the "132nd Amendment"; that is the Bill number, the Act is the 107th Amendment. To add: Act on indecent pictures, UP Commission for Women Act, adoption and maintenance Act, Muslim Women Act 1986, Domestic Violence Rules, UP Dowry Rules, the 2026 judgments.
+- Lesson: the mocks had asked the year and the main fact of each Act. Rules, sanction, notice periods, meeting gaps, copies, quorum and second convictions were free.
+- Lesson: small numbers in a story ("two years old", "three States", "two breaks") give away another answer of the test; 7 stems were changed for this. Take them out of the story when the number is not needed.
+- Lesson: a question on a Rule must also name the section of the Act, or `chapter_checks.py` stops it.
+- INDEX: the store now has two files, `upp-old.jsonl` (oldest 5,050 rows, save it to `kit/index/ext/`) and `mocks.jsonl` (12,550 rows, 8.84 MB). Another chat made the split just before this save; this chapter was added on top of it. Read both before every check. The counter of `dedup.py add` shows only the rows of `mocks.jsonl`.
+- Sources and the new index (17,600 mock and chapter questions in both files) are in the private store (`ch-si-laws-for-women.json`, `mocks.jsonl`, `upp-old.jsonl`).
