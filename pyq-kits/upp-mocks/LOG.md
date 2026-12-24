@@ -51,8 +51,9 @@
 | 47 | T5 | 70/64/16 | 2026-12-24 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
 | 48 | T6 | 70/64/16 | 2026-12-24 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 49 | T1 | 70/64/16 | 2026-12-24 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
+| 50 | T2 | 70/64/16 | 2026-12-24 | 0 repeats, 2 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 50** – template T2 (Mixed part → Hindi → GK → Numerical core → Mixed rest), level 70/64/16 (fifteenth and last mock of band C, last mock of the plan).
+**All 50 full mocks of the plan are built.** Still open for them: the upload (batch-uploader-upp-mock.html).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -1816,3 +1817,16 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: central forces and PIL cases are asked in all mock series, often the other way round (force from border, border from force). Search both ways before writing.
 - LANE B (LAW) IS COMPLETE: 16 chapters (9, 11, 12, 14, 16, 18, 20, 22, 25, 27, 28, 30, 37, 41, 44, 46). Still open: `batch-uploader-chapter.html` has no `upch.*` chapters (outside this folder, needs Ashish's yes); no Law chapter is uploaded yet; the re-check lists and notes-sheet corrections in each entry.
 - Sources and the new index are in the private store (`ch-police-acts-system-pil.json`, `mocks.jsonl` 11,950 rows, 8.39 MB; `upp-old.jsonl` 9,450 rows, unchanged). The index was already split by Set 46. Take BOTH files.
+
+## 2026-12-24 – Mock 50 done (fifteenth and last mock of band C, last mock of the plan)
+- T2, 150 questions: blocks mixed 28, Hindi 37, GK 38, numerical core 19, mixed 28; level 70/64/16; answers A37 B38 C37 D38; 22 question figures, 75 solution figures (one for every maths and reasoning question), all looked at. 71 answers re-solved by code, the 4 figure questions checked by eye. UP GK 2, GST 1, no cyber-safety question, science news 1, defence news 0.
+- Dedup: last kit check 0 repeats against 97,670 records (bank, all UPP mocks up to Mock 49 and Set 46 with `upp-old.jsonl`, chapters up to 46, UP Police SI up to Mock 23 / Set 20, Group D up to Mock 50 / Set 25, Station Master, Group D PYQs 2022, 2024, 2025); 2 looked at and kept with a written reason; revcheck.py 0 flags. Chapters 45 and 46 came in during the work; their question lists were read by eye, no clash.
+- The nearest list on the finished draft found about 12 clashes that the number search on the ideas had called free (train pair, HCF pair, calendar months, sign puzzle, letter series, dictionary group, jumbled tool name, code words, tense question). They were replaced before any figure was drawn.
+- Lesson: in GK the right option was the longest one in 28 of 38 questions of the draft. 20 wrong options were made longer. Count this before the figures are drawn.
+- Checked on the web: the six December 2026 news items (extracts and news pages, two pages would not open). NOT checked on the web, general knowledge only: the other 32 GK questions and the plots in the Hindi literature questions (Q30, 35, 39, 43, 47, 55, 60). Look at these once before upload.
+- Turned/mirrored objects now used: burning matchstick with its box (90° clockwise), toy mouse with cheese (mirror on the left). Matrix: balloons (colour, mark, paper flags). Turn question: South-West, +225°, +90° → South. Two persons N R and S R. Walks: S R; W L L R; N L R R L; 24 W, 37 S, 41 E. Right triangles: longest sides 538, 543, 595, 663. Clock 2:22; a clock that gains 9 minutes in 5 hours, read the next morning. Calendar 25 March → 3 October 2027 (Thursday → Sunday).
+- Codes and rules used now: letters +7, −5 by turns; +4, −5, +2 repeated (asked backwards); last² − first; sign 2ab − 3b. Series: +18/−7; gaps 2n² − 1; letter +10, +7, +4, +1; triples +5, −7, +4; letter −7 with gaps 5, 11, 17, 23. Blanks p q p r r q. Dictionary groups TRA- and RI-. Letter words HOUSEBOAT, LANDSLIDE, WORKBENCH, SWORDFISH, BANGLE. Venn: women, widows, villagers.
+- Ranking: 14th of 52; 15th with 4 and 9 new names in 60; six by number. Seating: three tables like the letter U, all facing inside. Puzzle: four sellers. Blood relation: father's brother's son's son. Syllogism: no, some, all → only II. Statement: own bag.
+- Number sets used: LCM 28, 45, 60; HCF 41 and LCM 820 with 164; remainders 5 and 8 of 437 and 710; averages 5 × 24 with 4, 36 × 48 with 57 for 75; work 28 and 70 days; 40 and 60 days, one leaves 15 days before the end; CI 36% for 2 years on 5,000; SI 8,000 at 9.25% for 3 years; 35% = 126; 8% invalid, 56%, 2,484; +20% −15% +25% to 1,530; loss 12% at 1,848 to gain 18%; 15 dozen at 70, 12 broken; trains 235 m and 205 m at 52 and 47 km/h; 3.5 and 5 km/h with 18 minutes; ratio 7 : 5 → 14 : 13; partnership 5 : 6; ages six years, 6 times and 3 times; 8,753 by 43; fractions 5/12 and 2/7; cone 6, 24 to a ball; rectangle 47 × 29; bar 46, 58, 40, 63, 72; line 42, 48, 36, 54, 45 / 30, 40, 44, 46, 52; two groups 120, 64, 45, 17.
+- Passage theme: a repairer finds a lullaby in an old tape and plays it at the haat.
+- Sources and the new index are in the private store (`m50.json`, `mocks.jsonl` 12,100 rows, 8.52 MB; `upp-old.jsonl` 9,450 rows, 5.99 MB, unchanged). No split needed. Take BOTH files.
