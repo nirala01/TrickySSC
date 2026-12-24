@@ -416,7 +416,7 @@ class CardDef {
     }
 
     return CardDef('${j['key'] ?? list?.tag ?? title}', title, '${j['sub'] ?? ''}', '${j['icon'] ?? 'star'}', '${j['tag'] ?? ''}'.trim(), url, col('c1', const Color(0xFFF59E0B)), col('c2', const Color(0xFFB45309)),
-        j['details'] is List ? [for (final x in j['details'] as List) '$x'] : const [], list, open, '${j['place'] ?? ''}'.trim(), RegExp(r'^[a-z0-9]+$').hasMatch('${j['dir'] ?? ''}') ? '${j['dir']}' : '');
+        j['details'] is List ? [for (final x in j['details'] as List) '$x'] : const [], list, open, '${j['place'] ?? ''}'.trim(), RegExp(r'^[a-z0-9-]+$').hasMatch('${j['dir'] ?? ''}') ? '${j['dir']}' : '');
   }
 }
 

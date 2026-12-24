@@ -445,7 +445,7 @@ for p,fn in (('con','up-police-constable-chapter-wise-test.html'),('si','up-poli
 # read by flutter_app/lib/screens/course_chapter_tests.dart), so a chapter gets its tests with no app update
 import json as _json
 os.makedirs(f'{OUT}/chapter-tests',exist_ok=True)
-for p,d in (('con','up-constable'),('si','up-si')):
+for p,d in (('con','up-constable'),('si','up-si'),('con','upconstable'),('si','upsi')):   # the app reads the names without a hyphen (its "dir" check takes letters and digits only)
     secs=[]
     for n,en,hi,meta,gs,note in SECS[p]:
         chs=[]

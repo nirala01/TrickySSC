@@ -236,8 +236,8 @@ The set shows as a card at the end of the Current Affairs screen. For UP Police 
 
 ### Chapter-wise tests of a course by exam section (TSSC-UPCW-V1, app builds from 21 Dec 2026)
 
-A card with `"open": "chmock"` and `"dir": "up-constable"` opens the section-wise chapter list read from
-`trickyssc.com/chapter-tests/up-constable.json` (written by `pyq-kits/up-notes/web/build_web.py`, never by hand).
+A card with `"open": "chmock"` and `"dir": "upconstable"` opens the section-wise chapter list read from
+`trickyssc.com/chapter-tests/upconstable.json` (app builds before 2.0.329 take a `dir` of letters and digits only: a name with a hyphen shows "Releasing soon") (written by `pyq-kits/up-notes/web/build_web.py`, never by hand).
 Each chapter row lists the chapter ids of the chapter-test bank it uses (`ids`); a row with no ids shows SOON.
 Only Level 1 tests are shown, marked the course's way (UP Police: +2 Constable / +2.5 SI, no negative, 20 minutes),
 and saved as that course's own attempts (`exam` = the course id, `up` = con / si, key ends `_UPCON` / `_UPSI`).
