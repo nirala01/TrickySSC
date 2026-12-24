@@ -114,7 +114,7 @@
          asked whether the others were included. Display only - ids, keys and prices are untouched. */
       if (p.grants.indexOf('all-mocks') !== -1 && !isUpgrade(p)) {
         var nm = String(p.label || '').split(/\s+[\u2014\u2013-]\s+/)[0] || 'All Mocks Pass';
-        p.label = nm + ' \u2014 all SSC, Railway & UP Police mocks on TrickySSC';
+        p.label = nm + ' \u2014 every course listed on TrickySSC';
       }
       return p;
     });
@@ -259,13 +259,17 @@
       'An exam not listed here is not on TrickySSC yet.';
   }
   function start() {
-    if (!document.getElementById('mbpNext')) return;
+    window.TSSC_ALL_COURSES = FALLBACK;   // also read by tssc-result-pass.js
     paint(FALLBACK);
     try {
       fetch('https://trickyssc.com/flutter_app/catalog.json').then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) {
           var n = ((j && j.exams) || []).map(function (e) { return e && e.name; }).filter(Boolean);
-          if (n.length) paint(n);
+          if (!n.length) return;
+          window.TSSC_ALL_COURSES = n;
+          paint(n);
+          var ct = document.querySelector('#tsscRP .rp-all .rp-ct');
+          if (ct) ct.textContent = n.join(', ');
         }).catch(function () {});
     } catch (e) {}
   }
