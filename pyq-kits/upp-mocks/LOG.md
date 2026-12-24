@@ -254,6 +254,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 11 | BNSS: Procedure, Arrest and Bail (SI) | upch.si-bnss-procedure-arrest-bail | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 29 | 0 repeats, 3 looked at and kept | passed | not yet |
 | 12 | IPC to BNS, CrPC to BNSS, and the BSA (SI) | upch.si-ipc-crpc-conversion-bsa | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 21 | 0 repeats, 3 looked at and kept | passed | not yet |
 | 13 | Ling, Vachan, Karak, Vachya, Viram | upch.ling-vachan-karak | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/37/38 | 28 | 0 repeats, 13 looked at and kept | passed | not yet |
+| 14 | Constitution: Amendments (SI) | upch.si-constitution-amendments | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/37/38 | 22 | 0 repeats, 6 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1100,3 +1101,21 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Seating: two benches of three face to face in a train. Puzzle: four guards, four days, four gates. Clock 7:24; a clock that loses 5 minutes in 3 hours; calendar 14 January → 22 May 2027. Blood relation: mother's sister's daughter. Syllogism: all, all, no → both. Passage: a wrestling teacher who teaches boys how to fall. Divisible by 17 between 400 and 900.
 - Still free when tested (test again before use): sign rules a² − 3b, a² + 3b, ab − 2b, b² − a; number codes first + last letter, length² − first letter, largest letter × length, length² − last letter.
 - Sources and the new index (14,450 mock and chapter questions) are in the private store (`m43.json`, `mocks.jsonl`).
+
+### 2026-12-24 – chapter 14 (lane B: law), Constitution: Amendments
+- PYQ count: 27 real SI questions on amendments (tags of the notes sheet), so 6 tests. Level and wording of March 2026.
+- 150 written: procedure of Article 368 and majorities 28, Supreme Court cases 23, amendments 1 to 105 77, the 106th and 107th 17, Bills that are not law 5. Each test mixes all of them.
+- 4 replaced after the first draft: 2 facts were already in the RRB NTPC papers of the bank, 2 were the other side of an NTPC question (half of the States; simple majority under Articles 2 and 3).
+- Text read: the Constitution as on 12 December 2026 (official text of legislative.gov.in with its amendment footnotes, plus the 107th Amendment Act in the Gazette), the official list of commencement dates, PIB of 12 December 2026, and the judgments.
+- Position on 23 December 2026: 107 amendments; the 129th and 130th Bills are with Joint Committees (the 130th got time till the Budget Session of 2027); the 131st was defeated.
+- Second solve (same chat, from question and options only): 150/150 matched the key. In-test check by code (does another stem hold the answer?) and by reading: 3 wordings changed.
+- Dedup: 0 repeats against 92,210 records (bank, UPP mocks up to Mock 43 and Set 39, chapters 1-13, UP Police SI up to Mock 16 / Set 14, Group D, Station Master); `revcheck.py` 28 flags and the nearest list of all 150 read by eye.
+- Notes gap here = the amendment, Article or case is not in the notes sheet (22).
+- Kit: for `law.constitution` questions `chapter_checks.py` wants an Article, Part, Schedule or Amendment named in the solution, in place of a section.
+- To correct outside this chapter: `UPSI s11 Q45` gives the old limit of Article 81 for members from the States; the 107th Amendment changed it on 12 December 2026.
+- Left out on purpose: first State to ratify the 107th (sources differ), number of States that ratified it, exact names of its two companion Acts (sources differ).
+- Re-check before upload if it is after January 2027: chairperson and status of the 129th and 130th Bills, and the case on the 107th Amendment in the Supreme Court (hearing reported for 6 January 2027).
+- Lesson: `dedup.py` marked none of the 4 replaced questions. The RRB NTPC papers of the bank hold many polity facts with no answer stored, so read the nearest list of every question, also below 0.4.
+- Lesson: for amendments, ask another side of a used one (year, Article, Schedule, exception, court case). "Which Amendment did X" is used for about 30 amendments.
+- Lesson: a number in a stem can answer a counting question of the same test (543 seats, 28 States, half of the States).
+- Sources and the new index (14,300 mock and chapter questions) are in the private store (`ch-si-constitution-amendments.json`, `mocks.jsonl`).

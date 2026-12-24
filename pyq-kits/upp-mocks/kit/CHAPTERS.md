@@ -42,3 +42,4 @@ Inside a chapter the tests rise slowly. The first 60% of the tests at paper leve
 - Do not ask counts on which official pages differ (how many fines were raised, how many offences are new).
 - For "maximum / minimum" questions the wrong options are terms from other sections, so that the nearest wrong option can be explained.
 - Same section, other chapter: old-to-new section numbers belong to `si-ipc-crpc-conversion-bsa`, arrest / FIR / bail to `si-bnss-procedure-arrest-bail`.
+- Constitution chapters (`law.constitution`): name the Article, Part, Schedule or Amendment in every solution; read the text as in force today with its amendment footnotes (legislative.gov.in).

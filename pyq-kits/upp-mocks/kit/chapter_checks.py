@@ -55,7 +55,9 @@ for t in range(1, T + 1):
             if M[n][1].startswith('law.'):      # law chapters (SI): the section is named in both solutions, and an old IPC / CrPC section never stands without the new law
                 for r, l, sec, new in ((a, 'EN', 'Section', r'BNS|BNSS|BSA|Bharatiya|Act'), (b, 'HI', 'धारा', r'BNS|BNSS|BSA|भारतीय|अधिनियम')):
                     e = r['explanation'] + r['concept']
-                    if sec not in e and sec + 's' not in e and 'Chapter' not in e and 'अध्याय' not in e: bad(tag, l, 'law: no section named in the solution')
+                    if M[n][1] == 'law.constitution':      # Constitution chapters: an Article, Part, Schedule or Amendment is named in place of a section
+                        if not re.search(r'Article|Part [IVX]|Schedule|Amendment' if l == 'EN' else r'अनुच्छेद|भाग [IVX]|अनुसूची|संशोधन', r['explanation']): bad(tag, l, 'law: no Article, Part, Schedule or Amendment named in the solution')
+                    elif sec not in e and sec + 's' not in e and 'Chapter' not in e and 'अध्याय' not in e: bad(tag, l, 'law: no section named in the solution')
                     if re.search(r'IPC|CrPC', r['text'] + e) and not re.search(new, r['text'] + e): bad(tag, l, 'law: old section without the new one')
         if '[FIGURE-BASED]' in a['text']: figq.append(q)
     if figq:
