@@ -257,6 +257,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 14 | Constitution: Amendments (SI) | upch.si-constitution-amendments | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/37/38 | 22 | 0 repeats, 6 looked at and kept | passed | not yet |
 | 15 | Vilom and Samshrut Bhinnarthak | upch.vilom-shabd | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 8 | 0 repeats, 9 looked at and kept | passed | not yet |
 | 16 | IT Act 2000 and Cyber Crime (SI) | upch.si-it-act-cyber-crime | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 30 | 0 repeats, 3 looked at and kept | passed | not yet |
+| 17 | Paryayvachi and Anekarthi | upch.paryayvachi-anekarthi | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/37/38 | 12 | 0 repeats, 0 to look at | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1163,3 +1164,16 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: old notes and many websites give fines from before 30 November 2023. Take every amount from the 2023 Act's own list.
 - Lesson: names of websites and companies as options also need a Hindi form, or `chapter_checks.py` fails.
 - Sources and the new index (14,900 mock and chapter questions) are in the private store (`ch-si-it-act-cyber-crime.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Chapter-wise tests: Paryayvachi, Anekarthi Shabd (Lane A, fifth General Hindi chapter)
+- 150 questions in 6 tests: paryayvachi 90, anekarthi 60 (15 / 10 in each test, mixed). Split from the papers: more synonym questions than words of several meanings in both exams. Hindi only, the same on both papers. No figures.
+- Kinds: direct synonym, synonym of a word in a sentence, which word is not a synonym, right or wrong pair or group; for anekarthi: one word for two or three meanings, one word for two blanks, which meaning is not right, meaning in the sentence, second meaning.
+- Dedup: before writing, all 440 different questions of the two topics in the UPP, UPSI, Group D and bank rows were read, and about 480 word pairs and 390 anekarthi words were tested for use. After the first draft 5 questions got a new target word (4 LOOK hits where a paper asks the same head word with another answer, 1 head word used as an answer in a set) and 2 got a new odd word, because the old one was itself a fact of a mock. Last check 0 repeats, 0 to look at, against 92,970 records (bank, UPP mocks up to Mock 43 and Set 40, chapters 1-16, UP Police SI up to Mock 17 and Set 14, Group D with its `others.jsonl`, Station Master mocks and live list); `revcheck.py` 8 flags read, none the same fact.
+- Solved again in the same chat from question and options only: 148 of 148 match the key; the last 2 were checked together with their key.
+- Left out on purpose, because the word has a second meaning that would also be right: sahchar as a wrong option for naukar (also a servant), nishang for talwaar (also a sword), jag for lok, vidhu for devta, purandar and maap where they could fit.
+- Notes gap here = the rule is not in the notes sheet (break the word to find its meaning; the sentence decides the meaning).
+- Lesson: the topics are not used up. The mocks ask mostly nature, animals, body and gods; everyday words (work, feelings, people, places) are still free as synonyms, and more than 300 common words are free as anekarthi.
+- Lesson: in a "which is not" question the odd word is a fact too: search it with its own meaning.
+- Lesson: in a "two blanks" question do not write 'rikt sthan' in a test that asks a synonym of 'khaali'.
+- Still open: `batch-uploader-chapter.html` has no `hindi` subject and no `upch.*` chapters (outside this folder, needs Ashish's yes).
+- Sources and the index (15,050 mock and chapter questions) are in the private store (`ch-paryayvachi-anekarthi.json`, `mocks.jsonl`).
