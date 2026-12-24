@@ -114,4 +114,6 @@ Applies to the topic-wise compilation, both Rank Boosters (SSC and Railway) and 
 - Topic list: Drishti IAS "Consolidation (Uttar Pradesh)" of the month (and other UP lists). Same rules as section 3: facts in own words, 4 to 5 points under each heading.
 - Questions `kit/bank/up-2026.csv` (qNum 1-25 in every section, Test 1). Next qNum = 26, testNum 2. The daily practice does not read this file.
 - Dedup against the bank files AND the private UP Police, Group D and Station Master stores before writing: many UP events of 2026 are already asked there.
+- **Solutions (Ashish, 24 Dec 2026):** at least 5 points, then `<p><b>Exam Facts</b></p>` with 2 to 3 static facts linked to the topic.
+- **No questions on outlays (Ashish, 24 Dec 2026):** never ask the cost, budget or amount of a scheme or project (crore, lakh, MW, GW). Ask name, place, person, department, purpose or first.
 - To do: December after the 24th; a second test per section.
