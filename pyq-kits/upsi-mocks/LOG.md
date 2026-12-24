@@ -46,8 +46,22 @@ Numbers only. Never write question text here: this repo is public.
 | 14 | 14 / 64 / 114 / 164 | 104/47/9 | 2026-12-24 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 15 | 15 / 65 / 115 / 165 | 104/47/9 | 2026-12-24 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 16 | 16 / 66 / 116 / 166 | 104/47/9 | 2026-12-24 | 0 repeats, 14 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 17 | 17 / 67 / 117 / 167 | 104/47/9 | 2026-12-24 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next sectional set: Set 17 (s17)** – ids 17 / 67 / 117 / 167, level band of Sets 9-17 (Hindi 26/12/2, Law-GK 24/11/5, Numerical 27/13/0, Reasoning 27/11/2).
+**Next sectional set: Set 18 (s18)** – ids 18 / 68 / 118 / 168, level band of Sets 18-25 (Hindi 25/13/2, Law-GK 23/12/5, Numerical 26/13/1, Reasoning 25/13/2).
+
+## 2026-12-24 – Sectional Set 17
+- 4 x 40 questions; hard by section 2 / 5 / 0 / 2; answers A40 B40 C40 D40; 22 question images on 10 questions, 24 solution figures, all looked at.
+- Dedup against 104,090 records: ideas searched before writing, nearest matches of all 160 read by eye; about 50 written questions replaced or given new numbers after that; final check 0 repeats, 11 kept with a written reason.
+- Maths and reasoning re-solved: 77 by code, 3 figure questions by eye. The two current affairs facts (August 2026) and the changed laws checked by web search.
+- Uploader test with a stub database: 4 tests of 40, 320 question docs, right ids, 0 errors.
+- SI Mock 19, Constable Mock 46, Set 42 and five chapter tests (1,210 rows) came in during the build, in two rounds; all 160 run against the new rows only and the close rows read by eye. 10 questions changed because of them (5 Hindi, 1 blood relation, 1 line graph, 1 letter series, 2 sums). All four stores looked at again just before saving: no change.
+- Lesson: run the final code check of a seating question for one single arrangement, not only for one single answer. Two mirror arrangements gave the same answer here; the clue was made sharper.
+- Lesson: a word search misses another spelling of a name (one letter of a play's title) and hyphens. Search by the author too, and read the nearest list of the finished draft.
+- Lesson: in solution lines of code questions do not start with a letter pair such as "T to Q": the first letters S, T, F and a space are read as a new step.
+- Lesson: when a penalty was changed this year and the new amount cannot be opened in an official text, leave the amount out of the solution.
+- Lesson: do not pipe build_mock.py into head; the docx is then not finished.
+- Used now: right triangles 96-180-204 and 132-176-220; walk orders West-R-L-R-L-L, North-L-R-R-L-L, East-L-R-L-L-R, South-L-R-L-R-R; a light that goes round once in 8 minutes; number rules 13n+3, 7n+3, n^3-4, 5a-4b, 2a+7b, 7a-2b, first two digits = 3 x last; letter = 8 x place + 3; codes +2/-5 by turns, +4 -1 +3 repeated, first half -3 and second half +4, sum of the places with the first letter twice; series second difference 7 from 9, x2 / -10, fall 14 by 5 more, 2x + 2 6 10 14, letters +10/-4, letters -6 with 2x+3, letter groups +5 -3 +4; letter pairs +3 +7 -4; odd letters -4 +6; signs - + x / turned to / x - +; signs - and x exchanged; places changed in a row 18, 27, 40; six in a row with neighbours facing opposite ways; statement with the least and the greatest common part.
 
 ## 2026-12-24 – Mock 19
 - 160 questions, template T3 (158 of 160 on the same topic at the same place; one direction question became a classification question, as BLUEPRINT section 3 wants 2), 99/51/10; hard by section 2/5/1/2; answers 40 each. 27 question images on 11 questions, 28 solution figures, all looked at. `verify.py` solved 70 of the 80 maths and reasoning questions; the other 10 are figure questions, checked in `draw.py` and by eye. `checks: none failed`.
