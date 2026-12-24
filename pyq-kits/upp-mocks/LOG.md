@@ -50,8 +50,9 @@
 | 46 | T4 | 70/64/16 | 2026-12-24 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 47 | T5 | 70/64/16 | 2026-12-24 | 0 repeats, 6 looked at and kept, added to the index | passed | not yet |
 | 48 | T6 | 70/64/16 | 2026-12-24 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
+| 49 | T1 | 70/64/16 | 2026-12-24 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
 
-**Next: Mock 49** – template T1 (Numerical core → GK → Hindi → Mixed), level 70/64/16 (fourteenth mock of band C).
+**Next: Mock 50** – template T2 (Mixed part → Hindi → GK → Numerical core → Mixed rest), level 70/64/16 (fifteenth and last mock of band C, last mock of the plan).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -1713,3 +1714,18 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: expressways, plants and bodies of UP were almost unused in the mocks. `dedup.py` does not mark a same-fact pair when the wording of the answer differs: read by eye.
 - Still open: `batch-uploader-chapter.html` has no `upch.*` chapters (outside this folder, needs Ashish's yes).
 - Sources and the new index (`mocks.jsonl` 16,000 rows, 11.07 MB) are in the private store (`ch-up-gk-economy-transport.json`, `mocks.jsonl`). One text file there can hold 11.53 MB: about 650 more rows, then the index has to be split.
+
+## 2026-12-24 – Mock 49 done (fourteenth mock of band C)
+- T1, 150 questions: blocks numerical core 19, GK 38, Hindi 37, mixed 56; level 70/64/16; answers A37 B38 C37 D38; 22 question figures, 75 solution figures (one for every maths and reasoning question), all looked at. 71 answers re-solved by code, the 4 figure questions checked by eye. UP GK 2, GST 1, no cyber-safety question.
+- Dedup: last kit check 0 repeats against 100,170 records (bank, all UPP mocks up to Mock 48 and Set 45 with `upp-old.jsonl`, chapters up to 42, UP Police SI up to Mock 22 / Set 19, Group D, Station Master); Group D PYQs 2022, 2024, 2025 searched too; 7 looked at and kept with a written reason.
+- Set 45, SI Mock 22, SI Set 19 and chapters 39 to 42 came in during the work and were read or compared; 3 finished questions were in them (a word origin, a Hindi author, a tadbhav) and were replaced.
+- The first draft had 2 repeats in the kit check and about 15 more in the nearest list (4 Hindi grammar items, an economics idea twice, a Mughal custom, number pairs of LCM, ranking, path and fraction questions, the Venn topic four times).
+- Lessons: in Venn questions list all old topics by word before choosing (parent, child and third thing, in any order); in `nq`-type number searches write the numbers with spaces and the words in small letters, a wrong form gives false zeros.
+- Checked on the web: the six December/November 2026 news items, the Rajasthan crater, the Mughal water custom, the origin of the word in Q57. No page was seen that settles the author in Q72; the rest of the general GK (Q22 to 26, 28 to 31, 33 to 37, 39 to 43, 45 to 48, 50, 52, 53, 55, 56) stands on common knowledge: look at these once before upload.
+- Turned/mirrored objects now used: fountain pen with an ink bottle (90° clockwise), toy bulldozer (mirror on the right). Matrix: candles (colour, mark, wax drops). Turn question: South-East, −90°, −135°, +270° → South. Two persons N L and S L. Walks: E R; E L R L; S L R R L; 14 S, 22 E, 31 N. Right triangles: longest sides 530, 623, 629, 637. Clock 1:52; a clock that loses 5 minutes in 4 hours. Calendar 23 April → 8 October 2027.
+- Codes and rules used now: letters +6, −4 by turns; +3, −5, +6 repeated (asked backwards); first letter × number of letters − last letter; sign a² − 4b. Series: +16/−9; gaps 3n² − 1; pairs −7, +8; triples +5, −6, +8; letter +8 with gaps 7, 12, 17, 22. Blanks a a b b c c. Dictionary groups JA- and SA-. Letter words WAISTCOAT, DRESSMAKER, CHALKBOARD, HOMEMAKER, TRIPOD. Venn: months, January, soaps.
+- Ranking: 13 and 19 with a change of places to 27 → 45; 18th and 34th with 7 failed → 58; five who wake up. Seating: five corners, all facing outside. Puzzle: four bee-keepers. Blood relation: husband's mother's brother. Syllogism: all, some, no → both. Statement: top shelf.
+- Number sets used: LCM 18, 28, 42 with remainder 5; HCF 364, 468, 572; HCF 31 and LCM 1,240 with 155; average 19th innings 78 runs +2; 18 men, +1.5, 44 kg; work 36 and 45 days; 26 workers 30 days, 8 leave after 12; CI 35% for 2 years on 4,000; SI 9,600 at 6.25% for 3 years; 62% − 37% = 180; 36% and 43% with 21 marks; gain of 6 m on 26 m; 6 for 20 and 5 for 19; 45% and 40% with 9,900 left; train 255 m in 17 seconds, man 5; ratio 8 : 13 and 12; partnership 15 and 25 with 3 months; ages 13 : 4, four years, four times; multiples of 37 from 200 to 900; 8★365 by 9; fractions 2/9 and 3/7; roller 98 cm × 1.25 m; path 54 × 37 with 2.5; bar 52, 44, 66, 58, 49; line 40, 52, 46, 62, 50 / 58, 64, 54, 56, 68; Venn 130, 82, 67, 19.
+- Passage theme: a puncture mender picks nails off the road with a magnet.
+- `mocks.jsonl` is 11.19 MB with 16,150 rows and `upp-old.jsonl` has 4,500 rows. Room for about 2 more mocks, sets or chapters: whoever adds after that must split first (step 8 in `kit/README.md`).
+- Sources and the new index are in the private store (`m49.json`, `mocks.jsonl`).
