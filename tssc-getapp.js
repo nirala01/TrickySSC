@@ -2,20 +2,20 @@
    tssc-getapp.js — the website's notes about the Android app
                                           TSSC-WEBONLY-V1 · TSSC-APPVIAWEB-V1
    ----------------------------------------------------------------------------
-   While passes are sold only on trickyssc.com (flutter_app/catalog.json
-   "purchaseMode": "web"):
+   Passes are sold on trickyssc.com and in the app (24 Dec 2026), so the "purchases are on the website only"
+   note is gone; the rest stays:
 
    1. GET-THE-APP SCREEN (Android phone / tablet, any page). The page blurs behind a card: "Download the
       TrickySSC Android app", with Download and Continue with web. Not inside the app, not on a test screen or an
       admin page. "Continue with web" keeps it away for a day, "Download" for a week.
-   2. BEFORE GOOGLE PLAY. Download (and any other link to the app's Play page on a phone) first shows two short
-      notes: purchases are on the website only; a pass already bought opens in the app with the same login.
+   2. BEFORE GOOGLE PLAY. Download (and any other link to the app's Play page on a phone) first shows one short
+      note: a pass already bought opens in the app with the same login.
    3. AFTER A PURCHASE. The "Course unlocked" step of the buy popup (#mbpDoneGo, "Start practising") gets a
       second button, "Practise on App", which opens Google Play directly.
 
    Loaded by one script tag on every student page, and by tssc-pricing.js. Every tap that opens Google Play is
    noted (see note()).
-   Switch off (when passes are sold in the app again): set ON = false below.
+   Switch all of it off: set ON = false below.
    ========================================================================== */
 (function () {
   'use strict';
@@ -77,10 +77,9 @@
     return '<div style="display:flex;gap:.7rem;align-items:flex-start;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:.75rem .8rem;margin:0 0 .6rem;font-size:.94rem;line-height:1.45;color:#0F172A">' +
       '<span style="font-size:1.35rem;line-height:1.2">' + emoji + '</span><span>' + t + '</span></div>';
   }
-  // the two short notes shown before Google Play opens
+  // the short note shown before Google Play opens
   var NOTES =
     '<div style="font-size:1.15rem;font-weight:800;color:#0F172A;margin-bottom:.7rem">Before you download</div>' +
-    noteRow('&#128179;', '<b>All purchases are on trickyssc.com only.</b> The app has no payment option.') +
     noteRow('&#9989;', '<b>Already paid?</b> Sign in to the app with the same login and your course is open.') +
     '<div style="height:.4rem"></div>';
 
