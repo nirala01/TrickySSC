@@ -33,8 +33,9 @@ Numbers only. Never write question text here: this repo is public.
 | 27 | T3 | 90/57/13 | 2026-12-24 | 0 repeats, 22 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 28 | T4 | 90/57/13 | 2026-12-24 | 0 repeats, 14 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 29 | T1 | 90/57/13 | 2026-12-24 | 0 repeats, 20 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 30 | T2 | 90/57/13 | 2026-12-24 | 0 repeats, 19 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 30** – template T2 (`../upsi/2026/s2`), level 90/57/13 (band 26-35 in BLUEPRINT.md and checks.py; Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+**Next: Mock 31** – template T3 (`../upsi/2026/s3`), level 90/57/13 (band 26-35 in BLUEPRINT.md and checks.py; Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -67,6 +68,16 @@ Numbers only. Never write question text here: this repo is public.
 | 25 | 25 / 75 / 125 / 175 | 99/51/10 | 2026-12-24 | 0 repeats, 19 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 26 (s26)** – ids 26 / 76 / 126 / 176, level band of Sets 26-35 (Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+
+## 2026-12-24 – Mock 30
+- 160 questions, template T2 (same topic at the same place), 90/57/13; hard by section 3/6/1/3; answers 40 each. 22 question images on 10 questions, 21 solution figures, all looked at. Maths and reasoning answers re-solved: 78 by code, 2 figure questions by eye. `checks: none failed`.
+- Dedup against 112,530 records: 0 repeats, 19 kept with a written reason. Nearest matches of all 160 read by eye, again after replacements. No store changed during the build; all looked at before the figures and again just before saving.
+- Uploader test with a stub database: 160 EN + 160 HI, right ids, 43 images, 0 errors.
+- Checked by web search: two launches of May 2026, Section 2(101) and 92 Income-tax Act 2025, Sections 14 and 53 land acquisition Act, Section 48A Wild Life Act, Section 62 IT Act, Section 168 BSA, Sections 94-95 UP Revenue Code, the Ganga Authorities Order 2016. NOT confirmed on the web, general knowledge only: most of the Hindi literature facts and of the older GK facts, Acts and Articles.
+- Lesson: 16 finished drafts of Hindi and Law-GK were repeats although the word search before writing had shown nothing; reading the three nearest questions found them (a section asked as a story, a definition asked the other way round, the same example word). Do this reading before anything is drawn.
+- Lesson: the special Acts of the SI chapter tests are nearly used up (Income-tax Act 2025: about 180 questions, land acquisition 80, Wild Life 60, IT Act nearly every section). List all questions of the Act first, then look for a section that is missing.
+- Lesson: words of Parliament (whip, privilege motion, crossing the floor, guillotine, filibuster, white paper) and the "who elects" questions are nearly used up.
+- Used now: right triangle 168-490-518 (free up to 480: 362); walk orders West-L-R-R-L-R-L, North-R-L-L-R-L-R, South-R-L-R-L-R-R, East-L-R-L-R-R-L; turns NW -270 +180 +135, SW +270 +180; number rules 3n^2+2n, 18n-5, n^3+3, a^2+5b, ab+bc+ca; letter = 2 x place + 10, 6 x place + 2; codes +6 -2 +9, -4 +7 +2, +8 -6 by turns, -3 -4 -5 ...; letter-number-letter +3, n^2+1, +5; letters -3 with 3n-2; letter group +9 -5; series x3 / +8, +12 / -21, gaps from 8 by 5 more, gaps from 10 by 7 more, letter groups +5 +4 +3 / +1 +3 +5 / -2; capitals at even places; two halves of a row exchanged; relations daughter's husband's father's mother, sister's son's wife's brother, mother's mother's brother's son; Sections 48A Wild Life, 14 land acquisition, 59 IT Act, 95 UP Revenue Code; Articles 97, 107(3), 359, 171 graduates.
 
 ## 2026-12-24 – Mock 29
 - 160 questions, template T1 (same topic at the same place), 90/57/13; hard by section 3/6/1/3; answers 40 each. 20 question images on 12 questions, 24 solution figures, all looked at. Maths and reasoning answers re-solved: 78 by code, 2 figure questions by eye. `checks: none failed`.
