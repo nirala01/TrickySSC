@@ -259,6 +259,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 15 | Vilom and Samshrut Bhinnarthak | upch.vilom-shabd | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 8 | 0 repeats, 9 looked at and kept | passed | not yet |
 | 16 | IT Act 2000 and Cyber Crime (SI) | upch.si-it-act-cyber-crime | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 30 | 0 repeats, 3 looked at and kept | passed | not yet |
 | 17 | Paryayvachi and Anekarthi | upch.paryayvachi-anekarthi | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/37/38 | 12 | 0 repeats, 0 to look at | passed | not yet |
+| 18 | Environment, Wild Life and Pollution Acts (SI) | upch.si-environment-wildlife-acts | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/37/38/38 | 15 | 0 repeats, 2 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1194,3 +1195,19 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Seating: six cots in a line from West to East. Puzzle: four tailors on four floors. Clock 8:34; a clock that gains 4 minutes in 5 hours (true time asked); calendar 3 July → 23 December 2027. Blood relation: wife of the father's sister's son. Syllogism: no, some, all → only I. Passage: a bus conductor who lends forgotten umbrellas.
 - Still free when tested (test again before use): longest sides 522, 548, 551; sign rules a² − 3b, a² + 3b, ab − 2b, b² − a.
 - Sources and the new index (15,200 mock and chapter questions) are in the private store (`m44.json`, `mocks.jsonl`).
+
+### 2026-12-23 – chapter 18 (lane B: law), Environment, Wild Life and Pollution Acts
+- 150 written: Environment Act, Wild Life Act, Water Act, Air Act, Indian Forest Act, Van Adhiniyam, Biological Diversity Act, NGT Act, noise and waste rules, Supreme Court cases. Each test mixes them.
+- Replaced after the first draft: 2 questions (the Articles behind the Water Act and the Environment Act). SI Mock 6 and SI Set 4 ask the same Articles the other way round; `dedup.py` gave no hit on either, `revcheck.py` flagged only one, the nearest list with a low score showed the other. One stem that hinted at another answer was reworded.
+- Law position on 23 December 2026: Wild Life Amendment 2022 in force from 1 April 2023; Van Adhiniyam from 1 December 2023; Biological Diversity amendment 2023 and the Environment Act part of the Jan Vishwas Act 2023 from 1 April 2024; Solid Waste Rules 2026 from 1 April 2026. The Schedule of the Jan Vishwas Act 2026 was read: none of these Acts is in it, it only adds a proviso to section 3 of the 2023 Act. Penalty amounts of 2023 were taken from the Schedule of that Act.
+- Water Amendment Act 2024: started in Himachal Pradesh, Rajasthan and the Union Territories. No adoption by Uttar Pradesh was found, so the new penalty question says "where the Act applies".
+- India Code opened for the Van Adhiniyam, NGT Act, Indian Forest Act and Water Act (old text). It did not open for the Wild Life, Air, Environment and Biological Diversity Acts and the amended Water Act: read on legislations.in, the Assam pollution board copy, the Gazette, the Kerala biodiversity board copy and a copy of the Gazette text. Compare those once with India Code before upload.
+- Second solve (same chat, from question and options only): 150/150 matched the key. In-test check by code and by reading: no answer given away in the same test.
+- Dedup: 0 repeats against 93,430 records (bank, UPP mocks up to Mock 44 and Set 40, chapters 1-17, UP Police SI up to Mock 17 / Set 15, Group D, Station Master); nearest list of all 150 and the `revcheck.py` flags read by eye.
+- Notes gap here = the whole Act, Rules or case is not in the notes sheet (`environment_wildlife_acts.py` has no noise, solid waste, plastic or bio-medical rules). Counted by Act, not by section.
+- Left out on purpose: tenure and qualification of NGT members (changed by the tribunals law of 2026), start date of the Biological Diversity Rules 2024 (sources differ), Doon Valley case (SI Mock 16), Nagoya Protocol.
+- Re-check before upload: Water Amendment Act in Uttar Pradesh, the Kerala wild life amendment Bill, any change of the Solid Waste Rules 2026.
+- Lesson: when a question asks "which Article", search the Article number in the stems of the mocks too; the answer there is only "Parliament".
+- Lesson: `chapter_checks.py` wants a section named in the Hindi points as well, because the concept line is English only.
+- Lesson: other lanes take the next row number while you work; pull before writing the row.
+- Sources and the new index (15,350 mock and chapter questions) are in the private store (`ch-si-environment-wildlife-acts.json`, `mocks.jsonl`).
