@@ -265,6 +265,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 | 20 | Income Tax Law (SI) | upch.si-income-tax | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 20 | 0 repeats, 6 looked at and kept | passed | not yet |
 | 21 | Muhavare and Lokoktiyan | upch.muhavare-lokoktiyan | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/37/38/37 | 22 | 0 repeats, 1 looked at and kept | passed | not yet |
 | 22 | Land Acquisition and UP Land Revenue (SI) | upch.si-land-acquisition-revenue | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 38/38/37/37 | 30 | 0 repeats, 6 looked at and kept | passed | not yet |
+| 23 | Ras, Chhand, Alankar | upch.ras-chhand-alankar | 6 × 25 | T1-4 18/6/1, T5 15/8/2, T6 14/9/2 | 37/38/38/37 | 30 | 0 repeats, 2 looked at and kept | passed | not yet |
 
 ### 2026-12-22 – chapters 1-3
 - Kit: `kit/CHAPTERS.md` (format and steps), `build_chapter.py`, `chapter_checks.py`, `figcount.py` (exact counter for triangles, squares, rectangles and lines, plus an independent raster counter), `dedup.py check|add ch-KEY`, `store.py pack|unpack ch-KEY`, `valid_chapters.txt`.
@@ -1305,3 +1306,18 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Lesson: India Code can be behind; look for this year's State Acts on prsindia.org too.
 - Lesson: old Rules can lag behind the Code (Rule 96 has a 3-year lease, section 94 has 15 years). Follow the Code.
 - Sources and the new index (16,250 mock and chapter questions) are in the private store (`ch-si-land-acquisition-revenue.json`, `mocks.jsonl`).
+
+## 2026-12-24 – Chapter-wise tests: Ras, Chhand, Alankar (Lane A, eighth General Hindi chapter)
+- 150 questions in 6 tests: ras 48 (with kavya gun), chhand 42, alankar 60 (8 / 7 / 10 in each test, mixed). Hindi only, the same on both papers. No figures.
+- Kinds: ras, chhand or alankar of a verse; sthayi bhav; part of ras in a small scene (alamban, uddipan, ashray, anubhav); kavya gun; matra count of a word or a charan; gan of a word; count or yati of a metre; parts and kinds of upama; which pair or line is right or wrong.
+- Verses: only old poets (Tulsi, Sur, Kabir, Rahim, Bihari, Meera, Raskhan, Dev, Bhushan, Giridhar, Bharatendu and old textbook examples) or lines written for these tests (rola, gitika, alha and about 14 single lines for alankar). Matras of the metre questions counted by code and by hand.
+- Dedup: before writing, the 346 different questions of the stores and the bank that hold a word of the topic were listed and read; UPP mocks ask almost nothing here, UP Police SI mocks 3 to 4 a paper. Every verse was searched by the consonants of its words (all spellings), every fact both ways with a word-stem list ('or' tested in the helper). Changed: 1 simile close to an SI line, and 1 verse because SI Set 16, saved during the work, uses the same line (`dedup.py` did not mark it). Last check 0 repeats against 94,800 records (bank, UPP mocks up to Mock 45 and Set 41, chapters 1-22, UP Police SI up to Mock 18 and Set 16, Group D with its `others.jsonl`, Station Master mocks and live list).
+- Solved again in the same chat from question and options with the key hidden: 150 of 150 match; 4 wordings or options tightened after that reading.
+- The right answer alone is the longest option in 39 of 150 (26%), so nothing was reworded for length.
+- Checked on the web: gan and yati of Malini and Shikharini, forms of the gan. The verses and most alankar names rest on standard book examples; they were not looked up one by one. For the rarer alankar the deciding feature is told in the question.
+- Left out on purpose because books differ: 'kapi kari hriday vichar' (utpreksha or bhrantiman), 'jo rahim uttam prakriti' (arthantarnyas or drishtant), 'nar ki aru nal neer ki', 'man malin tan sundar kaise', deities of bhayanak and bibhatsa. Anupras, rupak or yamak are never a wrong option for a verse that also holds them.
+- Notes gap here = the rule is not in the notes sheet (names and forms of the gan, vowel before a joint letter, anusvar, vyabhichari, sattvik, purvarag, luptopama, malopama, visheshokti, asangati, tadgun, parisankhya, anyokti).
+- Lesson: `dedup.py` does not see the same verse when the question around it is different; compare the verse alone, by consonants, and read the new rows of `hindi.other` after every refresh.
+- Lesson: many old verses are still free (about 100 tested before writing, only 1 or 2 had been used); metres by count are nearly used up, so ask for the metre of a new line, yati, gan or matras of a word.
+- Still open: `batch-uploader-chapter.html` has no `hindi` subject and no `upch.*` chapters (outside this folder, needs Ashish's yes).
+- Sources and the index (16,400 mock and chapter questions) are in the private store (`ch-ras-chhand-alankar.json`, `mocks.jsonl`).
