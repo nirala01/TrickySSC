@@ -16,6 +16,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 | 8 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (13 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
 | 9 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (11 look-alike pairs read and kept) | done, none failed | Nov – Dec 2026 | not yet |
 | 10 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (9 look-alike pairs read and kept) | done, none failed | Jun – Dec 2026 | not yet |
+| 11 | 55 / 35 / 10 | 26 Dec 2026 | clean in 6 of 6 runs (7 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
 
 ## Sectional sets
 
@@ -83,4 +84,6 @@ Numbers only, never question text (public repo). Update after every mock and set
 - 26 Dec 2026, Sectional Set 11 (Test 11 of the four sections): 19 questions with figures (Reasoning 7, Quant 12, of which 11 have a solution figure only); General Awareness and English have no docx. Checked against Mocks 1–10 and Sets 1–10. About 130 drafts were tried with `find` and `word` before writing. The repeat check stopped four questions (a code word, a letter-number series, an algebra sum, an antonym), and one tangent sum of the same kind as a CHSL one was changed too. No new paper came into the stores before this set was added; the question lines of the newest NTPC UG CBT-2 paper were read, none was the same. All Reasoning and Quant answers were solved again in code, except three judgement questions and one family relation, which were read by eye. The uploader page was not opened this time.
 - `dedup.py` loads all the banks in about 12 seconds for every call: keep the loaded list in a file outside the repo (pickle) and count 50 to 100 words in one go.
 - Current affairs that no other exam has used: orders of the police of one city, jails, and uniforms of the central forces. Count the key word first.
-- Next: Mock 11, Sectional Set 12.
+- 26 Dec 2026, Mock 11: 20 questions with figures (Reasoning 7, Quant 13, of which 10 have a solution figure only). Checked against Mocks 1–10 and Sectional Sets 1–11. The repeat check stopped four questions (three code words, one synonym). Set 11 and two papers of other exams came into the stores before this mock was added: reading their question lines showed four questions of the same kind that the repeat check had passed (one solid sum, one perfect-square sum, one set of local land names, one grammar point), so they were rewritten. A label sum passed the check too although Mock 3 has the same one: search the idea with `find` before writing, not only the numbers. 46 of the 50 Reasoning and Quant answers were solved again in code, the other 4 read by eye. The uploader page was not opened this time.
+- A loop of six `dedup.py check` runs takes about two minutes: run it in two halves.
+- Next: Mock 12, Sectional Set 12.
