@@ -74,7 +74,7 @@ def elp(xc, yc, rx, ry): return [(xc + rx * math.cos(math.radians(t)), yc + ry *
 # ---- helpers added for CPO 2023
 def clk(fig_ax_out, W, H, lines, arcs=(), dots=(), fills=(), sx=1, sy=1, lw=2, size=(2.6, 2.3), k=100, extra=None):      # picture coordinates (y down), can be mirrored: sx / sy = -1
     fig, ax = new(*size); T = lambda P: [(x / k, -y / k) for x, y in flip(P, sx, sy, W, H)]
-    for P in fills: ax.add_patch(Polygon(T(P), fc='black', ec='black', lw=lw))
+    for P in fills: ax.add_patch(Polygon(T(P), fc='black', ec='black', lw=lw, joinstyle='round'))
     for P in lines: L(ax, *T(P), lw=lw)
     for x, y, rx, ry, a, b in arcs: L(ax, *T([(x + rx * math.cos(math.radians(a + (b - a) * i / 40)), y - ry * math.sin(math.radians(a + (b - a) * i / 40))) for i in range(41)]), lw=lw)      # angles anticlockwise as on paper
     for x, y, r in dots: (a, b), = T([(x, y)]); circ(ax, (a, b), r / k, fc='black')
