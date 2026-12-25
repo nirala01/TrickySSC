@@ -31,6 +31,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 | 8 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (7 look-alike pairs read and kept) | done, none failed | Aug – Dec 2026 | not yet |
 | 9 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (11 look-alike pairs read and kept) | done, none failed | Jun – Nov 2026 | not yet |
 | 10 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (7 look-alike pairs read and kept) | done, none failed | Apr – Dec 2026 | not yet |
+| 11 | 55 / 35 / 10 | 26 Dec 2026 | clean in 6 of 6 runs (7 look-alike pairs read and kept) | done, none failed | Nov – Dec 2026 | not yet |
 
 ## Notes for the next chat
 
@@ -79,4 +80,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 - 25 Dec 2026, Sectional Set 10 (Test 10 of the four sections): 19 questions with figures (Reasoning 8, Quant 11, of which 10 have a solution figure only); General Awareness and English have no docx. Checked against Mocks 1–10 and Sets 1–9. The repeat check stopped nine questions (sums with numbers already used, two code words, one antonym). Mock 10 and a CHSL Tier 2 paper came into the stores before this set was added: reading their question lines showed seven questions of the same kind that the repeat check had passed (one economics idea, one family relation, one factor count, one mixture sum, one tank sum, one block sum, one lighthouse sum), so all seven were rewritten or got new numbers. An NTPC CBT-2 paper came in at the last step: its lines were read, none was the same. All 50 Reasoning and Quant answers were solved again in code. The uploader page was not opened this time.
 - An odd-figure question needs all its figures in one stem picture with numbers as choices, as in the real papers: four separate option pictures without a stem fail `checks.py`.
 - Values of trigonometry from one triplet (tan = 9/40, 48/55, 65/72 and so on) are used up in the Group D mocks: ask an identity or a value with angles in place of it.
-- Next: Mock 11, Sectional Set 11.
+- 26 Dec 2026, Sectional Set 11 (Test 11 of the four sections): 19 questions with figures (Reasoning 7, Quant 12, of which 11 have a solution figure only); General Awareness and English have no docx. Checked against Mocks 1–10 and Sets 1–10. About 130 drafts were tried with `find` and `word` before writing. The repeat check stopped four questions (a code word, a letter-number series, an algebra sum, an antonym), and one tangent sum of the same kind as a CHSL one was changed too. No new paper came into the stores before this set was added; the question lines of the newest NTPC UG CBT-2 paper were read, none was the same. All Reasoning and Quant answers were solved again in code, except three judgement questions and one family relation, which were read by eye. The uploader page was not opened this time.
+- `dedup.py` loads all the banks in about 12 seconds for every call: keep the loaded list in a file outside the repo (pickle) and count 50 to 100 words in one go.
+- Current affairs that no other exam has used: orders of the police of one city, jails, and uniforms of the central forces. Count the key word first.
+- Next: Mock 11, Sectional Set 12.
