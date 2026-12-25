@@ -12,6 +12,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 | 4 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (15 look-alike pairs read and kept) | done, none failed | Nov – Dec 2026 | not yet |
 | 5 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (13 look-alike pairs read and kept) | done, none failed | Nov – Dec 2026 | not yet |
 | 6 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (12 look-alike pairs read and kept) | done, none failed | Oct – Dec 2026 | not yet |
+| 7 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (13 look-alike pairs read and kept) | done, none failed | Oct – Dec 2026 | not yet |
 
 ## Sectional sets
 
@@ -49,4 +50,6 @@ Numbers only, never question text (public repo). Update after every mock and set
 - `publish_files` does not take files from `/tmp`: keep the updated `manifest.json` in a folder under `/home/claude` (outside the repo).
 - 25 Dec 2026, Sectional Set 5 (Test 5 of the four sections): 19 questions with figures (Reasoning 7, Quant 12, of which 9 have a solution figure only); General Awareness and English have no docx. Checked against Mocks 1–6 and Sets 1–4. Mock 6 came into the store just before this set was added. The repeat check passed all of it, but reading the question lines showed five questions of the same fact, word or sum (two General Awareness facts, one Article, one synonym, one solid sum), so all five were rewritten. One idiom that a live CGL mock already had was changed too. The uploader page was not opened this time.
 - The repeat check says DEDUP CLEAN even when two CPO papers ask the same General Awareness fact or the same synonym in other words. The reading of the newest paper's question lines (`@rN` at the end of `live_bank_added.txt`) is the step that finds them: never leave it out.
-- Next: Mock 7, Sectional Set 6.
+- 25 Dec 2026, Mock 7: 18 questions with figures (Reasoning 7, Quant 11, of which 10 have a solution figure only). Checked against Mocks 1–6 and Sectional Sets 1–5. The repeat check stopped two questions (one code word, one irrigation fact) and three more were changed after reading its look-alike pairs. Set 5 came into the store while this mock was being built: seven questions met its questions (one biology fact, one economics idea, one figure series rule, two Quant sums, two English grammar points) although the repeat check had not seen them, so all seven were rewritten. The uploader page was not opened this time.
+- A fact with a word count of zero is what every chat of the same day picks. When a new set comes into the store, read its question lines one by one, also for the zero-count facts.
+- Next: Mock 8, Sectional Set 6.
