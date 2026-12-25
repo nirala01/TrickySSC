@@ -30,6 +30,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 | 7 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (7 look-alike pairs read and kept) | done, none failed | Aug – Dec 2026 | not yet |
 | 8 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (7 look-alike pairs read and kept) | done, none failed | Aug – Dec 2026 | not yet |
 | 9 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (11 look-alike pairs read and kept) | done, none failed | Jun – Nov 2026 | not yet |
+| 10 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (7 look-alike pairs read and kept) | done, none failed | Apr – Dec 2026 | not yet |
 
 ## Notes for the next chat
 
@@ -75,4 +76,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 - 25 Dec 2026, Mock 10: 20 questions with figures (Reasoning 8, Quant 12, of which 11 have a solution figure only). Checked against Mocks 1–9 and Sectional Sets 1–9. The repeat check stopped ten questions (code words, two letter-number series, a chord sum, spelling words, a grammar point, a General Awareness fact, one option drawing) and nine more were changed after a word count. Set 9 and three papers of other exams came into the stores before this mock was added: reading their question lines showed one solid sum of the same kind that the repeat check had passed, so it was rewritten. 45 of the 50 Reasoning and Quant answers were solved again in code, the other 5 read by eye. The uploader page was not opened this time.
 - Count words with `kit/dedup.py word` or `find`, not with `grep`: two parts of the live bank in `kit/index` are compressed, so a plain search says 0 for words that are used.
 - Read the Quant lines of the other exams' new papers too, not only General Awareness and English, and do it before publishing: the same solid with another number passes the repeat check.
-- Next: Mock 11, Sectional Set 10.
+- 25 Dec 2026, Sectional Set 10 (Test 10 of the four sections): 19 questions with figures (Reasoning 8, Quant 11, of which 10 have a solution figure only); General Awareness and English have no docx. Checked against Mocks 1–10 and Sets 1–9. The repeat check stopped nine questions (sums with numbers already used, two code words, one antonym). Mock 10 and a CHSL Tier 2 paper came into the stores before this set was added: reading their question lines showed seven questions of the same kind that the repeat check had passed (one economics idea, one family relation, one factor count, one mixture sum, one tank sum, one block sum, one lighthouse sum), so all seven were rewritten or got new numbers. An NTPC CBT-2 paper came in at the last step: its lines were read, none was the same. All 50 Reasoning and Quant answers were solved again in code. The uploader page was not opened this time.
+- An odd-figure question needs all its figures in one stem picture with numbers as choices, as in the real papers: four separate option pictures without a stem fail `checks.py`.
+- Values of trigonometry from one triplet (tan = 9/40, 48/55, 65/72 and so on) are used up in the Group D mocks: ask an identity or a value with angles in place of it.
+- Next: Mock 11, Sectional Set 11.
