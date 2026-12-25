@@ -404,7 +404,7 @@
        Full Access upgrade at the difference (buy popup + tssc-allpass.js strip). This popup's old per-exam
        add-ons (GD for Rs 29 to CHSL holders, CGL/CHSL Rs 29) were still showing to combo holders. */
     if (st.signedIn) {
-      var SER = window.TSSC_SERIES_ALL || ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks', 'rrb-group-d-mocks', 'up-police-constable-mocks'];
+      var SER = window.TSSC_SERIES_ALL || ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks', 'rrb-group-d-mocks', 'up-police-constable-mocks', 'up-police-si-mocks'];
       for (var s = 0; s < SER.length; s++) if (st.m[SER[s]] === true) return;
     }
     var fest  = Date.now() < FEST_END;

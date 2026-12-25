@@ -20,7 +20,7 @@
     storageBucket: 'trickyssc-17bb3.firebasestorage.app', messagingSenderId: '450627057220', appId: '1:450627057220:web:366267bf437d94f20c6e11' };
   var FB = 'https://www.gstatic.com/firebasejs/10.7.1/';
   /* TSSC-SYNC-V2 (2026-12-06): every mock series - NTPC UG and Station Master holders were counted as free users */
-  var S5 = ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-mts-mocks', 'ssc-gd-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks', 'rrb-group-d-mocks', 'up-police-constable-mocks'];
+  var S5 = ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-mts-mocks', 'ssc-gd-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks', 'rrb-group-d-mocks', 'up-police-constable-mocks', 'up-police-si-mocks'];
   var EXAMS = [
     { k: 'cgl', name: 'SSC CGL', ic: '🎯', key: 'ssc-cgl-mocks', page: '/app-ssc-cgl-mock-test.html', c: '#EA580C', c2: '#FDA047', s: 'rgba(255,107,0,.25)', addonIf: 'ssc-chsl-mocks' },
     { k: 'chsl', name: 'SSC CHSL', ic: '📋', key: 'ssc-chsl-mocks', page: '/app-ssc-chsl-mock-test.html', c: '#0369A1', c2: '#38BDF8', s: 'rgba(14,165,233,.25)', addonIf: 'ssc-cgl-mocks' },

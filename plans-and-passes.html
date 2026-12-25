@@ -231,7 +231,7 @@ function tsscHideDrop(li){ var m=li.querySelector('.nav-drop-menu'); if(m)m.styl
   <section class="pp-sec" id="faq">
     <h2>Questions</h2>
     <details class="pp-q"><summary>Is it a one-time payment?</summary><p>Yes. You pay once and get access for a full year. Nothing is charged per test and nothing renews on its own.</p></details>
-    <details class="pp-q"><summary>Are the subject-wise (sectional) tests extra?</summary><p>No. The subject-wise tests are the same full mocks, split into sections. Every pass includes them. The UP Police Constable sectional tests are separate tests with their own questions, and that pass includes them too.</p></details>
+    <details class="pp-q"><summary>Are the subject-wise (sectional) tests extra?</summary><p>No. The subject-wise tests are the same full mocks, split into sections. Every pass includes them. The UP Police Constable and UP Police SI sectional tests are separate tests with their own questions, and those passes include them too.</p></details>
     <details class="pp-q"><summary>I already bought one exam. Can I move up to Full Access?</summary><p>Yes. Open the Full Access offer while signed in and you pay only the difference. Everything you already bought stays as it is.</p></details>
     <details class="pp-q"><summary>Does a pass work in the app and on the website?</summary><p>Yes. Sign in with the same account and your pass unlocks the mocks in both.</p></details>
     <details class="pp-q"><summary>Where can I see what I bought?</summary><p>On <a href="https://trickyssc.com/my-orders.html">My orders</a>, after signing in.</p></details>
@@ -252,11 +252,12 @@ function tsscHideDrop(li){ var m=li.querySelector('.nav-drop-menu'); if(m)m.styl
     'ssc-gd-mocks': 'ssc-gd-mock-test.html', 'ssc-mts-mocks': 'ssc-mts-mock-test.html',
     'rrb-ntpc-mocks': 'rrb-ntpc-mock-test.html', 'rrb-ntpc-ug-mocks': 'rrb-ntpc-ug-mock-test.html',
     'rrb-sm-mocks': 'rrb-station-master-mock-test.html', 'rrb-group-d-mocks': 'rrb-group-d-mock-test.html',
-    'up-police-constable-mocks': 'up-police-constable-mock-test.html' };
+    'up-police-constable-mocks': 'up-police-constable-mock-test.html', 'up-police-si-mocks': 'up-police-si-mock-test.html' };
   /* the page whose buy popup spotlights this exact combo (?combo=1) */
   var SPOT = { 'ssc-cgl-mocks|ssc-chsl-mocks': 'ssc-chsl-mock-test.html', 'ssc-chsl-mocks|ssc-gd-mocks': 'ssc-gd-mock-test.html',
     'ssc-gd-mocks|ssc-mts-mocks': 'ssc-mts-mock-test.html', 'rrb-ntpc-mocks|rrb-sm-mocks': 'rrb-station-master-mock-test.html',
-    'rrb-ntpc-ug-mocks|rrb-sm-mocks': 'rrb-ntpc-ug-mock-test.html' };
+    'rrb-ntpc-ug-mocks|rrb-sm-mocks': 'rrb-ntpc-ug-mock-test.html',
+    'up-police-constable-mocks|up-police-si-mocks': 'up-police-constable-mock-test.html' };
   var NAMES = window.TSSC_SERIES_NAMES || {};
   var ORDER = window.TSSC_SERIES_ALL || Object.keys(PAGE);
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }

@@ -3308,9 +3308,9 @@ function paintUpsell(up, lead, cat, upgraded) {
     .sort((a, b) => a.price - b.price)[0];
   const apart = other ? lead.price + other.price : 0;
   box.innerHTML =
-    '<span class="mbp-up-h">🚆 Applying for RRB NTPC Graduate too?</span>' +
-    '<b>₹' + up.price + '</b> gets you all <b>UP Police Constable mocks (50 full + 200 sectional)</b> <b>and</b> the ' +
-    '<b>' + up.label + '</b> for a year, in one payment' +
+    '<span class="mbp-up-h">\u{1F46E} Applying for UP Police SI too?</span>' +
+    '<b>\u20b9' + up.price + '</b> gets you <b>both: UP Police Constable and UP Police SI</b> (50 full mocks + 200 sectional tests of each) for a year, in one payment. ' +
+    'All Constable mocks are live now. SI mocks are being added regularly, <b>all live by 31 Jan 2027</b>' +   /* TSSC-UPSIPASS-V1 */
     (apart > up.price ? ', instead of <s>₹' + apart + '</s> for the two separately.' : '.') +
     '<button type="button" class="mbp-up-go" id="mbpUpGo">Choose the ₹' + up.price +
     ' combo &rarr;</button>' +
@@ -3337,7 +3337,7 @@ if (TSSC_SERIES.indexOf(CFG.module) < 0) TSSC_SERIES.push(CFG.module);   /* TSSC
 if (!TSSC_SERIES_NAME[CFG.module]) TSSC_SERIES_NAME[CFG.module] = 'UP Police Constable mocks';
 const TSSC_UPGRADE_IF = { 'ssc-cgl-mocks': ['ssc-chsl-mocks'], 'ssc-chsl-mocks': ['ssc-cgl-mocks'], 'ssc-gd-mocks': ['ssc-chsl-mocks'], 'ssc-mts-mocks': [], 'rrb-ntpc-mocks': [], 'rrb-ntpc-ug-mocks': [], 'rrb-sm-mocks': [] };
 /* the combo that gets its own box in step 1 on this page */
-const TSSC_UPSELL_KEY = { 'ssc-cgl-mocks': 'ssc-chsl-mocks', 'ssc-chsl-mocks': 'ssc-cgl-mocks', 'ssc-gd-mocks': 'ssc-chsl-mocks', 'ssc-mts-mocks': 'ssc-gd-mocks', 'rrb-ntpc-mocks': 'rrb-sm-mocks', 'rrb-sm-mocks': 'rrb-ntpc-mocks' };   /* TSSC-RRBCOMBO-V1: RRB NTPC + Station Master */
+const TSSC_UPSELL_KEY = { 'ssc-cgl-mocks': 'ssc-chsl-mocks', 'ssc-chsl-mocks': 'ssc-cgl-mocks', 'ssc-gd-mocks': 'ssc-chsl-mocks', 'ssc-mts-mocks': 'ssc-gd-mocks', 'rrb-ntpc-mocks': 'rrb-sm-mocks', 'rrb-sm-mocks': 'rrb-ntpc-mocks', 'up-police-constable-mocks': 'up-police-si-mocks' };   /* TSSC-RRBCOMBO-V1: RRB NTPC + Station Master */
 async function ownedKeysForBuy(fresh) {
   const u = _auth.currentUser;
   if (!u) return null;

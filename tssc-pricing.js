@@ -201,12 +201,12 @@
      ADDING A COURSE: add its key and name here, and the course in flutter_app/catalog.json. */
   root.TSSC_SERIES_ALL = ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks',
                           'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks', 'rrb-group-d-mocks',
-                          'up-police-constable-mocks'];
+                          'up-police-constable-mocks','up-police-si-mocks'];
   root.TSSC_SERIES_NAMES = {
     'ssc-cgl-mocks': 'SSC CGL mocks', 'ssc-chsl-mocks': 'SSC CHSL mocks', 'ssc-gd-mocks': 'SSC GD mocks',
     'ssc-mts-mocks': 'SSC MTS mocks', 'rrb-ntpc-mocks': 'RRB NTPC mocks',
     'rrb-ntpc-ug-mocks': 'RRB NTPC UG mocks', 'rrb-sm-mocks': 'RRB Station Master mocks',
-    'rrb-group-d-mocks': 'RRB Group D mocks', 'up-police-constable-mocks': 'UP Police Constable mocks',
+    'rrb-group-d-mocks': 'RRB Group D mocks', 'up-police-constable-mocks': 'UP Police Constable mocks', 'up-police-si-mocks': 'UP Police SI mocks',
     'ssc-cpo-mocks': 'SSC CPO mocks',
     'all-mocks': 'Full Access (every mock series)'
   };
