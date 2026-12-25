@@ -15,6 +15,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 | 7 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (13 look-alike pairs read and kept) | done, none failed | Oct – Dec 2026 | not yet |
 | 8 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (13 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
 | 9 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (11 look-alike pairs read and kept) | done, none failed | Nov – Dec 2026 | not yet |
+| 10 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (9 look-alike pairs read and kept) | done, none failed | Jun – Dec 2026 | not yet |
 
 ## Sectional sets
 
@@ -71,4 +72,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 - 25 Dec 2026, Sectional Set 9 (Test 9 of the four sections): 18 questions with figures (Reasoning 7, Quant 11, of which 10 have a solution figure only); General Awareness and English have no docx. Checked against Mocks 1–9 and Sets 1–8. About 140 drafts were tried with `find` and `word` before writing, so the repeat check stopped only one sum (a solid with a radius already used); three sums got new numbers. Two NTPC CBT-2 papers came into the shared bank before this set was added: their question lines were read, none was the same. All 50 Reasoning and Quant answers were solved again in code. The uploader page was not opened this time.
 - `find` with the full draft sentence (30 or more in one call) before writing is the quickest way: fifteen Quant drafts with ordinary numbers turned out to be used already. In mensuration the radii 7, 10.5, 14, 17.5, 21 and 24.5 are used in nearly every solid.
 - When only the shared bank has changed at the last step, publish the CPO store first, then fetch the bank and its `manifest.json` again, run `add` once more (it is safe to repeat) and publish at once.
-- Next: Mock 10, Sectional Set 10.
+- 25 Dec 2026, Mock 10: 20 questions with figures (Reasoning 8, Quant 12, of which 11 have a solution figure only). Checked against Mocks 1–9 and Sectional Sets 1–9. The repeat check stopped ten questions (code words, two letter-number series, a chord sum, spelling words, a grammar point, a General Awareness fact, one option drawing) and nine more were changed after a word count. Set 9 and three papers of other exams came into the stores before this mock was added: reading their question lines showed one solid sum of the same kind that the repeat check had passed, so it was rewritten. 45 of the 50 Reasoning and Quant answers were solved again in code, the other 5 read by eye. The uploader page was not opened this time.
+- Count words with `kit/dedup.py word` or `find`, not with `grep`: two parts of the live bank in `kit/index` are compressed, so a plain search says 0 for words that are used.
+- Read the Quant lines of the other exams' new papers too, not only General Awareness and English, and do it before publishing: the same solid with another number passes the repeat check.
+- Next: Mock 11, Sectional Set 10.
