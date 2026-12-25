@@ -132,6 +132,11 @@ Inside the course entry, one line per list and year:
 | `show` | `true` = show the two level tabs before the first Topper mock is live. Otherwise they appear with the first Topper upload |
 | `nextSel`, `nextTop` | the mocks coming next: `n` = the number shown in that level, `on` = the day as text. Shown as "Next: Mock 9 on 15 Dec" and as dashed "Live on" cards; an entry drops off once that mock is live |
 
+A course with no levels can use `nextSel` too, to show release dates (RRB Group D): `topper` 0, one entry per release batch,
+`n` = the LAST mock of the batch (the card stays until the whole batch is live) and `on` = `"or before 20 Jan\nMocks 51–70"`.
+The app draws the first three entries only. Keep `sel` 0 there: `tssc-mock-years.js` reads the sectional pages (`sec`) as the
+first list and would print the full-mock count on them.
+
 Upload Topper mocks only after an app that knows `mockLevels` is the minimum version (`minVersion`): an older app
 lists them as Mock 61 onwards and offers them as section tests.
 
