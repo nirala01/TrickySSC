@@ -10,6 +10,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../data.dart';
 import '../ui/dark.dart';
@@ -212,6 +213,7 @@ class _SolveAgainViewState extends State<SolveAgainView> {
   @override
   void initState() {
     super.initState();
+    WakelockPlus.enable().catchError((_) {}); // TSSC-AWAKE-V1: screen stays on while solving again
     if (r.ready) {
       _start();
     } else {
@@ -237,6 +239,7 @@ class _SolveAgainViewState extends State<SolveAgainView> {
   @override
   void dispose() {
     _tick?.cancel();
+    WakelockPlus.disable().catchError((_) {}); // TSSC-AWAKE-V1
     _clock.dispose();
     super.dispose();
   }

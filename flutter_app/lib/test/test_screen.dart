@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 import '../ui/dark.dart';
 import '../ui/nav.dart';
 
@@ -521,6 +522,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
     pr.visited.add(pr.current);
     WidgetsBinding.instance.addObserver(this);
     AppUpdater.hold++; // TSSC-INAPPUPDATE-V4: no app update is installed while a test is open
+    WakelockPlus.enable().catchError((_) {}); // TSSC-AWAKE-V1: the phone screen stays on while a test is open
     _start();
     _loadSaved(); // TSSC-PRACSAVE-V1 (TSSC-QSAVE-V1: every test, so the Save icon shows its state)
   }
@@ -530,6 +532,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
     _timer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     if (AppUpdater.hold > 0) AppUpdater.hold--;
+    WakelockPlus.disable().catchError((_) {}); // TSSC-AWAKE-V1
     _scroll.dispose();
     super.dispose();
   }
