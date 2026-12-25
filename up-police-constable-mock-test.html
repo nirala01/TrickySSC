@@ -2876,11 +2876,12 @@ function entSettle() { PENDING = false; try { _entReady(); } catch (e) {} }
 /* UPP_PASS_LIVE: true once a product granting 'up-police-constable-mocks' is ticked Live in
    admin-pricing. Until then the paid mocks stay locked and openBuy shows a note, not a checkout. */
 let UPP_PASS_LIVE = false;
+let UPP_READY = Promise.resolve();   /* settles once admin-pricing has been read (TSSC-UPPASS-V1) */
 (function () {
   try {
     const P = window.TSSC_PRICING;
     if (!P) return;
-    P.load().then(cat => {
+    UPP_READY = P.load().then(cat => {
       UPP_PASS_LIVE = !cat.fallback && P.productsGranting(cat, CFG.module).length > 0;
       const uppP = UPP_PASS_LIVE && P.bestFor(cat, CFG.module);   /* TSSC-UPPASS-V1 */
       if (uppP) document.querySelectorAll('[data-upp-price]').forEach(e => { e.textContent = '\u20b9' + uppP.price; });
@@ -3109,6 +3110,8 @@ window.tsscSoonGuard = tsscSoonGuard;
 
 async function openBuy(card) {
   if (!pop) return;
+  /* TSSC-UPPASS-V1: a ?buy=1 link or a quick tap can come before the prices are read; wait for them (6 s at most) */
+  if (!UPP_PASS_LIVE) await Promise.race([UPP_READY, new Promise(r => setTimeout(r, 6000))]);
   if (!enforcing()) return;                        /* TSSC-NTPC-PREPASS-V1: NTPC pass not live yet — no checkout */
   if (tsscPreLock(card)) return;                   /* TSSC-SM-PRELOCK-V1 */
   if (tsscSoonGuard(card)) return;                 /* TSSC-GD-SOON-V1 */
