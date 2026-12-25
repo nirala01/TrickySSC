@@ -113,3 +113,27 @@ def tower(ax, H, d1, d2, s, a1, a2, hl, dl):
         note(ax, d * s, -0.3, a, 10)
     ax.plot([0, d2 * s + 0.3], [H * s, H * s], 'k', lw=0.8, ls='--')
     note(ax, -1.3, H * s / 2, hl, 11, BLUE); dim(ax, d1 * s, -0.75, d2 * s, -0.75, dl, off=(0, -0.3))
+
+# ---- helpers added with batch 2 (sets 03-05)
+RED = '#c0392b'
+def seg(ax, p, q, col='black', lw=1.4, ls='-'): ax.plot([p[0], q[0]], [p[1], q[1]], color=col, lw=lw, ls=ls)
+def poly(ax, pts, fc=FILL, lw=1.4): ax.add_patch(Polygon(pts, fc=fc, ec='black', lw=lw))
+def circ(ax, c, r, fc='none', lw=1.3, col='black', ls='-'): ax.add_patch(Circle(c, r, fc=fc, ec=col, lw=lw, ls=ls))
+def labels(ax, items, size=13, color='black'):
+    for x, y, t in items: note(ax, x, y, t, size, color)
+def rtri(out, b, h, lb, lh, lhyp, size=(4.4, 3.4), ang=None):      # right triangle, right angle at the lower left corner
+    fig, ax = new(*size); k = 4 / max(b, h); b, h = b * k, h * k; poly(ax, [(0, 0), (b, 0), (0, h)])
+    ax.add_patch(Rectangle((0, 0), .25, .25, fc='none', ec='black')); note(ax, b / 2, -.32, lb, 13, BLUE); ax.text(-.15, h / 2, lh, ha='right', va='center', fontsize=13, color=BLUE)
+    ax.text(b / 2 + .15, h / 2 + .15, lhyp, ha='left', va='bottom', fontsize=13, color=RED)
+    if ang: note(ax, b - .75, .18, ang, 12)
+    save(fig, ax, out)
+def cuboid(out, l, b, h, ll, lb, lh, size=(4.8, 3.6), title=None):
+    fig, ax = new(*size); k = 4 / l; l, b, h = l * k, b * k * .45, h * k; dx, dy = b * .9, b * .7
+    poly(ax, [(0, 0), (l, 0), (l, h), (0, h)]); poly(ax, [(0, h), (l, h), (l + dx, h + dy), (dx, h + dy)], '#eef4fc'); poly(ax, [(l, 0), (l + dx, dy), (l + dx, h + dy), (l, h)], '#c7d9f1')
+    note(ax, l / 2, -.28, ll, 13, BLUE); ax.text(l + dx / 2 + .15, dy / 2 - .12, lb, fontsize=13, color=BLUE, ha='left', va='top'); ax.text(-.15, h / 2, lh, fontsize=13, color=BLUE, ha='right', va='center')
+    if title: note(ax, (l + dx) / 2, h + dy + .35, title, 12)
+    save(fig, ax, out)
+def numline(out, a, b, marks, closed=(), openp=(), size=(6, 1.4)):
+    fig, ax = plt.subplots(figsize=size); ax.axis('off'); ax.plot([a, b], [0, 0], 'k', lw=1.3)
+    for m in marks: ax.plot([m, m], [-.1, .1], 'k', lw=1); ax.text(m, -.35, str(m).replace('-', '−'), ha='center', fontsize=11)
+    ax.plot(closed, [0] * len(closed), 'o', color=RED); ax.plot(openp, [0] * len(openp), 'o', mfc='white', mec=RED); ax.set_ylim(-.6, .4); fig.savefig(out, dpi=150, bbox_inches='tight', facecolor='white'); plt.close(fig); print(out)
