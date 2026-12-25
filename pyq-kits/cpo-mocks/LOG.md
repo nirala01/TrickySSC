@@ -13,6 +13,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 | 5 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (13 look-alike pairs read and kept) | done, none failed | Nov – Dec 2026 | not yet |
 | 6 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (12 look-alike pairs read and kept) | done, none failed | Oct – Dec 2026 | not yet |
 | 7 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (13 look-alike pairs read and kept) | done, none failed | Oct – Dec 2026 | not yet |
+| 8 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (13 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
 
 ## Sectional sets
 
@@ -55,4 +56,6 @@ Numbers only, never question text (public repo). Update after every mock and set
 - A fact with a word count of zero is what every chat of the same day picks. When a new set comes into the store, read its question lines one by one, also for the zero-count facts.
 - 25 Dec 2026, Sectional Set 6 (Test 6 of the four sections): 20 questions with figures (Reasoning 8, Quant 12, of which 10 have a solution figure only); General Awareness and English have no docx. Checked against Mocks 1–7 and Sets 1–5. The repeat check stopped five questions (sums, a code word, a spelling word, a passive sentence), and seven were rewritten. Mock 7 came into the store before this set was added: reading its question lines showed four questions of the same kind that the repeat check had passed (one figure count, one cost sum in economics, one profit sum, one line-and-axis sum), so all four were rewritten. The uploader page was not opened this time.
 - `checks.py` wants 3 steps in an easy and 4 in a moderate Quant solution: when a question is rewritten late, count the steps before the build.
-- Next: Mock 8, Sectional Set 7.
+- 25 Dec 2026, Mock 8: 20 questions with figures (Reasoning 8, Quant 12, of which 11 have a solution figure only). Checked against Mocks 1–7 and Sectional Sets 1–6. The repeat check stopped one constitution fact and one discount sum; one folk song, one preposition and two more constitution facts were changed after a word count, and one trapezium sum after reading a paper of another exam that came into the bank before the last step. All 50 Reasoning and Quant answers were solved again in code. The uploader page was not opened this time.
+- Embedded figure: test the wrong options at every size and place, not only at the size drawn. One wrong option of Mock 8 was hidden in the figure at another size and had to be redrawn.
+- Next: Mock 9, Sectional Set 7.
