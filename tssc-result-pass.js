@@ -170,6 +170,7 @@
         single('chsl', 'ssc-chsl-mocks', 'ssc-cgl-mocks', 'ssc-chsl-mock-test.html', 'SSC CHSL', '120 mocks') +
         single('gd', 'ssc-gd-mocks', 'ssc-chsl-mocks', 'ssc-gd-mock-test.html', 'SSC GD', '60 mocks') +
         single('mts', 'ssc-mts-mocks', '', 'ssc-mts-mock-test.html', 'SSC MTS', '60 mocks') +
+        single('upc', 'up-police-constable-mocks', '', 'up-police-constable-mock-test.html', 'UP Police Constable', '50 full + 200 sectional mocks') +
       '</div>' +
       '<p class="rp-band">Hindi and English \u00B7 Sectional timing</p>' +
     '</div>' +
