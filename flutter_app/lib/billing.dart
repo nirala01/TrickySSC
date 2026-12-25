@@ -819,6 +819,7 @@ class Billing with WidgetsBindingObserver {
     }
     // combos that include this exam, from admin-pricing
     final combos = <String, String>{}; // play id -> label
+    final comboNote = <String, String>{}; // TSSC-UPSIPASS-V1: play id -> the line written in admin pricing (e.g. SI mocks live by 31 Jan)
     // TSSC-SM-PRICING-V1: as on the website, this exam's own pass is sold only while a live admin-pricing
     // product grants it (a new course stays locked until its pass is switched Live in admin pricing).
     var passLive = false;
@@ -829,6 +830,7 @@ class Billing with WidgetsBindingObserver {
       if (g.length == 1 && g.first == exam.pass) passLive = true;
       final id = g.contains(exam.pass) && g.length < exams.length ? comboProduct(g) : null;
       if (id != null) combos[id] = '${p['label'] ?? ''}'.replaceAll(' Mock Tests (Combo)', ' Combo');
+      if (id != null) comboNote[id] = '${p['blurb'] ?? ''}'.trim();
     }
     List<ProductDetails> products = [];
     var available = false;
@@ -925,7 +927,7 @@ class Billing with WidgetsBindingObserver {
               const SizedBox(height: 14),
               if (all != null) option(all, 'Full Access · All Mocks Pass', 'Every exam: ${exams.map((e) => e.short).join(', ')}', best: true),
               for (final e in combos.entries)
-                if (find(e.key) != null) option(find(e.key)!, e.value.isEmpty ? 'Combo' : e.value, 'Two mock series in one pass'),
+                if (find(e.key) != null) option(find(e.key)!, e.value.isEmpty ? 'Combo' : e.value, (comboNote[e.key] ?? '').isNotEmpty ? comboNote[e.key]! : 'Two mock series in one pass'),
               if (one != null) option(one, '${exam.name} Mock Pass', exam.subjects.isEmpty ? 'All ${exam.mocks}' : 'All ${exam.mocks} + subject mocks'),
               if (one == null && all == null && combos.keys.every((k) => find(k) == null))
                 Padding(
