@@ -30,7 +30,7 @@ BoxDecoration softWell({double radius = 16}) => BoxDecoration(
 TextStyle baloo(double size, {Color color = const Color(0xFF1E1B4B), FontWeight weight = FontWeight.w800, double height = 1.1}) =>
     GoogleFonts.baloo2(fontSize: size, fontWeight: weight, color: fgc(color), height: height);
 
-/// TSSC-T2TIMING-V1: SSC CGL Tier 2 mocks and the CGL All India Challenge run on the SSC CGL 2026 timing.
+/// TSSC-T2TIMING-V1: SSC CGL Tier 2 mocks, the CGL All India Challenge and (TSSC-CHSLT2-V1) SSC CHSL Tier 2 mocks run on the 2026 timing.
 const cglT2Timing = 'New 2026 timing: Maths 30 · Reasoning 30 · English 40 · GA 20 · Computer 15 min. Each part locks when its time ends.';
 
 /// The amber timing notice: a slim strip under a Start button, or ([box]) a highlighted box on the start screen.

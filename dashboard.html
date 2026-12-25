@@ -1119,7 +1119,7 @@ window.aicHeldNotice=function(held){
    change are converted from their saved subject data), and the Computer score is kept apart in computerMarks. */
 window.tsscMeritNorm=function(a){
   try{
-    if(!a||a._meritDone||a.exam!=='ssc-cgl') return a;
+    if(!a||a._meritDone||(a.exam!=='ssc-cgl'&&a.exam!=='ssc-chsl')) return a;   /* TSSC-CHSLT2-V1: SSC CHSL Tier II too (360 marks) */
     if(!(a.tier==='tier2'||/tier2|tier-2|tier_2/i.test(String(a.paperId||'')+String(a.mockId||'')))) return a;
     if(a.testKind==='mock-subject'||a.testKind==='pyq-subject'||a.type==='chapterwise'||a.type==='pyq-chapter') return a;
     var st=(a.subjectStats&&typeof a.subjectStats==='object')?a.subjectStats:{}, sm=(a.subjectMarks&&typeof a.subjectMarks==='object')?a.subjectMarks:{};
@@ -1128,7 +1128,7 @@ window.tsscMeritNorm=function(a){
     if(!k||ks.length<2) return a;
     if(a.marks===undefined||a.marks===null||a.marks==='') return a;
     var s=st[k]||{}, cc=parseInt(s.correct)||0, cw=parseInt(s.wrong)||0, ck=parseInt(s.skip)||0, cq=cc+cw+ck;
-    var cm=(sm[k]!==undefined)?(Number(sm[k])||0):(cc*3-cw), cmax=cq?cq*3:(Number(a.computerMax)||60);
+    var cm=(sm[k]!==undefined)?(Number(sm[k])||0):(cc*3-cw), cmax=cq?cq*3:(Number(a.computerMax)||(a.exam==='ssc-chsl'?45:60));
     var r1=function(x){ return Math.round(x*10)/10; };
     if(!a.meritV){
       var total=parseInt(a.total)||0, max0=a.maxMarks?Number(a.maxMarks):total*3;
@@ -1150,13 +1150,14 @@ window.tsscMeritRow=function(r,key){
   try{
     if(!r||r.meritV) return r;
     key=String(key||r.paperId||'');
-    if(!/^ssc-cgl[_-]/i.test(key)||!/tier[-_]?2|aic_mock/i.test(key)||key.indexOf('__')>=0) return r;
+    var chsl=/^ssc-chsl[_-].*tier[-_]?2/i.test(key), CM=chsl?45:60;   /* TSSC-CHSLT2-V1 */
+    if((!chsl&&(!/^ssc-cgl[_-]/i.test(key)||!/tier[-_]?2|aic_mock/i.test(key)))||key.indexOf('__')>=0) return r;
     var sm=r.subjectMarks||{}, ks=Object.keys(sm), ck=null;
     for(var i=0;i<ks.length;i++){ if(/comput|\u0915\u0902\u092a\u094d\u092f\u0942\u091f\u0930/i.test(ks[i])){ ck=ks[i]; break; } }
     if(!ck||ks.length<2) return r;
     var cm=Number(sm[ck])||0; r.marks=Math.round(((Number(r.marks)||0)-cm)*10)/10;
-    if(Number(r.maxMarks)>60){ r.maxMarks=Number(r.maxMarks)-60; r.accuracy=Math.round(r.marks/r.maxMarks*1000)/10; }
-    r.computerMarks=cm; r.computerMax=60; r.meritV=1;
+    if(Number(r.maxMarks)>CM){ r.maxMarks=Number(r.maxMarks)-CM; r.accuracy=Math.round(r.marks/r.maxMarks*1000)/10; }
+    r.computerMarks=cm; r.computerMax=CM; r.meritV=1;
   }catch(e){}
   return r;
 };

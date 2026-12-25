@@ -1673,9 +1673,12 @@ const TG_IS_AIC      = /^ssc-(cgl|chsl)_aic_mock\d+/i.test(new URLSearchParams(l
    (English, Reasoning, Maths, General Awareness), no going back. Was one 60-minute clock. */
 const TG_IS_AICT1    = /^ssc-chsl_aic_mock\d+/i.test(new URLSearchParams(location.search).get('mockId')||'');
 /* TSSC-T2TIME-V1 (2026-11-22) — the regular SSC CGL Tier II mocks (ssc-cgl_tier2_mockN) now run on the SSC CGL 2026 timing too:
-   five separately timed parts, 30-30-40-20-15, in paper order, no going back. CHSL Tier 2 and Paper II / III are unchanged. */
+   five separately timed parts, 30-30-40-20-15, in paper order, no going back. Paper II / III are unchanged.
+   TSSC-CHSLT2-V1 (2026-12-25): SSC CHSL Tier II mocks (ssc-chsl_tier2_mockN) too, as the SSC CHSL 2026 notice says. */
 const TG_IS_CGLT2    = /^ssc-cgl_tier2_mock\d+/i.test(new URLSearchParams(location.search).get('mockId')||'');
-const T2_FIVE        = TG_IS_CGLT2 || (TG_IS_AIC && !TG_IS_AICT1);
+const TG_IS_CHSLT2   = /^ssc-chsl_tier2_mock\d+/i.test(new URLSearchParams(location.search).get('mockId')||'');
+const T2_FIVE        = TG_IS_CGLT2 || TG_IS_CHSLT2 || (TG_IS_AIC && !TG_IS_AICT1);
+const T2_EXAM26      = TG_IS_CHSLT2 ? 'SSC CHSL 2026' : 'SSC CGL 2026';
 const AIC_NAME       = TG_IS_AICT1 ? 'SSC CHSL Tier 1' : 'SSC CGL Tier 2';
 const AIC_PAGE       = TG_IS_AICT1 ? 'ssc-chsl-tier-1-all-india-challenge-mock.html' : 'ssc-cgl-tier-2-all-india-challenge-mock.html';
 let AIC_CTX=null;    /* { mode:'live'|'practice', round, r, mod } once the challenge gate has let the student in */
@@ -1900,15 +1903,15 @@ function t2FiveApplyUi(){
   if(!T2_FIVE) return;
   const lis=[...document.querySelectorAll('.instr-list li')];
   const l0=lis.find(x=>/sectional test/.test(x.textContent));
-  if(l0) l0.innerHTML='<span style="display:block;background:#FEF3C7;border:1.5px solid #F59E0B;border-radius:8px;padding:8px 10px;color:#78350F;"><strong>&#9201; New SSC CGL 2026 timing.</strong> Five separate clocks, in this order: <strong>Maths 30 min</strong>, <strong>Reasoning 30 min</strong>, <strong>English 40 min</strong>, <strong>General Awareness 20 min</strong>, <strong>Computer 15 min</strong> &mdash; <strong>135 minutes</strong> in total. Time saved in one part is <strong>not</strong> carried to the next.</span>';
+  if(l0) l0.innerHTML='<span style="display:block;background:#FEF3C7;border:1.5px solid #F59E0B;border-radius:8px;padding:8px 10px;color:#78350F;"><strong>&#9201; New '+T2_EXAM26+' timing.</strong> Five separate clocks, in this order: <strong>Maths 30 min</strong>, <strong>Reasoning 30 min</strong>, <strong>English 40 min</strong>, <strong>General Awareness 20 min</strong>, <strong>Computer 15 min</strong> &mdash; <strong>135 minutes</strong> in total. Time saved in one part is <strong>not</strong> carried to the next.</span>';
   const l1=lis.find(x=>/Submit Section/.test(x.textContent));
   if(l1) l1.innerHTML='You can move freely <strong>within the open part</strong>. Once you click <strong>Submit Section</strong> (or its clock reaches zero), that part is <strong>locked permanently</strong> and the next part opens. You cannot go back.';
   const li=lis.find(x=>/timed sections/.test(x.textContent));
-  if(li) li.innerHTML='This paper follows the <strong>new SSC CGL 2026 Tier II sectional timing</strong>: <strong>Maths 30 min</strong>, <strong>Reasoning 30 min</strong>, <strong>English 40 min</strong>, <strong>General Awareness 20 min</strong> and <strong>Computer 15 min</strong>. Each part has its own clock; when its time is over the next part opens and you cannot go back.';
+  if(li) li.innerHTML='This paper follows the <strong>new '+T2_EXAM26+' Tier II sectional timing</strong>: <strong>Maths 30 min</strong>, <strong>Reasoning 30 min</strong>, <strong>English 40 min</strong>, <strong>General Awareness 20 min</strong> and <strong>Computer 15 min</strong>. Each part has its own clock; when its time is over the next part opens and you cannot go back.';
   const li2=lis.find(x=>/within the active section/.test(x.textContent));
   if(li2) li2.innerHTML='Only <strong>one part is open at a time</strong>. Parts you have not reached, and parts already submitted, are <strong>locked</strong> (shown with 🔒).';
   const qn=document.querySelector('#tsscQS .tqs-note');
-  if(qn&&!TG_IS_AIC) qn.innerHTML='<strong style="color:#B45309;">&#9201; New SSC CGL 2026 timing:</strong> Maths 30 &middot; Reasoning 30 &middot; English 40 &middot; GA 20 &middot; Computer 15 min. You cannot go back to a part.';
+  if(qn&&!TG_IS_AIC) qn.innerHTML='<strong style="color:#B45309;">&#9201; New '+T2_EXAM26+' timing:</strong> Maths 30 &middot; Reasoning 30 &middot; English 40 &middot; GA 20 &middot; Computer 15 min. You cannot go back to a part.';
 }
 /* TSSC-AICOPEN-V1 (2026-11-29) — a challenge paper stays open after it goes live. A ranked attempt submitted before the
    paper's first result time is held back until then; one submitted after it gets score, rank and solutions at once. */
@@ -2384,7 +2387,7 @@ async function loadTest(){
     if(_instrUser) _instrUser.textContent=currentUser?.displayName||'Student';
     const _instrMax=document.getElementById('instrMaxMarks');
     if(_instrMax){ _instrMax.textContent=questions.length*MARK_CORRECT;
-      try{ const _cq=(TG_IS_CHSL||String(exam||'').toLowerCase()!=='ssc-cgl'||MARK_CORRECT!==3)?0:questions.filter(q=>/comput|\u0915\u0902\u092a\u094d\u092f\u0942\u091f\u0930/i.test(String(q.subject||q.section||''))).length;   /* TSSC-MERIT390-V1 */
+      try{ const _cq=(!/^ssc-(cgl|chsl)$/i.test(String(exam||''))||MARK_CORRECT!==3)?0:questions.filter(q=>/comput|\u0915\u0902\u092a\u094d\u092f\u0942\u091f\u0930/i.test(String(q.subject||q.section||''))).length;   /* TSSC-MERIT390-V1 */
         if(_cq&&_cq<questions.length){ _instrMax.textContent=(questions.length-_cq)*MARK_CORRECT; if(!document.getElementById('instrMeritNote')){ const _n=document.createElement('span'); _n.id='instrMeritNote'; _n.innerHTML=' &nbsp;&bull;&nbsp; Computer ('+_cq+' Qs) is <strong>qualifying only</strong> &mdash; its marks are not added to your score or rank'; _instrMax.parentNode.appendChild(_n); } } }catch(e){} }
     if(REVIEW_ID){ await tsscEnterReview(); return; }   /* TSSC-REVIEW-V1 */
     document.getElementById('loader').style.display='none';
@@ -3327,11 +3330,11 @@ async function rgApply(){
   }
 }
 /* TSSC-MERIT390-V1 (2026-12-01) — SSC CGL Tier II Paper I: SSC makes the merit on Maths + Reasoning + English +
-   General Awareness (390 marks). The Computer Knowledge module is qualifying only, so it is scored separately and
+   General Awareness (390 marks; SSC CHSL Tier II: 360 marks, TSSC-CHSLT2-V1). The Computer Knowledge module is qualifying only, so it is scored separately and
    kept out of the marks, percentage, rank and leaderboard. Returns null for every other paper. */
 function tsscMeritSplit(subjectStats, subjMarks){
   try{
-    if(TG_IS_CHSL||String(exam||'').toLowerCase()!=='ssc-cgl' || MARK_CORRECT!==3) return null;
+    if(!/^ssc-(cgl|chsl)$/i.test(String(exam||'')) || MARK_CORRECT!==3) return null;
     const ks=Object.keys(subjectStats||{}); if(ks.length<2) return null;
     const k=ks.find(x=>/comput|\u0915\u0902\u092a\u094d\u092f\u0942\u091f\u0930/i.test(x)); if(!k) return null;
     const st=subjectStats[k], max=((st.correct||0)+(st.wrong||0)+(st.skip||0))*MARK_CORRECT, m=Number(subjMarks[k])||0;

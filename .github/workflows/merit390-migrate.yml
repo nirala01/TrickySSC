@@ -1,12 +1,18 @@
-name: Convert CGL Tier 2 scores to 390
+name: Convert Tier 2 scores to merit marks (CGL 390, CHSL 360)
 
 # TSSC-MERIT390-V1 — one-time job. SSC CGL Tier II Paper I is ranked on 390 marks (Computer is qualifying).
 # Converts the attempts, leaderboard rows and topper records saved before 2026-12-01.
+# TSSC-CHSLT2-V1 (2026-12-25): choose ssc-chsl for SSC CHSL Tier II (360 marks), saved before 2026-12-25.
 # Run it from the Actions tab: first as it is (dry run, only a report), then with "apply" ticked.
 
 on:
   workflow_dispatch:
     inputs:
+      exam:
+        description: 'Exam'
+        type: choice
+        options: [ssc-chsl, ssc-cgl]
+        default: ssc-chsl
       apply:
         description: 'Write the changes (leave unticked for a report only)'
         type: boolean
@@ -33,4 +39,4 @@ jobs:
         run: pip install --quiet google-cloud-firestore google-auth
 
       - name: Convert
-        run: python scripts/merit390_migrate.py ${{ github.event.inputs.apply == 'true' && '--apply' || '' }}
+        run: python scripts/merit390_migrate.py --exam ${{ github.event.inputs.exam }} ${{ github.event.inputs.apply == 'true' && '--apply' || '' }}

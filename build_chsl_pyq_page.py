@@ -330,6 +330,8 @@ def row_html(p):
     meta = TIER_META[p["tier"]]
     q_count = max(p["en"], p["hi"])
     marks = q_count * meta["perQ"]
+    if meta["perQ"] == 3 and q_count > 120:
+        marks = 360          # TSSC-CHSLT2-V1: Tier II merit is on 360 marks, the 15 Computer questions are qualifying only
     date = fmt_date(real_date(p))
     shift = p["shift"] or "Full Paper"
     s_num = re.search(r"Shift[- ]?(\d+)", p["shift"] or "", re.I)

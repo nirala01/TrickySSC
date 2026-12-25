@@ -1136,7 +1136,7 @@ final RegExp _meritComputerRe = RegExp('comput|\u0915\u0902\u092a\u094d\u092f\u0
 /// Attempts saved before the change are converted from their saved subject data.
 Map<String, dynamic> meritNorm(Map<String, dynamic> a) {
   try {
-    if (a['exam'] != 'ssc-cgl' || a['_meritDone'] == true) return a;
+    if ((a['exam'] != 'ssc-cgl' && a['exam'] != 'ssc-chsl') || a['_meritDone'] == true) return a; // TSSC-CHSLT2-V1: CHSL Tier II too (360 marks)
     final ids = '${a['paperId'] ?? ''}${a['mockId'] ?? ''}';
     if (!(a['tier'] == 'tier2' || RegExp(r'tier2|tier-2|tier_2', caseSensitive: false).hasMatch(ids))) return a;
     if (a['testKind'] == 'mock-subject' || a['testKind'] == 'pyq-subject' || a['type'] == 'chapterwise' || a['type'] == 'pyq-chapter') return a;
@@ -1161,7 +1161,7 @@ Map<String, dynamic> meritNorm(Map<String, dynamic> a) {
     final cc = n(s['correct']), cw = n(s['wrong']), cs = n(s['skip']);
     final cq = cc + cw + cs;
     final cm = sm[ck] != null ? d(sm[ck]) : (cc * 3 - cw).toDouble();
-    final cmax = cq > 0 ? cq * 3.0 : (d(a['computerMax']) > 0 ? d(a['computerMax']) : 60.0);
+    final cmax = cq > 0 ? cq * 3.0 : (d(a['computerMax']) > 0 ? d(a['computerMax']) : (a['exam'] == 'ssc-chsl' ? 45.0 : 60.0));
     if (a['meritV'] == null) {
       final max0 = d(a['maxMarks']) > 0 ? d(a['maxMarks']) : n(a['total']) * 3.0;
       if (max0 - cmax <= 0) return a;

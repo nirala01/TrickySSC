@@ -135,7 +135,7 @@ class Rules {
   final bool tier2; // CGL / CHSL Tier 2 (mock-test-tier2.html, test-tier2.html)
   final bool paper; // CGL Tier II Paper II (Statistics) / Paper III (Finance & Economics): 100 Qs, +2 / −0.5, one 2-hour clock
   final bool aic; // an All India Challenge Mock (SSC CGL Tier 2 or SSC CHSL Tier 1)
-  final bool aicParts; // the CGL Tier 2 one: Tier 2 marking, five separately timed parts (CHSL: four 15-minute parts)
+  final bool aicParts; // Tier 2 marking, five separately timed parts: the CGL challenge, CGL and CHSL Tier 2 mocks (CHSL Tier 1 challenge: four 15-minute parts)
   /// TSSC-OPENCAT-V1: the paper's pattern when it is written in catalog.json ("papers"): marking and clock come from it.
   final PaperDef? def;
   /// TSSC-UPCW-V1: a bank chapter test taken inside a UP Police course carries that course's marks (no negative marking).
@@ -150,7 +150,7 @@ class Rules {
         gd = ex?.partD ?? false,
         tier2 = (mockId.contains('_tier2_') && oldT2Of(mockId).isEmpty) || mockId.startsWith('ssc-cgl_aic_'),
         aic = mockId.contains('_aic_'),
-        aicParts = mockId.startsWith('ssc-cgl_aic_') || (RegExp(r'^ssc-cgl_tier2_mock\d').hasMatch(mockId) && !mockId.contains('__')),   // from 22 Nov 2026 the regular CGL Tier 2 mocks too
+        aicParts = mockId.startsWith('ssc-cgl_aic_') || (RegExp(r'^ssc-(cgl|chsl)_tier2_mock\d').hasMatch(mockId) && !mockId.contains('__')),   // from 22 Nov 2026 the regular CGL Tier 2 mocks too; TSSC-CHSLT2-V1 (25 Dec 2026): the CHSL ones as well
         paper = mockId.contains('_paper2_') || mockId.contains('_paper3_') || oldT2Of(mockId).isNotEmpty,   // TSSC-T2OLD-V1: one 2-hour clock too
         def = ex?.paperOfId(mockId);
 
@@ -212,7 +212,7 @@ class Rules {
     if (oldT2Of(mockId).isNotEmpty) return 'Old-pattern Tier 2 paper: one subject on a single 2-hour clock, 200 marks. Move freely between the questions.';
     if (paper) return 'One paper on a single 2-hour clock. Move freely between the parts.';
     if (aic && !aicParts) return 'New SSC CHSL 2026 timing. Four separately timed parts of 15 minutes each, in order: English, Reasoning, Maths, General Awareness. You cannot go back to a finished part.';
-    if (aicParts) return 'New SSC CGL 2026 timing. Five separately timed parts, in order: Maths 30 min, Reasoning 30, English 40, General Awareness 20, Computer 15. You cannot go back to a finished part.';
+    if (aicParts) return 'New SSC ${mockId.startsWith('ssc-chsl') ? 'CHSL' : 'CGL'} 2026 timing. Five separately timed parts, in order: Maths 30 min, Reasoning 30, English 40, General Awareness 20, Computer 15. You cannot go back to a finished part.';
     if (tier2) return 'Section I (Maths + Reasoning) 60 min, Section II (English + GA) 60 min, Section III (Computer) 15 min. Move freely inside the open section.';
     final note = (ex?.timingNote ?? '').isEmpty ? '' : ' ${ex!.timingNote}';
     final min = ex?.unitMin ?? 15;
@@ -768,7 +768,7 @@ Future<Paper> loadPaper(String mockId, String lang, {String? partD, String title
       units.add(Unit('${def.name} paper', 0, qs.length - 1, rules.defMin * 60)); // TSSC-TABMIN-V1: a tab's own minutes
     }
   } else if (rules.aicParts) {
-    // CGL Tier 2 All India Challenge: every part on its own clock, in paper order, no going back
+    // CGL Tier 2 All India Challenge, CGL and CHSL Tier 2 mocks: every part on its own clock, in paper order, no going back
     const mins = {'Quant': 30, 'Reasoning': 30, 'English': 40, 'Gen. Awareness': 20, 'Computer': 15};
     for (var i = 0; i < sections.length; i++) {
       final c = canonSubject(sections[i].label);
@@ -1107,10 +1107,11 @@ Result scorePaper(Paper p, Progress pr) {
     }
   }
   // SSC CGL Tier II Paper I (regular mocks, previous-year papers, All India Challenge): merit is on 390 marks,
-  // the Computer module is qualifying only. Not for CHSL, Paper II / III or a single-subject section.
+  // the Computer module is qualifying only. TSSC-CHSLT2-V1: SSC CHSL Tier II mocks and previous-year papers too (360 marks).
+  // Not for Paper II / III or a single-subject section.
   double? compMarks, compMax;
   final ck = _computerKey(subj.keys);
-  if (ck != null && rules.pos == 3 && rules.mockId.toLowerCase().startsWith('ssc-cgl') && !rules.mockId.contains('__')) {
+  if (ck != null && rules.pos == 3 && RegExp(r'^ssc-(cgl|chsl)_').hasMatch(rules.mockId.toLowerCase()) && !rules.mockId.contains('__')) {
     final c = subj[ck]!;
     compMarks = _r1(c.marks);
     compMax = (c.correct + c.wrong + c.skip) * rules.pos;

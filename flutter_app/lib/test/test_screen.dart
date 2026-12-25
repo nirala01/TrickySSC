@@ -77,7 +77,7 @@ class _TestFlowState extends State<TestFlow> {
         s.remaining = [[for (var i = 0; i < s.remaining.length; i++) if (i >= s.unit) s.remaining[i]].fold(0, (a, b) => a + b)];
         s.unit = 0;
       }
-      // TSSC-T2TIMING-V1: a CGL Tier 2 mock paused under the old three-section timing cannot be resumed
+      // TSSC-T2TIMING-V1: a CGL or CHSL Tier 2 mock paused under the old three-section timing cannot be resumed
       // on the five timed parts: the saved state is dropped and the paper starts fresh
       final stale = s != null && s.remaining.length != p.units.length;
       if (stale) {

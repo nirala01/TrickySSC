@@ -11,11 +11,12 @@ what was saved before:
   qstats/{paper}.top.m               the best attempt's marks, without its Computer answers
 
 Only full Paper I attempts of SSC CGL Tier II that carry a Computer subject are touched (regular mocks,
-previous-year papers, All India Challenge). SSC CHSL, Paper II / III, subject-wise and chapter tests are left
+previous-year papers, All India Challenge), or of SSC CHSL Tier II with --exam ssc-chsl. Paper II / III, subject-wise and chapter tests are left
 alone. Every converted document gets meritV = 1, so the job can be run again safely.
 
   python scripts/merit390_migrate.py            # dry run: report only
   python scripts/merit390_migrate.py --apply    # write
+  python scripts/merit390_migrate.py --exam ssc-chsl [--apply]      # TSSC-CHSLT2-V1: SSC CHSL Tier II, 405 -> 360 marks
 
 Needs the secret FIREBASE_SERVICE_ACCOUNT (Firebase service-account JSON key).
 """
@@ -25,6 +26,7 @@ from collections import defaultdict
 COMP = re.compile(r"comput|कंप्यूटर", re.I)
 LANG = re.compile(r"([_\-])(hi|en|hindi|english)$", re.I)
 T2   = re.compile(r"tier2|tier-2|tier_2", re.I)
+EXAM, NAME, MERIT, COMP_MAX = "ssc-cgl", "SSC CGL", 390, 60      # set in main() by --exam
 
 
 def r1(x):
@@ -53,7 +55,7 @@ def lb_key(a):
 
 
 def is_full_cgl_t2(a):
-    if a.get("exam") != "ssc-cgl":
+    if a.get("exam") != EXAM:
         return False
     if not (a.get("tier") == "tier2" or T2.search(str(a.get("paperId") or "") + str(a.get("mockId") or ""))):
         return False
@@ -73,13 +75,17 @@ def split_attempt(a):
     cc, cw, ck = int(num(s.get("correct"))), int(num(s.get("wrong"))), int(num(s.get("skip")))
     cq = cc + cw + ck
     cm = num(sm[k]) if k in sm else (cc * 3 - cw)
-    return r1(cm), (cq * 3 if cq else 60)
+    return r1(cm), (cq * 3 if cq else COMP_MAX)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--exam", choices=["ssc-cgl", "ssc-chsl"], default="ssc-cgl")
     args = ap.parse_args()
+    global EXAM, NAME, MERIT, COMP_MAX
+    if args.exam == "ssc-chsl":
+        EXAM, NAME, MERIT, COMP_MAX = "ssc-chsl", "SSC CHSL", 360, 45
 
     key = os.environ.get("FIREBASE_SERVICE_ACCOUNT", "").strip()
     if not key:
@@ -95,13 +101,13 @@ def main():
         print(s, flush=True)
         out.append(s)
 
-    say(f"## SSC CGL Tier II — scores to the 390-mark basis ({'APPLIED' if args.apply else 'dry run, nothing written'})")
+    say(f"## {NAME} Tier II — scores to the {MERIT}-mark basis ({'APPLIED' if args.apply else 'dry run, nothing written'})")
 
     # ---------- 1. attempts ----------
     todo, boards = [], set()
     seen = skipped_nosubj = already = 0
     best = defaultdict(list)          # (uid, board) -> [(marks incl. Computer, computer marks, computer max)]
-    for snap in db.collection("attempts").where("exam", "==", "ssc-cgl").stream():
+    for snap in db.collection("attempts").where("exam", "==", EXAM).stream():
         a = snap.to_dict() or {}
         if not is_full_cgl_t2(a):
             continue
@@ -138,8 +144,12 @@ def main():
         say(f"    - `{k}`: {m_old} / {upd['maxMarks'] + upd['computerMax']}  ->  **{upd['marks']} / {upd['maxMarks']}**  (Computer {upd['computerMarks']} / {upd['computerMax']})")
 
     # ---------- 2. leaderboards ----------
-    for n in range(1, 13):
-        boards.add(f"ssc-cgl_aic_mock{n}")
+    if EXAM == "ssc-cgl":
+        for n in range(1, 13):
+            boards.add(f"ssc-cgl_aic_mock{n}")
+    else:
+        for n in range(1, 41):
+            boards.add(f"ssc-chsl_tier2_mock{n}")
     variants = set()
     for b in boards:
         variants.update([b, b + "_en", b + "_hi"])
@@ -159,7 +169,7 @@ def main():
             m_old = num(r.get("marks"))
             cm = cmax = None
             if ck:
-                cm, cmax = r1(num(sm[ck])), 60
+                cm, cmax = r1(num(sm[ck])), COMP_MAX
             for (om, c, cx) in best.get((snap.id, base), []):      # the attempt this row came from knows the real split
                 if abs(om - m_old) < 0.06:
                     if cm is None:

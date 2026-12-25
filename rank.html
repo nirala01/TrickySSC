@@ -182,13 +182,14 @@ const meritRow=function(r,key){
   try{
     if(!r||r.meritV) return r;
     key=String(key||r.paperId||'');
-    if(!/^ssc-cgl[_-]/i.test(key)||!/tier[-_]?2|aic_mock/i.test(key)||key.indexOf('__')>=0) return r;
+    var chsl=/^ssc-chsl[_-].*tier[-_]?2/i.test(key), CM=chsl?45:60;   /* TSSC-CHSLT2-V1 */
+    if((!chsl&&(!/^ssc-cgl[_-]/i.test(key)||!/tier[-_]?2|aic_mock/i.test(key)))||key.indexOf('__')>=0) return r;
     var sm=r.subjectMarks||{}, ks=Object.keys(sm), ck=null;
     for(var i=0;i<ks.length;i++){ if(/comput|\u0915\u0902\u092a\u094d\u092f\u0942\u091f\u0930/i.test(ks[i])){ ck=ks[i]; break; } }
     if(!ck||ks.length<2) return r;
     var cm=Number(sm[ck])||0; r.marks=Math.round(((Number(r.marks)||0)-cm)*10)/10;
-    if(Number(r.maxMarks)>60){ r.maxMarks=Number(r.maxMarks)-60; r.accuracy=Math.round(r.marks/r.maxMarks*1000)/10; }
-    r.computerMarks=cm; r.computerMax=60; r.meritV=1;
+    if(Number(r.maxMarks)>CM){ r.maxMarks=Number(r.maxMarks)-CM; r.accuracy=Math.round(r.marks/r.maxMarks*1000)/10; }
+    r.computerMarks=cm; r.computerMax=CM; r.meritV=1;
   }catch(e){}
   return r;
 };
@@ -442,7 +443,7 @@ function renderHero(myRow, myRank, total, maxMarks){
     </div>`;
   }
   const estCard = (CURRENT_UID && myRow) ? estimatedRankCard(CURRENT_PAPER, Number(myRow.marks)||0, maxMarks) : '';
-  const meritNote = window.__meritBoard ? `<div style="margin:10px 0;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.5;color:#0C4A6E;"><b>Ranked on 390 marks</b> — Maths + Reasoning + English + General Awareness, as SSC does. The Computer module is qualifying only, so its marks are not counted here.</div>` : '';
+  const meritNote = window.__meritBoard ? `<div style="margin:10px 0;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.5;color:#0C4A6E;"><b>Ranked on ${/^ssc-chsl/i.test(CURRENT_PAPER)?360:390} marks</b> — Maths + Reasoning + English + General Awareness, as SSC does. The Computer module is qualifying only, so its marks are not counted here.</div>` : '';
   $('content').innerHTML = html + estCard + meritNote + `<div id="boardSlot"></div>`;
 }
 

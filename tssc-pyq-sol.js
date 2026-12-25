@@ -265,13 +265,13 @@ function lineInfo(a, docId) {
   let max = Number(a.maxMarks) || (parseInt(a.total) || 100) * perQ(a, ids, tier2, paper23, old);
   const has = a.marks !== undefined && a.marks !== null && a.marks !== '';
   let m = has ? (parseFloat(a.marks) || 0) : Math.round((parseFloat(a.percentage) || 0) / 100 * max);
-  /* TSSC-MERIT390-V1: a CGL Tier II attempt saved before Computer became qualifying only is put on 390 (tsscMeritNorm) */
-  if (full && has && tier2 && !old && !paper23 && a.exam === 'ssc-cgl' && !a.meritV) {
+  /* TSSC-MERIT390-V1: a CGL (390) or CHSL (360) Tier II attempt saved before Computer became qualifying only is put on 390 (tsscMeritNorm) */
+  if (full && has && tier2 && !old && !paper23 && (a.exam === 'ssc-cgl' || a.exam === 'ssc-chsl') && !a.meritV) {
     const st = a.subjectStats || {}, sm = a.subjectMarks || {}, ks = Object.keys(st).length ? Object.keys(st) : Object.keys(sm);
     const k = ks.find(x => /comput|\u0915\u0902\u092a\u094d\u092f\u0942\u091f\u0930/i.test(x));
     if (k && ks.length > 1) {
       const s = st[k] || {}, c = parseInt(s.correct) || 0, w = parseInt(s.wrong) || 0, q = c + w + (parseInt(s.skip) || 0);
-      const cm = sm[k] !== undefined ? (Number(sm[k]) || 0) : c * 3 - w, cx = q ? q * 3 : (Number(a.computerMax) || 60);
+      const cm = sm[k] !== undefined ? (Number(sm[k]) || 0) : c * 3 - w, cx = q ? q * 3 : (Number(a.computerMax) || (a.exam === 'ssc-chsl' ? 45 : 60));
       if (max - cx > 0) { m = r1(m - cm); max -= cx; }
     }
   }
