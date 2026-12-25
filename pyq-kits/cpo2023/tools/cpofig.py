@@ -70,3 +70,21 @@ def pie2(out, parts, title='', suf='°', cols=None, size=(6.4, 3.8), names=False
     ax.set_aspect('equal'); ax.set_title(title, fontsize=12, fontweight='bold'); fig.savefig(out, dpi=150, bbox_inches='tight', pad_inches=.15, facecolor='white'); plt.close(fig); print(out)
 def arcl(xc, yc, rx, ry): return [(xc + rx * math.cos(math.radians(t)), yc + ry * math.sin(math.radians(t))) for t in range(90, 271, 5)]      # left half of an ellipse, picture coordinates
 def elp(xc, yc, rx, ry): return [(xc + rx * math.cos(math.radians(t)), yc + ry * math.sin(math.radians(t))) for t in range(0, 361, 5)]
+# ---- helpers added for CPO 2023
+def clk(fig_ax_out, W, H, lines, arcs=(), dots=(), fills=(), sx=1, sy=1, lw=2, size=(2.6, 2.3), k=100, extra=None):      # picture coordinates (y down), can be mirrored: sx / sy = -1
+    fig, ax = new(*size); T = lambda P: [(x / k, -y / k) for x, y in flip(P, sx, sy, W, H)]
+    for P in fills: ax.add_patch(Polygon(T(P), fc='black', ec='black', lw=lw))
+    for P in lines: L(ax, *T(P), lw=lw)
+    for x, y, rx, ry, a, b in arcs: L(ax, *T([(x + rx * math.cos(math.radians(a + (b - a) * i / 40)), y - ry * math.sin(math.radians(a + (b - a) * i / 40))) for i in range(41)]), lw=lw)      # angles anticlockwise as on paper
+    for x, y, r in dots: (a, b), = T([(x, y)]); circ(ax, (a, b), r / k, fc='black')
+    if extra: extra(ax, T)
+    save(fig, ax, fig_ax_out)
+def cab(ax, x, y, front, top, right, s=1.0, size=15, d=.42, shade=False):          # cube seen from the front: front, top and right face
+    poly(ax, [(x, y), (x + s, y), (x + s, y + s), (x, y + s)], 'white', 1.5); poly(ax, [(x, y + s), (x + s, y + s), (x + s + d, y + s + d), (x + d, y + s + d)], 'white', 1.5); poly(ax, [(x + s, y), (x + s + d, y + d), (x + s + d, y + s + d), (x + s, y + s)], '#dddddd' if shade else 'white', 1.5)
+    note(ax, x + s / 2, y + s / 2, str(front), size); note(ax, x + s / 2 + d / 2, y + s + d / 2, str(top), size); note(ax, x + s + d / 2, y + s / 2 + d / 2, str(right), size)
+def arr(ax, a, b, ms=15, lw=1.6, **k): ax.add_patch(FancyArrowPatch(a, b, arrowstyle='-|>', mutation_scale=ms, lw=lw, color=k.pop('color', 'black'), shrinkA=0, shrinkB=0, **k))
+def walk(out, P, k, lab, pts, net, north, size):                                   # path of a direction question; net = (from, to, text, x, y)
+    T = lambda x, y: (x * k, y * k); fig, ax = new(*size); [arr(ax, T(*a), T(*b)) for a, b in zip(P, P[1:])]; [note(ax, *T(x, y), s, 12, BLUE) for x, y, s in lab]
+    if net: a, b, t, x, y = net; arr(ax, T(*a), T(*b), color=RED, ls='--'); note(ax, *T(x, y), t, 12, RED)
+    [(ax.plot(*T(px, py), 'o', color=BLUE, ms=6), note(ax, *T(x, y), s, 14)) for px, py, x, y, s in pts]
+    n = T(*north); arr(ax, n, (n[0], n[1] + .7), 13); note(ax, n[0], n[1] + .9, 'N', 14); save(fig, ax, out)

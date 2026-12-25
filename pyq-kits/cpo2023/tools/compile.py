@@ -23,6 +23,9 @@ def cap(t): return t[0].upper()+t[1:] if t else t
 def clean(t):
     t=re.sub(r'([.,;!?]+)</u>',r'</u>\1',t); t=re.sub(r'\bcm2\b','cm²',t); t=re.sub(r'\bcm3\b','cm³',t); t=re.sub(r'₹\s+(\d)',r'₹\1',t)
     t=re.sub(r'\bcm2\s*,','cm²,',t); return re.sub(r'\s+',' ',t).strip()
+def quotes(t): return re.sub(r"(?<![A-Za-z])'([A-Za-z0-9 +×÷−–-]{1,30}?)'(?![A-Za-z])",r'‘\1’',t)
+def normopt(t):
+    m=re.fullmatch(r'(Only|Neither|Both) ([Cc])onclusions? (.*?)\.?',t); return f"{m[1]} conclusion{'s' if m[1]=='Both' else ''} {re.sub('follows?$','follow' if m[1]=='Both' else 'follows',m[3])}" if m else t
 def common(p):
     for c in C:
         m=re.fullmatch(c[0],p)
@@ -44,6 +47,7 @@ def run(s,setdir,files):
             elif m2 and not body: d[m2[1]]=m2[2]
             else: body.append(l)
         en=d.get('E') or a['en']
+        en=quotes(en) if n<=50 else en
         en=re.sub(r'(series)([?.]) (?=\S)',r'\1\2||',en) if n<=50 else en
         en=re.sub(r"(code language, .*?\.)\|\|(How will)",r'\1 \2',en) if n<=50 else en
         en=re.sub(r' (Statements:|Conclusions:)',r'||\1',en) if n<=50 else en
@@ -61,6 +65,7 @@ def run(s,setdir,files):
         if hs: bad.append((n,'Hindi left over',hs))
         tag='[FIGURE-BASED] ' if 'F1' in d else ''
         o=['(figure %d)'%i for i in (1,2,3,4)] if 'F4' in d else [clean(d.get('abcd'[i],a['o'][i])) for i in range(4)]
+        if n<=50: o=[normopt(quotes(x)) for x in o]
         if any(not x for x in o): bad.append((n,'empty option',o))
         out=[f'[Q{n}]','EN: '+tag+'||'.join(E2)]
         if sec!='E':
