@@ -8,6 +8,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 |---|---|---|---|---|---|---|
 | 1 | 55 / 35 / 10 | 25 Dec 2026 | clean (12 look-alike pairs read and kept) | done, none failed | Oct – Dec 2026 | not yet |
 | 2 | 55 / 35 / 10 | 25 Dec 2026 | clean (20 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
+| 3 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (17 look-alike pairs read and kept) | done, none failed | Feb – Dec 2026 | not yet |
 
 ## Sectional sets
 
@@ -27,4 +28,6 @@ Numbers only, never question text (public repo). Update after every mock and set
 - In `sol_*.txt` a body line that begins with the letter T, S or F and a space ("T = 20") is read as a tag: begin it with another word.
 - **Run the repeat check several times.** Part B (`crosscheck.py`) does not give the same result every time: one real repeat (a spelling word) came up in only some runs. Before `add`, run `for i in 1 2 3 4 5 6; do PYTHONHASHSEED=$i python3 kit/dedup.py check mNN | tail -1; done` and go on only when all runs say DEDUP CLEAN.
 - `checks.py` counts a General Awareness question as a NOT or pairs question when its English text has the word "not" or "match" anywhere (also "a tennis match"), so word the direct ones without them.
-- Next: Mock 3, Sectional Set 3.
+- 25 Dec 2026, Mock 3: 18 questions with figures (Reasoning 7, Quant 11 with a solution figure only). Checked against Mocks 1–2 and Sectional Sets 1–2. Set 2 was added to the store while this mock was being written: eight questions of the same kind as its questions were rewritten although the repeat check had passed them. So fetch `mocks.jsonl` again just before `add`, and read the question lines of any new paper. The uploader page was not opened this time.
+- A table in `src_c.txt` needs a space on both sides of every `||`, also after the last row (`| a | b | || | c | d | ||text`); with `||||` the build moves the pipes of the rows.
+- Next: Mock 4, Sectional Set 3.
