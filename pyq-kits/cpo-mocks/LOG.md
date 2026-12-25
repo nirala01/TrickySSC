@@ -28,6 +28,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 | 6 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (7 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
 | 7 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (7 look-alike pairs read and kept) | done, none failed | Aug – Dec 2026 | not yet |
 | 8 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (7 look-alike pairs read and kept) | done, none failed | Aug – Dec 2026 | not yet |
+| 9 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (11 look-alike pairs read and kept) | done, none failed | Jun – Nov 2026 | not yet |
 
 ## Notes for the next chat
 
@@ -67,4 +68,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 - Coding questions: the example word must be new too, not only the asked word. Search both words in the old coding questions before writing.
 - 25 Dec 2026, Mock 9: 19 questions with figures (Reasoning 7, Quant 12, of which 10 have a solution figure only). Checked against Mocks 1–8 and Sectional Sets 1–8. The repeat check stopped five questions (sums with numbers already used, a new-sign sum, a passive sentence) and five more were changed after reading its look-alike pairs. Set 8 and three papers of other exams came into the stores while this mock was being checked: reading their question lines showed ten more questions of the same fact, sum or grammar point, only one of which the repeat check had pointed at, so all ten were rewritten. All 50 Reasoning and Quant answers were solved again in code. The uploader page was not opened this time.
 - When several chats build on the same day the bank changes every few minutes. Do the last fetch, the six check runs, `add`, `pack` and the publishing in one go, and use the version seen at that fetch as `base_version`.
-- Next: Mock 10, Sectional Set 9.
+- 25 Dec 2026, Sectional Set 9 (Test 9 of the four sections): 18 questions with figures (Reasoning 7, Quant 11, of which 10 have a solution figure only); General Awareness and English have no docx. Checked against Mocks 1–9 and Sets 1–8. About 140 drafts were tried with `find` and `word` before writing, so the repeat check stopped only one sum (a solid with a radius already used); three sums got new numbers. Two NTPC CBT-2 papers came into the shared bank before this set was added: their question lines were read, none was the same. All 50 Reasoning and Quant answers were solved again in code. The uploader page was not opened this time.
+- `find` with the full draft sentence (30 or more in one call) before writing is the quickest way: fifteen Quant drafts with ordinary numbers turned out to be used already. In mensuration the radii 7, 10.5, 14, 17.5, 21 and 24.5 are used in nearly every solid.
+- When only the shared bank has changed at the last step, publish the CPO store first, then fetch the bank and its `manifest.json` again, run `add` once more (it is safe to repeat) and publish at once.
+- Next: Mock 10, Sectional Set 10.
