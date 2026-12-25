@@ -471,7 +471,7 @@
     st.id = 'tssc-nav-early';
     st.textContent = 'nav.tssc-nav,#tsscMobileMenu,body>nav.nav,body>nav.topbar,body>nav.site-nav,body>header.nav,body>header.bar,body>header.site-head{display:none!important}body>nav:has(.logo,.nav-inner,.nav-in,.main-nav){display:none!important}body:before{content:"";display:block;height:64px;background:#fff}html.tssc-dark body:before{background:#1A2033}@media print{body:before{display:none}}';
     function back() { if (st.parentNode) st.parentNode.removeChild(st); }
-    s.src = '/tssc-nav.js?v=4'; s.async = true; s.onerror = back;
+    s.src = '/tssc-nav.js?v=5'; s.async = true; s.onerror = back;
     head.appendChild(st); head.appendChild(s);
     setTimeout(back, 8000);
   } catch (e) {}
