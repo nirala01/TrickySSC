@@ -21,6 +21,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 | 2 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (15 look-alike pairs read and kept) | done, none failed | Oct – Dec 2026 | not yet |
 | 3 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (10 look-alike pairs read and kept) | done, none failed | May – Dec 2026 | not yet |
 | 4 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (2 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
+| 5 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (6 look-alike pairs read and kept) | done, none failed | Oct – Dec 2026 | not yet |
 
 ## Notes for the next chat
 
@@ -46,4 +47,6 @@ Numbers only, never question text (public repo). Update after every mock and set
 - Two chats that write on the same day pick the same newest news item. Take a rule of a rare sport or a rule of the House for the static places, and keep the news of the last two days only when the word count is zero in the freshest `mocks.jsonl` and `live_bank_added.txt`.
 - 25 Dec 2026, Mock 6: 20 questions with figures (Reasoning 8, Quant 12, of which 10 have a solution figure only). Checked against Mocks 1–5 and Sectional Sets 1–4. The repeat check stopped three questions (two code words, one letter-number series), and a paper of another exam that came into the bank before the last step had a solid sum of the same kind, so four questions were rewritten. The uploader page was not opened this time.
 - `publish_files` does not take files from `/tmp`: keep the updated `manifest.json` in a folder under `/home/claude` (outside the repo).
-- Next: Mock 7, Sectional Set 5.
+- 25 Dec 2026, Sectional Set 5 (Test 5 of the four sections): 19 questions with figures (Reasoning 7, Quant 12, of which 9 have a solution figure only); General Awareness and English have no docx. Checked against Mocks 1–6 and Sets 1–4. Mock 6 came into the store just before this set was added. The repeat check passed all of it, but reading the question lines showed five questions of the same fact, word or sum (two General Awareness facts, one Article, one synonym, one solid sum), so all five were rewritten. One idiom that a live CGL mock already had was changed too. The uploader page was not opened this time.
+- The repeat check says DEDUP CLEAN even when two CPO papers ask the same General Awareness fact or the same synonym in other words. The reading of the newest paper's question lines (`@rN` at the end of `live_bank_added.txt`) is the step that finds them: never leave it out.
+- Next: Mock 7, Sectional Set 6.
