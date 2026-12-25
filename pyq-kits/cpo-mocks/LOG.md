@@ -11,6 +11,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 | 3 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (17 look-alike pairs read and kept) | done, none failed | Feb – Dec 2026 | not yet |
 | 4 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (15 look-alike pairs read and kept) | done, none failed | Nov – Dec 2026 | not yet |
 | 5 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (13 look-alike pairs read and kept) | done, none failed | Nov – Dec 2026 | not yet |
+| 6 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (12 look-alike pairs read and kept) | done, none failed | Oct – Dec 2026 | not yet |
 
 ## Sectional sets
 
@@ -43,4 +44,6 @@ Numbers only, never question text (public repo). Update after every mock and set
 - Easy geometry and trigonometry one-liners (regular polygon angles, chord and centre distance, ratios from a known triplet) are nearly used up: join two small facts in one question instead, and count the triplet first.
 - 25 Dec 2026, Mock 5: 18 questions with figures (Reasoning 7, Quant 11, of which 10 have a solution figure only). Checked against Mocks 1–4 and Sectional Sets 1–4. Set 4 came into the store while this mock was being checked: one sports fact, one idiom, one cone sum, one line-distance sum and one code word were the same or of the same kind, so all five were rewritten. The uploader page was not opened this time.
 - Two chats that write on the same day pick the same newest news item. Take a rule of a rare sport or a rule of the House for the static places, and keep the news of the last two days only when the word count is zero in the freshest `mocks.jsonl` and `live_bank_added.txt`.
-- Next: Mock 6, Sectional Set 5.
+- 25 Dec 2026, Mock 6: 20 questions with figures (Reasoning 8, Quant 12, of which 10 have a solution figure only). Checked against Mocks 1–5 and Sectional Sets 1–4. The repeat check stopped three questions (two code words, one letter-number series), and a paper of another exam that came into the bank before the last step had a solid sum of the same kind, so four questions were rewritten. The uploader page was not opened this time.
+- `publish_files` does not take files from `/tmp`: keep the updated `manifest.json` in a folder under `/home/claude` (outside the repo).
+- Next: Mock 7, Sectional Set 5.
