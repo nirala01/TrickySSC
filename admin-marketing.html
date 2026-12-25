@@ -368,6 +368,21 @@ async function firebase(){
   return fb;
 }
 
+// Reads a whole collection in pages, always from the server. A single huge read
+// can fall back to the browser's empty cache without an error, which is how the
+// first version came back with no attempts at all.
+async function readAll(col, page, label, say, each){
+  const { F } = fb; let last = null, n = 0;
+  for(;;){
+    const parts = [col, F.orderBy(F.documentId())]; if(last) parts.push(F.startAfter(last)); parts.push(F.limit(page));
+    const snap = await F.getDocsFromServer(F.query(...parts));
+    snap.forEach(each); n += snap.size;
+    say(label + ' ' + n.toLocaleString('en-IN') + ' read…');
+    if(snap.size < page) return n;
+    last = snap.docs[snap.docs.length - 1];
+  }
+}
+
 function indexUsers(list){
   const m = new Map();
   list.forEach(r => { m.set(r.id, r); if(r.uid) m.set(r.uid, r); });
@@ -387,24 +402,25 @@ window.buildSegments = async (full) => {
       if(full || !STATE){
         say('Reading candidates…');
         const list = [];
-        (await F.getDocs(users)).forEach(d => list.push(userRec(d.id, d.data())));
+        await readAll(users, 5000, 'Candidates:', say, d => list.push(userRec(d.id, d.data())));
         const idx = indexUsers(list);
         say('Reading attempts… (' + list.length.toLocaleString('en-IN') + ' candidates loaded)');
-        let last = 0, orphans = 0; const recent = {}; const cut = Date.now() - 3 * DAY;
-        (await F.getDocs(atts)).forEach(d => {
+        let last = 0, orphans = 0, counted = 0; const recent = {}; const cut = Date.now() - 3 * DAY;
+        const read = await readAll(atts, 1000, 'Attempts:', say, d => {
           const a = d.data(); a.id = d.id;
           const r = idx.get(a.uid); if(!r){ orphans++; return; }
-          addAttempt(r, a);
+          addAttempt(r, a); counted++;
           const w = tsMs(a.timestamp); if(w > last) last = w; if(w > cut) recent[d.id] = w;
         });
-        STATE = { users:list, lastAttemptMs:last, lastUserMs:Date.now(), recentIds:recent, orphans };
+        if(!read) throw new Error('No attempts came back from the database. Nothing was saved; please try Build again.');
+        STATE = { users:list, lastAttemptMs:last, lastUserMs:Date.now(), recentIds:recent, orphans, counted };
       }else{
         // Only what changed: new attempts, and candidates who signed up or were seen since the last build.
         say('Reading new activity…');
         const idx = indexUsers(STATE.users);
         const since = new Date(STATE.lastUserMs - DAY);
         const fields = ['createdAt', 'lastActive', 'lastAppSeen', 'dashboardLastOpened'];
-        const snaps = await Promise.all(fields.map(f => F.getDocs(F.query(users, F.where(f, '>=', since))).catch(() => ({ forEach(){} }))));
+        const snaps = await Promise.all(fields.map(f => F.getDocsFromServer(F.query(users, F.where(f, '>=', since))).catch(() => ({ forEach(){} }))));
         snaps.forEach(s => s.forEach(d => {
           const fresh = userRec(d.id, d.data()), old = idx.get(d.id);
           if(old){ ['n','e','p','c','la','app','uid'].forEach(k => old[k] = fresh[k]); }
@@ -413,11 +429,11 @@ window.buildSegments = async (full) => {
         // Two days of overlap catches attempts that reached Firestore late; ids already counted are skipped.
         const from = new Date(Math.max(0, STATE.lastAttemptMs - 2 * DAY));
         const known = STATE.recentIds || {};
-        (await F.getDocs(F.query(atts, F.where('timestamp', '>=', from)))).forEach(d => {
+        (await F.getDocsFromServer(F.query(atts, F.where('timestamp', '>=', from)))).forEach(d => {
           if(known[d.id]) return;
           const a = d.data(); a.id = d.id;
           const r = idx.get(a.uid); if(!r) return;
-          addAttempt(r, a);
+          addAttempt(r, a); STATE.counted = (STATE.counted || 0) + 1;
           const w = tsMs(a.timestamp); known[d.id] = w; if(w > STATE.lastAttemptMs) STATE.lastAttemptMs = w;
         });
         const cut = STATE.lastAttemptMs - 3 * DAY;
@@ -427,10 +443,10 @@ window.buildSegments = async (full) => {
       say('Reading passes…');
       const idx2 = indexUsers(STATE.users);
       STATE.users.forEach(r => applyEntitlement(r, null));
-      try{ (await F.getDocs(F.collection(db, 'entitlements'))).forEach(d => { const r = idx2.get(d.id); if(r) applyEntitlement(r, d.data()); }); STATE.passErr = ''; }
+      try{ (await F.getDocsFromServer(F.collection(db, 'entitlements'))).forEach(d => { const r = idx2.get(d.id); if(r) applyEntitlement(r, d.data()); }); STATE.passErr = ''; }
       catch(e){ STATE.passErr = e.message; }
       STATE.builtAt = Date.now();
-      try{ await idbSet('state', STATE); }catch(e){ console.warn('[marketing] could not save the summary in this browser:', e.message); }
+      try{ await idbSet('state2', STATE); }catch(e){ console.warn('[marketing] could not save the summary in this browser:', e.message); }
     }
     showBoard();
   }catch(e){
@@ -450,7 +466,7 @@ function ago(ms){
 }
 function showBoard(){
   $('gatePanel').style.display = 'none'; $('board').style.display = 'block';
-  $('syncInfo').textContent = fmtN(STATE.users.length) + ' candidates · built ' + new Date(STATE.builtAt).toLocaleString('en-IN', {timeZone:IST_TZ, day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})
+  $('syncInfo').textContent = fmtN(STATE.users.length) + ' candidates · ' + fmtN(STATE.counted || 0) + ' attempts counted · built ' + new Date(STATE.builtAt).toLocaleString('en-IN', {timeZone:IST_TZ, day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})
     + (STATE.orphans ? ' · ' + fmtN(STATE.orphans) + ' attempts from deleted accounts left out' : '')
     + (STATE.passErr ? ' · ⚠️ passes could not be read (' + STATE.passErr + '), so everyone shows as free' : '');
   ['recent','heavy','quiet','full'].forEach(k => { $('r' + k[0].toUpperCase() + k.slice(1)).value = RULES[k]; });
@@ -584,7 +600,7 @@ function demoState(){
     if(n > 8 && rnd() < .12) applyEntitlement(r, rnd() < .4 ? { allAccess:{active:true} } : { modules:{ [EXAMS[main].pass]:{active:true} } });
     list.push(r);
   }
-  return { users:list, lastAttemptMs:now, lastUserMs:now, builtAt:now, recentIds:{}, orphans:0 };
+  return { users:list, lastAttemptMs:now, lastUserMs:now, builtAt:now, recentIds:{}, orphans:0, counted:list.reduce((n, r) => n + tests(r), 0) };
 }
 
 // ── Sign-in gate ─────────────────────────────────────────────────────────────
@@ -630,7 +646,7 @@ async function start(){
       gate(e.code === 'permission-denied' ? '⚠️ ' + who + ' is not authorised to open the admin panel' : '⚠️ ' + e.message); return;
     }
     openPanel(user.email || '');
-    try{ const saved = await idbGet('state'); if(saved && saved.users && saved.users.length){ STATE = saved; showBoard(); return; } }catch(e){}
+    try{ const saved = await idbGet('state2'); if(saved && saved.users && saved.users.length){ STATE = saved; showBoard(); return; } }catch(e){}
     try{
       const [u, a] = await Promise.all([F.getCountFromServer(F.collection(db, 'users')), F.getCountFromServer(F.collection(db, 'attempts'))]);
       $('gateCounts').textContent = fmtN(u.data().count) + ' candidates and ' + fmtN(a.data().count) + ' attempts will be read once.';
