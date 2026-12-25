@@ -18,6 +18,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 | 1 | 55 / 35 / 10 | 25 Dec 2026 | clean (19 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
 | 2 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (15 look-alike pairs read and kept) | done, none failed | Oct – Dec 2026 | not yet |
 | 3 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (10 look-alike pairs read and kept) | done, none failed | May – Dec 2026 | not yet |
+| 4 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (2 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
 
 ## Notes for the next chat
 
@@ -37,4 +38,6 @@ Numbers only, never question text (public repo). Update after every mock and set
 - A body line that begins with a sector or point name ("S = 28%") is also read as a tag: write "Sector S = ...". A code line that begins "T + 2" needs a word before it.
 - 25 Dec 2026, Mock 4: 20 questions with figures (Reasoning 8, Quant 12, of which 10 have a solution figure only). Checked against Mocks 1–3 and Sectional Sets 1–3. Set 3 came into the store just before this mock was added: five questions that met its questions or numbers were rewritten and the check was run again. So look at the version of both stores right before publishing, not only before `add`. The uploader page was not opened this time.
 - Coding questions: count each code word in all earlier papers first (whole word, capital letters); nearly every common five-letter word is used. State constitution facts one Article at a time are nearly all used by the UPSI mocks: take a case or a second clause of the Article.
-- Next: Mock 5, Sectional Set 4.
+- 25 Dec 2026, Sectional Set 4 (Test 4 of the four sections): 20 questions with figures (Reasoning 8, Quant 12, of which 11 have a solution figure only); General Awareness and English have no docx. Checked against Mocks 1–4 and Sets 1–3. Mock 4 came into the store just before this set was added: one idiom was the same and one mensuration sum was of the same kind, so both were rewritten. The uploader page was not opened this time.
+- Easy geometry and trigonometry one-liners (regular polygon angles, chord and centre distance, ratios from a known triplet) are nearly used up: join two small facts in one question instead, and count the triplet first.
+- Next: Mock 5, Sectional Set 5.
