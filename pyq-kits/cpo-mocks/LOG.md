@@ -10,6 +10,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 | 2 | 55 / 35 / 10 | 25 Dec 2026 | clean (20 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
 | 3 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (17 look-alike pairs read and kept) | done, none failed | Feb – Dec 2026 | not yet |
 | 4 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (15 look-alike pairs read and kept) | done, none failed | Nov – Dec 2026 | not yet |
+| 5 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (13 look-alike pairs read and kept) | done, none failed | Nov – Dec 2026 | not yet |
 
 ## Sectional sets
 
@@ -40,4 +41,6 @@ Numbers only, never question text (public repo). Update after every mock and set
 - Coding questions: count each code word in all earlier papers first (whole word, capital letters); nearly every common five-letter word is used. State constitution facts one Article at a time are nearly all used by the UPSI mocks: take a case or a second clause of the Article.
 - 25 Dec 2026, Sectional Set 4 (Test 4 of the four sections): 20 questions with figures (Reasoning 8, Quant 12, of which 11 have a solution figure only); General Awareness and English have no docx. Checked against Mocks 1–4 and Sets 1–3. Mock 4 came into the store just before this set was added: one idiom was the same and one mensuration sum was of the same kind, so both were rewritten. The uploader page was not opened this time.
 - Easy geometry and trigonometry one-liners (regular polygon angles, chord and centre distance, ratios from a known triplet) are nearly used up: join two small facts in one question instead, and count the triplet first.
-- Next: Mock 5, Sectional Set 5.
+- 25 Dec 2026, Mock 5: 18 questions with figures (Reasoning 7, Quant 11, of which 10 have a solution figure only). Checked against Mocks 1–4 and Sectional Sets 1–4. Set 4 came into the store while this mock was being checked: one sports fact, one idiom, one cone sum, one line-distance sum and one code word were the same or of the same kind, so all five were rewritten. The uploader page was not opened this time.
+- Two chats that write on the same day pick the same newest news item. Take a rule of a rare sport or a rule of the House for the static places, and keep the news of the last two days only when the word count is zero in the freshest `mocks.jsonl` and `live_bank_added.txt`.
+- Next: Mock 6, Sectional Set 5.
