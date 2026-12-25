@@ -36,8 +36,9 @@ Numbers only. Never write question text here: this repo is public.
 | 30 | T2 | 90/57/13 | 2026-12-24 | 0 repeats, 19 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 31 | T3 | 90/57/13 | 2026-12-25 | 0 repeats, 25 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 32 | T4 | 90/57/13 | 2026-12-25 | 0 repeats, 18 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 33 | T1 | 90/57/13 | 2026-12-25 | 0 repeats, 23 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 33** – template T1 (`../upsi/2026/s1`), level 90/57/13 (band 26-35 in BLUEPRINT.md and checks.py; Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+**Next: Mock 34** – template T2 (`../upsi/2026/s2`), level 90/57/13 (band 26-35 in BLUEPRINT.md and checks.py; Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -73,6 +74,17 @@ Numbers only. Never write question text here: this repo is public.
 | 28 | 28 / 78 / 128 / 178 | 90/57/13 | 2026-12-25 | 0 repeats, 16 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 29 (s29)** – ids 29 / 79 / 129 / 179, level band of Sets 26-35 (Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+
+## 2026-12-25 – Mock 33
+- 160 questions, template T1 (same topic at the same place), 90/57/13; hard by section 3/6/1/3; answers 40 each. 20 question images on 12 questions, 24 solution figures, all looked at. `verify.py` solved 78 of the 80 maths and reasoning answers, 2 picture questions (water, mirror) by eye. `checks: none failed`.
+- Dedup against 113,490 records: 0 repeats, 23 kept with a written reason; nearest matches of all 160 read by eye, again after replacements. Sectional Set 28 came in during the build: all 160 were run against it and 1 question (a Hindi novel) changed because of it. The CPO 2026 papers and the CPO 2025 papers in the repo (up to `set07`) were compared too: nothing to change. The private store of the new CPO mocks was NOT compared.
+- Uploader test with a stub database: 160 EN + 160 HI, right ids, all answers right, 44 images, 0 errors.
+- Checked by web search: two portal launches of June and July 2026, the lead in paints rules of 2016, Section 358 BNSS, Section 45 IT Act (amounts changed by the Jan Vishwas Act 2023; no amount is asked), two Hindi books. NOT confirmed on the web, general knowledge only: Section 37 IT Act, the two cases (2014, 2024), the Articles, the older Acts, three Hindi books and the other older GK and Hindi literature facts.
+- Lesson: about a third of the first maths and reasoning drafts were too close to an older question though the numbers were free (same total, same pair of ratios, same per cent, same row idea); run the nearest list on every section at once, before gen.py.
+- Lesson: whole ideas now used up in arrangement rows: every third element dropped, two halves exchanged, first part written backwards, all symbols dropped.
+- Lesson: code words must be new in ALL coding questions, not only with the same code; count them over the whole index first.
+- Lesson: draw the square of a Venn question as a real square, not as a second rectangle.
+- Used now: right triangle 350-576-674; walk orders East-R-R-L-R-L-L, West-R-L-L-R-L-L; turns 225 clockwise, 45 anticlockwise, 135 clockwise; number rules 3n^2+1, a^2/3, a^3+b, 2 x tens^2 + units; signs 4a-3b with a^2+ab, 5a-2b+ab; codes +4/-6 by turns, place x position from the end, sum + 5 for each letter, +5 +2 -6 +8; letter triple +8 -3; letter-number -5 with 2x-3; letters +12 -7 +8, pairs +6 -5, +10 with +22, falls of 4 6 8 10 12 with gaps 11 25 39 53 67; series x4 -7 by turns, x3/5; relations sister's husband's father's father, husband's brother's daughter's son, sister's daughter's daughter's husband, brother's wife's mother's mother, wife's brother's daughter's daughter; dates 12 April 2028 and 8 November 2027; image strings with digits 2-9 and 7-5; objects: tables clay cups, sweaters and shawls, school bags, smokeless stoves; Venn candles and incense, umbrella and raincoat, towel soap torch, gardeners swimmers barbers poets, players cricketers wicketkeepers, uncles barbers cyclists; words ATTENDANCE, CHRYSANTHEMUM, MANAGEMENT, QUARRELSOME; passage theme the right measure of salt; Articles 36, 83(2), 124(3), 172(2), 225; Sections 37 and 45 IT Act, 358 BNSS, 106 JJ Act, 8 of the 2013 land Act; cases of 2014 (animal welfare) and 2024 (bribe for a vote).
 
 ## 2026-12-25 – Sectional Set 28
 - 4 x 40 questions, level band 26-35 (third set of it); hard by section 3 / 6 / 1 / 3; answers 10 of each letter in every section. 22 question images on 10 questions, 27 solution figures, all looked at. `verify.py` solved 77 maths and reasoning answers, 3 picture questions (best diagram, mirror, water image) by eye. `checks: none failed`.
