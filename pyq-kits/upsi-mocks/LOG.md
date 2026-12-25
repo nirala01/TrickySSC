@@ -35,8 +35,9 @@ Numbers only. Never write question text here: this repo is public.
 | 29 | T1 | 90/57/13 | 2026-12-24 | 0 repeats, 20 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 30 | T2 | 90/57/13 | 2026-12-24 | 0 repeats, 19 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 31 | T3 | 90/57/13 | 2026-12-25 | 0 repeats, 25 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 32 | T4 | 90/57/13 | 2026-12-25 | 0 repeats, 18 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 32** – template T4 (`../upsi/2026/s4`), level 90/57/13 (band 26-35 in BLUEPRINT.md and checks.py; Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+**Next: Mock 33** – template T1 (`../upsi/2026/s1`), level 90/57/13 (band 26-35 in BLUEPRINT.md and checks.py; Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -70,6 +71,17 @@ Numbers only. Never write question text here: this repo is public.
 | 26 | 26 / 76 / 126 / 176 | 90/57/13 | 2026-12-25 | 0 repeats, 15 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 27 (s27)** – ids 27 / 77 / 127 / 177, level band of Sets 26-35 (Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+
+## 2026-12-25 – Mock 32
+- 160 questions, template T4 (same topic at the same place), 90/57/13; hard by section 3/6/1/3; answers 40 each. 23 question images on 11 questions, 26 solution figures, all looked at. `verify.py` solved 77 of the 80 maths and reasoning answers, 3 picture questions by eye. `checks: none failed`.
+- Dedup against 113,010 records: 0 repeats, 18 kept with a written reason; nearest matches of all 160 read by eye, again after replacements. Sectional Set 26 came in during the build: its question list was read and 1 question (an Article) changed because of it. The CPO 2026 papers in the repo (`pyq-kits/cpo2026`, 300 questions, not in the index) were compared too: nothing to change. All stores looked at again just before saving.
+- Uploader test with a stub database: 160 EN + 160 HI, right ids, 49 images, 0 errors.
+- Checked by web search: two launches of May 2026, Section 159 Income-tax Act 2025, Section 191 BNSS, Section 5(2) Prevention of Corruption Act, Section 3 of the 1966 railway property Act, the fly ash notification of 2021, 20th and 54th Amendments, one case of 2005, one National Park, one Buddhist site, one Ashram, three Hindi books, one old magazine. NOT confirmed on the web, general knowledge only: most other Articles, Section 7 IT Act, one Hindi novel and the other older GK and Hindi literature facts.
+- Lesson: a sectional set saved during the build had used the same Article; refresh the stores before the final dedup and read the new rows by eye.
+- Lesson: Hindi ideas that a word search called free were repeats in other words (a metre asked by its rule, a figure of speech by its idea, a proverb in another wording, plural for respect); run the nearest list on the drafts at once.
+- Lesson: compare with the CPO 2026 papers as well, they are not in the index.
+- Lesson: turn questions with 270 + 225 or 315 + 225 are used.
+- Used now: right triangle 340-528-628; walk order West-R-L-R-R-L-R; turns 135 clockwise, 180 anticlockwise, 315 clockwise from SW; number rules a^2-5b, 3a+2b on letter places, a^2+b^2-c on digits, +358, five less than a square, ratio 11:7:3; codes place + 18, 2 x sum + 5, +8 with digit -2, 3 x place from the end, first and last pairs exchanged; letter-number +8/-5; letters +7 -9 with halves changed; series falls of 32 with letters +7 -10, gaps from 10 by 9 more, +73/-28, +156, +178, x3 + squares, letters +5 -2 +7 -4, letter pairs +8 +1, opposite letters with steps 3 5 7 9; letter pair sum 23; Roman-numeral letters; relations brother's wife's father's brother, daughter's daughter's husband's father, brother's son's son's wife, husband's mother's mother's brother; objects: pie garden flowers, tables cow doctors, bird nests, fishermen's boats, music schools; passage theme rest and work; Articles 75(6), 108 (six months), 116, 327, 352(9); Amendments 20, 54; Sections 159 Income-tax Act 2025, 191 BNSS, 7 IT Act, 5(2) Prevention of Corruption Act; Lok Sabha Rule 198.
 
 ## 2026-12-25 – Sectional Set 26
 - 4 x 40 questions, level band 26-35 (first set of it); hard by section 3 / 6 / 1 / 3; answers 10 of each letter in every section. 22 question images on 10 questions, 26 solution figures, all looked at. `verify.py` solved 77 maths and reasoning answers, 3 picture questions (best diagram, mirror, water image) by eye. `checks: none failed`.
