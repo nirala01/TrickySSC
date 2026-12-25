@@ -34,8 +34,9 @@ Numbers only. Never write question text here: this repo is public.
 | 28 | T4 | 90/57/13 | 2026-12-24 | 0 repeats, 14 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 29 | T1 | 90/57/13 | 2026-12-24 | 0 repeats, 20 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 30 | T2 | 90/57/13 | 2026-12-24 | 0 repeats, 19 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 31 | T3 | 90/57/13 | 2026-12-25 | 0 repeats, 25 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 31** – template T3 (`../upsi/2026/s3`), level 90/57/13 (band 26-35 in BLUEPRINT.md and checks.py; Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+**Next: Mock 32** – template T4 (`../upsi/2026/s4`), level 90/57/13 (band 26-35 in BLUEPRINT.md and checks.py; Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -68,6 +69,15 @@ Numbers only. Never write question text here: this repo is public.
 | 25 | 25 / 75 / 125 / 175 | 99/51/10 | 2026-12-24 | 0 repeats, 19 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 26 (s26)** – ids 26 / 76 / 126 / 176, level band of Sets 26-35 (Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+
+## 2026-12-25 – Mock 31
+- 160 questions, template T3 (same topic at the same place), 90/57/13; hard by section 3/6/1/3; answers 40 each. 27 question images on 11 questions, 31 solution figures, all looked at. `verify.py` solved 78 of the 80 maths and reasoning answers, the mirror and water image by eye. `checks: none failed`.
+- Dedup against 112,690 records: 0 repeats, 25 kept with a written reason. Nearest matches read by eye section by section and again after replacements. No store changed during the build; all looked at before the figures and again just before saving.
+- Uploader test with a stub database: 160 EN + 160 HI, right ids, 58 images, 0 errors.
+- Checked by web search: one launch of May 2026, Section 73 land acquisition Act, Section 403 BNSS, Section 32 IT Act, Section 437 Income-tax Act 2025, 60th Amendment, the End-of-Life Vehicles Rules 2025, one case of 1994, one committee of the Constituent Assembly, three Hindi books. NOT confirmed on the web, general knowledge only: most of the older GK facts, Acts and Articles, and the other Hindi literature facts.
+- Lesson: many everyday maths ideas (sound and thunder, km/h into metres, votes, part of a tank) are used with the very same numbers in other exams; search the idea as well as the numbers before writing.
+- Lesson: in the raw files the coded-relation line "T % U" also counts as a line beginning with a single T; start it with a word.
+- Used now: right triangles 210-504-546 and 38-360-362 (none free up to 480 with both legs large); walk orders West-L-L-L-R-R, West-R-R-R-R-L, South-L-R-L-R-L; one turn of 135 three times from SE; codes +6 +2 -3 repeated, +6/+2 by turns, place + 11, 3 x place - position; number rules 16n+5, a^3-b^2 on digits, 12 x place - 5; letter group +2 +7 -3; series falls of 82, x2 / +11, second difference 12 from 8, letters +7 -5 with -23, letter pairs +9 +4, letters +2 +4 +6 +8 with -3; odd letters +2 +9; signs F L C N for / + x -; / and x exchanged with two numbers; relations wife's sister's husband's mother, son's wife's sister's husband, husband's brother's son's son, wife's father's mother's brother, father's mother's sister's husband; Article 183; State List 10; Section 73 land acquisition, 32 IT Act, 437 Income-tax Act 2025, 403 BNSS.
 
 ## 2026-12-24 – Mock 30
 - 160 questions, template T2 (same topic at the same place), 90/57/13; hard by section 3/6/1/3; answers 40 each. 22 question images on 10 questions, 21 solution figures, all looked at. Maths and reasoning answers re-solved: 78 by code, 2 figure questions by eye. `checks: none failed`.
