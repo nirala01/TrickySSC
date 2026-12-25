@@ -23,6 +23,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 | 3 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (10 look-alike pairs read and kept) | done, none failed | May – Dec 2026 | not yet |
 | 4 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (2 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
 | 5 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (6 look-alike pairs read and kept) | done, none failed | Oct – Dec 2026 | not yet |
+| 6 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (7 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
 
 ## Notes for the next chat
 
@@ -52,4 +53,6 @@ Numbers only, never question text (public repo). Update after every mock and set
 - The repeat check says DEDUP CLEAN even when two CPO papers ask the same General Awareness fact or the same synonym in other words. The reading of the newest paper's question lines (`@rN` at the end of `live_bank_added.txt`) is the step that finds them: never leave it out.
 - 25 Dec 2026, Mock 7: 18 questions with figures (Reasoning 7, Quant 11, of which 10 have a solution figure only). Checked against Mocks 1–6 and Sectional Sets 1–5. The repeat check stopped two questions (one code word, one irrigation fact) and three more were changed after reading its look-alike pairs. Set 5 came into the store while this mock was being built: seven questions met its questions (one biology fact, one economics idea, one figure series rule, two Quant sums, two English grammar points) although the repeat check had not seen them, so all seven were rewritten. The uploader page was not opened this time.
 - A fact with a word count of zero is what every chat of the same day picks. When a new set comes into the store, read its question lines one by one, also for the zero-count facts.
-- Next: Mock 8, Sectional Set 6.
+- 25 Dec 2026, Sectional Set 6 (Test 6 of the four sections): 20 questions with figures (Reasoning 8, Quant 12, of which 10 have a solution figure only); General Awareness and English have no docx. Checked against Mocks 1–7 and Sets 1–5. The repeat check stopped five questions (sums, a code word, a spelling word, a passive sentence), and seven were rewritten. Mock 7 came into the store before this set was added: reading its question lines showed four questions of the same kind that the repeat check had passed (one figure count, one cost sum in economics, one profit sum, one line-and-axis sum), so all four were rewritten. The uploader page was not opened this time.
+- `checks.py` wants 3 steps in an easy and 4 in a moderate Quant solution: when a question is rewritten late, count the steps before the build.
+- Next: Mock 8, Sectional Set 7.
