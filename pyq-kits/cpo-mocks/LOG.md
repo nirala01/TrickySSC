@@ -14,6 +14,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 | 6 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (12 look-alike pairs read and kept) | done, none failed | Oct – Dec 2026 | not yet |
 | 7 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (13 look-alike pairs read and kept) | done, none failed | Oct – Dec 2026 | not yet |
 | 8 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (13 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
+| 9 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (11 look-alike pairs read and kept) | done, none failed | Nov – Dec 2026 | not yet |
 
 ## Sectional sets
 
@@ -64,4 +65,6 @@ Numbers only, never question text (public repo). Update after every mock and set
 - Look at the subject of the newest passage too (`pass_96_100.txt` and the reading questions): two chats of the same day wrote on the same trade.
 - 25 Dec 2026, Sectional Set 8 (Test 8 of the four sections): 21 questions with figures (Reasoning 8, Quant 13, of which 11 have a solution figure only); General Awareness and English have no docx. Checked against Mocks 1–8 and Sets 1–7. The repeat check stopped eight questions (a code word, a sport result, two trigonometry sums, a spelling word, a grammar point, a pairs question of the same kind as an old one), all rewritten. A CHSL Tier 2 paper came into the shared bank before this set was added: its question lines were read, none was the same. All 50 Reasoning and Quant answers were solved again in code. The uploader page was not opened this time.
 - Coding questions: the example word must be new too, not only the asked word. Search both words in the old coding questions before writing.
-- Next: Mock 9, Sectional Set 9.
+- 25 Dec 2026, Mock 9: 19 questions with figures (Reasoning 7, Quant 12, of which 10 have a solution figure only). Checked against Mocks 1–8 and Sectional Sets 1–8. The repeat check stopped five questions (sums with numbers already used, a new-sign sum, a passive sentence) and five more were changed after reading its look-alike pairs. Set 8 and three papers of other exams came into the stores while this mock was being checked: reading their question lines showed ten more questions of the same fact, sum or grammar point, only one of which the repeat check had pointed at, so all ten were rewritten. All 50 Reasoning and Quant answers were solved again in code. The uploader page was not opened this time.
+- When several chats build on the same day the bank changes every few minutes. Do the last fetch, the six check runs, `add`, `pack` and the publishing in one go, and use the version seen at that fetch as `base_version`.
+- Next: Mock 10, Sectional Set 9.
