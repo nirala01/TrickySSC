@@ -106,7 +106,7 @@ async function websiteProduct(pid, tok, product) {
     const hit = product.combo
       ? mock.length === product.keys.length && product.keys.every((k) => mock.includes(k))
       : w.id === 'p-' + product.key;
-    if (hit) return { id: w.id, label: w.label, grants: w.grants };
+    if (hit) return { id: w.id, label: w.label, grants: w.grants, price: w.price };
   }
   return null;
 }
@@ -436,7 +436,9 @@ async function openPurchaseCore(pid, tok, uid, productId, purchaseToken, amount,
       // the pass was opened from Google's notification, which carries no price: the app fills it in now
       if (okAmount) {
         const pay = await fsGet(pid, tok, payPath);
-        if (pay && !((pay.fields || {}).amount || {}).doubleValue) await fsPatch(pid, tok, payPath, { amount: { doubleValue: amount } }, ['amount']);
+        const pf = (pay || {}).fields || {};
+        // no amount yet, or one taken from the price list (TSSC-PLAYAMT-V1): the app's price is the real one
+        if (pay && (!(pf.amount || {}).doubleValue || pf.amountFrom)) await fsPatch(pid, tok, payPath, { amount: { doubleValue: amount } }, ['amount', 'amountFrom']);
       }
       ctx.expMs = expMs;
       return [{ ok: true, key: product.key, expiresAt: expMs, repeat: true }, 200];
@@ -482,8 +484,22 @@ async function openPurchaseCore(pid, tok, uid, productId, purchaseToken, amount,
     // amount the app had just saved (the order then showed as Rs 0), so without a price the amount is not touched.
     ...(okAmount ? { amount: { doubleValue: amount } } : {}),
     paymentId: str(g.orderId || ''), orderId: str(g.orderId || ''), paidAt: ts(Number(g.purchaseTimeMillis) || Date.now()), createdAt: ts(Date.now()),
-  }, ['uid', 'status', 'gateway', 'productId', 'courseId', 'productLabel', ...(okAmount ? ['amount'] : []), 'paymentId', 'orderId', 'paidAt', 'createdAt',
+  }, ['uid', 'status', 'gateway', 'productId', 'courseId', 'productLabel', ...(okAmount ? ['amount', 'amountFrom'] : []), 'paymentId', 'orderId', 'paidAt', 'createdAt',
       'name', 'email', 'mobile', 'place', 'grantedKeys', 'expiresAt', 'mode', 'platform']);
+  // TSSC-PLAYAMT-V1 (2026-12-25): opened from Google's notification with the app closed (slow UPI): nobody sends
+  // the price, so the pass's admin-pricing price is saved, marked amountFrom 'price-list'. Written only if the
+  // order has not changed since it was read, so it can never replace the price the app sends; the app's price
+  // replaces it whenever it comes. Not for a free promo-code order (purchaseType 1).
+  const listPrice = product.upgrade ? product.price : (web && web.price);
+  if (!okAmount && g.purchaseType !== 1 && listPrice > 0) {
+    try {
+      const pay = await fsGet(pid, tok, payPath);
+      if (pay && pay.updateTime && !((pay.fields || {}).amount || {}).doubleValue) {
+        await fsPatch(pid, tok, payPath, { amount: { doubleValue: listPrice }, amountFrom: str('price-list') }, ['amount', 'amountFrom'],
+          '&currentDocument.updateTime=' + encodeURIComponent(pay.updateTime));
+      }
+    } catch (e) { console.log('list-price', String(e).slice(0, 200)); }   // the pass is open already: never fail on this
+  }
   await fsPatch(pid, tok, recPath, { status: str('granted') }, ['status']);
   const cr = await fetch(api + ':consume', { method: 'POST', headers: { authorization: 'Bearer ' + tok } }).catch(() => null);
   ctx.keys = keys; ctx.expMs = expMs; ctx.label = (web && web.label) || product.label; ctx.consumed = !!(cr && cr.ok);
