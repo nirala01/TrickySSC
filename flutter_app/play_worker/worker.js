@@ -478,9 +478,11 @@ async function openPurchaseCore(pid, tok, uid, productId, purchaseToken, amount,
     grantedKeys: { arrayValue: { values: keys.map(str) } }, expiresAt: ts(expMs),
     mode: str(g.purchaseType === 0 ? 'test' : 'live'), platform: str('app'),
     uid: str(uid), status: str('paid'), gateway: str('google-play'), productId: str(productId), courseId: str(web && web.id ? web.id : product.key), productLabel: str(web && web.label ? web.label : product.label),
-    amount: okAmount ? { doubleValue: amount } : str(''),
+    // 2026-12-25: Google's notification carries no price. When it overlapped the app's own check it blanked the
+    // amount the app had just saved (the order then showed as Rs 0), so without a price the amount is not touched.
+    ...(okAmount ? { amount: { doubleValue: amount } } : {}),
     paymentId: str(g.orderId || ''), orderId: str(g.orderId || ''), paidAt: ts(Number(g.purchaseTimeMillis) || Date.now()), createdAt: ts(Date.now()),
-  }, ['uid', 'status', 'gateway', 'productId', 'courseId', 'productLabel', 'amount', 'paymentId', 'orderId', 'paidAt', 'createdAt',
+  }, ['uid', 'status', 'gateway', 'productId', 'courseId', 'productLabel', ...(okAmount ? ['amount'] : []), 'paymentId', 'orderId', 'paidAt', 'createdAt',
       'name', 'email', 'mobile', 'place', 'grantedKeys', 'expiresAt', 'mode', 'platform']);
   await fsPatch(pid, tok, recPath, { status: str('granted') }, ['status']);
   const cr = await fetch(api + ':consume', { method: 'POST', headers: { authorization: 'Bearer ' + tok } }).catch(() => null);
