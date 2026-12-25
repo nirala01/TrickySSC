@@ -1,0 +1,48 @@
+# SSC CPO 2026 Paper I (Tier I) PYQ kit
+
+100 questions, 100 marks, +1 / −0.25, four sections of 25 questions and 15 minutes each. Exam `ssc-cpo`, tier `tier1`, year `2026`; heldOn is the real date (batch-uploader.html reads it correctly from the prefix).
+Section names in the CSVs, exactly these, the same in the EN and HI files:
+
+| Q | Section | Letter in META | Chapter ids |
+|---|---|---|---|
+| 1-25 | General Intelligence & Reasoning | R | reason.* |
+| 26-50 | General Knowledge & General Awareness | G | ga.* |
+| 51-75 | Quantitative Aptitude | M | quant.* |
+| 76-100 | English Comprehension | E | eng.* |
+
+If a PDF prints another order, put the sections in this order and keep the question order inside each section.
+Prefix: `ssc-cpo-2026-DD-mon-shift-N` (example `ssc-cpo-2026-23-nov-shift-2`).
+
+## Shifts
+| Folder | Date | Shift | Prefix | Status |
+|---|---|---|---|---|
+| set01 | 23 Nov 2026 | 2 | ssc-cpo-2026-23-nov-shift-2 | DONE (100/100) |
+| set02 | 23 Nov 2026 | 3 | ssc-cpo-2026-23-nov-shift-3 | todo |
+| set03 | 25 Nov 2026 | 1 | ssc-cpo-2026-25-nov-shift-1 | todo |
+| set04 | 25 Nov 2026 | 2 | ssc-cpo-2026-25-nov-shift-2 | todo |
+| set05 | 25 Nov 2026 | 3 | ssc-cpo-2026-25-nov-shift-3 | todo |
+| set06 | 26 Nov 2026 | 2 | ssc-cpo-2026-26-nov-shift-2 | todo |
+| set07 | 26 Nov 2026 | 3 | ssc-cpo-2026-26-nov-shift-3 | todo |
+| set08 | 27 Nov 2026 | 1 | ssc-cpo-2026-27-nov-shift-1 | todo |
+| set09 | 27 Nov 2026 | 2 | ssc-cpo-2026-27-nov-shift-2 | todo |
+| set10 | 27 Nov 2026 | 3 | ssc-cpo-2026-27-nov-shift-3 | todo |
+| set11 | 28 Nov 2026 | 1 | ssc-cpo-2026-28-nov-shift-1 | todo |
+| set12 | 02 Dec 2026 | 1 | ssc-cpo-2026-02-dec-shift-1 | todo |
+
+## Source PDFs
+English only. Every question, option and figure is a picture, so the text layer gives only the key table (last but one text page). Work:
+1. `pdftoppm -r 100 -png x.pdf P/p` and read every page; solve everything, then compare with the key table.
+2. `pdfimages -p -j x.pdf P/raw/i`: the pictures inside the PDF carry no watermark. Cut the figures from them with `pic()` / `stack()` of tools/cutlib.py.
+3. A grey bar over a line means the words are lost in the source: complete the sentence and note it below.
+
+## Commands (from this folder)
+`python3 setNN/figs.py [P/raw]` (figures), then `kit/pack.sh setNN PREFIX "SSC CPO 2026 - DD Mon 2026 - Shift N - Figures" OUTDIR`: it runs checks_src.py, build_shift.py, checks.py (must print "errors: none"), figdocx.py and zips the 4 CSVs + the figures docx.
+
+## Format
+`src_a..d.txt`: `[Qn]`, `EN:`, `HI:` (`||` = new line in the stem; a table = rows `| a | b |` joined with `||`), `A:`-`D:` as `english | hindi` (one text = both), `ANS:`, `META: section;chapterId;difficulty;concept`. Difficulty easy / moderate / hard (`hard` is the site's tag for difficult). chapterId from kit/valid_chapters.txt.
+`sol_a..d.txt`: every line `English ¦ Hindi`. Reasoning / Maths: `S step title` + body lines, at least 3 steps, then `T trick`. GK: `- point` x3+, `F exam fact` x2+, `T trick`. Never name an option by its letter there.
+English (Q76-100): no `HI:` line, options in English only; the HI files repeat the EN rows. Solution: `- context` x2+, `A:`-`D:` a note on every option, `T trick`. Bold words of the paper are written underlined `<u>..</u>`. A cloze / RC passage goes once into `pass_96_100.txt` (first and last question in the name).
+Figures in `setNN/fig`: `Qn_stem.png` (stem starts with `[FIGURE-BASED] ` in EN and HI), `Qn_opt1..4.png` with options `(figure 1)`..`(figure 4)`, `Qn_sol.png` (required for quant.mensuration, quant.geometry, reason.direction-distance). LOOK at every figure (tools/sheet.py makes a contact sheet).
+
+## Changes and doubts
+- set01 (23 Nov S2): no key changed; all Reasoning, Maths and English answers were solved and agree. Completed (grey bars in the source): Q43 "the legal position under the Bharatiya Nyaya Sanhita, 2023" and Q45 "programme in cancer care for member nations". Reworded: Q4 made a full question; Q15 "rows/columns" → columns; Q35 "Reason (B)" → (R); Q36 "given the GI Registry" → given the GI tag by the Registry; Q43 choice A "One can" → "A can"; Q47 "ISSF" dropped (it is the Asian championship); Q53 broken instruction line; Q59 "(fours)"; Q61 "in line with its foot"; Q77 "correct idiom" → meaning of the idiom. Figures: Q22 redrawn (rough scan), Q53, Q63, Q66 redrawn; the answer figures of Q23 and Q25 are numbered 1-4 instead of A-D. Loose questions, key kept: Q91 (the exact active form is not among the choices), Q92 ("has received their medal" is accepted today, the key follows the traditional rule), Q87 (key takes "expects that" with a present verb). GK checked against reports: Q45, Q46, Q47, Q50.
