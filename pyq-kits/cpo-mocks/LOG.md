@@ -9,6 +9,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 | 1 | 55 / 35 / 10 | 25 Dec 2026 | clean (12 look-alike pairs read and kept) | done, none failed | Oct – Dec 2026 | not yet |
 | 2 | 55 / 35 / 10 | 25 Dec 2026 | clean (20 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
 | 3 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (17 look-alike pairs read and kept) | done, none failed | Feb – Dec 2026 | not yet |
+| 4 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (15 look-alike pairs read and kept) | done, none failed | Nov – Dec 2026 | not yet |
 
 ## Sectional sets
 
@@ -34,4 +35,6 @@ Numbers only, never question text (public repo). Update after every mock and set
 - 25 Dec 2026, Sectional Set 3 (Test 3 of the four sections): 19 questions with figures (Reasoning 7, Quant 12, of which 10 have a solution figure only); General Awareness and English have no docx. Checked against Mocks 1–3 and Sets 1–2. The uploader page was not opened this time.
 - What cost time in Set 3: common picks of names, words and sums collide exactly, even whole number sets. Before writing, count 50 to 100 candidate words in one go, take those with 0 hits, and look for side and number sets that no question has. `live_bank_added.txt` changed again before the last step (a paper of another exam came in), and two questions of the set had to be rewritten: always fetch it fresh, then run `check` once more before `add`.
 - A body line that begins with a sector or point name ("S = 28%") is also read as a tag: write "Sector S = ...". A code line that begins "T + 2" needs a word before it.
-- Next: Mock 4, Sectional Set 4.
+- 25 Dec 2026, Mock 4: 20 questions with figures (Reasoning 8, Quant 12, of which 10 have a solution figure only). Checked against Mocks 1–3 and Sectional Sets 1–3. Set 3 came into the store just before this mock was added: five questions that met its questions or numbers were rewritten and the check was run again. So look at the version of both stores right before publishing, not only before `add`. The uploader page was not opened this time.
+- Coding questions: count each code word in all earlier papers first (whole word, capital letters); nearly every common five-letter word is used. State constitution facts one Article at a time are nearly all used by the UPSI mocks: take a case or a second clause of the Article.
+- Next: Mock 5, Sectional Set 4.
