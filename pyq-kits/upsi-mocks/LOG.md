@@ -67,8 +67,19 @@ Numbers only. Never write question text here: this repo is public.
 | 23 | 23 / 73 / 123 / 173 | 99/51/10 | 2026-12-24 | 0 repeats, 13 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 24 | 24 / 74 / 124 / 174 | 99/51/10 | 2026-12-24 | 0 repeats, 18 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 25 | 25 / 75 / 125 / 175 | 99/51/10 | 2026-12-24 | 0 repeats, 19 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 26 | 26 / 76 / 126 / 176 | 90/57/13 | 2026-12-25 | 0 repeats, 15 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next sectional set: Set 26 (s26)** – ids 26 / 76 / 126 / 176, level band of Sets 26-35 (Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+**Next sectional set: Set 27 (s27)** – ids 27 / 77 / 127 / 177, level band of Sets 26-35 (Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+
+## 2026-12-25 – Sectional Set 26
+- 4 x 40 questions, level band 26-35 (first set of it); hard by section 3 / 6 / 1 / 3; answers 10 of each letter in every section. 22 question images on 10 questions, 26 solution figures, all looked at. `verify.py` solved 77 maths and reasoning answers, 3 picture questions (best diagram, mirror, water image) by eye. `checks: none failed`.
+- Dedup against 112,850 records: 0 repeats, 15 kept with a written reason; nearest matches of all 160 read by eye. Mock 31 came in during the build: its whole question list was read and 4 questions changed because of it. The new CPO 2026 paper (`pyq-kits/cpo2026/set01`, not in the index) was compared too: 1 question changed.
+- Uploader test with a stub database: 4 tests of 40, 320 question docs, right ids, 48 images, 0 errors.
+- Checked by web search: Lok Sabha Rule 193, food security Act s.13, UP tenancy Act 2021 s.11, Census Act s.15, Public Records Act s.4, BNS 357, BNSS 468, MSMED Act s.15, Article 132, two news facts of Sept and Nov 2026. NOT confirmed on the web, general knowledge only: most other Articles, the COTPA fine, Partnership Act s.30, the older GK facts and the Hindi literature facts.
+- Lesson: about 25 everyday facts that a word search called free were already used (buried treasure, lost child, butterfly feet, tears gland, kulfi ice, devaluation, last-day holiday, elephant ears, adoption age gap); run the nearest list on the draft idea at once.
+- Lesson: search the General Clauses, Registration, Oaths and Hindu Adoption Acts before using them; turn-by-degrees questions are nearly used up.
+- Lesson: chapter ids are `ga.*`, `hindi.vilom`, `quant.algebra`; a `$` as an operator sign breaks the KaTeX check, use `#`; a solution line must not begin with a single S or T.
+- Used now: right triangles 165-532-557, 312-459-555; walk orders North-L-L-R-R-L-R, South-R-L-L-R-L-R, East-L-L-R-R-L-R, West-L-R-R-R-L-R; fan turns 90 anticlockwise, 315 clockwise, 180 from South; clock 7:38; codes +8/+1 by turns, 35 - place, +7 -3 +2 repeated, reversed +4, odd letters +8 -7; number rules 16n-3, 23n, n^3+10, n(n+9), square of place +5; signs 2ab - a - b, (a+2)(b+1); series x1.5, +41/-23, second difference 9 from 7, x2/-9, triples +6 -4 +3, letter +10 with +15, letter gaps 3 7 11 15 19; letter group -2 +9 +5; family chains mother's brother's wife's sister's son, father's father's brother's son's son, father's sister's daughter's husband's father, father's sister's son's wife's brother; objects: bar graph mango crates, pie bangles, table street lamps, two-line graph ponds; Venn health camp, bus faults, cap/gloves/muffler; seating in a V; passage theme door hinge; Articles 5(c), 59(4), 77(3), 80(5), 100(4), 101(4), 132, 143(2), 271, 311(1), 326, 348(2); Lok Sabha Rule 193.
 
 ## 2026-12-25 – Mock 31
 - 160 questions, template T3 (same topic at the same place), 90/57/13; hard by section 3/6/1/3; answers 40 each. 27 question images on 11 questions, 31 solution figures, all looked at. `verify.py` solved 78 of the 80 maths and reasoning answers, the mirror and water image by eye. `checks: none failed`.
