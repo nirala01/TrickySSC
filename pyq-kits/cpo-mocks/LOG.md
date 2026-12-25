@@ -26,6 +26,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 | 5 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (6 look-alike pairs read and kept) | done, none failed | Oct – Dec 2026 | not yet |
 | 6 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (7 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
 | 7 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (7 look-alike pairs read and kept) | done, none failed | Aug – Dec 2026 | not yet |
+| 8 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (7 look-alike pairs read and kept) | done, none failed | Aug – Dec 2026 | not yet |
 
 ## Notes for the next chat
 
@@ -61,4 +62,6 @@ Numbers only, never question text (public repo). Update after every mock and set
 - Embedded figure: test the wrong options at every size and place, not only at the size drawn. One wrong option of Mock 8 was hidden in the figure at another size and had to be redrawn.
 - 25 Dec 2026, Sectional Set 7 (Test 7 of the four sections): 19 questions with figures (Reasoning 7, Quant 12, of which 11 have a solution figure only); General Awareness and English have no docx. Checked against Mocks 1–8 and Sets 1–6. The repeat check stopped eight questions (sums with numbers already used, a code word, a number series, a ratio), all rewritten. Mock 8 came into the store before this set was added: reading its question lines showed one same history fact, a cloze passage on the same person's work, one sector sum, one syllogism, one number table and one series of the same kind, all passed by the repeat check, so all were rewritten. All 50 Reasoning and Quant answers were solved again in code. The uploader page was not opened this time.
 - Look at the subject of the newest passage too (`pass_96_100.txt` and the reading questions): two chats of the same day wrote on the same trade.
-- Next: Mock 9, Sectional Set 8.
+- 25 Dec 2026, Sectional Set 8 (Test 8 of the four sections): 21 questions with figures (Reasoning 8, Quant 13, of which 11 have a solution figure only); General Awareness and English have no docx. Checked against Mocks 1–8 and Sets 1–7. The repeat check stopped eight questions (a code word, a sport result, two trigonometry sums, a spelling word, a grammar point, a pairs question of the same kind as an old one), all rewritten. A CHSL Tier 2 paper came into the shared bank before this set was added: its question lines were read, none was the same. All 50 Reasoning and Quant answers were solved again in code. The uploader page was not opened this time.
+- Coding questions: the example word must be new too, not only the asked word. Search both words in the old coding questions before writing.
+- Next: Mock 9, Sectional Set 9.
