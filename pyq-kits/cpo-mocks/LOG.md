@@ -25,6 +25,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 | 4 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (2 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
 | 5 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (6 look-alike pairs read and kept) | done, none failed | Oct – Dec 2026 | not yet |
 | 6 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (7 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
+| 7 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (7 look-alike pairs read and kept) | done, none failed | Aug – Dec 2026 | not yet |
 
 ## Notes for the next chat
 
@@ -58,4 +59,6 @@ Numbers only, never question text (public repo). Update after every mock and set
 - `checks.py` wants 3 steps in an easy and 4 in a moderate Quant solution: when a question is rewritten late, count the steps before the build.
 - 25 Dec 2026, Mock 8: 20 questions with figures (Reasoning 8, Quant 12, of which 11 have a solution figure only). Checked against Mocks 1–7 and Sectional Sets 1–6. The repeat check stopped one constitution fact and one discount sum; one folk song, one preposition and two more constitution facts were changed after a word count, and one trapezium sum after reading a paper of another exam that came into the bank before the last step. All 50 Reasoning and Quant answers were solved again in code. The uploader page was not opened this time.
 - Embedded figure: test the wrong options at every size and place, not only at the size drawn. One wrong option of Mock 8 was hidden in the figure at another size and had to be redrawn.
-- Next: Mock 9, Sectional Set 7.
+- 25 Dec 2026, Sectional Set 7 (Test 7 of the four sections): 19 questions with figures (Reasoning 7, Quant 12, of which 11 have a solution figure only); General Awareness and English have no docx. Checked against Mocks 1–8 and Sets 1–6. The repeat check stopped eight questions (sums with numbers already used, a code word, a number series, a ratio), all rewritten. Mock 8 came into the store before this set was added: reading its question lines showed one same history fact, a cloze passage on the same person's work, one sector sum, one syllogism, one number table and one series of the same kind, all passed by the repeat check, so all were rewritten. All 50 Reasoning and Quant answers were solved again in code. The uploader page was not opened this time.
+- Look at the subject of the newest passage too (`pass_96_100.txt` and the reading questions): two chats of the same day wrote on the same trade.
+- Next: Mock 9, Sectional Set 8.
