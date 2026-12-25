@@ -14,6 +14,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 | Set | Level (E/M/H) | Built | Dedup | CSVs + checks | Current affairs months | Uploaded |
 |---|---|---|---|---|---|---|
 | 1 | 55 / 35 / 10 | 25 Dec 2026 | clean (19 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
+| 2 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (15 look-alike pairs read and kept) | done, none failed | Oct – Dec 2026 | not yet |
 
 ## Notes for the next chat
 
@@ -21,6 +22,9 @@ Numbers only, never question text (public repo). Update after every mock and set
 - 25 Dec 2026, Mock 1: 22 questions with figures (10 in the question, 12 solution only). The uploader page read the files with 0 errors and 1 harmless warning: solution-only figures are "not marked as figure questions" in the CSV. The first repeat check stopped 21 of 100 questions, mostly discount, mensuration and coding sums with numbers already used, so try new sums with `kit/dedup.py find` and `word` before writing them.
 - 25 Dec 2026, Sectional Set 1 (Test 1 of the four sections): 21 questions with figures (Reasoning 7, Quant 14, of which 12 have a solution figure only); General Awareness and English have no docx. The uploader page read all four tests with 0 errors and the same harmless warning as Mock 1. Checked against Mock 1 too. The repeat check does not catch every repeat of a fact or a word pair between CPO papers written on the same day (it passed one biology fact and one word analogy that Mock 1 already had), so also read the question lines of the newest `mNN.json` / `sNN.json` in the store before the last check.
 - 25 Dec 2026, Mock 2: 21 questions with figures (Reasoning 8, Quant 13, of which 11 have a solution figure only). Checked against Mock 1 and Sectional Set 1; four questions that the repeat check had passed were rewritten after reading the question lines of Set 1.
+- 25 Dec 2026, Sectional Set 2 (Test 2 of the four sections): 19 questions with figures (Reasoning 8, Quant 11, of which 10 have a solution figure only); General Awareness and English have no docx. Checked against Mocks 1–2 and Set 1. The uploader page was not opened this time.
+- What saved time in Set 2: almost every Article of the Constitution, every common Quant sum with round numbers and most six-letter code words are already used. Count them first (`kit/dedup.py word`), take the zero ones, and give Quant sums unusual numbers. Current affairs up to 18 Dec 2026 are nearly all used by the Group D and NTPC mocks: look for smaller events.
+- In `sol_*.txt` a body line that begins with the letter T, S or F and a space ("T = 20") is read as a tag: begin it with another word.
 - **Run the repeat check several times.** Part B (`crosscheck.py`) does not give the same result every time: one real repeat (a spelling word) came up in only some runs. Before `add`, run `for i in 1 2 3 4 5 6; do PYTHONHASHSEED=$i python3 kit/dedup.py check mNN | tail -1; done` and go on only when all runs say DEDUP CLEAN.
 - `checks.py` counts a General Awareness question as a NOT or pairs question when its English text has the word "not" or "match" anywhere (also "a tennis match"), so word the direct ones without them.
-- Next: Mock 3, Sectional Set 2.
+- Next: Mock 3, Sectional Set 3.
