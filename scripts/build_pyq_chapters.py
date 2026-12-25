@@ -51,7 +51,7 @@ EXAMS = {
     "ssc-cgl":  {"name": "SSC CGL",  "tiered": True,  "hub": "ssc-cgl-pyq.html",  "mock": "ssc-cgl-mock-test.html",  "cw": "ssc-cgl-chapterwise.html"},
     "ssc-chsl": {"name": "SSC CHSL", "tiered": True,  "hub": "ssc-chsl-pyq.html", "mock": "ssc-chsl-mock-test.html", "cw": ""},
     "ssc-gd":   {"name": "SSC GD",   "tiered": False, "hub": "ssc-gd-pyq.html",   "mock": "ssc-gd-mock-test.html",   "cw": ""},
-    "ssc-mts":  {"name": "SSC MTS",  "tiered": False, "hub": "ssc-mts-pyq.html",  "mock": "",                        "cw": ""},
+    "ssc-mts":  {"name": "SSC MTS",  "tiered": False, "hub": "ssc-mts.html",  "mock": "",                        "cw": ""},
     "ssc-cpo":  {"name": "SSC CPO",  "tiered": True,  "hub": "ssc-cpo-pyq.html",  "mock": "",                        "cw": ""},
     # TSSC-NTPC-PYQ-V1 (2026-11-13): RRB NTPC papers join the same chapter pages, labelled "RRB NTPC <year> · <date> · <shift>"
     "rrb-ntpc": {"name": "RRB NTPC", "tiered": False, "hub": "rrb-ntpc-pyq.html", "mock": "rrb-ntpc-mock-test.html", "cw": ""},
@@ -165,6 +165,11 @@ def pretty_date(held, exam="", tier=""):
     held = HELD_FIX.get(str(held or "")[:10], held)
     if exam == "ssc-chsl" and "2" in str(tier): held = HELD_FIX_CHSL2.get(str(held or "")[:10], held)
     if exam == "ssc-chsl" and "2" not in str(tier) and str(held or "").startswith("2022-03-"): held = "2023" + str(held)[4:]   # CHSL 2022 Tier I was held in March 2023
+    h = str(held or "")
+    if exam == "ssc-cgl" and h.startswith("2020-08-"): held = "2021" + h[4:]                          # CGL 2020 Tier I: August 2021
+    if exam == "ssc-mts" and h.startswith("2025-02-"): held = "2026" + h[4:]                          # MTS 2025: February 2026
+    if exam == "rrb-group-d" and h.startswith(("2025-08-", "2024-01-")): held = "2026" + h[4:]        # CEN 09/2025: August 2026; CEN 08/2024 ended in January 2026
+    if exam == "rrb-group-d" and h.startswith(("2024-11-", "2024-12-")): held = "2025" + h[4:]        # CEN 08/2024: from 27 November 2025
     try:
         d = dt.date.fromisoformat(str(held)[:10]); return d.strftime("%d %b %Y").lstrip("0")
     except Exception:

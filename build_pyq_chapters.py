@@ -51,7 +51,7 @@ EXAMS = {
     "ssc-cgl":  {"name": "SSC CGL",  "tiered": True,  "hub": "ssc-cgl-pyq.html",  "mock": "ssc-cgl-mock-test.html",  "cw": "ssc-cgl-chapterwise.html"},
     "ssc-chsl": {"name": "SSC CHSL", "tiered": True,  "hub": "ssc-chsl-pyq.html", "mock": "ssc-chsl-mock-test.html", "cw": ""},
     "ssc-gd":   {"name": "SSC GD",   "tiered": False, "hub": "ssc-gd-pyq.html",   "mock": "ssc-gd-mock-test.html",   "cw": ""},
-    "ssc-mts":  {"name": "SSC MTS",  "tiered": False, "hub": "ssc-mts-pyq.html",  "mock": "",                        "cw": ""},
+    "ssc-mts":  {"name": "SSC MTS",  "tiered": False, "hub": "ssc-mts.html",  "mock": "",                        "cw": ""},
     "ssc-cpo":  {"name": "SSC CPO",  "tiered": True,  "hub": "ssc-cpo-pyq.html",  "mock": "",                        "cw": ""},
     # TSSC-NTPC-PYQ-V1 (2026-11-13): RRB NTPC papers join the same chapter pages, labelled "RRB NTPC <year> · <date> · <shift>"
     "rrb-ntpc": {"name": "RRB NTPC", "tiered": False, "hub": "rrb-ntpc-pyq.html", "mock": "rrb-ntpc-mock-test.html", "cw": ""},

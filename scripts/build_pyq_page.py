@@ -278,7 +278,7 @@ MOCK_PROMO = r"""
         <span class="tag">&#11088; ALL ACCESS PASS</span>
         <span class="who">
           <span class="nm">All Mocks Pass &middot; 1 year</span>
-          <span class="ct">885 mocks, some still being added: SSC CGL + CHSL + GD + MTS + RRB NTPC + NTPC UG + Station Master + Group D + UP Police Constable</span>
+          <span class="ct">935 mocks, some still being added: SSC CGL + CHSL + GD + MTS + RRB NTPC + NTPC UG + Station Master + Group D + UP Police Constable + UP Police SI</span>
           <span class="up">+ every new mock series added in the year</span>
         </span>
         <span class="pr"><span class="was">&#8377;294</span><span class="now">&#8377;99</span><span class="sv">1 YEAR</span></span>
@@ -562,7 +562,8 @@ def _unwrap(value):
 # TSSC-HELDFIX: these two SSC CGL 2022 Tier II papers were uploaded with the wrong year.
 # heldOn stays as stored (paperIds, test links and saved attempts use it); only the date
 # shown on the page and the sort order use the real date.
-HELD_FIX = {"2022-03-06": "2023-03-06", "2022-03-07": "2023-03-07"}
+HELD_FIX = {"2022-03-06": "2023-03-06", "2022-03-07": "2023-03-07",
+            "2020-08-13": "2021-08-13", "2020-08-16": "2021-08-16"}   # CGL 2020 Tier I was held in August 2021
 
 
 def real_date(held_on):
@@ -1427,7 +1428,7 @@ def render(ordered):
     <!-- TSSC:CHSL-XLINK-V1 (2026-10-18): send CGL visitors who also sit CHSL to the CHSL hubs -->
     <div style="margin-top:1.6rem;background:#F5F3FF;border:1px solid #DDD6FE;border-left:5px solid #7C3AED;border-radius:12px;padding:1rem 1.15rem;">
       <h2 style="font-family:'Rajdhani',sans-serif;font-weight:800;font-size:1.15rem;color:#1A202C;margin:0 0 0.35rem;">Also appearing for SSC CHSL 2026?</h2>
-      <p style="color:#4A5568;margin:0 0 0.7rem;font-size:0.9rem;line-height:1.6;">SSC CHSL 2026 Tier 1 runs from 30 November to 31 December 2026. Practise real CHSL shifts first, then fresh full-length papers on the same pattern.</p>
+      <p style="color:#4A5568;margin:0 0 0.7rem;font-size:0.9rem;line-height:1.6;">SSC CHSL 2026 Tier 1 runs from 3 to 31 December 2026. Practise real CHSL shifts first, then fresh full-length papers on the same pattern.</p>
       <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
         <a href="https://trickyssc.com/ssc-chsl-pyq.html" style="flex:1 1 220px;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(135deg,#FF6B00,#FF8C38);font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.98rem;padding:0.7rem 0.9rem;border-radius:10px;">SSC CHSL Previous Year Question Papers</a>
         <a href="https://trickyssc.com/ssc-chsl-mock-test.html" style="flex:1 1 220px;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(135deg,#7C3AED,#EC4899);font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.98rem;padding:0.7rem 0.9rem;border-radius:10px;">SSC CHSL Mock Test 2026</a>

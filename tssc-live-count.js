@@ -10,7 +10,12 @@
    It asks the database for counts only (2 small reads), kept 5 minutes in this tab. */
 (function () {
   if (window.tsscLiveCount) return;
-  var TOTAL = { 'up-police-si': { full: 50, sec: 200 } };          /* mocks planned in each series */
+  var TOTAL = {                                                   /* mocks planned in each series; t = its tiers */
+    'up-police-si':  { full: 50,  sec: 200, exam: 'up-police-si', t: ['tier1', 'sec'] },
+    'rrb-group-d':   { full: 100, sec: 100, exam: 'rrb-group-d',  t: ['cbt1', 'sec'] },
+    'rrb-ntpc-cbt2': { full: 50,  sec: 0,   exam: 'rrb-ntpc',     t: ['cbt2'] },
+    'ssc-chsl-tier2':{ full: 40,  sec: 0,   exam: 'ssc-chsl',     t: ['tier2'] }
+  };
   var KEY = 'AIzaSyC4kjEYEZ6Zit9su9V5xpUhMd7vLhE90zA';             /* public web key, same as the pages use */
   var URL_ = 'https://firestore.googleapis.com/v1/projects/trickyssc-17bb3/databases/(default)/documents:runAggregationQuery?key=' + KEY;
   var KEEP = 5 * 60 * 1000, asked = {};
@@ -28,14 +33,15 @@
     if (asked[exam]) return asked[exam];
     var k = 'tssc_livecount_' + exam;
     try { var c = JSON.parse(sessionStorage.getItem(k) || 'null'); if (c && Date.now() - c.at < KEEP) return (asked[exam] = Promise.resolve(c)); } catch (e) {}
-    return (asked[exam] = Promise.all([count(exam, 'tier1'), count(exam, 'sec')]).then(function (a) {
-      var v = { full: a[0], sec: a[1], at: Date.now() };
+    return (asked[exam] = Promise.all(TOTAL[exam].t.map(function (x) { return count(TOTAL[exam].exam, x); })).then(function (a) {
+      var v = { full: a[0], sec: a[1] || 0, at: Date.now() };
       try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
       return v;
     }));
   }
   function words(v, t, fmt) {
     var f = v.full, s = v.sec;
+    if (!t.sec) return fmt === 'hi' ? 'अभी ' + t.full + ' में से ' + f + ' मॉक लाइव हैं' : f + ' of ' + t.full + (fmt === 'full' ? '' : ' mocks are') + ' live now';
     if (fmt === 'hi') return 'अभी ' + t.full + ' में से ' + f + ' फुल मॉक और ' + t.sec + ' में से ' + s + ' सेक्शनल टेस्ट लाइव हैं';
     if (fmt === 'full') return f + ' of ' + t.full + ' live now';
     if (fmt === 'sec') return s + ' of ' + t.sec + ' live now';

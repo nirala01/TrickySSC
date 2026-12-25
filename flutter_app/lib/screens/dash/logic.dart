@@ -125,7 +125,11 @@ String testName(Att a) {
       const mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       final mo = int.parse(m.group(6)!);
       // TSSC-HELDFIX: two SSC CHSL Tier II papers and the CHSL 2022 Tier I papers were uploaded with the wrong year (the id stays, the real year is shown)
-      final y = RegExp(r'^ssc-chsl_2022_(tier2_.*2022-06-26|tier1_.*2022-03-)').hasMatch(id) ? '2023' : RegExp(r'^ssc-chsl_2023_tier2_.*2023-01-10').hasMatch(id) ? '2024' : m.group(5)!;
+      final y = RegExp(r'^ssc-chsl_2022_(tier2_.*2022-06-26|tier1_.*2022-03-)').hasMatch(id) ? '2023' : RegExp(r'^ssc-chsl_2023_tier2_.*2023-01-10').hasMatch(id) ? '2024'
+          // SSC CGL 2020 Tier I, SSC MTS 2025 and RRB Group D: the same, uploaded with the year of the exam cycle
+          : RegExp(r'^ssc-cgl_2020_tier1_.*2020-08-').hasMatch(id) ? '2021'
+          : RegExp(r'^(ssc-mts_2025_.*2025-02-|rrb-group-d_.*(2025-08-|2024-01-))').hasMatch(id) ? '2026'
+          : RegExp(r'^rrb-group-d_.*2024-1[12]-').hasMatch(id) ? '2025' : m.group(5)!;
       final date = '${int.parse(m.group(7)!)} ${mo >= 1 && mo <= 12 ? mon[mo - 1] : ''} $y';
       final sh = RegExp(r'shift-?(\d+)').firstMatch(m.group(4)!);
       final shift = sh != null ? ' · Shift ${sh.group(1)}' : (m.group(4)!.isEmpty ? '' : ' · ${_idWords(m.group(4)!)}');

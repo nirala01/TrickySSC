@@ -654,7 +654,7 @@ a.mc-attempt:hover{filter:brightness(1.05);}
       <span class="tb-icon">📝</span>
       <span class="tb-main">
         <span class="tb-title">SSC CGL Mock Test Series 2026 — Tier II Paper I</span>
-        <span class="tb-sub">60 full-length tests · sectional timing · Mock 1–4 free</span>
+        <span class="tb-sub">100 full-length tests · sectional timing · Mock 1–4 free</span>
       </span>
       <span class="tb-arrow">›</span>
     </a>
@@ -1164,7 +1164,7 @@ setTimeout(()=>{document.querySelectorAll('.mock-card:not(.resolved)').forEach(c
       b2.innerHTML = '<span class="tb-live-dot"></span>' + c2 + ' Live';
     } else {
       b2.className = 'tb-status soon';
-      b2.textContent = 'Live from 15 Oct 2026';
+      b2.textContent = 'Live';
     }
 
     // ---- unlock the mock cards in the list below ----
@@ -1201,7 +1201,7 @@ setTimeout(()=>{document.querySelectorAll('.mock-card:not(.resolved)').forEach(c
     if (window.tsscApplyEntitlement) window.tsscApplyEntitlement();
     const e1 = document.getElementById('tc1'), e2 = document.getElementById('tc2');
     if (e1) e1.textContent = n1 + ' live';
-    if (e2) e2.textContent = n2 ? (n2 + ' live') : 'all 50 live 15 Oct 2026';
+    if (e2) e2.textContent = n2 ? (n2 + ' live') : 'all live';
     const lc = document.getElementById('liveCount');
     { const k = 'paper2', b = document.getElementById('barPaper2');   /* TSSC-T2PAPER-V1 */
       if (b && nP[k]) { b.className = 'tb-status live'; b.innerHTML = '<span class="tb-live-dot"></span>' + nP[k] + ' Live'; }

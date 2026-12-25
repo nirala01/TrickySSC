@@ -808,7 +808,7 @@ function chapterName(raw){
   return n.trim();
 }
 /* TSSC-HELDFIX: two SSC CHSL Tier II papers and the CHSL 2022 Tier I papers were uploaded with the wrong year; the paper id stays, the shown year is the real one */
-function tsscRealYear(id,y){ id=String(id).toLowerCase(); return /^ssc-chsl_2022_(tier2_.*2022-06-26|tier1_.*2022-03-)/.test(id)?'2023':/^ssc-chsl_2023_tier2_.*2023-01-10/.test(id)?'2024':y; }
+function tsscRealYear(id,y){ id=String(id).toLowerCase(); return /^ssc-chsl_2022_(tier2_.*2022-06-26|tier1_.*2022-03-)/.test(id)?'2023':/^ssc-chsl_2023_tier2_.*2023-01-10/.test(id)?'2024':/^ssc-cgl_2020_tier1_.*2020-08-/.test(id)?'2021':/^(ssc-mts_2025_.*2025-02-|rrb-group-d_.*(2025-08-|2024-01-))/.test(id)?'2026':/^rrb-group-d_.*2024-1[12]-/.test(id)?'2025':y; }
 function testName(a){
   const n=String(a.examName||'').replace(/\s+/g,' ').trim() || (String(a.exam||'Test')+(a.year?' '+a.year:''));
   const subj=(a.testKind==='pyq-subject'||a.testKind==='mock-subject')&&a.subjectKey ? (subjectOf({}, {s:a.subjectKey})||'') : '';

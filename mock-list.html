@@ -598,7 +598,7 @@ function tsscHideDrop(li){ var m=li.querySelector('.nav-drop-menu'); if(m)m.styl
 
   <div class="tier-tabs">
     <button class="tier-tab active" id="tt1" onclick="switchTier('tier1')">Tier I <span class="tc" id="tc1">50 live</span></button>
-    <button class="tier-tab" id="tt2" onclick="switchTier('tier2')">Tier II <span class="tc" id="tc2">all 50 live 15 Oct 2026</span></button>
+    <button class="tier-tab" id="tt2" onclick="switchTier('tier2')">Tier II <span class="tc" id="tc2">all live</span></button>
   </div>
 
   <div class="search-row">
@@ -4444,7 +4444,7 @@ function tsscHideDrop(li){ var m=li.querySelector('.nav-drop-menu'); if(m)m.styl
     <p>Pitched at genuine SSC CGL level and spread deliberately across every topic in the Tier I syllabus, so that no chapter goes untested across the set. These are the mocks that build accuracy, sectional discipline and syllabus coverage. If you are working through the series in order, this is where the bulk of your practice belongs.</p>
     <h3>Mock 41 to Mock 50 &mdash; Challenge</h3>
     <p>Set deliberately above the difficulty of the real paper. SSC shifts vary, and every cycle produces one or two papers that candidates walk out of feeling shaken. The challenge mocks exist so that such a shift feels survivable rather than shocking. Holding a respectable score across these is a reliable sign that a normal paper will feel comfortable.</p>
-    <p>New Tier I mocks are released one per day, and every mock that is not yet live displays its release date on its card, so you can plan your revision schedule around the calendar rather than guessing. The full set of 50 Tier I mocks completes on 1 September 2026. The Tier II series went live on 15 October 2026, and Refresher Mock 51–60 are being added now.</p>
+    <p>All 50 Tier I mocks and all 100 Tier II mocks are live, so you can take them in any order and at your own pace. The Tier II series has 60 Selection Level and 40 Topper Level mocks.</p>
 
     <h2>Free Mock Tests and the Premium Plan</h2>
     <p>Mock 1 to Mock 4 are free. They are complete full-length papers, not samples or trimmed versions, and they run the same sectional timing and carry the same detailed solutions as every other test in the series. A free TrickySSC account is required to attempt them, which is also what saves your score, rank and section-wise analysis between attempts. There is no payment step and no card details.</p>
@@ -4552,7 +4552,7 @@ function tsscHideDrop(li){ var m=li.querySelector('.nav-drop-menu'); if(m)m.styl
       </details>
       <details>
         <summary>12. When are the remaining mock tests released?</summary>
-        <p>New Tier I mocks are released one per day, with each not-yet-live mock showing its release date on its card so you can plan around it. The full set of 50 Tier I mocks completes on 1 September 2026. Tier II Mock 1–50 went live on 15 October 2026 and Refresher Mock 51–60 are being added now, all included in the same Premium plan.</p>
+        <p>They are all live: 50 Tier I mocks and 100 Tier II mocks. The Tier II series has 60 Selection Level and 40 Topper Level mocks, all included in the same Premium plan.</p>
       </details>
       <details>
         <summary>13. Where can I see my payment and order details?</summary>
@@ -4722,7 +4722,7 @@ setTimeout(()=>{document.querySelectorAll('.mock-card:not(.resolved)').forEach(c
     if (window.tsscApplyPills) window.tsscApplyPills();
     if (window.tsscApplyEntitlement) window.tsscApplyEntitlement();
     document.getElementById('tc1').textContent = c1+' live';
-    document.getElementById('tc2').textContent = c2 ? (c2+' live') : 'all 50 live 15 Oct 2026';
+    document.getElementById('tc2').textContent = c2 ? (c2+' live') : 'all live';
     document.getElementById('liveCount').textContent =
       (c1+c2) ? `✅ ${c1+c2} mock test${(c1+c2)>1?'s':''} available now — more added regularly.` : '';
 

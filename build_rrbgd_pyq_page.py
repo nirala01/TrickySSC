@@ -197,7 +197,19 @@ def paper_page(p):
     return f"{SITE}/pyq/{slug}.html" if os.path.exists(os.path.join(root, "pyq", slug + ".html")) else ""
 
 
+# TSSC-HELDFIX: these papers were uploaded with the year of the exam cycle in heldOn. heldOn stays as stored
+# (paperIds, test links and saved attempts use it); only the date shown and the sort order use the real date.
+def real_date(d):
+    d = d or ""
+    if d.startswith(("2025-08-", "2024-01-")):      # CEN 09/2025: August 2026; CEN 08/2024 ended in January 2026
+        return "2026" + d[4:]
+    if d.startswith(("2024-11-", "2024-12-")):      # CEN 08/2024: from 27 November 2025
+        return "2025" + d[4:]
+    return d
+
+
 def fmt_date(d):
+    d = real_date(d)
     m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", d or "")
     if not m:
         return d or ""
@@ -250,7 +262,7 @@ def sort_rows(rows):
     def shift_num(p):
         m = re.search(r"(\d+)", p["shift"] or "")
         return int(m.group(1)) if m else 0
-    return sorted(rows, key=lambda p: (p["heldOn"] or "", -shift_num(p)), reverse=True)
+    return sorted(rows, key=lambda p: (real_date(p["heldOn"]), -shift_num(p)), reverse=True)
 
 
 def empty_html(what):

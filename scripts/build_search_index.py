@@ -62,6 +62,10 @@ def paper_entry(url):
         d = {'2022-06-26': '2023-06-26', '2023-01-10': '2024-01-10'}.get(d, d)                      # TSSC-HELDFIX: the same for two CHSL Tier II papers
     if g('exam') == 'ssc-chsl' and g('tier') != 'tier2' and d.startswith('2022-03-'):
         d = '2023' + d[4:]                                                                          # CHSL 2022 Tier I was held in March 2023
+    if g('exam') == 'ssc-cgl' and d.startswith('2020-08-'): d = '2021' + d[4:]                       # CGL 2020 Tier I
+    if g('exam') == 'ssc-mts' and d.startswith('2025-02-'): d = '2026' + d[4:]                       # MTS 2025
+    if g('exam') == 'rrb-group-d' and d.startswith(('2025-08-', '2024-01-')): d = '2026' + d[4:]     # Group D
+    if g('exam') == 'rrb-group-d' and d.startswith(('2024-11-', '2024-12-')): d = '2025' + d[4:]
     try:
         y, m, dd = d.split('-'); ds = '%d %s %s' % (int(dd), MON[int(m) - 1], y)
     except Exception:

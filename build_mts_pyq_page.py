@@ -146,7 +146,17 @@ def esc(t):
     return escape(str(t or ""), quote=True).replace("&#x27;", "'")
 
 
+# TSSC-HELDFIX: these papers were uploaded with the year of the exam cycle in heldOn. heldOn stays as stored
+# (paperIds, test links and saved attempts use it); only the date shown and the sort order use the real date.
+def real_date(d):
+    d = d or ""
+    if d.startswith("2025-02-"):                    # SSC MTS 2025 was held in February 2026
+        return "2026" + d[4:]
+    return d
+
+
 def fmt(d):
+    d = real_date(d)
     p = str(d or "").split("-")
     if len(p) == 3 and p[1].isdigit() and 1 <= int(p[1]) <= 12 and p[2].isdigit():
         return f"{int(p[2])} {MON[int(p[1]) - 1]} {p[0]}"
@@ -199,8 +209,6 @@ def list_html(papers):
                  f'<span class="yr-count">{n} paper{"s" if n != 1 else ""}</span>'
                  f'<span class="yr-chev" aria-hidden="true">&#9662;</span></summary>'
                  f'<div class="yr-body" style="border-left:3px solid {ac};">')
-        if y == "2025":  # TSSC-MTS-LIVE-NOTE: 2025 shifts still being added
-            h.append('<div class="yr-live-note">&#128260; New SSC MTS 2025 shifts are being added regularly &mdash; check back for more papers.</div>')
         for p in by_year[y]:
             qs = max(p["en"], p["hi"])
             shift = p["shift"] or "Full Paper"

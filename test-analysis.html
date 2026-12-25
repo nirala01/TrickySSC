@@ -1121,7 +1121,7 @@ window.aicHeldNotice=function(held){
 
 <script>
 /* TSSC-REALYEAR-V1 (2026-12-25): kept in this plain script so every module on the page can use it (inside one module the attempts table could not see it and showed 'No tests attempted yet') */
-window.tsscRealYear=function tsscRealYear(id,y){ id=String(id).toLowerCase(); return /^ssc-chsl_2022_(tier2_.*2022-06-26|tier1_.*2022-03-)/.test(id)?'2023':/^ssc-chsl_2023_tier2_.*2023-01-10/.test(id)?'2024':y; };
+window.tsscRealYear=function tsscRealYear(id,y){ id=String(id).toLowerCase(); return /^ssc-chsl_2022_(tier2_.*2022-06-26|tier1_.*2022-03-)/.test(id)?'2023':/^ssc-chsl_2023_tier2_.*2023-01-10/.test(id)?'2024':/^ssc-cgl_2020_tier1_.*2020-08-/.test(id)?'2021':/^(ssc-mts_2025_.*2025-02-|rrb-group-d_.*(2025-08-|2024-01-))/.test(id)?'2026':/^rrb-group-d_.*2024-1[12]-/.test(id)?'2025':y; };
 /* TSSC-MERIT390-V1 (2026-12-01) — SSC CGL Tier II Paper I is ranked by SSC on Maths + Reasoning + English + General
    Awareness (390 marks); the Computer module is qualifying only. Every full-paper attempt is put on that basis here:
    marks / maxMarks / percentage and the correct-wrong-skipped counts leave Computer out (attempts saved before the
