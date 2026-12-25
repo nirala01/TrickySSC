@@ -24,7 +24,7 @@ for i, (a, b, s, t) in enumerate(zip(qe, qh, se, sh), 1):
     if BRAND.search(' '.join([*a.values(), *b.values(), *s.values(), *t.values()])): err.append((n, 'brand name'))
     for row, lang in ((a, 'EN'), (b, 'HI')):
         opts = [row['option_' + L] for L in 'ABCD']
-        if len(set(o.strip() if sub == 'E' else o.strip().lower() for o in opts)) < 4: err.append((n, lang, 'dup options'))
+        if len(set(o.strip() for o in opts)) < 4: err.append((n, lang, 'dup options'))
         if any(not o.strip() for o in opts) or not row['text'].strip(): err.append((n, lang, 'empty'))
         if row['text'].count('||') > 1: err.append((n, lang, 'more than one ||'))
         if row['text'].count('\\(') != row['text'].count('\\)') or any(o.count('\\(') != o.count('\\)') for o in opts): err.append((n, lang, 'katex unbalanced in question'))
