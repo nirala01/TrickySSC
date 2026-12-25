@@ -34,6 +34,8 @@ class _PlansTabState extends State<PlansTab> {
   UpgradeQuote? _q;
   bool _loaded = false;
 
+  Map<String, String> _live = const {}; // TSSC-LIVECOUNT-V1: exam id -> its live line
+
   @override
   void initState() {
     super.initState();
@@ -69,9 +71,12 @@ class _PlansTabState extends State<PlansTab> {
       widget.owned.isEmpty ? Future<UpgradeQuote?>.value(null) : Billing.I.quote(),
     ]);
     final play = res[0] as Map<String, ProductDetails>;
+    // TSSC-LIVECOUNT-V1: how many mocks are live now, for a course still being uploaded
+    final live = {for (final e in exams.toList()) if (e.liveTotal.isNotEmpty) e.id: await liveMocksLine(e)};
     if (mounted) {
       setState(() {
         _cat = cat;
+        _live = live;
         _play = play;
         _q = res[1] as UpgradeQuote?;
         _loaded = true;
@@ -342,6 +347,8 @@ class _PlansTabState extends State<PlansTab> {
       catPrice: c.price,
       points: [
         for (final e in inc) '${e.name}: ${_mockLine(e).replaceFirst('All ', 'all ')}',
+        for (final e in inc)
+          if ((_live[e.id] ?? '').isNotEmpty) '${e.name}: ${_live[e.id]}',
         'Subject-wise mocks of each (sections of the same mocks)',
         'Up to $paidLimit tests a day · valid ${(c.days ?? 365) >= 365 ? '1 year' : '${c.days} days'}',
         if (c.blurb.isNotEmpty) c.blurb,
@@ -376,6 +383,7 @@ class _PlansTabState extends State<PlansTab> {
       catPrice: c?.price,
       points: [
         _mockLine(e),
+        if ((_live[e.id] ?? '').isNotEmpty) _live[e.id]!,
         'Subject-wise mocks (sections of the same mocks)',
         'Detailed solutions, all-India rank and section analysis',
         'Up to $paidLimit tests a day · valid ${(c?.days ?? 365) >= 365 ? '1 year' : '${c!.days} days'}',

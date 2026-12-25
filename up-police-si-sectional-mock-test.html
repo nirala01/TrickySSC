@@ -264,7 +264,7 @@ function tsscHideDrop(li){ var m=li.querySelector('.nav-drop-menu'); if(m)m.styl
   <h1 style="font-family:'Rajdhani',sans-serif;font-size:clamp(1.35rem,4.6vw,2rem);font-weight:800;color:#1A202C;margin:0.5rem 0 0.8rem;line-height:1.25;">UP Police SI Sectional Mock Tests</h1>
 
   <div style="background:linear-gradient(135deg,#0B1E4B 0%,#1E3A8A 60%,#2563EB 100%);border-radius:18px;padding:1.6rem 1.75rem;margin-bottom:1.25rem;color:#fff;box-shadow:0 8px 32px rgba(15,30,60,0.2);">
-    <div style="display:inline-block;background:#FEF3C7;color:#B45309;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.8rem;padding:0.25rem 0.75rem;border-radius:100px;margin-bottom:0.7rem;">&#128640; LIVE NOW, ALL BY 31 JAN 2027 &middot; <span lang="hi">सभी 31 जनवरी 2027 तक</span></div>
+    <div style="display:inline-block;background:#FEF3C7;color:#B45309;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.8rem;padding:0.25rem 0.75rem;border-radius:100px;margin-bottom:0.7rem;">&#128640; <span data-live-count="up-police-si" data-live-fmt="sec" style="text-transform:uppercase">LIVE NOW</span>, ALL BY 31 JAN 2027 &middot; <span lang="hi">सभी 31 जनवरी 2027 तक</span></div>
     <div style="font-family:'Rajdhani',sans-serif;font-size:1.5rem;font-weight:800;line-height:1.2;">200 sectional mocks</div>
     <p style="color:rgba(255,255,255,0.8);font-size:0.92rem;margin:0.4rem 0 0;">Separate 40-question tests of 30 minutes for each section, with their own new questions. Test 1 of every section is free. <span lang="hi">हर सेक्शन के 50 टेस्ट, कुल 200; टेस्ट 1 फ्री।</span></p>
   </div>
@@ -433,5 +433,6 @@ onAuthStateChanged(_auth, async user => {
 });
 </script>
 <script src="/tssc-getapp.js" defer></script>
+<script src="/tssc-live-count.js" defer></script>   <!-- TSSC-LIVECOUNT-V1: live mock counts from the database -->
 </body>
 </html>

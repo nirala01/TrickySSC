@@ -37,6 +37,35 @@ class UpgradeQuote {
   String get validity => 'Every course opens for 1 year from today, including courses added later.';
 }
 
+/// TSSC-LIVECOUNT-V1: "32 of 50 full mocks and 108 of 200 sectional tests are live now" for a series still being
+/// uploaded (catalog "liveCount"), counted in the database. '' for the others, when all are out, or when it cannot be read.
+final Map<String, (DateTime, String)> _liveLines = {};
+Future<String> liveMocksLine(Exam e) async {
+  if (e.liveTotal.length != 2) return '';
+  final old = _liveLines[e.id];
+  if (old != null && DateTime.now().difference(old.$1).inMinutes < 5) return old.$2;
+  try {
+    Future<int> n(String tier) async {
+      final q = FirebaseFirestore.instance
+          .collection('mock_tests')
+          .where('exam', isEqualTo: e.id)
+          .where('tier', isEqualTo: tier)
+          .where('lang', isEqualTo: 'en')
+          .where('isPublished', isEqualTo: true);
+      return (await q.count().get().timeout(const Duration(seconds: 4))).count ?? 0;
+    }
+
+    final c = await Future.wait([n('tier1'), n('sec')]);
+    final full = e.liveTotal[0], sec = e.liveTotal[1];
+    final done = c[0] >= full && c[1] >= sec;
+    final line = done || c[0] + c[1] == 0 ? '' : '${c[0]} of $full full mocks and ${c[1]} of $sec sectional tests are live now';
+    _liveLines[e.id] = (DateTime.now(), line);
+    return line;
+  } catch (_) {
+    return '';
+  }
+}
+
 /// Play product id of a combo: combo_cgl_chsl (exams in app order). Null if [passes] is not 2 or more exams (but not all of them).
 String? comboProduct(Iterable<String> passes) {
   final ks = [for (final e in exams) if (passes.contains(e.pass)) e.k];
@@ -830,8 +859,16 @@ class Billing with WidgetsBindingObserver {
       if (g.length == 1 && g.first == exam.pass) passLive = true;
       final id = g.contains(exam.pass) && g.length < exams.length ? comboProduct(g) : null;
       if (id != null) combos[id] = '${p['label'] ?? ''}'.replaceAll(' Mock Tests (Combo)', ' Combo');
-      if (id != null) comboNote[id] = '${p['blurb'] ?? ''}'.trim();
+      if (id != null) {
+        comboNote[id] = '${p['blurb'] ?? ''}'.trim();
+        // TSSC-LIVECOUNT-V1: how many are live now, for each course still being uploaded
+        for (final e in exams.where((e) => g.contains(e.pass)).toList()) {
+          final l = await liveMocksLine(e);
+          if (l.isNotEmpty) comboNote[id] = '${comboNote[id]}${comboNote[id]!.isEmpty ? '' : '\n'}${e.name}: $l.';
+        }
+      }
     }
+    final liveLine = await liveMocksLine(exam);
     List<ProductDetails> products = [];
     var available = false;
     try {
@@ -928,7 +965,7 @@ class Billing with WidgetsBindingObserver {
               if (all != null) option(all, 'Full Access · All Mocks Pass', 'Every exam: ${exams.map((e) => e.short).join(', ')}', best: true),
               for (final e in combos.entries)
                 if (find(e.key) != null) option(find(e.key)!, e.value.isEmpty ? 'Combo' : e.value, (comboNote[e.key] ?? '').isNotEmpty ? comboNote[e.key]! : 'Two mock series in one pass'),
-              if (one != null) option(one, '${exam.name} Mock Pass', exam.subjects.isEmpty ? 'All ${exam.mocks}' : 'All ${exam.mocks} + subject mocks'),
+              if (one != null) option(one, '${exam.name} Mock Pass', '${exam.subjects.isEmpty ? 'All ${exam.mocks}' : 'All ${exam.mocks} + subject mocks'}${liveLine.isEmpty ? '' : '\n$liveLine'}'),
               if (one == null && all == null && combos.keys.every((k) => find(k) == null))
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 14),

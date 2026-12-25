@@ -281,6 +281,7 @@ function tsscHideDrop(li){ var m=li.querySelector('.nav-drop-menu'); if(m)m.styl
     return '<article class="pp-card' + (kind === 'full' ? ' pp-star' : '') + '">' + tag +
       '<h3>' + esc(title) + '</h3><p class="pp-sub">' + esc(sub) + '</p>' +
       (p.blurb && kind !== 'full' ? '<p class="pp-blurb">' + esc(p.blurb) + '</p>' : '') +
+      (kind !== 'full' && g.indexOf('up-police-si-mocks') !== -1 ? '<p class="pp-blurb"><b>UP Police SI: <span data-live-count="up-police-si">new mocks are added regularly</span>.</b></p>' : '') +   /* TSSC-LIVECOUNT-V1 */
       '<div class="pp-price">' + (p.mrp && p.mrp > p.price ? '<s>₹' + p.mrp + '</s>' : '') + '<b>₹' + p.price + '</b><span class="pp-per">' + dur(p.durationDays) + '</span>' + save + '</div>' +
       '<a class="pp-btn" href="' + link(p) + '">' + (kind === 'full' ? 'Get Full Access for ₹' + p.price : 'Buy for ₹' + p.price) + '</a></article>';
   }
@@ -300,6 +301,7 @@ function tsscHideDrop(li){ var m=li.querySelector('.nav-drop-menu'); if(m)m.styl
     if (full.length) document.getElementById('ppFull').innerHTML = full.map(function (p) { return card(p, 'full'); }).join('');
     if (combo.length) document.getElementById('ppCombo').innerHTML = combo.map(function (p) { return card(p, 'combo'); }).join('');
     if (single.length) document.getElementById('ppSingle').innerHTML = single.map(function (p) { return card(p, 'single'); }).join('');
+    try { window.tsscLiveCount.paint(); } catch (e) {}   /* TSSC-LIVECOUNT-V1 */
   }).catch(function () {});
 })();
 </script>
@@ -348,5 +350,6 @@ onAuthStateChanged(_auth, async user => {
 });
 </script>
 <script src="/tssc-getapp.js" defer></script>
+<script src="/tssc-live-count.js" defer></script>   <!-- TSSC-LIVECOUNT-V1: live mock counts from the database -->
 </body>
 </html>

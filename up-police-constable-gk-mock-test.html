@@ -3310,12 +3310,13 @@ function paintUpsell(up, lead, cat, upgraded) {
   box.innerHTML =
     '<span class="mbp-up-h">\u{1F46E} Applying for UP Police SI too?</span>' +
     '<b>\u20b9' + up.price + '</b> gets you <b>both: UP Police Constable and UP Police SI</b> (50 full mocks + 200 sectional tests of each) for a year, in one payment. ' +
-    'All Constable mocks are live now. SI mocks are being added regularly, <b>all live by 31 Jan 2027</b>' +   /* TSSC-UPSIPASS-V1 */
+    'All Constable mocks are live now. UP Police SI: <b><span data-live-count="up-police-si">new mocks are added regularly</span></b>, all by 31 Jan 2027' +   /* TSSC-UPSIPASS-V1 */
     (apart > up.price ? ', instead of <s>₹' + apart + '</s> for the two separately.' : '.') +
     '<button type="button" class="mbp-up-go" id="mbpUpGo">Choose the ₹' + up.price +
     ' combo &rarr;</button>' +
     '<span class="mbp-up-f">Only need UP Police Constable? The ₹' + lead.price +
     ' UP Police Constable plan above is all you need.</span>';
+  try { window.tsscLiveCount.paint(box); } catch (e) {}   /* TSSC-LIVECOUNT-V1 */
   box.hidden = false;
   document.getElementById('mbpUpGo').onclick = () => {
     const sel = document.getElementById('mbpCourse');
@@ -4291,5 +4292,6 @@ onAuthStateChanged(_auth, async user => {
 })();
 </script>
 <script src="/tssc-getapp.js" defer></script>
+<script src="/tssc-live-count.js" defer></script>   <!-- TSSC-LIVECOUNT-V1: live mock counts from the database -->
 </body>
 </html>
