@@ -30,7 +30,8 @@ def mirror(F, n, text, opts, side='r', gap=.72):                                
     L(ax, (m, -1), (m, 1), lw=2.2); note(ax, m, 1.25, 'M', 15); note(ax, m, -1.25, 'N', 15); save(fig, ax, F(f'{n}_stem'))
     for i, o in enumerate(opts):
         fig, ax = new(3, .9); e = word(ax, 0, 0, o, gap=gap); ax.plot([-.5, e - gap + .5], [-.55, .6], alpha=0); save(fig, ax, F(f'{n}_opt{i + 1}'))
-def tab(out, rows, w, h=.42, size=12, head=1, title='', bold0=True):              # plain table, w = widths of the columns
+def tab(out, rows, w=None, h=.42, size=12, head=1, title='', bold0=True):         # plain table, w = widths of the columns (None: from the longest text)
+    w = w or [max(.95, .148 * max(len(str(r[j])) for r in rows) + .25) for j in range(len(rows[0]))]
     X = [0]; [X.append(X[-1] + a) for a in w]; n = len(rows); fig, ax = new(X[-1] * 1.05, n * h * 1.15 + (.4 if title else 0))
     for i in range(n + 1): L(ax, (0, -i * h), (X[-1], -i * h), lw=1.1)
     for a in X: L(ax, (a, 0), (a, -n * h), lw=1.1)

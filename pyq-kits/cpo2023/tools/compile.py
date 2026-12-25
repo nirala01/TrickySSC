@@ -29,7 +29,7 @@ def normopt(t):
 def common(p):
     for c in C:
         m=re.fullmatch(c[0],p)
-        if m: return (m.expand(c[2]) if len(c)>2 else p),m.expand(c[1])
+        if m: return (m.expand(c[2]) if len(c)>2 else p),(c[1](m) if callable(c[1]) else m.expand(c[1]))
 def run(s,setdir,files):
     A=load(s); D={}
     for f in files:
