@@ -1120,6 +1120,8 @@ window.aicHeldNotice=function(held){
 </script>
 
 <script>
+/* TSSC-REALYEAR-V1 (2026-12-25): kept in this plain script so every module on the page can use it (inside one module the attempts table could not see it and showed 'No tests attempted yet') */
+window.tsscRealYear=function tsscRealYear(id,y){ id=String(id).toLowerCase(); return /^ssc-chsl_2022_(tier2_.*2022-06-26|tier1_.*2022-03-)/.test(id)?'2023':/^ssc-chsl_2023_tier2_.*2023-01-10/.test(id)?'2024':y; };
 /* TSSC-MERIT390-V1 (2026-12-01) — SSC CGL Tier II Paper I is ranked by SSC on Maths + Reasoning + English + General
    Awareness (390 marks); the Computer module is qualifying only. Every full-paper attempt is put on that basis here:
    marks / maxMarks / percentage and the correct-wrong-skipped counts leave Computer out (attempts saved before the
@@ -2025,7 +2027,6 @@ const paperNo = a => { const m=(String(a.mockId||'')+'_'+String(a.paperId||'')+'
 const examTier = a => (a.exam||'ssc-cgl')+'|'+(t2Old(a)?'tier2old':isPaper23(a)?'paper'+paperNo(a):isTier2(a)?'tier2':'tier1');   /* Paper II / III are their own group: no Tier II cut-off, their own trend */
 /* TSSC-DASHNAV-V2: the full name of the test as the student saw it (date/shift or mock number kept) */
 /* TSSC-HELDFIX: two SSC CHSL Tier II papers and the CHSL 2022 Tier I papers were uploaded with the wrong year; the paper id stays, the shown year is the real one */
-function tsscRealYear(id,y){ id=String(id).toLowerCase(); return /^ssc-chsl_2022_(tier2_.*2022-06-26|tier1_.*2022-03-)/.test(id)?'2023':/^ssc-chsl_2023_tier2_.*2023-01-10/.test(id)?'2024':y; }
 function fullTestName(a){
   const n=String(a.examName||'').replace(/\s+/g,' ').trim() || ((a.exam||'Test')+(a.year?' '+a.year:''));
   if(isChapter(a)){ const c=a.chapterName||n; return c+(a.type!=='pyq-chapter'&&a.level?' · Level '+(parseInt(a.level)||1):'')+(a.testNum?' · Test '+(parseInt(a.testNum)||1):''); }
