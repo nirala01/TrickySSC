@@ -2,6 +2,12 @@
 NOTE_EN='(NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits. E.g., 13 – operations on 13 such as adding / subtracting / multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.)'
 NOTE_HI='(नोट: संक्रियाएँ पूर्ण संख्याओं पर की जानी चाहिए, संख्याओं को उनके घटक अंकों में तोड़े बिना। उदाहरण के लिए, 13 – 13 पर संक्रियाएँ जैसे 13 में जोड़ना / घटाना / गुणा करना आदि की जा सकती हैं। 13 को 1 और 3 में तोड़ना और फिर 1 और 3 पर गणितीय संक्रियाएँ करना अनुमत नहीं है।)'
 C=[
+(r'A paper is folded and cut as shown.*','एक कागज़ को मोड़कर नीचे दिखाए अनुसार काटा जाता है। खोलने पर यह कैसा दिखाई देगा?','A paper is folded and cut as shown below. How will it appear when unfolded?'),
+(r'Select the figure that will come next in the following figure series\.','उस आकृति का चयन कीजिए जो निम्नलिखित आकृति श्रृंखला में आगे आएगी।'),
+(r'Select the figure that will replace the question mark \(\?\) in the following figure series\.','उस आकृति का चयन कीजिए जो निम्नलिखित आकृति श्रृंखला में प्रश्न चिह्न (?) के स्थान पर आएगी।'),
+(r'Which figure from the given options would replace.*','यदि निम्नलिखित आकृति श्रृंखला को आगे बढ़ाया जाए, तो दिए गए विकल्पों में से कौन सी आकृति प्रश्न चिह्न (?) के स्थान पर आएगी?'),
+(r'Which two mathematical signs should be interchanged to make the given equation correct\?','दिए गए समीकरण को सही बनाने के लिए किन दो गणितीय चिह्नों को आपस में बदलना चाहिए?'),
+(r'Which two numbers \(not digits\) should be interchanged to make the given equation correct\?','दिए गए समीकरण को सही बनाने के लिए किन दो संख्याओं (अंकों को नहीं) को आपस में बदलना चाहिए?'),
 (r'Select the option (figure )?in which the given figure is embedded.*','उस विकल्प का चयन कीजिए जिसमें दी गई आकृति निहित है (घुमाने की अनुमति नहीं है)।','Select the option in which the given figure is embedded (rotation is NOT allowed).'),
 (r'Select the option (figure )?(that|which) is embedded in the given figure.*','उस विकल्प आकृति का चयन कीजिए जो दी गई आकृति में उसके भाग के रूप में निहित है (घुमाने की अनुमति नहीं है)।','Select the option figure that is embedded in the given figure as its part (rotation is NOT allowed).'),
 (r'Three different positions of the same dice are shown\. Find the number on the face opposite the face showing ‘(\d)’\.',r'एक ही पासे की तीन अलग-अलग स्थितियाँ दिखाई गई हैं। ‘\1’ दर्शाने वाले फलक के विपरीत फलक पर कौन सी संख्या है?'),
