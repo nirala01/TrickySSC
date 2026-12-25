@@ -3507,7 +3507,7 @@ setTimeout(()=>{document.querySelectorAll('.mock-card:not(.resolved)').forEach(c
       b2.innerHTML = '<span class="tb-live-dot"></span>' + c2 + ' Live';
     } else {
       b2.className = 'tb-status soon';
-      b2.textContent = 'Live from 15 Oct 2026';
+      b2.textContent = 'Live';
     }
 
     // ---- unlock the mock cards in the list below ----
@@ -3544,7 +3544,7 @@ setTimeout(()=>{document.querySelectorAll('.mock-card:not(.resolved)').forEach(c
     if (window.tsscApplyEntitlement) window.tsscApplyEntitlement();
     const e1 = document.getElementById('tc1'), e2 = document.getElementById('tc2');
     if (e1) e1.textContent = n1 + ' live';
-    if (e2) e2.textContent = n2 ? (n2 + ' live') : 'all 50 live 15 Oct 2026';
+    if (e2) e2.textContent = n2 ? (n2 + ' live') : 'all live';
     const lc = document.getElementById('liveCount');
     if (lc) lc.textContent = (n1 + n2)
       ? `\u2705 ${n1 + n2} mock test${(n1 + n2) > 1 ? 's' : ''} available now \u2014 more added regularly.`

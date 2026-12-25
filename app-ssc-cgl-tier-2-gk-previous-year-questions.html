@@ -295,7 +295,7 @@ var TSSC_SUBJ_RENDER = (function(){
   var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   // TSSC-HELDFIX: CGL 2022 Tier II, uploaded with the wrong year. heldOn itself is unchanged (links and attempts use it).
-  var HELD_FIX = {'2022-03-06':'2023-03-06','2022-03-07':'2023-03-07'};
+  var HELD_FIX = {'2022-03-06':'2023-03-06','2022-03-07':'2023-03-07','2020-08-13':'2021-08-13','2020-08-16':'2021-08-16'};
   function realDate(d){ return HELD_FIX[d]||d; }
   function fmtDate(iso){
     iso = realDate(iso);

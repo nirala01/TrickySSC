@@ -874,7 +874,7 @@ a.mc-attempt:hover{filter:brightness(1.05);}
 
     <div class="tier-tabs">
       <button class="tier-tab active" id="tt1" onclick="switchTier('tier1')">Tier I <span class="tc" id="tc1">50 live</span></button>
-      <button class="tier-tab" id="tt2" onclick="switchTier('tier2')">Tier II <span class="tc" id="tc2">all 50 live 15 Oct 2026</span></button>
+      <button class="tier-tab" id="tt2" onclick="switchTier('tier2')">Tier II <span class="tc" id="tc2">all live</span></button>
       <button class="tier-tab" id="tt3" onclick="switchTier('paper2')">Paper II · Statistics <span class="tc" id="tc3">10 papers</span></button>
       <button class="tier-tab" id="tt4" onclick="switchTier('paper3')">Paper III · AAO <span class="tc" id="tc4">10 papers</span></button>
     </div>
@@ -5269,7 +5269,7 @@ setTimeout(()=>{document.querySelectorAll('.mock-card:not(.resolved)').forEach(c
       b2.innerHTML = '<span class="tb-live-dot"></span>' + c2 + ' Live';
     } else {
       b2.className = 'tb-status soon';
-      b2.textContent = 'Live from 15 Oct 2026';
+      b2.textContent = 'Live';
     }
 
     // ---- unlock the mock cards in the list below ----
@@ -5306,7 +5306,7 @@ setTimeout(()=>{document.querySelectorAll('.mock-card:not(.resolved)').forEach(c
     if (window.tsscApplyEntitlement) window.tsscApplyEntitlement();
     const e1 = document.getElementById('tc1'), e2 = document.getElementById('tc2');
     if (e1) e1.textContent = n1 + ' live';
-    if (e2) e2.textContent = n2 ? (n2 + ' live') : 'all 50 live 15 Oct 2026';
+    if (e2) e2.textContent = n2 ? (n2 + ' live') : 'all live';
     const lc = document.getElementById('liveCount');
     [['paper2', 'tc3', 'barPaper2'], ['paper3', 'tc4', 'barPaper3']].forEach(([k, tc, bar]) => {
       const e = document.getElementById(tc); if (e) e.textContent = nP[k] ? (nP[k] + ' live') : 'coming soon';
