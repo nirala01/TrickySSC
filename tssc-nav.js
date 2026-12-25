@@ -13,7 +13,7 @@
 
   /* ---------- which exam is this page about? ---------- */
   var EX = [['up-police-constable', 'UP Constable'], ['up-police-si', 'UP Police SI'], ['rrb-ntpc-ug', 'NTPC UG'], ['rrb-ntpc', 'RRB NTPC'], ['rrb-station-master', 'Station Master'], ['rrb-group-d', 'Group D'],
-    ['ssc-chsl', 'SSC CHSL'], ['ssc-cgl', 'SSC CGL'], ['ssc-mts', 'SSC MTS'], ['ssc-gd', 'SSC GD']], ex = null;
+    ['ssc-cpo', 'SSC CPO'], ['ssc-chsl', 'SSC CHSL'], ['ssc-cgl', 'SSC CGL'], ['ssc-mts', 'SSC MTS'], ['ssc-gd', 'SSC GD']], ex = null;
   for (var i = 0; i < EX.length; i++) if (file.indexOf(EX[i][0]) === 0) { ex = EX[i]; break; }
   if (/^ssc-cgl-(chapterwise|study-notes)/.test(file)) ex = null;     // these two serve every exam
   var up = ex && ex[0].indexOf('up-police') === 0;
@@ -29,7 +29,7 @@
   var cur = /mock-test|sectional|live-mock|mock-list/.test(file) ? 'mock' : /chapter-wise-pyq|pyq-chapterwise/.test(file) ? 'pch' : /chapterwise|chapter-wise/.test(file) ? 'ch' : /pyq|previous-year/.test(file) ? 'pyq' :
     /notes/.test(file) ? 'notes' : /current-affairs|^\d\d-\d\d-\d{4}/.test(file) ? 'ca' : /top-questions/.test(file) ? 'top' : /typing-test/.test(file) ? 'typ' : /plans/.test(file) ? 'plans' : /challenge/.test(file) ? 'aic' : /^trickyssc-app/.test(file) ? 'app' : '';
 
-  var COURSES = [['SSC exams', [['ssc-cgl', 'SSC CGL', '#C2410C'], ['ssc-chsl', 'SSC CHSL', '#4338CA'], ['ssc-mts', 'SSC MTS', '#0F766E'], ['ssc-gd', 'SSC GD Constable', '#15803D']]],
+  var COURSES = [['SSC exams', [['ssc-cgl', 'SSC CGL', '#C2410C'], ['ssc-chsl', 'SSC CHSL', '#4338CA'], ['ssc-mts', 'SSC MTS', '#0F766E'], ['ssc-gd', 'SSC GD Constable', '#15803D'], ['ssc-cpo', 'SSC CPO', '#1E3A8A', 1]]],
     ['Railway exams', [['rrb-ntpc', 'RRB NTPC (Graduate)', '#1D4ED8'], ['rrb-ntpc-ug', 'RRB NTPC UG (12th Level)', '#4338CA', 1], ['rrb-station-master', 'RRB Station Master', '#0E7490', 1], ['rrb-group-d', 'RRB Group D', '#1D4ED8', 1]]],
     ['UP Police', [['up-police-constable', 'UP Police Constable', '#B45309', 1], ['up-police-si', 'UP Police SI', '#1E3A8A', 1]]]];
   var AIC = [['ssc-chsl-tier-1-all-india-challenge-mock', 'SSC CHSL Tier 1 · every Saturday', '#7C3AED'], ['ssc-cgl-tier-2-all-india-challenge-mock', 'SSC CGL Tier 2 · every Sunday', '#BE185D']];

@@ -207,6 +207,7 @@
     'ssc-mts-mocks': 'SSC MTS mocks', 'rrb-ntpc-mocks': 'RRB NTPC mocks',
     'rrb-ntpc-ug-mocks': 'RRB NTPC UG mocks', 'rrb-sm-mocks': 'RRB Station Master mocks',
     'rrb-group-d-mocks': 'RRB Group D mocks', 'up-police-constable-mocks': 'UP Police Constable mocks',
+    'ssc-cpo-mocks': 'SSC CPO mocks',
     'all-mocks': 'Full Access (every mock series)'
   };
 

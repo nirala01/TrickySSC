@@ -245,6 +245,7 @@ function plain(v) {       /* Firestore REST value -> plain value */
 function perQ(a, ids, tier2, paper23, old) {
   const e = String(a.exam || '');
   if (/^rrb-(ntpc|ntpc-ug|sm|group-d)$/.test(e)) return 1;
+  if (e === 'ssc-cpo') return 1;   /* TSSC-CPO-V1 */
   if (e === 'up-police-si') return 2.5;
   if (e === 'up-police-constable') return 2;
   if (old) return old === 'english' ? 1 : 2;

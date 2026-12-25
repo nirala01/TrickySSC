@@ -45,6 +45,7 @@
     var p = location.pathname;
     if (/up-police-constable/.test(p)) return 'up-police-constable-mock-test.html';
     if (/rrb-group-d/.test(p)) return 'rrb-group-d-mock-test.html';
+    if (/ssc-cpo/.test(p)) return 'ssc-cpo-mock-test.html';   /* TSSC-CPO-V1 */
     if (/rrb-station-master/.test(p)) return 'rrb-station-master-mock-test.html';
     if (/rrb-ntpc-ug/.test(p)) return 'rrb-ntpc-ug-mock-test.html';   /* TSSC-NTPCUG-V1 */
     if (/rrb-ntpc/.test(p)) return 'rrb-ntpc-mock-test.html';

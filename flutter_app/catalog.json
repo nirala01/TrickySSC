@@ -1,5 +1,5 @@
 {
-  "v": 61,
+  "v": 62,
   "note": "The courses of the TrickySSC app. The app reads this file when it opens (trickyssc.com/flutter_app/catalog.json), so a course added here appears without an app update. Raise v with every change. The trickyssc-play Worker reads the same file.",
   "aic": {"on": true, "first": "2026-11-29T09:00:00+05:30", "lastRound": 8, "note": "SSC CGL Tier-2 All India Challenge Mock: on = show it; first = round 1 (Sunday 9 am IST), then every 7 days; lastRound 8 = Sun 17 Jan 2027 (0 = no end)."},
   "aicChsl": {"on": true, "first": "2026-11-28T09:00:00+05:30", "lastRound": 5, "note": "SSC CHSL Tier 1 All India Challenge Mock: every Saturday 9 am IST from first; lastRound 5 = 26 Dec 2026."},
@@ -78,6 +78,18 @@
       "subjects": ["quant", "reasoning", "gk", "english"],
       "bands": {"reasoning": [1, 20], "gk": [21, 40], "quant": [41, 60], "english": [61, 80]},
       "pyqPages": ["app-ssc-gd-pyq.html"]
+    },
+    {
+      "mockYears": [{"y": "2027", "from": 1}],
+      "cards": [{"key": "sect", "title": "Sectional Mocks", "sub": "25 each section · total 100", "icon": "target", "c1": "F59E0B", "c2": "1E3A8A", "tag": "NEW", "place": "mocks", "details": ["100 separate tests: 25 each for Reasoning, General Awareness, Maths and English.", "25 questions in 15 minutes, the size and time of one section of Paper I, each with its own questions, not cut from the full mocks.", "Test 1 of every section is free. हर विषय के 25 टेस्ट, कुल 100।"], "list": {"tag": "sec", "name": "Sectional Mocks", "item": "Test", "sub": "100 mocks · 25 Qs each", "qs": 25, "min": 15, "pos": 1, "neg": 0.25, "free": 1, "timing": "single", "soon": "Sectional mocks are coming soon. सेक्शनल मॉक जल्द आ रहे हैं।", "tabs": [{"name": "Reasoning", "from": 1, "to": 25}, {"name": "GK", "from": 26, "to": 50}, {"name": "Maths", "from": 51, "to": 75}, {"name": "English", "from": 76, "to": 100}]}}, {"key": "topq", "title": "Top Questions", "sub": "Last moment revision", "icon": "star", "c1": "F59E0B", "c2": "EA580C", "tag": "NEW", "open": "topq", "url": "https://trickyssc.com/top-questions.html", "details": ["The PYQs of SSC and Railway exams that students get wrong most.", "Chapter-wise, with every question type of each chapter covered.", "Free · English & हिंदी · refreshed every week."]}, {"key": "notes", "title": "Study Notes", "sub": "132 chapters · Maths, Reasoning, GK", "icon": "book", "c1": "FFD700", "c2": "FF6B00", "tag": "FREE", "details": ["Every subject, chapter by chapter: Maths (35), Reasoning (18), General Awareness (Polity, History, Geography, Economy, Physics, Chemistry, Biology, Static GK), English and Computer (23).", "Read inside the app. English first; switch to हिंदी inside a chapter where the Hindi notes are ready.", "The notes only, no practice questions: the tests are in the other cards.", "More English chapters are being added.", "Free for everyone. सभी के लिए फ्री।"], "list": {"tag": "notes", "name": "Notes", "item": "Chapter", "sub": "", "qs": 25, "min": 20, "pos": 2, "neg": 0, "free": 9999, "timing": "single", "soon": "Notes are on the way.", "read": "flutter_app/notes/ssc"}, "open": "notes"}],
+      "k": "cpo", "id": "ssc-cpo", "name": "SSC CPO", "sub": "SI · Delhi Police & CAPFs", "icon": "👮", "icon3d": "shield",
+      "pass": "ssc-cpo-mocks", "passSoon": true, "passName": "SSC CPO Mock Test Series", "play": "pass_ssc_cpo",
+      "mocks": "50 full mocks + 100 sectional", "free": 3, "c1": "#1E3A8A", "c2": "#F59E0B", "meta": "100 Qs · 60 min", "tier2": false,
+      "pos": 1, "neg": 0.25, "timing": "sections", "unitMin": 15, "canonStats": false,
+      "timingNote": "Paper I: four sections of 25 questions, each on its own 15-minute clock.",
+      "subjects": ["quant", "reasoning", "gk", "english"],
+      "bands": {"reasoning": [1, 25], "gk": [26, 50], "quant": [51, 75], "english": [76, 100]},
+      "pyqPages": ["ssc-cpo-pyq.html"], "hide": ["subjects"], "sectNote": false, "minApp": "2.0.255"
     },
     {
       "mockYears": [{"y": "2026-27", "from": 1}],

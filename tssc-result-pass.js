@@ -31,6 +31,7 @@
     var e = String(exam || '').toLowerCase();
     if (/up-police-constable/.test(e)) return 'up-police-constable-mocks';
     if (/group-?d|rrbgd/.test(e)) return 'rrb-group-d-mocks';
+    if (/ssc-cpo|(^|[^a-z])cpo([^a-z]|$)/.test(e)) return 'ssc-cpo-mocks';   /* TSSC-CPO-V1 */
     if (/rrb-sm|station/.test(e)) return 'rrb-sm-mocks';
     if (/ntpc-ug|ntpcug/.test(e)) return 'rrb-ntpc-ug-mocks';
     if (/ntpc/.test(e)) return 'rrb-ntpc-mocks';

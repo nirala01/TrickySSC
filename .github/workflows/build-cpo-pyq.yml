@@ -1,0 +1,71 @@
+# .github/workflows/build-cpo-pyq.yml
+#
+# TSSC-CPO-V1 (2026-12-24): rebuilds the static SSC CPO PYQ list (ssc-cpo-pyq.html)
+# and the four subject-wise PYQ pages (ssc-cpo-*-previous-year-questions.html) so newly uploaded
+# papers become crawlable HTML links. Ported from build-rrbgd-pyq.yml. Before the first paper is uploaded every
+# run is a harmless no-op. Manual only: press Run workflow after uploading papers.
+
+name: Build SSC CPO PYQ page
+
+on:
+  workflow_dispatch:            # manual only (2026-11-18): press Run workflow after uploading papers
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-cpo-pyq
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Bake the paper list into ssc-cpo-pyq.html
+        run: |
+          python build_cpo_pyq_page.py \
+            --page ssc-cpo-pyq.html \
+            --sitemap sitemap-cpo-pyq.xml
+
+      # TSSC-PYQCOUNTS-V1: recount papers / questions / years from the baked PYQ pages into
+      # pyq-counts.json (home page cards, app home, exam hubs). Reads repo files only: no Firestore reads.
+      - name: Refresh PYQ counts (pyq-counts.json)
+        run: |
+          python3 scripts/build_pyq_counts.py
+          git add pyq-counts.json
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in ssc-cpo-pyq.html sitemap-cpo-pyq.xml ssc-cpo-*-previous-year-questions.html; do
+            [ -f "$f" ] && git add "$f"
+          done
+          if git diff --cached --quiet; then
+            echo "No SSC CPO paper changes — nothing to commit."
+            exit 0
+          fi
+
+          # NO [skip ci] HERE. GitHub Pages publishes via the `pages build and
+          # deployment` workflow and [skip ci] suppresses it — the commit lands on
+          # main and the site keeps serving the old file (that is what hid 8 CHSL
+          # papers on 2026-08-20). This workflow runs only on schedule/dispatch,
+          # never on push, so there is no loop to guard against.
+          git commit -m "chore: rebuild SSC CPO PYQ list"
+
+          for i in 1 2 3; do
+            if git push; then
+              echo "pushed on attempt $i"
+              exit 0
+            fi
+            echo "push rejected — rebasing onto origin/main and retrying"
+            git pull --rebase --autostash origin main
+          done
+          echo "::error::could not push after 3 attempts"
+          exit 1

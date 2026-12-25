@@ -73,6 +73,12 @@ SERIES = {
     ("rrb-group-d", "tier1"): ["rrb-group-d-mock-test.html"],
     ("rrb-group-d", "sec"):   ["rrb-group-d-maths-mock-test.html", "rrb-group-d-reasoning-mock-test.html",
                                "rrb-group-d-general-science-mock-test.html", "rrb-group-d-gk-mock-test.html"],
+    # TSSC-CPO-V1: SSC CPO. Full mocks of Paper I are stored as tier1 (cards data-mock="ssc-cpo_tier1_mockN"); the sectional mocks
+    # are separate tests stored as tier "sec" with one running number (cards data-mock="ssc-cpo_sec_mockN"):
+    # Reasoning 1-25, General Awareness 26-50, Maths 51-75, English 76-100.
+    ("ssc-cpo", "tier1"): ["ssc-cpo-mock-test.html"],
+    ("ssc-cpo", "sec"):   ["ssc-cpo-reasoning-mock-test.html", "ssc-cpo-gk-mock-test.html",
+                           "ssc-cpo-maths-mock-test.html", "ssc-cpo-english-mock-test.html"],
     # TSSC-UPP-SEC-V1: UP Police Constable sectional mocks, 50 a subject, same one-running-number rule (cards data-mock="up-police-constable_sec_mockN")
     ("up-police-constable", "sec"): ["up-police-constable-gk-mock-test.html", "up-police-constable-hindi-mock-test.html",
                                      "up-police-constable-numerical-ability-mock-test.html", "up-police-constable-reasoning-mock-test.html"],
@@ -83,11 +89,13 @@ SERIES = {
 # TSSC-RRBGD-V1: a "sec" page lists only these stored numbers; test 1 of each block of SEC_BLOCK is the free one
 SEC_PAGE_RANGE = {"rrb-group-d-maths-mock-test.html": (1, 25), "rrb-group-d-reasoning-mock-test.html": (26, 50),
                   "rrb-group-d-general-science-mock-test.html": (51, 75), "rrb-group-d-gk-mock-test.html": (76, 100),
+                  "ssc-cpo-reasoning-mock-test.html": (1, 25), "ssc-cpo-gk-mock-test.html": (26, 50),
+                  "ssc-cpo-maths-mock-test.html": (51, 75), "ssc-cpo-english-mock-test.html": (76, 100),
                   "up-police-constable-gk-mock-test.html": (1, 50), "up-police-constable-hindi-mock-test.html": (51, 100),
                   "up-police-constable-numerical-ability-mock-test.html": (101, 150), "up-police-constable-reasoning-mock-test.html": (151, 200),
                   "up-police-si-hindi-mock-test.html": (1, 50), "up-police-si-law-gk-mock-test.html": (51, 100),
                   "up-police-si-numerical-ability-mock-test.html": (101, 150), "up-police-si-reasoning-mock-test.html": (151, 200)}
-SEC_BLOCK = {"rrb-group-d": 25, "up-police-constable": 50, "up-police-si": 50}   # tests in each subject's block
+SEC_BLOCK = {"rrb-group-d": 25, "ssc-cpo": 25, "up-police-constable": 50, "up-police-si": 50}   # tests in each subject's block
 # pages that show the "N Live" status bar for an exam's tiers
 BAR_PAGES = {
     "ssc-cgl":  ["ssc-cgl-mock-test.html", "ssc-cgl-tier-2-mock-test.html",
@@ -107,6 +115,7 @@ BAR_PAGES = {
     "up-police-constable": ["up-police-constable-mock-test.html"],
     "up-police-si": ["up-police-si-mock-test.html"],
     "rrb-group-d": ["rrb-group-d-mock-test.html"],   # the sectional pages carry their own bar (see run)
+    "ssc-cpo": ["ssc-cpo-mock-test.html"],
 }
 ALL_PAGES = sorted({p for v in SERIES.values() for p in v})
 
@@ -125,7 +134,7 @@ PAID_TAG = ('\n  <div class="mc-lock mc-paid-tag">'
             '\n  <button class="mc-locktag" type="button" '
             'aria-label="Premium mock — unlock to attempt">'
             '<i>&#128274;</i>Unlock</button>')
-FREE_UPTO = {"ssc-cgl": 4, "ssc-chsl": 2, "ssc-gd": 2, "ssc-mts": 2, "rrb-ntpc": 3, "rrb-ntpc-ug": 3, "rrb-sm": 3, "up-police-constable": 2, "up-police-si": 2, "rrb-group-d": 3}   # TSSC-NTPC-MOCKLIVE-V1: NTPC Mock 1-3 free   # TSSC-MTS-MOCK-V1: MTS Mock 1-2 free   # TSSC-GDFREE-V1: GD Mock 1-2 free (all free till 7 Nov 2026, then the Rs 49 pass)
+FREE_UPTO = {"ssc-cgl": 4, "ssc-chsl": 2, "ssc-gd": 2, "ssc-mts": 2, "rrb-ntpc": 3, "rrb-ntpc-ug": 3, "rrb-sm": 3, "up-police-constable": 2, "up-police-si": 2, "rrb-group-d": 3, "ssc-cpo": 3}   # TSSC-NTPC-MOCKLIVE-V1: NTPC Mock 1-3 free   # TSSC-MTS-MOCK-V1: MTS Mock 1-2 free   # TSSC-GDFREE-V1: GD Mock 1-2 free (all free till 7 Nov 2026, then the Rs 49 pass)
 
 
 # ----------------------------------------------------------------- Firestore
