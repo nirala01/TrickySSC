@@ -152,7 +152,7 @@
       '<a class="rp-cb rp-rail" data-rp-grants="rrb-ntpc-mocks rrb-sm-mocks" href="' + H + 'rrb-station-master-mock-test.html?combo=1">' +
         '<span class="rp-who"><span class="rp-tag">NEW \u00B7 RAILWAY COMBO</span>' +
           '<span class="rp-nm">RRB NTPC + Station Master</span>' +
-          '<span class="rp-ct">225 mocks \u00B7 100 NTPC + 125 Station Master</span></span>' +
+          '<span class="rp-ct">235 mocks \u00B7 110 NTPC + 125 Station Master</span></span>' +
         '<span class="rp-pr"><span class="rp-was">' + R + '98</span><span class="rp-now">' + R + '79</span><span class="rp-sv">SAVE ' + R + '19</span></span>' +
       '</a>' +
       '<div class="rp-sgs rp-rails">' +

@@ -331,7 +331,7 @@ MOCK_PROMO = r"""
         <span class="tag">&#128646; NEW &middot; RAILWAY COMBO</span>
         <span class="who">
           <span class="nm">RRB NTPC <i>+</i> Station Master</span>
-          <span class="ct">225 mocks &middot; 100 NTPC + 125 Station Master</span>
+          <span class="ct">235 mocks &middot; 110 NTPC + 125 Station Master</span>
         </span>
         <span class="pr"><span class="was">&#8377;98</span><span class="now">&#8377;79</span><span class="sv">SAVE &#8377;19</span></span>
       </a>
