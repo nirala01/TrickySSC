@@ -16,6 +16,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 |---|---|---|---|---|---|---|
 | 1 | 55 / 35 / 10 | 25 Dec 2026 | clean (19 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
 | 2 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (15 look-alike pairs read and kept) | done, none failed | Oct – Dec 2026 | not yet |
+| 3 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (10 look-alike pairs read and kept) | done, none failed | May – Dec 2026 | not yet |
 
 ## Notes for the next chat
 
@@ -30,4 +31,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 - `checks.py` counts a General Awareness question as a NOT or pairs question when its English text has the word "not" or "match" anywhere (also "a tennis match"), so word the direct ones without them.
 - 25 Dec 2026, Mock 3: 18 questions with figures (Reasoning 7, Quant 11 with a solution figure only). Checked against Mocks 1–2 and Sectional Sets 1–2. Set 2 was added to the store while this mock was being written: eight questions of the same kind as its questions were rewritten although the repeat check had passed them. So fetch `mocks.jsonl` again just before `add`, and read the question lines of any new paper. The uploader page was not opened this time.
 - A table in `src_c.txt` needs a space on both sides of every `||`, also after the last row (`| a | b | || | c | d | ||text`); with `||||` the build moves the pipes of the rows.
-- Next: Mock 4, Sectional Set 3.
+- 25 Dec 2026, Sectional Set 3 (Test 3 of the four sections): 19 questions with figures (Reasoning 7, Quant 12, of which 10 have a solution figure only); General Awareness and English have no docx. Checked against Mocks 1–3 and Sets 1–2. The uploader page was not opened this time.
+- What cost time in Set 3: common picks of names, words and sums collide exactly, even whole number sets. Before writing, count 50 to 100 candidate words in one go, take those with 0 hits, and look for side and number sets that no question has. `live_bank_added.txt` changed again before the last step (a paper of another exam came in), and two questions of the set had to be rewritten: always fetch it fresh, then run `check` once more before `add`.
+- A body line that begins with a sector or point name ("S = 28%") is also read as a tag: write "Sector S = ...". A code line that begins "T + 2" needs a word before it.
+- Next: Mock 4, Sectional Set 4.
