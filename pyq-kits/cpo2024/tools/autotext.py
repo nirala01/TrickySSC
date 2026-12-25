@@ -1,5 +1,5 @@
 import json,re,os
-WK=os.environ.get('CPOWORK','/home/claude/w')
+WK=os.environ.get('CPOWORK','.')
 from collections import defaultdict
 LIM=396
 def load(s):

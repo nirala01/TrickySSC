@@ -60,3 +60,13 @@ def tangents(out, half, lp, lq='', la='', lo='', extra=None):                   
     circ(ax, (0, 0), r); L(ax, (0, 0), P, A, Q, (0, 0)); L(ax, P, Q, col=BLUE); labels(ax, [(-.2, 0, 'O'), (P[0], P[1] + .2, 'P'), (Q[0], Q[1] - .22, 'Q'), (d + .2, 0, 'A')])
     if extra: extra(ax, P, Q, A)
     save(fig, ax, out)
+def pie2(out, parts, title='', suf='°', cols=None, size=(6.4, 3.8), names=False):      # pie clockwise from the top; suf = sign after the number
+    cols = cols or ['#8EA9DB', '#F4B183', '#BFBFBF', '#FFD966', '#9DC3E6', '#A9D18E', '#C9A0DC', '#F8CBAD']
+    fig, ax = plt.subplots(figsize=size); w, _ = ax.pie([v for _, v in parts], startangle=90, counterclock=False, colors=cols[:len(parts)], wedgeprops=dict(edgecolor='white', lw=1.2)); t = 0; T = sum(v for _, v in parts)
+    for n, v in parts:
+        a = math.radians(90 - (t + v / 2) / T * 360); t += v; r = .7 if v / T > .05 else 1.13
+        ax.text(r * math.cos(a), r * math.sin(a), (n + '\n' if names else '') + f'{v}{suf}', ha='center', va='center', fontsize=11)
+    if not names: ax.legend(w, [n for n, _ in parts], loc='center left', bbox_to_anchor=(1.02, .5), frameon=False, fontsize=11)
+    ax.set_aspect('equal'); ax.set_title(title, fontsize=12, fontweight='bold'); fig.savefig(out, dpi=150, bbox_inches='tight', pad_inches=.15, facecolor='white'); plt.close(fig); print(out)
+def arcl(xc, yc, rx, ry): return [(xc + rx * math.cos(math.radians(t)), yc + ry * math.sin(math.radians(t))) for t in range(90, 271, 5)]      # left half of an ellipse, picture coordinates
+def elp(xc, yc, rx, ry): return [(xc + rx * math.cos(math.radians(t)), yc + ry * math.sin(math.radians(t))) for t in range(0, 361, 5)]

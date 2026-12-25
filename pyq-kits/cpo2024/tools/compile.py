@@ -46,6 +46,7 @@ def run(s,setdir,files):
         en=d.get('E') or a['en']
         en=re.sub(r'(series)([?.]) (?=\S)',r'\1\2||',en) if n<=50 else en
         en=re.sub(r"(code language, .*?\.)\|\|(How will)",r'\1 \2',en) if n<=50 else en
+        en=re.sub(r' (Statements:|Conclusions:)',r'||\1',en) if n<=50 else en
         ps=[clean(p) for p in en.split('||') if p.strip()]
         hs=d.get('H','').split('||') if d.get('H') else []
         E2,H2=[],[]
