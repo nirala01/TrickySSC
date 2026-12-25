@@ -1186,8 +1186,10 @@ document.addEventListener('click', async e => {
                Gmail / the mail app if that is picked in the editor.
      WhatsApp  opens WhatsApp Web on the student's chat with the message typed
                (you press Enter) — WhatsApp allows nothing more from a page.
-   Ten templates, the same text for WhatsApp and email (email adds a subject):
-     cgl chsl gd mts ntpc all upgrade   opened the unlock popup, did not pay
+   Seventeen templates, the same text for WhatsApp and email (email adds a subject):
+     cgl chsl gd mts ntpc sm            opened the unlock popup, did not pay
+     ntpcug groupd upc upsi upcombo cpo TSSC-NEWCOURSEMSG-V1 (2026-12-25): the newer courses
+     all upgrade                        All Mocks Pass / holder of another pass
      order                              order created, payment not completed
      welcome  welcomeAll                already purchased
    Nothing is written to Firestore. Edited wording and the tick for who has
@@ -1202,7 +1204,7 @@ const SERIES = (window.TSSC_SERIES_ALL && window.TSSC_SERIES_ALL.length) ? windo
 const FU_OPEN = 'Greetings from Team TrickySSC. ';
 const FU_HELP = 'Any doubt or payment problem? Just reply, we will help you right away.';
 const FU_SIGN = 'Team TrickySSC';
-const FU_PS_ALL = 'P.S. The All Mocks Pass opens all 6 series for Rs 99.';
+const FU_PS_ALL = 'P.S. Preparing for more than one exam? The All Mocks Pass opens every SSC, Railway and UP Police mock series on TrickySSC for Rs 99.';
 const fuSingle = (seriesName, bullets, push, ps) =>
   'Hi {name},\n\n' + FU_OPEN + 'We saw you opened the ' + seriesName + ' but did not finish unlocking it.\n\n' +
   bullets + '\n- One payment of Rs {price} for a full year. Not per test.\n\n' + push + '\n\n' +
@@ -1226,7 +1228,7 @@ const FU_TEMPLATES = {
       '- English and Hindi, with detailed solutions and shortcut tricks\n' +
       '- Section-wise analysis after every attempt, unlimited reattempts',
       'If you liked the 4 free mocks, the rest are the same quality, and Topper Level Mock 1 and 2 are free too, so you can try the harder level first. CGL is won on speed, and speed only comes from timed practice.',
-      'P.S. Preparing for CHSL, GD, MTS, NTPC or Station Master too? The All Mocks Pass opens all 6 series for Rs 99.') },
+      FU_PS_ALL) },
   chsl: { label: '2. SSC CHSL — did not pay', key: 'ssc-chsl-mocks', page: 'ssc-chsl-mock-test.html',
     sub: '{name}, 120 CHSL mocks are waiting for you',
     body: fuSingle('SSC CHSL Mock Test Series',
@@ -1236,7 +1238,7 @@ const FU_TEMPLATES = {
       '- English and Hindi, with detailed solutions\n' +
       '- Section-wise analysis after every attempt',
       'You have seen the 2 free mocks, and Topper Level Mock 1 and 2 are free too. The rest are what turn a borderline score into a safe one.',
-      'P.S. The All Mocks Pass opens CGL, CHSL, GD, MTS, NTPC and Station Master together for Rs 99.') },
+      FU_PS_ALL) },
   gd: { label: '3. SSC GD — did not pay', key: 'ssc-gd-mocks', page: 'ssc-gd-mock-test.html',
     sub: '{name}, finish unlocking your SSC GD mocks',
     body: fuSingle('SSC GD Constable Mock Test Series',
@@ -1256,10 +1258,10 @@ const FU_TEMPLATES = {
       'Session II has negative marking, and most students lose marks there. Practising in the real format is how you stop that.',
       FU_PS_ALL) },
   ntpc: { label: '5. RRB NTPC — did not pay', key: 'rrb-ntpc-mocks', page: 'rrb-ntpc-mock-test.html',
-    sub: '{name}, 60 RRB NTPC mocks are waiting for you',
+    sub: '{name}, 110 RRB NTPC mocks are waiting for you',
     body: fuSingle('RRB NTPC Mock Test Series',
       'What the pass gives you:\n' +
-      '- 60 full-length CBT-1 mocks\n' +
+      '- 110 full-length mocks: 60 CBT 1, all live now, + 50 CBT 2, being added now\n' +
       '- English and Hindi, with detailed solutions\n' +
       '- Your score and weak areas after every attempt',
       'NTPC has lakhs of applicants for every post. The ones who clear it have already sat the paper many times at home.',
@@ -1273,27 +1275,91 @@ const FU_TEMPLATES = {
       '- English and Hindi, with step-by-step solutions\n' +
       '- Your score and weak areas after every attempt',
       'The Station Master paper is new this year, with no General Awareness and long data sets, so practising on the real pattern matters more than ever. You have seen the 3 free mocks.',
-      'P.S. Preparing for NTPC or SSC exams too? The All Mocks Pass opens CGL, CHSL, GD, MTS, NTPC and Station Master together for Rs 99.') },
-  all: { label: '7. All Mocks Pass — did not pay', key: 'all-mocks', page: 'ssc-cgl-mock-test.html?pass=all',
-    sub: '{name}, 575 mocks for Rs 99',
+      FU_PS_ALL) },
+  /* TSSC-NEWCOURSEMSG-V1 (2026-12-25) — NTPC UG, Group D, UP Police Constable, UP Police SI, their combo, SSC CPO */
+  ntpcug: { label: '7. RRB NTPC UG — did not pay', key: 'rrb-ntpc-ug-mocks', page: 'rrb-ntpc-ug-mock-test.html',
+    sub: '{name}, your RRB NTPC UG mocks are one step away',
+    body: fuSingle('RRB NTPC UG Mock Test Series',
+      'What the pass gives you:\n' +
+      '- 110 full-length mocks: 60 CBT 1, all live now, + 50 CBT 2, coming in February 2027\n' +
+      '- Subject-wise tests for Maths, Reasoning and General Awareness (sections of the same mocks)\n' +
+      '- English and Hindi, with step-by-step solutions\n' +
+      '- Your score and weak areas after every attempt',
+      'The 12th level NTPC paper is 100 questions in 90 minutes, all subjects mixed, with 1/3 mark cut for every wrong answer. Speed with accuracy comes only from timed practice. Mock 1, 2 and 3 are free, so check the quality first.',
+      FU_PS_ALL) },
+  groupd: { label: '8. RRB Group D — did not pay', key: 'rrb-group-d-mocks', page: 'rrb-group-d-mock-test.html',
+    sub: '{name}, your RRB Group D mocks are one step away',
+    body: fuSingle('RRB Group D Mock Test Series',
+      'What the pass gives you:\n' +
+      '- 100 full-length mocks on the latest CBT pattern. New mocks are added regularly, all by 15 February 2027\n' +
+      '- 100 sectional tests with their own questions: 25 each for Science, Maths, Reasoning and General Awareness\n' +
+      '- English and Hindi, with step-by-step solutions\n' +
+      '- Your score and weak areas after every attempt',
+      'In Group D, one CBT decides your marks, and 1/3 mark is cut for every wrong answer. Start now, and you will have sat the paper many times before the real one. Mock 1, 2 and 3 are free, so check the quality first.',
+      FU_PS_ALL) },
+  upc: { label: '9. UP Police Constable — did not pay', key: 'up-police-constable-mocks', page: 'up-police-constable-mock-test.html',
+    sub: '{name}, 50 UP Police Constable mocks are waiting for you',
+    body: fuSingle('UP Police Constable Mock Test Series',
+      'What the pass gives you:\n' +
+      '- 50 full-length mocks on the June 2026 paper pattern (150 questions, 300 marks, no negative marking), all live now\n' +
+      '- 200 sectional tests with their own questions: 50 each for GK, Hindi, Numerical Ability and Reasoning, all live now\n' +
+      '- Hindi and English, with step-by-step solutions\n' +
+      '- Your score and weak areas after every attempt',
+      'The written exam is the only stage that gives marks. The physical test is just qualifying. So every extra mark you earn in practice moves you up the merit list. Mock 1 and 2 are free, so check the quality first.',
+      'P.S. Applying for UP Police SI too? The Constable + SI combo opens both: https://trickyssc.com/up-police-constable-mock-test.html?combo=1') },
+  upsi: { label: '10. UP Police SI — did not pay', key: 'up-police-si-mocks', page: 'up-police-si-mock-test.html',
+    sub: '{name}, your UP Police SI mocks are one step away',
+    body: fuSingle('UP Police SI Mock Test Series',
+      'What the pass gives you:\n' +
+      '- 50 full-length mocks on the March 2026 paper pattern (160 questions, 400 marks, no negative marking). New mocks are added regularly, all by 31 January 2027\n' +
+      '- 200 sectional tests with their own questions: 50 each for Hindi, Law and GK, Numerical Ability and Reasoning\n' +
+      '- Hindi and English, with step-by-step solutions\n' +
+      '- A qualifying check after every full mock: 35% in each section and 50% overall',
+      'In the Daroga exam, one weak section can stop you even with a good total. A mock shows you that section now, while there is still time to fix it. Mock 1 and 2 are free, so check the quality first.',
+      'P.S. Applying for UP Police Constable too? The Constable + SI combo opens both: https://trickyssc.com/up-police-constable-mock-test.html?combo=1') },
+  upcombo: { label: '11. UP Police Constable + SI combo — did not pay', key: '', page: 'up-police-constable-mock-test.html?combo=1',
+    sub: '{name}, both UP Police mock series in one pass',
+    body: fuSingle('UP Police Constable + SI combo',
+      'What the combo gives you:\n' +
+      '- UP Police Constable: 50 full-length mocks + 200 sectional tests, all live now\n' +
+      '- UP Police SI: 50 full-length mocks + 200 sectional tests. New mocks are added regularly, all by 31 January 2027\n' +
+      '- Hindi and English, with step-by-step solutions\n' +
+      '- Your score and weak areas after every attempt',
+      'Hindi, GK, Numerical Ability and Reasoning come in both exams, so the same practice works twice. Mock 1 and 2 of both series are free, so check the quality first.',
+      FU_PS_ALL) },
+  cpo: { label: '12. SSC CPO — did not pay', key: 'ssc-cpo-mocks', page: 'ssc-cpo-mock-test.html',
+    sub: '{name}, your SSC CPO mocks are one step away',
+    body: fuSingle('SSC CPO Mock Test Series',
+      'What the pass gives you:\n' +
+      '- 50 full-length Paper I mocks on the new 2026 pattern. New mocks are added regularly, all by 31 January 2027\n' +
+      '- 100 sectional tests with their own questions: 25 each for Reasoning, GK, Maths and English, all by 31 January 2027\n' +
+      '- English and Hindi, with step-by-step solutions\n' +
+      '- Your score and weak areas after every attempt',
+      'Paper I now gives you 15 minutes for each section, and time saved in one cannot be used in another. The only way to get used to that clock is to practise on it. Mock 1, 2 and 3 are free, so check the quality first.',
+      FU_PS_ALL) },
+  all: { label: '13. All Mocks Pass — did not pay', key: 'all-mocks', page: 'ssc-cgl-mock-test.html?pass=all',
+    sub: '{name}, every SSC, Railway and UP Police mock for Rs 99',
     body: 'Hi {name},\n\n' + FU_OPEN + 'We saw you opened the All Mocks Pass but did not finish unlocking it.\n\n' +
       'One pass, everything:\n' +
-      '- SSC CGL (150), CHSL (120), GD (60), MTS (60), RRB NTPC (60) and RRB Station Master (125): 575 full-length mocks\n' +
+      '- SSC: CGL (150 mocks), CHSL (120), GD (60), MTS (60), CPO (50)\n' +
+      '- Railway: NTPC (110), NTPC UG (110), Station Master (125), Group D (100)\n' +
+      '- UP Police: Constable (50), SI (50)\n' +
+      '- That is 985 full-length mocks. Some of the newer series are still being added, till February 2027\n' +
       '- NEW: Topper Level mocks in SSC CGL Tier II (40), SSC CHSL Tier I (30) and RRB Station Master (25), harder papers for a top rank\n' +
       '- English and Hindi, with detailed solutions\n' +
       '- One payment of Rs 99 for a full year\n\n' +
-      'That is under 20 paise a mock. The syllabus of these exams overlaps heavily, so every mock you take helps in all of them, and you never pay again for another exam.\n\n' +
+      'That is about 10 paise a mock. The syllabus of these exams overlaps heavily, so one mock helps in more than one exam. Only the exams listed above are included, and any new series we add joins your pass by itself.\n\n' +
       'Unlock here: {link}\n\n' + FU_HELP + '\n\n' + FU_SIGN },
-  upgrade: { label: '8. Upgrade — already holds a pass', key: 'all-mocks', page: 'ssc-cgl-mock-test.html?pass=all',
-    sub: '{name}, upgrade to all 6 mock series for Rs {price}',
+  upgrade: { label: '14. Upgrade — already holds a pass', key: 'all-mocks', page: 'ssc-cgl-mock-test.html?pass=all',
+    sub: '{name}, upgrade to every mock series for Rs {price}',
     body: 'Hi {name},\n\n' + FU_OPEN + 'You already hold a TrickySSC mock pass, and we saw you looked at the All Mocks Pass upgrade.\n\n' +
       'Because you have already paid, you only pay the difference: Rs {price}.\n\n' +
-      '- Opens every series: SSC CGL, CHSL, GD, MTS, RRB NTPC and RRB Station Master\n' +
+      '- Opens every series: SSC CGL, CHSL, GD, MTS and CPO, RRB NTPC, NTPC UG, Station Master and Group D, UP Police Constable and SI\n' +
       '- Your current pass stays exactly as it is\n' +
       '- The other series open for 1 year from the day you upgrade\n\n' +
       'Upgrade here: {link}\n\n' +
       'Any doubt? Just reply, we will help you right away.\n\n' + FU_SIGN },
-  order: { label: '9. Order created — payment not completed', key: '', page: '',
+  order: { label: '15. Order created — payment not completed', key: '', page: '',
     sub: '{name}, your {course} is one step away',
     body: 'Hi {name},\n\n' + FU_OPEN + 'You chose {course} and reached the payment step, so you already know it is the right pass for you. Only the last step is left.\n\n' +
       'What opens the moment you pay Rs {price}:\n' +
@@ -1305,7 +1371,7 @@ const FU_TEMPLATES = {
       'Every week without timed practice is a week your competitors are using. Students who start mocks early walk into the exam hall having already seen the paper many times.\n\n' +
       'Finish in under a minute here: {link}\n\n' +
       'If money was deducted, reply with a screenshot and we will activate your pass right away.\n\n' + FU_SIGN },
-  welcome: { label: '10. Welcome — single pass buyer', key: '', page: '',
+  welcome: { label: '16. Welcome — single pass buyer', key: '', page: '',
     sub: 'Welcome to TrickySSC, {name}. Your {course} is active',
     body: 'Hi {name},\n\n' +
       'Welcome to TrickySSC, and thank you for your purchase. Your {course} is now active and valid till {valid}.\n\n' +
@@ -1316,11 +1382,11 @@ const FU_TEMPLATES = {
       '- Reattempt a mock after a few days and compare your score\n\n' +
       FU_WELCOME_END + '\n\n' +
       'P.S. Preparing for other exams too? As a pass holder you can upgrade to the All Mocks Pass by paying only the difference.' },
-  welcomeAll: { label: '11. Welcome — All Mocks Pass buyer', key: 'all-mocks', page: '',
-    sub: 'Welcome to TrickySSC, {name}. All 6 mock series are open for you',
+  welcomeAll: { label: '17. Welcome — All Mocks Pass buyer', key: 'all-mocks', page: '',
+    sub: 'Welcome to TrickySSC, {name}. Every mock series is open for you',
     body: 'Hi {name},\n\n' +
       'Welcome to TrickySSC, and thank you for your purchase. Your All Mocks Pass is now active and valid till {valid}.\n\n' +
-      'Everything is open for you: SSC CGL, CHSL, GD, MTS, RRB NTPC and RRB Station Master, 575 full-length mocks in all.\n\n' +
+      'Everything is open for you: SSC CGL, CHSL, GD, MTS and CPO, RRB NTPC, NTPC UG, Station Master and Group D, UP Police Constable and SI. Some of the newer series are still being added, till February 2027, and each new mock opens in your pass by itself.\n\n' +
       'NEW: SSC CGL Tier II and SSC CHSL Tier I now have Topper Level mocks too, harder papers for a top rank. Do the Selection Level mocks first, then move up.\n\n' +
       FU_WELCOME_TIPS +
       '- Pick your main exam and start with Mock 1 today, with the timer on\n' +
@@ -1397,13 +1463,44 @@ function fuPick(rec, kind) {
   if (rec.orderId) return 'order';                       /* a row of the purchases table */
   const held = fuHeld(rec.uid);
   if (held.keys.length && !held.all) return 'upgrade';   /* already holds a pass */
+  if (!isAll && fuIsUpCombo(grants)) return 'upcombo';   /* TSSC-NEWCOURSEMSG-V1 */
   if (isAll || grants.filter(k => SERIES.includes(k)).length > 1) return 'all';
   const hit = FU_KEYS.find(k => FU_TEMPLATES[k].key && grants.includes(FU_TEMPLATES[k].key) && k !== 'all');
+  /* a series with no pass of its own on sale yet (SSC CPO today) opens only with the All Mocks Pass, so offer that */
+  if (hit && FU_CAT && !FU_CAT.fallback && fuPriceOf(FU_TEMPLATES[hit].key) == null) return 'all';
   return hit || 'all';
+}
+/* TSSC-NEWCOURSEMSG-V1: exactly UP Police Constable + SI, nothing else */
+const FU_UP2 = ['up-police-constable-mocks', 'up-police-si-mocks'];
+const fuIsUpCombo = grants => grants.length === 2 && FU_UP2.every(k => grants.includes(k));
+const fuGrants = rec => {
+  const cid = String(rec.courseId || ''), prod = fuProduct(cid);
+  return (prod && prod.grants && prod.grants.length) ? prod.grants
+       : (rec.courseKeys && rec.courseKeys.length) ? rec.courseKeys : [cid.replace(/^p-/, '')];
+};
+const FU_NEWPAGE = {
+  'rrb-ntpc-ug-mocks': 'rrb-ntpc-ug-mock-test.html', 'rrb-group-d-mocks': 'rrb-group-d-mock-test.html',
+  'up-police-constable-mocks': 'up-police-constable-mock-test.html', 'up-police-si-mocks': 'up-police-si-mock-test.html',
+  'ssc-cpo-mocks': 'ssc-cpo-mock-test.html' };
+/* What the pass holds, for the "order" and "welcome" messages of the newer courses. */
+const FU_NEWINFO = {
+  'rrb-ntpc-ug-mocks': '110 full-length mocks: 60 CBT 1, all live now, + 50 CBT 2, coming in February 2027',
+  'rrb-group-d-mocks': '100 full-length mocks + 100 sectional tests. New mocks are added regularly, all full mocks by 15 February 2027',
+  'up-police-constable-mocks': '50 full-length mocks + 200 sectional tests, all live now',
+  'up-police-si-mocks': '50 full-length mocks + 200 sectional tests. New mocks are added regularly, all by 31 January 2027',
+  'ssc-cpo-mocks': '50 full-length mocks + 100 sectional tests on the new pattern. New mocks are added regularly, all by 31 January 2027' };
+function fuNewInfo(rec) {
+  const g = fuGrants(rec);
+  if (fuIsUpCombo(g)) return ['UP Police Constable: ' + FU_NEWINFO[FU_UP2[0]], 'UP Police SI: ' + FU_NEWINFO[FU_UP2[1]]];
+  return g.length === 1 && FU_NEWINFO[g[0]] ? [FU_NEWINFO[g[0]]] : [];
 }
 /* The mock page of the exam a record is about (used by "order" and "welcome"). */
 function fuExamPage(rec) {
   const cid = String(rec.courseId || '');
+  /* TSSC-NEWCOURSEMSG-V1: the newer courses, read from what the pass opens (before the older id checks) */
+  const g = fuGrants(rec);
+  if (fuIsUpCombo(g)) return 'up-police-constable-mock-test.html';
+  if (g.length === 1 && FU_NEWPAGE[g[0]]) return FU_NEWPAGE[g[0]];
   if (fuIsUpgrade(cid) || /all-mocks|combo/.test(cid)) return '';
   if (/rrb-sm|station/.test(cid)) return 'rrb-station-master-mock-test.html';
   if (/ntpc/.test(cid)) return 'rrb-ntpc-mock-test.html';
@@ -1434,16 +1531,19 @@ function fuVars(key, rec) {
   } else if (key === 'welcome' || key === 'welcomeAll') {
     link = SITE + (key === 'welcome' ? fuExamPage(rec) : '');
   } else {
-    price = fuPriceOf(t.key);
+    price = key === 'upcombo'                                  /* TSSC-NEWCOURSEMSG-V1 */
+      ? (fuProducts().filter(p => !fuIsUpgrade(p.id) && fuIsUpCombo(p.grants || [])).sort((a, b) => a.price - b.price)[0] || {}).price || null
+      : fuPriceOf(t.key);
   }
   /* TSSC-LVMSG-V1 (2026-12-11): Selection Level / Topper Level lines for CGL and CHSL in order + welcome messages */
   const lvPage = (key === 'order' || key === 'welcome') ? fuExamPage(rec) : '';
   const lv = /cgl/.test(lvPage) ? { n: '150', t: 'Tier II', s: 60, p: 40 }
            : /chsl/.test(lvPage) ? { n: '120', t: 'Tier I', s: 50, p: 30 } : null;
+  const info = (key === 'order' || key === 'welcome') ? fuNewInfo(rec) : [];   /* TSSC-NEWCOURSEMSG-V1 */
   return { name: fuName(rec), course: fuCourse(rec), price, link, app: rec.stage === 'locked-app' && !rec.orderId,
            valid: rec.expiresAt ? fmt(rec.expiresAt) : '',
-           levels: lv ? '- ' + lv.n + ' mocks in all, with the NEW Topper Level: ' + lv.t + ' has ' + lv.s + ' Selection Level + ' + lv.p + ' Topper Level mocks (harder papers for a top rank)\n' : '',
-           levelsWelcome: lv ? 'NEW in your pass: ' + lv.t + ' now has ' + lv.s + ' Selection Level + ' + lv.p + ' Topper Level mocks, ' + lv.n + ' mocks in all. Do the Selection Level mocks first, then move up to Topper Level.\n\n' : '' };
+           levels: info.length ? info.map(x => '- ' + x + '\n').join('') : lv ? '- ' + lv.n + ' mocks in all, with the NEW Topper Level: ' + lv.t + ' has ' + lv.s + ' Selection Level + ' + lv.p + ' Topper Level mocks (harder papers for a top rank)\n' : '',
+           levelsWelcome: info.length ? 'In your pass:\n' + info.map(x => '- ' + x + '\n').join('') + '\n' : lv ? 'NEW in your pass: ' + lv.t + ' now has ' + lv.s + ' Selection Level + ' + lv.p + ' Topper Level mocks, ' + lv.n + ' mocks in all. Do the Selection Level mocks first, then move up to Topper Level.\n\n' : '' };
 }
 function fuFill(text, v) {
   let s = String(text || '');
