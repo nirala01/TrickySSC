@@ -3,7 +3,7 @@
    as mocks are uploaded.
 
    <span data-live-count="up-police-si">New mocks are added regularly</span>
-     data-live-count = the exam id; data-live-fmt = en (default) | hi | full | sec | short.
+     data-live-count = the exam id; data-live-fmt = en (default) | hi | full | sec | short | num (just "40 live").
      The words inside the span stay as they are when the count cannot be read.
    After adding such a span from a script, call tsscLiveCount.paint().
 
@@ -14,6 +14,7 @@
     'up-police-si':  { full: 50,  sec: 200, exam: 'up-police-si', t: ['tier1', 'sec'] },
     'rrb-group-d':   { full: 100, sec: 100, exam: 'rrb-group-d',  t: ['cbt1', 'sec'] },
     'rrb-ntpc-cbt2': { full: 50,  sec: 0,   exam: 'rrb-ntpc',     t: ['cbt2'] },
+    'ssc-chsl-tier1':{ full: 80,  sec: 0,   exam: 'ssc-chsl',     t: ['tier1'] },
     'ssc-chsl-tier2':{ full: 40,  sec: 0,   exam: 'ssc-chsl',     t: ['tier2'] }
   };
   var KEY = 'AIzaSyC4kjEYEZ6Zit9su9V5xpUhMd7vLhE90zA';             /* public web key, same as the pages use */
@@ -41,6 +42,7 @@
   }
   function words(v, t, fmt) {
     var f = v.full, s = v.sec;
+    if (fmt === 'num') return f + ' live';
     if (!t.sec) return fmt === 'hi' ? 'अभी ' + t.full + ' में से ' + f + ' मॉक लाइव हैं' : f + ' of ' + t.full + (fmt === 'full' ? '' : ' mocks are') + ' live now';
     if (fmt === 'hi') return 'अभी ' + t.full + ' में से ' + f + ' फुल मॉक और ' + t.sec + ' में से ' + s + ' सेक्शनल टेस्ट लाइव हैं';
     if (fmt === 'full') return f + ' of ' + t.full + ' live now';
