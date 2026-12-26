@@ -42,8 +42,9 @@ Numbers only. Never write question text here: this repo is public.
 | 36 | T4 | 80/64/16 | 2026-12-26 | 0 repeats, 16 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 37 | T1 | 80/64/16 | 2026-12-26 | 0 repeats, 25 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 38 | T2 | 80/64/16 | 2026-12-26 | 0 repeats, 21 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 39 | T3 | 80/64/16 | 2026-12-26 | 0 repeats, 16 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 39** – template T3 (`../upsi/2026/s3`), level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4).
+**Next: Mock 40** – template T4 (`../upsi/2026/s4`), level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -84,6 +85,18 @@ Numbers only. Never write question text here: this repo is public.
 | 33 | 33 / 83 / 133 / 183 | 90/57/13 | 2026-12-26 | 0 repeats, 14 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 34 (s34)** – ids 34 / 84 / 134 / 184, level band of Sets 26-35 (Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+
+## 2026-12-26 – Mock 39
+- 160 questions, template T3 (same topic at the same place 40/40/40/38), 80/64/16; hard by section 4/6/2/4; answers 40 each. 27 question images on 11 questions, 22 solution figures, all looked at (labels of three figures moved, one bar label put inside its bar). `verify.py` solved 73 of the 80 maths and reasoning answers from the question text, the other picture questions by asserts in `draw.py`, the mirror and water image by eye. `checks: none failed`.
+- Dedup against 119,350 records: 0 repeats, 16 kept with a written reason; the nearest old questions of every draft and every replacement read by eye. The CPO papers of 2023 to 2026 and the current-affairs bank were compared too.
+- The SI store (Sectional Set 33) and the CPO store (Sectional Set 20, Mock 21) changed during the build: their 360 rows were read by eye. The Hindi passage had the same object as the passage of Set 33, so all five passage questions were written again; and one world-geography question named the same place as CPO Mock 21, so its example was changed; the script had marked neither. All five stores and the repo looked at again just before saving: no change.
+- Uploader test with a stub database (storage answers "not found" for new files): 160 EN + 160 HI, right ids, 320 answers equal to the key, all with solutions and tricks, 49 images, 0 errors.
+- Checked by web search: the 2026 launch, UP lifts Act, JJ Act 53, Income-tax Act 2025 s.90, the 2014 review case, BNSS 314, the Administrator of Chandigarh. NOT confirmed on the web, general knowledge only: the other Articles, Acts, sections and judgments, geography, science, computer, history and the Hindi facts.
+- Lesson: a rule "middle digit squared + product of the outer digits" was already in Mock 35; test a digit rule by script on every old "is related to" question, the nearest list does not show it.
+- Lesson: compound interest is nearly full (sum and rate together): ten free-looking pairs were all marked. Ask for the sum from the amount.
+- Lesson: a passage repeats by its object (lamp, tailor, key) even with another moral. Count the object in all passages by script first; an old sweater, pickle and pigeon had 0 hits, the sweater is used now.
+- Lesson: four-link relations with brother's or sister's child are full; free by script: husband's sister's daughter's husband (used now), husband's brother's wife's brother, wife's mother's sister's husband, sister's husband's mother's brother.
+- Used now: right triangles 488-915-1037 and 627-1064-1235 (still free by script: 820-861-1189, 408-1190-1258, 632-1185-1343, 644-1035-1219); walk orders of 8 North-R-L-R-L-L-R-L, East-R-L-R-L-L-R-L, West-R-L-L-R-L-L-R; turns SE -135 +315 -135; codes +4 -5 +3 repeated, -2 +1 by turns, sum + 10; letters -1 -3 -5 -7; letter groups +4 -1 +6; letter to number 7x + 3; word to number first^2 + last; number rules 2n^2 + 5, (a + c)^2 - b on digits; series +34, x3 / -4, double less 2 3 4 5 6, letters +8 +6 +4 +2, pairs +1 +3 +5 +7 with -1 -2 -3 -4, letter +3 with +11; + and ÷ exchanged with 48 and 4; signs L M N P; image strings with digits 2-7-5 and 4-9-6; strip with both ends to the middle and then in half; words IRRIGATION, REGIMENT, FARIDPUR; Venn copper things and utensils, school buses, sour and yellow fruits, beekeepers and flute players, wells cows and radios, gardeners and poets; objects saris in six months, halts of four trains; Sections 89 IT Act, 314 BNSS, 125 Motor Vehicles, 53 JJ Act, 90 Income-tax Act 2025.
 
 ## 2026-12-26 – Sectional Set 33
 - 4 x 40 questions, level band 26-35 (eighth set of it); hard by section 3 / 6 / 1 / 3; answers 10 of each letter in every section. 22 question images on 10 questions, 23 solution figures, all looked at (one cut label, three covered labels and one text outside its box moved after the first look). `verify.py` solved 77 maths and reasoning answers, 3 picture questions by eye; their answers are A, A and D. `checks: none failed`.
