@@ -11,12 +11,11 @@
    opensAt  — ISO datetime (IST) from which the refresher cards become
               attemptable. Before it, a card stays locked even if the mock
               is already uploaded/published, with the pill "Opens <date>".
-              null = exam date not announced yet: cards stay locked and the
-              copy says "opens 20 days before the exam" until you fill it in.
-   examLabel — shown in the notes ("20 days before the Tier I exam (…)").
+              null = no date yet: cards stay locked and say "Coming soon".
+   examLabel — exam dates, shown in the notes before opening.
 
-   Rule of thumb: opensAt = first exam date minus 20 days. The CHSL Tier I
-   2026 window is 30 Nov – 31 Dec; Tier I was opened early, on 6 Nov 2026.
+   Both tiers are open: Tier I since 6 Nov 2026, Tier II since 26 Dec 2026.
+   After that, a card is locked only while its mock is not published yet.
    ------------------------------------------------------------------------ */
 (function () {
   window.TSSC_CHSL_REFRESHER = {
@@ -28,9 +27,9 @@
     },
     tier2: {
       from: 31, to: 40,
-      opensAt:   null,                       /* fill in once SSC announces the Tier II date */
+      opensAt:   '2026-12-26T00:00:00+05:30',   /* opened early on 26 Dec 2026: each mock goes live as soon as it is published */
       examLabel: 'date awaited from SSC',
-      caLabel:   'current affairs updated to the exam month'
+      caLabel:   'current affairs updated to December 2026'
     }
   };
 
@@ -56,28 +55,28 @@
   var TIER_NAME = { tier1: 'Tier I', tier2: 'Tier II' };
 
   /* Text for the three display modes used in the pages:
-       short — the pill on a locked card          "📅 Opens 10 Nov"
+       short — the pill on a locked card          "📅 Opens 10 Nov" / "Coming soon"
        date  — inline date inside a sentence       "10 Nov 2026"
        long  — the status line under the banner    "Opens 10 Nov 2026 · 35 days to go" */
   function text(tier, mode) {
     var st = state(tier); if (!st) return '';
     var tn = TIER_NAME[tier] || '';
     if (mode === 'short') {
-      if (st.open) return '\u2705 Open now';
+      if (st.open) return 'Coming soon';   /* seen only on a card whose mock is not published yet */
       return st.opensAt ? '\uD83D\uDCC5 Opens ' + fmt(st.opensAt, false)
-                        : '\uD83D\uDCC5 20 days before exam';
+                        : 'Coming soon';
     }
     if (mode === 'date') {
       if (st.open) return 'now';
-      return st.opensAt ? fmt(st.opensAt, true) : '20 days before the ' + tn + ' exam';
+      return st.opensAt ? fmt(st.opensAt, true) : 'soon';
     }
     /* long */
     if (st.open) return 'Open now \u2014 attempt them before your exam date.';
     if (st.opensAt) {
-      return 'Opens ' + fmt(st.opensAt, true) + ' \u2014 20 days before the ' + tn + ' exam (' +
+      return 'Opens ' + fmt(st.opensAt, true) + ' \u00B7 ' + tn + ' exam (' +
              st.cfg.examLabel + ') \u00B7 ' + st.daysLeft + ' day' + (st.daysLeft === 1 ? '' : 's') + ' to go';
     }
-    return 'Opens 20 days before the ' + tn + ' exam \u2014 ' + st.cfg.examLabel + '. The date is set here the day SSC announces it.';
+    return 'Coming soon.';
   }
   window.tsscRefText = text;
 
