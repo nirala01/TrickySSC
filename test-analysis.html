@@ -2757,6 +2757,9 @@ async function loadChapterQtext(a){
   }catch(e){ console.warn('[pro] chapter questions',e.message); QT[id]={}; return QT[id]; }
 }
 const diffTag=p=>p==null?null:p>=70?['Easy','good']:p>=40?['Moderate','warn']:['Hard','bad'];
+/* TSSC-LEVELTAG-V1 (2026-12-26): Level = the question's own difficulty tag, read the same way as the Difficulty analysis card, so both
+   sections give the same counts; the '% got it right' level is only for a question without a tag. */
+const ownTag=d=>{ d=String(d||'').toLowerCase(); return /easy/.test(d)?['Easy','good']:/(hard|difficult|tough)/.test(d)?['Hard','bad']:/(mod|med)/.test(d)?['Moderate','warn']:null; };
 /* TSSC-QTIME-V1 — time helpers. qstats/{paper}.q.qNN carries ts (total seconds) + tn (candidates who
    spent time on it), written by the engines from this update on; avg = ts/tn. The avg cell is coloured
    AGAINST THE STUDENT'S OWN TIME: avg lower than yours = red (others were faster), higher = green
@@ -2796,20 +2799,19 @@ function renderPerf(full){
     const seed=(q)=>{ let x=2166136261; const str=(k||scopeOf(a))+'|'+q; for(let i=0;i<str.length;i++){ x^=str.charCodeAt(i); x=Math.imul(x,16777619)>>>0; } x^=x>>>13; x=Math.imul(x,0x5bd1e995)>>>0; x^=x>>>15; return ((x>>>0)%10007)/10007;   /* TSSC-ESTSEED-V1: unsigned, so the seed stays in 0–1 (a negative seed gave unrealistic estimates such as ~12%) */ };
     const estimate=(x)=>{ const xd=/^(mod|med)/.test(x.d||'')?'moderate':/^(difficult|tough)/.test(x.d||'')?'hard':x.d; const base=xd==='easy'?76:xd==='hard'?34:xd==='moderate'?56:(42+Math.round(seed(x.q)*38)); const jit=Math.round((seed(x.q+'j')-0.5)*14); return Math.max(12,Math.min(94,base+jit)); };
     let t='<div style="overflow-x:auto"><table class="eb-table"><thead><tr><th>Q</th><th>Question</th><th>Correct</th><th>You</th><th>Your time</th><th>Avg time</th><th>% got it right</th><th>Level</th></tr></thead><tbody>';
-    let e=0,m=0,hd=0;
+    let e=0,m=0,hd=0,wrongEasy=0;
     let tFast=0,tSlow=0,tHasAvg=0;
     ans.forEach(x=>{ const st=(qs.q||{})['q'+x.q];
       const tnT=sample?30:(st?(Number(st.tn)||0):0); const avgT=sample?Math.max(8,Math.round((Number(x.t)||40)*(x.q%3?1.25:0.7))):(tnT>0?(Number(st.ts)||0)/tnT:null); const estT=!sample&&tnT<MIN_N;
       if(avgT!=null&&tnT>0&&x.t>0&&x.r!=='k'){ tHasAvg++; if(Math.round(avgT)<x.t*0.9) tSlow++; else if(Math.round(avgT)>x.t*1.1) tFast++; }
       const pc=noStats?null:(sample?(x.q%3?72:(x.q%5?48:22)):(()=>{const _a=st?(Number(st.a)||0):0,_r=_a>0?(Number(st.c)||0)*100/_a:0;return _a>=20?Math.round(_r):Math.round((estimate(x)*8+_r*_a)/(8+_a));})()   /* TSSC-ESTBLEND-V1 + TSSC-PCATT-V1: correct ÷ students who answered that question, blended with the estimate (weight 8) until 20 have answered — same as the solutions screen */);
-      const tag=diffTag(pc)||(x.d?[x.d.charAt(0).toUpperCase()+x.d.slice(1),x.d==='easy'?'good':x.d==='hard'?'bad':'warn']:null);
-      if(tag){ if(tag[0]==='Easy')e++; else if(tag[0]==='Hard')hd++; else m++; }
+      const tag=ownTag(x.d)||diffTag(pc);
+      if(tag){ if(tag[0]==='Easy'){ e++; if(x.r!=='c') wrongEasy++; } else if(tag[0]==='Hard')hd++; else m++; }
       const txt=sample?'Sample question text — appears here for your real tests':((qt[x.q]&&qt[x.q].t)||('Question '+x.q+(x.s?' · '+(SUBJ_NAME[skey(x.s)]||x.s):'')));
       const corr=x.c||(qt[x.q]&&qt[x.q].c)||'—';
       t+='<tr class="'+(x.r==='c'?'pr-c':x.r==='w'?'pr-w':'pr-k')+'"><td data-l="Q">'+x.q+'</td><td data-l="Question" class="pq" style="max-width:420px;">'+esc(txt)+'</td><td data-l="Correct" class="good"><b>'+esc(corr)+'</b></td><td data-l="You" class="'+(x.r==='c'?'good':x.r==='w'?'bad':'skp')+'"><b>'+(x.r==='k'?'Skipped':esc(x.a))+'</b></td><td data-l="Your time" class="tq'+(x.t>0?'':' muted')+'">'+(x.t>0?fmtSec(x.t):'—')+'</td><td data-l="Avg time">'+avgTimeCell(Number(x.t)||0,avgT,tnT,x.r,estT)+'</td><td data-l="% got it right">'+(pc==null?'<span class="muted">—</span>':(est&&!sample?'~':'')+pc+'%')+'</td><td data-l="Level">'+(tag?'<span class="'+tag[1]+'">'+tag[0]+'</span>':'<span class="muted">—</span>')+'</td></tr>'; });
     t+='</tbody></table></div>';
-    const wrongEasy=noStats?ans.filter(x=>x.r!=='c'&&x.d==='easy').length:ans.filter(x=>x.r!=='c'&&(est?estimate(x)>=70:(()=>{const st=(qs.q||{})['q'+x.q];return st&&Number(st.c)/n>=0.7;})())).length;
-    t+='<div class="pnote">'+(noStats?'Candidate-wide statistics are not collected for this test type; Level is the question\'s own difficulty tag. ':est?'"% got it right" is an estimate (~) until more candidates have taken this test. ':'Based on '+n+' candidates who took this test. ')+(e+m+hd?'Easy '+e+' · Moderate '+m+' · Hard '+hd+'. ':'')+(wrongEasy?'<b>'+wrongEasy+' easy question'+(wrongEasy>1?'s':'')+'</b> '+(noStats?'you missed':'(70%+ got them right) you missed')+' — the cheapest marks to recover.':'')+'</div>';
+    t+='<div class="pnote">'+(noStats?'Candidate-wide statistics are not collected for this test type. ':est?'"% got it right" is an estimate (~) until more candidates have taken this test. ':'Based on '+n+' candidates who took this test. ')+(e+m+hd?'Easy '+e+' · Moderate '+m+' · Hard '+hd+'. ':'')+(wrongEasy?'<b>'+wrongEasy+' easy question'+(wrongEasy>1?'s':'')+'</b> you missed — the cheapest marks to recover.':'')+'</div>';
     /* TSSC-QTIME-V1 — time legend / note */
     const anyTs=ans.some(x=>{ const st=(qs.q||{})['q'+x.q]; return st&&Number(st.tn)>0; });
     t+='<div class="pnote"><b>Avg time</b> = average time other candidates spent on that question, coloured against yours: '
