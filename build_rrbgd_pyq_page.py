@@ -188,7 +188,7 @@ MON_SLUG = ["january", "february", "march", "april", "may", "june", "july", "aug
 
 def paper_page(p):
     """URL of pyq/rrb-group-d-<d>-<month>-<yyyy>-shift-<n>.html if that file exists in the repo, else ''."""
-    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", p["heldOn"] or "")
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", real_date(p["heldOn"]))
     n = re.search(r"(\d+)", p["shift"] or "")
     if not m or not n:
         return ""
