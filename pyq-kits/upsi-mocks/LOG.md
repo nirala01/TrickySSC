@@ -40,8 +40,9 @@ Numbers only. Never write question text here: this repo is public.
 | 34 | T2 | 90/57/13 | 2026-12-25 | 0 repeats, 21 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 35 | T3 | 90/57/13 | 2026-12-26 | 0 repeats, 29 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 36 | T4 | 80/64/16 | 2026-12-26 | 0 repeats, 16 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 37 | T1 | 80/64/16 | 2026-12-26 | 0 repeats, 25 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 37** – template T1 (`../upsi/2026/s1`), level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4).
+**Next: Mock 38** – template T2 (`../upsi/2026/s2`), level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -81,6 +82,18 @@ Numbers only. Never write question text here: this repo is public.
 | 32 | 32 / 82 / 132 / 182 | 90/57/13 | 2026-12-26 | 0 repeats, 13 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 33 (s33)** – ids 33 / 83 / 133 / 183, level band of Sets 26-35 (Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+
+## 2026-12-26 – Mock 37
+- 160 questions, template T1 (same topic at the same place 40/40/40/40), 80/64/16; hard by section 4/6/2/4; answers 40 each. 20 question images on 12 questions, 24 solution figures, all looked at (labels of one walk moved, one Venn strip made wider). `verify.py` solved 78 of the 80 maths and reasoning answers, the mirror and water image by eye. `checks: none failed`.
+- Dedup against 114,770 records: 0 repeats, 25 kept with a written reason (most are standing stems of the real paper with new options); the three nearest old questions of every draft and every replacement read by eye. The CPO papers of 2023 to 2026 and the current-affairs bank were in the same comparison. The private store of the CPO mocks was NOT compared.
+- The SI store changed once during the build (Sectional Set 32). All 160 rows were run against this mock and read: one source word, one Venn trio and one odd-word group were the same or too near; all replaced. The other three stores did not change; all four and the repo were looked at again just before saving.
+- Uploader test with a stub database (storage answers "not found" for new files): 160 EN + 160 HI, right ids, all with solutions and tricks, 44 images, 0 errors, 1 warning.
+- Checked by web search: IT Act 28 and 33 (with the Jan Vishwas penalty), BNSS 203, the National Ganga Council, the two 2026 launches. NOT confirmed on the web, general knowledge only: the other Acts, Articles and judgments, history, geography, science and the Hindi literature facts.
+- Lesson: a sign question (letters for + - x /) chosen by head had the same four numbers as a set of the store. Run the number search on sign questions too.
+- Lesson: for a turning question the script marks a repeat when two of its three angles stand together in an old one; use one angle twice (270, 135, 270).
+- Lesson: percentage tables on the T1 place 121 ask the same three things (two shares together, difference, average). Ask for a part of one share instead.
+- Lesson: "two kinds of people and a trade" Venn trios and "boat parts / horse things" word groups are used up.
+- Used now: right triangle 700-735-1015; walk orders South-L-R-L-R-R-R, North-R-L-L-R-R-L; four-link relations son-daughter-husband-brother, wife-mother-father-brother, mother-father-father-brother, husband-father-mother-father, father-mother-father-mother; codes -4 +8 by turns, place + square of the position, 4 x sum + 1, letters +7 -6 +3 -9; letter sets +5 +8; number rules (2n)^2 + 1, 2n^3 + 1, first x (middle + 4), tens digit + cube of the units digit; series x3 + 3, x2 + 1 and x3 + 2 by turns, gaps 13 26 39 52, letters +5 -4 +9, pairs +3 -8, +3 with -7; signs 5a - 2b, ab + b, 2ab - a - b; source words INTRODUCTION, POSTMASTER, VOLUNTEERS, CORRESPONDENT; even digits removed from a row; image strings with digits 4-2-3 and 5-7-6.
 
 ## 2026-12-26 – Sectional Set 32
 - 4 x 40 questions, level band 26-35 (seventh set of it); hard by section 3 / 6 / 1 / 3; answers 10 of each letter in every section. 22 question images on 10 questions, 23 solution figures, all looked at (labels of 2 walks and one caption moved after the first look). `verify.py` solved 77 maths and reasoning answers, 3 picture questions (best diagram, mirror, water image) by eye; their answers are B, C and D. `checks: none failed`.
