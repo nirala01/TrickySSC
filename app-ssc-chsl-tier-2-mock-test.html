@@ -846,7 +846,7 @@ a.mc-attempt:hover{filter:brightness(1.05);}
     <div class="price-note"><span class="pn-tag">&#8377;49</span><span class="pn-txt"><b>SSC CHSL Premium pass &mdash; &#8377;49 for one year.</b><span class="pn-app">120 mocks · Tier I + Tier II · Mock 1–2 free</span><br>Mock 1 and Mock 2 are free with a TrickySSC account (Topper Level Mock 1 and 2 too). The pass unlocks all 80 Tier I mocks (50 Selection Level + 30 Topper Level <span class="tssc-new">new</span>) and all 40 Tier II mocks and every subject-wise test (sections of the same mocks) &mdash; one payment, nothing more to pay as new mocks release. <span lang="hi">मॉक 1&ndash;2 फ्री; पूरी सीरीज़ (120 मॉक) सिर्फ़ &#8377;49 में।</span><br><b>Preparing for CGL, GD, MTS or Railway too?</b> <a href="https://trickyssc.com/ssc-chsl-mock-test.html?pass=all" style="color:#9A3412;font-weight:800;">Full Access at &#8377;99</a> opens every mock series for a year.</span></div>
 
     <!-- TSSC-CHSLREF-V1 — Refresher mocks note (dates come from tssc-chsl-refresher.js) -->
-    <div class="ref-banner" id="refBanner"><span class="rb-ico">&#128260;</span><div class="rb-txt"><b>New: Refresher Mocks 31&ndash;40.</b> Ten extra full-length Tier II papers, open now and all live by 10 January 2027, built on the latest paper pattern with updated current affairs &mdash; the right set for your final revision. Already included in the &#8377;49 CHSL pass, nothing more to pay. <span lang="hi">10 नए रिफ्रेशर मॉक, ताज़ा करंट अफेयर्स के साथ, सभी 10 जनवरी 2027 तक &mdash; उसी &#8377;49 पास में।</span><br><span class="rb-status" data-chsl-ref="tier2" data-chsl-ref-mode="long"></span></div></div>
+    <div class="ref-banner" id="refBanner"><span class="rb-ico">&#128260;</span><div class="rb-txt"><b>New: Refresher Mocks 31&ndash;40.</b> Ten extra full-length Tier II papers (<span data-live-count="ssc-chsl-tier2" data-live-fmt="num">40 live</span> in Tier II), built on the latest paper pattern with updated current affairs &mdash; the right set for your final revision. Already included in the &#8377;49 CHSL pass, nothing more to pay. <span lang="hi">10 नए रिफ्रेशर मॉक, ताज़ा करंट अफेयर्स के साथ &mdash; उसी &#8377;49 पास में।</span><br><span class="rb-status" data-chsl-ref="tier2" data-chsl-ref-mode="long"></span></div></div>
 
     <div class="search-row">
       <input type="text" id="mockSearch" placeholder="&#128269; Jump to mock number (e.g. 12)" aria-label="Jump to mock number" oninput="filterMocks()">
@@ -2437,8 +2437,8 @@ function paintReleaseNote() {
   if (t1 >= TSSC_REL_TOTAL && t2 >= TSSC_REL_TOTAL) { box.hidden = true; return; }   // everything is out
 
   /* TSSC-PLANPICK-V1: everything below is out, so the dated release schedule is gone */
-  const html = '<b>All 80 Tier I mocks are live</b> (50 Selection Level + 30 Topper Level). <b>' + (parseInt((document.getElementById('barTier2') || {}).textContent, 10) || 30) + ' Tier II mocks are live.</b> ' +
-    'The 10 Tier II Refresher mocks (31&ndash;40) are open now and being added one by one, all by 10 January 2027. Everything is <b>included in this one payment</b>.';
+  const html = '<b>' + (parseInt((document.getElementById('barTier1') || {}).textContent, 10) || 80) + ' Tier I mocks are live</b> (Selection Level + Topper Level). <b>' + (parseInt((document.getElementById('barTier2') || {}).textContent, 10) || 40) + ' Tier II mocks are live.</b> ' +
+    'Refresher mocks are included. Everything is <b>included in this one payment</b>.';
   box.innerHTML = html;
   box.hidden = false;
 }
