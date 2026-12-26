@@ -314,10 +314,11 @@
     'html.tssc-dark img[src*="/figs/"],html.tssc-dark img[src*="ibb.co"],html.tssc-dark img[src*="imgbb"],html.tssc-dark img[src*="googleusercontent"],html.tssc-dark .q-fig img,html.tssc-dark .fig img{background-color:#fff;border-radius:6px;padding:3px}' +
     'html.tssc-dark input,html.tssc-dark textarea,html.tssc-dark select{color-scheme:dark}' +
     'html.tssc-dark ::placeholder{color:#7C8AA5}' +
-    '#tsscDarkBtn{position:fixed;right:0;top:38%;z-index:2147482000;box-sizing:border-box;width:38px;height:38px;border-radius:50%;border:2px solid #fff;margin:0;padding:0;' +
+    /* TSSC-DARKBTN-POS (2026-12-26, asked by a student): on pages without a menu button the round button sat at the right edge 38% down, over the text; it now sits in the bottom right corner, above the bottom bar of a test */
+    '#tsscDarkBtn{position:fixed;right:0;top:auto;bottom:92px;z-index:2147482000;box-sizing:border-box;width:38px;height:38px;border-radius:50%;border:2px solid #fff;margin:0;padding:0;' +
     'background:#1E1B4B;color:#fff;box-shadow:0 3px 10px rgba(30,27,75,.35);font-size:19px;line-height:34px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;display:block;user-select:none}' +
-    '#tsscDarkBtn.edge{right:6px}' +
-    '#tsscDarkBtn.nav{position:absolute;right:auto;z-index:5}' +
+    '#tsscDarkBtn.edge{right:8px;opacity:.92}' +
+    '#tsscDarkBtn.nav{position:absolute;right:auto;bottom:auto;z-index:5}' +
     'html.tssc-dark #tsscDarkBtn{background:#0E1322;border-color:#FBBF24;box-shadow:0 0 0 3px rgba(251,191,36,.25)}' +
     /* the blinking Join Telegram button of the notes pages keeps its own yellow and white, so its dark text can always be read */
     '@keyframes tdTgBlink{0%,100%{background:#FFD400;box-shadow:0 0 0 0 rgba(255,212,0,.75)}50%{background:#FFFFFF;box-shadow:0 0 0 9px rgba(255,212,0,0)}}' +
