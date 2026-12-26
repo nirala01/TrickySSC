@@ -495,14 +495,13 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
   static const _col = {'right': Color(0xFF16A34A), 'wrong': Color(0xFFDC2626), 'skip': Color(0xFF94A3B8)};
   static const _label = {'right': 'Correct', 'wrong': 'Wrong', 'skip': 'Not answered'};
 
-  // TSSC-DIFFTAG-V1: visible Easy / Moderate / Hard tag on each solution. A bare 'medium' is the uploaders'
-  // filler default, not a real tag, so it shows only when the difficulty page marked it.
+  // TSSC-DIFFTAG-V1: visible Easy / Moderate / Hard tag on each solution, read the same way as the Difficulty
+  // card of the test analysis page ('medium' counts as Moderate there too), so the two always agree.
   static (String, Color)? _diffTag(Question q) {
     final d = q.difficulty;
-    if (d.isEmpty || (d == 'medium' && '${q.raw['difficultySrc'] ?? ''}'.isEmpty)) return null;
-    if (d.startsWith('eas')) return ('Easy', const Color(0xFF16A34A));
-    if (d.startsWith('mod') || d.startsWith('med')) return ('Moderate', const Color(0xFFD97706));
-    if (d.startsWith('hard') || d.startsWith('diff') || d.startsWith('tough')) return ('Hard', const Color(0xFFDC2626));
+    if (d.contains('easy')) return ('Easy', const Color(0xFF16A34A));
+    if (RegExp(r'hard|difficult|tough').hasMatch(d)) return ('Hard', const Color(0xFFDC2626));
+    if (RegExp(r'mod|med').hasMatch(d)) return ('Moderate', const Color(0xFFD97706));
     return null;
   }
 
@@ -525,11 +524,13 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
   }();
   int _no(int i) => _ownNums ? p.questions[i].qNumOr(i + 1) : i + 1;
 
-  /// Easy / Moderate / Hard as on the question-by-question analysis: from how many students got it right; the
-  /// question's own tag when there are no statistics.
+  /// TSSC-LEVELTAG-V1: Easy / Moderate / Hard from the question's own tag, as on the analysis page (website and
+  /// app); from how many students got it right only when the question has no tag.
   (String, Color)? _levelTag(int i) {
+    final own = _diffTag(p.questions[i]);
+    if (own != null) return own;
     final c = _cmp;
-    if (c == null || i >= c.items.length) return _diffTag(p.questions[i]);
+    if (c == null || i >= c.items.length) return null;
     final pc = c.pcOf(c.items[i]);
     return pc >= 70 ? ('Easy', const Color(0xFF16A34A)) : (pc >= 40 ? ('Moderate', const Color(0xFFD97706)) : ('Hard', const Color(0xFFDC2626)));
   }
