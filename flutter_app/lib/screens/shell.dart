@@ -1640,7 +1640,6 @@ class _MocksTab extends StatelessWidget {
     final lvTabs = only == 0 && hasLevelTabs(exam, tier, yr, tierList);
     final top = lvTabs && topper;
     final list = lvTabs ? yearList.where((m) => (m.n >= lv.topper) == top).toList() : yearList;
-    final lvTotal = top ? lv.top : lv.sel;
     final lvNext = [for (final x in top ? lv.nextTop : lv.nextSel) if (x.$1 > list.length) x];
     final open = list.where(isOpen).length;
     final rows = <Widget>[];
@@ -1711,11 +1710,12 @@ class _MocksTab extends StatelessWidget {
           topSub: lv.sectSame ? '${lv.top > 0 ? lv.top : yearList.where((m) => m.n >= lv.topper).length} mocks · Full mocks only' : '${lv.top > 0 ? lv.top : yearList.where((m) => m.n >= lv.topper).length} full mocks',
           onPick: onLevel,
         ),
-      if (lvTotal > 0)
+      // TSSC-COMING-V2: "33 of 50 live" on top of every list that has a plan (not only the lists with levels)
+      if (cm.known)
         LiveStatus(
-          live: list.length,
-          total: lvTotal,
-          right: lvNext.isNotEmpty ? 'Next: ${itemWord(exam, tier)} ${lvNext.first.$1} on ${lvNext.first.$2}' : (list.length >= lvTotal ? 'All mocks are live' : ''),
+          live: cm.live,
+          total: cm.total,
+          right: cm.left == 0 ? 'All ${itemWord(exam, tier).toLowerCase()}s are live' : (cm.nextBy.isNotEmpty ? '${cm.left} more · next by ${cm.nextBy}' : '${cm.left} more coming'),
           accent: lvTabs ? (top ? topColor : selColor) : exam.c1,
         ),
       // the notes of a year whose section tests are the Selection Level full mocks split into sections

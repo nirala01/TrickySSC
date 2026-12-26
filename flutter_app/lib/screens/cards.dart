@@ -158,6 +158,15 @@ class _CardScreenState extends State<CardScreen> {
     final doneN = tests.where(done).length;
     final openN = shown.where((n) => widget.isOpen(MockItem(n, tier))).length;
 
+    // TSSC-COMING-V1: what the list still has to come, at its end: this tab's own count, then the whole list
+    final cm = comingOf(exam, tier, mocks);
+    final tabSize = tab == null || tab.$3 >= (1 << 30) || tabs.length < 2 ? 0 : tab.$3 - tab.$2 + 1;
+    final noun = '${list.item.toLowerCase()}s';
+    final Widget? box = !cm.known
+        ? null
+        : (tabSize > 0
+            ? ComingBox(live: tests.length, total: tabSize, batches: cm.batches, noun: '${tab?.$1 ?? ''} $noun', foot: '${tests.length} of $tabSize live in ${tab?.$1 ?? ''} · ${cm.live} of ${cm.total} in all')
+            : ComingBox(live: cm.live, total: cm.total, batches: cm.batches, noun: noun));
     final head = <Widget>[
       SoftSummary(
         icon: exam.icon3d,
@@ -180,16 +189,14 @@ class _CardScreenState extends State<CardScreen> {
             onTap: (i) => setState(() => _tab = i),
           ),
         ),
+      // TSSC-COMING-V2: "33 of 50 live" on top of the list (this tab's own count when the list has tabs)
+      if (cm.known)
+        Builder(builder: (_) {
+          final live = tabSize > 0 ? tests.length : cm.live, total = tabSize > 0 ? tabSize : cm.total;
+          final left = total > live ? total - live : 0;
+          return LiveStatus(live: live, total: total, right: left == 0 ? 'All $noun are live' : (cm.nextBy.isNotEmpty ? '$left more · next by ${cm.nextBy}' : '$left more coming'), accent: exam.c1);
+        }),
     ];
-    // TSSC-COMING-V1: what the list still has to come, at its end: this tab's own count, then the whole list
-    final cm = comingOf(exam, tier, mocks);
-    final tabSize = tab == null || tab.$3 >= (1 << 30) || tabs.length < 2 ? 0 : tab.$3 - tab.$2 + 1;
-    final noun = '${list.item.toLowerCase()}s';
-    final Widget? box = !cm.known
-        ? null
-        : (tabSize > 0
-            ? ComingBox(live: tests.length, total: tabSize, batches: cm.batches, noun: '${tab?.$1 ?? ''} $noun', foot: '${tests.length} of $tabSize live in ${tab?.$1 ?? ''} · ${cm.live} of ${cm.total} in all')
-            : ComingBox(live: cm.live, total: cm.total, batches: cm.batches, noun: noun));
     if (shown.isEmpty) {
       return ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 14), children: [
         ...head,

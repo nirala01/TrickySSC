@@ -210,7 +210,6 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
     final lvTabs = hasLevelTabs(exam, _tier, yr, tierMocks);
     final top = lvTabs && !lv.sectSame && _topper;
     final mocks = lv.topper > 0 ? yearMocks.where((m) => (m.n >= lv.topper) == top).toList() : yearMocks;
-    final lvTotal = top ? lv.top : lv.sel;
     final lvNext = [for (final x in top ? lv.nextTop : lv.nextSel) if (x.$1 > mocks.length) x];
     final cm = comingOf(exam, _tier, widget.mocks, year: yr, topper: lv.topper > 0 ? top : null); // TSSC-COMING-V1
     final notes = lv.sectSame; // TSSC-SECTNOTE-V5: the list follows its own year (2026 keeps the notes, a "separate" year has none); a year with separate section papers shows no "same as the full mock" notes
@@ -272,11 +271,12 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
             accent: exam.c1,
             onTap: (k) => k.isEmpty ? widget.onFull?.call() : setState(() => _subject = k),
           ),
-          if (lvTotal > 0)
+          // TSSC-COMING-V2: "33 of 50 live" on top of every list that has a plan
+          if (cm.known)
             LiveStatus(
-              live: mocks.length,
-              total: lvTotal,
-              right: lvNext.isNotEmpty ? 'Next: ${subj.$2} ${lvNext.first.$1} on ${lvNext.first.$2}' : (mocks.length >= lvTotal ? 'All section tests are live' : ''),
+              live: cm.live,
+              total: cm.total,
+              right: cm.left == 0 ? 'All section tests are live' : (cm.nextBy.isNotEmpty ? '${cm.left} more · next by ${cm.nextBy}' : '${cm.left} more coming'),
               accent: lvTabs ? (top ? topColor : selColor) : exam.c1,
             ),
           if (mocks.isNotEmpty && notes) const SectMini(), // TSSC-SECTNOTE-V3: short reminder right above the cards
