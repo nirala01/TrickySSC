@@ -47,6 +47,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 | 15 | 55 / 35 / 10 | 26 Dec 2026 | clean in 6 of 6 runs (10 look-alike pairs read and kept) | done, none failed | May – Dec 2026 | not yet |
 | 16 | 35 / 45 / 20 | 26 Dec 2026 | clean in 6 of 6 runs (6 look-alike pairs read and kept) | done, none failed | Nov – Dec 2026 | not yet |
 | 17 | 35 / 45 / 20 | 26 Dec 2026 | clean in 6 of 6 runs (3 look-alike pairs read and kept) | done, none failed | May – Dec 2026 | not yet |
+| 18 | 35 / 45 / 20 | 26 Dec 2026 | clean in 6 of 6 runs (7 look-alike pairs read and kept) | done, none failed | Aug – Nov 2026 | not yet |
 
 ## Notes for the next chat
 
@@ -131,4 +132,5 @@ Numbers only, never question text (public repo). Update after every mock and set
 - When a new paper arrives late, compare its sums by their numbers, not only by their words: a row question with the same three numbers and other names passed the check.
 - 26 Dec 2026, Mock 19: 20 questions with figures (Reasoning 7, Quant 13, of which 12 have a solution figure only). Checked against Mocks 1–18 and Sectional Sets 1–17. The repeat check stopped nine questions (two code words, one word-formation word, one height sum, three vocabulary words, two spelling words), and reading the nearest old question of every line showed eight more of the same kind, so all were rewritten. Set 17, two CHSL Tier 2 papers and one CBT-2 paper came into the stores before this mock was added; the check was run again with them, clean. 45 of the 50 Reasoning and Quant answers were solved again in code (`verify.py`, in the store); the other five are word and judgement questions, checked by reading. The uploader page was not opened this time.
 - One spelling word passed six runs of the repeat check and was stopped in the seventh: after the six runs, read the `find` result of every vocabulary and spelling word too.
-- Next: Mock 20, Sectional Set 18.
+- 26 Dec 2026, Sectional Set 18 (Test 18 of the four sections): 19 questions with figures (Reasoning 8, Quant 11, of which 10 have a solution figure only and one is a distance-time graph); General Awareness and English have no docx. Checked against Mocks 1–19 and Sets 1–17. Several rounds of the repeat check and of reading the nearest old questions led to rewritten questions (solids, triangle and interest sums, code words, a spelling word, two idioms). Mock 19, a CHSL Tier 2 and an NTPC UG CBT-2 paper came into the stores before this set was added: reading their question lines showed four questions of the same kind as in Mock 19 (one course of action, one para sport, one pairs question, one chart), so all four were rewritten and the six runs were done again. 43 of the 50 Reasoning and Quant answers were solved again in code (`verify.py`, in the store), the other 7 read by eye. The uploader page was not opened this time.
+- Next: Mock 20, Sectional Set 19.
