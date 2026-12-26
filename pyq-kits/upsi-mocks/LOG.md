@@ -39,8 +39,9 @@ Numbers only. Never write question text here: this repo is public.
 | 33 | T1 | 90/57/13 | 2026-12-25 | 0 repeats, 23 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 34 | T2 | 90/57/13 | 2026-12-25 | 0 repeats, 21 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 35 | T3 | 90/57/13 | 2026-12-26 | 0 repeats, 29 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 36 | T4 | 80/64/16 | 2026-12-26 | 0 repeats, 16 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 36** – template T4 (`../upsi/2026/s4`), level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4).
+**Next: Mock 37** – template T1 (`../upsi/2026/s1`), level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -79,6 +80,17 @@ Numbers only. Never write question text here: this repo is public.
 | 31 | 31 / 81 / 131 / 181 | 90/57/13 | 2026-12-26 | 0 repeats, 13 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 32 (s32)** – ids 32 / 82 / 132 / 182, level band of Sets 26-35 (Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+
+## 2026-12-26 – Mock 36
+- 160 questions, template T4 (same topic at the same place 40/40/40/40), 80/64/16, first mock of band C; hard by section 4/6/2/4; answers 40 each. 23 question images on 11 questions, 26 solution figures, all looked at (labels of 2 walks moved after the first look). `verify.py` solved 76 of the 80 maths and reasoning answers, 4 picture questions by eye. `checks: none failed`.
+- Dedup against 114,450 records: 0 repeats, 16 kept with a written reason; the three nearest old questions of every draft and every replacement read by eye. The CPO papers of 2023 to 2026 and the current-affairs bank were in the same comparison. The private store of the CPO mocks was NOT compared.
+- The SI store changed once during the build (Sectional Set 31). Its 160 rows were read by eye: 2 Hindi questions had the same fact and 1 row question the same idea; all three replaced. The other three stores did not change; all four and the repo were looked at again just before saving.
+- Uploader test with a stub database (storage answers "not found" for new files): 160 EN + 160 HI, right ids, all with solutions, 49 images, 0 errors, 1 warning.
+- Checked by web search: BNSS 416, IT Act 15, PC Act 25, RPA 62(5), CPC 135A, the Vice-President nomination rule, the firecracker limit, the two 2026 launches, one inscription site and one old Hindi paper. NOT confirmed on the web, general knowledge only: the other Articles, Amendments and judgments, history, geography, science and most Hindi literature facts.
+- Lesson: two maths drafts chosen "new" by head had the very same numbers in the chapter tests or the Constable mocks. For number-system, percentage and Venn questions run the nearest list on five ideas at once and take the lowest.
+- Lesson: `dedup.py check` lets a changed question with the same idea pass at 0.7 to 0.8; read that list by eye too.
+- Lesson: a body line such as "T - 7 = M" also stops the build; begin the line with a word.
+- Used now: right triangle 495-952-1073; walk order South-R-L-L-R-R-L-R (8 walks); 45 five times against 90 three times; four-link relations wife-brother-wife-mother, son-wife-mother-father, wife-brother-son-wife, brother-wife-brother-daughter; codes place + 31, 3 x sum + 4, 60 - 2 x place, letters -6 with digits +3, two halves mixed; letters -2 +9 by turns; sign b(a+5); number rules first x (last - 1), 2n + 11, first x last - middle digit, first + 3 x middle, multiples of 37, pair sum a square; series double plus a cube, gaps 17 15 13 11, gaps 9 14 19 24, +62 -35, falls of 146, rises of 132, letters +5 -7, letters +3 -5 +7 +2; image strings with digits 5-6 and 4-6; Venn shape "small circle inside only one of two cutting circles"; row with a child exactly in the middle; votes for a tie; three-digit number written twice.
 
 ## 2026-12-26 – Sectional Set 31
 - 4 x 40 questions, level band 26-35 (sixth set of it); hard by section 3 / 6 / 1 / 3; answers 10 of each letter in every section. 22 question images on 10 questions, 23 solution figures, all looked at (labels of 3 walks moved off the lines). `verify.py` solved 77 maths and reasoning answers, 3 picture questions (best diagram, mirror, water image) by eye. `checks: none failed`.
