@@ -5,11 +5,13 @@ Every run:
   1. Reads the admin's Approve / Skip taps on earlier alerts and posts approved ones to the channel.
   2. Reads the sources below, finds headlines that are new since the last run.
   3. Groups headlines by a key: body + exam + event (e.g. "RRB | NTPC UG | admit card").
-     A key is sent to the admin for approval when
+     A key is confirmed (and queued for the daily digest) when
        - 2 or more NEWS sites report it, or
        - an OFFICIAL site reports it.
      A key seen on only one news site waits up to 24 hours for a second site, then is dropped.
-  4. Saves its state to state.json (kept on the "alerts-state" branch by the workflow).
+  4. Once a day at 7 AM IST, sends the admin one "Daily Exam Alerts" message with everything
+     confirmed since the last one, with Approve / Skip. Approve posts it to the channel.
+  5. Saves its state to state.json (kept on the "alerts-state" branch by the workflow).
 
 Posts are written in our own words and link the official website, never the news sites.
 Needs env: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (channel), TELEGRAM_ADMIN_ID.
@@ -239,32 +241,90 @@ def esc(s):
     return html.escape(s, quote=False)
 
 
-def build_post(key, sources=()):
-    body, exam, event = key
-    head = f'{body} Exam Calendar Update' if exam == 'Exam Calendar' else f'{body} {exam}: {event}'
-    lines = [f'{EMOJI.get(body, "📢")} <b>{esc(head)}</b>', '', esc(EVENT_LINE.get(event, ''))]
-    off = next((s for s in sources if s.get('kind') == 'official'), None)
+IST = 19800                  # India is UTC+5:30
+DIGEST_HOUR = 7              # daily digest goes to the admin at 7 AM IST
+TG_LIMIT = 3900              # stay under Telegram's 4096-character message limit
+BODY_ORDER = ['SSC', 'RRB', 'UPSSSC', 'UP Police']
+EVENT_SHORT = {
+    'Exam City Slip': 'exam city slip out',
+    'Admit Card': 'admit card out',
+    'Answer Key': 'answer key out',
+    'Result': 'result out',
+    'Exam Date': 'exam date / schedule update',
+    'Notification': 'notification / application update',
+}
+OFFICIAL_SHORT = {'SSC': 'ssc.gov.in', 'RRB': 'rrbapply.gov.in', 'UPSSSC': 'upsssc.gov.in',
+                  'UP Police': 'uppbpb.gov.in'}
+
+
+def ist_date(t=None):
+    return time.strftime('%d %b %Y', time.gmtime((t or NOW) + IST))
+
+
+def item_line(item):
+    body, exam, event = item['key'].split(' | ')
+    txt = 'Exam calendar update' if exam == 'Exam Calendar' else f'{exam}: {EVENT_SHORT.get(event, event)}'
+    line = f'• {esc(txt)}'
+    off = next((s for s in item['sources'] if s.get('kind') == 'official'), None)
     if off:
-        lines += ['', f'📄 Official notice: <a href="{esc(off["url"])}">{esc(off["title"][:200])}</a>']
-    lines += ['', f'🔗 Official website: {esc(OFFICIAL_SITE[body])}']
+        line += f' — <a href="{esc(off["url"])}">official notice</a>'
     prac = PRACTICE.get((body, exam))
-    lines.append(f'📝 Free practice: {prac or "https://trickyssc.com"}')
-    lines.append('')
-    lines.append('Join: @trickyssc')
-    return '\n'.join(lines)
+    if prac:
+        line += f' | <a href="{esc(prac)}">practice</a>'
+    return body, line
 
 
-def admin_text(alert):
-    srcs = []
-    for s in alert['sources']:
-        name = OFFICIAL_NAMES.get(s['site']) or NEWS_NAMES.get(s['site'], s['site'])
-        tag = 'official' if s['site'] in OFFICIAL_NAMES else 'news'
-        srcs.append(f'• {esc(name)} ({tag}): <a href="{esc(s["url"])}">{esc(s["title"][:140])}</a>')
-    return ('🆕 <b>New exam alert — approve?</b>\n\n'
-            '<b>Post that will go to the channel:</b>\n'
-            '────────────\n' + alert['post'] + '\n────────────\n\n'
-            '<b>Seen on:</b>\n' + '\n'.join(srcs) +
-            '\n\nCheck the official site before approving.')
+def build_digest(items, date):
+    """Channel post(s) for the day. Returns a list of message texts (split if too long)."""
+    groups = {}
+    for it in items:
+        b, line = item_line(it)
+        groups.setdefault(b, []).append(line)
+    head = f'📋 <b>Daily Exam Alerts — {esc(date)}</b>'
+    blocks = []
+    for b in BODY_ORDER + sorted(set(groups) - set(BODY_ORDER)):
+        if b in groups:
+            blocks.append(f'{EMOJI.get(b, "📢")} <b>{esc(b)}</b>\n' + '\n'.join(groups[b]))
+    sites = ' | '.join(f'{b}: {OFFICIAL_SHORT[b]}' for b in BODY_ORDER if b in groups)
+    foot = (f'🔗 Official websites — {esc(sites)}\n'
+            '📝 Free mocks & PYQs: https://trickyssc.com\n'
+            'Join: @trickyssc')
+    posts, cur = [], head
+    for blk in blocks:
+        if len(cur) + len(blk) + len(foot) + 4 > TG_LIMIT:
+            posts.append(cur)
+            cur = head + ' (contd.)'
+        cur += '\n\n' + blk
+    posts.append(cur + '\n\n' + foot)
+    return posts
+
+
+def sources_text(items, date):
+    lines = [f'🔎 <b>Sources for {esc(date)} — check before approving</b>']
+    for i, it in enumerate(items, 1):
+        lines.append(f'\n<b>{i}. {esc(it["key"])}</b>')
+        for s in it['sources']:
+            name = OFFICIAL_NAMES.get(s['site']) or NEWS_NAMES.get(s['site'], s['site'])
+            lines.append(f'• {esc(name)}: <a href="{esc(s["url"])}">{esc(s["title"][:110])}</a>')
+    out, cur = [], ''
+    for l in lines:
+        if len(cur) + len(l) + 1 > TG_LIMIT:
+            out.append(cur)
+            cur = ''
+        cur += ('\n' if cur else '') + l
+    if cur:
+        out.append(cur)
+    return out
+
+
+def admin_preview(alert, note=''):
+    n = len(alert['posts'])
+    top = ('📬 <b>Your daily exam alerts are ready</b>\n'
+           f'{len(alert["items"])} new notice(s). Tap Approve to post '
+           + ('this' if n == 1 else f'these {n} posts') + ' to the channel.\n'
+           '────────────\n')
+    body = alert['posts'][0] if n == 1 else alert['posts'][0] + '\n…(continued in the next post)'
+    return top + body + ('\n────────────\n<b>' + note + '</b>' if note else '')
 
 
 def buttons(aid):
@@ -313,12 +373,12 @@ def process_taps(st):
             tg('answerCallbackQuery', callback_query_id=cq['id'], text='Already handled')
             continue
         if action == 'ap':
-            if DRY_RUN:
-                ok = True
-            else:
-                r = tg('sendMessage', chat_id=CHANNEL, text=alert['post'], parse_mode='HTML',
-                       link_preview_options={'is_disabled': True})
-                ok = bool(r and r.get('ok'))
+            ok = True
+            if not DRY_RUN:
+                for post in alert['posts']:
+                    r = tg('sendMessage', chat_id=CHANNEL, text=post, parse_mode='HTML',
+                           link_preview_options={'is_disabled': True})
+                    ok = ok and bool(r and r.get('ok'))
             alert['status'] = 'posted' if ok else 'waiting'
             note = '✅ Posted to the channel' if ok else '⚠️ Posting failed, tap Approve again'
         else:
@@ -328,8 +388,43 @@ def process_taps(st):
         tg('answerCallbackQuery', callback_query_id=cq['id'], text=note)
         if msg.get('message_id'):
             tg('editMessageText', chat_id=msg['chat']['id'], message_id=msg['message_id'],
-               text=admin_text(alert) + f'\n\n<b>{note}</b>', parse_mode='HTML',
+               text=admin_preview(alert, note), parse_mode='HTML',
                link_preview_options={'is_disabled': True})
+
+
+def send_digest(st):
+    """Once a day, at or after 7 AM IST, send the admin everything collected since the last digest."""
+    today = ist_date()
+    hour = time.gmtime(NOW + IST).tm_hour
+    if 'last_digest' not in st:          # just switched on: first digest is the next 7 AM
+        st['last_digest'] = today if hour >= DIGEST_HOUR else ''
+        return 0
+    if hour < DIGEST_HOUR or st.get('last_digest') == today:
+        return 0
+    items = st.get('queue', [])
+    st['last_digest'] = today
+    if not items:
+        log('Digest: nothing new today')
+        if not DRY_RUN:
+            tg('sendMessage', chat_id=ADMIN, parse_mode='HTML',
+               text=f'📋 <b>Daily Exam Alerts — {esc(today)}</b>\nNo new SSC / RRB / UPSSSC / UP Police notices in the last 24 hours.')
+        return 0
+    aid = hashlib.sha1(f'digest|{today}|{NOW}'.encode()).hexdigest()[:10]
+    alert = {'type': 'digest', 'date': today, 'items': items, 'posts': build_digest(items, today),
+             'status': 'waiting', 'created': NOW}
+    st['alerts'][aid] = alert
+    st['queue'] = []
+    log(f'Digest {aid}: {len(items)} item(s), {len(alert["posts"])} post(s)')
+    if DEBUG:
+        for t in alert['posts']:
+            log(t)
+    if not DRY_RUN:
+        for t in sources_text(items, today):
+            tg('sendMessage', chat_id=ADMIN, text=t, parse_mode='HTML',
+               link_preview_options={'is_disabled': True})
+        tg('sendMessage', chat_id=ADMIN, text=admin_preview(alert), parse_mode='HTML',
+           link_preview_options={'is_disabled': True}, reply_markup=buttons(aid))
+    return len(items)
 
 
 def main():
@@ -391,7 +486,8 @@ def main():
         if not any(s['site'] == name for s in p['sources']):
             p['sources'].append({'site': name, 'kind': kind, 'title': title, 'url': link})
 
-    sent = 0
+    st.setdefault('queue', [])
+    queued = 0
     for k, p in list(st['pending'].items()):
         last = st['alerted'].get(k)
         if last and NOW - last < REALERT_AFTER:
@@ -400,21 +496,16 @@ def main():
         news = {s['site'] for s in p['sources'] if s['kind'] == 'news'}
         official = any(s['kind'] == 'official' for s in p['sources'])
         if official or len(news) >= 2:
-            key = tuple(k.split(' | '))
-            aid = hashlib.sha1(f'{k}|{NOW}'.encode()).hexdigest()[:10]
-            alert = {'key': k, 'post': build_post(key, p['sources']), 'sources': p['sources'],
-                     'status': 'waiting', 'created': NOW}
-            st['alerts'][aid] = alert
+            st['queue'].append({'key': k, 'sources': p['sources'], 'confirmed': NOW})
             st['alerted'][k] = NOW
             del st['pending'][k]
-            log(f'ALERT {aid}: {k} <= {[s["site"] for s in p["sources"]]}')
-            if not DRY_RUN:
-                tg('sendMessage', chat_id=ADMIN, text=admin_text(alert), parse_mode='HTML',
-                   link_preview_options={'is_disabled': True}, reply_markup=buttons(aid))
-            sent += 1
+            log(f'QUEUED for digest: {k} <= {[s["site"] for s in p["sources"]]}')
+            queued += 1
         elif NOW - p['first'] > PENDING_TTL:
             log(f'dropped (single source for 24h): {k} <= {[s["site"] for s in p["sources"]]}')
             del st['pending'][k]
+
+    sent = send_digest(st)
 
     # housekeeping
     st['seen'] = {h: t for h, t in st['seen'].items() if NOW - t < 120 * DAY}
@@ -423,7 +514,8 @@ def main():
     st['last_run'] = NOW
     if not DRY_RUN:
         save_state(st)
-    log(f'Done. {sent} alert(s) sent, {len(st["pending"])} waiting for a second source.')
+    log(f'Done. {queued} newly confirmed, {len(st["queue"])} queued for the next digest, '
+        f'{sent} sent in a digest now, {len(st["pending"])} waiting for a second source.')
     return 0
 
 

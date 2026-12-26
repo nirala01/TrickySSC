@@ -1,9 +1,10 @@
 name: Exam alerts
 
 # TSSC-EXAMALERTS-V1
-# Every 15 minutes: reads official SSC regional sites + UPPRPB and four job-news sites,
-# sends new SSC / RRB / UPSSSC / UP Police notices PRIVATELY to the admin with
-# Approve / Skip buttons, and posts approved ones to the channel.
+# Every 15 minutes: reads official SSC regional sites + UPPRPB and four job-news sites and
+# collects new SSC / RRB / UPSSSC / UP Police notices. Once a day at 7 AM IST it sends the
+# admin ONE "Daily Exam Alerts" message with everything new, with Approve / Skip buttons;
+# Approve posts it to the channel. (The 15-minute runs also pick up the button taps.)
 # News-site headlines need 2 sites to agree; an official site alone is enough.
 # Script: alerts/watcher.py. State is kept on the "alerts-state" branch (not main,
 # so the website is not rebuilt every 15 minutes).
