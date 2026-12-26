@@ -22,6 +22,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 | 14 | 55 / 35 / 10 | 26 Dec 2026 | clean in 6 of 6 runs (6 look-alike pairs read and kept) | done, none failed | Jun – Dec 2026 | not yet |
 | 15 | 55 / 35 / 10 | 26 Dec 2026 | clean in 6 of 6 runs (6 look-alike pairs read and kept) | done, none failed | Jun – Dec 2026 | not yet |
 | 16 | 55 / 35 / 10 | 26 Dec 2026 | clean in 6 of 6 runs (8 look-alike pairs read and kept) | done, none failed | Oct – Dec 2026 | not yet |
+| 17 | 55 / 35 / 10 | 26 Dec 2026 | clean in 6 of 6 runs (4 look-alike pairs read and kept) | done, none failed | Nov – Dec 2026 | not yet |
 
 ## Sectional sets
 
@@ -116,4 +117,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 - Sports current affairs of the last months are mostly taken by the other exams: a rule of a game is easier to find unused.
 - 26 Dec 2026, Mock 16: 18 questions with figures (Reasoning 8, Quant 10, of which 9 have a solution figure only). Checked against Mocks 1–15 and Sectional Sets 1–15. The repeat check stopped seven questions in three rounds (three code words, two letter-number series, one pairs question, one grammar point), and reading the nearest old question of every line showed 14 more of the same kind that it had passed or only pointed at (sums, General Awareness facts, one section of the BNS, one classification, one scenario, one jumbled story), so all were rewritten. A CBT-2 paper and a CHSL Tier 2 paper came into the shared bank at the last step: their question lines were read, none was the same. 44 of the 50 Reasoning and Quant answers were solved again in code, the other 6 read by eye. The uploader page was not opened this time.
 - Letter-number series that double, or double and add one, are used with nearly every start, and so are falls of 13 and 17: try the row of numbers alone in `find` first, because the check compares only the numbers. BNS: the short sections on public health and safety were still free on 26 Dec 2026.
-- Next: Mock 17, Sectional Set 16.
+- 26 Dec 2026, Mock 17: 19 questions with figures (Reasoning 7, Quant 12, of which 11 have a solution figure only). Checked against Mocks 1–16 and Sectional Sets 1–16. The repeat check stopped seven questions in the first round (two sums, one code word, a current affairs fact, an idiom, a spelling word, a synonym) and reading the nearest old question of every line showed nine more of the same kind; later a list of the rules used in all earlier CPO papers showed six Reasoning questions with an old rule under new numbers or drawings, so all were rewritten. Set 16, one UP SI paper, one CBT-2 paper and one CHSL Tier 2 paper came into the stores before this mock was added: their question lines were read, none was the same. All 50 Reasoning and Quant answers were solved again in code (`verify.py`, in the store). The uploader page was not opened this time.
+- The repeat check cannot see a Reasoning rule used again with other letters or numbers. Print the concept line of every earlier CPO question, chapter by chapter, from `mocks.jsonl` before writing codes, series, tables, number pairs and figure questions.
+- A solution line must not begin with a capital T and a space: the builder reads it as the trick line.
+- Next: Mock 18, Sectional Set 17 (Set 16 is already in the store).
