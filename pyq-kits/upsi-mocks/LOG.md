@@ -37,8 +37,9 @@ Numbers only. Never write question text here: this repo is public.
 | 31 | T3 | 90/57/13 | 2026-12-25 | 0 repeats, 25 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 32 | T4 | 90/57/13 | 2026-12-25 | 0 repeats, 18 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 33 | T1 | 90/57/13 | 2026-12-25 | 0 repeats, 23 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 34 | T2 | 90/57/13 | 2026-12-25 | 0 repeats, 21 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 34** – template T2 (`../upsi/2026/s2`), level 90/57/13 (band 26-35 in BLUEPRINT.md and checks.py; Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+**Next: Mock 35** – template T3 (`../upsi/2026/s3`), level 90/57/13 (band 26-35 in BLUEPRINT.md and checks.py; Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -74,6 +75,17 @@ Numbers only. Never write question text here: this repo is public.
 | 28 | 28 / 78 / 128 / 178 | 90/57/13 | 2026-12-25 | 0 repeats, 16 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 29 (s29)** – ids 29 / 79 / 129 / 179, level band of Sets 26-35 (Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+
+## 2026-12-25 – Mock 34
+- 160 questions, template T2 (same topic at the same place), 90/57/13; hard by section 3/6/1/3; answers 40 each. 22 question images on 10 questions, 21 solution figures, all looked at. `verify.py` solved 78 of the 80 maths and reasoning answers, 2 picture questions (mirror, water) by eye. `checks: none failed`.
+- Dedup against 113,650 records: 0 repeats, 21 kept with a written reason; the nearest matches of all 160 read by eye before drawing and after replacements; the CPO papers of 2023 to 2026 and the current-affairs bank were in the same comparison. No store changed during the build. The private store of the CPO mocks was NOT compared.
+- Uploader test with a stub database: 160 EN + 160 HI, right ids, 320 answers equal to the key, 43 images, 0 errors.
+- Checked by web search: the two current-affairs facts (June and October 2026), the allowance limit in the Income-tax Rules 2026, Section 82 IT Act, Section 42 of the 2013 land Act, Section 57 UP Revenue Code, Section 53 BSA, the 1961 writ case, Lok Sabha Rule 110, the year of the girls' school scheme, the GI tag of the saree, two Hindi books. NOT confirmed on the web, general knowledge only: Section 52 Wild Life Act, Section 15 Hindu Marriage Act, Section 21 RTI Act, the battery rules of 2022, the Articles, two Hindi books, two metres and the other older GK facts.
+- Lesson: about 25 drafts were replaced after the nearest list was read; in Law-GK the same everyday story (cash by fingerprint, postal vote, joint account, wholesaler) was already in the Group D and Constable stores.
+- Lesson: `dedup.py` also stops two questions of the SAME mock with the same turns (315 + 270); keep the turn sets of the two turning places apart.
+- Lesson: free chains, free walk orders and free letter rules can be listed by script in a minute; do it before writing.
+- Lesson: averages (one number removed, every number changed, two groups together), two buses at different times, library books with a rise, two persons exchanging places are full.
+- Used now: right triangle 480-504-696 (still free by script: 304-690-754, 324-693-765, 344-645-731, 363-616-715, 392-630-742, 408-506-650, 476-480-676); walk orders South-L-R-R-L-L-R, East-R-L-R-L-L-L, East-L-R-L-R-L-L, South-R-L-R-L-R-L; turns NE +180 -315 +45, W -315 +270; number rules 4n^2+3, 12n+7, n^3-4, c^2-ab on digits, ab+a+7; codes +9 +2 -4 repeated, +3/+5 by turns, 8 x place - 3, 3 x place + 2; letter group +3 +8 -5; letters +4 +7 +10 +13; letter-number +5 with 2x+3 and -4, +10 with 3x-4; letter triple +5 -8; series rises from 17 by 12 more, x4 / -9, two series +15 / -18, x2+2 with letters +5, letter groups +5 -2 +8; neighbours in a row exchanged in pairs; signs U B G Z for / x + -; six at the corners of a hexagon; relations husband's father's mother's brother, brother's daughter's son's wife, father's father's sister's husband; image strings with digits 8-9 and 6-8; objects: tables cycle repairs, typing institutes, Aadhaar updates, electric poles; Venn spoons and plates, home guards, dharamshala rooms, beekeepers; words VINDHYACHAL, TREADMILL, CHUNAR, AMROHA, DHAMPUR, KALPI, BILGRAM, KONCH, RATH, NOIDA, TANDA, DADRI, SIKANDRA, MORANIPUR; passage theme pruning by a gardener; Articles 14 (classes), 51A(d), 269, 330, 356 (six months); Sections 53 BSA, 52 Wild Life, 42 of the 2013 land Act, 21 RTI, 15 Hindu Marriage, 57 UP Revenue Code, 82 IT Act, 126 of the 1951 election Act.
 
 ## 2026-12-25 – Mock 33
 - 160 questions, template T1 (same topic at the same place), 90/57/13; hard by section 3/6/1/3; answers 40 each. 20 question images on 12 questions, 24 solution figures, all looked at. `verify.py` solved 78 of the 80 maths and reasoning answers, 2 picture questions (water, mirror) by eye. `checks: none failed`.
