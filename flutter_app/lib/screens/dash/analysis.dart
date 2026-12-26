@@ -162,7 +162,7 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
     final dSubs = {for (final q in ans) if (subOf(q).isNotEmpty) subOf(q)}.toList();
     if (!dSubs.contains(_dSub)) _dSub = '';
     final by = {for (final k in ['easy', 'moderate', 'hard']) k: [0, 0, 0, 0]}; // n, correct, wrong, skipped
-    var riskyW = 0, easyK = 0, easyW = 0;
+    var riskyW = 0, easyK = 0, easyW = 0, good = 0;
     final knownDiff = ans.any(_levelKnown);
     for (final q in ans) {
       final d = knownDiff ? _level(q) : '';
@@ -174,6 +174,7 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
       if (d == 'hard' && r == 'w') riskyW++;
       if (d == 'easy' && r == 'k') easyK++;
       if (d == 'easy' && r == 'w') easyW++;
+      if (r == 'c' || (d == 'hard' && r == 'k')) good++;
     }
 
     // ---- time
@@ -186,6 +187,19 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
       final g = bySub.putIfAbsent(subjName[k]!, () => [0, 0]);
       g[0] += dnum(q['t']);
       g[1]++;
+    }
+    // TSSC-ANPARITY-V1 (2026-12-27): what the website's analysis page shows and the app did not
+    final subRows = <String, List<double>>{}; // subject -> time, attempted, questions, correct
+    final qGroups = <String, List<Map<String, dynamic>>>{}; // subject -> its questions, in paper order
+    for (final q in ans) {
+      final nm = subOf(q);
+      (qGroups[nm.isNotEmpty ? nm : (s(q['s']).trim().isEmpty ? 'Questions' : s(q['s']).trim())] ??= []).add(q);
+      if (nm.isEmpty) continue;
+      final g = subRows.putIfAbsent(nm, () => [0, 0, 0, 0]);
+      g[0] += dnum(q['t']);
+      g[2]++;
+      if (q['r'] == 'c' || q['r'] == 'w') g[1]++;
+      if (q['r'] == 'c') g[3]++;
     }
     final slow = (timed.toList()..sort((p, q) => dnum(q['t']).compareTo(dnum(p['t'])))).take(3).toList();
     final othersAvg = ok && v.tAvg > 0 ? v.tAvg : 0.0;
@@ -236,6 +250,24 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
             ),
           ),
         );
+
+    Widget qTile(Map q) {
+      final r = s(q['r']);
+      final c = r == 'c' ? cGood : (r == 'w' ? cBad : const Color(0xFF64748B));
+      return Material(
+        color: c.withValues(alpha: .12),
+        borderRadius: BorderRadius.circular(8),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(8),
+          onTap: canSol ? () => _solutions(q: inum(q['q'])) : null,
+          child: SizedBox(
+            width: 52,
+            height: 36,
+            child: Center(child: Text('${q['q']} ${r == 'c' ? '✓' : (r == 'w' ? '✕' : '–')}', maxLines: 1, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: fgc(Color.lerp(c, Colors.black, .2))))),
+          ),
+        ),
+      );
+    }
 
     Widget stat(String val, String lab, Color c) => Expanded(
           child: Container(
@@ -351,10 +383,23 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
             const Expanded(child: SizedBox()),
             SizedBox(width: 34, child: Text('✓', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w800, color: fgc(cGood)))),
             SizedBox(width: 34, child: Text('✕', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w800, color: fgc(cBad)))),
+            SizedBox(width: 34, child: Text('–', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w800, color: fgc(softMuted)))),
             const SizedBox(width: 52, child: Text('Marks', textAlign: TextAlign.right, style: TextStyle(fontWeight: FontWeight.w800))),
             if (ok && v.subj.isNotEmpty) const SizedBox(width: 50, child: Text('Rank', textAlign: TextAlign.right, style: TextStyle(fontWeight: FontWeight.w800))),
           ]),
           const Divider(),
+          if (ss.length > 1)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(children: [
+                Expanded(child: Text('Overall', style: TextStyle(fontWeight: FontWeight.w800, color: fgc(softInk)))),
+                SizedBox(width: 34, child: Text('${L.c}', textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w800))),
+                SizedBox(width: 34, child: Text('${L.w}', textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w800))),
+                SizedBox(width: 34, child: Text('${L.k}', textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w800))),
+                SizedBox(width: 52, child: Text(n1(marks), textAlign: TextAlign.right, style: const TextStyle(fontWeight: FontWeight.w800))),
+                if (ok && v.subj.isNotEmpty) SizedBox(width: 50, child: Text('#${v.rank}', textAlign: TextAlign.right, style: TextStyle(fontWeight: FontWeight.w800, color: fgc(exam.c1)))),
+              ]),
+            ),
           for (final e in ss.entries)
             if (e.value is Map)
               Padding(
@@ -363,6 +408,7 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
                   Expanded(child: Text('${e.key}', style: TextStyle(fontWeight: FontWeight.w700, color: fgc(softInk)))),
                   SizedBox(width: 34, child: Text('${inum((e.value as Map)['correct'])}', textAlign: TextAlign.center)),
                   SizedBox(width: 34, child: Text('${inum((e.value as Map)['wrong'])}', textAlign: TextAlign.center)),
+                  SizedBox(width: 34, child: Text('${inum((e.value as Map)['skip'])}', textAlign: TextAlign.center)),
                   SizedBox(
                       width: 52,
                       child: Text(sm.containsKey(e.key) ? n1(dnum(sm[e.key])) : n1(inum((e.value as Map)['correct']) * pn.pos - inum((e.value as Map)['wrong']) * pn.neg),
@@ -371,6 +417,26 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
                     SizedBox(width: 50, child: Text(v.subj['${e.key}'] == null ? '—' : '#${v.subj['${e.key}']!.ahead + 1}', textAlign: TextAlign.right, style: TextStyle(fontWeight: FontWeight.w800, color: fgc(exam.c1)))),
                 ]),
               ),
+        ]),
+
+      // ================================================= question by question (TSSC-ANPARITY-V1)
+      if (ans.isNotEmpty)
+        PCard(title: 'Question by question', sub: canSol ? 'Tap a number to open its solution' : null, children: [
+          for (final g in qGroups.entries) ...[
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Text('${g.key} · ${g.value.where((q) => q['r'] == 'c').length} / ${g.value.length} correct', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: fgc(const Color(0xFF334155)))),
+            ),
+            Wrap(spacing: 6, runSpacing: 6, children: [for (final q in g.value) qTile(q)]),
+            const SizedBox(height: 12),
+          ],
+          OutlinedButton.icon(
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => QuestionsPage(x: x, only: a))),
+            style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(44), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+            icon: const Icon(Icons.table_rows_outlined, size: 18),
+            label: const Text('Every question in detail', style: TextStyle(fontWeight: FontWeight.w800)),
+          ),
+          Note('In detail: the question, the correct answer and yours, your time against the average, and how many students got it right.', color: softMuted),
         ]),
 
       // ================================================= you vs top students
@@ -387,6 +453,7 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
                 [
                   ['Score', n1(v.my), for (final b in v.bands) n1(b.marks), n1(v.top)],
                   if (t > 0) ['Time', tm(t), for (final b in v.bands) tm(b.time), tm(v.topTime)],
+                  if (v.topAcc != null && L.attempted > 0) ['Accuracy', '${(L.acc * 100).round()}%', for (final _ in v.bands) '—', '${v.topAcc!.round()}%'],
                   if (tc != null) ...[
                     ['Right', '${L.c}', for (final _ in v.bands) '—', '${tc.$1}'],
                     ['Wrong', '${L.w}', for (final _ in v.bands) '—', '${tc.$2}'],
@@ -459,11 +526,14 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
           KV('On correct answers', '${fmtSec(tC)} · ${(tC * 100 / tAll).round()}%', color: cGood),
           KV('On wrong answers', '${fmtSec(tW)} · ${(tW * 100 / tAll).round()}%', color: cBad),
           KV('On skipped questions', '${fmtSec(tK)} · ${(tK * 100 / tAll).round()}%', color: softMuted),
+          if (tW + tK > 0) Note('${fmtSec(tW + tK)} of your time went on questions that gave you no marks. Leave a question sooner when it is not opening up.', color: cWarn),
         ]),
 
       // ================================================= where marks were lost
       if (lost > 0)
         PCard(title: 'Where you lost ${n1(lost)} marks', children: [
+          KV('Positive score', '+${n1(L.c * L.pos)} of ${n1(max)}', color: cGood),
+          KV('Negative marks', '−${n1(L.penalty)}${L.w > 0 ? ' from ${L.w} wrong' : ''}', color: L.penalty > 0 ? cBad : null),
           Bar('Wrong answers (${L.w})', L.wrongMiss / lostTot, '−${n1(L.wrongMiss)}', cBad),
           Bar('Negative marking', L.penalty / lostTot, '−${n1(L.penalty)}', cWarn),
           Bar('Skipped (${L.k})', L.skipped / lostTot, '−${n1(L.skipped)}', cBlue),
@@ -490,9 +560,18 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
             colors: const [null, cGood, cBad, Color(0xFF64748B)],
             headColors: true,
           ),
+          KV('Good decisions', '$good', color: cGood),
           if (easyK > 0) KV('Easy questions you skipped', '$easyK · worth ${n1(easyK * pn.pos)}', color: cWarn),
           if (easyW > 0) KV('Easy questions you got wrong', '$easyW', color: cBad),
           if (riskyW > 0) KV('Tough questions gone wrong', '$riskyW · cost ${n1(riskyW * pn.neg)}', color: cBad),
+          Builder(builder: (_) {
+            final e = by['easy']![0] == 0 ? 1.0 : by['easy']![1] / by['easy']![0];
+            final m = by['moderate']![0] == 0 ? 1.0 : by['moderate']![1] / by['moderate']![0];
+            return Note(e >= .85 && m < .7
+                ? 'You are not losing on easy questions. Your marks are leaking on moderate ones.'
+                : (e < .85 ? 'Easy questions are slipping: those are the cheapest marks to recover.' : 'Solid across difficulty levels. Push your attempts on moderate questions.'));
+          }),
+          Note('Good decisions: questions you got right, and tough ones you left.', color: softMuted),
         ]),
 
       // ================================================= time
@@ -503,6 +582,19 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
           KV('Your average per question', '${avgT.round()} s'),
           if (bySub.length > 1)
             for (final e in bySub.entries) KV('${e.key} · per question', '${(e.value[0] / e.value[1]).round()} s', color: e.value[0] / e.value[1] > avgT * 1.3 ? cWarn : null),
+          if (subRows.length > 1) ...[
+            const SizedBox(height: 8),
+            tbl(
+              ['', 'Time', 'Attempted', 'Accuracy'],
+              [
+                ['Overall', fmtSec(t > 0 ? t : tAll), '${L.attempted}/${L.total}', L.attempted == 0 ? '—' : '${(L.acc * 100).round()}%'],
+                for (final e in subRows.entries)
+                  [shortSub(e.key), fmtSec(e.value[0]), '${e.value[1].round()}/${e.value[2].round()}', e.value[1] == 0 ? '—' : '${(e.value[3] * 100 / e.value[1]).round()}%'],
+              ],
+              boldRows: const {0},
+            ),
+            const SizedBox(height: 6),
+          ],
           if (slow.isNotEmpty) ...[
             const SizedBox(height: 4),
             Text('Slowest questions', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: fgc(const Color(0xFF334155)))),
@@ -523,6 +615,12 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
                   ),
                 ),
             ]),
+            Builder(builder: (_) {
+              final st = slow.fold(0.0, (x, q) => x + dnum(q['t']));
+              final per = avgT * .7 < 20 ? 20.0 : avgT * .7;
+              final n = (st / per).round() < 1 ? 1 : (st / per).round();
+              return Note('${fmtSec(st)} went on your ${slow.length} slowest questions. That is time for about $n easy questions (${n1(n * pn.pos)} marks).', color: cWarn);
+            }),
           ],
         ]),
 

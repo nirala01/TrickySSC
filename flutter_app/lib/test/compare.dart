@@ -322,6 +322,51 @@ class CompareStrip extends StatelessWidget {
   Widget build(BuildContext context) {
     final mx = [r.topT, r.youT, r.avgT, 1].reduce((a, b) => a > b ? a : b);
     final k = compact;
+    if (k) {
+      // TSSC-SOLNAV-V1: Topper, You and Average side by side, so the box is half as tall and the question starts higher
+      Widget col(String who, String res, int t, String? mark) {
+        final c = _c[res]!;
+        return Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(children: [
+              Expanded(child: Text(who, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: fgc(const Color(0xFF475569))))),
+              Text('${fmtT(t)}${mark == null ? '' : ' ${_ic[mark]}'}', maxLines: 1, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: fgc(res == 'skip' ? const Color(0xFF64748B) : Color.lerp(c, Colors.black, .18)))),
+            ]),
+            const SizedBox(height: 3),
+            Container(
+              height: 5,
+              decoration: BoxDecoration(color: bgc(const Color(0xFFF1F5F9)), borderRadius: BorderRadius.circular(4)),
+              alignment: Alignment.centerLeft,
+              child: FractionallySizedBox(
+                widthFactor: t > 0 ? (t / mx).clamp(0.06, 1.0) : 0,
+                child: Container(decoration: BoxDecoration(color: bgc(c), borderRadius: BorderRadius.circular(4))),
+              ),
+            ),
+          ]),
+        );
+      }
+
+      return Container(
+        margin: const EdgeInsets.only(top: 5, bottom: 2),
+        padding: const EdgeInsets.fromLTRB(10, 4, 10, 6),
+        decoration: BoxDecoration(color: bgc(const Color(0xFFFFFBEB)), borderRadius: BorderRadius.circular(10), border: Border.all(color: lnc(const Color(0xFFFDE68A)))),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(children: [
+            Expanded(child: Text('👑 You vs Topper', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: fgc(const Color(0xFF92400E))))),
+            Text('${r.pc}%', style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w900, color: Color(0xFF2563EB))),
+            Text(' got it right', style: TextStyle(fontSize: 11.5, color: fgc(const Color(0xFF64748B)))),
+          ]),
+          const SizedBox(height: 2),
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            col('Topper', r.topR, r.topT, r.topR),
+            const SizedBox(width: 12),
+            col('You', r.youR, r.youT, r.youR),
+            const SizedBox(width: 12),
+            col('Average', 'avg', r.avgT, null),
+          ]),
+        ]),
+      );
+    }
     Widget bar(String who, String ico, String res, int t, String? mark) => Padding(
           padding: EdgeInsets.symmetric(vertical: k ? 1 : 3),
           child: Row(children: [

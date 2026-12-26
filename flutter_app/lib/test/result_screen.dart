@@ -387,7 +387,13 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
   // TSSC-SOLVEAGAIN-V1: Read solutions (always the default) | Solve again
   bool _solve = false;
   late final SolveRound _round = SolveRound(widget.paper, widget.progress);
-  int _sec = -1; // section filter, -1 = all
+  // TSSC-SOLNAV-V1 (2026-12-27): one menu under the title holds the subject, All / Wrong / Skipped / Correct and the
+  // question numbers; the question and its solution get the rest of the screen
+  String _sub = ''; // subject filter, '' = all
+  bool _open = false; // the menu is open
+  final _pos = ItemPositionsListener.create();
+  late final ValueNotifier<int> _top = ValueNotifier<int>(_i); // list view: the question at the top of the screen
+  List<int> _shown = const [];
   Compare? _cmp;
   double _zoom = ExamUi.zoom; // TSSC-COMPACT-V1: A− / A+ (the same saved choice as the test screen)
 
@@ -404,6 +410,7 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
         }
       }
     }
+    _pos.itemPositions.addListener(_onPos);
     ExamUi.load().then<void>((_) {
       if (mounted && _zoom != ExamUi.zoom) setState(() => _zoom = ExamUi.zoom);
     }).catchError((_) {});
@@ -419,6 +426,25 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
         if (mounted) setState(() {});
       }).catchError((_) {});
     }
+  }
+
+  @override
+  void dispose() {
+    _pos.itemPositions.removeListener(_onPos);
+    _top.dispose();
+    super.dispose();
+  }
+
+  /// List view: remembers the question at the top of the screen, for the menu button and for One-question view.
+  void _onPos() {
+    if (!_scrollMode || _open || _solve) return;
+    var k = -1;
+    for (final e in _pos.itemPositions.value) {
+      if (e.itemTrailingEdge > 0.02 && (k < 0 || e.index < k)) k = e.index;
+    }
+    if (k < 0 || k >= _shown.length) return;
+    _i = _shown[k];
+    if (_top.value != _i) _top.value = _i;
   }
 
   // ---- TSSC-REVISION-V1: Save button (mocks and previous-year papers; chapter tests are not on the revision lists)
@@ -473,15 +499,25 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
       ),
     );
   }
-  final _items = ItemScrollController();
-  final _strip = ScrollController();
+  /// The card's Save: the bookmark alone.
+  Widget _saveIcon(int i) {
+    final on = RevStore.isSaved(_revKeyOf(i));
+    return InkResponse(
+      radius: 20,
+      onTap: _savingKey == null ? () => _toggleSave(i) : null,
+      child: Padding(
+        padding: const EdgeInsets.only(left: 8, top: 2, bottom: 2),
+        child: Icon(on ? Icons.bookmark : Icons.bookmark_border, size: 22, color: fgc(widget.exam.c1), semanticLabel: on ? 'Saved' : 'Save'),
+      ),
+    );
+  }
 
   Paper get p => widget.paper;
   Progress get pr => widget.progress;
 
   List<int> get _list => [
-        for (var i = 0; i < p.questions.length; i++)
-          if ((_filter == 'all' || _status(i) == _filter) && (_sec < 0 || (i >= p.sections[_sec].from && i <= p.sections[_sec].to))) i
+        for (final i in _ord)
+          if ((_filter == 'all' || _status(i) == _filter) && (_sub.isEmpty || _subj[i] == _sub)) i
       ];
 
   String _status(int i) {
@@ -490,7 +526,8 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
     return a == p.questions[i].correct ? 'right' : 'wrong';
   }
 
-  int _count(String f) => f == 'all' ? p.questions.length : [for (var i = 0; i < p.questions.length; i++) if (_status(i) == f) i].length;
+  /// How many questions of the chosen subject are Wrong / Skipped / Correct.
+  int _count(String f) => [for (final i in _ord) if ((_sub.isEmpty || _subj[i] == _sub) && (f == 'all' || _status(i) == f)) i].length;
 
   static const _col = {'right': Color(0xFF16A34A), 'wrong': Color(0xFFDC2626), 'skip': Color(0xFF94A3B8)};
   static const _label = {'right': 'Correct', 'wrong': 'Wrong', 'skip': 'Not answered'};
@@ -524,6 +561,23 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
     return seen.length == n && seen.every((x) => x >= 1 && x <= n);
   }();
   int _no(int i) => _ownNums ? p.questions[i].qNumOr(i + 1) : i + 1;
+
+  /// TSSC-SOLNAV-V1: the questions in the paper's own order, 1 to n, whatever order the test was taken in
+  /// (an RRB NTPC paper taken Mixed came out as 60, 28, 98…).
+  late final List<int> _ord = List<int>.generate(p.questions.length, (i) => i)..sort((a, b) => _no(a) != _no(b) ? _no(a).compareTo(_no(b)) : a.compareTo(b));
+
+  /// Subject of each question: its section, or (a paper shown as one mixed section) its own subject.
+  late final List<String> _subj = [
+    for (var i = 0; i < p.questions.length; i++)
+      p.sections.length > 1 ? _section(i) : canonSubject(p.questions[i].subjectRaw),
+  ];
+  late final List<String> _subNames = () {
+    final out = <String>[];
+    for (final i in _ord) {
+      if (_subj[i].isNotEmpty && !out.contains(_subj[i])) out.add(_subj[i]);
+    }
+    return out.length > 1 ? out : const <String>[];
+  }();
 
   /// Easy / Moderate / Hard as on the question-by-question analysis: from how many students got it right; the
   /// question's own tag when there are no statistics.
@@ -585,12 +639,101 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
     return '';
   }
 
-  void _jump(int i) {
-    setState(() => _i = i);
-    if (_scrollMode) {
-      final k = _list.indexOf(i);
-      if (k >= 0 && _items.isAttached) _items.jumpTo(index: k + 1); // item 0 is the filter row
-    }
+  static const _fName = {'all': 'All', 'wrong': 'Wrong', 'skip': 'Skipped', 'right': 'Correct'};
+
+  /// The menu button under the title bar: "Q60 of 100".
+  Widget _navButton(Exam exam, List<int> list) => ValueListenableBuilder<int>(
+        valueListenable: _top,
+        builder: (_, t, __) {
+          final cur = list.isEmpty ? -1 : (_scrollMode ? (list.contains(t) ? t : list.first) : _i);
+          final f = [if (_sub.isNotEmpty) _sub, if (_filter != 'all') _fName[_filter]!];
+          final label = cur < 0 ? 'Questions' : (f.isEmpty ? 'Q${_no(cur)} of ${p.questions.length}' : 'Q${_no(cur)} · ${f.join(', ')}');
+          final fg = _open ? Colors.white : exam.c1;
+          return Align(
+            alignment: Alignment.centerLeft,
+            child: Material(
+              color: bgc(_open ? exam.c1 : Colors.white),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10), side: BorderSide(color: lnc(exam.c1), width: 1.4)),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: () => setState(() => _open = !_open),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 6, 5, 6),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Flexible(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: fgc(fg)))),
+                    Icon(_open ? Icons.keyboard_arrow_up_rounded : Icons.keyboard_arrow_down_rounded, size: 22, color: fgc(fg)),
+                  ]),
+                ),
+              ),
+            ),
+          );
+        },
+      );
+
+  /// The open menu: subject, Wrong / Skipped / Correct, and every question number in the paper's order.
+  Widget _navPanel(Exam exam, List<int> list, MediaQueryData mq, double side) {
+    Widget head(String t) => Padding(
+          padding: const EdgeInsets.only(bottom: 6),
+          child: Text(t, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: fgc(const Color(0xFF64748B)))),
+        );
+    Widget pick(String label, bool on, VoidCallback tap) => ChoiceChip(
+          label: Text(label),
+          selected: on,
+          onSelected: (_) => setState(tap),
+          visualDensity: VisualDensity.compact,
+          labelStyle: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700),
+        );
+    final cur = list.isEmpty ? -1 : (list.contains(_i) ? _i : list.first);
+    return ListView(padding: EdgeInsets.fromLTRB(side, 4, side, 16 + mq.padding.bottom), children: [
+      Container(
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+        decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(16), boxShadow: const [BoxShadow(color: Color(0x14000000), blurRadius: 12, offset: Offset(0, 4))]),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          if (_subNames.isNotEmpty) ...[
+            head('Subject'),
+            Wrap(spacing: 6, runSpacing: 2, children: [
+              pick('All', _sub.isEmpty, () => _sub = ''),
+              for (final n in _subNames) pick(n, _sub == n, () => _sub = n),
+            ]),
+            const SizedBox(height: 10),
+          ],
+          head('Show'),
+          Wrap(spacing: 6, runSpacing: 2, children: [
+            for (final k in const ['all', 'wrong', 'skip', 'right']) pick('${_fName[k]} ${_count(k)}', _filter == k, () => _filter = k),
+          ]),
+          const SizedBox(height: 10),
+          head(_ownNums ? 'Questions, in the paper\'s own order' : 'Questions'),
+          if (list.isEmpty)
+            Padding(padding: const EdgeInsets.all(16), child: Text('No questions here.', style: TextStyle(color: fgc(const Color(0xFF64748B)), fontWeight: FontWeight.w600)))
+          else
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              padding: EdgeInsets.zero,
+              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(maxCrossAxisExtent: 46, mainAxisSpacing: 5, crossAxisSpacing: 5, childAspectRatio: 1.08),
+              itemCount: list.length,
+              itemBuilder: (_, k) {
+                final i = list[k];
+                return InkWell(
+                  borderRadius: BorderRadius.circular(8),
+                  onTap: () {
+                    setState(() {
+                      _i = i;
+                      _open = false;
+                    });
+                    _top.value = i;
+                  },
+                  child: Container(
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(color: bgc(_col[_status(i)]), borderRadius: BorderRadius.circular(8), border: i == cur ? Border.all(color: fgc(const Color(0xFF0F172A)), width: 2.5) : null),
+                    child: Text('${_no(i)}', style: const TextStyle(color: Colors.white, fontSize: 13.5, fontWeight: FontWeight.w800)),
+                  ),
+                );
+              },
+            ),
+        ]),
+      ),
+    ]);
   }
 
   Widget _panel(String title, IconData icon, Color c, String html, [String img = '']) => Container(
@@ -695,7 +838,7 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
     final secs = (pr.qMs[i] ?? 0) ~/ 1000;
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+      padding: const EdgeInsets.fromLTRB(12, 7, 12, 12),
       decoration: BoxDecoration(
         color: bgc(Colors.white),
         borderRadius: BorderRadius.circular(14),
@@ -713,9 +856,10 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
           ),
           if (_levelTag(i) != null) ...[const SizedBox(width: 5), _diffChip(_levelTag(i)!)],
           const SizedBox(width: 6),
-          Expanded(child: Text(_section(i), overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: fgc(const Color(0xFF64748B))))),
-          if (secs > 0) Text('⏱ ${secs ~/ 60}:${(secs % 60).toString().padLeft(2, '0')}', style: TextStyle(fontSize: 12, color: fgc(const Color(0xFF64748B)))),
-          if (_canSave && _revKeyOf(i) != 'd~') _saveBtn(i),
+          Expanded(child: Text(_subj[i].isNotEmpty ? _subj[i] : _section(i), overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: fgc(const Color(0xFF64748B))))),
+          // the time taken is in the You vs Topper box; the clock shows only when there is no such box
+          if (secs > 0 && _cmp == null) Text('⏱ ${secs ~/ 60}:${(secs % 60).toString().padLeft(2, '0')}', style: TextStyle(fontSize: 12, color: fgc(const Color(0xFF64748B)))),
+          if (_canSave && _revKeyOf(i) != 'd~') _saveIcon(i),
         ]),
         if ('${q.raw['_from'] ?? ''}'.isNotEmpty)
           Padding(
@@ -751,62 +895,22 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
     final list = _list;
     if (list.isNotEmpty && !list.contains(_i)) _i = list.first;
     final pos = list.indexOf(_i);
-    Widget chip(String key, String label) => Padding(
-          padding: const EdgeInsets.only(right: 6),
-          child: ChoiceChip(
-            label: Text('$label ${_count(key)}'),
-            selected: _filter == key,
-            onSelected: (_) => setState(() => _filter = key),
-            visualDensity: VisualDensity.compact,
-            labelStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
-          ),
-        );
     final mq = MediaQuery.of(context);
     // a tablet or an unfolded phone: the questions keep a readable width in the middle
     final side = mq.size.width > 860 ? (mq.size.width - 820) / 2 : 10.0;
-    // TSSC-COMPACT-V1: one row of filters that scrolls away with the questions: All / Wrong / Skipped / Correct,
-    // the section as a menu, and Solve again
-    final filters = SizedBox(
-      height: 44,
-      child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.only(bottom: 4), children: [
-        chip('all', 'All'),
-        chip('wrong', 'Wrong'),
-        chip('skip', 'Skipped'),
-        chip('right', 'Correct'),
-        if (p.sections.length > 1)
-          Padding(
-            padding: const EdgeInsets.only(right: 6),
-            child: PopupMenuButton<int>(
-              tooltip: 'Section',
-              initialValue: _sec,
-              onSelected: (v) => setState(() => _sec = v),
-              itemBuilder: (_) => [
-                for (var k = -1; k < p.sections.length; k++) PopupMenuItem<int>(value: k, child: Text(k < 0 ? 'All sections' : p.sections[k].label)),
-              ],
-              child: Chip(
-                visualDensity: VisualDensity.compact,
-                backgroundColor: _sec < 0 ? null : bgc(Color.lerp(Colors.white, exam.c2, 0.35)),
-                label: Row(mainAxisSize: MainAxisSize.min, children: [
-                  Text(_sec < 0 ? 'All sections' : p.sections[_sec].label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: fgc(exam.ink))),
-                  Icon(Icons.arrow_drop_down_rounded, size: 20, color: fgc(exam.ink)),
-                ]),
-              ),
-            ),
-          ),
-        if (_round.all.isNotEmpty)
-          ActionChip(
-            visualDensity: VisualDensity.compact,
-            avatar: Icon(Icons.edit_note_rounded, size: 18, color: fgc(exam.c1)),
-            label: Text('Solve again', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: fgc(exam.c1))),
-            onPressed: () => setState(() => _solve = true),
-          ),
-      ]),
-    );
-    return examTheme(context, exam, Scaffold(
+    _shown = list;
+    final at = pos < 0 ? 0 : pos;
+    return examTheme(context, exam, PopScope(
+      canPop: !_open,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && _open) setState(() => _open = false);
+      },
+      child: Scaffold(
       backgroundColor: bgc(const Color(0xFFEEF2FF)),
       appBar: AppBar(
         titleSpacing: 0,
-        title: Text('Solutions', style: TextStyle(fontWeight: FontWeight.w800, color: fgc(exam.ink))),
+        toolbarHeight: 48,
+        title: _solve ? Text('Solve again', style: TextStyle(fontWeight: FontWeight.w800, color: fgc(exam.ink))) : _navButton(exam, list),
         // TSSC-COMPACT-V1: Solve again, Scroll / One and the text size are small buttons here, so the question
         // and its solution get the screen
         actions: [
@@ -814,21 +918,30 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
             IconButton(
               tooltip: _solve ? 'Read solutions' : 'Solve again',
               visualDensity: VisualDensity.compact,
-              onPressed: () => setState(() => _solve = !_solve),
+              onPressed: () => setState(() {
+                _solve = !_solve;
+                _open = false;
+              }),
               icon: Icon(_solve ? Icons.menu_book_rounded : Icons.edit_note_rounded),
             ),
           if (!_solve)
             IconButton(
               tooltip: _scrollMode ? 'One question at a time' : 'All questions in a list',
               visualDensity: VisualDensity.compact,
-              onPressed: () => setState(() => _scrollMode = !_scrollMode),
+              onPressed: () => setState(() {
+                _scrollMode = !_scrollMode;
+                _open = false;
+                _top.value = _i;
+              }),
               icon: Icon(_scrollMode ? Icons.crop_square_rounded : Icons.view_agenda_outlined),
             ),
           IconButton(tooltip: 'Text size', visualDensity: VisualDensity.compact, onPressed: _textSize, icon: const Icon(Icons.text_fields_rounded)),
           const HomeButton(),
         ],
       ),
-      body: MediaQuery(
+      body: _open && !_solve
+          ? _navPanel(exam, list, mq, side)
+          : MediaQuery(
         data: mq.copyWith(textScaler: TextScaler.linear(mq.textScaler.scale(16) / 16 * _zoom)),
         child: Column(children: [
         if (_solve)
@@ -844,67 +957,38 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
             ),
           )
         else ...[
-          SizedBox(
-            height: 42,
-            child: ListView.builder(
-              controller: _strip,
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              itemCount: list.length,
-              itemBuilder: (_, k) {
-                final i = list[k];
-                return Padding(
-                  padding: const EdgeInsets.only(right: 5),
-                  child: InkWell(
-                    onTap: () => _jump(i),
-                    borderRadius: BorderRadius.circular(8),
-                    child: Container(
-                      width: 36,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(color: bgc(_col[_status(i)]), borderRadius: BorderRadius.circular(8), border: i == _i ? Border.all(color: fgc(const Color(0xFF0F172A)), width: 2.5) : null),
-                      child: Text('${_no(i)}', style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w800)),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
           Expanded(
             child: list.isEmpty
-                ? ListView(padding: EdgeInsets.fromLTRB(side, 4, side, 10), children: [filters, const Padding(padding: EdgeInsets.all(30), child: Center(child: Text('No questions here.')))])
+                ? Center(child: Padding(padding: const EdgeInsets.all(30), child: Text('No questions here. Open the menu on top to change the filter.', textAlign: TextAlign.center, style: TextStyle(color: fgc(const Color(0xFF64748B)), fontWeight: FontWeight.w600))))
                 : _scrollMode
                     ? ScrollablePositionedList.builder(
-                        key: ValueKey('scroll_$_filter'),
-                        itemScrollController: _items,
-                        padding: EdgeInsets.fromLTRB(side, 4, side, 16 + mq.padding.bottom),
-                        itemCount: list.length + 1,
+                        key: ValueKey('scroll_${_filter}_$_sub'),
+                        itemPositionsListener: _pos,
+                        initialScrollIndex: at,
+                        padding: EdgeInsets.fromLTRB(side, 2, side, 16 + mq.padding.bottom),
+                        itemCount: list.length,
                         minCacheExtent: 600,
-                        itemBuilder: (_, k) => k == 0 ? filters : _card(list[k - 1]),
+                        itemBuilder: (_, k) => _card(list[k]),
                       )
-                    : ListView(key: ValueKey('one_$_i'), padding: EdgeInsets.fromLTRB(side, 4, side, 10), children: [filters, _card(_i)]),
+                    : ListView(key: ValueKey('one_$_i'), padding: EdgeInsets.fromLTRB(side, 2, side, 10), children: [_card(_i)]),
           ),
+          // TSSC-SOLNAV-V1: Previous / Next are half their old size, in the middle
           if (!_scrollMode && list.isNotEmpty)
             SafeArea(
               top: false,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(10, 4, 10, 8),
-                child: Row(children: [
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: pos > 0 ? () => setState(() => _i = list[pos - 1]) : null,
-                      style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(46), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
-                      icon: const Icon(Icons.chevron_left),
-                      label: const Text('Previous', style: TextStyle(fontWeight: FontWeight.w800)),
-                    ),
+                padding: const EdgeInsets.fromLTRB(10, 3, 10, 5),
+                child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  OutlinedButton(
+                    onPressed: pos > 0 ? () => setState(() => _i = list[pos - 1]) : null,
+                    style: OutlinedButton.styleFrom(minimumSize: const Size(104, 34), padding: const EdgeInsets.symmetric(horizontal: 12), tapTargetSize: MaterialTapTargetSize.shrinkWrap, visualDensity: VisualDensity.compact, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
+                    child: const Text('‹ Previous', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800)),
                   ),
-                  Padding(padding: const EdgeInsets.symmetric(horizontal: 10), child: Text('${pos + 1}/${list.length}', style: const TextStyle(fontWeight: FontWeight.w800))),
-                  Expanded(
-                    child: FilledButton.icon(
-                      onPressed: pos >= 0 && pos < list.length - 1 ? () => setState(() => _i = list[pos + 1]) : null,
-                      style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size.fromHeight(46), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
-                      icon: const Icon(Icons.chevron_right),
-                      label: const Text('Next', style: TextStyle(fontWeight: FontWeight.w800)),
-                    ),
+                  Padding(padding: const EdgeInsets.symmetric(horizontal: 14), child: Text('${pos + 1}/${list.length}', style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800))),
+                  FilledButton(
+                    onPressed: pos >= 0 && pos < list.length - 1 ? () => setState(() => _i = list[pos + 1]) : null,
+                    style: FilledButton.styleFrom(backgroundColor: bgc(exam.c1), minimumSize: const Size(104, 34), padding: const EdgeInsets.symmetric(horizontal: 12), tapTargetSize: MaterialTapTargetSize.shrinkWrap, visualDensity: VisualDensity.compact, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
+                    child: const Text('Next ›', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800)),
                   ),
                 ]),
               ),
@@ -912,7 +996,7 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
         ],
       ]),
       ),
-    ));
+    )));
   }
 }
 

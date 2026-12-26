@@ -22,6 +22,8 @@ String _esc(String s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').repl
 /// LaTeX pieces become <tex> elements (rendered by flutter_math_fork).
 String _texify(String s) {
   s = s.replaceAllMapped(RegExp(r'\\\[(.+?)\\\]', dotAll: true), (m) => '<tex data-d="1">${_esc(m[1]!)}</tex>');
+  // TSSC-TEXDOT-V1: a full stop or comma written right after a formula stays with it (it used to drop alone to the next line)
+  s = s.replaceAllMapped(RegExp(r'\\\(((?:(?!\\\)).)+?)\\\)\s*([.,])(?=\s|<|$)', dotAll: true), (m) => '<tex>${_esc(m[1]!)}${m[2]}</tex>');
   s = s.replaceAllMapped(RegExp(r'\\\((.+?)\\\)', dotAll: true), (m) => '<tex>${_esc(m[1]!)}</tex>');
   return s;
 }
