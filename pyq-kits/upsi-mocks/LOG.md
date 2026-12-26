@@ -44,8 +44,9 @@ Numbers only. Never write question text here: this repo is public.
 | 38 | T2 | 80/64/16 | 2026-12-26 | 0 repeats, 21 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 39 | T3 | 80/64/16 | 2026-12-26 | 0 repeats, 16 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 40 | T4 | 80/64/16 | 2026-12-26 | 0 repeats, 17 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 41 | T1 | 80/64/16 | 2026-12-26 | 0 repeats, 28 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 41** – template T1 (`../upsi/2026/s1`), level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4).
+**Next: Mock 42** – template T2 (`../upsi/2026/s2`), level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -112,6 +113,18 @@ Numbers only. Never write question text here: this repo is public.
 - Lesson: letter-pair series of opposite letters in steps of 3, and the interleaved series ..50, 43, 36.. and ..61, 55, 49.., are used in both directions.
 - Lesson: a solution body line that begins with a letter-step of S or T ("S to V") is read as a heading; begin it with "From".
 - Used now: right triangles 504-703-865, 336-748-820, 432-665-793; walk orders of 7 East-L-R-L-R-R-L and West-R-L-R-R-L-L; two persons from one point 85 N and 55 S; turns NE +315 -180; codes +8 -1 by turns, last three letters first and +3, odd places doubled, vowel twice the place with consonant from the end; word to number (first + last) x middle; letter steps +7 +5 +3 +1; number rules n^3 + 4n, n^3 + 7, (a + b)a, n(n + 6), ends multiplied in the middle; series x3 / -5, squares and cubes by turns, sum of two before, x2 + 3 with letter +4, x2 with -9, letters +5 -2; blanks with a group of 4; sign rule 4a - b; numbers 12 and 4 exchanged; image strings with digits 2-7-9 and 4-9-3; seven round a fire facing outward; seven members with father-in-law; words REFRIGERATOR, five words in Ble; Venn grains barley and buckets, scooters, Ramlila players, toy makers; passage object pea seeds; objects bicycles of five classes, trees of a forest, fish of four ponds, brooms made and sold.
+
+## 2026-12-26 – Mock 41
+- 160 questions, template T1 (same topic at the same place 40/40/40/40), 80/64/16; hard by section 4/6/2/4; answers 40 each. 20 question images on 12 questions, 24 solution figures, all looked at (one label and one circle moved). `verify.py` solved 78 of the 80 maths and reasoning answers, the mirror and water image questions by eye. `checks: none failed`.
+- Dedup against 120,490 records: 0 repeats, 28 kept with a written reason (14 of them are standing stems of the real paper); the nearest old questions of every draft and every replacement read by eye. The CPO papers of 2023 to 2026 and the current-affairs bank were compared too.
+- The CPO store changed twice during the build (Mock 23, Sectional Set 23): all 160 compared with the 200 new rows, no clash. All five stores and the repo looked at again just before saving: no change.
+- Uploader test with a stub database (storage answers "not found" for new files): 160 EN + 160 HI, right ids, 44 images, 0 errors.
+- Checked by web search: the two current-affairs facts, the new name of the Lieutenant Governors' houses, BNSS 356, IT Act 44 and 83, Census Act 8 and 11, the 1981 fishing Act, the 2006 office-of-profit case, the 2019 e-cigarette Act. NOT confirmed on the web, general knowledge only: the other judgments, science, geography, computer, older history and the Hindi facts.
+- Lesson: noun-made verbs, complements and cognate objects of Hindi grammar are nearly full; the exact example sentence can already stand in another set with only the name changed. Run the nearest list on the finished sentence, not on the grammar term.
+- Lesson: after a changed discount pair or letter series run the nearest list again; the first replacement of a discount question hit a sectional set with the very same two offers.
+- Lesson: `dedup.py` compares the digits of a mixed row and of an image string with all old number questions: use a row with one digit twice, and an image string whose letter pairs are new too.
+- Lesson: only the START of a body line must avoid S, T and F; inside a line the capital letter is safe.
+- Used now: right triangle 704-903-1145 (still free by script: 820-861-1189, 408-1190-1258, 632-1185-1343); walk orders of 8 West-R-L-R-R-R-L-R and East-R-R-L-L-L-R-L (of the first five turns still free: West-L-R-L-L-L, South-L-L-R-R-R, South-R-L-L-L-R); turns NE +165 -75 +135; relations brother's son's daughter's husband, husband's father's father's father, mother's mother's mother's brother, husband's mother's father's father, father's father's mother's father; codes +6 -9 by turns, place + 5 x position, 3 x sum + 8, letters +5 -3 +2 -6; signs b^2 - 3a with 2ab + a, a^2 + 2ab - b; number rules 5n^2 - 1, n^3 + 3n, a^2 - 2b^2, cube of tens less units, letters +6 with 2x + 5, sets +9 -2; series -4 +9, pairs +6 -7, +5 with -9, gaps 12 20 30 42 with letters +7, x2 +3 / -3, x3/5; discounts 40 against 28 + 16; image strings with digits 4-6-7 and 2-3-5; source words INTERROGATE, BATTALIONS, FINGERPRINTS, SUPERVISOR; passage object: water pitcher.
 
 ## 2026-12-26 – Mock 40
 - 160 questions, template T4 (same topic at the same place 40/40/40/40), 80/64/16; hard by section 4/6/2/4; answers 40 each. 23 question images on 11 questions, 26 solution figures, all looked at (labels of three figures moved, one Venn triangle moved so that a letter stands free). `verify.py` solved 77 of the 80 maths and reasoning answers, the best-diagram, mirror and water image questions by eye. `checks: none failed`.
