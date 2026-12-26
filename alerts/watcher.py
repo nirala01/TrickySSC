@@ -101,6 +101,7 @@ EXAM = [
     ('VDO / Gram Panchayat Adhikari', r'\bVDO\b|Gram Panchayat|Gram Vikas'),
     ('Lekhpal', r'Lekhpal'),
     ('Forest Guard', r'Forest Guard'),
+    ('Veterinary Pharmacist', r'Veterinary Pharmacist'),
     ('Pharmacist', r'Pharmacist'),
     ('Auditor / Asst Accountant', r'Auditor|Assistant Accountant'),
     ('Livestock Extension Officer', r'Livestock'),
@@ -115,6 +116,12 @@ EVENT = [
     ('Exam Date', r'Exam Date|Exam Schedule|Schedule of|Exam Calendar|Calendar|Re-?schedul|Postpone|परीक्षा (तिथि|कार्यक्रम)'),
     ('Notification', r'Notification|Notice of .*Exam|Online Form|Apply Online|Vacanc|Recruitment|Advertisement|विज्ञप्ति|अधिसूचना|भर्ती'),
 ]
+# minor or region-specific notices on the official SSC regional sites that students don't need as alerts
+OFFICIAL_SKIP = (r'Rejection List|Eligible List|Select(ion)? List for the Post|Post Categor|Post Code|Cancellation|Withdrawal'
+                 r'|Corrigendum|Document(s)? Verification|Re-?schedul|Proforma|Requisition|Departmental|Typewriting'
+                 r'|Typing Test|Identity Verification|Dossier|Option Form|Know Your Status|Reserve List|Operating Reserve'
+                 r'|Annual|under review|withheld|recommended candidates|Skill Test Call|ER1\d{4}|NR\d{5}|WR\d{5}')
+
 EMOJI = {'SSC': '📢', 'RRB': '🚆', 'UPSSSC': '📝', 'UP Police': '👮'}
 OFFICIAL_SITE = {
     'SSC': 'https://ssc.gov.in',
@@ -232,11 +239,14 @@ def esc(s):
     return html.escape(s, quote=False)
 
 
-def build_post(key):
+def build_post(key, sources=()):
     body, exam, event = key
-    lines = [f'{EMOJI.get(body, "📢")} <b>{esc(body)} {esc(exam)}: {esc(event)}</b>',
-             '', esc(EVENT_LINE.get(event, '')), '',
-             f'🔗 Official: {esc(OFFICIAL_SITE[body])}']
+    head = f'{body} Exam Calendar Update' if exam == 'Exam Calendar' else f'{body} {exam}: {event}'
+    lines = [f'{EMOJI.get(body, "📢")} <b>{esc(head)}</b>', '', esc(EVENT_LINE.get(event, ''))]
+    off = next((s for s in sources if s.get('kind') == 'official'), None)
+    if off:
+        lines += ['', f'📄 Official notice: <a href="{esc(off["url"])}">{esc(off["title"][:200])}</a>']
+    lines += ['', f'🔗 Official website: {esc(OFFICIAL_SITE[body])}']
     prac = PRACTICE.get((body, exam))
     lines.append(f'📝 Free practice: {prac or "https://trickyssc.com"}')
     lines.append('')
@@ -352,6 +362,8 @@ def main():
         n_new = 0
         for title, link in items:
             slug = urllib.parse.urlparse(link).path.replace('-', ' ').replace('_', ' ')
+            if kind == 'official' and re.search(OFFICIAL_SKIP, title, re.I):
+                continue
             key = classify(f'{title} {slug}', fbody if kind == 'official' else None)
             if not key:
                 continue
@@ -390,7 +402,7 @@ def main():
         if official or len(news) >= 2:
             key = tuple(k.split(' | '))
             aid = hashlib.sha1(f'{k}|{NOW}'.encode()).hexdigest()[:10]
-            alert = {'key': k, 'post': build_post(key), 'sources': p['sources'],
+            alert = {'key': k, 'post': build_post(key, p['sources']), 'sources': p['sources'],
                      'status': 'waiting', 'created': NOW}
             st['alerts'][aid] = alert
             st['alerted'][k] = NOW
