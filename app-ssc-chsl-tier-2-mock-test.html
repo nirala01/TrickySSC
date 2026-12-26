@@ -1936,11 +1936,7 @@ const db = getFirestore(initializeApp({
   appId:"1:450627057220:web:366267bf437d94f20c6e11"
 }));
 const EXAM = "ssc-chsl", SOON = "Releasing soon";
-/* TSSC-CHSLREF-V1 — Refresher cards (data-refresher, Mock 31-40) stay locked
-   until their tier's opensAt in tssc-chsl-refresher.js, even if the mock is
-   already published, so they can be uploaded early and open by themselves. */
-const refOpen = t => { try { const st = window.tsscRefState && window.tsscRefState(t); return !!(st && st.open); } catch (e) { return false; } };
-const REF_FROM = 31;
+/* Refresher cards need no date any more: every mock published in mock_tests is live and counted (26 Dec 2026). */
 setTimeout(()=>{document.querySelectorAll('.mock-card:not(.resolved)').forEach(c=>c.classList.add('resolved'));},10000);
 (async () => {
   try {
@@ -1950,7 +1946,6 @@ setTimeout(()=>{document.querySelectorAll('.mock-card:not(.resolved)').forEach(c
       const m = d.data();
       if (!m.isPublished) return;
       const tier = m.tier === 'tier2' ? 'tier2' : 'tier1';
-      if (Number(m.seriesNum) >= REF_FROM && !refOpen(tier)) return;   /* TSSC-CHSLREF-V1: not open yet */
       cnt[tier].add(m.seriesNum);
       const base = `${m.exam}_${tier}_mock${m.seriesNum}`;
       live[base] = live[base] || {en:false, hi:false};
@@ -1966,7 +1961,7 @@ setTimeout(()=>{document.querySelectorAll('.mock-card:not(.resolved)').forEach(c
     document.querySelectorAll('.mock-card').forEach(card => {
       const info = live[card.getAttribute('data-mock')];
       card.classList.add('resolved');
-      if (!info) { card.classList.add('locked'); return; }   /* refresher docs not open yet were skipped above */
+      if (!info) { card.classList.add('locked'); return; }
       card.classList.remove('locked'); card.classList.add('live');
       const btn = card.querySelector('.mc-attempt');
       btn.dataset.liveEn = info.en ? '1' : '0';
@@ -2442,7 +2437,7 @@ function paintReleaseNote() {
   if (t1 >= TSSC_REL_TOTAL && t2 >= TSSC_REL_TOTAL) { box.hidden = true; return; }   // everything is out
 
   /* TSSC-PLANPICK-V1: everything below is out, so the dated release schedule is gone */
-  const html = '<b>All 80 Tier I mocks are live</b> (50 Selection Level + 30 Topper Level). <b>30 Tier II mocks are live.</b> ' +
+  const html = '<b>All 80 Tier I mocks are live</b> (50 Selection Level + 30 Topper Level). <b>' + (parseInt((document.getElementById('barTier2') || {}).textContent, 10) || 30) + ' Tier II mocks are live.</b> ' +
     'The 10 Tier II Refresher mocks (31&ndash;40) are open now and being added one by one, all by 10 January 2027. Everything is <b>included in this one payment</b>.';
   box.innerHTML = html;
   box.hidden = false;
