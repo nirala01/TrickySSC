@@ -67,6 +67,9 @@ class Exam {
   /// TSSC-LIVECOUNT-V1 (catalog key "liveCount": [full, sectional]): mocks planned in a series still being uploaded;
   /// the pass screens then say how many are live now, counted in the database. Empty = nothing is said.
   final List<int> liveTotal;
+  /// TSSC-COMING-V1 (catalog key "coming"): what each mock list still has to come. Empty = read from the
+  /// other keys ([comingOf]).
+  final List<ComingPlan> coming;
   /// TSSC-MOCKYEARS-V1: the mock series by year (catalog key "mockYears"), oldest first. Empty = no year tabs.
   final List<MockYear> mockYears;
   /// TSSC-LEVELS-V1: Selection Level / Topper Level inside a year's series (catalog key "mockLevels"). Empty = no levels.
@@ -167,6 +170,7 @@ class Exam {
       this.holdUntil = '',
       this.passSoon = false,
       this.liveTotal = const [],
+      this.coming = const [],
       this.mockYears = const [],
       this.mockLevels = const [],
       this.papers = const [],
@@ -246,6 +250,7 @@ class Exam {
       holdUntil: str('holdUntil', b?.holdUntil ?? ''),
       passSoon: flag('passSoon', b?.passSoon ?? false),
       liveTotal: j['liveCount'] is List ? [for (final x in j['liveCount'] as List) if (x is num) x.toInt()] : const [],
+      coming: j['coming'] is List ? [for (final x in j['coming'] as List) if (x is Map && ComingPlan.fromJson(x) != null) ComingPlan.fromJson(x)!] : const [],
       mockLevels: j['mockLevels'] is List ? [for (final x in j['mockLevels'] as List) if (x is Map && MockLevel.fromJson(x) != null) MockLevel.fromJson(x)!] : (b?.mockLevels ?? const []),
       mockYears: j['mockYears'] is List ? [for (final x in j['mockYears'] as List) if (x is Map && MockYear.fromJson(x) != null) MockYear.fromJson(x)!] : (b?.mockYears ?? const []),
       // "papers" = the course's only lists (apps from 2.0.162); "extraPapers" = lists added beside the built-in one
@@ -504,6 +509,186 @@ class MockLevel {
         ];
     return MockLevel('${j['y'] ?? ''}', list, n('topper', 0), n('sel', 0), n('top', 0), n('topFree', 2), '${j['sect'] ?? 'same'}' != 'separate', j['show'] == true, nx('nextSel'), nx('nextTop'), topNew: j['topNew'] != false);
   }
+}
+
+/// TSSC-COMING-V1 (app builds from 26 Dec 2026): how many mocks of a list are planned and when the rest come,
+/// shown as "42 live · 18 coming" on the Home cards (Full Mock Tests, Subject Mocks, Sectional Mocks) and as a
+/// box at the end of those lists. catalog.json, inside the exam:
+/// "coming": [{"list": "tier1", "total": 100, "next": [{"to": 70, "by": "20 Jan"}, {"to": 100, "by": "15 Feb"}]},
+///            {"list": "sec", "total": 200, "next": [{"to": 200, "by": "31 Jan", "what": "All sections"}]}]
+/// list = tier1 / tier2 / paper2 / paper3, a paper's tag, or a card list's tag ("sec"); total = mocks planned;
+/// next = the batches still to come: to = last mock number of the batch as shown in the list, by = the day as it
+/// should read ('' or left out = no date), what = own words for the batch. Optional: y = the year tab it is for,
+/// level = "sel" / "top" for one level of a list with the two level tabs. Live is always counted from the
+/// database, so coming = total - live with nothing to type after an upload. A list without an entry falls back to
+/// "mockLevels" (sel / top / nextSel / nextTop), then "liveCount", then the tabs of a "sec" card list.
+class ComingPlan {
+  final String list, y, level;
+  final int total;
+  final List<(int, String, String)> next; // to, by, what
+  const ComingPlan(this.list, this.y, this.level, this.total, this.next);
+  static ComingPlan? fromJson(Map j) {
+    final list = '${j['list'] ?? ''}'.trim();
+    final total = j['total'] is num ? (j['total'] as num).toInt() : 0;
+    if (list.isEmpty || total <= 0) return null;
+    final lvl = '${j['level'] ?? ''}'.trim();
+    return ComingPlan(list, '${j['y'] ?? ''}'.trim(), lvl == 'sel' || lvl == 'top' ? lvl : '', total, [
+      if (j['next'] is List)
+        for (final x in j['next'] as List)
+          if (x is Map && x['to'] is num) ((x['to'] as num).toInt(), '${x['by'] ?? ''}'.trim(), '${x['what'] ?? ''}'.trim()),
+    ]);
+  }
+}
+
+/// What one list has live and what is still to come. total 0 = no plan is known (only the live count is said).
+class Coming {
+  final int live, total;
+  final List<(String, String)> batches; // what ("Mock 51 to 70"), by ("20 Jan" or '')
+  const Coming(this.live, this.total, [this.batches = const []]);
+  bool get known => total > 0;
+  int get left => total > live ? total - live : 0;
+  /// The first day named for what is coming ('' = none).
+  String get nextBy {
+    for (final b in batches) {
+      if (b.$2.isNotEmpty) return b.$2;
+    }
+    return '';
+  }
+}
+
+/// "20 Jan" from the day as written in the catalog ("or before 20 Jan\nMocks 51-70", "by 20 Jan"). A day that
+/// has already passed is not shown ('' = "Coming soon"), so a date nobody updated never looks like a missed promise.
+String _comingDay(String on) {
+  final d = on.split('\n').first.trim().replaceFirst(RegExp(r'^(or before|before|by|on)\s+', caseSensitive: false), '');
+  final m = RegExp(r'^(\d{1,2})\s+([A-Za-z]{3})').firstMatch(d);
+  if (m == null) return d;
+  final mo = const ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf(m.group(2)!.toLowerCase()) + 1;
+  if (mo == 0) return d;
+  final now = DateTime.now();
+  final today = DateTime(now.year, now.month, now.day);
+  final yr = RegExp(r'\b(20\d\d)\b').firstMatch(d);
+  var day = DateTime(yr != null ? int.parse(yr.group(1)!) : now.year, mo, int.parse(m.group(1)!));
+  // no year written: a day more than six months back means next year (15 Feb read in December)
+  if (yr == null && today.difference(day).inDays > 183) day = DateTime(now.year + 1, mo, day.day);
+  return day.isBefore(today) ? '' : d;
+}
+
+/// The batches after the [live] mocks: entries (last number, day, own words), grouped while the day stays the same.
+List<(String, String)> _comingBatches(List<(int, String, String)> next, int live, int total, String word, {bool card = false}) {
+  final xs = [for (final x in next) if (x.$1 > live) x]..sort((a, b) => a.$1.compareTo(b.$1));
+  final out = <(String, String)>[];
+  var from = live + 1;
+  for (var i = 0; i < xs.length; i++) {
+    final day = _comingDay(xs[i].$2);
+    if (i + 1 < xs.length && _comingDay(xs[i + 1].$2) == day && xs[i + 1].$3 == xs[i].$3) continue;
+    final to = xs[i].$1;
+    final many = '${word.toLowerCase()}s';
+    final what = xs[i].$3.isNotEmpty
+        ? xs[i].$3
+        : card
+            ? (to >= total ? 'All remaining $many' : 'Next ${to - from + 1} $many')
+            : (from == to ? '$word $from' : '$word $from to $to');
+    out.add((what, day));
+    from = to + 1;
+  }
+  return out;
+}
+
+/// TSSC-COMING-V1: live and coming of one list. [all] = the exam's mocks (any tiers); [year] = the year tab shown
+/// (null = the newest); [topper] = one level of a list with the two level tabs (null = the whole list).
+Coming comingOf(Exam e, int tier, Iterable<MockItem> all, {String? year, bool? topper}) {
+  final p = e.paper(tier);
+  final tag = p?.tag ?? tierName(tier);
+  final mine = [for (final m in all) if (m.tier == tier) m];
+  ComingPlan? plan(String y, String level) {
+    for (final c in e.coming) {
+      if (c.list == tag && c.level == level && (c.y.isEmpty || c.y == y)) return c;
+    }
+    return null;
+  }
+
+  if (p != null && p.card) {
+    final ex = plan('', '');
+    var total = ex?.total ?? 0;
+    if (total == 0 && tag == 'sec') {
+      if (e.liveTotal.length == 2) {
+        total = e.liveTotal[1];
+      } else if (p.tabs.isNotEmpty && p.tabs.every((t) => t.$3 < (1 << 30))) {
+        total = p.tabs.fold(0, (a, t) => t.$3 > a ? t.$3 : a);
+      }
+    }
+    return Coming(mine.length, total, total > mine.length ? _comingBatches(ex?.next ?? const [], mine.length, total, p.item, card: true) : const []);
+  }
+  final years = mockYearsIn(e, mine);
+  final yr = year ?? (years.isNotEmpty ? years.first : (e.mockYears.isNotEmpty ? e.mockYears.last.y : ''));
+  final inYear = yr.isEmpty ? mine : [for (final m in mine) if (mockYearOf(e, m) == yr) m];
+  final lv = mockLevelDef(e, tier, yr);
+  final word = itemWord(e, tier);
+  List<(int, String, String)> lvNext(List<(int, String)> l) => [for (final x in l) (x.$1, x.$2, '')];
+  if (topper != null && lv != null && lv.topper > 0) {
+    final live = inYear.where((m) => (m.n >= lv.topper) == topper).length;
+    final ex = plan(yr, topper ? 'top' : 'sel');
+    final total = ex?.total ?? (topper ? lv.top : lv.sel);
+    return Coming(live, total, total > live ? _comingBatches(ex?.next ?? lvNext(topper ? lv.nextTop : lv.nextSel), live, total, word) : const []);
+  }
+  final ex = plan(yr, '');
+  if (ex != null) return Coming(inYear.length, ex.total, ex.total > inYear.length ? _comingBatches(ex.next, inYear.length, ex.total, word) : const []);
+  if (lv != null && lv.topper > 0 && (lv.sel > 0 || lv.top > 0)) {
+    final selLive = inYear.where((m) => m.n < lv.topper).length, topLive = inYear.length - selLive;
+    final total = (lv.sel > selLive ? lv.sel : selLive) + (lv.top > topLive ? lv.top : topLive);
+    return Coming(inYear.length, total, [
+      if (lv.sel > selLive) ..._comingBatches(lvNext(lv.nextSel), selLive, lv.sel, 'Selection Level $word'),
+      if (lv.top > topLive) ..._comingBatches(lvNext(lv.nextTop), topLive, lv.top, 'Topper Level $word'),
+    ]);
+  }
+  if (lv != null && lv.topper == 0) {
+    var total = lv.sel;
+    for (final x in lv.nextSel) {
+      if (x.$1 > total) total = x.$1;
+    }
+    if (total > 0) return Coming(inYear.length, total, total > inYear.length ? _comingBatches(lvNext(lv.nextSel), inYear.length, total, word) : const []);
+  }
+  if (tier == 1 && e.liveTotal.length == 2 && e.liveTotal[0] > 0) return Coming(inYear.length, e.liveTotal[0]);
+  return Coming(inYear.length, 0);
+}
+
+/// TSSC-COMING-V1: the full mock lists of an exam together (the Full Mock Tests card): live, coming, first day.
+/// coming < 0 = no list has a plan.
+(int, int, String) comingFull(Exam e, List<MockItem> mocks) {
+  final tiers = <int>{
+    if (e.base) 1,
+    if (e.tier2) 2,
+    for (final m in mocks) if (!e.isCardTier(m.tier)) m.tier,
+    for (var i = 0; i < e.papers.length; i++) if (!e.papers[i].card) 11 + i,
+  }.toList()
+    ..sort();
+  var left = 0, known = false, by = '';
+  for (final t in tiers) {
+    final c = comingOf(e, t, mocks);
+    if (!c.known) continue;
+    known = true;
+    left += c.left;
+    if (by.isEmpty && c.left > 0) by = c.nextBy;
+  }
+  return (mocks.where((m) => !e.isCardTier(m.tier)).length, known ? left : -1, by);
+}
+
+/// TSSC-COMING-V1: the Subject Mocks card (section tests cut from the full mocks of Tier 1 / Tier 2): the mocks
+/// that have section tests, and the ones still to come. coming < 0 = no plan.
+(int, int, String) comingSubjects(Exam e, List<MockItem> mocks) {
+  var live = 0, left = 0, known = false, by = '';
+  for (final t in [1, if (e.tier2) 2]) {
+    final years = mockYearsIn(e, mocks.where((m) => m.tier == t));
+    final lv = mockLevelDef(e, t, years.isNotEmpty ? years.first : (e.mockYears.isNotEmpty ? e.mockYears.last.y : ''));
+    // a year whose section tests are the Selection Level mocks cut into sections: Topper Level has none
+    final c = comingOf(e, t, mocks, topper: lv != null && lv.topper > 0 && lv.sectSame ? false : null);
+    live += c.live;
+    if (!c.known) continue;
+    known = true;
+    left += c.left;
+    if (by.isEmpty && c.left > 0) by = c.nextBy;
+  }
+  return (live, known ? left : -1, by);
 }
 
 /// The levels entry of one list in one year (null = that list has no levels set).

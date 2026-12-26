@@ -723,6 +723,7 @@ class _AppShellState extends State<AppShell> {
             hasPass: _hasPass,
             price: (_owned.isNotEmpty || !sellInApp) ? null : _price, // paid students see only the Full Access upgrade; web-only: no prices
             mocks: mocks,
+            cardMocks: _cardMocks,
             loaded: _mocks != null,
             attempted: _attempted,
             isOpen: _open,
@@ -927,6 +928,7 @@ class _HomeTab extends StatelessWidget {
   final bool hasPass;
   final int? price;
   final List<MockItem> mocks;
+  final List<MockItem> cardMocks; // TSSC-COMING-V1: the tests of the card lists (Sectional Mocks)
   final bool loaded;
   final Set<String> attempted;
   final bool Function(MockItem) isOpen;
@@ -947,6 +949,7 @@ class _HomeTab extends StatelessWidget {
     required this.hasPass,
     required this.price,
     required this.mocks,
+    this.cardMocks = const [],
     required this.loaded,
     required this.attempted,
     required this.isOpen,
@@ -962,6 +965,13 @@ class _HomeTab extends StatelessWidget {
     required this.onStart,
     required this.onSoon,
   });
+
+  /// TSSC-COMING-V1: live and coming of a card's own list, when a plan is known for it (Sectional Mocks).
+  Widget? _cardStatus(CardDef c) {
+    if (!loaded || c.list == null) return null;
+    final co = comingOf(exam, exam.tierOfTag(c.list!.tag), cardMocks);
+    return co.known ? ComingChips(live: co.live, left: co.left, by: co.nextBy) : null;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1062,8 +1072,12 @@ class _HomeTab extends StatelessWidget {
       'Hindi and English · solution for every question',
       'Score, accuracy, time and section-wise analysis',
     ];
+    // TSSC-COMING-V1: live and coming on the two mock cards and the Sectional Mocks card, from catalog.json
+    final cFull = comingFull(exam, mocks);
+    final cSub = comingSubjects(exam, mocks);
     final mockCards = <Widget>[
       _CourseCard(
+        status: loaded && cFull.$1 + (cFull.$2 > 0 ? cFull.$2 : 0) > 0 ? ComingChips(live: cFull.$1, left: cFull.$2, by: cFull.$3) : null,
         title: 'Full Mock Tests', line: lvBeside ?? (hasLevels ? exam.name : mocksSub), ribbon: hasLevels ? 'Selection Level + Topper Level' : 'Full length',
         glyph: Icons.track_changes_rounded, tint: const Color(0xFFE6F1FB), ink: const Color(0xFF0C447C), mid: const Color(0xFF185FA5),
         lines: mockLines, details: dMocks, pill: loaded && live == 0 ? 'Coming soon' : premPill, premium: !(loaded && live == 0), onOpen: onMocks,
@@ -1071,6 +1085,7 @@ class _HomeTab extends StatelessWidget {
       ),
       if (exam.hasSubjectMocks && exam.shows('subjects'))
         _CourseCard(
+          status: loaded && cSub.$1 + (cSub.$2 > 0 ? cSub.$2 : 0) > 0 ? ComingChips(live: cSub.$1, left: cSub.$2, by: cSub.$3, unit: 'mocks') : null,
           title: 'Subject Mocks', line: lvBesideSub ?? 'Section-wise tests', ribbon: hasLevels ? 'Selection Level' : 'Sectional',
           glyph: Icons.dashboard_customize_outlined, tint: const Color(0xFFFBEAF0), ink: const Color(0xFF72243E), mid: const Color(0xFF993556),
           lines: [if (exam.sectNote) 'Not new mocks: each is a section of a full mock', 'One section on its own shorter timer', if (subj.isNotEmpty) subj],
@@ -1079,6 +1094,7 @@ class _HomeTab extends StatelessWidget {
       // TSSC-UPP-APP-V1: catalog cards that belong to the paid part of the course
       for (final c in exam.cards.where((c) => c.place == 'mocks'))
         _CourseCard(
+          status: _cardStatus(c),
           title: c.title, line: c.sub, ribbon: c.tag.isEmpty ? '' : c.tag,
           glyph: cardGlyph(c.icon), tint: Color.lerp(Colors.white, c.c2, .12)!, ink: Color.lerp(c.c2, Colors.black, .35)!, mid: c.c2,
           lines: c.details.take(2).toList(), details: c.details.isEmpty ? null : c.details,
@@ -1211,7 +1227,9 @@ class _CourseCard extends StatelessWidget {
   final List<(String, String)> chips;
   final bool premium;
   final VoidCallback onOpen;
+  final Widget? status; // TSSC-COMING-V1: "42 live · 18 coming"
   const _CourseCard({
+    this.status,
     required this.title,
     required this.line,
     required this.ribbon,
@@ -1319,6 +1337,7 @@ class _CourseCard extends StatelessWidget {
               ],
             ),
           ],
+          if (status != null) Padding(padding: const EdgeInsets.only(top: 12), child: status!),
           const SizedBox(height: 14),
           Text('What you get', style: baloo(18, color: _brown)),
           for (final l in details ?? lines) _line(l, Icons.check_circle_rounded, const Color(0xFF3B6D11)),
@@ -1354,6 +1373,7 @@ class _CourseCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(14, 6, 14, 12),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                if (status != null) Padding(padding: const EdgeInsets.only(top: 5, bottom: 1), child: status!),
                 for (final l in lines.take(3)) _line(l, Icons.check_rounded, mid),
                 const SizedBox(height: 10),
                 Row(children: [Expanded(child: Align(alignment: Alignment.centerLeft, child: _pill())), _button(onOpen)]),
@@ -1643,8 +1663,11 @@ class _MocksTab extends StatelessWidget {
       }
       rows.add(_MockRow(exam: exam, m: m, open: isOpen(m), free: isFreeMock(exam, m), premium: hasPass && !isFreeMock(exam, m), done: isAttempted(attempted, exam, m), resume: resuming(m), last: last[mockBase(exam, m)], onStart: onStart, onRetake: onRetake, bar: rowBar(ri++)));
     }
-    // the mocks coming next, with the day each goes live
-    for (final x in lvNext.take(3)) {
+    // TSSC-COMING-V1: what this list still has to come, in one box at its end
+    final cm = comingOf(exam, tier, all, year: yr, topper: lvTabs ? top : null);
+    final comingBox = cm.known ? ComingBox(live: cm.live, total: cm.total, batches: cm.batches, noun: '${itemWord(exam, tier).toLowerCase()}s') : null;
+    // the mocks coming next, with the day each goes live (the box says it when it has the days)
+    for (final x in cm.batches.isNotEmpty ? const <(int, String)>[] : lvNext.take(3)) {
       rows.add(SoonRow(title: '${exam.name.replaceFirst('SSC ', '')} ${tierWord(tier, exam)}${top ? 'Topper ' : ''}${itemWord(exam, tier)} ${x.$1.toString().padLeft(2, '0')}', sub: 'Full mock · Hindi & English', on: x.$2));
     }
     final doneN = list.where((m) => isAttempted(attempted, exam, m)).length;
@@ -1703,8 +1726,10 @@ class _MocksTab extends StatelessWidget {
       return ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 14), children: [
         ...head,
         SizedBox(height: 260, child: _Placeholder(icon: Icons.hourglass_empty, title: 'Releasing soon', text: (exam.paper(tier)?.soon ?? '').isNotEmpty ? exam.paper(tier)!.soon : (only > 0 ? 'These are on the way.' : 'These mocks are on the way.'))),
+        if (comingBox != null) comingBox,
       ]);
     }
+    if (comingBox != null) rows.add(comingBox);
     return ListView.builder(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 14),
       itemCount: head.length + rows.length,

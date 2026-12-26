@@ -283,6 +283,89 @@ class SoonRow extends StatelessWidget {
       );
 }
 
+/// TSSC-COMING-V1: "42 live" and "18 coming" as two small pills with the first day beside them (Home cards).
+/// [left] < 0 = no plan is known: only the live pill.
+class ComingChips extends StatelessWidget {
+  final int live, left;
+  final String by;
+  final String unit; // '' or "mocks"
+  const ComingChips({super.key, required this.live, required this.left, this.by = '', this.unit = ''});
+
+  Widget _pill(String t, Color bg, Color fg, IconData ic) => Container(
+        padding: const EdgeInsets.fromLTRB(7, 4, 10, 4),
+        decoration: BoxDecoration(color: bgc(bg), borderRadius: BorderRadius.circular(999)),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(ic, size: 14, color: fgc(fg)),
+          const SizedBox(width: 4),
+          Text(t, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: fgc(fg))),
+        ]),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final u = unit.isEmpty ? '' : ' $unit';
+    return Wrap(spacing: 6, runSpacing: 5, crossAxisAlignment: WrapCrossAlignment.center, children: [
+      _pill('$live$u live', const Color(0xFFDCFCE7), const Color(0xFF166534), Icons.check_circle_rounded),
+      if (left > 0) _pill('$left coming', const Color(0xFFFFEDD5), const Color(0xFF9A3412), Icons.schedule_rounded),
+      if (left == 0 && live > 0) _pill('All live', const Color(0xFFE0E7FF), const Color(0xFF312E81), Icons.done_all_rounded),
+      if (left > 0 && by.isNotEmpty) Text('Next by $by', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: fgc(softMuted))),
+    ]);
+  }
+}
+
+/// TSSC-COMING-V1: the box at the end of a list: "18 more mocks coming", the batches with their days, and
+/// "42 of 60 live". Nothing when the list has no plan; one quiet line when everything is live.
+class ComingBox extends StatelessWidget {
+  final int live, total;
+  final List<(String, String)> batches; // what, by
+  final String noun; // "mocks", "tests"
+  final String foot; // own last line ('' = "42 of 60 live")
+  const ComingBox({super.key, required this.live, required this.total, required this.batches, this.noun = 'mocks', this.foot = ''});
+
+  @override
+  Widget build(BuildContext context) {
+    if (total <= 0) return const SizedBox();
+    final left = total - live;
+    if (left <= 0) {
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(4, 2, 4, 12),
+        child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Icon(Icons.done_all_rounded, size: 16, color: fgc(const Color(0xFF166534))),
+          const SizedBox(width: 6),
+          Flexible(child: Text('All $total $noun are live', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: fgc(softMuted)))),
+        ]),
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12, top: 2),
+      child: CustomPaint(
+        painter: _Dashed(lnc(const Color(0xFFFDBA74))),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 14, 12),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              Icon(Icons.event_available_rounded, size: 20, color: fgc(const Color(0xFF9A3412))),
+              const SizedBox(width: 8),
+              Expanded(child: Text('$left more $noun coming', style: baloo(17, color: const Color(0xFF7C2D12)))),
+            ]),
+            for (final b in batches)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Expanded(child: Text(b.$1, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: fgc(const Color(0xFF4A4A4A))))),
+                  const SizedBox(width: 10),
+                  Text(b.$2.isEmpty ? 'Coming soon' : 'by ${b.$2}', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: fgc(const Color(0xFF312E81)))),
+                ]),
+              ),
+            const SizedBox(height: 8),
+            Text(foot.isNotEmpty ? foot : '$live of $total live', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: fgc(softMuted))),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
 class _Dashed extends CustomPainter {
   final Color color;
   const _Dashed(this.color);

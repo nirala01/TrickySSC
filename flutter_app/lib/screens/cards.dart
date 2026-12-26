@@ -22,6 +22,7 @@ import '../data.dart';
 import '../ui/nav.dart';
 import '../ui/soft.dart';
 import '../ui/soft_list.dart';
+import '../ui/levels.dart';
 import 'dash/logic.dart';
 import 'dash/ui.dart' show cutNote;
 
@@ -180,17 +181,28 @@ class _CardScreenState extends State<CardScreen> {
           ),
         ),
     ];
+    // TSSC-COMING-V1: what the list still has to come, at its end: this tab's own count, then the whole list
+    final cm = comingOf(exam, tier, mocks);
+    final tabSize = tab == null || tab.$3 >= (1 << 30) || tabs.length < 2 ? 0 : tab.$3 - tab.$2 + 1;
+    final noun = '${list.item.toLowerCase()}s';
+    final Widget? box = !cm.known
+        ? null
+        : (tabSize > 0
+            ? ComingBox(live: tests.length, total: tabSize, batches: cm.batches, noun: '${tab?.$1 ?? ''} $noun', foot: '${tests.length} of $tabSize live in ${tab?.$1 ?? ''} · ${cm.live} of ${cm.total} in all')
+            : ComingBox(live: cm.live, total: cm.total, batches: cm.batches, noun: noun));
     if (shown.isEmpty) {
       return ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 14), children: [
         ...head,
         SizedBox(height: 260, child: _message(Icons.hourglass_empty, 'Releasing soon', list.soon.isNotEmpty ? list.soon : 'These are on the way.')),
+        if (box != null) box,
       ]);
     }
     return ListView.builder(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 14),
-      itemCount: head.length + shown.length,
+      itemCount: head.length + shown.length + (box == null ? 0 : 1),
       itemBuilder: (context, i) {
         if (i < head.length) return head[i];
+        if (i - head.length >= shown.length) return box ?? const SizedBox();
         final n = shown[i - head.length];
         return _row(context, n, byN[n], last);
       },

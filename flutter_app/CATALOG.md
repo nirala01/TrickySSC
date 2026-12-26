@@ -112,6 +112,31 @@ group on the dashboard. They never appear on the Mocks screen and are never part
 Upload a card's tests only after app 2.0.210 is the minimum version (`minVersion`): an older app does not know the
 tag and would count such a test as a Tier 1 mock.
 
+## 4a. Live and coming (`"coming"`, app builds from 26 Dec 2026) - TSSC-COMING-V1
+
+The Home cards (Full Mock Tests, Subject Mocks, Sectional Mocks) show "42 live · 18 coming · Next by 28 Dec",
+and each of those lists ends with a box: "18 more mocks coming", the batches with their days, "42 of 60 live".
+Live is counted from the uploaded mocks, so nothing is typed after an upload: coming = total - live.
+
+```json
+"coming": [
+  {"list": "tier1", "total": 100, "next": [{"to": 70, "by": "20 Jan"}, {"to": 85, "by": "31 Jan"}, {"to": 100, "by": "15 Feb"}]},
+  {"list": "sec", "total": 200, "next": [{"to": 200, "by": "31 Jan", "what": "All sections"}]}
+]
+```
+
+| key | meaning |
+|---|---|
+| `list` | `tier1` / `tier2` / `paper2` / `paper3`, a paper's tag, or a card list's tag (`sec`) |
+| `total` | mocks planned in that list |
+| `next` | batches still to come: `to` = last mock number of the batch as the list shows it; `by` = the day as text (`20 Jan`; left out = "Coming soon"); `what` = own words for the batch (optional) |
+| `y` | the year tab the entry is for (optional) |
+| `level` | `sel` / `top`: one level of a list with the two level tabs (optional) |
+
+A day that has passed is not shown. A list without an entry uses `mockLevels` (`sel`, `top`, `nextSel`, `nextTop`),
+then `liveCount`, then the tabs of a `sec` card list; with none of these only the live count is shown.
+A new exam, a bigger total or a new date is an edit of this key: no app update. Older apps do not read it. Raise `v`.
+
 ## 4b. Selection Level / Topper Level (`"mockLevels"`, app builds from 10 Dec 2026) - TSSC-LEVELS-V1
 
 Inside the course entry, one line per list and year:

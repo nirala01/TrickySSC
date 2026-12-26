@@ -212,6 +212,7 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
     final mocks = lv.topper > 0 ? yearMocks.where((m) => (m.n >= lv.topper) == top).toList() : yearMocks;
     final lvTotal = top ? lv.top : lv.sel;
     final lvNext = [for (final x in top ? lv.nextTop : lv.nextSel) if (x.$1 > mocks.length) x];
+    final cm = comingOf(exam, _tier, widget.mocks, year: yr, topper: lv.topper > 0 ? top : null); // TSSC-COMING-V1
     final notes = lv.sectSame; // TSSC-SECTNOTE-V5: the list follows its own year (2026 keeps the notes, a "separate" year has none); a year with separate section papers shows no "same as the full mock" notes
     final subj = _subjects.firstWhere((s) => s.$1 == _subject);
     final mins = mocks.isEmpty ? 15 : subjectMockMinutes(_minKey, _subject);
@@ -281,7 +282,9 @@ class _SubjectMocksScreenState extends State<SubjectMocksScreen> {
           if (mocks.isNotEmpty && notes) const SectMini(), // TSSC-SECTNOTE-V3: short reminder right above the cards
           if (mocks.isEmpty) const Padding(padding: EdgeInsets.all(30), child: Center(child: Text('Mocks are loading or not released yet.'))),
           for (var i = 0; i < mocks.length; i++) _row(mocks[i], i, lvTabs, notes),
-          for (final x in lvNext.take(3)) SoonRow(title: '${tierWord(_tier, exam)}${top ? 'Topper ' : ''}Mock ${x.$1.toString().padLeft(2, '0')} · ${subj.$2}', sub: 'Section test · $mins min', on: x.$2),
+          for (final x in cm.batches.isNotEmpty ? const <(int, String)>[] : lvNext.take(3)) SoonRow(title: '${tierWord(_tier, exam)}${top ? 'Topper ' : ''}Mock ${x.$1.toString().padLeft(2, '0')} · ${subj.$2}', sub: 'Section test · $mins min', on: x.$2),
+          // TSSC-COMING-V1: the section tests still to come (one from every mock of this list)
+          if (cm.known) ComingBox(live: cm.live, total: cm.total, batches: cm.batches, noun: '${subj.$2} section tests'),
         ]);
     if (widget.embedded) return list;
     return examTheme(
