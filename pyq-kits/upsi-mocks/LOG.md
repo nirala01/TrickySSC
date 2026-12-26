@@ -40,7 +40,7 @@ Numbers only. Never write question text here: this repo is public.
 | 34 | T2 | 90/57/13 | 2026-12-25 | 0 repeats, 21 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 35 | T3 | 90/57/13 | 2026-12-26 | 0 repeats, 29 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 36** – template T4 (`../upsi/2026/s4`), level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; hard questions mostly in Law-GK and Hindi, then Reasoning, as BLUEPRINT.md section 3 says).
+**Next: Mock 36** – template T4 (`../upsi/2026/s4`), level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4).
 
 ### Sectional sets (one set = 4 tests of 40)
 
