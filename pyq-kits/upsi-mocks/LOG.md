@@ -38,8 +38,9 @@ Numbers only. Never write question text here: this repo is public.
 | 32 | T4 | 90/57/13 | 2026-12-25 | 0 repeats, 18 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 33 | T1 | 90/57/13 | 2026-12-25 | 0 repeats, 23 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 34 | T2 | 90/57/13 | 2026-12-25 | 0 repeats, 21 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 35 | T3 | 90/57/13 | 2026-12-26 | 0 repeats, 29 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 35** – template T3 (`../upsi/2026/s3`), level 90/57/13 (band 26-35 in BLUEPRINT.md and checks.py; Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+**Next: Mock 36** – template T4 (`../upsi/2026/s4`), level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; hard questions mostly in Law-GK and Hindi, then Reasoning, as BLUEPRINT.md section 3 says).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -77,6 +78,18 @@ Numbers only. Never write question text here: this repo is public.
 | 30 | 30 / 80 / 130 / 180 | 90/57/13 | 2026-12-26 | 0 repeats, 12 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 31 (s31)** – ids 31 / 81 / 131 / 181, level band of Sets 26-35 (Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+
+## 2026-12-26 – Mock 35
+- 160 questions, template T3 (same topic at the same place 40/40/40/38), 90/57/13; hard by section 3/6/1/3; answers 40 each. 27 question images on 11 questions, 20 solution figures, all looked at (labels of 5 figures moved off the lines after the first look). `verify.py` solved 69 of the 80 maths and reasoning answers in code, the 11 figure questions by the asserts in `draw.py` and by eye. `checks: none failed`.
+- Dedup against 114,130 records: 0 repeats, 29 kept with a written reason; the nearest matches of all 160 read by eye as each section was drafted, before drawing and after replacements; the CPO papers of 2023 to 2026 and the current-affairs bank were in the same comparison. The private store of the CPO mocks was NOT compared.
+- The SI store changed once during the build (Sectional Set 30 was added just before saving). All 160 were run against its 160 new rows and read by eye: 3 questions of Section 2 were the same fact and were replaced, 2 reasoning questions were changed (same story, same row size), then dedup, build, checks and the uploader test were done again. The other three stores did not change.
+- Uploader test with a stub database (storage answers "not found" for files not uploaded yet): 160 EN + 160 HI, right ids, 320 with solutions, 47 images, 0 errors.
+- Checked by web search: Section 330 BNSS, the two postal apps of August 2026, the nominee limit of the Banking Laws (Amendment) Act 2025 and its date. NOT confirmed on the web, general knowledge only: the Articles and Amendments, the other Acts and sections, the history, geography, science, computer and Hindi literature facts.
+- Lesson: an exact-word search does not prove that an Article is free. Three replacements were repeats again because the older question told the same Article as a story in other words. After every replacement run `dedup.py check` and `near.py` on that one question before going on.
+- Lesson: Articles of Part VI, the 371 family, Part IXB and Part XIII are nearly full; by number, almost every Article that has one clear fact is used. Ask another clause of a used Article only with the reason written in `dedup_ok.json`.
+- Lesson: about 40 drafts were replaced in all; in Numerical the same number sets came back from the Group D and Station Master stores, so pick the numbers by script first.
+- Lesson: look at the stores again just before saving, not only before the final dedup; a set added by another chat in the last minutes brought 5 changes.
+- Used now: Articles 166(3), 203(3), 243ZP, 186 is in Set 30; right triangles 304-690-754 and 473-864-985 (no free one left below 1,000 by script: find new ones above it or use another form); walk orders North-R-R-L-L-L-R (7 walks), South-L-R-L-R-R, North-L-R-L; turns SW +45 -90 +315; clock hand at a slant (6:00 to 6:15); calendar from December 2027 into February 2028; row of 59; fan fold 6 parts with 3 holes; code rules +4 -2 +1 repeated, -2 each, sum of places, +3 -2 by turns; number rules 5 x place - 2, n^2 + 5, middle^2 + first x last, first x last of places; series double + 1 with letters +3, cubes left out, +7 / x2 by turns, x3 - 8, letters +2 +3 +4 with -3 -4 -5, gaps 3 4 5 6; image strings with digits 3-8 and 9-4.
 
 ## 2026-12-26 – Sectional Set 30
 - 4 x 40 questions, level band 26-35 (fifth set of it); hard by section 3 / 6 / 1 / 3; answers 10 of each letter in every section. 22 question images on 10 questions, 20 solution figures, all looked at. `verify.py` solved 77 maths and reasoning answers, 3 picture questions (best diagram, mirror, water image) by eye. `checks: none failed`.
