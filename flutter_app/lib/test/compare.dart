@@ -117,6 +117,9 @@ class Compare {
     return m is Map ? m['q$qn'] as Map? : null;
   }
 
+  /// How many students have answered this question.
+  int answeredOf(CmpItem it) => ((_q(it.qn)?['a'] as num?) ?? 0).toInt();
+
   int pcOf(CmpItem it) {
     final s = _q(it.qn);
     final a = s == null ? 0 : ((s['a'] as num?) ?? 0).toDouble();

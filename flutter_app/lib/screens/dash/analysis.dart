@@ -9,7 +9,7 @@ import '../../ui/dark.dart';
 
 import '../../data.dart';
 import '../../test/engine.dart' show subjectMockMinutes;
-import '../../test/compare.dart' show Compare;
+import '../../test/compare.dart' show CmpItem, Compare;
 import '../../test/leaderboard.dart';
 import '../../test/result_screen.dart';
 import '../../ui/soft.dart';
@@ -100,6 +100,27 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
     return '';
   }
 
+  /// TSSC-LEVELSHARED-V1: the one level rule, the same as on the Solutions screen and the website: from how many
+  /// students got the question right (its own tag is the starting estimate until 20 have answered); just the tag
+  /// when the test has no question statistics (chapter tests) or they could not be loaded.
+  String _level(Map q) {
+    final d = s(q['d']), qs = _qsDoc;
+    if (qs == null) return _dkey(d);
+    final c = Compare(lbKeyOf(a), qs, null, const [1, 0], const []);
+    final it = CmpItem('${inum(q['q'])}', d.toLowerCase().replaceAll(RegExp(r'[^a-z]'), ''), '', 0, '', 0);
+    if (c.answeredOf(it) == 0 && _dkey(d).isNotEmpty) return _dkey(d);
+    final pc = c.pcOf(it);
+    return pc >= 70 ? 'easy' : (pc >= 40 ? 'moderate' : 'hard');
+  }
+
+  /// A level worth counting: the question has a tag, or at least 20 students have answered it.
+  bool _levelKnown(Map q) {
+    if (_dkey(s(q['d'])).isNotEmpty) return true;
+    final m = _qsDoc?['q'];
+    final st = m is Map ? m['q${inum(q['q'])}'] : null;
+    return st is Map && inum(st['a']) >= 20;
+  }
+
   void _solutions({int? q}) => widget.onSolutions != null ? widget.onSolutions!(q) : openAttemptSolutions(context, widget.x.exam, a, openQ: q);
 
   @override
@@ -142,8 +163,9 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
     if (!dSubs.contains(_dSub)) _dSub = '';
     final by = {for (final k in ['easy', 'moderate', 'hard']) k: [0, 0, 0, 0]}; // n, correct, wrong, skipped
     var riskyW = 0, easyK = 0, easyW = 0;
+    final knownDiff = ans.any(_levelKnown);
     for (final q in ans) {
-      final d = _dkey(s(q['d']));
+      final d = knownDiff ? _level(q) : '';
       final r = s(q['r']);
       if (d.isNotEmpty && (_dSub.isEmpty || subOf(q) == _dSub)) {
         by[d]![0]++;
@@ -153,7 +175,6 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
       if (d == 'easy' && r == 'k') easyK++;
       if (d == 'easy' && r == 'w') easyW++;
     }
-    final knownDiff = ans.where((q) => _dkey(s(q['d'])).isNotEmpty).length;
 
     // ---- time
     final timed = ans.where((q) => dnum(q['t']) > 0).toList();
@@ -450,7 +471,7 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
         ]),
 
       // ================================================= difficulty
-      if (ans.isNotEmpty && knownDiff > 0)
+      if (ans.isNotEmpty && knownDiff)
         PCard(title: 'Difficulty', sub: 'Attempted ${L.attempted} of ${L.total}', children: [
           if (dSubs.length > 1)
             SizedBox(
@@ -540,7 +561,7 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
               final r = s(q['r']);
               final k = _quality(q, lim);
               final rawCh = s(q['ch']).trim();
-              final d = _dkey(s(q['d']));
+              final d = _levelKnown(q) ? _level(q) : '';
               final lab = k.isNotEmpty ? _qName[k]! : (r == 'c' ? 'Correct' : r == 'w' ? 'Wrong' : 'Skipped');
               final col = k.isNotEmpty ? _qCol[k]! : (r == 'c' ? cGood : r == 'w' ? cBad : softMuted);
               return InkWell(
