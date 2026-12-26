@@ -17,6 +17,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 | 9 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (11 look-alike pairs read and kept) | done, none failed | Nov – Dec 2026 | not yet |
 | 10 | 55 / 35 / 10 | 25 Dec 2026 | clean in 6 of 6 runs (9 look-alike pairs read and kept) | done, none failed | Jun – Dec 2026 | not yet |
 | 11 | 55 / 35 / 10 | 26 Dec 2026 | clean in 6 of 6 runs (7 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
+| 12 | 55 / 35 / 10 | 26 Dec 2026 | clean in 6 of 6 runs (5 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
 
 ## Sectional sets
 
@@ -86,4 +87,5 @@ Numbers only, never question text (public repo). Update after every mock and set
 - Current affairs that no other exam has used: orders of the police of one city, jails, and uniforms of the central forces. Count the key word first.
 - 26 Dec 2026, Mock 11: 20 questions with figures (Reasoning 7, Quant 13, of which 10 have a solution figure only). Checked against Mocks 1–10 and Sectional Sets 1–11. The repeat check stopped four questions (three code words, one synonym). Set 11 and two papers of other exams came into the stores before this mock was added: reading their question lines showed four questions of the same kind that the repeat check had passed (one solid sum, one perfect-square sum, one set of local land names, one grammar point), so they were rewritten. A label sum passed the check too although Mock 3 has the same one: search the idea with `find` before writing, not only the numbers. 46 of the 50 Reasoning and Quant answers were solved again in code, the other 4 read by eye. The uploader page was not opened this time.
 - A loop of six `dedup.py check` runs takes about two minutes: run it in two halves.
-- Next: Mock 12, Sectional Set 12.
+- 26 Dec 2026, Mock 12: 20 questions with figures (Reasoning 8, Quant 12, of which 11 have a solution figure only). Checked against Mocks 1–11 and Sectional Sets 1–11. The repeat check stopped two questions (one code word, one letter-number series); one sum got new numbers and one answer figure a new shape. Two papers of other exams came into the shared store in the minute between the last fetch and the upload: the bank was fetched again, their question lines were read, and the six runs were done once more on the new bank. All 45 Reasoning and Quant answers that can be worked out were solved again in code (`verify.py`, `geo.py`, both in the store).
+- Next: Mock 13, Sectional Set 12.
