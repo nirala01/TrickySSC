@@ -42,11 +42,13 @@ jobs:
             line="$mark | $name | HTTP $code | ${size}B | ${secs}s | ${title:-$err}"
             echo "$line"
             echo "$line" >> summary.txt
+            case "$name" in *feed*|*robots*) head -c 1500 "$out" | tr -s '\n' ' ' | sed 's/></>\n</g' | head -25; echo;; esac
           done <<'EOF'
-          upsssc-home          https://upsssc.gov.in/
-          upsssc-home-www      https://www.upsssc.gov.in/
-          upsssc-notices       https://upsssc.gov.in/AllNotifications.aspx
-          upsssc-ads           https://upsssc.gov.in/Advertisements.aspx
+          adda-govtjobs        https://www.adda247.com/exams/government-jobs/
+          adda-exams-feed      https://www.adda247.com/exams/feed/
+          adda-govtjobs-feed   https://www.adda247.com/exams/government-jobs/feed/
+          adda-jobs-feed       https://www.adda247.com/jobs/feed/
+          adda-robots          https://www.adda247.com/robots.txt
           EOF
 
       - name: Keep the pages for inspection
