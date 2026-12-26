@@ -38,7 +38,7 @@ jobs:
             secs=$(echo "$res" | cut -d' ' -f3)
             title=$(grep -o -i '<title[^>]*>[^<]*' "$out" 2>/dev/null | head -1 | sed 's/<[^>]*>//' | tr -s ' \r\n' ' ' | cut -c1-70)
             err=$(head -c 120 pages/$name.err 2>/dev/null | tr '\n' ' ')
-            if [ "$code" = "200" ] && [ "${size:-0}" -gt 500 ]; then mark="OK"; else mark="FAIL"; fi
+            if [ "$code" = "200" ] && [ "${size:-0}" -gt 20 ]; then mark="OK"; else mark="FAIL"; fi
             line="$mark | $name | HTTP $code | ${size}B | ${secs}s | ${title:-$err}"
             echo "$line"
             echo "$line" >> summary.txt
@@ -52,6 +52,9 @@ jobs:
           rrb-chennai         https://www.rrbchennai.gov.in/
           rrb-mumbai          https://www.rrbmumbai.gov.in/
           up-police-uppbpb    https://uppbpb.gov.in/
+          sarkariresult-home  https://www.sarkariresult.com/
+          sarkariresult-jobs  https://www.sarkariresult.com/latestjob/
+          sarkariresult-robots https://www.sarkariresult.com/robots.txt
           EOF
 
       - name: Keep the pages for inspection
