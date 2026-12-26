@@ -17,8 +17,8 @@ TSSC-MOCKLIVE-V2 (2026-10-15): covers every series, not just CGL Tier I —
     SSC CHSL Tier II  -> ssc-chsl-tier-2-mock-test.html
     SSC GD   CBE      -> ssc-gd-mock-test.html + the four ssc-gd-*-mock-test.html subject pages (TSSC-GD-MOCK-V1)
     SSC MTS  CBE      -> ssc-mts-mock-test.html + the four ssc-mts-*-mock-test.html subject pages (TSSC-MTS-MOCK-V1)
-CHSL Refresher cards (Mock 31-40, data-refresher) are never flipped here: they
-open by date through tssc-chsl-refresher.js, so the page script handles them.
+CHSL Refresher cards (Mock 31-40, data-refresher) are never flipped here:
+the page script opens each one as soon as it is published. They do count in the live badge.
 
     python update_mock_live.py                 # sync from Firestore
     python update_mock_live.py --live 36       # force CGL Tier I to 1..36, skip Firestore
@@ -262,8 +262,8 @@ def run(published, dry):
             texts[p], flipped = flip_cards(texts[p], exam, tier, nums)
             if flipped:
                 print("   %-32s %s %s: flipped %s" % (p, exam, tier, sorted(flipped)))
-        # refresher numbers (31-40) are date-gated on CHSL, so leave them out of the count
-        count = len([n for n in nums if not (exam == "ssc-chsl" and n >= 31)])
+        # every published mock counts, CHSL refresher and topper numbers included
+        count = len(nums)
         if tier == "sec":   # TSSC-RRBGD-V1: each subject page shows the count of its own numbers
             for p in pages:
                 lo, hi = SEC_PAGE_RANGE.get(p, (1, 10 ** 6))

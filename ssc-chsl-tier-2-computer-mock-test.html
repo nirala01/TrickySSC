@@ -2406,7 +2406,7 @@ function paintReleaseNote() {
   if (t1 >= TSSC_REL_TOTAL && t2 >= TSSC_REL_TOTAL) { box.hidden = true; return; }   // everything is out
 
   /* TSSC-PLANPICK-V1: everything below is out, so the dated release schedule is gone */
-  const html = '<b>All 80 Tier I mocks are live</b> (50 Selection Level + 30 Topper Level). <b>30 Tier II mocks are live.</b> ' +
+  const html = '<b>All 80 Tier I mocks are live</b> (50 Selection Level + 30 Topper Level). <b>' + (parseInt((document.getElementById('barTier2') || {}).textContent, 10) || 30) + ' Tier II mocks are live.</b> ' +
     'The 10 Tier II Refresher mocks (31&ndash;40) are open now and being added one by one, all by 10 January 2027. Everything is <b>included in this one payment</b>.';
   box.innerHTML = html;
   box.hidden = false;
