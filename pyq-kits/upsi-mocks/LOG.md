@@ -48,8 +48,9 @@ Numbers only. Never write question text here: this repo is public.
 | 42 | T2 | 80/64/16 | 2026-12-26 | 0 repeats, 14 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 43 | T3 | 80/64/16 | 2026-12-26 | 0 repeats, 18 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 44 | T4 | 80/64/16 | 2026-12-26 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 45 | T1 | 80/64/16 | 2026-12-26 | 0 repeats, 22 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 45** – template T1 (`../upsi/2026/s1`), level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4).
+**Next: Mock 46** – template T2 (`../upsi/2026/s2`), level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -96,6 +97,18 @@ Numbers only. Never write question text here: this repo is public.
 | 39 | 39 / 89 / 139 / 189 | 80/64/16 | 2026-12-26 | 0 repeats, 19 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 40 (s40)** – ids 40 / 90 / 140 / 190, the fifth set of the level band of Sets 36-50 (Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4; 80/64/16 in all).
+
+## 2026-12-26 – Mock 45
+- 160 questions, template T1 (same topic at the same place 40/40/40/40), 80/64/16; hard by section 4/6/2/4; answers 40 each. 20 question images on 12 questions, 25 solution figures, all looked at (labels moved in one walk figure). `verify.py`: 78 of the 80 maths and reasoning questions agree with the key (67 worked out again in code from the question's own data, 11 family, Venn and odd-word questions checked against an answer worked out by hand), the 2 picture-option questions by eye. `checks: none failed`.
+- Dedup: the script against 122,170 records, and a wider bank of 130,364 records (all five stores, CPO papers 2023 to 2026, the current-affairs bank): 0 repeats, 22 kept with a written reason. The nearest old questions of every finished question and every replacement read by eye. About 25 drafts and finished questions were replaced; the script had marked 4 of them.
+- SI Sectional Set 39 (160 rows) came in during the build; its question list read and all 160 run against the new rows. 4 questions changed because of it (1 Hindi word, 1 special Act, 1 coded family relation, the digits of the mirror string). All five stores and the repo looked at again just before saving: nothing else new.
+- Uploader test with a stub database (storage answers "not found" for new files): 160 EN + 160 HI, right ids, 45 images, 0 errors.
+- Checked by web search: 2 current-affairs facts (April and July 2026), the gates of the new Parliament House, the dog rules of 2023, BNSS 88, six old judgments. NOT confirmed on the web, general knowledge only: the other law, constitution, history, geography, science, computer and all Hindi facts.
+- Lesson: search a source word of word formation in ALL texts, also after "letters of '...'"; a search only for "letters of the word" missed two used words.
+- Lesson: a proverb can be written in two or three spellings; search one rare word of it, then the meaning.
+- Lesson: in "a part of a part" questions check that every middle number is a whole number.
+- Used now: right triangle 532-855-1007; walk orders of 7 North-R-L-R-L-L-L and West-L-R-L-R-L-R (then R); turns +210 -75 +90 from West; relations sister's son's son's son, sister's son's wife's mother, husband's mother's mother's father, father's mother's mother's father, husband's brother's wife's mother; codes +6 -5 +1 repeated, double / +10 by turns, 2 x sum + number of letters, letters +8 -2 -3 +6; number rules 4n^2 + 7, 2n^2 + 7, 5n - 4 with letter +9, digits (a + b) x a, sets ab + a - b, letters +9 -5; series x2 + 10 with letters -5, x5 + 2, ratio 5/3, groups +6 -5 +4, pairs +4 +7 with +5, letter +7 with +13; signs a^2 - b^2 + ab, 4b - a with a^2 - 6b; image strings with digits 2-4-6 and 4-7-9; words HORTICULTURE, VENTILATOR, CONTROLLER, BLACKBUCK, MIDDLE, STREET, CHANCE, APRIL, MUSIC, VIDEO, STATE, PRESENT, PERSON, TYPE, SONG; objects wooden combs, leather belts, water bottles, ponds and wells, bamboo poles, clay lamps, cloth piece, lake salt; Venn knitting and weaving, bat and football, bangles combs and buttons, vegetables radish curtains, liquids and oils; passage object flower pot.
+- Still free by script: right triangles 472-885-1003, 232-825-857; walk order of 7 North-L-L-R-L-R-L; digit rules a^3 + b + c, (a - b) x c; number rules 18n - 7, 14n - 9, 19n - 5, 3n^2 - 5, 5n^2 - 4, n^2 + n + 7, n(n - 6); letter shifts +3 -7 +5, letter groups +5 +8 -3, +4 -6 +9, +7 -3 -5; relations brother's daughter's husband's mother, son's wife's sister's son, mother's father's sister's son; source words EXPEDITION, GROUNDNUTS, CARPENTERS, TELEPRINTER, INSPECTORATE, CONTAINERS, DRUMSTICKS, PERISCOPE, VEGETATION, SURROUNDINGS; digit sets 3-4-7, 3-7-9, 2-6-9 (test again before use).
 
 ## 2026-12-26 – Sectional Set 39
 - 160 questions, 80/64/16; hard by section 4/6/2/4; answers 40 each, spread evenly inside every section. 22 question images on 10 questions, 23 solution figures, all looked at (labels moved in nine figures). `verify.py` solved 77 of the 80 maths and reasoning answers again; the 3 picture-option questions by eye (right letters B, B, D). `checks: none failed`.
