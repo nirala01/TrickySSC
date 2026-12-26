@@ -199,6 +199,7 @@ def fetch(url):
     return raw.decode(cs, errors='ignore')
 
 
+ANCHOR_LOOSE = re.compile(r'<a\b[^>]*?href\s*=\s*["\']([^"\']+)["\'][^>]*>(.{0,200}?)</a>', re.S | re.I)
 ANCHOR = re.compile(r'<a\b[^>]*?href\s*=\s*["\']([^"\']+)["\'][^>]*>(.*?)</a>', re.S | re.I)
 
 
@@ -253,6 +254,8 @@ EVENT_SHORT = {
     'Exam Date': 'exam date / schedule update',
     'Notification': 'notification / application update',
 }
+OFFICIAL_URL = {'SSC': 'https://ssc.gov.in', 'RRB': 'https://www.rrbapply.gov.in',
+                'UPSSSC': 'https://upsssc.gov.in', 'UP Police': 'https://uppbpb.gov.in'}
 OFFICIAL_SHORT = {'SSC': 'ssc.gov.in', 'RRB': 'rrbapply.gov.in', 'UPSSSC': 'upsssc.gov.in',
                   'UP Police': 'uppbpb.gov.in'}
 
@@ -261,17 +264,63 @@ def ist_date(t=None):
     return time.strftime('%d %b %Y', time.gmtime((t or NOW) + IST))
 
 
+OFFICIAL_HOST = re.compile(r'(\.gov\.in|\.nic\.in|digialm\.com|\.gov|uppbpb\.gov\.in)$', re.I)
+EVENT_WORDS = {
+    'Exam City Slip': r'city|intimation|slip',
+    'Admit Card': r'admit|hall ?ticket|call ?letter|e-?admit',
+    'Answer Key': r'answer|key|response',
+    'Result': r'result|merit|marks|cut ?off|score',
+    'Exam Date': r'schedule|date|calendar|notice',
+    'Notification': r'notification|advt|advertisement|apply|registration|notice|cen',
+}
+
+
+def find_official_link(item):
+    """Look inside the news articles for a direct link to an official (.gov.in / .nic.in) page or PDF."""
+    body, exam, event = item['key'].split(' | ')
+    words = EVENT_WORDS.get(event, '')
+    best = None
+    for s in item['sources']:
+        if s.get('kind') != 'news':
+            continue
+        try:
+            page = fetch(s['url'])
+        except Exception as e:
+            log(f'  link search: could not open {s["url"][:80]} ({str(e)[:60]})')
+            continue
+        for txt, url in headlines(page, s['url']) + [(t, u) for u, t in ANCHOR_LOOSE.findall(page)]:
+            host = urllib.parse.urlparse(url).hostname or ''
+            if not OFFICIAL_HOST.search(host):
+                continue
+            score = 1
+            hay = f'{txt} {url}'
+            if words and re.search(words, hay, re.I):
+                score += 3
+            if url.lower().endswith('.pdf'):
+                score += 1
+            if urllib.parse.urlparse(url).path in ('', '/'):
+                score -= 1
+            if not best or score > best[0]:
+                best = (score, url)
+    return best[1] if best and best[0] >= 2 else None
+
+
 def item_line(item):
     body, exam, event = item['key'].split(' | ')
     txt = 'Exam calendar update' if exam == 'Exam Calendar' else f'{exam}: {EVENT_SHORT.get(event, event)}'
-    line = f'• {esc(txt)}'
+    line = f'• <b>{esc(txt)}</b>'
     off = next((s for s in item['sources'] if s.get('kind') == 'official'), None)
+    links = []
     if off:
-        line += f' — <a href="{esc(off["url"])}">official notice</a>'
+        links.append(f'<a href="{esc(off["url"])}">Official notice</a>')
+    elif item.get('link'):
+        links.append(f'<a href="{esc(item["link"])}">Official link</a>')
+    else:
+        links.append(f'<a href="{esc(OFFICIAL_URL[body])}">Official website</a>')
     prac = PRACTICE.get((body, exam))
     if prac:
-        line += f' | <a href="{esc(prac)}">practice</a>'
-    return body, line
+        links.append(f'<a href="{esc(prac)}">Free practice</a>')
+    return body, line + '\n   🔗 ' + ' | '.join(links)
 
 
 def build_digest(items, date):
@@ -496,7 +545,12 @@ def main():
         news = {s['site'] for s in p['sources'] if s['kind'] == 'news'}
         official = any(s['kind'] == 'official' for s in p['sources'])
         if official or len(news) >= 2:
-            st['queue'].append({'key': k, 'sources': p['sources'], 'confirmed': NOW})
+            item = {'key': k, 'sources': p['sources'], 'confirmed': NOW}
+            if not any(x['kind'] == 'official' for x in p['sources']):
+                item['link'] = find_official_link(item)
+            st['queue'].append(item)
+            if DEBUG:
+                log(f'    link: {item.get("link") or "(official notice / website)"}')
             st['alerted'][k] = NOW
             del st['pending'][k]
             log(f'QUEUED for digest: {k} <= {[s["site"] for s in p["sources"]]}')
