@@ -23,6 +23,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 | 15 | 55 / 35 / 10 | 26 Dec 2026 | clean in 6 of 6 runs (6 look-alike pairs read and kept) | done, none failed | Jun – Dec 2026 | not yet |
 | 16 | 55 / 35 / 10 | 26 Dec 2026 | clean in 6 of 6 runs (8 look-alike pairs read and kept) | done, none failed | Oct – Dec 2026 | not yet |
 | 17 | 55 / 35 / 10 | 26 Dec 2026 | clean in 6 of 6 runs (4 look-alike pairs read and kept) | done, none failed | Nov – Dec 2026 | not yet |
+| 18 | 55 / 35 / 10 | 26 Dec 2026 | clean in 6 of 6 runs (8 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
 
 ## Sectional sets
 
@@ -122,5 +123,6 @@ Numbers only, never question text (public repo). Update after every mock and set
 - The repeat check cannot see a Reasoning rule used again with other letters or numbers. Print the concept line of every earlier CPO question, chapter by chapter, from `mocks.jsonl` before writing codes, series, tables, number pairs and figure questions.
 - A solution line must not begin with a capital T and a space: the builder reads it as the trick line.
 - 26 Dec 2026, Sectional Set 16 (Test 16 of the four sections, the first one of the Topper level): 19 questions with figures (Reasoning 8, Quant 11, of which 10 have a solution figure only and one is a pie chart); General Awareness and English have no docx. Checked against Mocks 1–17 and Sets 1–15. The repeat check stopped about 20 questions in two rounds (a number series, sums with numbers already used, constitution and scheme facts, a spelling word, a synonym, one chart drawing), all rewritten. Mocks 15, 16 and 17 and seven papers of other exams came into the stores while this set was being built: reading their question lines showed seven more questions of the same fact, idiom or grammar point (three sports rules, one wetland, one folk theatre, one idiom, one reported sentence), so all were rewritten. A fact with no hit in the bank can still be taken by a chat of the same day, so run `word` on the General Awareness facts again on every new bank. The save to the shared store was refused three times because another chat had saved first; each time the bank was fetched again, the new papers read and the six runs done once more. Do the six runs one after another, not side by side: they write the same stamp file. 47 of the 50 Reasoning and Quant answers were solved again in code (`verify.py`, in the store), the other 3 read by eye. The uploader page was not opened this time.
-
-- Next: Mock 18, Sectional Set 17.
+- 26 Dec 2026, Mock 18: 18 questions with figures (Reasoning 8, Quant 10, of which 9 have a solution figure only). Checked against Mocks 1–17 and Sectional Sets 1–16. The repeat check stopped four questions (one ratio sum, one antonym, two spelling words), and reading the nearest old question of every line showed eight more of the same kind, so all were rewritten. Set 16 and one CHSL Tier 2 paper came into the shared bank before this mock was added; the check was run again with them, clean. All 50 Reasoning and Quant answers were solved again in code (`verify.py`, in the store). The uploader page was not opened this time.
+- Spelling: the check compares the wrong word alone, so search each wrong form in all papers before writing the sentence.
+- Next: Mock 19, Sectional Set 17.
