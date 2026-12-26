@@ -45,8 +45,9 @@ Numbers only. Never write question text here: this repo is public.
 | 39 | T3 | 80/64/16 | 2026-12-26 | 0 repeats, 16 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 40 | T4 | 80/64/16 | 2026-12-26 | 0 repeats, 17 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 41 | T1 | 80/64/16 | 2026-12-26 | 0 repeats, 28 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 42 | T2 | 80/64/16 | 2026-12-26 | 0 repeats, 14 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 42** – template T2 (`../upsi/2026/s2`), level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4).
+**Next: Mock 43** – template T3 (`../upsi/2026/s3`), level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -90,6 +91,19 @@ Numbers only. Never write question text here: this repo is public.
 | 36 | 36 / 86 / 136 / 186 | 80/64/16 | 2026-12-26 | 0 repeats, 12 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 37 (s37)** – ids 37 / 87 / 137 / 187, the second set of the level band of Sets 36-50 (Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4; 80/64/16 in all).
+
+## 2026-12-26 – Mock 42
+- 160 questions, template T2 (same topic at the same place 40/40/40/40), 80/64/16; hard by section 4/6/2/4; answers 40 each. 22 question images on 10 questions, 21 solution figures, all looked at (labels of two figures moved, a colour name fixed in seven). `verify.py` solved 78 of the 80 maths and reasoning answers, the mirror and water image questions by eye. `checks: none failed`.
+- Dedup against 121,010 records: 0 repeats, 14 kept with a written reason; the nearest old questions of every finished question and every replacement read by eye. The CPO papers of 2023 to 2026 and the current-affairs bank were compared too. About 25 finished questions were replaced because of that reading; the script had marked 2 of them.
+- The SI store (Sectional Set 36) and the CPO store (Mock 24, Sectional Set 24) changed during the build: all 160 compared with the 360 new rows; one partnership question and both image strings changed because of them. All five stores and the repo looked at again just before saving: no change.
+- Uploader test with a stub database (storage answers "not found" for new files): 160 EN + 160 HI, right ids, 320 answers equal to the key, all with solutions and tricks, 43 images, 0 errors.
+- Checked by web search: the two current-affairs facts, the new Income-tax Act 24, BSA 122, UP Revenue Code 39, HMA 13A, IT Act 13(1), LARR 32 with its Third Schedule, RTI 7(8), the foreign contribution law, one 1979 judgment. NOT confirmed on the web, general knowledge only: the other judgments, science, geography, computer, older history, one scheme year and the Hindi facts.
+- Lesson: a number-pair rule test must also put the ANSWER in place of the question mark and allow a full stop after the last number. Two of our rules were old ones that the first test had missed, one of them at the same place in Mock 26.
+- Lesson: test a letter rule on three-letter clusters too, not only on words; two rules came back that way.
+- Lesson: IT Act and data protection sections, the land acquisition Act and the State executive are nearly full; six finished law questions had to be replaced.
+- Lesson: "a helper joins later", "average of doubled numbers", "money put in every year", "part of the capital taken out", two equal instalments, broken goods and exchanged places in a row are full ideas.
+- Used now: right triangle 820-861-1189 (still free by script: 408-1190-1258, 632-1185-1343); walk orders of 7 North-L-R-L-R-L-L and North-L-R-R-L-R-L, of 8 East-L-L-R-L-R-L-L and North-R-R-L-R-L-L-R; turns NE +405 -225 +405, North +495 twice; relations daughter's daughter's son's wife, sister's husband's mother's father, mother's father's mother's brother; codes -5 +2 by turns, -4 +7 -3 repeated, 4 x place + 5, value 7 x place - 3, letter +6 / 7n - 2 / letter -5, capitals at multiples of 4; letter rules +3 -4 +7, +5 +2 -1 -4 -7, groups +7 -2 -3, odd letters +10 -5; mixed letters -8 with 5n - 2; number rules 5n^2 + 3, 13n + 9, b^2 - a x c, a^2 + 2b^2, 2n^3; series second difference 9 from 11, x2 / -8, +17 with -28, letters -4 with 2x - 5; image strings with digits 4-5-6 and 3-6-7; source words MOTORCYCLIST, SPRINKLER; tape round two equal tins; passage object: crutch.
+- Still free by script: walk starts of 7 North-R-R-R-L-R, North-L-L-R-L-R-L, North-R-L-R-L-L-L, East-L-L-L-R-R-R, East-L-R-L-L-R-L; relations father's mother's mother's father, mother's mother's father's father, mother's father's mother's father; digit rules a x b + c, a^3 + b + c, (a - b) x c, 2ac + b; number rules 13n - 2, 16n + 9, 3n^2 + 9, 4n^2 + 7.
 
 ## 2026-12-26 – Sectional Set 36
 - 4 x 40 questions, first set of the level band 36-50 (80/64/16); hard by section 4 / 6 / 2 / 4; answers 10 of each letter in every section. 22 question images on 10 questions, 23 solution figures, all looked at (labels of five figures moved after the first look). `verify.py` solved 77 maths and reasoning answers, 3 picture questions by eye; their answers are B, A and C. `checks: none failed`.
