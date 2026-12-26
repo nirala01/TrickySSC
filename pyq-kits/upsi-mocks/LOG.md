@@ -41,8 +41,9 @@ Numbers only. Never write question text here: this repo is public.
 | 35 | T3 | 90/57/13 | 2026-12-26 | 0 repeats, 29 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 36 | T4 | 80/64/16 | 2026-12-26 | 0 repeats, 16 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 37 | T1 | 80/64/16 | 2026-12-26 | 0 repeats, 25 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 38 | T2 | 80/64/16 | 2026-12-26 | 0 repeats, 21 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 38** – template T2 (`../upsi/2026/s2`), level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4).
+**Next: Mock 39** – template T3 (`../upsi/2026/s3`), level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -82,6 +83,18 @@ Numbers only. Never write question text here: this repo is public.
 | 32 | 32 / 82 / 132 / 182 | 90/57/13 | 2026-12-26 | 0 repeats, 13 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 33 (s33)** – ids 33 / 83 / 133 / 183, level band of Sets 26-35 (Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+
+## 2026-12-26 – Mock 38
+- 160 questions, template T2 (same topic at the same place 40/40/40/40), 80/64/16; hard by section 4/6/2/4; answers 40 each. 22 question images on 10 questions, 21 solution figures, all looked at (labels of one walk moved, one Venn square redrawn as a real square). `verify.py` solved 78 of the 80 maths and reasoning answers, the mirror and water image by eye. `checks: none failed`.
+- Dedup against 118,830 records (the private store of the CPO mocks was in the comparison, for the first time in a full mock): 0 repeats, 21 kept with a written reason; the nearest old questions of every draft and every replacement read by eye. The CPO papers of 2023 to 2026 and the current-affairs bank were compared too.
+- The CPO store changed twice during the build (Sectional Set 19, Mock 20): their 200 rows were run against this mock, no clash. The other four stores did not change; all five and the repo were looked at again just before saving.
+- Uploader test with a stub database (storage answers "not found" for new files): 160 EN + 160 HI, right ids, 320 answers equal to the key, all with solutions and tricks, 43 images, 0 errors, 1 warning.
+- Checked by web search: the two 2026 launches, Wild Life Act 55, land Act 2013 s.12-13, UP Revenue Code 55, Income-tax Act 2025 s.2 and s.23, IT Act 10A, the 2001 case on non-member ministers. NOT confirmed on the web, general knowledge only: the other Articles, Acts, sections and judgments, geography, science, computer, schemes and the Hindi facts.
+- Lesson: one algebra pair was the very same in the CPO store. Keep `ext/cpo.jsonl` in the comparison.
+- Lesson: the word "square" in a Venn stem needs equal sides in `draw.py`; check it by the four numbers, not by eye only.
+- Lesson: for word formation nearly every district name is used, also once inside another kind of question; the dedup marks it. Test ten names by script.
+- Lesson: the kit marks two turns when both angles stand anywhere in an old question. Free by script: the same angle twice (180, 180 is free; 315, 315 is used now).
+- Used now: right triangle 568-1065-1207 (still free by script: 820-861-1189, 408-1190-1258, 632-1185-1343, 488-915-1037, 627-1064-1235, 644-1035-1219); walk orders West-R-R-R-L-L-L, and with 8 walks North-L-L-R-L-L-R-L, West-R-L-R-R-L-R-R, North-L-R-L-R-R-L-L (most orders of 8 walks are still free); turns SE -225 +315 -225, NW +315 +315; codes -5 +7 +1, -4 +8 -1 repeated, -4 +1 by turns, 5 x place + 3, 7 x place - 4; letter-number +8 with 3x+2 and -3, -6 with 4x+1; letters -7 -4 -1 +2 +5; letter triple +7 -2; every fifth letter in capitals; number rules 3n^2 - 5, 14n + 3, 3n^2, 2ab + 3, a^2 + c^2 - b on digits; series rises from 11 by 15 more, +13 / x2, two series +19 / -26, letters -2 +7 +4, letter +7 with gaps 5 11 17; symbols moved to the end of a row; round seating with two persons facing away; four-link relations son's son's daughter's husband, brother's son's son's daughter, father's mother's mother's brother; image strings with digits 3-7-9 and 4-6-2; signs J R X M; words AMBEDKARNAGAR, SILVERSMITH, JHUNSI, BISWAN, ATARRA, HATA, NIGHASAN, KUNDA, PALIA, ETAH, OBRA, BHINGA, MATHURA, GONDA, RUDAULI, KUSHINAGAR; objects: tables clay toys, library readers, solar pumps, goats and cows; Venn candles and pillows, trekkers, houses of a lane, boatmen and storytellers; Articles 19(1)(c) (strike), 39(a), 164(4) (second time), 243ZG, State List 17; Sections 128 BSA, 55 Wild Life, 13 of the 2013 land Act, 26 RTI, 27 Hindu Marriage, 55 UP Revenue Code, 10A IT Act, 24 Water Act, 23 Income-tax Act 2025.
 
 ## 2026-12-26 – Mock 37
 - 160 questions, template T1 (same topic at the same place 40/40/40/40), 80/64/16; hard by section 4/6/2/4; answers 40 each. 20 question images on 12 questions, 24 solution figures, all looked at (labels of one walk moved, one Venn strip made wider). `verify.py` solved 78 of the 80 maths and reasoning answers, the mirror and water image by eye. `checks: none failed`.
