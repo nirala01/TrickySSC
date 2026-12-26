@@ -549,11 +549,10 @@ def main():
             if not any(x['kind'] == 'official' for x in p['sources']):
                 item['link'] = find_official_link(item)
             st['queue'].append(item)
-            if DEBUG:
-                log(f'    link: {item.get("link") or "(official notice / website)"}')
             st['alerted'][k] = NOW
             del st['pending'][k]
             log(f'QUEUED for digest: {k} <= {[s["site"] for s in p["sources"]]}')
+            log(f'    link: {item.get("link") or "(official notice / website)"}')
             queued += 1
         elif NOW - p['first'] > PENDING_TTL:
             log(f'dropped (single source for 24h): {k} <= {[s["site"] for s in p["sources"]]}')
