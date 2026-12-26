@@ -46,8 +46,9 @@ Numbers only. Never write question text here: this repo is public.
 | 40 | T4 | 80/64/16 | 2026-12-26 | 0 repeats, 17 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 41 | T1 | 80/64/16 | 2026-12-26 | 0 repeats, 28 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 42 | T2 | 80/64/16 | 2026-12-26 | 0 repeats, 14 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 43 | T3 | 80/64/16 | 2026-12-26 | 0 repeats, 18 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 43** – template T3 (`../upsi/2026/s3`), level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4).
+**Next: Mock 44** – template T4 (`../upsi/2026/s4`), level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -92,6 +93,18 @@ Numbers only. Never write question text here: this repo is public.
 | 37 | 37 / 87 / 137 / 187 | 80/64/16 | 2026-12-26 | 0 repeats, 16 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 38 (s38)** – ids 38 / 88 / 138 / 188, the third set of the level band of Sets 36-50 (Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4; 80/64/16 in all).
+
+## 2026-12-26 – Mock 43
+- 160 questions, template T3 (same topic at the same place 40/40/40/38), 80/64/16; hard by section 4/6/2/4; answers 40 each. 27 question images on 11 questions, 23 solution figures, all looked at (one turning figure drawn again, one label moved). `verify.py` solved 71 of the 80 maths and reasoning answers in code, the picture, table and graph questions by asserts and by eye. `checks: none failed`.
+- Dedup against 121,430 records: 0 repeats, 18 kept with a written reason; the three nearest old questions of every finished question and every replacement read by eye. The CPO papers of 2023 to 2026 and the current-affairs bank were compared too. About 25 finished questions were replaced because of that reading; the script had marked 1 of them.
+- The CPO store (Sectional Set 25) changed during the build: its 100 new rows read by eye and all 160 compared; nothing had to change. All five stores and the repo looked at again just before saving: no change.
+- Uploader test with a stub database (storage answers "not found" for new files): 160 EN + 160 HI, right ids, 320 answers equal to the key, all with solutions and tricks, 50 images, 0 errors.
+- Checked by web search: the current-affairs fact, BNSS 410, the Cattle-trespass, Charitable Endowments, Northern India Ferries and Cable Television Networks Acts, Motor Vehicles 110A, one 1985 judgment, one Constituent Assembly amendment. NOT confirmed on the web, general knowledge only: the other constitution history, geography, science, computer, economics, older history and the Hindi facts.
+- Lesson: a law or GK idea that had looked free as a topic came back as a repeat when the FINISHED sentence was run: 7 of 40 (acting offices, first office holders, a city term, a bank term, a preamble word).
+- Lesson: the "which is NOT" constitution place of T3 is nearly full (Preamble words, Article 15 grounds, posts, writs, federal features, committee members).
+- Lesson: letter-number series and three-link family chains come back with other names; count the relation in the old ANSWERS by script and take one with 0.
+- Used now: right triangles 632-1185-1343 and 408-1190-1258; walk orders of 7 East-L-L-L-R-R-R, East-L-R-L-L-R-L, North-R-R-R-L-R-L; turns West +450 -225; relations mother's mother's father's father, husband's mother's mother, mother's father's mother; codes +7 +1 -4 repeated, +9 -1 by turns, sum - 10; letters +1 -6 +8 -3; letter groups +5 -2 +6; letter to number 8x - 3; word to number 2 x first + 3 x last; number rules 13n - 2, a^2 + b x c on digits; series +39, x5 / -8, double plus 4 8 12 16 20, letters +3 +5 by turns, pairs +2 +4 +6 +8 with -1 -2 -3 -4, letter +5 with -8; x and - exchanged with 72 and 18; signs C K R V; image strings with digits 2-4-9 and 5-7-9; strip in half and then in three; words TELEGRAPHIST, CHIPMUNK, GURDASPUR; Venn umbrellas and black things, rivers, passports and volcanoes, basket makers and kabaddi players, hens and neem trees, typists and wrestlers; objects hand fans, lengths of four fields; passage object: bookbinder's thread.
+- Still free by script: right triangles 395-948-1027, 472-885-1003, 532-855-1007, 672-770-1022; walk orders of 7 North-L-L-R-L-R-L, North-R-L-R-L-L-L, East-R-L-R-R-L-R, South-L-R-L-R-L-R, West-L-R-L-R-L-R, West-R-R-L-R-R-R; relations father's mother's mother's father, mother's mother's father's mother, husband's mother's mother's father; digit rules a x b + c, a^3 + b + c, (a - b) x c, 2ac + b, a + b x c; number rules 16n + 9, 3n^2 + 9, 4n^2 + 7; letter shifts +2 -7, +6 -5 +1 repeated, +3 -7 +5 repeated, +8 -2 -3 +6; facing turns with 405, 450 or 495 beside 90 or 180.
 
 ## 2026-12-26 – Sectional Set 37
 - 4 x 40 questions, second set of the level band 36-50 (80/64/16); hard by section 4 / 6 / 2 / 4; answers 10 of each letter in every section. 22 question images on 10 questions, 23 solution figures, all looked at. `verify.py` solved 77 maths and reasoning answers, 3 picture questions by eye; their answers are C, B and C. `checks: none failed`.
