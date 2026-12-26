@@ -39,6 +39,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 | 12 | 55 / 35 / 10 | 26 Dec 2026 | clean in 6 of 6 runs (3 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
 | 13 | 55 / 35 / 10 | 26 Dec 2026 | clean in 6 of 6 runs (1 look-alike pair read and kept) | done, none failed | Feb – Dec 2026 | not yet |
 | 14 | 55 / 35 / 10 | 26 Dec 2026 | clean in 6 of 6 runs (10 look-alike pairs read and kept) | done, none failed | Jun – Dec 2026 | not yet |
+| 15 | 55 / 35 / 10 | 26 Dec 2026 | clean in 6 of 6 runs (10 look-alike pairs read and kept) | done, none failed | May – Dec 2026 | not yet |
 
 ## Notes for the next chat
 
@@ -104,4 +105,8 @@ Numbers only, never question text (public repo). Update after every mock and set
 - 26 Dec 2026, Mock 14: 19 questions with figures (Reasoning 8, Quant 11, of which 10 have a solution figure only). Checked against Mocks 1–13 and Sectional Sets 1–14. The repeat check stopped four questions (two code or word-formation source words, one rhombus sum, one idiom) and all were rewritten, with a few more of the same kind as older ones. The idiom repeat showed up only with PYTHONHASHSEED 6; the first five seeds passed it. Set 14 and two papers of other exams came into the stores before this mock was added: their question lines were read and nothing had to change. 41 of the 50 Reasoning and Quant answers were solved again in code, the other 9 read by eye. The uploader page was not opened this time.
 - Never stop at three or four clean seeds: run all six, and all six again after any change of text or bank.
 - `checks.py` counts a General Awareness stem with the word "match" as a match-the-pairs question: say "game" or "bout" in sports questions.
-- Next: Mock 15, Sectional Set 15.
+- 26 Dec 2026, Sectional Set 15 (Test 15 of the four sections, the last one of the Selection level): 19 questions with figures (Reasoning 7, Quant 12, of which 11 have a solution figure only); General Awareness and English have no docx. Checked against Mocks 1–14 and Sets 1–14. About 300 drafts and words were tried with `find` and `word` before writing, and still the repeat check stopped 19 questions in three rounds (sums with numbers already used, constitution and plan facts, a spelling word, an antonym, two reported sentences, one answer drawing), all rewritten. Two papers of other exams came into the shared bank before this set was added: their lines were searched for the facts and sums of this set, none was the same. 44 of the 50 Reasoning and Quant answers were solved again in code, the other 6 read by eye. The uploader page was not opened this time.
+- Even odd-looking numbers are used: three compound interest sums in a row had the same sum of money and rate as a Group D or UP SI mock. Count the principal with `word` (written with its comma, as "34,400") before writing the sum; zero hits is the only safe count.
+- An answer drawing can be stopped too: one option of the embedded figure was the same parallelogram as an option of Set 14. Give the wrong options new shapes, not only the hidden one.
+- For a reported-speech question count the whole spoken sentence with `find`: the speaker and listener pairs "inspector and driver", "tourist and guard", "clerk and me" and the words "last night" are all used.
+- Next: Mock 15, Sectional Set 16.
