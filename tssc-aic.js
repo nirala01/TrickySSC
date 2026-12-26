@@ -412,6 +412,7 @@ export const round = SERIES.cgl.round, hasRound = SERIES.cgl.hasRound, nextRound
      <div data-aic="past"></div>     finished rounds with leaderboard and free-mock links (challenge page)
      <tbody data-aic="schedule">     the coming rounds
      <span data-aic-count>           how many students have registered
+     <div data-aic="mini"></div>     small banner with one row per exam (home page, under the sample result; TSSC-AICMINI-V1)
      <div data-aic="banner"></div>   wide strip          <div data-aic="strip"></div>   slim strip
    and   <body data-aic-popup>  switches on the challenge pop-up (both series in one pop-up).     */
 const CSS = `.aicB{font-family:'Hind',system-ui,sans-serif;box-sizing:border-box;border-radius:16px;color:#fff;position:relative;overflow:hidden;
@@ -556,6 +557,17 @@ button.aicT-btn{cursor:pointer;font-family:'Rajdhani',sans-serif}
 .aicC-act .aicB-ok{min-height:36px;font-size:.9rem;flex:1 1 auto}
 .aicC-act .aicC-more{flex:none;color:#DDD6FE;font-size:.8rem;font-weight:700;text-decoration:underline;padding:4px 2px}
 .aicDuo-both{margin-top:12px;width:100%;position:relative;z-index:1}
+.aicB.aicM{padding:12px 14px 13px}
+.aicM-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}
+.aicM-top b{font-family:'Baloo 2','Rajdhani',sans-serif;font-weight:800;font-size:1.08rem;line-height:1.2;color:#fff}
+.aicM-top b em{font-style:normal;color:#FDE68A}
+.aicM-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:7px 8px 7px 11px;border-radius:11px;background:rgba(255,255,255,.12);position:relative;z-index:1}
+.aicM-row>div{min-width:0}
+.aicM-row>div a{display:block;color:#fff;font-weight:700;font-size:.9rem;line-height:1.3;text-decoration:none}
+.aicM-row>div a:hover{text-decoration:underline}
+.aicM-row small{display:block;color:#E9D5FF;font-size:.78rem;line-height:1.35}
+.aicM-row .aicB-btn{flex:none;min-height:36px;min-width:88px;padding:6px 12px;font-size:.92rem;box-shadow:none}
+html.tssc-dark .aicM-row .aicB-btn{background:#F59E0B!important;color:#1E1B4B!important}
 .aicDuo-foot{font-size:.76rem;color:#DDD6FE;margin:10px 0 0;line-height:1.45;position:relative;z-index:1}
 `;
 function injectCss() { if (document.getElementById('aicCss')) return; const s = document.createElement('style'); s.id = 'aicCss'; s.textContent = CSS; document.head.appendChild(s); }
@@ -690,6 +702,37 @@ function duoHtml(list) {
     + '<div class="aicB-err" data-aic-err hidden style="position:relative;z-index:1;margin-top:6px"></div>'
     + '<p class="aicDuo-foot">Registration is free, one time for each exam, and never closes.</p></div>';
 }
+
+/* TSSC-AICMINI-V1 (2026-12-26) — the small home page banner: one row per exam, one button per row.
+   It never disappears: when a series has ended, its last paper is still open and keeps its row. */
+async function miniState(S) {
+  const t = now(), L = S.liveRound(t), uid = currentUid();
+  if (!L) return { S, n: 1, r: S.round(1), live: false, reg: uid ? await S.regAt(uid) : 0, done: null, t };
+  const [reg, done] = uid ? await Promise.all([S.regAt(uid), S.participated(L, uid)]) : [0, null];
+  return { S, n: L, r: S.round(L), live: true, reg, done, t, nx: S.hasRound(L + 1) ? S.round(L + 1) : null };
+}
+function miniRow(x) {
+  const S = x.S, D = S.def, link = (href, label) => '<a class="aicB-btn" href="' + href + '">' + label + '</a>';
+  let sub = 'Mock ' + x.n + ' · ' + (D.paperMin > 60 ? '2 hr 15 min' : D.paperMin + ' min') + ' · free', btn;
+  if (!x.live) { sub = 'Mock 1 goes live ' + fmtShort(x.r.start) + ', 9 am'; btn = x.reg ? link(D.page, 'Details') : regBtnHtml(D.key, 'Register'); }
+  else if (x.done && x.t < x.r.resultAt) { sub = 'Mock ' + x.n + ' submitted · result ' + fmtShort(x.r.resultAt) + ', 9 am'; btn = link(D.page, 'Details'); }
+  else if (x.done) { sub = x.nx ? 'Mock ' + (x.n + 1) + ' goes live ' + fmtShort(x.nx.start) + ', 9 am' : 'Mock ' + x.n + ' result is out'; btn = link(S.resultUrl(x.n, x.done), 'Result →'); }
+  else btn = x.reg ? link(S.testUrl(x.n, 'en'), 'Start →') : regBtnHtml(D.key, 'Register');
+  return '<div class="aicM-row" data-aic-mini="' + D.key + '"><div><a href="' + D.page + '">' + D.name + '</a><small>' + sub + '</small></div>' + btn + '</div>';
+}
+async function paintMini(el) {
+  const list = await Promise.all(ORDER.map(k => miniState(SERIES[k])));
+  const live = list.some(x => x.live && !x.done);
+  el.innerHTML = '<div class="aicB aicM"><div class="aicM-top"><b>All India <em>Challenge Mocks</em></b>'
+    + (live ? '<span class="aicC-chip live">Live now</span>' : '') + '</div>' + list.map(miniRow).join('')
+    + '<div class="aicB-err" data-aic-err hidden style="position:relative;z-index:1;margin-top:6px"></div></div>';
+  bindRegister(el);
+  /* a paper going live while the page is open changes the row by itself */
+  clearTimeout(_miniTimer);
+  const t = now(), at = list.map(x => x.live ? (x.nx ? x.nx.start : 0) : x.r.start).concat(list.map(x => x.done ? x.r.resultAt : 0)).filter(v => v > t);
+  if (at.length) { const d = Math.min(...at) - t; if (d < 12 * H) _miniTimer = setTimeout(render, d + 1200); }
+}
+let _miniTimer = 0;
 
 let _busy = false;
 async function onRegisterClick(btn) {
@@ -872,6 +915,7 @@ export function render() {
       Object.keys(states).forEach(k => { const st = states[k];
         if (st && st.kind === 'live') SERIES[k].hasLang(st.n, 'hi').then(ok => { if (!ok) document.querySelectorAll('[data-aic-hi="' + k + '"]').forEach(a => a.remove()); }); });
       document.querySelectorAll('[data-aic="past"]').forEach(el => paintPast(el).catch(() => {}));
+      await Promise.all([...document.querySelectorAll('[data-aic="mini"]')].map(el => paintMini(el).catch(() => {})));
       paintSchedule().catch(() => {});
       document.querySelectorAll('[data-aic="papers"]').forEach(el => paintPapers(el).catch(() => {}));
       paintCount();
