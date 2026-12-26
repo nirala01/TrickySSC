@@ -42,13 +42,22 @@ jobs:
             line="$mark | $name | HTTP $code | ${size}B | ${secs}s | ${title:-$err}"
             echo "$line"
             echo "$line" >> summary.txt
-            case "$name" in *feed*|*robots*) head -c 1500 "$out" | tr -s '\n' ' ' | sed 's/></>\n</g' | head -25; echo;; esac
+            case "$name" in *robots*) head -c 2500 "$out" | tr -s '\n' ' ' | sed 's/></>\n</g' | head -25; echo;; esac
           done <<'EOF'
-          adda-govtjobs        https://www.adda247.com/exams/government-jobs/
-          adda-exams-feed      https://www.adda247.com/exams/feed/
-          adda-govtjobs-feed   https://www.adda247.com/exams/government-jobs/feed/
-          adda-jobs-feed       https://www.adda247.com/jobs/feed/
-          adda-robots          https://www.adda247.com/robots.txt
+          jagranjosh-govtjobs  https://www.jagranjosh.com/government-jobs
+          jagranjosh-robots    https://www.jagranjosh.com/robots.txt
+          freejobalert         https://www.freejobalert.com/
+          freejobalert-robots  https://www.freejobalert.com/robots.txt
+          sarkariexam          https://www.sarkariexam.com/
+          sarkariexam-robots   https://www.sarkariexam.com/robots.txt
+          careers360-news      https://news.careers360.com/
+          careers360-robots    https://news.careers360.com/robots.txt
+          shiksha-sarkari      https://www.shiksha.com/sarkari-exams/articles
+          shiksha-robots       https://www.shiksha.com/robots.txt
+          indianexpress-jobs   https://indianexpress.com/section/jobs/
+          indianexpress-robots https://indianexpress.com/robots.txt
+          ndtv-jobs            https://www.ndtv.com/education/jobs
+          ndtv-robots          https://www.ndtv.com/robots.txt
           EOF
 
       - name: Keep the pages for inspection
