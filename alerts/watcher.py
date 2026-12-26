@@ -1,0 +1,419 @@
+#!/usr/bin/env python3
+"""TrickySSC exam alerts watcher  (TSSC-EXAMALERTS-V1)
+
+Every run:
+  1. Reads the admin's Approve / Skip taps on earlier alerts and posts approved ones to the channel.
+  2. Reads the sources below, finds headlines that are new since the last run.
+  3. Groups headlines by a key: body + exam + event (e.g. "RRB | NTPC UG | admit card").
+     A key is sent to the admin for approval when
+       - 2 or more NEWS sites report it, or
+       - an OFFICIAL site reports it.
+     A key seen on only one news site waits up to 24 hours for a second site, then is dropped.
+  4. Saves its state to state.json (kept on the "alerts-state" branch by the workflow).
+
+Posts are written in our own words and link the official website, never the news sites.
+Needs env: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (channel), TELEGRAM_ADMIN_ID.
+Standard library only.
+"""
+import hashlib
+import html
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+STATE_FILE = os.environ.get('ALERTS_STATE', 'state.json')
+DRY_RUN = os.environ.get('DRY_RUN', '') == '1'
+DEBUG = os.environ.get('DEBUG', '') == '1'
+TOKEN = (os.environ.get('TELEGRAM_BOT_TOKEN') or '').strip()
+CHANNEL = (os.environ.get('TELEGRAM_CHAT_ID') or '').strip()
+ADMIN = (os.environ.get('TELEGRAM_ADMIN_ID') or '').strip()
+
+NOW = int(time.time())
+DAY = 86400
+PENDING_TTL = DAY            # single-source keys wait this long for a second site
+REALERT_AFTER = 45 * DAY     # same key is not alerted again within this window
+FAIL_ALERT_AT = 12           # consecutive failed runs before the admin is told (about 6 hours)
+
+UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+      '(KHTML, like Gecko) Chrome/131.0 Safari/537.36')
+
+# name: (url, kind, body for official sources)
+SOURCES = {
+    'ssc-er':       ('https://sscer.org/', 'official', 'SSC'),
+    'ssc-nr':       ('https://sscnr.nic.in/', 'official', 'SSC'),
+    'ssc-wr':       ('https://sscwr.net/', 'official', 'SSC'),
+    'ssc-nwr':      ('https://sscnwr.org/', 'official', 'SSC'),
+    'uppbpb':       ('https://uppbpb.gov.in/', 'official', 'UP Police'),
+    'freejobalert': ('https://www.freejobalert.com/', 'news', None),
+    'jagranjosh':   ('https://www.jagranjosh.com/government-jobs', 'news', None),
+    'sarkariexam':  ('https://www.sarkariexam.com/', 'news', None),
+    'adda247':      ('https://www.adda247.com/exams/government-jobs/', 'news', None),
+}
+NEWS_NAMES = {'freejobalert': 'FreeJobAlert', 'jagranjosh': 'Jagran Josh',
+              'sarkariexam': 'SarkariExam', 'adda247': 'Adda247'}
+OFFICIAL_NAMES = {'ssc-er': 'SSC Eastern Region', 'ssc-nr': 'SSC Northern Region',
+                  'ssc-wr': 'SSC Western Region', 'ssc-nwr': 'SSC North Western Region',
+                  'uppbpb': 'UPPRPB'}
+
+# ---------- classification ----------
+BODY = [
+    ('UPSSSC', r'\bUP ?SSSC\b'),
+    ('UP Police', r'\bUP ?Police\b|\bUPPRPB\b|\bUPPBPB\b'),
+    ('RRB', r'\bRRB\b|\bRailway Recruitment Board\b'),
+    ('SSC', r'\bSSC\b|Staff Selection Commission'),
+]
+EXCLUDE = (r'IBPS|Navy|Army|Air ?Force|Goa SSC|\bOSSC\b|\bHSSC\b|\bAPSSB\b|\bJSSC\b|\bBSSC\b|\bPSSSB\b'
+           r'|\bRRC\b|Konkan|NTPC (Ltd|Limited|Assistant Officer|Executive)|Apprentice|Syllabus|Exam Pattern'
+           r'|Salary|Previous Year|Mock Test|Preparation|Books?\b|Tender|E-?mail ID|Dossier')
+EXAM = [
+    ('Exam Calendar', r'Exam Calendar|Calendar of Exam|परीक्षा कैलेंडर'),
+    ('NTPC UG', r'NTPC.*(\bUG\b|Under ?graduate|10\+2|Inter)'),
+    ('NTPC Graduate', r'NTPC.*Graduate'),
+    ('NTPC', r'NTPC'),
+    ('Group D', r'Group ?D|Level ?1\b'),
+    ('ALP', r'\bALP\b|Assistant Loco'),
+    ('Technician', r'Technician'),
+    ('Section Controller', r'Section Controller'),
+    ('Station Master', r'Station Master'),
+    ('JE', r'\bJE\b|Junior Engineer'),
+    ('Paramedical', r'Paramedical'),
+    ('Ministerial & Isolated', r'Ministerial|Isolated'),
+    ('CHSL', r'\bCHSL\b|Higher Secondary'),
+    ('CGL', r'\bCGL\b|Combined Graduate'),
+    ('MTS', r'\bMTS\b|Multi[- ]Task'),
+    ('GD Constable', r'\bGD\b|Constable \(GD\)'),
+    ('CPO / Delhi Police SI', r'\bCPO\b|Sub-?Inspector.*(Delhi|CAPF)|\bSI\b.*(Delhi|CAPF)'),
+    ('Delhi Police Constable', r'Delhi Police Constable'),
+    ('Stenographer', r'Steno'),
+    ('JHT', r'\bJHT\b|Hindi Translator'),
+    ('Selection Post', r'Selection Post|Phase[- ]?[XIV]+'),
+    ('SI', r'\bSI\b|Sub-?Inspector|Daroga|उपनिरीक्षक|दरोगा'),
+    ('Constable', r'Constable|Sipahi|आरक्षी|सिपाही'),
+    ('Jail Warder', r'Jail Warder|Warder|बंदीरक्षक|जेल वार्डर'),
+    ('Computer Operator', r'Computer Operator'),
+    ('PET', r'\bPET\b(?!/| ?PST)'),
+    ('Junior Assistant', r'Junior Assistant'),
+    ('VDO / Gram Panchayat Adhikari', r'\bVDO\b|Gram Panchayat|Gram Vikas'),
+    ('Lekhpal', r'Lekhpal'),
+    ('Forest Guard', r'Forest Guard'),
+    ('Pharmacist', r'Pharmacist'),
+    ('Auditor / Asst Accountant', r'Auditor|Assistant Accountant'),
+    ('Livestock Extension Officer', r'Livestock'),
+    ('Vidhan Bhawan Guard', r'Vidhan Bhawan'),
+    ('Inter Level', r'Inter Level'),
+]
+EVENT = [
+    ('Exam City Slip', r'City (Intimation|Slip|Details)'),
+    ('Admit Card', r'Admit Card|Hall Ticket|Call Letter|e-?Admit|प्रवेश ?पत्र|एडमिट कार्ड'),
+    ('Answer Key', r'Answer Key|Response Sheet|उत्तर ?कुंजी|आंसर की'),
+    ('Result', r'Result|Marks|Merit List|Selection List|Cut ?off|Score ?Card|परिणाम|रिजल्ट'),
+    ('Exam Date', r'Exam Date|Exam Schedule|Schedule of|Exam Calendar|Calendar|Re-?schedul|Postpone|परीक्षा (तिथि|कार्यक्रम)'),
+    ('Notification', r'Notification|Notice of .*Exam|Online Form|Apply Online|Vacanc|Recruitment|Advertisement|विज्ञप्ति|अधिसूचना|भर्ती'),
+]
+EMOJI = {'SSC': '📢', 'RRB': '🚆', 'UPSSSC': '📝', 'UP Police': '👮'}
+OFFICIAL_SITE = {
+    'SSC': 'https://ssc.gov.in',
+    'RRB': 'https://www.rrbapply.gov.in (and your regional RRB website)',
+    'UPSSSC': 'https://upsssc.gov.in',
+    'UP Police': 'https://uppbpb.gov.in',
+}
+EVENT_LINE = {
+    'Exam City Slip': 'Exam city details are out. Check your exam city and date.',
+    'Admit Card': 'Admit cards are out. Download yours from the official website.',
+    'Answer Key': 'The answer key is out. Check it and raise objections before the last date.',
+    'Result': 'The result is out. Check it on the official website.',
+    'Exam Date': 'Exam dates / schedule are out. Check the official notice for details.',
+    'Notification': 'The official notification is out. Check eligibility and last date before applying.',
+}
+PRACTICE = {
+    ('SSC', 'CGL'): 'https://trickyssc.com/ssc-cgl-mock-test.html',
+    ('SSC', 'CHSL'): 'https://trickyssc.com/ssc-chsl-mock-test.html',
+    ('SSC', 'MTS'): 'https://trickyssc.com/ssc-mts.html',
+    ('SSC', 'GD Constable'): 'https://trickyssc.com/ssc-gd.html',
+    ('SSC', 'CPO / Delhi Police SI'): 'https://trickyssc.com/ssc-cpo-2026.html',
+    ('RRB', 'NTPC UG'): 'https://trickyssc.com/rrb-ntpc-ug.html',
+    ('RRB', 'NTPC Graduate'): 'https://trickyssc.com/rrb-ntpc-mock-test.html',
+    ('RRB', 'Group D'): 'https://trickyssc.com/rrb-group-d.html',
+    ('RRB', 'Station Master'): 'https://trickyssc.com/rrb-station-master.html',
+    ('RRB', 'Section Controller'): 'https://trickyssc.com/rrb-station-master.html',
+    ('UP Police', 'Constable'): 'https://trickyssc.com/up-police-constable-2026.html',
+}
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def norm_space(s):
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def classify(text, forced_body=None):
+    """Return (body, exam, event) or None."""
+    if re.search(EXCLUDE, text, re.I):
+        return None
+    body = forced_body or next((n for n, r in BODY if re.search(r, text, re.I)), None)
+    if not body:
+        return None
+    event = next((n for n, r in EVENT if re.search(r, text, re.I)), None)
+    if not event:
+        return None
+    exam = next((n for n, r in EXAM if re.search(r, text, re.I)), None)
+    if body == 'RRB' and exam in ('GD Constable', 'CGL', 'CHSL', 'MTS', 'Constable', 'SI'):
+        exam = None
+    if body == 'UP Police' and exam in ('CPO / Delhi Police SI',):
+        exam = 'SI'
+    if body in ('SSC', 'RRB') and exam in ('Lekhpal', 'VDO / Gram Panchayat Adhikari', 'Jail Warder'):
+        return None
+    if not exam:
+        return None
+    # skip clearly old items (a year two or more years back, and no recent year)
+    years = [int(y) for y in re.findall(r'\b(20[12]\d)\b', text)]
+    this_year = time.gmtime(NOW).tm_year
+    if years and max(years) <= this_year - 2:
+        return None
+    return (body, exam, event)
+
+
+# ---------- fetching ----------
+def fetch(url):
+    req = urllib.request.Request(url, headers={
+        'User-Agent': UA, 'Accept': 'text/html,*/*', 'Accept-Language': 'en-IN,en;q=0.9'})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        raw = r.read(4_000_000)
+        cs = r.headers.get_content_charset() or 'utf-8'
+    return raw.decode(cs, errors='ignore')
+
+
+ANCHOR = re.compile(r'<a\b[^>]*?href\s*=\s*["\']([^"\']+)["\'][^>]*>(.*?)</a>', re.S | re.I)
+
+
+def headlines(page, base):
+    out, seen = [], set()
+    for href, inner in ANCHOR.findall(page):
+        txt = norm_space(html.unescape(re.sub(r'<[^>]+>', ' ', inner)))
+        if len(txt) < 12 or len(txt) > 300 or txt in seen:
+            continue
+        if href.startswith(('javascript:', 'mailto:', '#')):
+            continue
+        seen.add(txt)
+        out.append((txt, urllib.parse.urljoin(base, href)))
+    return out
+
+
+# ---------- telegram ----------
+def tg(method, **params):
+    if not TOKEN:
+        return None
+    data = json.dumps(params).encode()
+    req = urllib.request.Request(f'https://api.telegram.org/bot{TOKEN}/{method}', data=data,
+                                 headers={'Content-Type': 'application/json'})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            res = json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        try:
+            res = json.loads(e.read().decode())
+        except Exception:
+            res = {'ok': False, 'description': str(e)}
+    except Exception as e:
+        res = {'ok': False, 'description': str(e)}
+    if not res.get('ok'):
+        log(f'telegram {method} failed: {str(res.get("description"))[:200]}')
+    return res
+
+
+def esc(s):
+    return html.escape(s, quote=False)
+
+
+def build_post(key):
+    body, exam, event = key
+    lines = [f'{EMOJI.get(body, "📢")} <b>{esc(body)} {esc(exam)}: {esc(event)}</b>',
+             '', esc(EVENT_LINE.get(event, '')), '',
+             f'🔗 Official: {esc(OFFICIAL_SITE[body])}']
+    prac = PRACTICE.get((body, exam))
+    lines.append(f'📝 Free practice: {prac or "https://trickyssc.com"}')
+    lines.append('')
+    lines.append('Join: @trickyssc')
+    return '\n'.join(lines)
+
+
+def admin_text(alert):
+    srcs = []
+    for s in alert['sources']:
+        name = OFFICIAL_NAMES.get(s['site']) or NEWS_NAMES.get(s['site'], s['site'])
+        tag = 'official' if s['site'] in OFFICIAL_NAMES else 'news'
+        srcs.append(f'• {esc(name)} ({tag}): <a href="{esc(s["url"])}">{esc(s["title"][:140])}</a>')
+    return ('🆕 <b>New exam alert — approve?</b>\n\n'
+            '<b>Post that will go to the channel:</b>\n'
+            '────────────\n' + alert['post'] + '\n────────────\n\n'
+            '<b>Seen on:</b>\n' + '\n'.join(srcs) +
+            '\n\nCheck the official site before approving.')
+
+
+def buttons(aid):
+    return {'inline_keyboard': [[{'text': '✅ Approve', 'callback_data': f'ap:{aid}'},
+                                 {'text': '❌ Skip', 'callback_data': f'sk:{aid}'}]]}
+
+
+# ---------- state ----------
+def load_state():
+    try:
+        with open(STATE_FILE, encoding='utf-8') as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def save_state(st):
+    with open(STATE_FILE, 'w', encoding='utf-8') as f:
+        json.dump(st, f, ensure_ascii=False, indent=1, sort_keys=True)
+
+
+def kstr(key):
+    return ' | '.join(key)
+
+
+def process_taps(st):
+    """Handle Approve / Skip taps from the admin."""
+    if not TOKEN or not ADMIN:
+        return
+    res = tg('getUpdates', offset=st.get('update_offset', 0), timeout=0,
+             allowed_updates=['callback_query'])
+    if not res or not res.get('ok'):
+        return
+    for u in res.get('result', []):
+        st['update_offset'] = u['update_id'] + 1
+        cq = u.get('callback_query')
+        if not cq:
+            continue
+        if str(cq.get('from', {}).get('id')) != ADMIN:
+            tg('answerCallbackQuery', callback_query_id=cq['id'], text='Not allowed')
+            continue
+        action, _, aid = (cq.get('data') or '').partition(':')
+        alert = st.get('alerts', {}).get(aid)
+        msg = cq.get('message') or {}
+        if not alert or alert.get('status') != 'waiting':
+            tg('answerCallbackQuery', callback_query_id=cq['id'], text='Already handled')
+            continue
+        if action == 'ap':
+            if DRY_RUN:
+                ok = True
+            else:
+                r = tg('sendMessage', chat_id=CHANNEL, text=alert['post'], parse_mode='HTML',
+                       link_preview_options={'is_disabled': True})
+                ok = bool(r and r.get('ok'))
+            alert['status'] = 'posted' if ok else 'waiting'
+            note = '✅ Posted to the channel' if ok else '⚠️ Posting failed, tap Approve again'
+        else:
+            alert['status'] = 'skipped'
+            note = '❌ Skipped'
+        alert['handled_at'] = NOW
+        tg('answerCallbackQuery', callback_query_id=cq['id'], text=note)
+        if msg.get('message_id'):
+            tg('editMessageText', chat_id=msg['chat']['id'], message_id=msg['message_id'],
+               text=admin_text(alert) + f'\n\n<b>{note}</b>', parse_mode='HTML',
+               link_preview_options={'is_disabled': True})
+
+
+def main():
+    if not DRY_RUN and (not TOKEN or not ADMIN or not CHANNEL):
+        log('Missing TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID / TELEGRAM_ADMIN_ID')
+        return 1
+    st = load_state()
+    first_run = not st.get('seen')
+    st.setdefault('seen', {})        # headline hash -> first seen time
+    st.setdefault('pending', {})     # key -> {first, sources:[...]}
+    st.setdefault('alerted', {})     # key -> time alerted (or baseline)
+    st.setdefault('alerts', {})      # id -> alert
+    st.setdefault('fails', {})       # source -> consecutive fails
+
+    process_taps(st)
+
+    new_items = []
+    for name, (url, kind, fbody) in SOURCES.items():
+        try:
+            page = fetch(url)
+            items = headlines(page, url)
+            st['fails'][name] = 0
+        except Exception as e:
+            st['fails'][name] = st['fails'].get(name, 0) + 1
+            log(f'{name}: FAILED ({str(e)[:120]}) fails={st["fails"][name]}')
+            if st['fails'][name] == FAIL_ALERT_AT and name != 'adda247':
+                tg('sendMessage', chat_id=ADMIN,
+                   text=f'⚠️ Exam alerts: {name} ({url}) has not loaded for about 6 hours.')
+            continue
+        n_new = 0
+        for title, link in items:
+            slug = urllib.parse.urlparse(link).path.replace('-', ' ').replace('_', ' ')
+            key = classify(f'{title} {slug}', fbody if kind == 'official' else None)
+            if not key:
+                continue
+            if DEBUG:
+                log(f'  [{name}] {kstr(key)}  ::  {title[:120]}')
+            h = hashlib.sha1(f'{name}|{title}'.encode()).hexdigest()[:16]
+            if h in st['seen']:
+                continue
+            st['seen'][h] = NOW
+            n_new += 1
+            new_items.append((name, kind, key, title, link))
+        log(f'{name}: ok, {len(items)} links, {n_new} new relevant')
+
+    if first_run and not DRY_RUN:
+        for name, kind, key, title, link in new_items:
+            st['alerted'][kstr(key)] = NOW
+        log(f'First run: marked {len(new_items)} current headlines as already seen. No alerts sent.')
+        st['last_run'] = NOW
+        save_state(st)
+        return 0
+
+    for name, kind, key, title, link in new_items:
+        k = kstr(key)
+        p = st['pending'].setdefault(k, {'first': NOW, 'sources': []})
+        if not any(s['site'] == name for s in p['sources']):
+            p['sources'].append({'site': name, 'kind': kind, 'title': title, 'url': link})
+
+    sent = 0
+    for k, p in list(st['pending'].items()):
+        last = st['alerted'].get(k)
+        if last and NOW - last < REALERT_AFTER:
+            del st['pending'][k]
+            continue
+        news = {s['site'] for s in p['sources'] if s['kind'] == 'news'}
+        official = any(s['kind'] == 'official' for s in p['sources'])
+        if official or len(news) >= 2:
+            key = tuple(k.split(' | '))
+            aid = hashlib.sha1(f'{k}|{NOW}'.encode()).hexdigest()[:10]
+            alert = {'key': k, 'post': build_post(key), 'sources': p['sources'],
+                     'status': 'waiting', 'created': NOW}
+            st['alerts'][aid] = alert
+            st['alerted'][k] = NOW
+            del st['pending'][k]
+            log(f'ALERT {aid}: {k} <= {[s["site"] for s in p["sources"]]}')
+            if not DRY_RUN:
+                tg('sendMessage', chat_id=ADMIN, text=admin_text(alert), parse_mode='HTML',
+                   link_preview_options={'is_disabled': True}, reply_markup=buttons(aid))
+            sent += 1
+        elif NOW - p['first'] > PENDING_TTL:
+            log(f'dropped (single source for 24h): {k} <= {[s["site"] for s in p["sources"]]}')
+            del st['pending'][k]
+
+    # housekeeping
+    st['seen'] = {h: t for h, t in st['seen'].items() if NOW - t < 120 * DAY}
+    st['alerted'] = {k: t for k, t in st['alerted'].items() if NOW - t < 120 * DAY}
+    st['alerts'] = {a: v for a, v in st['alerts'].items() if NOW - v['created'] < 30 * DAY}
+    st['last_run'] = NOW
+    if not DRY_RUN:
+        save_state(st)
+    log(f'Done. {sent} alert(s) sent, {len(st["pending"])} waiting for a second source.')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

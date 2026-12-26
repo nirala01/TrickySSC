@@ -1,0 +1,70 @@
+name: Exam alerts
+
+# TSSC-EXAMALERTS-V1
+# Every 15 minutes: reads official SSC regional sites + UPPRPB and four job-news sites,
+# sends new SSC / RRB / UPSSSC / UP Police notices PRIVATELY to the admin with
+# Approve / Skip buttons, and posts approved ones to the channel.
+# News-site headlines need 2 sites to agree; an official site alone is enough.
+# Script: alerts/watcher.py. State is kept on the "alerts-state" branch (not main,
+# so the website is not rebuilt every 15 minutes).
+#
+# Secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (channel), TELEGRAM_ADMIN_ID (you).
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: print what it finds, send and save nothing'
+        type: boolean
+        default: false
+
+concurrency:
+  group: exam-alerts
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: alerts
+          fetch-depth: 1
+
+      - name: Load saved state
+        run: |
+          if git fetch -q --depth 1 origin alerts-state 2>/dev/null; then
+            git show FETCH_HEAD:state.json > alerts/state.json && echo "state loaded ($(wc -c < alerts/state.json) bytes)"
+          else
+            echo "no saved state yet: first run will only record current headlines"
+          fi
+
+      - name: Run watcher
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_ADMIN_ID: ${{ secrets.TELEGRAM_ADMIN_ID }}
+          ALERTS_STATE: alerts/state.json
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          DEBUG: ${{ inputs.dry_run && '1' || '' }}
+        run: python3 alerts/watcher.py
+
+      - name: Save state
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f alerts/state.json ] || exit 0
+          d="$RUNNER_TEMP/state"; mkdir -p "$d"; cp alerts/state.json "$d/state.json"
+          cd "$d"
+          git init -q -b alerts-state
+          git add state.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "exam alerts state $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:alerts-state
+          echo "state saved"
