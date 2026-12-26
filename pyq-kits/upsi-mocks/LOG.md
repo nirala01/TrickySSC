@@ -81,8 +81,20 @@ Numbers only. Never write question text here: this repo is public.
 | 30 | 30 / 80 / 130 / 180 | 90/57/13 | 2026-12-26 | 0 repeats, 12 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 31 | 31 / 81 / 131 / 181 | 90/57/13 | 2026-12-26 | 0 repeats, 13 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 32 | 32 / 82 / 132 / 182 | 90/57/13 | 2026-12-26 | 0 repeats, 13 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 33 | 33 / 83 / 133 / 183 | 90/57/13 | 2026-12-26 | 0 repeats, 14 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next sectional set: Set 33 (s33)** – ids 33 / 83 / 133 / 183, level band of Sets 26-35 (Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+**Next sectional set: Set 34 (s34)** – ids 34 / 84 / 134 / 184, level band of Sets 26-35 (Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+
+## 2026-12-26 – Sectional Set 33
+- 4 x 40 questions, level band 26-35 (eighth set of it); hard by section 3 / 6 / 1 / 3; answers 10 of each letter in every section. 22 question images on 10 questions, 23 solution figures, all looked at (one cut label, three covered labels and one text outside its box moved after the first look). `verify.py` solved 77 maths and reasoning answers, 3 picture questions by eye; their answers are A, A and D. `checks: none failed`.
+- Dedup against 118,990 records: 0 repeats, 14 kept with a written reason; the three nearest old questions of all 160 read by eye. After the first full reading 14 maths and reasoning questions were changed again, although the script had marked only 3 of them.
+- The CPO store (Mock 20, Sectional Set 19) and the SI store (Mock 38) changed during the build, and a new chapter (Installments) came into the repo. Their question lists were read by eye: one syllogism had the same chain as CPO Mock 20 and one best-diagram question the same picture as SI Mock 38; both replaced, the script had marked neither. The other three stores did not change.
+- Uploader test with a test database: 4 tests of 40, right ids, 160 EN + 160 HI with solutions, 45 images, 0 errors.
+- Checked by web search: BNS 315, BNSS 394, the Parsi Marriage Act, the Animals Act of 2009, the Religious Institutions Act, the e-commerce rule on prior price, the new model investment treaty. NOT confirmed on the web, general knowledge only: the other Articles and judgments, the Arya Marriage, Public Premises and Institutes of Technology Acts, older GK, science and Hindi literature (one short story could not be confirmed).
+- Lesson: `$` may not be used as a sign in a coded relation question; checks.py counts it as a formula mark.
+- Lesson: a syllogism repeats by its chain (some / no / all) with new nouns; compare the chain, not the words.
+- Lesson: a question on two equal instalments is now a chapter of its own; do not use it in a set.
+- Used now: right triangles 312-640-712, 315-624-699, 360-627-723; walk orders North-R-L-R-R-L-L, West-R-R-L-R-R-L, North-R-R-L-R (net East 83); codes +11 -2 by turns, odd places less even places, two ends fixed with the inside backwards; letters -1 +2 -3 +4, sum of the squares of the places; number rules n^3 - 3n, n^2 + 11, (n-2)(n+5), n(n+3)+1, product of the digits 24; letter groups +4 +10; sign 4a + 3b; series /2 and +16 by turns, squares of odd numbers as gaps, gaps in the table of 7, x2 x3 x4 x5 less 1, +5 with -7, letters +4 -3 +2, letters +3 / -2 with gaps 5 9 13 17; signs - + / x turned to + x - /; x and / exchanged; image strings with digits 3-4-7 and 2-4-5; syllogism no / all / some with all three right; Venn questions "only one", per cent of one shape, and x from double of a shape; objects beehives, five crops with x, fish museum, weight of a calf, seven steps of a ghat.
 
 ## 2026-12-26 – Mock 38
 - 160 questions, template T2 (same topic at the same place 40/40/40/40), 80/64/16; hard by section 4/6/2/4; answers 40 each. 22 question images on 10 questions, 21 solution figures, all looked at (labels of one walk moved, one Venn square redrawn as a real square). `verify.py` solved 78 of the 80 maths and reasoning answers, the mirror and water image by eye. `checks: none failed`.
