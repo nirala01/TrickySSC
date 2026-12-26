@@ -76,8 +76,21 @@ Numbers only. Never write question text here: this repo is public.
 | 28 | 28 / 78 / 128 / 178 | 90/57/13 | 2026-12-25 | 0 repeats, 16 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 29 | 29 / 79 / 129 / 179 | 90/57/13 | 2026-12-26 | 0 repeats, 15 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 30 | 30 / 80 / 130 / 180 | 90/57/13 | 2026-12-26 | 0 repeats, 12 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 31 | 31 / 81 / 131 / 181 | 90/57/13 | 2026-12-26 | 0 repeats, 13 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next sectional set: Set 31 (s31)** – ids 31 / 81 / 131 / 181, level band of Sets 26-35 (Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+**Next sectional set: Set 32 (s32)** – ids 32 / 82 / 132 / 182, level band of Sets 26-35 (Hindi 23/14/3, Law-GK 20/14/6, Numerical 24/15/1, Reasoning 23/14/3).
+
+## 2026-12-26 – Sectional Set 31
+- 4 x 40 questions, level band 26-35 (sixth set of it); hard by section 3 / 6 / 1 / 3; answers 10 of each letter in every section. 22 question images on 10 questions, 23 solution figures, all looked at (labels of 3 walks moved off the lines). `verify.py` solved 77 maths and reasoning answers, 3 picture questions (best diagram, mirror, water image) by eye. `checks: none failed`.
+- Dedup against 114,290 records: 0 repeats, 13 kept with a written reason; the nearest old questions of the written drafts and of every replacement read by eye. The CPO 2023-2026 papers in the repo and the Current Affairs tests (`ca-topics/kit/bank`) were in the same comparison. The private store of the CPO mocks was NOT compared.
+- The SI store changed once during the build (Mock 35 came in). Its 160 questions were read by eye: 2 constitution facts were the same and one coding question had the same frame; all three were replaced, then dedup, build, checks and the uploader test were done. The other three stores did not change; all four and the repo were looked at again just before saving.
+- Uploader test with a test database: 4 tests of 40, right ids, 160 EN + 160 HI with solutions, 45 images, 0 errors.
+- Checked by web search: BNS 261, BNSS 435, the Civil Defence Act section, the anti-piracy Act, the Merchant Shipping Act 2025, the UP Act of 1966 on strikes, the two current-affairs facts and the two facts on the handwritten Constitution. NOT confirmed on the web, general knowledge only: the Articles, the other facts on the Constituent Assembly, the Foreign Marriage Act, the Coast Guard, the tort and the maxim, Hindi literature, older GK.
+- Lesson: 11 of the 23 first law drafts were repeats although the word search had been clean, almost all of them Articles 56 to 346 told as a story. Run the nearest list on each law draft before writing its solution. About 200 Articles were tried here; nearly every one with one clear fact is used.
+- Lesson: the making of the Constitution (Constituent Assembly, its members, flag, song, copies) still had room, but two chats took the same two names on the same day. Read the newest mock before choosing.
+- Lesson: in raw files a solution line must not begin with a single letter T, S or F and a space ("T is the daughter ..."): the kit reads it as a trick, step or fact line. T stops the build, F passes silently into the wrong box.
+- Lesson: for "HCF, LCM and one number" the pair HCF + given number comes back with another LCM; three number sets were changed for this.
+- Used now: right triangles 336-385-511, 392-630-742, 432-495-657; walk orders East-L-R-L-R-L-R, North-L-R-R-L-R-R, North-R-R-L-L-R-L, West-R-L-L-R-L-R; codes +2/+9 by turns, middle letter x number of letters, odd places forward and even places back; letters +3 -1 +4 -2, first x second + third; number rules n(3n-1), (n-1)(n+3), n^3/2, n^2-4, first digit = product of the other two; sign (a+3)(b+2); series x5/-6 by turns, gaps twice the squares, n^3+2n, double less 1, 2, 3, letters +4 -6 +7, gaps 9 16 25 36; image strings with digits 6-5 and 5-3.
 
 ## 2026-12-26 – Mock 35
 - 160 questions, template T3 (same topic at the same place 40/40/40/38), 90/57/13; hard by section 3/6/1/3; answers 40 each. 27 question images on 11 questions, 20 solution figures, all looked at (labels of 5 figures moved off the lines after the first look). `verify.py` solved 69 of the 80 maths and reasoning answers in code, the 11 figure questions by the asserts in `draw.py` and by eye. `checks: none failed`.
