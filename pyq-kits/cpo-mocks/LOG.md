@@ -19,6 +19,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 | 11 | 55 / 35 / 10 | 26 Dec 2026 | clean in 6 of 6 runs (7 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
 | 12 | 55 / 35 / 10 | 26 Dec 2026 | clean in 6 of 6 runs (5 look-alike pairs read and kept) | done, none failed | Sep – Dec 2026 | not yet |
 | 13 | 55 / 35 / 10 | 26 Dec 2026 | clean in 6 of 6 runs (4 look-alike pairs read and kept) | done, none failed | Mar – Dec 2026 | not yet |
+| 14 | 55 / 35 / 10 | 26 Dec 2026 | clean in 6 of 6 runs (6 look-alike pairs read and kept) | done, none failed | Jun – Dec 2026 | not yet |
 
 ## Sectional sets
 
@@ -100,4 +101,7 @@ Numbers only, never question text (public repo). Update after every mock and set
 - Quickest second reading: send all 100 finished question lines through `find` in one go and look at the nearest old question of each. It takes a few seconds with the bank kept loaded and shows same-case repeats that the check passes.
 - 26 Dec 2026, Sectional Set 14 (Test 14 of the four sections): 18 questions with figures (Reasoning 8, Quant 10, of which 9 have a solution figure only); General Awareness and English have no docx. Checked against Mocks 1–13 and Sets 1–13. About 250 drafts were tried with `find` and `word` before writing. The repeat check stopped six questions (two code words, a letter-number series, a word-formation source word, a chord sum, a spelling word), and three constitution facts were changed after a word count, so all were rewritten. Two papers of other exams came into the shared bank before this set was added: reading their question lines showed the same coding rule in one of them, so the coding question got a new rule. 44 of the 50 Reasoning and Quant answers were solved again in code, the other 6 read by eye. The uploader page was not opened this time.
 - Constitution questions: the UPSI mocks have used nearly every Article one at a time. A Supreme Court judgment about everyday life (noise, wages) is easier to find unused. For word formation and coding, count the source word in all banks first, also outside those chapters.
-- Next: Mock 14, Sectional Set 15.
+- 26 Dec 2026, Mock 14: 19 questions with figures (Reasoning 8, Quant 11, of which 10 have a solution figure only). Checked against Mocks 1–13 and Sectional Sets 1–14. The repeat check stopped four questions (two code or word-formation source words, one rhombus sum, one idiom) and all were rewritten, with a few more of the same kind as older ones. The idiom repeat showed up only with PYTHONHASHSEED 6; the first five seeds passed it. Set 14 and two papers of other exams came into the stores before this mock was added: their question lines were read and nothing had to change. 41 of the 50 Reasoning and Quant answers were solved again in code, the other 9 read by eye. The uploader page was not opened this time.
+- Never stop at three or four clean seeds: run all six, and all six again after any change of text or bank.
+- `checks.py` counts a General Awareness stem with the word "match" as a match-the-pairs question: say "game" or "bout" in sports questions.
+- Next: Mock 15, Sectional Set 15.
