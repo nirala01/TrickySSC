@@ -256,6 +256,36 @@ class Compare {
     return CmpRow(pc, tr, tt, ty, it.st, ta, tip);
   }
 
+  /// TSSC-COMPACT-V1: the topper's right / wrong / skipped of a whole paper, for the test analysis table, from the
+  /// paper's qstats doc alone: the real topper's answers when they are saved for (nearly) every question and are
+  /// of the board's top score; otherwise the counts that give the top marks with the fewest wrong answers.
+  /// Null when there is nothing to go by.
+  static (int, int, int)? topperCounts(Map<String, dynamic> qs, double topMarks, double pos, double neg, int n) {
+    if (n <= 0 || pos <= 0) return null;
+    final top = qs['top'];
+    final q = top is Map ? top['q'] : null;
+    final m = ((top is Map ? top['m'] : null) as num? ?? 0).toDouble();
+    if (q is Map && q.length >= n * 0.9 && (topMarks <= 0 || m >= topMarks - 0.01)) {
+      final c = q.values.where((v) => '$v'.startsWith('c')).length;
+      final w = q.values.where((v) => '$v'.startsWith('w')).length;
+      if (c / q.length >= 0.4) return (c, w, (n - c - w).clamp(0, n).toInt());
+    }
+    if (topMarks <= 0) return null;
+    final ng = neg <= 0 ? 0.25 : neg;
+    (int, int, int)? best;
+    for (var c = n; c >= 0; c--) {
+      final w = (pos * c - topMarks) / ng;
+      if (w < -1e-6 || (w - w.round()).abs() > 1e-6) continue;
+      final wi = w.round();
+      if (c + wi > n) continue;
+      best ??= (c, wi, n - c - wi);
+      if (wi <= (2 > 0.15 * (c + wi) ? 2 : 0.15 * (c + wi))) return (c, wi, n - c - wi);
+    }
+    if (best != null) return best;
+    final c2 = (topMarks / pos).round().clamp(0, n).toInt();
+    return (c2, 0, n - c2);
+  }
+
   /// Topper's whole-paper line: marks, correct, wrong, skipped.
   (double, int, int, int) topperTotals() {
     var c = 0, w = 0, k = 0;

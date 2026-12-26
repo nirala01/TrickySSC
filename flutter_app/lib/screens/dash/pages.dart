@@ -898,7 +898,11 @@ class _QuestionsPageState extends State<QuestionsPage> {
       final r = s(q['r']);
       final txt = qt?[inum(q['q'])]?.t ?? 'Question ${q['q']}${s(q['s']).isNotEmpty ? ' · ${subjName[skey(s(q['s']))] ?? q['s']}' : ''}';
       final corr = s(q['c']).isNotEmpty ? s(q['c']) : (qt?[inum(q['q'])]?.c ?? '—');
-      rows.add(Container(
+      // TSSC-COMPACT-V1: tapping a row opens that question's solution
+      rows.add(GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: canOpenSolutions(a) ? () => openAttemptSolutions(context, exam, a, openQ: inum(q['q'])) : null,
+        child: Container(
         margin: const EdgeInsets.only(bottom: 8),
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(14)),
@@ -930,7 +934,7 @@ class _QuestionsPageState extends State<QuestionsPage> {
             ),
           ]),
         ),
-      ));
+      )));
     }
     return DashPage(exam: exam, title: 'Question by question', onRefresh: _load, children: [
       if (_tests.length > 1)

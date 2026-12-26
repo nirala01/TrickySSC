@@ -2,12 +2,14 @@
 // you vs top students, quality of attempt and of time, lost marks, difficulty, time, painful questions
 // and a table of every question.
 // Opened by tapping an attempt (Dashboard > My recent attempts) or "View Result" on a test list.
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import '../../ui/dark.dart';
 
 import '../../data.dart';
 import '../../test/engine.dart' show subjectMockMinutes;
+import '../../test/compare.dart' show Compare;
 import '../../test/leaderboard.dart';
 import '../../test/result_screen.dart';
 import '../../ui/soft.dart';
@@ -32,6 +34,7 @@ class TestAnalysisPage extends StatefulWidget {
 class _TestAnalysisPageState extends State<TestAnalysisPage> {
   LbInfo? _v;
   bool _lbDone = false;
+  Map<String, dynamic>? _qsDoc; // TSSC-COMPACT-V1: the paper's question statistics, for the topper's right / wrong / skipped
   String _dSub = ''; // difficulty table: subject ('' = all)
   String _qf = 'all'; // question table filter
   int _qShow = 30;
@@ -81,6 +84,11 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
           });
         }
       });
+      if (!isChapter(a)) {
+        FirebaseFirestore.instance.collection('qstats').doc(k).get().then<void>((d) {
+          if (mounted) setState(() => _qsDoc = d.data() ?? <String, dynamic>{});
+        }).catchError((_) {});
+      }
     }
   }
 
@@ -350,12 +358,19 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
           Builder(builder: (_) {
             String tm(double x) => x <= 0 ? '—' : (x >= 60 ? '${(x / 60).round()}m' : '${x.round()}s');
             final target = v.bands.where((b) => b.marks > v.my).toList();
+            // TSSC-COMPACT-V1: right / wrong / skipped of you and the topper (moved here from the Solutions screen)
+            final tc = _qsDoc == null || isChapter(a) ? null : Compare.topperCounts(_qsDoc!, v.top, pn.pos, pn.neg, L.total);
             return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               tbl(
                 ['', 'You', for (final b in v.bands) b.label, 'Topper'],
                 [
                   ['Score', n1(v.my), for (final b in v.bands) n1(b.marks), n1(v.top)],
                   if (t > 0) ['Time', tm(t), for (final b in v.bands) tm(b.time), tm(v.topTime)],
+                  if (tc != null) ...[
+                    ['Right', '${L.c}', for (final _ in v.bands) '—', '${tc.$1}'],
+                    ['Wrong', '${L.w}', for (final _ in v.bands) '—', '${tc.$2}'],
+                    ['Skipped', '${L.k}', for (final _ in v.bands) '—', '${tc.$3}'],
+                  ],
                   for (final e in v.topSubj.entries)
                     if (sm.containsKey(e.key)) [shortSub(e.key), n1(dnum(sm[e.key])), for (final b in v.bands) b.subj[e.key] == null ? '—' : n1(b.subj[e.key]!), n1(e.value)],
                 ],

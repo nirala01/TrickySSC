@@ -811,6 +811,40 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
     }
   }
 
+  // TSSC-COMPACT-V1: A− / A+ on the Classic screen (the choice is kept, and the Solutions screen uses it too)
+  void _textSizeSheet() {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: bgc(Colors.white),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      builder: (c) => StatefulBuilder(
+        builder: (c, setS) => SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
+            child: Row(children: [
+              Expanded(child: Text('Text size · ${(_zoom * 100).round()}%', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: fgc(softInk)))),
+              OutlinedButton(
+                onPressed: () {
+                  _setZoom(-1);
+                  setS(() {});
+                },
+                child: const Text('A−', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+              ),
+              const SizedBox(width: 10),
+              OutlinedButton(
+                onPressed: () {
+                  _setZoom(1);
+                  setS(() {});
+                },
+                child: const Text('A+', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
+              ),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+
   void _setZoom(int d) {
     const steps = [0.85, 1.0, 1.15, 1.3, 1.5];
     var k = steps.indexOf(_zoom);
@@ -1212,7 +1246,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
             surfaceTintColor: Colors.transparent,
             scrolledUnderElevation: 0,
             automaticallyImplyLeading: false,
-            toolbarHeight: 66,
+            toolbarHeight: _edq ? 66.0 : 58.0, // TSSC-COMPACT-V1: the Classic screen leaves more room for the question
             titleSpacing: 12,
             title: Row(children: [
               _sbtn(Icons.chevron_left_rounded, () => Navigator.of(context).maybePop(), 'Leave'),
@@ -1263,9 +1297,14 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
               ],
               _sbtn(AppTheme.dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded, () => AppTheme.toggle(), AppTheme.dark ? 'Dark mode off' : 'Dark mode on'), // TSSC-DARK-V3
               const SizedBox(width: 6),
-              _sbtn(Icons.home_rounded, () async {
-                if (await _confirmLeave() && context.mounted) goHome(context);
-              }, 'Home'),
+              // TSSC-COMPACT-V1: the Classic screen has a text size button here (Back still leaves the test);
+              // the SSC screen keeps Home, its Zoom buttons are in the bar above the options
+              if (_edq)
+                _sbtn(Icons.home_rounded, () async {
+                  if (await _confirmLeave() && context.mounted) goHome(context);
+                }, 'Home')
+              else
+                _sbtn(Icons.text_fields_rounded, _textSizeSheet, 'Text size'),
               const SizedBox(width: 12),
             ],
           ),
@@ -1291,7 +1330,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                     child: _fitWrap(
                         shown,
                         Container(
-                          padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+                          padding: _edq ? const EdgeInsets.fromLTRB(16, 14, 16, 8) : const EdgeInsets.fromLTRB(13, 10, 13, 8),
                           decoration: softCard(radius: 24, glow: exam.c1),
                           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                             Row(children: [
@@ -1337,8 +1376,10 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                                     style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: fgc(widget.exam.c1))),
                               ),
                             const SizedBox(height: 8),
-                            Rich(questionHtml(shown.text), size: 16.5, weight: FontWeight.w600),
-                            if (shown.imageUrl.isNotEmpty) Figure(shown.imageUrl),
+                            Rich(questionHtml(shown.text), size: _edq ? 16.5 : 15.5, weight: FontWeight.w600, height: _edq ? 1.45 : 1.36),
+                            // TSSC-COMPACT-V1: on the Classic screen a figure takes at most about a third of the
+                            // screen, so the options stay in view (tap the figure for its full size)
+                            if (shown.imageUrl.isNotEmpty) Figure(shown.imageUrl, maxHeight: _edq ? 320.0 : (MediaQuery.sizeOf(context).height * .30).clamp(150.0, 320.0).toDouble()),
                             const SizedBox(height: 12),
                             if (_edq) ...[_edqBar(), const SizedBox(height: 10)], // TSSC-EDQ-V1
                             if (_imageOnly(shown))
@@ -1574,7 +1615,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
             borderRadius: BorderRadius.circular(18),
             onTap: _edq ? _radioHint : () => _pick(k),
             child: Padding(
-              padding: const EdgeInsets.all(11),
+              padding: EdgeInsets.all(_edq ? 11.0 : 8.0),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 _edq ? _radioLetter(k, sel) : _letter(k, sel, lc),
                 const SizedBox(width: 12),
@@ -1582,7 +1623,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
                   child: Padding(
                     padding: const EdgeInsets.only(top: 5),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      if (txt.isNotEmpty) Rich(contentHtml(txt), size: 16, weight: FontWeight.w600),
+                      if (txt.isNotEmpty) Rich(contentHtml(txt), size: _edq ? 16.0 : 15.0, weight: FontWeight.w600, height: _edq ? 1.45 : 1.36),
                       if (img.isNotEmpty) Figure(img, maxHeight: txt.isEmpty ? 130 : 100, tapZoom: false),
                     ]),
                   ),
@@ -1610,7 +1651,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
 
   Widget _fitWrap(Question shown, Widget card) {
     final size = MediaQuery.sizeOf(context);
-    final zoomed = _edq && _zoom != 1; // TSSC-EDQ-V1: Zoom In / Zoom Out
+    final zoomed = _zoom != 1; // TSSC-EDQ-V1: Zoom In / Zoom Out; TSSC-COMPACT-V1: the Classic screen's text size too
     if (zoomed) {
       final mq = MediaQuery.of(context);
       card = MediaQuery(data: mq.copyWith(textScaler: TextScaler.linear(mq.textScaler.scale(16) / 16 * _zoom)), child: card);
@@ -1622,7 +1663,9 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
       _fitFor = key;
       if (plain) WidgetsBinding.instance.addPostFrameCallback((_) => _measureFit(key));
     }
-    const pad = EdgeInsets.fromLTRB(14, 10, 14, 16);
+    // TSSC-COMPACT-V1: less empty edge on the Classic screen; on a tablet the card keeps a readable width in the middle
+    final edge = size.width > 860 ? (size.width - 820) / 2 : (_edq ? 14.0 : 8.0);
+    final pad = EdgeInsets.fromLTRB(edge, _edq ? 10.0 : 6.0, edge, _edq ? 16.0 : 12.0);
     if (plain && _fit < 1) {
       return LayoutBuilder(builder: (context, bc) {
         final w = bc.maxWidth;

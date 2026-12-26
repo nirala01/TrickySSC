@@ -21,6 +21,7 @@ import 'report.dart';
 import 'render.dart';
 import '../revision.dart';
 import 'solve_again.dart';
+import 'exam_ui.dart';
 
 class ResultScreen extends StatefulWidget {
   final User user;
@@ -388,6 +389,7 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
   late final SolveRound _round = SolveRound(widget.paper, widget.progress);
   int _sec = -1; // section filter, -1 = all
   Compare? _cmp;
+  double _zoom = ExamUi.zoom; // TSSC-COMPACT-V1: A− / A+ (the same saved choice as the test screen)
 
   @override
   void initState() {
@@ -402,6 +404,9 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
         }
       }
     }
+    ExamUi.load().then<void>((_) {
+      if (mounted && _zoom != ExamUi.zoom) setState(() => _zoom = ExamUi.zoom);
+    }).catchError((_) {});
     if (widget.paper.rev == null) {
       Compare.load(widget.paper, widget.progress).then((c) {
         if (mounted && c != null) setState(() => _cmp = c);
@@ -511,6 +516,66 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
         child: Text(t.$1, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: fgc(t.$2))),
       );
 
+  // TSSC-COMPACT-V1: a question keeps the number it has in the paper (and on the analysis page) when the paper's
+  // own numbers are 1..n in some order (a previous-year paper shown subject by subject); otherwise its place in the list.
+  late final bool _ownNums = () {
+    final n = p.questions.length;
+    final seen = <int>{for (var i = 0; i < n; i++) p.questions[i].qNumOr(i + 1)};
+    return seen.length == n && seen.every((x) => x >= 1 && x <= n);
+  }();
+  int _no(int i) => _ownNums ? p.questions[i].qNumOr(i + 1) : i + 1;
+
+  /// Easy / Moderate / Hard as on the question-by-question analysis: from how many students got it right; the
+  /// question's own tag when there are no statistics.
+  (String, Color)? _levelTag(int i) {
+    final c = _cmp;
+    if (c == null || i >= c.items.length) return _diffTag(p.questions[i]);
+    final pc = c.pcOf(c.items[i]);
+    return pc >= 70 ? ('Easy', const Color(0xFF16A34A)) : (pc >= 40 ? ('Moderate', const Color(0xFFD97706)) : ('Hard', const Color(0xFFDC2626)));
+  }
+
+  void _setZoom(int d) {
+    const steps = [0.85, 1.0, 1.15, 1.3, 1.5];
+    var k = steps.indexOf(_zoom);
+    if (k < 0) k = 1;
+    k = (k + d).clamp(0, steps.length - 1).toInt();
+    setState(() => _zoom = steps[k]);
+    ExamUi.setZoom(_zoom);
+  }
+
+  void _textSize() {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: bgc(Colors.white),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      builder: (c) => StatefulBuilder(
+        builder: (c, setS) => SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
+            child: Row(children: [
+              Expanded(child: Text('Text size · ${(_zoom * 100).round()}%', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: fgc(const Color(0xFF1E293B))))),
+              OutlinedButton(
+                onPressed: () {
+                  _setZoom(-1);
+                  setS(() {});
+                },
+                child: const Text('A−', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+              ),
+              const SizedBox(width: 10),
+              OutlinedButton(
+                onPressed: () {
+                  _setZoom(1);
+                  setS(() {});
+                },
+                child: const Text('A+', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
+              ),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+
   String _section(int i) {
     for (final s in p.sections) {
       if (i >= s.from && i <= s.to) return s.label;
@@ -522,7 +587,7 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
     setState(() => _i = i);
     if (_scrollMode) {
       final k = _list.indexOf(i);
-      if (k >= 0 && _items.isAttached) _items.jumpTo(index: k);
+      if (k >= 0 && _items.isAttached) _items.jumpTo(index: k + 1); // item 0 is the filter row
     }
   }
 
@@ -637,14 +702,14 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Text('Q${i + 1}', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900)),
+          Text('Q${_no(i)}', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900)),
           const SizedBox(width: 6),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
             decoration: BoxDecoration(color: bgc(_col[st]), borderRadius: BorderRadius.circular(6)),
             child: Text(_label[st]!, style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w800)),
           ),
-          if (_diffTag(q) != null) ...[const SizedBox(width: 5), _diffChip(_diffTag(q)!)],
+          if (_levelTag(i) != null) ...[const SizedBox(width: 5), _diffChip(_levelTag(i)!)],
           const SizedBox(width: 6),
           Expanded(child: Text(_section(i), overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: fgc(const Color(0xFF64748B))))),
           if (secs > 0) Text('⏱ ${secs ~/ 60}:${(secs % 60).toString().padLeft(2, '0')}', style: TextStyle(fontSize: 12, color: fgc(const Color(0xFF64748B)))),
@@ -694,37 +759,82 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
             labelStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
           ),
         );
+    final mq = MediaQuery.of(context);
+    // a tablet or an unfolded phone: the questions keep a readable width in the middle
+    final side = mq.size.width > 860 ? (mq.size.width - 820) / 2 : 10.0;
+    // TSSC-COMPACT-V1: one row of filters that scrolls away with the questions: All / Wrong / Skipped / Correct,
+    // the section as a menu, and Solve again
+    final filters = SizedBox(
+      height: 44,
+      child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.only(bottom: 4), children: [
+        chip('all', 'All'),
+        chip('wrong', 'Wrong'),
+        chip('skip', 'Skipped'),
+        chip('right', 'Correct'),
+        if (p.sections.length > 1)
+          Padding(
+            padding: const EdgeInsets.only(right: 6),
+            child: PopupMenuButton<int>(
+              tooltip: 'Section',
+              initialValue: _sec,
+              onSelected: (v) => setState(() => _sec = v),
+              itemBuilder: (_) => [
+                for (var k = -1; k < p.sections.length; k++) PopupMenuItem<int>(value: k, child: Text(k < 0 ? 'All sections' : p.sections[k].label)),
+              ],
+              child: Chip(
+                visualDensity: VisualDensity.compact,
+                backgroundColor: _sec < 0 ? null : bgc(Color.lerp(Colors.white, exam.c2, 0.35)),
+                label: Row(mainAxisSize: MainAxisSize.min, children: [
+                  Text(_sec < 0 ? 'All sections' : p.sections[_sec].label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: fgc(exam.ink))),
+                  Icon(Icons.arrow_drop_down_rounded, size: 20, color: fgc(exam.ink)),
+                ]),
+              ),
+            ),
+          ),
+        if (_round.all.isNotEmpty)
+          ActionChip(
+            visualDensity: VisualDensity.compact,
+            avatar: Icon(Icons.edit_note_rounded, size: 18, color: fgc(exam.c1)),
+            label: Text('Solve again', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: fgc(exam.c1))),
+            onPressed: () => setState(() => _solve = true),
+          ),
+      ]),
+    );
     return examTheme(context, exam, Scaffold(
       backgroundColor: bgc(const Color(0xFFEEF2FF)),
       appBar: AppBar(
         titleSpacing: 0,
         title: Text('Solutions', style: TextStyle(fontWeight: FontWeight.w800, color: fgc(exam.ink))),
+        // TSSC-COMPACT-V1: Solve again, Scroll / One and the text size are small buttons here, so the question
+        // and its solution get the screen
         actions: [
-          if (!_solve)
-          Padding(
-            padding: const EdgeInsets.only(right: 0),
-            child: SegmentedButton<bool>(
-              showSelectedIcon: false,
-              style: const ButtonStyle(visualDensity: VisualDensity.compact),
-              segments: const [
-                ButtonSegment(value: true, icon: Icon(Icons.view_agenda_outlined, size: 18), label: Text('Scroll')),
-                ButtonSegment(value: false, icon: Icon(Icons.crop_square, size: 18), label: Text('One')),
-              ],
-              selected: {_scrollMode},
-              onSelectionChanged: (v) => setState(() => _scrollMode = v.first),
+          if (_round.all.isNotEmpty)
+            IconButton(
+              tooltip: _solve ? 'Read solutions' : 'Solve again',
+              visualDensity: VisualDensity.compact,
+              onPressed: () => setState(() => _solve = !_solve),
+              icon: Icon(_solve ? Icons.menu_book_rounded : Icons.edit_note_rounded),
             ),
-          ),
+          if (!_solve)
+            IconButton(
+              tooltip: _scrollMode ? 'One question at a time' : 'All questions in a list',
+              visualDensity: VisualDensity.compact,
+              onPressed: () => setState(() => _scrollMode = !_scrollMode),
+              icon: Icon(_scrollMode ? Icons.crop_square_rounded : Icons.view_agenda_outlined),
+            ),
+          IconButton(tooltip: 'Text size', visualDensity: VisualDensity.compact, onPressed: _textSize, icon: const Icon(Icons.text_fields_rounded)),
           const HomeButton(),
         ],
       ),
-      body: Column(children: [
-        if (_round.all.isNotEmpty) SolveSwitch(exam: exam, solve: _solve, onChanged: (v) => setState(() => _solve = v)),
+      body: MediaQuery(
+        data: mq.copyWith(textScaler: TextScaler.linear(mq.textScaler.scale(16) / 16 * _zoom)),
+        child: Column(children: [
         if (_solve)
           Expanded(
             child: SolveAgainView(
               exam: exam,
               round: _round,
-              tag: (i) => _diffTag(p.questions[i]) == null ? null : _diffChip(_diffTag(p.questions[i])!),
+              tag: (i) => _levelTag(i) == null ? null : _diffChip(_levelTag(i)!),
               origin: _origin,
               solution: _solution,
               saveButton: (i) => _canSave && _revKeyOf(i) != 'd~' ? _saveBtn(i) : null,
@@ -732,45 +842,6 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
             ),
           )
         else ...[
-          SizedBox(
-            height: 44,
-            child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.fromLTRB(10, 4, 10, 2), children: [
-              chip('all', 'All'),
-              chip('wrong', 'Wrong'),
-              chip('skip', 'Skipped'),
-              chip('right', 'Correct'),
-            ]),
-          ),
-          if (p.sections.length > 1)
-            SizedBox(
-              height: 40,
-              child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.fromLTRB(10, 2, 10, 2), children: [
-                for (var s = -1; s < p.sections.length; s++)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 6),
-                    child: ChoiceChip(
-                      label: Text(s < 0 ? 'All sections' : p.sections[s].label),
-                      selected: _sec == s,
-                      onSelected: (_) => setState(() => _sec = s),
-                      visualDensity: VisualDensity.compact,
-                      selectedColor: bgc(Color.lerp(Colors.white, exam.c2, 0.35)),
-                      labelStyle: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: fgc(exam.ink)),
-                    ),
-                  ),
-              ]),
-            ),
-          if (_cmp != null)
-            Builder(builder: (_) {
-              final t = _cmp!.topperTotals();
-              String n(double v) => v == v.roundToDouble() ? '${v.round()}' : '$v';
-              return Container(
-                margin: const EdgeInsets.fromLTRB(10, 2, 10, 2),
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                decoration: BoxDecoration(color: bgc(const Color(0xFFFEF3C7)), borderRadius: BorderRadius.circular(10)),
-                child: Text('👑 Topper: ${n(t.$1)} marks · ✓ ${t.$2} · ✕ ${t.$3} · – ${t.$4}',
-                    style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: fgc(const Color(0xFF92400E)))),
-              );
-            }),
           SizedBox(
             height: 42,
             child: ListView.builder(
@@ -789,7 +860,7 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
                       width: 36,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(color: bgc(_col[_status(i)]), borderRadius: BorderRadius.circular(8), border: i == _i ? Border.all(color: fgc(const Color(0xFF0F172A)), width: 2.5) : null),
-                      child: Text('${i + 1}', style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w800)),
+                      child: Text('${_no(i)}', style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w800)),
                     ),
                   ),
                 );
@@ -798,17 +869,17 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
           ),
           Expanded(
             child: list.isEmpty
-                ? const Center(child: Text('No questions here.'))
+                ? ListView(padding: EdgeInsets.fromLTRB(side, 4, side, 10), children: [filters, const Padding(padding: EdgeInsets.all(30), child: Center(child: Text('No questions here.')))])
                 : _scrollMode
                     ? ScrollablePositionedList.builder(
                         key: ValueKey('scroll_$_filter'),
                         itemScrollController: _items,
-                        padding: EdgeInsets.fromLTRB(10, 4, 10, 16 + MediaQuery.of(context).padding.bottom),
-                        itemCount: list.length,
+                        padding: EdgeInsets.fromLTRB(side, 4, side, 16 + mq.padding.bottom),
+                        itemCount: list.length + 1,
                         minCacheExtent: 600,
-                        itemBuilder: (_, k) => _card(list[k]),
+                        itemBuilder: (_, k) => k == 0 ? filters : _card(list[k - 1]),
                       )
-                    : ListView(key: ValueKey('one_$_i'), padding: const EdgeInsets.fromLTRB(10, 4, 10, 10), children: [_card(_i)]),
+                    : ListView(key: ValueKey('one_$_i'), padding: EdgeInsets.fromLTRB(side, 4, side, 10), children: [filters, _card(_i)]),
           ),
           if (!_scrollMode && list.isNotEmpty)
             SafeArea(
@@ -838,6 +909,7 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
             ),
         ],
       ]),
+      ),
     ));
   }
 }

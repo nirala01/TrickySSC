@@ -234,13 +234,14 @@ class Rich extends StatelessWidget {
   final double size;
   final Color color;
   final FontWeight weight;
-  const Rich(this.html, {super.key, this.size = 16, this.color = const Color(0xFF1E293B), this.weight = FontWeight.w500});
+  final double height; // line height (TSSC-COMPACT-V1: the Classic test screen uses a tighter one)
+  const Rich(this.html, {super.key, this.size = 16, this.color = const Color(0xFF1E293B), this.weight = FontWeight.w500, this.height = 1.45});
 
   @override
   Widget build(BuildContext context) {
     return HtmlWidget(
       darkHtml(html), // TSSC-DARK-V4: colours written inside a question / solution follow dark mode
-      textStyle: TextStyle(fontSize: size, color: fgc(color), height: 1.45, fontWeight: weight),
+      textStyle: TextStyle(fontSize: size, color: fgc(color), height: height, fontWeight: weight),
       customStylesBuilder: (e) {
         if (e.localName == 'th') return {'background-color': AppTheme.dark ? '#232A40' : '#F1F5F9', 'font-weight': 'bold'};
         if (e.localName == 'table') return {'border-collapse': 'collapse'};
