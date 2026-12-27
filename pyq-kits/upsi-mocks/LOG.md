@@ -51,8 +51,9 @@ Numbers only. Never write question text here: this repo is public.
 | 45 | T1 | 80/64/16 | 2026-12-26 | 0 repeats, 22 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 46 | T2 | 80/64/16 | 2026-12-26 | 0 repeats, 10 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 47 | T3 | 80/64/16 | 2026-12-27 | 0 repeats, 22 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 48 | T4 | 80/64/16 | 2026-12-27 | 0 repeats, 16 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 48** – template T4 (`../upsi/2026/s4`), level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4).
+**Next: Mock 49** – template T1 (`../upsi/2026/s1`), level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -103,6 +104,18 @@ Numbers only. Never write question text here: this repo is public.
 | 43 | 43 / 93 / 143 / 193 | 80/64/16 | 2026-12-27 | 0 repeats, 10 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 44 (s44)** – ids 44 / 94 / 144 / 194, the ninth set of the level band of Sets 36-50 (Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4; 80/64/16 in all).
+
+## 2026-12-27 – Mock 48
+- 160 questions, template T4 (same topic at the same place 40/40/40/40), 80/64/16; hard by section 4/6/2/4; answers 40 each. 23 question images on 11 questions, 27 solution figures, all looked at (labels moved in seven figures). `verify.py`: 77 of the 80 maths and reasoning questions agree with the key (73 worked out again in code, 4 family questions checked against an answer worked out by hand), the 3 picture-option questions by eye. `checks: none failed`.
+- Dedup: the script against 123,490 records, and a wider bank of 131,684 records (all five stores, CPO papers 2023 to 2026, the current-affairs bank): 0 repeats, 16 kept with a written reason. The nearest old questions of every finished question and every replacement read by eye. About 30 drafts and finished questions were replaced or given new numbers or a new story; the script had marked 2 of them.
+- SI Sectional Set 43 and CPO Mock 27 (260 rows) came in during the build; all 160 run against them and the close rows read; 1 question changed because of it (a sign rule). All five stores and the repo looked at again just before saving: nothing else new in the stores.
+- Uploader test with a stub database (storage answers "not found" for new files): 160 EN + 160 HI, right ids, 50 images, 0 errors.
+- Checked by web search: 2 current-affairs facts (May and June 2026), the white and blue categories of industry, one 2008 judgment, the attachment rule of the PC Act, one novel, one early Hindi newspaper. NOT confirmed on the web, general knowledge only: the other law, constitution, history, geography, science, computer and Hindi facts.
+- Lesson: a fourth proportional can repeat an old one number for number; for proportion questions search the three numbers first.
+- Lesson: a sign rule that was free in the morning was taken by a set in the evening; test sign rules, series rules and code rules again after every new store file.
+- Lesson: a trade in an ages question (potter, carpenter, drummer) with the same ratio and years is a repeat even when the other ratio is new; search the ratio and the trade together.
+- Used now: right triangle 280-759-809; walk order of 8 walks West-L-R-R-R-L-R-R; turns +195 -80 and the last turn asked; codes 2 x place + 9, 2 x sum + 11, 90 - 2 x place, letters +5 -3 +2 repeated, letters -4 with digits +3, last letter of each half to the front; letter pair product - 10; letters -5 with 5n - 3; pair 3 x place - 4; clusters +10 -3; number rules n^2 + 15, (a + b) x c, sets ab - a + b, odd one n^2 + 7; series +254, -147, +58 -31, sum of two before + squares, gaps -6 -13 -20 with letters -3 +6, gaps 5 14 23 32 with letters +2 +3 +4, groups +5 -2 -4 +7, pairs -5 +8, two rows +2 +4 +6 +8 with -1 -3 -5 -7; sign ab - 7; signs K M R V; image strings with digits 3-6-9 and 4-7-8; relations daughter's son's wife's mother, mother's brother's wife (coded), daughter's husband's father's brother, wife's mother's brother's son; words BOATSWAIN, STATIONERS, PASTURELAND, KURARA, DEBAI, JASRANA, SADABAD, MAWANA, BARAUT, MANJHI, BUGYAL, BISALPUR, SALEMPUR, MAUND, TARAI, BIGHA; objects homestay guests, carpets, soap cakes, orchards, hostels, museum visitors, lift, rope round a post, cube tank, looms and shawls, harmonium, cloth bags, lockers; Venn buttons round plastic, nets ropes whistles, cooks swimmers weavers chess; passage object termites.
+- Still free by script: right triangles 195-748-773, 215-912-937, 533-756-925, 616-663-905, 420-851-949; walk turn orders L-L-L-L-L-L, R-R-R-R-R-L, R-R-R-R-R-R, L-R-L-L-L-L; relations sister's daughter's son's wife, husband's sister's son's sister; digit rules (a - b) x c, 5a + 3b + c, c^2 - a - b; number rules 2n^2 - 7, 2n^2 + 9, n^2 + 4n + 1, 13n + 6, 17n - 8, n(n + 9); letter shifts -3 +5 -1, +6 -2 -3, +2 -5 +4, -2 +6 -3, +10 -6, -6 +4; source words THREADLIKE, COURTESANS, SANDSTONES; town words UTRAULA, SAFIPUR, KULPAHAR, MANIKPUR, HASANPUR, NANPARA, LAHARPUR, SIKANDRARAO, KANDHLA (test all again before use, other chats use this list too).
 
 ## 2026-12-27 – Sectional Set 43
 - 160 questions, 80/64/16; hard by section 4/6/2/4; answers 40 each, spread evenly inside every section. 22 question images on 10 questions, 25 solution figures, all looked at (labels moved in four). `verify.py` solved 77 of the 80 maths and reasoning answers again; the 3 picture-option questions by eye (right letters B, B, C). `checks: none failed`. The 5 passage questions have the full passage in the CSV.
