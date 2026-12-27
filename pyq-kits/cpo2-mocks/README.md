@@ -48,4 +48,4 @@ Same uploader as Paper I: https://trickyssc.com/batch-uploader-cpo-mock.html (it
 
 After the upload the card on https://trickyssc.com/ssc-cpo-paper-2-mock-test.html opens by itself; the test runs in `test-cpo.html`.
 
-**App:** before the first Paper II upload, the course `ssc-cpo` in `flutter_app/catalog.json` must have the paper `p2` (key `extraPapers`) and the card list `p2sec`. Without them the app shows Paper II Mock 1 as if it were Paper I Mock 1.
+**App:** `flutter_app/catalog.json` already has both lists (cards `p2` and `p2sec` of `ssc-cpo`). When the first test of a list is uploaded, change that card's tag from COMING SOON to NEW and raise `v`: ask Ashish for his yes to push that file.
