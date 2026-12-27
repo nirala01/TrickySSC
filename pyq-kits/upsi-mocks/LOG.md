@@ -50,8 +50,9 @@ Numbers only. Never write question text here: this repo is public.
 | 44 | T4 | 80/64/16 | 2026-12-26 | 0 repeats, 11 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 45 | T1 | 80/64/16 | 2026-12-26 | 0 repeats, 22 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 46 | T2 | 80/64/16 | 2026-12-26 | 0 repeats, 10 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 47 | T3 | 80/64/16 | 2026-12-27 | 0 repeats, 22 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 47** – template T3 (`../upsi/2026/s3`), level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4).
+**Next: Mock 48** – template T4 (`../upsi/2026/s4`), level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -100,6 +101,19 @@ Numbers only. Never write question text here: this repo is public.
 | 41 | 41 / 91 / 141 / 191 | 80/64/16 | 2026-12-26 | 0 repeats, 12 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 42 (s42)** – ids 42 / 92 / 142 / 192, the seventh set of the level band of Sets 36-50 (Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4; 80/64/16 in all).
+
+## 2026-12-27 – Mock 47
+- 160 questions, template T3 (same topic at the same place 40/40/40/38; the second classification question of Section 4 takes the place of one direction question), 80/64/16; hard by section 4/6/2/4; answers 40 each. 27 question images on 11 questions, 25 solution figures, all looked at (labels moved in three figures). `verify.py`: 69 of the 80 maths and reasoning questions agree with the key (most worked out again in code from the question's own data; family and odd-word questions checked against an answer worked out by hand), the 11 figure questions by asserts in the drawing script and by eye. `checks: none failed`.
+- Dedup: the script against 122,910 records, and a wider bank of 131,004 records (all five stores, CPO papers 2023 to 2026, the current-affairs bank): 0 repeats, 22 kept with a written reason. The nearest old questions of every finished question and of the replacements read by eye. About 20 finished questions were replaced or given new numbers or a new story; the script had marked 6 of them (2 of the 6 only for the numbers in the wording).
+- CPO Mock 26 (100 rows) came in just before the save; its list read by eye and the script run again: no clash. The other four stores unchanged; the repo had new commits outside this folder only.
+- Uploader test with a stub database (storage answers "not found" for new files): 160 EN + 160 HI, right ids, 52 images, 0 errors.
+- Checked by web search: 1 current-affairs fact (April 2026), the 2025 Act on foreigners, the contract labour limit of the OSH Code, BNSS 474, the count of President's Rule, one woman member of the Constituent Assembly, one boundary commission, the 1985 Act on handlooms, two Hindi books. NOT confirmed on the web, general knowledge only: the other law, constitution, history, geography, science, computer and Hindi facts.
+- Lesson: a memoir or novel must be searched with and without the comma in its title (one had an old twin with a comma).
+- Lesson: an idiom can stand inside a sentence of an old question; search its words, not only the idiom as a title.
+- Lesson: for a cube, the edge length is the mark (sum of edges, surface, volume); search the edge and every number made from it.
+- Lesson: a number series with a blank in the middle can hide the same rule; test the rule on series with a gap too.
+- Used now: right triangles 528-1025-1153, 615-728-953; walk orders of 7 North-R-L-L-L-L-L, East-L-L-L-L-R-R, West-L-R-R-R-R-R; turns NW +160 +65; codes +4 -2 +5 repeated, +2 -6 by turns, sum of places + 9, first place + 4 x last place, 6 x place + 7; letters +5 -4 -1 +3; letter groups +6 -4 +7, letters +6 +3, letter -6 with +9, first letters +2 +4 +6 with -5 -4 -3; number rules 14n + 5, a x b + c^2; series x3 +5, x2 with +4 +5 +6, +43 from 17; signs plus and times exchanged; signs D H W Z; image strings with digits 4-5-9 and 3-5-7; square sheet in three twice; relations daughter's son's son, mother's father's sister's daughter, sister's son's son, husband's father's father; words EXPEDITION, FERTILISER, PERISCOPE, MAUDAHA, KARCHANA, HARRAIYA, BIGHAPUR, POWAYAN, PHOOLPUR, TALBEHAT, SPOOL, AWNING, BEETROOT; dates 18 Feb 2028 to 7 Dec 2027; Venn spices cloves wells, flags green cloth, rain water liquids; objects wheelchairs, late letters, books bound in a library, bangle shop, diesel drums; passage object chalk.
+- Still free by script: right triangles 195-748-773, 215-912-937, 280-759-809, 533-756-925, 616-663-905, 420-851-949; walk turn orders L-L-L-L-L-L, R-R-R-R-R-L, R-R-R-R-R-R, L-R-R-R-L-R, L-R-L-L-L-L; relations son's wife's mother's mother, brother's daughter's husband's mother, daughter's husband's mother's father, husband's mother's sister's daughter; source words GROUNDNUTS, CARPENTERS, DISTRIBUTE, STATIONERS; town words KATIYA, SARDHANA, BARAUT, BINDKI, JASRANA, KURARA, SAFIPUR, BILHAUR, UTRAULA, KHATAULI (test all again before use, other chats use this list too).
 
 ## 2026-12-26 – Sectional Set 41
 - 160 questions, 80/64/16; hard by section 4/6/2/4; answers 40 each, spread evenly inside every section. 22 question images on 10 questions, 25 solution figures, all looked at (labels moved in five figures). `verify.py` solved 77 of the 80 maths and reasoning answers again (5 of them, the family and odd-game questions, only against an answer worked out by hand); the 3 picture-option questions by eye (right letters C, A, D). `checks: none failed`.
