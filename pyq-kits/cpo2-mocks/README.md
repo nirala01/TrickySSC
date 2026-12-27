@@ -1,0 +1,42 @@
+# SSC CPO Paper II mock kit (30 full mocks + 30 sectional sets)
+
+Rules: `BLUEPRINT.md`. Chapters, units and level of each paper: `PLAN.md` (`python3 kit/plan.py show p01`). Real English papers: `PYP-NOTES.md`. Types of the other sections: `../cpo-mocks/REGISTER.md`. Testbook: `TESTBOOK-NOTES.md`; no Chrome needed. What is done: `LOG.md` (read it first, update it last).
+
+**The writing format, solution format, drawings and figure sets are those of the Paper I kit: read `../cpo-mocks/kit/README.md` too.** Below is only what differs. Run everything from `pyq-kits/cpo2-mocks/`.
+
+## Where the questions live
+
+**Never commit a mock's questions, answers, solutions, figures or CSVs: this repo is public.** `mocks/`, `store/`, the private index files, CSVs and docx files are in `.gitignore`. They are kept in the same private page as Paper I, **"CPO mock store"**. Never share that page.
+
+## Before writing: save the private files, fresh for every mock
+
+1. All files of the table in `../cpo-mocks/kit/README.md`, into **`../cpo-mocks/kit/index/`** (both kits read them there).
+2. `p2-mocks.jsonl` of the CPO mock store into `kit/index/p2-mocks.jsonl`. Before Mock 1 it does not exist: make the file with one empty line.
+
+## Steps for full mock NN (folder `mocks/pNN`, p01–p30)
+
+1. `python3 kit/plan.py show pNN`. Read those chapters in the register, `PYP-NOTES.md`, and one real Paper I set (`../cpo2026/setNN`, number = (mock number − 1) mod 12 + 1) for the wording of the first three sections. Make a balanced key first.
+2. `python3 kit/dedup.py find "question"` and `python3 kit/dedup.py word "word"` while writing.
+3. Write `src_a.txt` Q1–20, `src_b.txt` Q21–40, `src_c.txt` Q41–60, `src_d.txt` Q61–160 (it may be split: `src_d1.txt`, `src_d2.txt` …), and `sol_*.txt` in the same way.
+   - `UNIT:` on `reason.statement-conclusion`, `reason.other`, `ga.polity` and also on `eng.para-jumbles` (`parts of a sentence` or `sentences of a paragraph`).
+   - Each passage in its own `pass_A_B.txt`, 5 questions in a row (`pass_61_65.txt`). 5 or 6 a mock. No chapter comes in one long run: spread the types over Q61–160 as the real paper does.
+4. Draw, look at every figure, and solve every Reasoning and Quant answer again in code.
+5. `python3 kit/dedup.py check pNN` until `DEDUP CLEAN` (the words in `PYP-NOTES.md` are checked by eye).
+6. `python3 kit/build_mock.py pNN`, then `python3 kit/checks.py pNN` must say `checks: none failed`.
+7. Save `live_bank_added.txt` and `p2-mocks.jsonl` fresh once more, then `python3 kit/dedup.py add pNN` and `python3 kit/store.py pack pNN`. Publish:
+   - to "CPO mock store": `store/pNN.json` as `pNN.json`, `kit/index/p2-mocks.jsonl` as `p2-mocks.jsonl`
+   - to "TrickySSC Challenge Kit Store": `../cpo-mocks/kit/index/live_bank_added.txt` as `cgl-aic/dedup/live_bank_added.txt` with its `manifest.json`, as in the Paper I kit. Codes: r201–r230 full mocks, r301–r330 sectional sets.
+8. Update `LOG.md` (numbers only), commit inside `pyq-kits/cpo2-mocks/` only, look that `git status` shows no private file. Send the 4 CSVs and the docx, and the prompt for the next mock (`PROMPTS.md`).
+
+## Sectional sets (qNN, q01–q30)
+
+160 **new** questions in folder `mocks/qNN`, same numbers and steps. `build_mock.py` writes four tests, each numbered from 1 (20, 20, 20, 100 questions).
+
+## Names
+
+- `ssc-cpo-2027-paper2-mock-NN-questions-EN.csv` (questions-HI, solutions-EN, solutions-HI, figures.docx)
+- `ssc-cpo-2027-paper2-sec-reasoning-mock-NN-…`, `…-sec-gk-…`, `…-sec-maths-…`, `…-sec-english-…`
+
+## Not ready yet (27 Dec 2026)
+
+`batch-uploader-cpo-mock.html` and `test-cpo.html` know only Paper I (100 questions, 60 minutes). **Do not upload a Paper II mock** until both can take 160 questions, +2 / −0.50 and the clocks 20, 20, 20, 60. Mocks can be written before that.
