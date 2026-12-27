@@ -2540,7 +2540,7 @@ function paintUpsell(up, lead, cat, upgraded) {
     const reg = (window.TSSC_PRICING && window.TSSC_PRICING.bestFor) ? window.TSSC_PRICING.bestFor(cat, CFG.module) : null;
     box.innerHTML =
       '<span class="mbp-up-h">\u2705 You already hold a TrickySSC mock series</span>' +
-      'So you get all <b>SSC CPO mocks (50 full + 100 sectional)</b> for just <b>\u20b9' + lead.price + '</b>' +
+      'So you get all <b>SSC CPO mocks (Paper 1: 50 full + 100 sectional; Paper 2: 30 full + 120 sectional, by 15 Mar 2027)</b> for just <b>\u20b9' + lead.price + '</b>' +
       (reg && reg.price > lead.price ? ' instead of <s>\u20b9' + reg.price + '</s>' : '') + ', for a full year.' +
       '<button type="button" class="mbp-up-go" id="mbpUpGo">Pay \u20b9' + lead.price + ' for SSC CPO &rarr;</button>' +
       '<span class="mbp-up-f">Special price for TrickySSC students.</span>';
@@ -2561,7 +2561,7 @@ function paintUpsell(up, lead, cat, upgraded) {
   const apart = other ? lead.price + other.price : 0;
   box.innerHTML =
     '<span class="mbp-up-h">🚆 Applying for RRB NTPC Graduate too?</span>' +
-    '<b>₹' + up.price + '</b> gets you all <b>SSC CPO mocks (50 full + 100 sectional)</b> <b>and</b> the ' +
+    '<b>₹' + up.price + '</b> gets you all <b>SSC CPO mocks (Paper 1: 50 full + 100 sectional; Paper 2: 30 full + 120 sectional, by 15 Mar 2027)</b> <b>and</b> the ' +
     '<b>' + up.label + '</b> for a year, in one payment' +
     (apart > up.price ? ', instead of <s>₹' + apart + '</s> for the two separately.' : '.') +
     '<button type="button" class="mbp-up-go" id="mbpUpGo">Choose the ₹' + up.price +

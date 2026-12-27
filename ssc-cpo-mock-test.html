@@ -485,7 +485,7 @@
    "name": "Are these mocks for Paper I or Paper II?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "These are Paper I mocks. Paper II mocks (160 questions, 320 marks) will be added separately."
+    "text": "These are Paper I mocks. Paper II has its own page with 30 full and 120 sectional mocks (160 questions, 320 marks), available by 15 Mar 2027."
    }
   }
  ]
@@ -1137,10 +1137,19 @@ letter-spacing:.04em;color:#FDE68A;text-shadow:0 1px 4px rgba(0,0,0,.5);margin-t
     <a class="tier-bar" href="#mock-list">
       <span class="tb-icon">&#128221;</span>
       <span class="tb-main">
-        <span class="tb-title">SSC CPO Full Mock Tests 2027</span>
+        <span class="tb-title">SSC CPO Paper 1 Mock Tests 2027</span>
         <span class="tb-sub">50 tests · 100 Qs · 100 marks · 60 min · Mock 1&ndash;3 free</span>
       </span>
       <span class="tb-status soon" id="barTier1">Live by 31 Jan 2027</span>
+      <span class="tb-arrow">›</span>
+    </a>
+    <a class="tier-bar" href="https://trickyssc.com/ssc-cpo-paper-2-mock-test.html">
+      <span class="tb-icon">&#128221;</span>
+      <span class="tb-main">
+        <span class="tb-title">SSC CPO Paper 2 Mock Tests 2027</span>
+        <span class="tb-sub">30 full + 120 sectional · 160 Qs · 320 marks · 120 min</span>
+      </span>
+      <span class="tb-status soon">Available by 15 Mar 2027</span>
       <span class="tb-arrow">›</span>
     </a>
   </div>
@@ -2428,7 +2437,7 @@ letter-spacing:.04em;color:#FDE68A;text-shadow:0 1px 4px rgba(0,0,0,.5);margin-t
       </details>
       <details>
         <summary>Are these mocks for Paper I or Paper II?</summary>
-        <p>These are Paper I mocks. Paper II mocks (160 questions, 320 marks) will be added separately.</p>
+        <p>These are Paper I mocks. Paper II has its own page with 30 full and 120 sectional mocks (160 questions, 320 marks), available by 15 Mar 2027.</p>
       </details>
     </div>
   </section>
@@ -3342,7 +3351,7 @@ function paintUpsell(up, lead, cat, upgraded) {
     const reg = (window.TSSC_PRICING && window.TSSC_PRICING.bestFor) ? window.TSSC_PRICING.bestFor(cat, CFG.module) : null;
     box.innerHTML =
       '<span class="mbp-up-h">\u2705 You already hold a TrickySSC mock series</span>' +
-      'So you get all <b>SSC CPO mocks (50 full + 100 sectional)</b> for just <b>\u20b9' + lead.price + '</b>' +
+      'So you get all <b>SSC CPO mocks (Paper 1: 50 full + 100 sectional; Paper 2: 30 full + 120 sectional, by 15 Mar 2027)</b> for just <b>\u20b9' + lead.price + '</b>' +
       (reg && reg.price > lead.price ? ' instead of <s>\u20b9' + reg.price + '</s>' : '') + ', for a full year.' +
       '<button type="button" class="mbp-up-go" id="mbpUpGo">Pay \u20b9' + lead.price + ' for SSC CPO &rarr;</button>' +
       '<span class="mbp-up-f">Special price for TrickySSC students.</span>';
@@ -3363,7 +3372,7 @@ function paintUpsell(up, lead, cat, upgraded) {
   const apart = other ? lead.price + other.price : 0;
   box.innerHTML =
     '<span class="mbp-up-h">🚆 Applying for RRB NTPC Graduate too?</span>' +
-    '<b>₹' + up.price + '</b> gets you all <b>SSC CPO mocks (50 full + 100 sectional)</b> <b>and</b> the ' +
+    '<b>₹' + up.price + '</b> gets you all <b>SSC CPO mocks (Paper 1: 50 full + 100 sectional; Paper 2: 30 full + 120 sectional, by 15 Mar 2027)</b> <b>and</b> the ' +
     '<b>' + up.label + '</b> for a year, in one payment' +
     (apart > up.price ? ', instead of <s>₹' + apart + '</s> for the two separately.' : '.') +
     '<button type="button" class="mbp-up-go" id="mbpUpGo">Choose the ₹' + up.price +
