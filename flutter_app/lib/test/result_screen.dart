@@ -13,7 +13,9 @@ import '../data.dart';
 import 'engine.dart';
 import '../screens/dashboard.dart';
 import '../screens/dash/analysis.dart';
-import '../screens/dash/logic.dart' show scopeOf;
+import '../screens/dash/logic.dart' show scopeOf, chapterIdFor;
+import '../screens/chapters.dart' show loadAllChapterNames;
+import 'topic_notes.dart';
 import '../screens/dash/pages.dart' show DashCtx;
 import 'compare.dart';
 import 'leaderboard.dart';
@@ -374,7 +376,9 @@ class SolutionsScreen extends StatefulWidget {
   final Paper paper;
   final Progress progress;
   final int? openQ; // question number to open first (from the test analysis page)
-  const SolutionsScreen({super.key, required this.exam, required this.paper, required this.progress, this.openQ});
+  /// TSSC-SOLNAV-V2: the stored question numbers in the order a saved attempt was taken (null = as the paper is loaded)
+  final List<int>? takenOrder;
+  const SolutionsScreen({super.key, required this.exam, required this.paper, required this.progress, this.openQ, this.takenOrder});
 
   @override
   State<SolutionsScreen> createState() => _SolutionsScreenState();
@@ -411,6 +415,11 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
       }
     }
     _pos.itemPositions.addListener(_onPos);
+    Future.wait([TopicNotes.load(), loadAllChapterNames()]).then<void>((_) {
+      if (!mounted) return;
+      _noteMemo.clear();
+      setState(() {});
+    }, onError: (_) {});
     ExamUi.load().then<void>((_) {
       if (mounted && _zoom != ExamUi.zoom) setState(() => _zoom = ExamUi.zoom);
     }).catchError((_) {});
@@ -560,7 +569,36 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
     final seen = <int>{for (var i = 0; i < n; i++) p.questions[i].qNumOr(i + 1)};
     return seen.length == n && seen.every((x) => x >= 1 && x <= n);
   }();
-  int _no(int i) => _ownNums ? p.questions[i].qNumOr(i + 1) : i + 1;
+  /// TSSC-SOLNAV-V2: an RRB NTPC paper (Mixed or Section-wise) is numbered 1 to n in the order it was taken, the
+  /// numbers the student saw in the test and sees on the analysis page: stored question number -> that number.
+  late final Map<int, int>? _taken = () {
+    if (!QOrder.isPaper(p.rules.mockId)) return null;
+    final n = p.questions.length, t = widget.takenOrder, out = <int, int>{};
+    if (t != null && t.length == n) {
+      for (var k = 0; k < n; k++) {
+        out[t[k]] = k + 1;
+      }
+    } else {
+      for (var i = 0; i < n; i++) {
+        out[p.questions[i].qNumOr(i + 1)] = i + 1;
+      }
+    }
+    return out.length == n ? out : null;
+  }();
+
+  int _no(int i) => _taken != null ? (_taken![p.questions[i].qNumOr(i + 1)] ?? i + 1) : (_ownNums ? p.questions[i].qNumOr(i + 1) : i + 1);
+
+  // ---- TSSC-TOPICNOTES-V1: the free 1-page notes of a question's chapter
+  final Map<int, List<TopicNote>> _noteMemo = {};
+  List<TopicNote> _notesOf(int i) {
+    if (!TopicNotes.loaded) return const [];
+    return _noteMemo.putIfAbsent(i, () {
+      final q = p.questions[i];
+      final own = '${q.raw['chapterId'] ?? ''}'.trim();
+      final raw = own.isNotEmpty ? own : q.chapter.replaceAll(RegExp(r'<[^>]*>'), ' ').replaceAll('&nbsp;', ' ').replaceAll('&amp;', '&').replaceAll(RegExp(r'\s+'), ' ').trim();
+      return TopicNotes.of(chapterIdFor({'paperId': p.rules.mockId}, {'q': q.qNumOr(i + 1), 's': p.rules.statKey(q)}, raw));
+    });
+  }
 
   /// TSSC-SOLNAV-V1: the questions in the paper's own order, 1 to n, whatever order the test was taken in
   /// (an RRB NTPC paper taken Mixed came out as 60, 28, 98…).
@@ -702,7 +740,7 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
             for (final k in const ['all', 'wrong', 'skip', 'right']) pick('${_fName[k]} ${_count(k)}', _filter == k, () => _filter = k),
           ]),
           const SizedBox(height: 10),
-          head(_ownNums ? 'Questions, in the paper\'s own order' : 'Questions'),
+          head(_taken != null ? 'Questions, numbered as in your test' : (_ownNums ? 'Questions, in the paper\'s own order' : 'Questions')),
           if (list.isEmpty)
             Padding(padding: const EdgeInsets.all(16), child: Text('No questions here.', style: TextStyle(color: fgc(const Color(0xFF64748B)), fontWeight: FontWeight.w600)))
           else
@@ -736,7 +774,7 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
     ]);
   }
 
-  Widget _panel(String title, IconData icon, Color c, String html, [String img = '']) => Container(
+  Widget _panel(String title, IconData icon, Color c, String html, [String img = '', Widget? action]) => Container(
         margin: const EdgeInsets.only(top: 8),
         padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
         decoration: BoxDecoration(
@@ -749,7 +787,18 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
           const SizedBox(height: 4),
           if (html.isNotEmpty) SolutionBody(html, size: 14.5),
           if (img.isNotEmpty) Figure(img),
+          if (action != null) Align(alignment: Alignment.centerRight, child: action),
         ]),
+      );
+
+  Widget _notesButton(List<TopicNote> notes) => Padding(
+        padding: const EdgeInsets.only(top: 4),
+        child: FilledButton.icon(
+          onPressed: () => TopicNotes.open(context, widget.exam, notes),
+          style: FilledButton.styleFrom(backgroundColor: bgc(const Color(0xFF7C3AED)), foregroundColor: Colors.white, minimumSize: const Size(0, 34), padding: const EdgeInsets.symmetric(horizontal: 12), tapTargetSize: MaterialTapTargetSize.shrinkWrap, visualDensity: VisualDensity.compact, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
+          icon: const Icon(Icons.menu_book_outlined, size: 16),
+          label: const Text('1-page notes ›', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800)),
+        ),
       );
 
   Color _optBg(String k, Question q, String? a) => k == q.correct ? const Color(0xFFDCFCE7) : (k == a ? const Color(0xFFFEE2E2) : Colors.white);
@@ -810,7 +859,8 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
     return [
       if (q.explanation.isNotEmpty || q.solutionImage.isNotEmpty) _panel('Solution', Icons.lightbulb_outline, const Color(0xFF2563EB), q.explanation, q.solutionImage),
       if (q.trick.isNotEmpty) _panel('Quick trick', Icons.bolt, const Color(0xFFD97706), q.trick),
-      if (q.concept.isNotEmpty) _panel('Concept', Icons.psychology_outlined, const Color(0xFF7C3AED), q.concept),
+      if (q.concept.isNotEmpty || _notesOf(i).isNotEmpty)
+        _panel('Concept', Icons.psychology_outlined, const Color(0xFF7C3AED), q.concept, '', _notesOf(i).isEmpty ? null : _notesButton(_notesOf(i))),
       ReportLink('Report a problem in the solution', () => showReport(context, exam: widget.exam, paper: p, index: i, target: 'solution')),
     ];
   }
@@ -854,9 +904,11 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
             decoration: BoxDecoration(color: bgc(_col[st]), borderRadius: BorderRadius.circular(6)),
             child: Text(_label[st]!, style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w800)),
           ),
-          if (_levelTag(i) != null) ...[const SizedBox(width: 5), _diffChip(_levelTag(i)!)],
-          const SizedBox(width: 6),
-          Expanded(child: Text(_subj[i].isNotEmpty ? _subj[i] : _section(i), overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: fgc(const Color(0xFF64748B))))),
+          // TSSC-SOLNAV-V2: level and subject sit on the right, by Save
+          const Spacer(),
+          if (_levelTag(i) != null) ...[_diffChip(_levelTag(i)!), const SizedBox(width: 6)],
+          Flexible(flex: 0, child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 130), child: Text(_subj[i].isNotEmpty ? _subj[i] : _section(i), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: fgc(const Color(0xFF64748B)))))),
+          if (secs > 0 && _cmp == null) const SizedBox(width: 8),
           // the time taken is in the You vs Topper box; the clock shows only when there is no such box
           if (secs > 0 && _cmp == null) Text('⏱ ${secs ~/ 60}:${(secs % 60).toString().padLeft(2, '0')}', style: TextStyle(fontSize: 12, color: fgc(const Color(0xFF64748B)))),
           if (_canSave && _revKeyOf(i) != 'd~') _saveIcon(i),
@@ -972,13 +1024,13 @@ class _SolutionsScreenState extends State<SolutionsScreen> {
                       )
                     : ListView(key: ValueKey('one_$_i'), padding: EdgeInsets.fromLTRB(side, 2, side, 10), children: [_card(_i)]),
           ),
-          // TSSC-SOLNAV-V1: Previous / Next are half their old size, in the middle
+          // TSSC-SOLNAV-V2: Previous / Next keep their small size, in the bottom-left and bottom-right corners
           if (!_scrollMode && list.isNotEmpty)
             SafeArea(
               top: false,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(10, 3, 10, 5),
-                child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                   OutlinedButton(
                     onPressed: pos > 0 ? () => setState(() => _i = list[pos - 1]) : null,
                     style: OutlinedButton.styleFrom(minimumSize: const Size(104, 34), padding: const EdgeInsets.symmetric(horizontal: 12), tapTargetSize: MaterialTapTargetSize.shrinkWrap, visualDensity: VisualDensity.compact, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
@@ -1076,7 +1128,11 @@ Future<void> openAttemptSolutions(BuildContext context, Exam exam, Map<String, d
       if (t > 0) pr.qMs[i] = t * 1000;
     }
     nav.pop();
-    nav.push(MaterialPageRoute(builder: (_) => SolutionsScreen(exam: exam, paper: p, progress: pr, openQ: openQ)));
+    final taken = <int>[
+      for (final x in (a['answers'] as List? ?? const []))
+        if (x is Map && x['q'] is num) (x['q'] as num).toInt()
+    ];
+    nav.push(MaterialPageRoute(builder: (_) => SolutionsScreen(exam: exam, paper: p, progress: pr, openQ: openQ, takenOrder: taken)));
   } catch (_) {
     nav.pop();
     msg.showSnackBar(const SnackBar(content: Text('Could not open the solutions. Check your internet and try again.')));

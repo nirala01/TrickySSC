@@ -849,7 +849,7 @@ class _QuestionsPageState extends State<QuestionsPage> {
     final key = lbKeyOf(a);
     final noStats = key.isEmpty;
     final qs = _qs, qt = _qt;
-    final ans = answersOf(a)..sort((p, q) => inum(p['q']).compareTo(inum(q['q'])));
+    final ans = answersShown(a);
     final shown = ans.where((q) => _filter == 'all' || (_filter == 'wrong' ? q['r'] == 'w' : _filter == 'skip' ? q['r'] == 'k' : q['r'] == 'c')).toList();
     int estimate(Map q) {
       final d0 = s(q['d']).toLowerCase(); // TSSC-DIFFNORM-V1
@@ -896,7 +896,7 @@ class _QuestionsPageState extends State<QuestionsPage> {
         }
       }
       final r = s(q['r']);
-      final txt = qt?[inum(q['q'])]?.t ?? 'Question ${q['q']}${s(q['s']).isNotEmpty ? ' · ${subjName[skey(s(q['s']))] ?? q['s']}' : ''}';
+      final txt = qt?[inum(q['q'])]?.t ?? 'Question ${q['n']}${s(q['s']).isNotEmpty ? ' · ${subjName[skey(s(q['s']))] ?? q['s']}' : ''}';
       final corr = s(q['c']).isNotEmpty ? s(q['c']) : (qt?[inum(q['q'])]?.c ?? '—');
       // TSSC-COMPACT-V1: tapping a row opens that question's solution
       rows.add(GestureDetector(
@@ -914,7 +914,7 @@ class _QuestionsPageState extends State<QuestionsPage> {
                 padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Text('Q${q['q']}', style: baloo(16)),
+            Text('Q${q['n']}', style: baloo(16)),
             const SizedBox(width: 8),
             if (lvl != null) SoftTag(lvl.$1, lvl.$2, lvl.$2.withValues(alpha: .12)),
             const Spacer(),

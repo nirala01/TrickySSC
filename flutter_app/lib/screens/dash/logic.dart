@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../aic.dart';
 import '../../aic_io.dart';
 import '../../data.dart';
+import '../../test/engine.dart' show QOrder;
 
 typedef Att = Map<String, dynamic>;
 
@@ -273,6 +274,20 @@ List<Map<String, dynamic>> answersOf(Att a) => [
         for (final x in a['answers'] as List)
           if (x is Map) Map<String, dynamic>.from(x)
     ];
+
+/// TSSC-SOLNAV-V2 (2026-12-27): the answers of an attempt in the order to list them, each with the number to show
+/// ('n'). An RRB NTPC paper (Mixed or Section-wise) is numbered 1 to n in the order it was taken, the numbers the
+/// student saw in the test; every other test keeps its own question numbers. 'q' stays the stored number.
+List<Map<String, dynamic>> answersShown(Att a) {
+  final out = answersOf(a);
+  final id = s(a['mockId']).isNotEmpty ? s(a['mockId']) : s(a['paperId']);
+  final taken = QOrder.isPaper(id);
+  for (var i = 0; i < out.length; i++) {
+    out[i]['n'] = taken ? i + 1 : inum(out[i]['q']);
+  }
+  out.sort((p, q) => inum(p['n']).compareTo(inum(q['n'])));
+  return out;
+}
 
 /// Chapter id -> chapter name ("fineco.accounting-basics" -> "Accounting Basics"), filled from the website
 /// chapter lists by loadAllChapterNames() in chapters.dart.

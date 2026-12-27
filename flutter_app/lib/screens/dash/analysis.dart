@@ -130,7 +130,7 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
     final v = _v ?? LbInfo(err: true);
     final key = lbKeyOf(a);
     final canSol = widget.onSolutions != null || canOpenSolutions(a);
-    final ans = answersOf(a)..sort((p, q) => inum(p['q']).compareTo(inum(q['q'])));
+    final ans = answersShown(a);
     final L = lostOf(a);
     final pn = posneg(a);
     final marks = marksOf(a), max = maxOf(a);
@@ -246,7 +246,7 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
             onTap: canSol ? () => _solutions(q: inum(q['q'])) : null,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              child: Text('Q${q['q']}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: fgc(Color.lerp(c, Colors.black, .2)))),
+              child: Text('Q${q['n']}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: fgc(Color.lerp(c, Colors.black, .2)))),
             ),
           ),
         );
@@ -263,7 +263,7 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
           child: SizedBox(
             width: 52,
             height: 36,
-            child: Center(child: Text('${q['q']} ${r == 'c' ? '✓' : (r == 'w' ? '✕' : '–')}', maxLines: 1, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: fgc(Color.lerp(c, Colors.black, .2))))),
+            child: Center(child: Text('${q['n']} ${r == 'c' ? '✓' : (r == 'w' ? '✕' : '–')}', maxLines: 1, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: fgc(Color.lerp(c, Colors.black, .2))))),
           ),
         ),
       );
@@ -609,7 +609,7 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
                     onTap: canSol ? () => _solutions(q: inum(q['q'])) : null,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-                      child: Text('Q${q['q']} · ${fmtSec(dnum(q['t']))} ${q['r'] == 'c' ? '✓' : q['r'] == 'w' ? '✕' : '–'}',
+                      child: Text('Q${q['n']} · ${fmtSec(dnum(q['t']))} ${q['r'] == 'c' ? '✓' : q['r'] == 'w' ? '✕' : '–'}',
                           style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: fgc(q['r'] == 'c' ? cGood : (q['r'] == 'w' ? cBad : softMuted)))),
                     ),
                   ),
@@ -669,7 +669,7 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
                   decoration: BoxDecoration(border: Border(top: BorderSide(color: lnc(const Color(0xFFEEF2FF))))),
                   child: Row(children: [
                     Container(width: 4, height: 34, margin: const EdgeInsets.only(right: 8), decoration: BoxDecoration(color: bgc(r == 'c' ? cGood : (r == 'w' ? cBad : const Color(0xFFCBD5E1))), borderRadius: BorderRadius.circular(2))),
-                    SizedBox(width: 40, child: Text('Q${q['q']}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: fgc(softInk)))),
+                    SizedBox(width: 40, child: Text('Q${q['n']}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: fgc(softInk)))),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(rawCh.isEmpty ? (subOf(q).isEmpty ? '—' : subOf(q)) : chapterLabel(rawCh), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: fgc(const Color(0xFF334155)))),
