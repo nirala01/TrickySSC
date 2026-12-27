@@ -32,3 +32,11 @@ Numbers only; never question text.
 
 | Set | Date | Level | Easy / moderate / hard | Drawings R / M | CA months | Dedup | Files in store | Uploaded |
 |---|---|---|---|---|---|---|---|---|
+| 1 | 27 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-10, 2026-12 | clean | q01.json, r301 | no |
+
+### Notes for the next set
+
+- All 160 questions are new. The first repeat check stopped 10 questions and a second one, after Mocks 1 and 2 had been added to the bank by another chat, stopped 2 questions and 1 passage more. **Save `p2-mocks.jsonl` and `live_bank_added.txt` fresh again just before the last check.**
+- Passage subjects used: heat at work, lost fishing nets, a library without fines, a gatekeeper on a night of storm (comprehension); a woman botanist, yeast in bread (cloze).
+- Run `dedup.py word` on every spelling, homonym and place name before writing: most easy spellings and well-known rivers have been used.
+- Copy from `q01.json`: `mk.py` (order, letters, source files), `mk_r.py`, `mk_g.py`, `mk_m.py`, `mk_e.py` (questions, one file for each section), `draw.py` (drawings) and `verify.py` (solves Reasoning and Quant again in code). A Reasoning question of the chapter `reason.other` needs its unit.
