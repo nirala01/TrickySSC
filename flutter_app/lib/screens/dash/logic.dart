@@ -74,6 +74,8 @@ String cwKey(Att a) {
   return c.isEmpty ? '' : 'cw_${c}_L${inum(a['level']) == 0 ? 1 : inum(a['level'])}_T${inum(a['testNum']) == 0 ? 1 : inum(a['testNum'])}';
 }
 
+bool notRanked(Att a) => a['untimed'] == true || a['noRank'] == true;
+
 String lbKeyOf(Att a) {
   if (isChapter(a)) return s(a['lbKey']).isNotEmpty ? s(a['lbKey']) : cwKey(a);
   // TSSC-PYQSUBLB-V1 (2026-12-04): a previous-year paper's subject section has its own board too (the test writes
@@ -889,6 +891,8 @@ Future<LbInfo> _aicRank(String key, String uid, Att? from) async {
 }
 
 Future<LbInfo> fetchRank(String key, String uid, {Att? from, bool fresh = false}) async {
+  // TSSC-SUBJPRAC-V1: a subject PYQ without the timer (or a timed one after it) is not ranked and never written to the board
+  if (from != null && notRanked(from)) return LbInfo(none: true);
   if (aicRoundOf(key) > 0) return _aicRank(key, uid, from); // All India Challenge: live attempts only, never restored
   // TSSC-AUDIT-V2: the saved rank is kept per student. It was kept per test only, so a second account on the
   // same phone saw the first account's marks and rank for up to 6 hours.

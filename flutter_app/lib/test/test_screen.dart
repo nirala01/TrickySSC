@@ -98,6 +98,29 @@ class _TestFlowState extends State<TestFlow> {
     }
   }
 
+  /// TSSC-SUBJPRAC-V1: this test runs (or was left) without the timer
+  bool _free(Paper p) => p.canUntime && (_saved != null ? _saved!.untimed : !_timed);
+
+  /// Start again: a test that can be taken without the timer asks which way
+  Future<void> _startAgain(Paper p) async {
+    if (p.canUntime) {
+      final t = await showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: const Text('Start again'),
+          content: const Text('Your saved answers for this test will be cleared.'),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Without timer')),
+            FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('With timer')),
+          ],
+        ),
+      );
+      if (t == null || !mounted) return;
+      _timed = t;
+    }
+    await _begin(false);
+  }
+
   Future<void> _begin(bool resume) async {
     final p = _paper!;
     setState(() => _starting = true);
@@ -147,14 +170,14 @@ class _TestFlowState extends State<TestFlow> {
         ? _saved!
         : (Progress()
           ..remaining = [for (var i = 0; i < p.units.length; i++) p.unitSecs(i)]
-          ..untimed = p.chapter != null && !_timed
+          ..untimed = p.canUntime && !_timed
           ..mixed = p.canMix ? p.mixed : null
           ..startedAt = live ? AicClock.now : 0);
     if (!resume) await clearProgress(widget.user.uid, widget.mockId, p.partD);
     if (p.canMix) await QOrder.remember(widget.mockId, p.mixed); // TSSC-QORDER-V1: its solutions open in the same order
     if (live && !resume) await saveProgress(widget.user.uid, widget.mockId, p.partD, pr); // the first start is on record at once
     if (!mounted) return;
-    final edq = _edq && p.chapter == null; // TSSC-EDQ-V1
+    final edq = _edq && p.chapter == null && !pr.untimed; // TSSC-EDQ-V1 (without the timer: always the Classic screen)
     if (edq && !resume) {
       // like the real SSC exam: a camera prompt before the paper (nothing is turned on or recorded)
       await showDialog<void>(
@@ -272,12 +295,12 @@ class _TestFlowState extends State<TestFlow> {
           Row(children: [
             fact('${p.questions.length}', 'Questions'),
             const SizedBox(width: 8),
-            fact('$mins', 'Minutes'),
+            _free(p) ? fact('No', 'Timer') : fact('$mins', 'Minutes'),
             const SizedBox(width: 8),
             fact('${p.rules.def == null ? (p.questions.length * p.rules.pos).round() : [for (var i = 0; i < p.questions.length; i++) p.rules.posOf(p.questions[i], i)].fold<double>(0, (x, y) => x + y).round()}', 'Marks'),
           ]),
           if (p.canMix) ...[const SizedBox(height: 12), _orderPick(p)], // TSSC-QORDER-V1
-          if (p.chapter == null) ...[const SizedBox(height: 12), _screenPick()], // TSSC-EDQ-V1
+          if (p.chapter == null && !_free(p)) ...[const SizedBox(height: 12), _screenPick()], // TSSC-EDQ-V1
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(14),
@@ -297,13 +320,13 @@ class _TestFlowState extends State<TestFlow> {
               if (p.rules.gd && p.partD.isNotEmpty) line(Icons.translate, 'Part D (Q61–80) is in ${p.partD == 'hi' ? 'Hindi' : 'English'}.'),
             ]),
           ),
-          if (p.chapter != null && _saved == null) ...[
+          if (p.canUntime && _saved == null) ...[
             const SizedBox(height: 12),
             Container(
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(color: bgc(Colors.white), borderRadius: BorderRadius.circular(14)),
               child: Row(children: [
-                for (final t in [(true, 'Timed · ${p.totalSecs ~/ 60} min'), (false, 'Untimed practice')])
+                for (final t in [(true, 'Timed · ${p.totalSecs ~/ 60} min'), (false, p.subjectPyq ? 'Without timer' : 'Untimed practice')])
                   Expanded(
                     child: Material(
                       color: bgc(_timed == t.$1 ? exam.c1 : Colors.transparent),
@@ -349,7 +372,7 @@ class _TestFlowState extends State<TestFlow> {
             if (_saved != null && p.aic?.live != true) ...[
               Expanded(
                 child: OutlinedButton(
-                  onPressed: _starting ? null : () => _begin(false),
+                  onPressed: _starting ? null : () => _startAgain(p),
                   style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                   child: const Text('Start again', style: TextStyle(fontWeight: FontWeight.w800)),
                 ),
@@ -598,7 +621,8 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
 
   // TSSC-PRACTICE-V1 (2026-11-29): untimed practice of a chapter test / chapter PYQ test. "View Solution" shows
   // right or wrong (correct option green) with the solution, and locks that question. Timed tests are untouched.
-  bool get _practice => pr.untimed && p.chapter != null;
+  // TSSC-SUBJPRAC-V1: also one subject of a previous-year paper
+  bool get _practice => pr.untimed && p.canUntime;
   bool get _locked => _practice && pr.seen.contains(pr.current);
   bool get _edq => widget.edq && !_practice; // TSSC-EDQ-V1
   static const _okC = Color(0xFF16A34A), _badC = Color(0xFFDC2626);
@@ -613,6 +637,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
 
   void _viewSolution() {
     setState(() => pr.seen.add(pr.current));
+    if (p.subjectPyq) markPractised(widget.user.uid, p.rules.mockId);
     _persist();
   }
 
@@ -746,7 +771,7 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
       if (q.concept.isNotEmpty) _solPanel('Concept', Icons.psychology_outlined, const Color(0xFF7C3AED), q.concept),
       if (q.explanation.isEmpty && q.solutionImage.isEmpty && q.trick.isEmpty && q.concept.isEmpty)
         Padding(padding: EdgeInsets.only(top: 8), child: Text('A written solution is not available for this question.', style: TextStyle(fontSize: 13, color: fgc(softMuted), fontWeight: FontWeight.w600))),
-      if ('${q.raw['id'] ?? ''}'.isNotEmpty) _saveRow(), // TSSC-PRACSAVE-V1 (TSSC-QSAVE-V1: right answers too)
+      if (_qSaveKey().isNotEmpty) _saveRow(), // TSSC-PRACSAVE-V1 (TSSC-QSAVE-V1: right answers too)
       const SizedBox(height: 4),
     ];
   }

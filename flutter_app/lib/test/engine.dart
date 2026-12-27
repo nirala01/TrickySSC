@@ -198,7 +198,7 @@ class Rules {
   }
 
   String timingLine(int units) {
-    if (mockId.contains('__') && isPyqId(mockId)) return 'One subject section of the paper on its own clock. Submit when you are done or when time runs out.';
+    if (mockId.contains('__') && isPyqId(mockId)) return 'One subject section of the paper on its own clock, or without the timer: choose below. Without the timer, View Solution shows the answer and solution under each question.';
     if (mockId.contains('__')) return 'One subject section of the mock on its own clock. Submit when you are done or when time runs out.';
     if (mockId.startsWith('cw_') || mockId.startsWith('cwp_')) return 'One chapter test of 25 questions. Choose a ${chNeg != null ? 20 : 15}-minute clock or untimed practice below. In untimed practice, View Solution shows the answer and solution at once.';
     if (def != null) {
@@ -249,6 +249,10 @@ class Paper {
   bool storedMixed = false; // the paper is stored in mixed order (Graduate); false = in subject blocks (UG)
   List<int> movedTo = const []; // stored position -> position now (empty = nothing moved)
   Paper(this.rules, this.questions, this.sections, this.units, this.title, this.partD);
+
+  // TSSC-SUBJPRAC-V1 (2026-12-27): one subject of a previous-year paper can be taken without the timer, like a chapter test
+  bool get subjectPyq => chapter == null && aic == null && rev == null && units.length == 1 && rules.mockId.contains('__') && isPyqId(rules.mockId);
+  bool get canUntime => chapter != null || subjectPyq;
 
   int unitSecs(int i) => units[i].seconds > 0 ? units[i].seconds : rules.unitSeconds;
   int get totalSecs => [for (var i = 0; i < units.length; i++) unitSecs(i)].fold(0, (a, b) => a + b);
@@ -1165,6 +1169,10 @@ Future<void> saveResult(User u, Exam exam, Paper p, Progress pr, Result r) async
   final pyq = isPyqId(mockId);
   final year = pyq ? (RegExp(r'^[a-z-]+_(\d{4})_').firstMatch(mockId)?.group(1) ?? '') : '';
   final ch = p.chapter;
+  // TSSC-SUBJPRAC-V1: a subject PYQ without the timer, and a timed attempt after it (the answers were seen), are saved
+  // but stay out of the leaderboard and the question statistics
+  final free = p.subjectPyq && pr.untimed;
+  final noRank = free || (p.subjectPyq && await practisedBefore(u.uid, mockId));
   final attemptId = ch != null
       ? (ch.pyq
           ? 'cwp_${u.uid}_ssc_${ch.pyqTier}_${ch.chapterId.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '')}_T${ch.testNum}_${ch.lang}'
@@ -1224,6 +1232,8 @@ Future<void> saveResult(User u, Exam exam, Paper p, Progress pr, Result r) async
     'answers': log,
     'timeUsed': r.timeUsed,
     'analyticsV': 1,
+    if (free) 'untimed': true,
+    if (noRank && !free) 'noRank': true,
     'partD': p.partD,
     if (rules.def != null) 'tier': rules.def!.tag, // TSSC-OPENCAT-V1: a catalog paper is filed under its own tag
     if (rules.def == null && (rules.tier2 || rules.paper)) 'tier': 'tier2', // the website files Paper II / III attempts under tier2 too
@@ -1275,7 +1285,7 @@ Future<void> saveResult(User u, Exam exam, Paper p, Progress pr, Result r) async
   // taken after the result writes no row; a live attempt tries three times, because that row is the proof of "submitted".
   final aicFree = p.aic != null && !p.aic!.live;
   var firstTry = true;
-  if (!aicFree) {
+  if (!aicFree && !noRank) {
     String name = 'Student';
     try {
       final us = await db.collection('users').doc(u.uid).get();
@@ -1335,7 +1345,7 @@ Future<void> saveResult(User u, Exam exam, Paper p, Progress pr, Result r) async
   }
 
   // per-question tallies and the topper row — first attempts only
-  if (firstTry) try {
+  if (firstTry && !noRank) try {
     final qs = <String, dynamic>{};
     for (final x in log) {
       final t = (x['t'] as int);
@@ -1360,13 +1370,40 @@ Future<void> saveResult(User u, Exam exam, Paper p, Progress pr, Result r) async
   } catch (_) {}
 
   // rank among everyone who took this mock (a challenge paper shows its rank only from the result time)
-  if (p.aic == null) try {
+  if (p.aic == null && !noRank) try {
     final col = db.collection('leaderboards').doc(base).collection('scores');
     final above = await col.where('marks', isGreaterThan: r.marks).count().get();
     final all = await col.count().get();
     r.rank = (above.count ?? 0) + 1;
     r.candidates = all.count;
   } catch (_) {}
+}
+
+/// TSSC-SUBJPRAC-V1: subject PYQs whose solutions were opened without the timer. Kept on the phone, and found from the
+/// saved attempts when it was done on the website or another phone.
+String _pracKey(String uid, String mockId) => 'tssc_prac_${uid}_${lbBase(mockId)}';
+
+Future<void> markPractised(String uid, String mockId) async {
+  try {
+    await (await SharedPreferences.getInstance()).setBool(_pracKey(uid, mockId), true);
+  } catch (_) {}
+}
+
+Future<bool> practisedBefore(String uid, String mockId) async {
+  try {
+    if ((await SharedPreferences.getInstance()).getBool(_pracKey(uid, mockId)) == true) return true;
+    final cut = mockId.indexOf('__');
+    final base = lbBase(mockId.substring(0, cut)), sub = mockId.substring(cut + 2);
+    final sn = await FirebaseFirestore.instance
+        .collection('attempts')
+        .where('uid', isEqualTo: uid)
+        .where('basePaperId', whereIn: ['${base}_en', '${base}_hi'])
+        .get()
+        .timeout(const Duration(seconds: 6));
+    return sn.docs.any((d) => d.data()['untimed'] == true && d.data()['subjectKey'] == sub);
+  } catch (_) {
+    return false;
+  }
 }
 
 String lbBase(String mockId) => mockId.replaceFirstMapped(RegExp(r'([_-])(hi|en|hindi|english)(__[a-z]+)?$', caseSensitive: false), (m) => m[3] ?? '');

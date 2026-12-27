@@ -319,6 +319,13 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
             const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.4, color: Colors.white)),
         ]),
       ),
+      if (notRanked(a)) // TSSC-SUBJPRAC-V1
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Note(a['untimed'] == true
+              ? 'Practice without the timer is not counted in the rank.'
+              : 'You practised this paper without the timer before, so this attempt is not counted in the rank.'),
+        ),
       if (isAicAtt(a) && ok)
         Padding(
           padding: const EdgeInsets.only(bottom: 10),

@@ -316,7 +316,7 @@ class _RankPageState extends State<RankPage> {
         ] else if (v == null)
           const Padding(padding: EdgeInsets.all(20), child: Center(child: CircularProgressIndicator()))
         else if (!v.ok)
-          Note(v.none ? 'No leaderboard entry for this test yet — it appears after your next submit.' : 'Rank could not be loaded right now. Pull down later.')
+          Note(v.none ? notRanked(a) ? 'This attempt is not counted in the rank, because the paper was practised without the timer.' : 'No leaderboard entry for this test yet — it appears after your next submit.' : 'Rank could not be loaded right now. Pull down later.')
         else ...[
           Big('#${v.rank}', 'of ${v.total} candidate${v.total == 1 ? '' : 's'}', exam.c1),
           KV('Percentile', n1(v.pctile)),
@@ -726,7 +726,7 @@ class _TopperPageState extends State<TopperPage> {
         else if (v == null)
           const Padding(padding: EdgeInsets.all(20), child: Center(child: CircularProgressIndicator()))
         else if (!v.ok)
-          Note(v.none ? 'Your score for this test is not on the leaderboard yet.' : 'Topper data could not be loaded right now.')
+          Note(v.none ? notRanked(a) ? 'This attempt is not counted in the rank, because the paper was practised without the timer.' : 'Your score for this test is not on the leaderboard yet.' : 'Topper data could not be loaded right now.')
         else ...[
           row('', 'You', v.topName.isNotEmpty ? v.topName.split(' ').first : 'Topper', false),
           const Divider(height: 8),
