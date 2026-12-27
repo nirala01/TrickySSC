@@ -1344,10 +1344,10 @@ const FU_TEMPLATES = {
     sub: '{name}, every SSC, Railway and UP Police mock for Rs 99',
     body: 'Hi {name},\n\n' + FU_OPEN + 'We saw you opened the All Mocks Pass but did not finish unlocking it.\n\n' +
       'One pass, everything:\n' +
-      '- SSC: CGL (150 mocks), CHSL (120), GD (60), MTS (60), CPO (50)\n' +
+      '- SSC: CGL (150 mocks), CHSL (120), GD (60), MTS (60), CPO (55)\n' +
       '- Railway: NTPC (110), NTPC UG (110), Station Master (125), Group D (100)\n' +
       '- UP Police: Constable (50), SI (50)\n' +
-      '- That is 985 full-length mocks. Some of the newer series are still being added, till February 2027\n' +
+      '- That is 990 full-length mocks. Some of the newer series are still being added, till February 2027\n' +
       '- NEW: Topper Level mocks in SSC CGL Tier II (40), SSC CHSL Tier I (30) and RRB Station Master (25), harder papers for a top rank\n' +
       '- English and Hindi, with detailed solutions\n' +
       '- One payment of Rs 99 for a full year\n\n' +
@@ -1491,7 +1491,7 @@ const FU_NEWINFO = {
   'rrb-group-d-mocks': '100 full-length mocks + 100 sectional tests. New mocks are added regularly, all full mocks by 15 February 2027',
   'up-police-constable-mocks': '50 full-length mocks + 200 sectional tests, all live now',
   'up-police-si-mocks': '50 full-length mocks + 200 sectional tests. New mocks are added regularly, all by 31 January 2027',
-  'ssc-cpo-mocks': '50 full-length mocks + 100 sectional tests on the new pattern. New mocks are added regularly, all by 31 January 2027' };
+  'ssc-cpo-mocks': 'Paper 1: 25 full-length mocks + 100 sectional tests on the new pattern, all live now. Paper 2: 30 full + 120 sectional mocks, being added now, all by 15 March 2027' };
 function fuNewInfo(rec) {
   const g = fuGrants(rec);
   if (fuIsUpCombo(g)) return ['UP Police Constable: ' + FU_NEWINFO[FU_UP2[0]], 'UP Police SI: ' + FU_NEWINFO[FU_UP2[1]]];
