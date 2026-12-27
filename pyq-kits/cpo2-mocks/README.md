@@ -28,6 +28,16 @@ Rules: `BLUEPRINT.md`. Chapters, units and level of each paper: `PLAN.md` (`pyth
    - to "TrickySSC Challenge Kit Store": `../cpo-mocks/kit/index/live_bank_added.txt` as `cgl-aic/dedup/live_bank_added.txt` with its `manifest.json`, as in the Paper I kit. Codes: r201–r230 full mocks, r301–r330 sectional sets.
 8. Update `LOG.md` (numbers only), commit inside `pyq-kits/cpo2-mocks/` only, look that `git status` shows no private file. Send the 4 CSVs and the docx, the uploader link and the prompt for the next mock (`PROMPTS.md`).
 
+## Mocks 1–3: take the questions of Paper I Mocks 26–28 first (Ashish, 27 Dec 2026)
+
+Paper I stopped at Mock 25. Mocks 26, 27 and 28 were built but never uploaded, so their 300 questions go into Paper II Mocks 1, 2 and 3. `dedup.py` already leaves them out of the repeat check (`MOVED`).
+
+1. Save `m26.json`, `m27.json`, `m28.json` from the CPO mock store and unpack each: `python3 ../cpo-mocks/kit/store.py unpack FILE`; then run its `draw.py`. In Mocks 2 and 3 also read `kit/index/p2-mocks.jsonl`: a question already used in an earlier Paper II mock is gone.
+2. Fill the plan row of pNN (`plan.py show pNN`) from the three papers together, by chapter and level. The pool has easy / moderate / hard: Reasoning 42/27/6, General Awareness 39/27/9, Quant 45/21/9, English 39/30/6. The three mocks need 24/27/9, 21/27/12, 24/24/12 and 126/126/48. So: use the moderate and hard ones first, leave the easiest out, and write the missing hard ones new.
+3. Share the 75 English questions out, about 25 a mock, each passage with its 5 questions together. The other 75 or so of each mock are new, on `PYP-NOTES.md`.
+4. Copy question, solution and figure as they are, renumber (file names of figures and passages too), and never raise the level label of an easy question to fit the row. Check again every current affairs fact that can have changed.
+5. Everything else as above: the check must still say `DEDUP CLEAN`. A leftover easy question may go into a sectional set later; the log says which numbers of m26–m28 were used.
+
 ## Sectional sets (qNN, q01–q30)
 
 160 **new** questions in folder `mocks/qNN`, same numbers and steps. `build_mock.py` writes four tests, each numbered from 1 (20, 20, 20, 100 questions).

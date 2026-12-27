@@ -1,5 +1,7 @@
 # SSC CPO mock kit (50 full mocks + 25 sectional sets)
 
+> **Stopped at 25 full mocks + 25 sectional sets (Ashish, 27 Dec 2026).** All are live. Do not build Mock 29 or later, and do not upload Mocks 26–28: their questions go into Paper II Mocks 1–3 (`../../cpo2-mocks/README.md`). The SSC CPO 2027 Paper I series starts later, when Ashish says so.
+
 Rules: `../BLUEPRINT.md`. Each paper's chapters, units and level: `../PLAN.md` (`python3 kit/plan.py show m01`). Question types of the real papers: `../REGISTER.md`. Taken from Testbook: `../TESTBOOK-NOTES.md`; no Chrome needed. What is done: `../LOG.md` (read it first, update it last).
 Run everything from `pyq-kits/cpo-mocks/`. Needs: pillow, matplotlib, numpy, python-docx. Other folders the kit uses: `pyq-kits/cpo2026`, `pyq-kits/cpo2025`, `pyq-kits/upp-mocks`.
 

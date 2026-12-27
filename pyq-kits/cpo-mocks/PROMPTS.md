@@ -1,5 +1,7 @@
 # Prompts (one new chat for each mock or set)
 
+> **Stopped at 25 full mocks + 25 sectional sets (Ashish, 27 Dec 2026).** All are live. Do not build Mock 29 or later, and do not upload Mocks 26–28: their questions go into Paper II Mocks 1–3 (`../cpo2-mocks/README.md`). The SSC CPO 2027 Paper I series starts later, when Ashish says so.
+
 Put the link of the private page "CPO mock store" where it says STORE-LINK (the link is not kept in this public repo).
 
 ## Full mock

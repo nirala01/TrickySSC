@@ -1,5 +1,7 @@
 # SSC CPO mocks – build log
 
+> **Stopped at 25 full mocks + 25 sectional sets (Ashish, 27 Dec 2026).** All are live. Do not build Mock 29 or later, and do not upload Mocks 26–28: their questions go into Paper II Mocks 1–3 (`../cpo2-mocks/README.md`). The SSC CPO 2027 Paper I series starts later, when Ashish says so.
+
 Numbers only, never question text (public repo). Update after every mock and set.
 
 ## Full mocks
@@ -177,4 +179,4 @@ Numbers only, never question text (public repo). Update after every mock and set
 - The English lines of the live CGL, CHSL and MTS mocks are stored without small words: count an idiom by its main word alone ("soup"), as a count of the whole idiom says zero.
 - In `sol_*.txt` a line that begins with a sum of letters ("F + L + A ...") is read as a tag too and puts an "Exam Facts" heading into a Reasoning solution; `checks.py` does not see it. Look for the heading outside General Awareness after the build.
 - In `mk.py` a figure question gives its choices with a star before the right one. Run `verify.py` after every change: it caught five wrong keys in the figure questions that `checks.py` had passed.
-- Next: Mock 29. The 25 sectional sets of the plan are complete: `kit/common.py` stops at Set 25, so a Set 26 first needs new rows in the plan.
+- Paper I is closed at Mock 25 (see the top). The 25 sectional sets of the plan are complete: `kit/common.py` stops at Set 25, so a Set 26 first needs new rows in the plan.

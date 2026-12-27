@@ -22,6 +22,13 @@ from common import *
 IDX = f'{P1}/kit/index'; MINE = f'{KIT}/index/p2-mocks.jsonl'; MOCKS, OWN = f'{IDX}/mocks.jsonl', f'{IDX}/bank-cpo.jsonl.gz'      # MOCKS = Paper I mocks, MINE = Paper II mocks
 EXT = ('groupd', 'upsi', 'upp', 'upp-old')
 GATE = f'{IDX}/crosscheck.py'; REFS = ('live_bank.part1.txt', 'live_bank.part2.txt', 'live_bank_added.txt', 'cgl_live_fixes.txt', 'chsl_live_fixes.txt', 'other_exams_live_fixes.txt')
+MOVED = ('m26', 'm27', 'm28')      # Paper I Mocks 26-28 were never uploaded: their questions go into Paper II Mocks 1-3 (Ashish, 27 Dec 2026), so they do not count as used. Once in pNN they count there.
+def bank_added(to):      # live_bank_added.txt without the papers in MOVED (codes r26-r28); the real file stays as it is
+    skip = {f'@r{int(m[1:])}' for m in MOVED}; keep = True; out = []
+    for l in open(f'{IDX}/live_bank_added.txt', encoding='utf-8'):
+        if l.startswith('@'): keep = l.strip() not in skip
+        if keep: out.append(l)
+    open(to, 'w', encoding='utf-8').writelines(out); return to
 def engine():
     sp = importlib.util.spec_from_file_location('upp_dedup', os.path.abspath(f'{BASE}/../upp-mocks/kit/dedup.py')); E = importlib.util.module_from_spec(sp); sp.loader.exec_module(E); return E
 
@@ -58,7 +65,7 @@ def records(folder, tag, E):
 def rows(path): return [json.loads(x) for x in (gzip.open(path, 'rt', encoding='utf-8') if path.endswith('.gz') else open(path, encoding='utf-8')) if x.strip()]
 def need(path, what):
     if not os.path.exists(path): sys.exit(f'STOP: {os.path.relpath(path, BASE)} is missing, so {what} would not be checked. Save it from the private pages first (README.md, "Before writing").')
-def own(): need(MOCKS, 'the Paper I mocks'); need(MINE, 'the earlier Paper II mocks'); return rows(OWN) + rows(MOCKS) + rows(MINE)
+def own(): need(MOCKS, 'the Paper I mocks'); need(MINE, 'the earlier Paper II mocks'); return rows(OWN) + [r for r in rows(MOCKS) if r['id'].split(' ')[0] not in MOVED] + rows(MINE)
 def everything(E):
     B = rows(E.BANK) + own()
     for x in EXT:
@@ -76,7 +83,7 @@ def pname(tag):
     return f'SSC CPO {YEAR} ' + ('Mock ' if tag[0] == 'm' else 'Sectional Set ') + str(int(tag[1:])) if re.fullmatch(r'[ms]\d\d', tag) else 'SSC CPO paper ' + tag
 def gate(mid, R, ok, tmp):
     need(GATE, 'the live mocks of the other exams'); refs = []
-    for f in REFS: need(f'{IDX}/{f}', 'the live mocks of the other exams'); refs.append(f'{IDX}/{f}')
+    for f in REFS: need(f'{IDX}/{f}', 'the live mocks of the other exams'); refs.append(bank_added(f'{tmp}/live_bank_added.txt') if f == 'live_bank_added.txt' else f'{IDX}/{f}')
     paper = f'{tmp}/{mid}.txt'; open(paper, 'w', encoding='utf-8').write(gate_text(paper_name(mid), R)); by = {}
     for r in own():
         t = r['id'].split(' ')[0]
@@ -123,7 +130,8 @@ def add(mid):
 def show(b): return f'{b["id"]}: {b["t"][:160]} => {(b["a"] or " / ".join(b["o"]))[:80]}'
 def live():      # the live bank as plain records, for find / word
     m = importlib.util.spec_from_file_location('cc', GATE); cc = importlib.util.module_from_spec(m); m.loader.exec_module(cc)
-    return [dict(id=u['ref'].replace('|', ' '), t=u['raw'], h='', o=[], a=' '.join(u['ans'] or [])) for u in cc.reference_units([f'{IDX}/{f}' for f in REFS[:3]], '')]
+    with tempfile.TemporaryDirectory() as tmp:
+        return [dict(id=u['ref'].replace('|', ' '), t=u['raw'], h='', o=[], a=' '.join(u['ans'] or [])) for u in cc.reference_units([f'{IDX}/{REFS[0]}', f'{IDX}/{REFS[1]}', bank_added(f'{tmp}/live_bank_added.txt')], '')]
 if __name__ == '__main__':
     cmd, a = (sys.argv[1] if len(sys.argv) > 1 else ''), sys.argv[2:]
     if cmd == 'check': sys.exit(0 if check(a[0]) else 1)
