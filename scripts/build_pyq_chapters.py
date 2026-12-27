@@ -24,12 +24,18 @@ What it does
      it has 10 questions (that test grows until it reaches 25).
   5. Writes pyq-chapters/all/<chapterId>.json — the question ids of each test with the
      exam, paper and shift each came from — read by pyq-chapter-test.html with ONE batchGet.
+  5b. TSSC-PYQLEVEL-V1 (27 Dec 2026): the same questions again by difficulty — Easy, Moderate, Hard —
+     in pyq-chapters/<easy|moderate|hard>/<chapterId>.json, played with ?tier=easy|moderate|hard. Only
+     questions whose difficulty is marked (admin-question-enrich.html, or easy/moderate/hard in the
+     upload CSV; the uploader's default "medium" is not a mark). A test already published keeps its
+     questions; newly marked ones join at the end. The normal tests are not touched.
   6. Generates the pages: ssc-pyq-chapterwise.html (hub), ssc-<subject>-chapter-wise-pyq.html
      (subject lists) and ssc-<chapter>-pyq.html (one per chapter), and refreshes their
      block in sitemap.xml.
 
 Usage
     python scripts/build_pyq_chapters.py
+    python scripts/build_pyq_chapters.py --if-changed   # weekly run: a few count reads first; full read only if something is new
     python scripts/build_pyq_chapters.py --dump DIR     # build from a saved dump (tests)
 """
 import argparse, datetime as dt, html, json, os, re, sys, urllib.request
@@ -43,6 +49,7 @@ SITE = "https://trickyssc.com"
 SET_SIZE, MIN_FIRST_SET, CONF_MIN = 25, 10, 0.7
 TODAY = dt.date.today().isoformat()
 HUB = "ssc-pyq-chapterwise.html"
+LEVELS = [("easy", "Easy", "🟢"), ("moderate", "Moderate", "🟡"), ("hard", "Hard", "🔴")]   # TSSC-PYQLEVEL-V1: folder = player tier
 PLAYER_EXAM, PLAYER_TIER = "ssc", "all"      # what pyq-chapter-test.html and the attempt records use
 
 # Known exams: display name, whether tiers matter in the label, their PYQ page and mock page.
@@ -133,8 +140,41 @@ def run_query(collection, filters, fields, page=4000):
 
 def fetch_all():
     papers = run_query("papers", [], ["paperId", "exam", "year", "tier", "shift", "heldOn", "language", "type", "mockId", "questionCount"])
-    qs = run_query("questions", [("type", "pyq")], ["paperId", "exam", "qNum", "language", "subject", "chapterId", "chapterConf", "tier", "year", "shift", "heldOn"])
+    qs = run_query("questions", [("type", "pyq")], ["paperId", "exam", "qNum", "language", "subject", "chapterId", "chapterConf", "tier", "year", "shift", "heldOn", "difficulty", "difficultySrc"])
     return papers, qs
+
+# TSSC-PYQLEVEL-V1: has anything changed since the last build? Three count() queries (1 read per 1,000
+# matches) instead of reading every question.
+def _count(where):
+    q = {"structuredAggregationQuery": {"structuredQuery": {"from": [{"collectionId": "questions"}], "where": {"fieldFilter": where}},
+                                        "aggregations": [{"alias": "n", "count": {}}]}}
+    rows = _post(f"{FS}:runAggregationQuery?key={API_KEY}", q)
+    for r in rows:
+        n = ((r.get("result") or {}).get("aggregateFields") or {}).get("n")
+        if n: return int(n["integerValue"])
+    raise ValueError("no count returned")
+
+def _since(field, ts):
+    return {"field": {"fieldPath": field}, "op": "GREATER_THAN", "value": {"timestampValue": ts}}
+
+def read_counts():
+    return {"pyq": _count({"field": {"fieldPath": "type"}, "op": "EQUAL", "value": {"stringValue": "pyq"}}),
+            "marked": _count(_since("difficultyAt", "2020-01-01T00:00:00Z"))}      # total ever marked: goes down after an Undo
+
+def load_state():
+    p = os.path.join(OUT, "state.json")
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {"order": []}
+
+def something_new():
+    c = load_state().get("check") or {}
+    if not c.get("at"): print("no earlier check saved — full build"); return True
+    try:
+        now = read_counts()
+        diff, tag = _count(_since("difficultyAt", c["at"])), _count(_since("chapterTaggedAt", c["at"]))
+    except Exception as e:
+        print(f"could not count ({e}) — full build"); return True
+    print(f"since {c['at']}: {diff} difficulty marks, {tag} chapter tags; PYQs {c.get('pyq')} → {now['pyq']}, marked {c.get('marked')} → {now['marked']}")
+    return bool(diff or tag or now["pyq"] != c.get("pyq") or now["marked"] != c.get("marked"))
 
 
 # ── shaping ──────────────────────────────────────────────────────────────────
@@ -185,6 +225,40 @@ def eligible(q):
     if conf is None: return True
     try: return float(conf) >= CONF_MIN
     except Exception: return True
+
+def level_of(q):
+    """easy / moderate / hard, or "" when not marked. Same reading as dkey() in admin-question-enrich.html."""
+    d = str((q or {}).get("difficulty") or "").lower()
+    if "easy" in d: return "easy"
+    if re.search(r"hard|difficult|tough", d): return "hard"
+    if "mod" in d: return "moderate"
+    return "moderate" if ("medium" in d and q.get("difficultySrc")) else ""
+
+def build_level_sets(cid, level, items):
+    """25-question tests of one level. Published tests keep their questions; a question that left the level
+    (re-marked, re-tagged, deleted) has its place taken by a waiting one, so the others do not move."""
+    path = os.path.join(OUT, level, cid + ".json")
+    old = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    pool = {(x["en"] or x["hi"]): x for x in items}
+    slots = [pool.pop(x.get("en") or x.get("hi"), None) for s in old.get("sets", []) for x in s["qs"]]
+    rest = list(pool.values())
+    for i in range(len(slots)):
+        if slots[i] is None and rest: slots[i] = rest.pop(0)
+    while None in slots:                                  # nothing waiting: the last questions fill the gaps
+        last = slots.pop()
+        if last is not None: slots[slots.index(None)] = last
+    flat = slots + rest
+    full = len(flat) // SET_SIZE
+    sets = [{"n": i + 1, "qs": flat[i * SET_SIZE:(i + 1) * SET_SIZE]} for i in range(full)]
+    if not sets and len(flat) >= MIN_FIRST_SET: sets = [{"n": 1, "qs": flat}]
+    used = sum(len(s["qs"]) for s in sets)
+    if sets and sets != old.get("sets"):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        json.dump({"exam": PLAYER_EXAM, "tier": level, "chapter": cid, "name": NAME[cid], "subject": SUBJ_OF[cid], "count": len(flat), "built": TODAY, "sets": sets},
+                  open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    elif not sets and old: os.remove(path)
+    return {"count": len(flat), "tests": len(sets), "last": len(sets[-1]["qs"]) if sets else 0, "waiting": len(flat) - used if sets else 0,
+            "hi": any(x["hi"] for s in sets for x in s["qs"]), "en": any(x["en"] for s in sets for x in s["qs"])}
 
 def paper_key(exam, p):
     return exam + "|" + "|".join(str(p.get(k) or "") for k in ("year", "tier", "shift", "heldOn"))
@@ -238,7 +312,8 @@ def build_all(papers, qs):
     json.dump(state, open(state_path, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 
     chapters = {}  # cid -> list of {en, hi, p, q, x}
-    counts = {"papers": len(order), "questions": 0, "eligible": 0, "excluded_low": 0, "untagged": 0}
+    by_level = {}  # (cid, level) -> the same items, marked questions only (TSSC-PYQLEVEL-V1)
+    counts = {"papers": len(order), "questions": 0, "eligible": 0, "excluded_low": 0, "untagged": 0, "marked": 0}
     exams_seen = {}
     for k in order:
         c = cards[k]; exam = c["exam"]; label = paper_label(exam, c)
@@ -246,18 +321,21 @@ def build_all(papers, qs):
         exams_seen[exam]["papers"] += 1
         if c["year"]: exams_seen[exam]["years"].add(c["year"])
         g = grid[k]
-        def add(q, en_id, hi_id, n):
+        def add(q, en_id, hi_id, n, twin=None):
             counts["questions"] += 1
             if not q.get("chapterId"): counts["untagged"] += 1; return
             if not eligible(q): counts["excluded_low"] += 1; return
             counts["eligible"] += 1; exams_seen[exam]["questions"] += 1
             if str(q["chapterId"]).startswith("eng."):           # TSSC-ENGNOHI-V1: English Language tests are English only
                 en_id, hi_id = (en_id or hi_id), None
-            chapters.setdefault(q["chapterId"], []).append({"en": en_id, "hi": hi_id, "p": label, "q": n, "x": exam})
+            item = {"en": en_id, "hi": hi_id, "p": label, "q": n, "x": exam}
+            chapters.setdefault(q["chapterId"], []).append(item)
+            lv = level_of(q) or level_of(twin)
+            if lv: by_level.setdefault((q["chapterId"], lv), []).append(item); counts["marked"] += 1; exams_seen[exam]["marked"] = exams_seen[exam].get("marked", 0) + 1
         for n in sorted(g["en"]):
             q = g["en"][n]; hi = g["hi"].get(n)
             if hi and is_hindi_subject(hi.get("subject")) and not is_hindi_subject(q.get("subject")): hi = None     # GD Part D: a different question on the Hindi paper
-            add(q, q["_id"], hi["_id"] if hi else None, n)
+            add(q, q["_id"], hi["_id"] if hi else None, n, hi)
         for n in sorted(g["hi"]):                                        # Hindi-paper-only questions
             if n in g["en"] and (not is_hindi_subject(g["hi"][n].get("subject")) or is_hindi_subject(g["en"][n].get("subject"))): continue   # TSSC-UPSI-PYQ-V1: UP Police General Hindi is the same question on both papers
             q = g["hi"][n]; add(q, None, q["_id"], n)
@@ -278,6 +356,8 @@ def build_all(papers, qs):
                    "waiting": len(rem), "hi": any(x["hi"] for s in sets for x in s["qs"]), "en": any(x["en"] for s in sets for x in s["qs"]),
                    "exams": dict(sorted(by_exam.items(), key=lambda kv: (EXAM_ORDER.index(kv[0]) if kv[0] in EXAM_ORDER else 99, kv[0]))),
                    "years": sorted({m.group(1) for x in items for m in [re.search(r"\b(20\d\d)\b", x["p"])] if m})}
+        lv = {k: build_level_sets(cid, k, by_level.get((cid, k), [])) for k, _n, _i in LEVELS}
+        if any(v["count"] for v in lv.values()): summary["levels"] = lv
         index.setdefault(subj, []).append(summary)
         if sets:
             data = {"exam": PLAYER_EXAM, "tier": PLAYER_TIER, "chapter": cid, "name": NAME[cid], "subject": subj, "count": len(items), "built": TODAY, "sets": sets}
@@ -288,9 +368,10 @@ def build_all(papers, qs):
                 open(path, "w", encoding="utf-8").write(txt); written += 1
     for subj in index:
         index[subj].sort(key=lambda c: (-c["tests"], -c["count"], c["name"]))
-    exams = {e: {"name": exam_name(e), "papers": v["papers"], "questions": v["questions"], "years": sorted(v["years"])} for e, v in exams_seen.items()}
+    exams = {e: {"name": exam_name(e), "papers": v["papers"], "questions": v["questions"], "years": sorted(v["years"]), "marked": v.get("marked", 0)} for e, v in exams_seen.items()}
     json.dump({"built": TODAY, "counts": counts, "exams": exams, "subjects": index}, open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     ex_txt = ", ".join("%s %dp/%dq" % (e, v["papers"], v["questions"]) for e, v in exams.items())
+    print("difficulty marked: " + ", ".join(f"{e} {v['marked']}/{v['questions']}" for e, v in exams.items()))
     print(f"all exams: {counts} · exams {ex_txt} → {sum(len(v) for v in index.values())} chapters, {written} test files changed")
     return index, counts, exams
 
@@ -509,6 +590,21 @@ p{margin-bottom:.9rem;color:#2D3748;}
 .tt-go.tt-hi.is-re{background:#fff;color:#B45309;border-color:#F59E0B;}
 .tt-rev{display:block;width:100%;text-align:center;margin-top:.32rem;font-size:.72rem;font-family:'Rajdhani',sans-serif;font-weight:700;color:#0F766E;text-decoration:none;}
 .tt-rev:hover{text-decoration:underline;}
+/* TSSC-PYQLEVEL-V1: All / Easy / Moderate / Hard */
+.lv-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin:0 0 .9rem;max-width:640px;}
+.lv-b{display:block;border:1.5px solid #E2E8F0;background:#fff;color:#2D3748;border-radius:12px;padding:.5rem .3rem;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.95rem;line-height:1.2;cursor:pointer;white-space:nowrap;}
+.lv-b span{font-size:.7rem;}
+.lv-b small{display:block;font-family:'Hind',sans-serif;font-weight:500;font-size:.74rem;color:#718096;}
+.lv-b:hover{border-color:var(--accent);}
+.lv-b.on{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff;}.lv-b.on small{color:#fff;}
+.lv-b:focus-visible{outline:3px solid var(--accent-shadow);outline-offset:2px;}
+.lv-b[disabled]{opacity:.45;cursor:not-allowed;}
+.lv-pane[hidden]{display:none;}
+.lv-note{font-size:.92rem;}
+.lv-links{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:.82rem;color:#4A5568;margin:0 0 .7rem;}
+.lv-links a{font-family:'Rajdhani',sans-serif;font-weight:700;color:#2D3748;text-decoration:none;background:#F7FAFC;border:1px solid #E2E8F0;border-radius:100px;padding:.2rem .7rem;}
+.lv-links a:hover{border-color:var(--accent);}
+@media(max-width:420px){.lv-b{font-size:.86rem;}.lv-b span{display:none;}}
 .waiting{font-size:.84rem;color:#718096;margin-top:.6rem;}
 /* tables, faq, link rows */
 .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid #E2E8F0;border-radius:12px;}
@@ -539,7 +635,7 @@ footer a{color:#CBD5E0;text-decoration:none;margin-right:1rem;}footer a:hover{co
 ATTEMPT_JS = """
 <script>
 window.tsscPaintAttempts=async function(user){
-  const KEY='tsscPyqChAtt:all:'+user.uid, TTL=5*60*1000;
+  const KEY='tsscPyqChAtt:v2:'+user.uid, TTL=5*60*1000;
   let rows=null; try{ const c=JSON.parse(localStorage.getItem(KEY)||'null'); let last=0; try{ last=(JSON.parse(sessionStorage.getItem('tssc_cw_last')||'null')||{}).ts||0; }catch(_){}
     if(c&&(Date.now()-c.t)<TTL&&c.t>last) rows=c.r; }catch(e){}
   if(!rows){
@@ -547,23 +643,24 @@ window.tsscPaintAttempts=async function(user){
     const headers={'Content-Type':'application/json'}; if(token) headers['Authorization']='Bearer '+token;
     const body={structuredQuery:{from:[{collectionId:'attempts'}],
       where:{fieldFilter:{field:{fieldPath:'uid'},op:'EQUAL',value:{stringValue:user.uid}}},
-      select:{fields:[{fieldPath:'type'},{fieldPath:'chapterId'},{fieldPath:'chapter'},{fieldPath:'testNum'},{fieldPath:'language'},{fieldPath:'analyticsV'}]},limit:1000}};
+      select:{fields:[{fieldPath:'type'},{fieldPath:'chapterId'},{fieldPath:'chapter'},{fieldPath:'testNum'},{fieldPath:'tier'},{fieldPath:'language'},{fieldPath:'analyticsV'}]},limit:1000}};
     try{
       const r=await fetch('https://firestore.googleapis.com/v1/projects/trickyssc-17bb3/databases/(default)/documents:runQuery?key=AIzaSyC4kjEYEZ6Zit9su9V5xpUhMd7vLhE90zA',{method:'POST',headers,body:JSON.stringify(body)});
       if(!r.ok) return; const j=await r.json(); rows=[];
       (j||[]).forEach(x=>{ const d=x&&x.document; if(!d||!d.fields) return; const f=d.fields, v=k=>f[k]&&(f[k].stringValue||f[k].integerValue||'');
         if(v('type')!=='pyq-chapter') return;
-        rows.push({id:d.name.split('/').pop(),ch:v('chapterId')||v('chapter'),tn:parseInt(v('testNum'))||0,lang:v('language')==='hi'?'hi':'en',rev:!!f.analyticsV}); });
+        rows.push({id:d.name.split('/').pop(),t:v('tier')||'all',ch:v('chapterId')||v('chapter'),tn:parseInt(v('testNum'))||0,lang:v('language')==='hi'?'hi':'en',rev:!!f.analyticsV}); });
       try{ localStorage.setItem(KEY,JSON.stringify({t:Date.now(),r:rows})); }catch(e){}
     }catch(e){ return; }
   }
   rows.forEach(tsscMarkTile);
   tsscPaintLast();
 };
-/* mark one test tile as attempted (a = {ch, tn, lang, rev, id}); tiles are matched by chapter id or by its key form (cwp_… lbKey) */
+/* mark one test tile as attempted (a = {t, ch, tn, lang, rev, id}; t = tier: all, or easy / moderate / hard); tiles are matched by chapter id or by its key form (cwp_… lbKey) */
 function tsscMarkTile(a){
   const key=String(a.ch||'').replace(/[^a-zA-Z0-9]/g,'');
   document.querySelectorAll('.tt[data-n="'+a.tn+'"]').forEach(t=>{
+    if((t.getAttribute('data-t')||'all')!==(a.t||'all')) return;
     const ch=t.getAttribute('data-ch')||''; if(ch!==a.ch && ch.replace(/[^a-zA-Z0-9]/g,'')!==key) return;
     t.classList.add('is-done');
     if(!t.querySelector('.tt-done')){ const b=document.createElement('span'); b.className='tt-done'; b.textContent='\\u2713 ATTEMPTED'; t.insertBefore(b, t.querySelector('.tt-q')); }
@@ -574,8 +671,8 @@ function tsscMarkTile(a){
 /* the test just submitted in this tab (pyq-chapter-test.html stores it as tssc_cw_last) — painted at once, before Firestore answers */
 function tsscPaintLast(){
   try{ const o=JSON.parse(sessionStorage.getItem('tssc_cw_last')||'null'); if(!o||!o.key) return;
-    const m=/^cwp_ssc_all_(.+)_T(\\d+)$/.exec(o.key); if(!m) return;
-    tsscMarkTile({ch:m[1],tn:parseInt(m[2],10),lang:o.lang==='hi'?'hi':'en',rev:true,id:o.attemptId||''}); }catch(e){}
+    const m=/^cwp_ssc_(all|easy|moderate|hard)_(.+)_T(\\d+)$/.exec(o.key); if(!m) return;
+    tsscMarkTile({t:m[1],ch:m[2],tn:parseInt(m[3],10),lang:o.lang==='hi'?'hi':'en',rev:true,id:o.attemptId||''}); }catch(e){}
 }
 document.addEventListener('DOMContentLoaded',tsscPaintLast);
 /* "Back to tests" after a submit is a history.back(): the page is restored from the back/forward cache
@@ -585,6 +682,25 @@ window.addEventListener('pageshow',function(ev){
   tsscPaintLast();
   if(window.__tsscUser&&window.tsscPaintAttempts){ try{ window.tsscPaintAttempts(window.__tsscUser); }catch(e){} }
 });
+</script>
+"""
+
+LEVEL_JS = """
+<script>
+/* TSSC-PYQLEVEL-V1: All / Easy / Moderate / Hard. The choice sits in the address (#easy), so Back from a test returns to it. */
+(function(){
+  var bs=[].slice.call(document.querySelectorAll('.lv-b')), ps=[].slice.call(document.querySelectorAll('.lv-pane'));
+  function show(k){
+    var ok=ps.some(function(p){ return p.getAttribute('data-lv')===k; }); if(!ok) k='all';
+    ps.forEach(function(p){ p.hidden=p.getAttribute('data-lv')!==k; });
+    bs.forEach(function(b){ var on=b.getAttribute('data-lv')===k; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
+  }
+  bs.forEach(function(b){ b.addEventListener('click',function(){ var k=b.getAttribute('data-lv'); show(k);
+    try{ history.replaceState(null,'',k==='all'?location.pathname+location.search:'#'+k); }catch(e){} }); });
+  function fromHash(){ var h=location.hash.slice(1); if(h===''||/^(easy|moderate|hard)$/.test(h)) show(h||'all'); }
+  window.addEventListener('hashchange',fromHash); fromHash();
+  if(/^#(easy|moderate|hard)$/.test(location.hash)){ var t=document.getElementById('tests'); if(t&&t.scrollIntoView) t.scrollIntoView(); }
+})();
 </script>
 """
 
@@ -686,7 +802,7 @@ def hero(h1, lede, chips, icon=None, eng=False):
     return f"""<header class="hero">{top}<p class="lede">{lede}</p>
 <div class="chips">{''.join(f'<span class="chip">{c}</span>' for c in chips if c)}</div>{FREE_EN if eng else FREE}</header>"""
 
-def test_href(cid, n): return f"/pyq-chapter-test.html?exam={PLAYER_EXAM}&tier={PLAYER_TIER}&chapter={cid}&test={n}"
+def test_href(cid, n, tier=PLAYER_TIER): return f"/pyq-chapter-test.html?exam={PLAYER_EXAM}&tier={tier}&chapter={cid}&test={n}"
 
 def tiles(ch):
     cid = ch["id"]; out = []
@@ -697,6 +813,36 @@ def tiles(ch):
         out.append(f'<div class="tt" data-ch="{cid}" data-n="{i}" data-href="{h}"><span class="tt-n">Test {i}</span><span class="tt-q">{nq} questions</span>{en}{hi}</div>')
     return '<div class="test-grid">' + "".join(out) + "</div>"
 
+def level_tiles(ch, key, label):
+    """tiles of one level (TSSC-PYQLEVEL-V1); data-t = the attempt's tier, so they are marked apart from the normal tests"""
+    lv = ch["levels"][key]; cid = ch["id"]; out = []
+    for i in range(1, lv["tests"] + 1):
+        h = test_href(cid, i, key); nq = lv["last"] if i == lv["tests"] else SET_SIZE
+        en = f'<a class="tt-go" data-lang="en" href="{h}&lang=en">English &rarr;</a>' if lv["en"] else ""
+        hi = f'<a class="tt-go tt-hi" data-lang="hi" href="{h}&lang=hi">हिंदी &rarr;</a>' if lv["hi"] else ""
+        out.append(f'<div class="tt" data-t="{key}" data-ch="{cid}" data-n="{i}" data-href="{h}"><span class="tt-n">{label} {i}</span><span class="tt-q">{nq} questions</span>{en}{hi}</div>')
+    if not lv["tests"]:
+        return f'<div class="note"><b>Collecting questions.</b> {lv["count"]} {label.lower()} question{"s" if lv["count"] != 1 else ""} marked so far — the first test opens at {MIN_FIRST_SET}.</div>'
+    return '<div class="test-grid">' + "".join(out) + "</div>" + (f'<div class="waiting">+{lv["waiting"]} more collected — the next {label.lower()} test opens at {SET_SIZE}.</div>' if lv["waiting"] else "")
+
+def level_bar(ch):
+    if not ch.get("levels"): return ""
+    b = f'<button type="button" class="lv-b on" data-lv="all" aria-pressed="true">All<small>{ch["count"]}</small></button>'
+    b += "".join(f'<button type="button" class="lv-b" data-lv="{k}" aria-pressed="false"{"" if ch["levels"][k]["count"] else " disabled"}><span aria-hidden="true">{ic}</span> {n}<small>{ch["levels"][k]["count"]}</small></button>' for k, n, ic in LEVELS)
+    return f'<div class="lv-bar" role="group" aria-label="Choose difficulty">{b}</div>'
+
+def level_panes(ch):
+    if not ch.get("levels"): return ""
+    marked = sum(v["count"] for v in ch["levels"].values())
+    part = "" if marked >= ch["count"] else f" {marked} of this chapter's {ch['count']} questions are marked so far; more are added every week."
+    return "".join(f'<div class="lv-pane" data-lv="{k}" hidden><p class="lv-note">Only <b>{n.lower()}</b> questions of this chapter. Practise without a timer, or with a 15-minute clock.{part}</p>{level_tiles(ch, k, n)}</div>'
+                   for k, n, _i in LEVELS if ch["levels"][k]["count"])
+
+def level_links(ch):
+    """Easy / Moderate / Hard links in the subject page's test panel"""
+    if not ch.get("levels"): return ""
+    return '<div class="lv-links">By difficulty: ' + "".join(f'<a href="/{chapter_file(ch["id"])}#{k}">{ic} {n} · {ch["levels"][k]["tests"]} test{"s" if ch["levels"][k]["tests"] != 1 else ""}</a>' for k, n, ic in LEVELS if ch["levels"][k]["tests"]) + "</div>" if any(v["tests"] for v in ch["levels"].values()) else ""
+
 def exam_tags(exams):
     return '<span class="ch-ex">' + "".join(f"<i>{E(short_name(e))} {n}</i>" for e, n in exams.items()) + "</span>"
 
@@ -705,7 +851,7 @@ def chapter_row(ch):
     yrs = (f"{ch['years'][0]}–{ch['years'][-1]}" if len(ch["years"]) > 1 else (ch["years"][0] if ch["years"] else ""))
     meta = f"<b>{ch['count']}</b> PYQs" + (f" · {yrs} papers" if yrs else "") + (f" · +{ch['waiting']} waiting for the next test" if live and ch["waiting"] else "")
     count = f'<span class="ch-count"><span class="ch-n">{ch["tests"]}</span> test{"s" if ch["tests"] != 1 else ""}</span>' if live else f'<span class="ch-count soon">Collecting · {ch["count"]}/{MIN_FIRST_SET}</span>'
-    panel = (f'<div class="ch-panel" hidden><div class="cp-h"><span class="cp-b">PYQ</span><span class="cp-t">{E(ch["name"])} — {ch["tests"]} test{"s" if ch["tests"] != 1 else ""}</span><span class="cp-c">{SET_SIZE} questions each · paper order · {E(exams_line(ch["exams"]))}</span></div>{tiles(ch)}</div>') if live else ""
+    panel = (f'<div class="ch-panel" hidden><div class="cp-h"><span class="cp-b">PYQ</span><span class="cp-t">{E(ch["name"])} — {ch["tests"]} test{"s" if ch["tests"] != 1 else ""}</span><span class="cp-c">{SET_SIZE} questions each · paper order · {E(exams_line(ch["exams"]))}</span></div>{level_links(ch)}{tiles(ch)}</div>') if live else ""
     exp = '<button class="ch-exp" type="button" aria-expanded="false" aria-label="Show tests"><span>&#9662;</span></button>' if live else ""
     return f"""<li class="ch-item{'' if live else ' is-soon'}" data-name="{E(ch['name']).lower()}">
 <div class="ch-top"><a class="ch-row{'' if live else ' no-exp'}" href="/{chapter_file(cid)}">
@@ -831,8 +977,8 @@ def gen_chapter_page(index, ch):
                  icon_of(ch["id"]), eng=eng)
     body += f"""<main>
 <section id="tests"><h2>{E(name)} Tests — Pick a Test and Start</h2>
-<p>Tests are in paper order: Test 1 has the oldest papers, the last test the newest. Attempted tests are marked and keep a Review link.</p>
-{tiles(ch) if ch["tests"] else ""}{wait}</section>
+{level_bar(ch)}<div class="lv-pane" data-lv="all"><p>Tests are in paper order: Test 1 has the oldest papers, the last test the newest. Attempted tests are marked and keep a Review link.</p>
+{tiles(ch) if ch["tests"] else ""}{wait}</div>{level_panes(ch)}</section>
 <section id="about"><h2>About these {E(name)} questions</h2>
 <p>These are the actual {E(name)} questions SSC asked in the {E(names)} {yr} papers on TrickySSC — not model questions. Questions from every exam sit together in paper order, and a new test opens at the end whenever {SET_SIZE} more questions are tagged from a newly uploaded paper of any SSC exam, so the tests you have attempted never change.</p>
 <div class="tbl-wrap"><table><thead><tr><th>Exam</th><th>{E(name)} PYQs</th><th>Full papers</th></tr></thead><tbody>{exam_rows}</tbody></table></div>
@@ -853,7 +999,7 @@ def gen_chapter_page(index, ch):
     body = body.replace("</main>", f'<section id="faq"><h2>{E(name)} PYQ — Frequently Asked Questions</h2>{faq_html(qa)}</section>\n</main>')
     head = ld_breadcrumb([("Home", "index.html"), ("Chapter-wise PYQ", HUB), (short, subject_file(subj)), (name, chapter_file(ch["id"]))]) \
          + ld_collection(title, desc, chapter_file(ch["id"]), f"SSC {name} previous year questions", f"{name} PYQ tests", [(f"{name} PYQ Test {i}", test_href(ch["id"], i).lstrip("/")) for i in range(1, ch["tests"] + 1)], langs=("en",) if eng else ("en", "hi")) + ld_faq(qa)
-    return page(title, desc, chapter_file(ch["id"]), body, index, subj=subj, extra_head=head, extra_js=ATTEMPT_JS)
+    return page(title, desc, chapter_file(ch["id"]), body, index, subj=subj, extra_head=head, extra_js=ATTEMPT_JS + (LEVEL_JS if ch.get("levels") else ""))
 
 LASTMOD_PATH = os.path.join(OUT, "lastmod.json")
 LASTMOD = json.load(open(LASTMOD_PATH, encoding="utf-8")) if os.path.exists(LASTMOD_PATH) else {}
@@ -892,19 +1038,28 @@ def update_sitemap(all_files):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--if-changed", action="store_true", help="stop early when no question was added, tagged or marked since the last build")
     ap.add_argument("--dump", help="directory with papers.json / questions.json (offline build for tests)")
     a = ap.parse_args()
+    if a.if_changed and not a.dump and not something_new():
+        print("nothing new since the last build — stopped here"); return
+    check = {"at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}      # before the read, so a mark made meanwhile is seen next time
     try:
         if a.dump:
             papers = json.load(open(os.path.join(a.dump, "papers.json"), encoding="utf-8"))
             qs = json.load(open(os.path.join(a.dump, "questions.json"), encoding="utf-8"))
         else:
             papers, qs = fetch_all()
+            try: check.update(read_counts())
+            except Exception as e: print(f"counts not saved ({e}) — the next weekly run will be a full build"); check = {}
     except Exception as e:
         print(f"could not read Firestore ({e}) — leaving existing files as they are", file=sys.stderr); sys.exit(0)
     if not qs:
         print("no PYQ questions found — nothing built"); return
     index, counts, exams = build_all(papers, qs)
+    if not a.dump:
+        st = load_state(); st["check"] = check
+        json.dump(st, open(os.path.join(OUT, "state.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     files = gen_pages(index, counts, exams)
     files = sorted(set(files))
     json.dump(files, open(os.path.join(OUT, "pages.json"), "w", encoding="utf-8"), indent=0)

@@ -1594,11 +1594,16 @@ const TOPQ=(_pq.get('tier')==='top');
 const UPX=({upp:{name:'UP Police Constable',slug:'up-police-constable',pos:2,hub:'/up-police-constable-chapter-wise-pyq.html'},upsi:{name:'UP Police SI',slug:'up-police-si',pos:2.5,hub:'/up-police-si-chapter-wise-pyq.html'}})[_pq.get('tier')]||null;
 /* TSSC-UPCH-V2 (19 Dec 2026): UP Police tests use the exam's own marking (Constable +2, SI +2.5, no negative marking),
    open in Hindi unless the link says English, and go back to their own chapter pages (up-police-…-<chapter>-pyq.html). */
+/* TSSC-PYQLEVEL-V1 (27 Dec 2026): &tier=easy|moderate|hard plays the same chapter's questions of one difficulty
+   (pyq-chapters/<tier>/<chapter>.json, keys cwp_ssc_<tier>_…, apart from the normal tests). Untimed by default.
+   Question reports carry level 11 / 12 / 13, so reports-admin.html opens the right list. */
+const LVX=({easy:{name:'Easy',rep:11},moderate:{name:'Moderate',rep:12},hard:{name:'Hard',rep:13}})[_pq.get('tier')]||null;
+const LV_TXT=LVX?LVX.name+' ':'';
 const MK_POS=UPX?UPX.pos:2, MK_NEG=UPX?0:0.5;
 const UP_SUBJ={law:'Law & Constitution',quant:'Numerical & Mental Ability',gk:'General Knowledge',ga:'General Knowledge',hindi:'General Hindi',reasoning:'Mental Aptitude & Reasoning'};
-const EXAM='ssc', TIER=TOPQ?'top':(UPX?_pq.get('tier'):'all'), EXAM_NAME=UPX?UPX.name:'SSC';
+const EXAM='ssc', TIER=TOPQ?'top':((UPX||LVX)?_pq.get('tier'):'all'), EXAM_NAME=UPX?UPX.name:'SSC';
 const PYQ_HUB=TOPQ?'/top-questions.html':(UPX?UPX.hub:'/ssc-pyq-chapterwise.html');
-const TOPQ_LABEL=TOPQ?'Top Questions':(UPX?UPX.name+' PYQ':'SSC PYQ');
+const TOPQ_LABEL=TOPQ?'Top Questions':(UPX?UPX.name+' PYQ':'SSC PYQ'+(LVX?' · '+LVX.name:''));
 // Exam -> subjects. `v` is the value STORED by admin-chapterwise; SUBJECT_TO_CANON maps it to the taxonomy key.
 const SUBJECTS=[
   {v:'reasoning',l:'General Intelligence & Reasoning',short:'Reasoning',tier:1,icon:'\uD83E\uDDE0',color:'#8B5CF6'},
@@ -1813,7 +1818,7 @@ async function fetchTest(lv, tn){
   /* One test = one small JSON built by the GitHub Action (pyq-chapters/all/<chapter>.json):
      the ordered question ids of every set of this chapter, with the paper each question came from.
      Exactly the 25 EN docs (+ their Hindi twins) are then read in one batchGet — no collection scans. */
-  const r=await fetch((TOPQ?'/top-questions/all/':(UPX?'/pyq-chapters/'+TIER+'/':'/pyq-chapters/all/'))+encodeURIComponent(CHID)+'.json',{cache:'no-store'});
+  const r=await fetch((TOPQ?'/top-questions/all/':((UPX||LVX)?'/pyq-chapters/'+TIER+'/':'/pyq-chapters/all/'))+encodeURIComponent(CHID)+'.json',{cache:'no-store'});
   if(!r.ok) throw new Error('No PYQ test list for this chapter yet (HTTP '+r.status+')');
   PYQ_SET=await r.json();
   const set=(PYQ_SET.sets||[]).find(x=>Number(x.n)===Number(tn));
@@ -1855,7 +1860,7 @@ async function init(){
     '<span class="here">'+cMeta.name+'</span>';
   document.getElementById('chTitle').textContent=cMeta.name;
   document.getElementById('chSub').innerHTML='<b style="color:'+sMeta.color+'">'+sMeta.l+'</b> · '+(TOPQ?'Top Questions for last moment revision · SSC &amp; Railway PYQs':(UPX?UPX.name+' previous year questions, chapter-wise':'SSC CGL · CHSL · GD previous year questions, chapter-wise'));
-  document.title=TOPQ?(cMeta.name+' Top Questions Test '+DEEP_TEST+' – Last Moment Revision | TrickySSC'):(cMeta.name+' PYQ Test '+DEEP_TEST+' – '+(UPX?UPX.name:'SSC')+' Chapter-wise PYQ | TrickySSC');
+  document.title=TOPQ?(cMeta.name+' Top Questions Test '+DEEP_TEST+' – Last Moment Revision | TrickySSC'):(cMeta.name+' PYQ '+LV_TXT+'Test '+DEEP_TEST+' – '+(UPX?UPX.name:'SSC')+' Chapter-wise PYQ | TrickySSC');
 
   /* ── ONE TEST, ONE QUERY ───────────────────────────────────────────────
      This page plays a single test. The chapter page already decided which one,
@@ -1902,7 +1907,7 @@ async function init(){
     const availLang={en:S.cur.en.length, hi:S.cur.hi.length};
     PK.lv=DEEP_LEVEL; PK.tn=DEEP_TEST;
     PK.lang=(DEEP_LANG && availLang[DEEP_LANG]) ? DEEP_LANG : (availLang.en?'en':'hi');
-    await window.launch(true);
+    await window.launch(!LVX);   /* TSSC-PYQLEVEL-V1: difficulty tests open untimed, the switch is on the instructions screen */
     const bt=document.getElementById('cwBoot'); if(bt) bt.style.display='none';
     if(REVIEW_ID){ await cwEnterReview(); return; }   /* TSSC-REVIEW-V1 */
   }catch(err){
@@ -2143,13 +2148,13 @@ window.launch=async(timed)=>{
   questions=src.map(q=>({...q}));
   answers={}; markedForReview={}; pracSeen={}; currentQ=0; curTS=0; isSubmitting=false; paused=false;
   sections=[{name:'',label:(cMeta?cMeta.name:'Chapter Test'),from:0,to:Math.max(0,questions.length-1)}];
-  _reportTestId=(CHID||'chapter')+'_L'+lv+'_T'+tn+(useLang==='hi'?'_hi':'_en');
+  _reportTestId=(CHID||'chapter')+'_L'+(LVX?LVX.rep:lv)+'_T'+tn+(useLang==='hi'?'_hi':'_en');
   if(window.cwResetRating) window.cwResetRating();
 
   const subTxt=(sMeta?sMeta.short:'')+' \u00b7 '+(UPX?UPX.name+' PYQ':'SSC PYQ (all exams)')+' \u00b7 '+(useLang==='hi'?'\u0939\u093f\u0902\u0926\u0940':'English');
-  document.getElementById('examTitle').textContent=(cMeta?cMeta.name:'Chapter Test')+' \u00b7 Test '+tn;
+  document.getElementById('examTitle').textContent=(cMeta?cMeta.name:'Chapter Test')+' \u00b7 '+LV_TXT+'Test '+tn;
   document.getElementById('userName').textContent=subTxt;
-  document.getElementById('cwInstrTitle').textContent=(cMeta?cMeta.name:'Chapter Test')+' \u2014 Test '+tn;
+  document.getElementById('cwInstrTitle').textContent=(cMeta?cMeta.name:'Chapter Test')+' \u2014 '+LV_TXT+'Test '+tn;
   document.getElementById('cwInstrSub').textContent=(sMeta?sMeta.l:'')+' \u00b7 '+subTxt;
   cwFillInstr();
 
@@ -2324,7 +2329,7 @@ async function cwGoToChapterPage(){
     const guess=cwChapterPageGuess();
     if(guess && await cwUrlExists(guess)){ target=guess; try{ localStorage.setItem(CW_PAGE_KEY, guess); }catch(e){} }
   }
-  location.href = target || cwHubPage();
+  location.href = target ? target+(LVX?'#'+TIER:'') : cwHubPage();   /* TSSC-PYQLEVEL-V1: back to the same difficulty tab */
 }
 /* ── TSSC-REVIEW-V1 ── */
 function cwAuthUser(){
@@ -2451,7 +2456,7 @@ async function saveChapterAttempt(correct,wrong,skip,marks,pct){
     uid,
     type:'pyq-chapter', src:TOPQ?'top':'pyq', tier:TIER,
     exam:EXAM,
-    examName:(cMeta?cMeta.name:'Chapter PYQ')+(TOPQ?' (Top Questions)':(UPX?' ('+UPX.name+' PYQ)':' (PYQ)')),
+    examName:(cMeta?cMeta.name:'Chapter PYQ')+(TOPQ?' (Top Questions)':(UPX?' ('+UPX.name+' PYQ)':(LVX?' (PYQ \u00b7 '+LVX.name+')':' (PYQ)'))),
     subject:SUBJ,                         // form key: quant / gk / reasoning ...
     chapter:CHID, chapterId:CHID,
     chapterName:(cMeta?cMeta.name:''),
@@ -2969,7 +2974,7 @@ window.submitReport=async function(){
   const sb=document.getElementById('reportSubmitBtn'); if(sb){sb.disabled=true;sb.textContent='Submitting…';}
   const q=questions[_reportQIdx]||{};
   const _examNamesR={'ssc-cgl':'SSC CGL','ssc-chsl':'SSC CHSL','ssc-mts':'SSC MTS','ssc-cpo':'SSC CPO','ssc-gd':'SSC GD','ssc-je':'SSC JE','ssc-jht':'SSC JHT'};
-  const _tName=(cMeta?cMeta.name:'Chapter')+(TOPQ?' \u00b7 Top Questions Test ':' \u00b7 PYQ Test ')+CW.tn;
+  const _tName=(cMeta?cMeta.name:'Chapter')+(TOPQ?' \u00b7 Top Questions Test ':' \u00b7 PYQ '+LV_TXT+'Test ')+CW.tn;
   try{
     await setDoc(doc(collection(db,'question_reports')),{
       mockId: _reportTestId,
@@ -4270,8 +4275,10 @@ init();
     sub.textContent=title();
     btns.innerHTML='';
     if(IS_CW){
-      btns.appendChild(mk('tqs-go','⏱ Go to test · with timer',function(b){ go(b,true); }));
-      btns.appendChild(mk('tqs-free','🧘 Go to test · without timer',function(b){ go(b,false); }));
+      var lvT=/[?&]tier=(easy|moderate|hard)(&|$)/.test(location.search);   /* TSSC-PYQLEVEL-V1: difficulty tests offer "without timer" first */
+      var bT=function(c){ return mk(c,'⏱ Go to test · with timer',function(b){ go(b,true); }); }, bF=function(c){ return mk(c,'🧘 Go to test · without timer',function(b){ go(b,false); }); };
+      btns.appendChild(lvT?bF('tqs-go'):bT('tqs-go'));
+      btns.appendChild(lvT?bT('tqs-free'):bF('tqs-free'));
     } else {
       btns.appendChild(mk('tqs-go','▶ Go to test',function(b){ go(b,false); }));
     }

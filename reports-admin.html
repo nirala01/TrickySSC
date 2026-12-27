@@ -997,7 +997,9 @@ async function locatePyqChapterDocs(ct, qn){
   if(isNaN(n) || n < 1) return [];
   const base = `${ct.chapterId}_L${ct.level}_T${ct.testNum}`;
   const topq = REPORTS.some(r => String(r.mockId||'').startsWith(base) && r.source === 'top-questions');
-  const dirs = topq ? ['/top-questions/all/', '/pyq-chapters/all/'] : ['/pyq-chapters/all/', '/top-questions/all/'];
+  /* TSSC-PYQLEVEL-V1: difficulty tests report as level 11 / 12 / 13 — only that list holds the question */
+  const lvDir = ({11:'easy',12:'moderate',13:'hard'})[ct.level];
+  const dirs = lvDir ? ['/pyq-chapters/'+lvDir+'/'] : topq ? ['/top-questions/all/', '/pyq-chapters/all/'] : ['/pyq-chapters/all/', '/top-questions/all/'];
   for(const dir of dirs){
     let set = null;
     try{

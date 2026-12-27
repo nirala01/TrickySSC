@@ -1804,6 +1804,7 @@ function renderAttempts(attempts) {
         : '<span style="background:#F0FDFA;color:#0D9488;border-radius:5px;padding:0.05rem 0.4rem;font-size:0.66rem;font-weight:700;margin-left:0.4rem;">CHAPTER</span>';
       const bits = [];
       if(a.type!=='pyq-chapter' && a.level!==undefined && a.level!==null && a.level!=='') bits.push('Level '+a.level);
+      if(a.type==='pyq-chapter' && /^(easy|moderate|hard)$/.test(a.tier||'')) bits.push(a.tier.charAt(0).toUpperCase()+a.tier.slice(1));   /* TSSC-PYQLEVEL-V1 */
       if(a.testNum!==undefined && a.testNum!==null && a.testNum!=='') bits.push('Test '+a.testNum);
       if(bits.length) detail = '<span style="color:var(--gray);font-weight:500;font-size:0.78rem;margin-left:0.4rem;">· '+bits.join(' · ')+'</span>';
     } else if(_isMock){
@@ -2030,7 +2031,7 @@ const examTier = a => (a.exam||'ssc-cgl')+'|'+(isCpo2(a)?'cpop2':t2Old(a)?'tier2
 /* TSSC-HELDFIX: two SSC CHSL Tier II papers and the CHSL 2022 Tier I papers were uploaded with the wrong year; the paper id stays, the shown year is the real one */
 function fullTestName(a){
   const n=String(a.examName||'').replace(/\s+/g,' ').trim() || ((a.exam||'Test')+(a.year?' '+a.year:''));
-  if(isChapter(a)){ const c=a.chapterName||n; return c+(a.type!=='pyq-chapter'&&a.level?' · Level '+(parseInt(a.level)||1):'')+(a.testNum?' · Test '+(parseInt(a.testNum)||1):''); }
+  if(isChapter(a)){ const c=a.chapterName||n; return c+(a.type!=='pyq-chapter'&&a.level?' · Level '+(parseInt(a.level)||1):'')+(a.type==='pyq-chapter'?(({easy:' · Easy',moderate:' · Moderate',hard:' · Hard'})[a.tier]||''):'')+(a.testNum?' · Test '+(parseInt(a.testNum)||1):''); }
   const subj=(a.testKind==='pyq-subject'||a.testKind==='mock-subject')&&a.subjectKey ? (SUBJ_NAME[skey(a.subjectKey)]||String(a.subjectKey)) : '';
   const id=String(a.paperId||''); const low=id.toLowerCase(); const bits=[]; let head=n;
   if(id && !isMock(a)){   // PYQ: the saved name is only "SSC CGL 2025" — tier, date and shift are in the paper id
@@ -2113,7 +2114,7 @@ function listUrl(a){
     if(up) return /^[a-z0-9.-]+$/.test(cid)&&cid.indexOf('.')>0 ? up+'-'+cid.replace(/\./g,'-')+'-pyq.html' : up+'-chapter-wise-pyq.html';
     if(!/^[a-z_]+\.[a-z0-9-]+$/.test(cid)) return 'ssc-pyq-chapterwise.html';
     const pre=cid.split('.')[0], rest=cid.slice(pre.length+1);
-    return 'ssc-'+(/^(reason|ga|quant|eng)$/.test(pre)?rest:pre.replace(/_/g,'-')+'-'+rest)+'-pyq.html';
+    return 'ssc-'+(/^(reason|ga|quant|eng)$/.test(pre)?rest:pre.replace(/_/g,'-')+'-'+rest)+'-pyq.html'+(/^(easy|moderate|hard)$/.test(t)?'#'+t:'');
   }
   if(a.type==='chapterwise') return /^ca\./.test(String(a.chapterId||a.chapter||'')) ? 'current-affairs-topic-wise.html' : 'ssc-cgl-chapterwise.html';
   const MOCK={'ssc-cgl':'ssc-cgl-mock-test.html','ssc-chsl':'ssc-chsl-mock-test.html','ssc-gd':'ssc-gd-mock-test.html','ssc-mts':'ssc-mts-mock-test.html','rrb-ntpc':'rrb-ntpc-mock-test.html','rrb-ntpc-ug':'rrb-ntpc-ug-mock-test.html','rrb-sm':'rrb-station-master-mock-test.html','up-police-constable':'up-police-constable-mock-test.html','up-police-si':'up-police-si-mock-test.html','rrb-group-d':'rrb-group-d-mock-test.html','ssc-cpo':'ssc-cpo-mock-test.html'};
