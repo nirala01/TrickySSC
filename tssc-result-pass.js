@@ -174,7 +174,7 @@
         single('chsl', 'ssc-chsl-mocks', 'ssc-cgl-mocks', 'ssc-chsl-mock-test.html', 'SSC CHSL', '120 mocks') +
         single('gd', 'ssc-gd-mocks', 'ssc-chsl-mocks', 'ssc-gd-mock-test.html', 'SSC GD', '60 mocks') +
         single('mts', 'ssc-mts-mocks', '', 'ssc-mts-mock-test.html', 'SSC MTS', '60 mocks') +
-        single('upc', 'ssc-cpo-mocks', '', 'ssc-cpo-mock-test.html?buy=1', 'SSC CPO', '25 full + 100 sectional, all live \u00B7 Paper 2 mocks by 15 Mar 2027') +
+        single('upc', 'ssc-cpo-mocks', '', 'ssc-cpo-mock-test.html?buy=1', 'SSC CPO', 'Paper 1 2026: 25 full + 100 sectional, all live \u00B7 Paper 2 2027: by 15 Mar') +
         single('upc', 'up-police-constable-mocks', '', 'up-police-constable-mock-test.html', 'UP Police Constable', '50 full + 200 sectional mocks') +
         single('upc', 'up-police-si-mocks', '', 'up-police-si-mock-test.html?buy=1', 'UP Police SI', '50 full + 200 sectional \u00B7 all by 31 Jan 2027') +
       '</div>' +
