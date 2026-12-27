@@ -30,6 +30,7 @@ import urllib.request
 
 STATE_FILE = os.environ.get('ALERTS_STATE', 'state.json')
 DRY_RUN = os.environ.get('DRY_RUN', '') == '1'
+ROUNDUP = os.environ.get('ROUNDUP', '') == '1'   # one-off: round-up of what the news sites list right now
 DEBUG = os.environ.get('DEBUG', '') == '1'
 TOKEN = (os.environ.get('TELEGRAM_BOT_TOKEN') or '').strip()
 CHANNEL = (os.environ.get('TELEGRAM_CHAT_ID') or '').strip()
@@ -323,13 +324,13 @@ def item_line(item):
     return body, line + '\n   🔗 ' + ' | '.join(links)
 
 
-def build_digest(items, date):
+def build_digest(items, date, title='Daily Exam Alerts'):
     """Channel post(s) for the day. Returns a list of message texts (split if too long)."""
     groups = {}
     for it in items:
         b, line = item_line(it)
         groups.setdefault(b, []).append(line)
-    head = f'📋 <b>Daily Exam Alerts — {esc(date)}</b>'
+    head = f'📋 <b>{esc(title)} — {esc(date)}</b>'
     blocks = []
     for b in BODY_ORDER + sorted(set(groups) - set(BODY_ORDER)):
         if b in groups:
@@ -476,6 +477,55 @@ def send_digest(st):
     return len(items)
 
 
+def send_roundup(st):
+    """One-off 'Latest Exam Updates' digest built from what the sources list right now
+    (2+ news sites agree, or an official site plus a news site). Does not touch seen/alerted."""
+    groups = {}
+    for name, (url, kind, fbody) in SOURCES.items():
+        try:
+            items = headlines(fetch(url), url)
+        except Exception as e:
+            log(f'{name}: FAILED ({str(e)[:80]})')
+            continue
+        for title, link in items:
+            slug = urllib.parse.urlparse(link).path.replace('-', ' ').replace('_', ' ')
+            if kind == 'official' and re.search(OFFICIAL_SKIP, title, re.I):
+                continue
+            key = classify(f'{title} {slug}', fbody if kind == 'official' else None)
+            if not key:
+                continue
+            g = groups.setdefault(kstr(key), [])
+            if not any(x['site'] == name for x in g):
+                g.append({'site': name, 'kind': kind, 'title': title, 'url': link})
+    items = []
+    for k, srcs in groups.items():
+        news = {x['site'] for x in srcs if x['kind'] == 'news'}
+        if len(news) >= 2 or (news and any(x['kind'] == 'official' for x in srcs)):
+            it = {'key': k, 'sources': srcs, 'confirmed': NOW}
+            if not any(x['kind'] == 'official' for x in srcs):
+                it['link'] = find_official_link(it)
+            items.append(it)
+            log(f'ROUNDUP: {k} <= {[x["site"] for x in srcs]}  link={it.get("link")}')
+    order = {b: i for i, b in enumerate(BODY_ORDER)}
+    items.sort(key=lambda it: order.get(it['key'].split(' | ')[0], 9))
+    if not items:
+        log('Roundup: nothing confirmed')
+        return
+    today = ist_date()
+    aid = hashlib.sha1(f'roundup|{NOW}'.encode()).hexdigest()[:10]
+    alert = {'type': 'roundup', 'date': today, 'items': items, 'status': 'waiting', 'created': NOW,
+             'posts': build_digest(items, today, 'Latest Exam Updates')}
+    st['alerts'][aid] = alert
+    if DEBUG or DRY_RUN:
+        for t in alert['posts']:
+            log(t)
+    if not DRY_RUN:
+        for t in sources_text(items, today):
+            tg('sendMessage', chat_id=ADMIN, text=t, parse_mode='HTML', link_preview_options={'is_disabled': True})
+        tg('sendMessage', chat_id=ADMIN, text=admin_preview(alert), parse_mode='HTML',
+           link_preview_options={'is_disabled': True}, reply_markup=buttons(aid))
+
+
 def main():
     if not DRY_RUN and (not TOKEN or not ADMIN or not CHANNEL):
         log('Missing TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID / TELEGRAM_ADMIN_ID')
@@ -489,6 +539,11 @@ def main():
     st.setdefault('fails', {})       # source -> consecutive fails
 
     process_taps(st)
+    if ROUNDUP:
+        send_roundup(st)
+        if not DRY_RUN:
+            save_state(st)
+        return 0
 
     new_items = []
     for name, (url, kind, fbody) in SOURCES.items():

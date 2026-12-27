@@ -24,6 +24,10 @@ on:
         description: 'Dry run: starts from empty state, prints everything it finds, sends and saves nothing'
         type: boolean
         default: false
+      roundup:
+        description: 'Send a one-off "Latest Exam Updates" round-up of what the sites list right now'
+        type: boolean
+        default: false
 
 concurrency:
   group: exam-alerts
@@ -58,6 +62,7 @@ jobs:
           ALERTS_STATE: alerts/state.json
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
           DEBUG: ${{ inputs.dry_run && '1' || '' }}
+          ROUNDUP: ${{ inputs.roundup && '1' || '' }}
         run: python3 alerts/watcher.py
 
       - name: Save state
