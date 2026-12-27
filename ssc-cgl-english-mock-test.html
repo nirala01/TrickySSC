@@ -4280,7 +4280,7 @@ async function openBuy(card) {
     (lead.blurb ? '<li>' + lead.blurb + '</li>' : '') +
     '<li>One payment — not per test</li>' +
     '<li>Access for ' + (lead.durationDays || 365) + ' days</li>' +
-    combos.filter(c => c !== upsell).map(c =>
+    combos.filter(c => c !== upsell && !(upsell && c.grants.indexOf('ssc-cpo-mocks') !== -1)).map(c =>
       '<li><b>' + c.label + '</b> — ₹' + c.price +
       ' for ' + tsscSeries(c).length + ' mock series. Pick it in the next step.</li>').join('');
 
@@ -4359,6 +4359,9 @@ function paintUpsell(up, lead, cat) {
     .filter(p => p.live !== false && !/^p-upgrade-/.test(p.id) && p.grants.indexOf('ssc-chsl-mocks') !== -1 && p.grants.indexOf('ssc-cgl-mocks') === -1)
     .sort((a, b) => a.price - b.price)[0];
   const apart = other ? lead.price + other.price : 0;
+  /* TSSC-CPOCOMBO-V1 (2026-12-26): the SSC CPO + SSC CGL combo as a second choice in the same box */
+  const cpo = ((cat && cat.products) || []).filter(p => p.live !== false && !/^p-upgrade-/.test(p.id) && p.grants.indexOf('all-mocks') === -1 &&
+      p.grants.indexOf('ssc-cpo-mocks') !== -1 && p.grants.indexOf('ssc-cgl-mocks') !== -1).sort((a, b) => a.price - b.price)[0];
   box.innerHTML =
     '<span class="mbp-up-h">' + (fest
       ? '\uD83E\uDE94 Dussehra offer: SSC CGL + SSC CHSL combo'
@@ -4368,6 +4371,9 @@ function paintUpsell(up, lead, cat) {
     (apart > up.price ? ', instead of <s>\u20b9' + apart + '</s> for the two separately.' : '.') +
     '<button type="button" class="mbp-up-go" id="mbpUpGo">Choose the \u20b9' + up.price +
     ' CGL + CHSL combo &rarr;</button>' +
+    (cpo ? '<span class="mbp-up-h" style="display:block;margin-top:.55rem">\uD83D\uDC6E Preparing for SSC CPO too?</span>' +
+      'SSC CGL + <b>all SSC CPO mocks</b> for a year at <b>\u20b9' + cpo.price + '</b>, SSC CGL 2027 mocks included as they are released.' +
+      '<button type="button" class="mbp-up-go" id="mbpUpGoCpo">Choose the \u20b9' + cpo.price + ' CGL + CPO combo &rarr;</button>' : '') +
     '<span class="mbp-up-f">Only need CGL? The \u20b9' + lead.price +
     ' CGL plan above is all you need.</span>';
   box.hidden = false;
@@ -4375,6 +4381,13 @@ function paintUpsell(up, lead, cat) {
     const sel = document.getElementById('mbpCourse');
     if (sel) sel.value = up.id;
     ORDER = { courseId: up.id };
+    document.getElementById('mbpNext')?.click();
+  };
+  const goCpo = document.getElementById('mbpUpGoCpo');
+  if (goCpo) goCpo.onclick = () => {
+    const sel = document.getElementById('mbpCourse');
+    if (sel) sel.value = cpo.id;
+    ORDER = { courseId: cpo.id };
     document.getElementById('mbpNext')?.click();
   };
 }

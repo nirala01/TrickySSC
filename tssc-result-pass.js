@@ -24,7 +24,7 @@
   var SEEN = 'tssc_rp_seen';
   var H = 'https://trickyssc.com/';
   /* TSSC-SYNC-V2 (2026-12-06): every mock series (NTPC UG was missing, so a UG holder was treated as a free user) */
-  var S5 = (window.TSSC_SERIES_ALL && window.TSSC_SERIES_ALL.length) ? window.TSSC_SERIES_ALL.slice() : ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks', 'rrb-group-d-mocks', 'up-police-constable-mocks', 'up-police-si-mocks'];
+  var S5 = (window.TSSC_SERIES_ALL && window.TSSC_SERIES_ALL.length) ? window.TSSC_SERIES_ALL.slice() : ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks', 'rrb-group-d-mocks', 'up-police-constable-mocks', 'up-police-si-mocks', 'ssc-cpo-mocks'];
   var R = '\u20B9';
 
   function seriesOf(exam) {
@@ -164,6 +164,7 @@
       '<div class="rp-cbs" data-rp-group="combo">' +
         combo('ssc-cgl-mocks ssc-chsl-mocks', 'ssc-chsl-mock-test.html?combo=1', 'SSC CGL + SSC CHSL', '270 mocks \u00B7 150 CGL + 120 CHSL') +
         combo('ssc-chsl-mocks ssc-gd-mocks', 'ssc-gd-mock-test.html?combo=1', 'SSC CHSL + SSC GD', '180 mocks \u00B7 120 CHSL + 60 GD') +
+        combo('ssc-cgl-mocks ssc-cpo-mocks', 'ssc-cpo-mock-test.html?combo=1', 'SSC CPO + SSC CGL', 'All CPO + CGL mocks \u00B7 CGL 2027 included') +
         combo('ssc-mts-mocks ssc-gd-mocks', 'ssc-mts-mock-test.html?combo=1', 'SSC MTS + SSC GD', '120 mocks \u00B7 60 MTS + 60 GD') +
         combo('up-police-constable-mocks up-police-si-mocks', 'up-police-constable-mock-test.html?combo=1', 'UP Police Constable + SI', '100 full + 400 sectional \u00B7 all SI mocks by 31 Jan 2027') +
       '</div>' +
@@ -173,6 +174,7 @@
         single('chsl', 'ssc-chsl-mocks', 'ssc-cgl-mocks', 'ssc-chsl-mock-test.html', 'SSC CHSL', '120 mocks') +
         single('gd', 'ssc-gd-mocks', 'ssc-chsl-mocks', 'ssc-gd-mock-test.html', 'SSC GD', '60 mocks') +
         single('mts', 'ssc-mts-mocks', '', 'ssc-mts-mock-test.html', 'SSC MTS', '60 mocks') +
+        single('upc', 'ssc-cpo-mocks', '', 'ssc-cpo-mock-test.html?buy=1', 'SSC CPO', '50 full + 100 sectional \u00B7 all by 31 Jan 2027') +
         single('upc', 'up-police-constable-mocks', '', 'up-police-constable-mock-test.html', 'UP Police Constable', '50 full + 200 sectional mocks') +
         single('upc', 'up-police-si-mocks', '', 'up-police-si-mock-test.html?buy=1', 'UP Police SI', '50 full + 200 sectional \u00B7 all by 31 Jan 2027') +
       '</div>' +

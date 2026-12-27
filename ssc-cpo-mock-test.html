@@ -3271,7 +3271,8 @@ async function openBuy(card) {
   if (window.__tsscWantAll) {
     window.__tsscWantAll = false;
     if (OWN && OWN.all) { closeBuy(); return; }               // already holds everything
-    const ap = OWN ? (cat.products || []).filter(p => p.live !== false && !P.isUpgrade(p) && (p.grants || []).indexOf('all-mocks') !== -1 && !tsscSellsOwned(p, OWN))
+    const ap = (OWN && !upAll) ? (   /* TSSC-HOLDERUP-V1: a pass holder gets the upgrade price, never the full Rs 99 */
+      cat.products || []).filter(p => p.live !== false && !P.isUpgrade(p) && (p.grants || []).indexOf('all-mocks') !== -1 && !tsscSellsOwned(p, OWN))
                                        .sort((a, b) => a.price - b.price)[0] : null;
     if (ap) { lead = ap; upgraded = false; allPass = true; }
     else if (upAll) { lead = upAll; upgraded = true; allPass = true; allUp = true; }
@@ -3371,12 +3372,12 @@ function paintUpsell(up, lead, cat, upgraded) {
     .sort((a, b) => a.price - b.price)[0];
   const apart = other ? lead.price + other.price : 0;
   box.innerHTML =
-    '<span class="mbp-up-h">🚆 Applying for RRB NTPC Graduate too?</span>' +
+    '<span class="mbp-up-h">🎯 Preparing for SSC CGL too?</span>' +
     '<b>₹' + up.price + '</b> gets you all <b>SSC CPO mocks (Paper 1: 50 full + 100 sectional; Paper 2: 30 full + 120 sectional, by 15 Mar 2027)</b> <b>and</b> the ' +
-    '<b>' + up.label + '</b> for a year, in one payment' +
+    '<b>SSC CGL mocks (50 Tier I + 100 Tier II of 2026, plus the SSC CGL 2027 mocks as they are released)</b> for a year, in one payment' +
     (apart > up.price ? ', instead of <s>₹' + apart + '</s> for the two separately.' : '.') +
     '<button type="button" class="mbp-up-go" id="mbpUpGo">Choose the ₹' + up.price +
-    ' combo &rarr;</button>' +
+    ' CPO + CGL combo &rarr;</button>' +
     '<span class="mbp-up-f">Only need SSC CPO? The ₹' + lead.price +
     ' SSC CPO plan above is all you need.</span>';
   box.hidden = false;
@@ -3400,7 +3401,7 @@ if (TSSC_SERIES.indexOf(CFG.module) < 0) TSSC_SERIES.push(CFG.module);   /* TSSC
 if (!TSSC_SERIES_NAME[CFG.module]) TSSC_SERIES_NAME[CFG.module] = 'SSC CPO mocks';
 const TSSC_UPGRADE_IF = { 'ssc-cgl-mocks': ['ssc-chsl-mocks'], 'ssc-chsl-mocks': ['ssc-cgl-mocks'], 'ssc-gd-mocks': ['ssc-chsl-mocks'], 'ssc-mts-mocks': [], 'rrb-ntpc-mocks': [], 'rrb-ntpc-ug-mocks': [], 'rrb-sm-mocks': [] };
 /* the combo that gets its own box in step 1 on this page */
-const TSSC_UPSELL_KEY = { 'ssc-cgl-mocks': 'ssc-chsl-mocks', 'ssc-chsl-mocks': 'ssc-cgl-mocks', 'ssc-gd-mocks': 'ssc-chsl-mocks', 'ssc-mts-mocks': 'ssc-gd-mocks', 'rrb-ntpc-mocks': 'rrb-sm-mocks', 'rrb-sm-mocks': 'rrb-ntpc-mocks' };   /* TSSC-RRBCOMBO-V1: RRB NTPC + Station Master */
+const TSSC_UPSELL_KEY = { 'ssc-cgl-mocks': 'ssc-chsl-mocks', 'ssc-chsl-mocks': 'ssc-cgl-mocks', 'ssc-gd-mocks': 'ssc-chsl-mocks', 'ssc-mts-mocks': 'ssc-gd-mocks', 'rrb-ntpc-mocks': 'rrb-sm-mocks', 'rrb-sm-mocks': 'rrb-ntpc-mocks', 'ssc-cpo-mocks': 'ssc-cgl-mocks' };   /* TSSC-RRBCOMBO-V1: RRB NTPC + Station Master */
 async function ownedKeysForBuy(fresh) {
   const u = _auth.currentUser;
   if (!u) return null;
@@ -4260,11 +4261,16 @@ setTimeout(() => { if (PENDING) { entSettle(); applyEntitlement(); } }, 8000);
 /* TSSC-RRBCOMBO-V1 (2026-11-18) — arriving from an "RRB NTPC + Station Master Rs 79" link
    (?combo=1): open the buy popup once and spotlight the combo box.
    Signed-out visitors get the login popup first (openBuy does that). */
+/* TSSC-SALEREADY-V1 (2026-12-26): a buy link (?combo=1, ?buy=1) waits for the price list and the live mocks
+   (up to 8 s); before that the popup would answer "releasing soon". */
+async function tsscSaleReady() {
+  for (let i = 0; i < 40 && !(UPP_PASS_LIVE && document.querySelector('.mock-card:not(.locked)')); i++) await new Promise(r => setTimeout(r, 200));
+}
 function comboIntent() {
   if (OWNED || window.__tsscComboOpened || !/[?&]combo=1(&|$)/.test(location.search)) return;
   window.__tsscComboOpened = true;
   setTimeout(async () => {
-    try { await openBuy(null); } catch (e) { return; }
+    try { await tsscSaleReady(); await openBuy(null); } catch (e) { return; }
     const up = document.getElementById('mbpUp');
     if (up && !up.hidden) {
       up.classList.add('mbp-up-hi');
@@ -4313,7 +4319,7 @@ async function allPassIntent() {
 function buyIntent() {
   if (OWNED || window.__tsscBuyOpened || !/[?&]buy=1(&|$)/.test(location.search)) return;
   window.__tsscBuyOpened = true;
-  setTimeout(() => { try { openBuy(null); } catch (e) {} }, 700);
+  setTimeout(async () => { try { await tsscSaleReady(); openBuy(null); } catch (e) {} }, 700);
 }
 
 onAuthStateChanged(_auth, async user => {

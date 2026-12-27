@@ -15,7 +15,7 @@
   'use strict';
   /* TSSC-SYNC-V1: the one list of tssc-pricing.js (every page loads it before this file) */
   var SERIES  = (window.TSSC_SERIES_ALL && window.TSSC_SERIES_ALL.length) ? window.TSSC_SERIES_ALL :
-                ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks', 'rrb-group-d-mocks', 'up-police-constable-mocks', 'up-police-si-mocks'];
+                ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks', 'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks', 'rrb-group-d-mocks', 'up-police-constable-mocks', 'up-police-si-mocks', 'ssc-cpo-mocks'];
   var DISMISS = 'tssc_allup_dismissed';
   var RUPEE   = '₹';
 

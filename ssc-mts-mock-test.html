@@ -3572,7 +3572,8 @@ async function openBuy(card) {
   if (window.__tsscWantAll) {
     window.__tsscWantAll = false;
     if (OWN && OWN.all) { closeBuy(); return; }               // already holds everything
-    const ap = OWN ? (cat.products || []).filter(p => p.live !== false && !P.isUpgrade(p) && (p.grants || []).indexOf('all-mocks') !== -1 && !tsscSellsOwned(p, OWN))
+    const ap = (OWN && !upAll) ? (   /* TSSC-HOLDERUP-V1: a pass holder gets the upgrade price, never the full Rs 99 */
+      cat.products || []).filter(p => p.live !== false && !P.isUpgrade(p) && (p.grants || []).indexOf('all-mocks') !== -1 && !tsscSellsOwned(p, OWN))
                                        .sort((a, b) => a.price - b.price)[0] : null;
     if (ap) { lead = ap; upgraded = false; allPass = true; }
     else if (upAll) { lead = upAll; upgraded = true; allPass = true; allUp = true; }

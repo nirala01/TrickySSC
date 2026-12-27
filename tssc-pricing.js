@@ -201,7 +201,7 @@
      ADDING A COURSE: add its key and name here, and the course in flutter_app/catalog.json. */
   root.TSSC_SERIES_ALL = ['ssc-cgl-mocks', 'ssc-chsl-mocks', 'ssc-gd-mocks', 'ssc-mts-mocks',
                           'rrb-ntpc-mocks', 'rrb-ntpc-ug-mocks', 'rrb-sm-mocks', 'rrb-group-d-mocks',
-                          'up-police-constable-mocks','up-police-si-mocks'];
+                          'up-police-constable-mocks','up-police-si-mocks','ssc-cpo-mocks'];
   root.TSSC_SERIES_NAMES = {
     'ssc-cgl-mocks': 'SSC CGL mocks', 'ssc-chsl-mocks': 'SSC CHSL mocks', 'ssc-gd-mocks': 'SSC GD mocks',
     'ssc-mts-mocks': 'SSC MTS mocks', 'rrb-ntpc-mocks': 'RRB NTPC mocks',
@@ -244,7 +244,7 @@
    from flutter_app/catalog.json, so a course added there joins this list by itself. */
 (function () {
   var FALLBACK = ['SSC CGL', 'SSC CHSL', 'SSC MTS', 'SSC GD', 'RRB NTPC', 'RRB NTPC UG', 'RRB Station Master',
-                  'RRB Group D', 'UP Police Constable', 'UP Police SI'];
+                  'RRB Group D', 'UP Police Constable', 'UP Police SI', 'SSC CPO'];
   function paint(names) {
     var next = document.getElementById('mbpNext');
     if (!next || !next.parentNode) return;
