@@ -13,7 +13,11 @@ name: Exam alerts
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    # regular checks (odd minutes: GitHub skips many runs at :00/:15/:30/:45)
+    - cron: '7,23,38,53 * * * *'
+    # extra runs just after 7 AM IST (01:30 UTC) so the daily digest is not missed
+    - cron: '33,41,49,57 1 * * *'
+    - cron: '6,14 2 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
