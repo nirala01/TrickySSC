@@ -11,6 +11,7 @@ Numbers only; never question text.
 |---|---|---|---|---|---|---|---|---|
 | 1 | 27 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-11, 2026-12 | clean | p01.json, r201 | no |
 | 2 | 27 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-11, 2026-12 | clean | p02.json, r202 | no |
+| 3 | 27 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 7 / 0 | 2026-11, 2026-12 | clean | p03.json, r203 | no |
 
 ### Notes for the next mock
 
@@ -22,10 +23,20 @@ Numbers only; never question text.
   - m26: 5, 13, 21, 22, 26, 27, 35, 48, 49, 52, 55, 57, 64, 71, 72, 73, 77, 94
   - m27: 5, 12, 15, 16, 18, 19, 24, 34, 38, 58, 63, 67, 68, 75, 76, 79, 81, 82, 84, 87, 91, 92
   - m28: 11, 13, 18, 23–25, 30, 31, 33, 35–37, 40, 42, 43, 45, 47, 49, 56, 60, 65, 68–70, 74, 78, 81–83, 85–88, 92, 93, 95–100
-- Still free for Mock 3: the other 134 (easy / moderate / hard: Reasoning 26/10/2, General Awareness 25/9/3, Quant 29/5/2, English 19/2/2), among them the cloze passage m27 Q96–100. To write new: at least 1 hard Reasoning, 1 hard General Awareness, 3 moderate and 2 hard Quant, and about 77 English.
+- **Mock 3 took 74 questions of Paper I Mocks 26–28** and has 86 new ones (77 English, 2 Reasoning, 2 General Awareness, 5 Quant). Used numbers:
+  - m26: 7, 14, 19, 23, 43, 44, 53, 54, 78–83, 85, 95
+  - m27: 1, 2, 4, 7, 8, 11, 14, 17, 22, 26–28, 30, 35, 36, 39–42, 45, 47, 48, 50, 52, 53, 62, 69, 70, 72–74, 77, 78, 83, 85, 93, 95–100
+  - m28: 5, 8, 12, 15, 21, 38, 46, 55, 63, 64, 67, 72, 76, 77, 80, 84
+- Left over from Mocks 26–28 (60, nearly all easy; for sectional sets only, never for a full mock without a look at the level):
+  - m26: 1–3, 12, 17, 20, 24, 25, 29, 31, 36, 38, 40, 46, 50, 51, 56, 61, 68
+  - m27: 6, 10, 13, 29, 31, 43, 49, 51, 54, 57, 59, 61, 64, 66, 71
+  - m28: 1, 2, 4, 6, 7, 16, 17, 19, 20, 26–29, 32, 34, 39, 50, 51, 53, 54, 57–59, 62, 66, 71 (32 is used up: Sectional Set 1 asks the same fact)
+- **From Mock 4 on all 160 questions are new.** Copy from `p03.json`: `q_new.py` (English), `q_rgm.py` (the other sections), `draw_new.py`, `verify.py` and `assemble.py`; or the files of `q01.json`, which has 160 new ones already.
 - `mocks/p01/assemble.py` in `p01.json` copies the chosen questions with their figures, joins the new ones, mixes the order and balances the letters: copy it and change only the lists. Better for Mock 3: the one in `p02.json`, which also spreads the English chapters by itself (`BLK` = places of the passages), takes the new questions of the other sections from `q_rgm.py` and can exchange two choices (`SWAP`) to balance the letters. Needs `shapely` for the drawings of m26–m28.
 - Synonyms: the repeat check compares the tested word and the answer, but it missed one word that an earlier CPO mock had tested. Run `dedup.py word` on every tested word, idiom and spelling as well.
-- Passage subjects used in Mock 1: right to repair, antivenom, unpaid housework, road mirrors (comprehension); PIN code, dark sky (cloze). In Mock 2: undertrials and bail, the drink against cholera, the fixed price, power for the Kolar mines, a mender of harmoniums (comprehension); flight recorders (cloze).
+- Passage subjects used in Mock 1: right to repair, antivenom, unpaid housework, road mirrors (comprehension); PIN code, dark sky (cloze). In Mock 2: undertrials and bail, the drink against cholera, the fixed price, power for the Kolar mines, a mender of harmoniums (comprehension); flight recorders (cloze). In Mock 3: consent for personal data, iodised salt in a hill valley, old clothes for steel pots, a surveyor who counted his steps (comprehension); lines on the edge of a coin, a ropeway (cloze). Used by other exams already: hearing loss, the sugar pill, Anna Mani, traffic that fills a new lane.
+- Before writing, send every draft through `find` in one go: in Mock 3 many drafts (chords, tangents, polygons, reported questions, passive sentences) had a twin in another exam although each looked new. Classic circle and triangle sums are nearly all used; turning a known sum round (side and inscribed circle given, diagonal asked) still finds a free one.
+- Another chat can add a paper while a mock is being built: Sectional Set 1 came into the store during Mock 3. Reading its question lines before the last check showed one spelling word, one reported question and one sentence pattern that were the same, so these three were rewritten and the six runs were done again.
 - A sign `$` may stand only once in a field: do not use it in coded relations.
 
 ## Sectional sets
