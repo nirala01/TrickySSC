@@ -155,6 +155,7 @@
       This uploader is for <b>SSC CPO mocks only</b> (TSSC-CPO-V1) — every mock is saved with exam <span class="mono">ssc-cpo</span>.
       A <b>full mock</b> has tier <span class="mono">tier1</span> and a mockId like <span class="mono">ssc-cpo_tier1_mock4_en</span>: <b>100 questions</b> in four sections of 25, each on its own 15-minute clock (60 minutes), +1 / &minus;0.25, in this order: General Intelligence &amp; Reasoning (Q1&ndash;25), General Knowledge &amp; General Awareness (Q26&ndash;50), Quantitative Aptitude (Q51&ndash;75), English Comprehension (Q76&ndash;100). Mock 1, 2 and 3 are free.
       A <b>sectional mock</b> is one section only: <b>25 questions</b> numbered 1&ndash;25, with its own questions, on a 15-minute clock. Pick its section in step 2 (sec-reasoning, sec-gk, sec-maths, sec-english) and give the test number 1&ndash;25 of that section. It is saved with tier <span class="mono">sec</span> and one running number for all four sections, the way the Android app lists them: Reasoning 1&ndash;25, General Awareness 26&ndash;50, Maths 51&ndash;75, English 76&ndash;100. So General Awareness Test 4 gets the mockId <span class="mono">ssc-cpo_sec_mock29_en</span>. Test 1 of each section is free.
+      <b>Paper II (TSSC-CPO-P2-V1)</b> files have <span class="mono">paper2</span> in the name. Full mock <span class="mono">ssc-cpo-2027-paper2-mock-04-</span>: tier <span class="mono">p2</span>, mockId <span class="mono">ssc-cpo_p2_mock4_en</span>, <b>160 questions</b> (Reasoning Q1&ndash;20, General Awareness Q21&ndash;40, Quant Q41&ndash;60, English Q61&ndash;160), clocks of 20 / 20 / 20 / 60 minutes, +2 / &minus;0.50, Mock 1 and 2 free. Sectional <span class="mono">ssc-cpo-2027-paper2-sec-maths-mock-04-</span>: tier <span class="mono">p2sec</span>, 20 questions in 20 minutes (English 100 in 60), test number 1&ndash;30 of that section, stored as Reasoning 1&ndash;30, General Awareness 31&ndash;60, Maths 61&ndash;90, English 91&ndash;120; Test 1 of each section is free. The marks and minutes of Paper II are fixed; the boxes in step 3 are for Paper I.
       Everything else sits behind the <span class="mono">ssc-cpo-mocks</span> pass. These ids are what the mock list pages, <span class="mono">test-cpo.html</span> and the Android app look for.
       <b>The HI file is the same paper on the same key.</b>
       Each mock wants 4 CSVs (<span class="mono">questions-EN / questions-HI / solutions-EN / solutions-HI</span>) and its figures <span class="mono">.docx</span>.
@@ -229,7 +230,7 @@
       <span class="hint" style="margin:0">For reworking a mock that is already live. Only the qNums in the CSVs are rewritten (EN + HI, with solutions); every other question, the mock card, its question count and marks stay as they are. A replaced question that is no longer figure-based has its old figure removed, and its old difficulty, Short trick and solution-figure markers are cleared so the tricks and figures pages treat it as new. A figures .docx may also carry figures for questions that are not in the CSVs: those get the figure only, their text is not touched. Nothing is ever deleted in this mode.</span>
     </div>
     <div class="toolbar">
-      <span class="muted" style="font-size:12px">SSC CPO full mock (100 questions, four 15-min sections = 60 min; a sectional mock always gets 15 min for 25 questions):</span>
+      <span class="muted" style="font-size:12px">SSC CPO <b>Paper I</b> full mock (100 questions, four 15-min sections = 60 min; a sectional mock always gets 15 min for 25 questions):</span>
       <label class="fld">duration (min) <input class="narrow" type="number" id="optDuration1" value="60" min="1"></label>
       <label class="fld">+marks <input class="narrow" type="number" id="optMarks1" value="1" min="0.5" step="0.5"></label>
       <label class="fld">−marks <input class="narrow" type="number" id="optNeg1" value="0.25" min="0" step="0.01"></label>
@@ -371,6 +372,7 @@ function metaFromPrefix(prefix) {
   const meta = { exam: 'ssc-cpo', tier: 'tier1', mockNum: '', year: '', title: '' };   // tier1 = full mock; sec-<subject> = sectional mock (the app and the test page build the same mockId)
   const sec = p.match(/sec(?:tional)?[-_ ]?(maths?|mathematics|quant(?:itative)?|reasoning|english|gk|ga|general[-_ ]?awareness|general[-_ ]?knowledge)/);
   if (sec) meta.tier = 'sec-' + (/^(math|quant)/.test(sec[1]) ? 'maths' : /reason/.test(sec[1]) ? 'reasoning' : /english/.test(sec[1]) ? 'english' : 'gk');
+  if (/paper[-_ ]?(?:2|ii)(?!\w)/.test(p)) meta.tier = meta.tier === 'tier1' ? 'p2' : 'p2-' + meta.tier;   /* TSSC-CPO-P2-V1 */
 
   /* another exam's files dropped here by mistake are named, so validation can stop them */
   const other = p.match(/(ssc[-_]?(?:cgl|chsl|mts|gd|jht|je)|rrb[-_]?(?:ntpc|sm|station|group[-_]?d)|up[-_]police[-_](?:constable|si))/);
@@ -397,6 +399,7 @@ function metaFromDocxTitle(title) {
   const sec = t.match(/(maths?|mathematics|quantitative aptitude|quant|reasoning|english|general awareness|gk)[^\n]{0,30}sectional|sectional[^\n]{0,30}(maths?|mathematics|quantitative aptitude|quant|reasoning|english|general awareness|gk)|sec[-_ ](maths|reasoning|english|gk)/);
   const w = sec && (sec[1] || sec[2] || sec[3]);
   out.tier = w ? 'sec-' + (/^(math|quant)/.test(w) ? 'maths' : /reason/.test(w) ? 'reasoning' : /english/.test(w) ? 'english' : 'gk') : 'tier1';
+  if (/paper[-_ ]?(?:2|ii)(?!\w)/.test(t)) out.tier = out.tier === 'tier1' ? 'p2' : 'p2-' + out.tier;   /* TSSC-CPO-P2-V1 */
   return out;
 }
 
@@ -406,11 +409,13 @@ function buildMockId(m, lang) {
 }
 
 function defaultTitle(m) {
-  return GD_TIERS[m.tier] && GD_TIERS[m.tier].sec ? `SSC CPO — ${GD_TIERS[m.tier].name} Sectional Test ${m.mockNum}` : `SSC CPO — Mock Test ${m.mockNum}`;   /* TSSC-RRBGD-V1 */
+  const _p = isP2(m.tier) ? 'SSC CPO Paper 2 — ' : 'SSC CPO — ';
+  return GD_TIERS[m.tier] && GD_TIERS[m.tier].sec ? `${_p}${GD_TIERS[m.tier].name} Sectional Test ${m.mockNum}` : `${_p}Mock Test ${m.mockNum}`;   /* TSSC-RRBGD-V1 */
 }
 
 /* Defaults for the mock_tests card (SSC CPO Paper I: +1 / −0.25; full mock 100 questions in four 15-minute sections, sectional mock 25 questions in 15 minutes). */
 function tierOpts(tier) {
+  if (isP2(tier)) return { duration: GD_TIERS[tier].min, perMark: 2, negMark: 0.5 };   /* TSSC-CPO-P2-V1 */
   const t = '1';
   const num = (id, d) => { const v = parseFloat((document.getElementById(id) || {}).value); return isNaN(v) ? d : v; };
   return {
@@ -441,12 +446,21 @@ const GD_TIERS = {
   'sec-reasoning': { sec: 'reasoning', name: 'Reasoning',             subject: 'General Intelligence & Reasoning',       q: 25, free: 1, off: 0 },
   'sec-gk':        { sec: 'gk',        name: 'General Awareness',     subject: 'General Knowledge & General Awareness',  q: 25, free: 1, off: 25 },
   'sec-maths':     { sec: 'maths',     name: 'Quantitative Aptitude', subject: 'Quantitative Aptitude',                  q: 25, free: 1, off: 50 },
-  'sec-english':   { sec: 'english',   name: 'English',               subject: 'English Comprehension',                  q: 25, free: 1, off: 75 }
+  'sec-english':   { sec: 'english',   name: 'English',               subject: 'English Comprehension',                  q: 25, free: 1, off: 75 },
+  /* TSSC-CPO-P2-V1 — Paper II: 160 questions, Mock 1-2 free; 30 tests of each section, Test 1 free */
+  'p2':               { name: 'Paper 2 full mock', q: 160, free: 2, min: 120 },
+  'p2-sec-reasoning': { sec: 'reasoning', name: 'Reasoning',             subject: 'General Intelligence & Reasoning',       q: 20,  free: 1, off: 0,  min: 20 },
+  'p2-sec-gk':        { sec: 'gk',        name: 'General Awareness',     subject: 'General Knowledge & General Awareness',  q: 20,  free: 1, off: 30, min: 20 },
+  'p2-sec-maths':     { sec: 'maths',     name: 'Quantitative Aptitude', subject: 'Quantitative Aptitude',                  q: 20,  free: 1, off: 60, min: 20 },
+  'p2-sec-english':   { sec: 'english',   name: 'English',               subject: 'English Comprehension',                  q: 100, free: 1, off: 90, min: 60 }
 };
+const isP2 = t => /^p2/.test(t || '');
+const P2_SPLIT = { 'General Intelligence & Reasoning': [20, 20], 'General Knowledge & General Awareness': [20, 20], 'Quantitative Aptitude': [20, 20], 'English Comprehension': [100, 100] };
+const P2_ORDER = [[1, 20, 'General Intelligence & Reasoning', 20], [21, 40, 'General Knowledge & General Awareness', 20], [41, 60, 'Quantitative Aptitude', 20], [61, 160, 'English Comprehension', 60]];   /* from, to, subject, minutes */
 /* What is stored: a sectional mock is tier "sec" with one running number across the four subjects (offset + test number),
    the id rule of an app card list with tabs (flutter_app/CATALOG.md). A full mock is tier "tier1" with its own number. */
 const gdSec = m => (GD_TIERS[m.tier] || {}).sec ? GD_TIERS[m.tier] : null;
-const gdStoredTier = m => gdSec(m) ? 'sec' : m.tier;
+const gdStoredTier = m => gdSec(m) ? (isP2(m.tier) ? 'p2sec' : 'sec') : m.tier;
 const gdStoredNum = m => (gdSec(m) ? gdSec(m).off : 0) + (parseInt(m.mockNum) || 0);
 const UPP_QCOUNT = 100, UPP_FREE_UPTO = 3;
 /* TSSC-PYQCH-V1 — chapter names, same list as batch-uploader.html: a chapterId column tags the question. */
@@ -770,13 +784,13 @@ function validateMock(p) {
   const m = p.meta;
   if (!m.exam)    errs.push('exam is not set');
   else if (m.exam !== 'ssc-cpo') errs.push(`these look like ${m.exam} files — this uploader is for SSC CPO mocks only`);
-  if (!GD_TIERS[m.tier]) errs.push('tier must be tier1 (full mock) or sec-reasoning / sec-gk / sec-maths / sec-english (sectional mock)');
+  if (!GD_TIERS[m.tier]) errs.push('tier must be tier1 (full mock) or sec-reasoning / sec-gk / sec-maths / sec-english (sectional mock) of Paper I, or p2 / p2-sec-… of Paper II');
   const gdT = GD_TIERS[m.tier] || GD_TIERS.tier1;
   const canonSet = CANON_SET;
   if (!m.mockNum) errs.push('mock number is not set — it is what the mockId is built from');
   else if (!/^\d{1,3}$/.test(m.mockNum)) errs.push('mock number must be a whole number');
-  else if (gdSec(m) && (parseInt(m.mockNum) < 1 || parseInt(m.mockNum) > 25)) errs.push('a sectional test number must be 1 to 25 (each subject has 25 tests)');
-  else if (!gdSec(m) && (parseInt(m.mockNum) < 1 || parseInt(m.mockNum) > 50)) errs.push('a full mock number must be 1 to 50');
+  else if (gdSec(m) && (parseInt(m.mockNum) < 1 || parseInt(m.mockNum) > (isP2(m.tier) ? 30 : 25))) errs.push(`a sectional test number must be 1 to ${isP2(m.tier) ? 30 : 25} (each subject has ${isP2(m.tier) ? 30 : 25} tests)`);
+  else if (!gdSec(m) && (parseInt(m.mockNum) < 1 || parseInt(m.mockNum) > (isP2(m.tier) ? 30 : 50))) errs.push(`a full mock number must be 1 to ${isP2(m.tier) ? 30 : 50}`);
   if (!m.year)    warns.push('no year — the mock still works, the card just shows no year');
 
   for (const [k, label] of [['qEn','questions-EN'],['qHi','questions-HI'],['sEn','solutions-EN'],['sHi','solutions-HI']]) {
@@ -832,10 +846,15 @@ function validateMock(p) {
     if (gdT.sec) {
       const wrong = rows.filter(r => canonSubject(r.subject) !== gdT.subject);
       if (wrong.length) errs.push(`${label}: Q${wrong.slice(0, 10).map(r => r.qNum).join(', Q')}${wrong.length > 10 ? '…' : ''} are not ${gdT.subject} — a ${gdT.name} sectional mock holds that subject only`);
-    } else for (const [s, [lo, hi]] of Object.entries(UPP_SPLIT)) {
+    } else for (const [s, [lo, hi]] of Object.entries(isP2(m.tier) ? P2_SPLIT : UPP_SPLIT)) {
       const c = cnt[s] || 0;
       if (c < lo || c > hi) warns.push(`${label}: ${c} ${s} questions — the paper has ${lo === hi ? lo : lo + '–' + hi}`);
     }
+  }
+  /* TSSC-CPO-P2-V1: the clocks of a Paper II mock follow the sections, so every question must stand in its own section */
+  if (m.tier === 'p2' && !isPatch()) for (const [rows, label] of [[qEn,'EN'],[qHi,'HI']]) {
+    const off = rows.filter(r => { const n = parseInt(r.qNum), b = P2_ORDER.find(x => n >= x[0] && n <= x[1]); return !b || canonSubject(r.subject) !== b[2]; });
+    if (off.length) errs.push(`${label}: Q${off.slice(0, 10).map(r => r.qNum).join(', Q')}${off.length > 10 ? '…' : ''} not in the order Reasoning 1–20, General Awareness 21–40, Quant 41–60, English 61–160`);
   }
   if (qEn.length && qHi.length) {
     const hiSub = {}; qHi.forEach(r => hiSub[parseInt(r.qNum)] = canonSubject(r.subject));
@@ -1294,9 +1313,9 @@ window.runAll = async () => {
             totalMarks: Math.round(rows.length * tierOpts(p.meta.tier).perMark),
             marksPerQuestion: tierOpts(p.meta.tier).perMark,
             negativeMarks: tierOpts(p.meta.tier).negMark,
-            series: 'ssc-cpo-2027', paywallModule: 'ssc-cpo-mocks',
+            series: 'ssc-cpo-2027', paper: isP2(p.meta.tier) ? 2 : 1, paywallModule: 'ssc-cpo-mocks',
             kind: (GD_TIERS[p.meta.tier] || {}).sec ? 'sectional' : 'full', sectionKey: (GD_TIERS[p.meta.tier] || {}).sec || '',
-            sessions: (GD_TIERS[p.meta.tier] || {}).sec || rows.length !== 100 ? [{ from: 1, to: rows.length, minutes: tierOpts(p.meta.tier).duration, negative: tierOpts(p.meta.tier).negMark }]
+            sessions: p.meta.tier === 'p2' ? P2_ORDER.map(x => ({ from: x[0], to: x[1], minutes: x[3], negative: 0.5 })) : (GD_TIERS[p.meta.tier] || {}).sec || rows.length !== 100 ? [{ from: 1, to: rows.length, minutes: tierOpts(p.meta.tier).duration, negative: tierOpts(p.meta.tier).negMark }]
               : [1, 26, 51, 76].map(f => ({ from: f, to: f + 24, minutes: 15, negative: tierOpts(p.meta.tier).negMark })),   /* TSSC-CPO-V1: four 15-minute sections; a sectional mock is one clock */
             sections: [{ name: 'All Questions', from: 1, to: rows.length }],
             mixedOrder: true,

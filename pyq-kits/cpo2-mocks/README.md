@@ -26,7 +26,7 @@ Rules: `BLUEPRINT.md`. Chapters, units and level of each paper: `PLAN.md` (`pyth
 7. Save `live_bank_added.txt` and `p2-mocks.jsonl` fresh once more, then `python3 kit/dedup.py add pNN` and `python3 kit/store.py pack pNN`. Publish:
    - to "CPO mock store": `store/pNN.json` as `pNN.json`, `kit/index/p2-mocks.jsonl` as `p2-mocks.jsonl`
    - to "TrickySSC Challenge Kit Store": `../cpo-mocks/kit/index/live_bank_added.txt` as `cgl-aic/dedup/live_bank_added.txt` with its `manifest.json`, as in the Paper I kit. Codes: r201–r230 full mocks, r301–r330 sectional sets.
-8. Update `LOG.md` (numbers only), commit inside `pyq-kits/cpo2-mocks/` only, look that `git status` shows no private file. Send the 4 CSVs and the docx, and the prompt for the next mock (`PROMPTS.md`).
+8. Update `LOG.md` (numbers only), commit inside `pyq-kits/cpo2-mocks/` only, look that `git status` shows no private file. Send the 4 CSVs and the docx, the uploader link and the prompt for the next mock (`PROMPTS.md`).
 
 ## Sectional sets (qNN, q01–q30)
 
@@ -37,6 +37,15 @@ Rules: `BLUEPRINT.md`. Chapters, units and level of each paper: `PLAN.md` (`pyth
 - `ssc-cpo-2027-paper2-mock-NN-questions-EN.csv` (questions-HI, solutions-EN, solutions-HI, figures.docx)
 - `ssc-cpo-2027-paper2-sec-reasoning-mock-NN-…`, `…-sec-gk-…`, `…-sec-maths-…`, `…-sec-english-…`
 
-## Not ready yet (27 Dec 2026)
+## Upload
 
-`batch-uploader-cpo-mock.html` and `test-cpo.html` know only Paper I (100 questions, 60 minutes). **Do not upload a Paper II mock** until both can take 160 questions, +2 / −0.50 and the clocks 20, 20, 20, 60. Mocks can be written before that.
+Same uploader as Paper I: https://trickyssc.com/batch-uploader-cpo-mock.html (it knows Paper II by `paper2` in the file name, since 27 Dec 2026). Drop the CSVs and docx files, validate, run. Tick "dry run" for the first mock.
+
+| | Stored id | Clocks | Free |
+|---|---|---|---|
+| Full mock N | `ssc-cpo_p2_mockN_en` / `_hi` | 20, 20, 20, 60 | 1 and 2 |
+| Test N of a section | `ssc-cpo_p2sec_mockM_en` / `_hi`, M = N for Reasoning, N + 30 General Awareness, N + 60 Quant, N + 90 English | 20 (English 60) | Test 1 of each |
+
+After the upload the card on https://trickyssc.com/ssc-cpo-paper-2-mock-test.html opens by itself; the test runs in `test-cpo.html`.
+
+**App:** before the first Paper II upload, the course `ssc-cpo` in `flutter_app/catalog.json` must have the paper `p2` (key `extraPapers`) and the card list `p2sec`. Without them the app shows Paper II Mock 1 as if it were Paper I Mock 1.

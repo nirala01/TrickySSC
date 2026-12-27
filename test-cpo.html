@@ -1380,7 +1380,7 @@ html.tssc-dark .rv-diff.easy,body.tssc-dark .rv-diff.easy{color:#4ADE80;}html.ts
     <div id="resultVerdict" class="result-verdict" style="display:none;"></div>
     <div class="stats">
       <div class="stat"><div class="stat-val" style="color:#22C55E" id="statCorrect">0</div><div class="stat-lbl">Correct<br><span style="font-size:9px;color:#94A3B8;">+1 each</span></div></div>
-      <div class="stat"><div class="stat-val" style="color:#EF4444" id="statWrong">0</div><div class="stat-lbl">Wrong<br><span style="font-size:9px;color:#94A3B8;">−0.25 each</span></div></div>
+      <div class="stat"><div class="stat-val" style="color:#EF4444" id="statWrong">0</div><div class="stat-lbl">Wrong<br><span id="statNegEach" style="font-size:9px;color:#94A3B8;">−0.25 each</span></div></div>
       <div class="stat"><div class="stat-val" style="color:#EAB308" id="statSkip">0</div><div class="stat-lbl">Skipped</div></div>
       <div class="stat" style="background:#FFF7ED;border-color:#FED7AA;"><div class="stat-val" style="color:#FF6B00;" id="statMarks">0</div><div class="stat-lbl">Marks</div></div>
     </div>
@@ -1569,14 +1569,22 @@ if(/^ssc-(cgl|chsl)_aic_mock\d+/i.test(mockId||'')){ location.replace('/mock-tes
    full mock      ssc-cpo_tier1_mockN_<lang>   (100 questions, four sections of 15 minutes; Mock 1-3 free)
    sectional mock ssc-cpo_sec_mockN_<lang>     (its own 25 questions, 15 minutes; stored numbers 1-25 Reasoning, 26-50 General Awareness,
                                                 51-75 Quantitative Aptitude, 76-100 English; Test 1 of each subject free)
+   TSSC-CPO-P2-V1 (2026-12-27) — Paper II, +2 / −0.50:
+   full mock      ssc-cpo_p2_mockN_<lang>      (160 questions; Reasoning, General Awareness, Quant 20 minutes each, English 60; Mock 1-2 free)
+   sectional mock ssc-cpo_p2sec_mockN_<lang>   (stored numbers 1-30 Reasoning, 31-60 General Awareness, 61-90 Quantitative Aptitude,
+                                                91-120 English; 20 questions in 20 minutes, English 100 in 60; Test 1 of each subject free)
    The sectional ids follow the app's rule for a card list with tabs (flutter_app/CATALOG.md): <exam id>_<tag>_mock<N>.
    Any other series' mock goes to its own player, which has its own pass check. */
-const GD_MOCK=(()=>{ const m=/^ssc-cpo_(tier1|sec)_mock(\d{1,3})_(en|hi)$/.exec(mockId||''); return m?{tier:m[1],n:parseInt(m[2],10)}:null; })();
-const GD_SEC=(GD_MOCK&&GD_MOCK.tier==='sec'&&GD_MOCK.n>=1&&GD_MOCK.n<=100)?['reasoning','gk','maths','english'][Math.floor((GD_MOCK.n-1)/25)]:'';
-const UPP_MOCK_N=!GD_MOCK?0:(GD_MOCK.tier==='sec'?(GD_SEC?((GD_MOCK.n-1)%25)+1:0):GD_MOCK.n);   /* the number the student sees: Mock N, or Test N of the subject */
+const GD_MOCK=(()=>{ const m=/^ssc-cpo_(tier1|sec|p2|p2sec)_mock(\d{1,3})_(en|hi)$/.exec(mockId||''); return m?{tier:m[1],n:parseInt(m[2],10)}:null; })();
+const CPO2=!!GD_MOCK&&/^p2/.test(GD_MOCK.tier);   /* TSSC-CPO-P2-V1: a Paper II mock */
+const CPO_POS=CPO2?2:1, CPO_NEG=CPO2?0.5:0.25;
+window.__cpoMk=[CPO_POS,CPO_NEG]; window.UPP_NEG=CPO_NEG;
+const GD_SECN=CPO2?30:25;   /* sectional tests of each subject */
+const GD_SEC=(GD_MOCK&&/sec$/.test(GD_MOCK.tier)&&GD_MOCK.n>=1&&GD_MOCK.n<=GD_SECN*4)?['reasoning','gk','maths','english'][Math.floor((GD_MOCK.n-1)/GD_SECN)]:'';
+const UPP_MOCK_N=!GD_MOCK?0:(/sec$/.test(GD_MOCK.tier)?(GD_SEC?((GD_MOCK.n-1)%GD_SECN)+1:0):GD_MOCK.n);   /* the number the student sees: Mock N, or Test N of the subject */
 const GD_SEC_NAME={reasoning:'Reasoning',gk:'General Awareness',maths:'Quantitative Aptitude',english:'English'}[GD_SEC]||'';
-const GD_SEC_PAGE={reasoning:'ssc-cpo-reasoning-mock-test.html',gk:'ssc-cpo-gk-mock-test.html',maths:'ssc-cpo-maths-mock-test.html',english:'ssc-cpo-english-mock-test.html'}[GD_SEC]||'';
-const GD_MOCK_TITLE=GD_SEC?('SSC CPO — '+GD_SEC_NAME+' Sectional Test '+UPP_MOCK_N):('SSC CPO — Mock Test '+UPP_MOCK_N);
+const GD_SEC_PAGE=CPO2?'ssc-cpo-paper-2-mock-test.html':{reasoning:'ssc-cpo-reasoning-mock-test.html',gk:'ssc-cpo-gk-mock-test.html',maths:'ssc-cpo-maths-mock-test.html',english:'ssc-cpo-english-mock-test.html'}[GD_SEC]||'';
+const GD_MOCK_TITLE=GD_SEC?('SSC CPO '+(CPO2?'Paper 2 ':'')+'— '+GD_SEC_NAME+' Sectional Test '+UPP_MOCK_N):('SSC CPO '+(CPO2?'Paper 2 ':'')+'— Mock Test '+UPP_MOCK_N);
 if(mockId&&!UPP_MOCK_N){ location.replace(/^ssc-cpo/i.test(mockId)?'/ssc-cpo-mock-test.html':'/mock-test.html'+location.search); throw new Error('Not an SSC CPO mock'); }
 
 /* TSSC:PYQ-MOCKOFFER (TSSC-PYQCARDS-V1, 2026-11-02) — once a previous-year paper is finished, show the mock
@@ -1726,7 +1734,7 @@ function getStoredUser(){
    Full Access or All Access, read fresh from entitlements/{uid}. It fails closed: no pass, or a
    read that fails three times, never loads the questions. Previous year papers are never checked.
 =========================================================================== */
-const TG_MODULE='ssc-cpo-mocks', TG_FREE_UP_TO=GD_SEC?1:3, TG_BUY_URL=GD_SEC?GD_SEC_PAGE:'ssc-cpo-mock-test.html';
+const TG_MODULE='ssc-cpo-mocks', TG_FREE_UP_TO=GD_SEC?1:(CPO2?2:3), TG_BUY_URL=CPO2?'ssc-cpo-mock-test.html?buy=1':GD_SEC?GD_SEC_PAGE:'ssc-cpo-mock-test.html';
 let tgReadFailed=false, tgGateShown=false;
 function tgNeedsCheck(){ return UPP_MOCK_N>TG_FREE_UP_TO; }
 function tgGrantActive(g){
@@ -1762,7 +1770,7 @@ async function tgAllowed(uid){
   if(!tgNeedsCheck()) return true;
   if(await tgOwns(uid)) return true;
   if(tgReadFailed) tgCard('&#128260;','Could not verify your access','Your connection dropped while we were checking. If you have already unlocked the mocks, nothing is lost &mdash; just try again.','javascript:location.reload()','Try again');
-  else tgCard('&#128274;','Premium test<br><span lang="hi">प्रीमियम टेस्ट</span>',(GD_SEC?(GD_SEC_NAME+' Sectional Test '+UPP_MOCK_N+' opens with Full Access (every mock of every exam). Test 1 of every subject is free.'):('Mock Test '+UPP_MOCK_N+' opens with Full Access (every mock of every exam). Mock 1, 2 and 3 are free.'))+'<br><span lang="hi">यह टेस्ट फुल एक्सेस पास से खुलता है। जानकारी मॉक पेज पर देखें।</span>',TG_BUY_URL,'See the mocks / मॉक देखें');
+  else tgCard('&#128274;','Premium test<br><span lang="hi">प्रीमियम टेस्ट</span>',(GD_SEC?(GD_SEC_NAME+' Sectional Test '+UPP_MOCK_N+' opens with the SSC CPO pass or Full Access. Test 1 of every subject is free.'):('Mock Test '+UPP_MOCK_N+' opens with the SSC CPO pass or Full Access. '+(CPO2?'Mock 1 and 2 are free.':'Mock 1, 2 and 3 are free.')))+'<br><span lang="hi">यह टेस्ट SSC CPO पास या फुल एक्सेस से खुलता है। जानकारी मॉक पेज पर देखें।</span>',TG_BUY_URL,'See the mocks / मॉक देखें');
   return false;
 }
 
@@ -2186,8 +2194,18 @@ async function loadTest(){
     if(_instrTitle) _instrTitle.textContent=document.getElementById('examTitle').textContent;
     if(_instrUser) _instrUser.textContent=currentUser?.displayName||'Student';
     const _instrMax=document.getElementById('instrMaxMarks');
-    if(_instrMax) _instrMax.textContent=questions.length;
-    try{ document.querySelectorAll('.instrQn').forEach(x=>{ x.textContent=questions.length; }); const _im=document.getElementById('instrMins'); if(_im) _im.textContent=Math.round(SECTION_DUR/60); const _sl=document.getElementById('instrSecLi'); if(_sl&&GD_SEC) _sl.innerHTML='This is a <strong>'+GD_SEC_NAME+' sectional test</strong> of '+questions.length+' questions with its own questions: none of them is taken from the full mocks.'; const _to=document.getElementById('instrTimeOl'); if(_to&&sections.length<2){ const _mn=Math.round(SECTION_DUR/60); _to.innerHTML='<li>This test runs on a <strong>single '+_mn+'-minute timer</strong> for all '+questions.length+' questions'+(GD_SEC?', the time of one section of SSC CPO Paper I.':', as SSC CPO Paper I was held before 2026. There is no sectional timing.')+'</li><li>When the timer reaches zero, the test is submitted automatically and your result is shown.</li><li>You can finish early using the <strong>Submit Test</strong> button. Once submitted you <strong>cannot change</strong> any answer.</li><li>You may attempt the questions in any order.</li>'; if(_sl&&!GD_SEC) _sl.innerHTML='Before 2026, SSC CPO Paper I had <strong>'+questions.length+' questions on one clock</strong>: General Intelligence &amp; Reasoning, General Knowledge &amp; General Awareness, Quantitative Aptitude and English Comprehension. Use the section tabs or the palette to move anywhere in the paper.'; } }catch(_){}   /* TSSC-CPO-V1 */
+    if(_instrMax) _instrMax.textContent=questions.length*CPO_POS;
+    try{ document.querySelectorAll('.instrQn').forEach(x=>{ x.textContent=questions.length; }); const _im=document.getElementById('instrMins'); if(_im) _im.textContent=Math.round(SECTION_DUR/60); const _sl=document.getElementById('instrSecLi'); if(_sl&&GD_SEC) _sl.innerHTML='This is a <strong>'+GD_SEC_NAME+' sectional test</strong> of '+questions.length+' questions with its own questions: none of them is taken from the full mocks.'; const _to=document.getElementById('instrTimeOl'); if(_to&&sections.length<2){ const _mn=Math.round(SECTION_DUR/60); _to.innerHTML='<li>This test runs on a <strong>single '+_mn+'-minute timer</strong> for all '+questions.length+' questions'+(GD_SEC?', the time of this section in SSC CPO Paper '+(CPO2?'II':'I')+'.':', as SSC CPO Paper I was held before 2026. There is no sectional timing.')+'</li><li>When the timer reaches zero, the test is submitted automatically and your result is shown.</li><li>You can finish early using the <strong>Submit Test</strong> button. Once submitted you <strong>cannot change</strong> any answer.</li><li>You may attempt the questions in any order.</li>'; if(_sl&&!GD_SEC) _sl.innerHTML='Before 2026, SSC CPO Paper I had <strong>'+questions.length+' questions on one clock</strong>: General Intelligence &amp; Reasoning, General Knowledge &amp; General Awareness, Quantitative Aptitude and English Comprehension. Use the section tabs or the palette to move anywhere in the paper.'; } }catch(_){}   /* TSSC-CPO-V1 */
+    if(CPO2) try{   /* TSSC-CPO-P2-V1: marking and timing of Paper II on the instruction sheet */
+      const q=s=>document.querySelector(s);
+      q('.instr-mark-row.correct .instr-mark-val').textContent='+2.00'; q('.instr-mark-row.wrong .instr-mark-val').textContent='−0.50';
+      const nt=q('.instr-marking-note'); if(nt) nt.innerHTML='Total marks = (Correct &times; 2) &minus; (Wrong &times; 0.50) &nbsp;&bull;&nbsp; Maximum marks: <strong id="instrMaxMarks">'+(questions.length*2)+'</strong>';
+      const se=document.getElementById('statNegEach'); if(se) se.textContent='−0.50 each';
+      if(!GD_SEC&&sections.length>1){
+        q('#instrTimeOl').innerHTML='<li>This paper has <strong>four sections, each with its own clock</strong>: Reasoning 20 minutes, General Awareness 20 minutes, Quantitative Aptitude 20 minutes and English 60 minutes ('+questions.length+' questions, 120 minutes in all), as in SSC CPO Paper II from 2026.</li><li>When the time of a section ends, it closes and the next one opens. <strong>You cannot go back</strong> to a closed section.</li><li>You can close a section early with <strong>Submit Section</strong>; the time left in it is not carried forward. The button of the last section submits the test.</li><li>Inside the open section you may attempt the questions in any order.</li>';
+        q('#instrSecLi').innerHTML='SSC CPO Paper II has <strong>160 questions in four sections</strong>: General Intelligence &amp; Reasoning (20), General Knowledge &amp; General Awareness (20), Quantitative Aptitude (20) and English Comprehension (100). English is in English only.';
+      }
+    }catch(_){}
     if(REVIEW_ID){ await tsscEnterReview(); return; }   /* TSSC-REVIEW-V1 */
     document.getElementById('loader').style.display='none';
     document.getElementById('instrScreen').style.display='flex';
@@ -2701,7 +2719,8 @@ function canonSubject(raw){
    - Paper I of the 2026 pattern (a full mock or a previous year paper of up to 120 questions with 2-6 sections):
      every section is its own 15-minute unit, in order; a closed section cannot be opened again.
    - A paper of the old pattern (more than 120 questions): one 120-minute clock, the sections are only tabs.
-   - A sectional mock: one unit of 15 minutes. */
+   - A sectional mock: one unit of 15 minutes.
+   - Paper II (TSSC-CPO-P2-V1): the same with 20 / 20 / 20 / 60 minutes; a sectional mock is one unit of 20 (English 60). */
 let secBlocks=[];
 function buildSections(){
   sections=[];
@@ -2716,14 +2735,15 @@ function buildSections(){
     }
   });
   secBlocks=sections.slice();
-  const _timed=!GD_SEC&&questions.length<=120&&sections.length>=2&&sections.length<=6;   /* TSSC-CPO-V1 */
+  const _timed=!GD_SEC&&(CPO2||questions.length<=120)&&sections.length>=2&&sections.length<=6;   /* TSSC-CPO-V1 */
   SECTION_DUR=15*60;
+  if(CPO2) SECTION_DUR=(GD_SEC?(GD_SEC==='english'?60:20):120)*60;
   if(!_timed&&questions.length>0){
-    if(!GD_SEC) SECTION_DUR=(questions.length>120?120:Math.max(15,Math.ceil(questions.length*0.6)))*60;
+    if(!GD_SEC&&!CPO2) SECTION_DUR=(questions.length>120?120:Math.max(15,Math.ceil(questions.length*0.6)))*60;
     sections=[{name:'',label:'All Questions',from:0,to:questions.length-1}];
   }
   if(secBlocks.length<2||secBlocks.length>6) secBlocks=sections;
-  tsRemaining=sections.map(()=>SECTION_DUR);
+  tsRemaining=sections.map(s=>(CPO2&&_timed)?(s.label==='English'?60:20)*60:SECTION_DUR);   /* TSSC-CPO-P2-V1: 20 / 20 / 20 / 60 minutes */
   tsSubmitted=sections.map(()=>false);
   curTS=0;
 }
@@ -3057,10 +3077,10 @@ window.submitTest=async()=>{
     else{wrong++;subjectStats[subj].wrong++;}
     _ansLog.push({q:(parseInt(q.qNum,10)||(i+1)),s:subj,ch:String(q.chapter||q.concept||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;|&amp;/g,m=>m==='&amp;'?'&':' ').replace(/\s+/g,' ').trim().slice(0,40),   /* chapter, else the solution's concept tag (HTML stripped) */d:String(q.difficulty||'').trim().toLowerCase(),a:a||'',c:String(q.correct||''),r:(!a?'k':(a===q.correct?'c':'w')),t:Math.round((_qtime[i]||0)/1000)});
   });
-  const marks=(correct*1-wrong*0.25).toFixed(2);   /* SSC CPO: +1, −0.25 per wrong answer */
-  const _subjMarks={};Object.keys(subjectStats).forEach(k=>{const _s=subjectStats[k];_subjMarks[k]=+(_s.correct*1-_s.wrong*0.25).toFixed(2);});
+  const marks=(correct*CPO_POS-wrong*CPO_NEG).toFixed(2);   /* SSC CPO: Paper I +1 / −0.25, Paper II +2 / −0.50 */
+  const _subjMarks={};Object.keys(subjectStats).forEach(k=>{const _s=subjectStats[k];_subjMarks[k]=+(_s.correct*CPO_POS-_s.wrong*CPO_NEG).toFixed(2);});
   const _timeUsed=Math.round(Object.values(_qtime).reduce((x,y)=>x+y,0)/1000);  // TSSC-ANSWERS-V1
-  const maxMarks = questions.length * 1;
+  const maxMarks = questions.length * CPO_POS;
   const pct = parseFloat(((parseFloat(marks)/maxMarks)*100).toFixed(1));
   document.getElementById('testScreen').style.display='none';
   document.getElementById('resultScreen').style.display='block';
@@ -3181,7 +3201,7 @@ window.submitTest=async()=>{
   const _examLabel = mockMeta?.title || ((_examNames[exam]||(exam||'').toUpperCase().replace(/-/g,' '))+(year?' '+year:''));
   const _pid=new URLSearchParams(window.location.search).get('paperId')||'';
   const _mid=new URLSearchParams(window.location.search).get('mockId')||'';
-  const payload={uid:currentUser.uid,exam,year:year||'',examName:_examLabel,paperId:_pid,mockId:_mid,total:questions.length,correct,wrong,skip,marks:parseFloat(marks),percentage:pct,subjectStats,subjectMarks:_subjMarks,answers:_ansLog,timeUsed:_timeUsed,analyticsV:1,partD:(window.__tsscPartD||''),timestamp:serverTimestamp(),clientSubmittedAt:new Date().toISOString()};
+  const payload={uid:currentUser.uid,exam,year:year||'',examName:_examLabel,paperId:_pid,mockId:_mid,total:questions.length,correct,wrong,skip,marks:parseFloat(marks),...(CPO2?{maxMarks,tier:GD_MOCK.tier}:{}),percentage:pct,subjectStats,subjectMarks:_subjMarks,answers:_ansLog,timeUsed:_timeUsed,analyticsV:1,partD:(window.__tsscPartD||''),timestamp:serverTimestamp(),clientSubmittedAt:new Date().toISOString()};
   // Leaderboard: record best score for this paper (non-blocking) + reveal Rank button
   const _lbId=_pid||_mid;
   // Language-agnostic leaderboard key so Hindi & English candidates for the
@@ -3966,7 +3986,7 @@ window.doLogout=()=>{
     if(lbM==null||!(lbM>0)){ /* no leaderboard score yet: each question on its own */
       its.forEach(function(it){var q=it.getAttribute('data-qn'),pc=pcOf(it),pOk=Math.min(0.97,0.5+pc/100*0.55),u=seed(q+'p');
         var r=u<pOk?'c':(u<pOk+(1-pOk)*0.6?'w':'k');m[q]=r+(r==='k'?0:topTime(it,q));});return m;}
-    var mk=[1,0.25];   /* SSC CPO: +1 / −0.25 */
+    var mk=window.__cpoMk||[1,0.25];   /* SSC CPO: +1 / −0.25 */
     var sm=LBT.subjectMarks||{},keys=Object.keys(sm),byKind={},plan=[],sum=0,ok=keys.length>1;
     its.forEach(function(it){var k=secKind(it)||'_';(byKind[k]=byKind[k]||[]).push(it);});
     keys.forEach(function(k){var kk=kindOf(k),v=Number(sm[k])||0;sum+=v;if(!kk||!byKind[kk])ok=false;else plan.push([byKind[kk],v]);});
@@ -4136,7 +4156,7 @@ window.doLogout=()=>{
     var vp=visiblePanel(), ci=vp&&cur(vp);
     var h=ring(cnt.correct,all.length,'#22C55E','Correct')+ring(cnt.wrong,all.length,'#EF4444','Incorrect')+ring(cnt.skip,all.length,'#94A3B8','Unattempted');
     var tl='';
-    if(QS&&(Number(QS.n)||0)>=5){ if(!TOPMAP)TOPMAP=buildTopMap(); var tc={c:0,w:0,k:0}, mk=[1,0.25];   /* TSSC-UPP-MIN5-V1 */   /* SSC CPO: +1 / −0.25 */
+    if(QS&&(Number(QS.n)||0)>=5){ if(!TOPMAP)TOPMAP=buildTopMap(); var tc={c:0,w:0,k:0}, mk=window.__cpoMk||[1,0.25];   /* TSSC-UPP-MIN5-V1 */   /* SSC CPO: +1 / −0.25 */
       all.forEach(function(it){var t=String(TOPMAP[it.getAttribute('data-qn')]||'k0').charAt(0);if(tc[t]!=null)tc[t]++;});
       tl='<div class="rvp-topline">👑 Topper: <b>'+(Math.round((tc.c*mk[0]-tc.w*mk[1])*10)/10)+' marks</b> · ✓ '+tc.c+' · ✕ '+tc.w+' · – '+tc.k+'</div>'; }
     h='<div class="rvp-rings">'+h+'</div>'+tl+'<div class="rvp-flt">'

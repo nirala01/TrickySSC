@@ -153,7 +153,7 @@ async function ensure(force) {
   busy = true; readOnce = true;
   try {
     const snap = await getDocs(query(collection(db, 'attempts'), where('uid', '==', uid)));
-    snap.forEach(d => { const a = d.data() || {}; if (a.paperId) note(String(a.paperId), a, d.id); });
+    snap.forEach(d => { const a = d.data() || {}; if (a.paperId) note(String(a.paperId), a, d.id); if (a.mockId && a.mockId !== a.paperId) note(String(a.mockId), a, d.id); });   /* TSSC-CPO-P2-V1: a mock list may use these buttons too */
     MISS.clear();
     buttons().forEach(btn => {
       if (!isDone(btn)) return;
@@ -245,7 +245,7 @@ function plain(v) {       /* Firestore REST value -> plain value */
 function perQ(a, ids, tier2, paper23, old) {
   const e = String(a.exam || '');
   if (/^rrb-(ntpc|ntpc-ug|sm|group-d)$/.test(e)) return 1;
-  if (e === 'ssc-cpo') return 1;   /* TSSC-CPO-V1 */
+  if (e === 'ssc-cpo') return /ssc-cpo_p2/i.test(ids) ? 2 : 1;   /* TSSC-CPO-V1 · TSSC-CPO-P2-V1: Paper II is +2 */
   if (e === 'up-police-si') return 2.5;
   if (e === 'up-police-constable') return 2;
   if (old) return old === 'english' ? 1 : 2;
