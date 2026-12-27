@@ -9,7 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../aic.dart';
 import '../../aic_io.dart';
 import '../../data.dart';
-import '../../test/engine.dart' show QOrder;
+import '../../test/engine.dart' show QOrder, pyqLevelName;
 
 typedef Att = Map<String, dynamic>;
 
@@ -95,7 +95,7 @@ String testName(Att a) {
   if (isChapter(a)) {
     final n = s(a['chapterName']).isNotEmpty ? s(a['chapterName']) : s(a['examName']).replaceAll(' (PYQ)', '');
     final tn = inum(a['testNum']) == 0 ? 1 : inum(a['testNum']);
-    return a['type'] == 'pyq-chapter' ? '$n · PYQ Test $tn' : '$n · Level ${inum(a['level']) == 0 ? 1 : inum(a['level'])} · Test $tn';
+    return a['type'] == 'pyq-chapter' ? '$n · PYQ ${pyqLevelName(s(a['tier'])).isEmpty ? '' : '${pyqLevelName(s(a['tier']))} '}Test $tn' : '$n · Level ${inum(a['level']) == 0 ? 1 : inum(a['level'])} · Test $tn';
   }
   // All India Challenge: the live Sunday attempt, or the free mock taken after the result
   final ar = aicRoundOf(s(a['mockId']));

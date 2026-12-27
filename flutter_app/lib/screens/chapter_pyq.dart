@@ -52,7 +52,9 @@ class _Ch {
   final int count, tests;
   final bool hi;
   final Map<String, int> exams;
-  _Ch(this.id, this.name, this.subject, this.count, this.tests, this.hi, this.exams);
+  /// TSSC-PYQLEVEL-V1: easy / moderate / hard -> (questions marked, tests). Empty = no difficulty marks in this chapter yet.
+  final Map<String, (int, int)> levels;
+  _Ch(this.id, this.name, this.subject, this.count, this.tests, this.hi, this.exams, this.levels);
 }
 
 Future<Map<String, List<_Ch>>> _loadIndex({bool force = false, bool top = false, String folder = ''}) async {
@@ -77,7 +79,11 @@ Future<Map<String, List<_Ch>>> _loadIndex({bool force = false, bool top = false,
     out['$k'] = [
       for (final c in (v as List))
         _Ch('${c['id']}', '${c['name']}', '$k', (c['count'] as num? ?? 0).toInt(), (c['tests'] as num? ?? 0).toInt(), c['hi'] == true || folder.isNotEmpty,
-            Map<String, int>.from(((c['exams'] as Map?) ?? {}).map((a, b) => MapEntry('$a', (b as num).toInt()))))
+            Map<String, int>.from(((c['exams'] as Map?) ?? {}).map((a, b) => MapEntry('$a', (b as num).toInt()))),
+            {
+              for (final e in ((c['levels'] as Map?) ?? const {}).entries)
+                if (e.value is Map) '${e.key}': (((e.value as Map)['count'] as num? ?? 0).toInt(), ((e.value as Map)['tests'] as num? ?? 0).toInt()),
+            })
     ];
   });
   return out;
@@ -257,6 +263,8 @@ class _TestsScreenState extends State<_TestsScreen> {
   List<(int, List<PyqRef>)>? _sets;
   Map<int, String> _group = {}; // TSSC-TOPQ-V1: test number -> group (Top Questions only)
   bool _failed = false;
+  String _lv = ''; // TSSC-PYQLEVEL-V1: '' = all questions, or easy / moderate / hard
+  String get _dir => _lv.isEmpty ? widget.folder : _lv;
   late Set<String> _attempted = widget.attempted;
   Map<String, List<String>> _paused = {};
   void _loadPaused() => loadInProgress(widget.user.uid).then((r) {
@@ -270,10 +278,52 @@ class _TestsScreenState extends State<_TestsScreen> {
     _load();
   }
 
+  void _pickLevel(String lv) {
+    if (lv == _lv) return;
+    setState(() {
+      _lv = lv;
+      _sets = null;
+    });
+    _load();
+  }
+
+  Widget _levelBar(BuildContext context) {
+    final ch = widget.ch, c1 = widget.exam.c1;
+    Widget one(String k, String name, int count, bool on, bool enabled) => Expanded(
+          child: Semantics(
+            button: true,
+            selected: on,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: enabled ? () => _pickLevel(k) : null,
+              child: Opacity(
+                opacity: enabled ? 1 : .45,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  decoration: BoxDecoration(color: on ? bgc(c1) : bgc(Colors.white), borderRadius: BorderRadius.circular(12), border: Border.all(color: on ? bgc(c1) : fgc(softMuted).withValues(alpha: .35))),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    FittedBox(child: Text(name, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: on ? Colors.white : fgc(const Color(0xFF1A202C))))),
+                    Text('$count', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: on ? Colors.white : fgc(softMuted))),
+                  ]),
+                ),
+              ),
+            ),
+          ),
+        );
+    return Row(children: [
+      one('', 'All', ch.count, _lv.isEmpty, true),
+      for (final k in const ['easy', 'moderate', 'hard']) ...[
+        const SizedBox(width: 8),
+        one(k, pyqLevelName(k), ch.levels[k]?.$1 ?? 0, _lv == k, (ch.levels[k]?.$2 ?? 0) > 0),
+      ],
+    ]);
+  }
+
   Future<void> _load() async {
+    final dir = _dir;
     setState(() => _failed = false);
     try {
-      final r = await http.get(Uri.parse('${_dirOf(widget.top, widget.folder)}${Uri.encodeComponent(widget.ch.id)}.json?t=${DateTime.now().millisecondsSinceEpoch ~/ 600000}'));
+      final r = await http.get(Uri.parse('${_dirOf(widget.top, dir)}${Uri.encodeComponent(widget.ch.id)}.json?t=${DateTime.now().millisecondsSinceEpoch ~/ 600000}'));
       if (r.statusCode != 200) throw 'http';
       final j = jsonDecode(utf8.decode(r.bodyBytes)) as Map;
       final sets = <(int, List<PyqRef>)>[
@@ -281,21 +331,21 @@ class _TestsScreenState extends State<_TestsScreen> {
           ((s['n'] as num).toInt(), [for (final x in (s['qs'] as List)) PyqRef('${x['en'] ?? ''}', '${x['hi'] ?? ''}', '${x['p'] ?? ''}', (x['q'] as num? ?? 0).toInt())]),
       ];
       final group = <int, String>{for (final s in (j['sets'] as List? ?? const [])) (s['n'] as num).toInt(): '${s['g'] ?? ''}'};
-      if (mounted) {
+      if (mounted && dir == _dir) {
         setState(() {
           _sets = sets;
           _group = group;
         });
       }
     } catch (_) {
-      if (mounted) setState(() => _failed = true);
+      if (mounted && dir == _dir) setState(() => _failed = true);
     }
   }
 
-  String _key(int n) => 'cwp_ssc_${widget.top ? 'top' : (widget.folder.isEmpty ? 'all' : widget.folder)}_${widget.ch.id.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '')}_T$n';
+  String _key(int n) => 'cwp_ssc_${widget.top ? 'top' : (_dir.isEmpty ? 'all' : _dir)}_${widget.ch.id.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '')}_T$n';
 
   Future<void> _open(int n, List<PyqRef> refs) async {
-    final exam = widget.exam, ch = widget.ch;
+    final exam = widget.exam, ch = widget.ch, dir = _dir;
     var lang = 'en';
     final upFirst = widget.folder.isNotEmpty; // UP Police: हिंदी first
     // General Hindi is asked in Hindi only: no language choice (both papers carry the same Hindi text)
@@ -314,7 +364,7 @@ class _TestsScreenState extends State<_TestsScreen> {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text('${ch.name} · Test $n', style: baloo(18)),
+              Text('${ch.name} · ${_lv.isEmpty ? '' : '${pyqLevelName(_lv)} '}Test $n', style: baloo(18)),
               const SizedBox(height: 12),
               Row(children: [
                 for (final (li, l) in (upFirst ? const [('hi', 'हिंदी'), ('en', 'English')] : const [('en', 'English'), ('hi', 'हिंदी')]).indexed) ...[
@@ -342,8 +392,8 @@ class _TestsScreenState extends State<_TestsScreen> {
         mockId: '${_key(n)}_$lang',
         lang: lang,
         paid: widget.paid || hasLivePass,
-        title: '${ch.name} · ${widget.top ? 'Top Questions' : 'PYQ'} Test $n',
-        loader: () => loadChapterPyqTest(chapterId: ch.id, chapterName: ch.name, subject: ch.subject, testNum: n, refs: refs, lang: lang, top: widget.top, folder: widget.folder),
+        title: '${ch.name} · ${widget.top ? 'Top Questions' : 'PYQ'} ${_lv.isEmpty ? '' : '${pyqLevelName(_lv)} '}Test $n',
+        loader: () => loadChapterPyqTest(chapterId: ch.id, chapterName: ch.name, subject: ch.subject, testNum: n, refs: refs, lang: lang, top: widget.top, folder: dir),
       ),
     ));
     widget.onReturn();
@@ -372,11 +422,12 @@ class _TestsScreenState extends State<_TestsScreen> {
             : sets == null
                 ? const Center(child: CircularProgressIndicator())
                 : ListView(padding: EdgeInsets.fromLTRB(16, 12, 16, 16 + MediaQuery.of(context).padding.bottom), children: [
+                    if (ch.levels.isNotEmpty && !widget.top) ...[_levelBar(context), const SizedBox(height: 12)],
                     SoftSummary(
                       icon: 'folder',
                       title: '$done of ${sets.length} done',
                       progress: sets.isEmpty ? 0 : done / sets.length,
-                      sub: widget.top ? '${ch.count} top questions · every question type covered' : '${ch.count} real exam questions · oldest papers first',
+                      sub: widget.top ? '${ch.count} top questions · every question type covered' : (_lv.isEmpty ? '${ch.count} real exam questions · oldest papers first' : '${ch.levels[_lv]?.$1 ?? 0} $_lv questions marked so far · more added weekly'),
                       accent: exam.c1,
                     ),
                     const SizedBox(height: 12),
@@ -398,7 +449,7 @@ class _TestsScreenState extends State<_TestsScreen> {
                           badge: '${s.$1}',
                           badgeSub: 'Test',
                           tone: si,
-                          title: 'Test ${s.$1}',
+                          title: '${_lv.isEmpty ? '' : '${pyqLevelName(_lv)} '}Test ${s.$1}',
                           tags: [const SoftTag.free(), if (isDone) const SoftTag.done()],
                           meta: '${s.$2.length} Qs · ${first == last ? first : '$first → $last'}',
                           action: _paused.containsKey(_key(s.$1)) ? 'Resume' : (isDone ? 'Re-attempt' : 'Start'),

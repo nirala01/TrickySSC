@@ -284,7 +284,7 @@ class ChapterInfo {
   String get _key => chapterId.replaceAll(RegExp(r'[^a-zA-Z0-9]'), '');
   String get pyqTier => folder.isNotEmpty ? folder : (top ? 'top' : 'all');
   String get lbKey => pyq ? 'cwp_ssc_${pyqTier}_${_key}_T$testNum' : cwLbKey(chapterId, level, testNum, up);
-  String get lbName => pyq ? '$chapterName · ${top ? 'Top Questions' : (folder.isNotEmpty ? 'PYQ' : 'SSC PYQ')} · Test $testNum' : (up.isNotEmpty ? '$chapterName · ${upExamName(up)} · Test $testNum' : '$chapterName · Level $level · Test $testNum');
+  String get lbName => pyq ? '$chapterName · ${top ? 'Top Questions' : (pyqLevelName(folder).isNotEmpty ? 'SSC PYQ · ${pyqLevelName(folder)}' : (folder.isNotEmpty ? 'PYQ' : 'SSC PYQ'))} · Test $testNum' : (up.isNotEmpty ? '$chapterName · ${upExamName(up)} · Test $testNum' : '$chapterName · Level $level · Test $testNum');
 }
 
 /// One question of a chapter-wise PYQ test: its EN / HI document ids and the paper it came from.
@@ -293,6 +293,9 @@ class PyqRef {
   final int q;
   PyqRef(this.en, this.hi, this.paper, this.q);
 }
+
+/// TSSC-PYQLEVEL-V1 (27 Dec 2026): the Easy / Moderate / Hard tests of a chapter's PYQs live in pyq-chapters/<easy|moderate|hard>/.
+String pyqLevelName(String folder) => const {'easy': 'Easy', 'moderate': 'Moderate', 'hard': 'Hard'}[folder] ?? '';
 
 Future<Paper> loadChapterPyqTest({required String chapterId, required String chapterName, required String subject, required int testNum, required List<PyqRef> refs, required String lang, bool top = false, String folder = ''}) async {
   final col = FirebaseFirestore.instance.collection('questions');
@@ -327,7 +330,7 @@ Future<Paper> loadChapterPyqTest({required String chapterId, required String cha
         return {for (var k = 0; k < refs.length; k++) if (docs[k] != null) k + 1: make(docs[k]!, k)};
       });
   final rules = Rules('${info.lbKey}_$useLang');
-  final p = Paper(rules, qs, [Section(chapterName, 0, qs.length - 1)], [Unit(chapterName, 0, qs.length - 1, 15 * 60)], '$chapterName · ${top ? 'Top Questions' : 'PYQ'} Test $testNum', '');
+  final p = Paper(rules, qs, [Section(chapterName, 0, qs.length - 1)], [Unit(chapterName, 0, qs.length - 1, 15 * 60)], '$chapterName · ${top ? 'Top Questions' : 'PYQ'} ${pyqLevelName(folder).isEmpty ? '' : '${pyqLevelName(folder)} '}Test $testNum', '');
   p.chapter = info;
   return p;
 }
@@ -1188,7 +1191,7 @@ Future<void> saveResult(User u, Exam exam, Paper p, Progress pr, Result r) async
           if (ch.up.isNotEmpty) 'up': ch.up,
           if (ch.up.isNotEmpty) 'course': upExamName(ch.up),
           if (ch.up.isNotEmpty) 'maxMarks': r.total * p.rules.pos,
-          'examName': ch.pyq ? '${ch.chapterName} (${ch.top ? 'Top Questions' : 'PYQ'})' : ch.chapterName,
+          'examName': ch.pyq ? '${ch.chapterName} (${ch.top ? 'Top Questions' : 'PYQ'}${pyqLevelName(ch.folder).isEmpty ? '' : ' · ${pyqLevelName(ch.folder)}'})' : ch.chapterName,
           'subject': ch.subject,
           'chapter': ch.chapterId,
           'chapterId': ch.chapterId,
