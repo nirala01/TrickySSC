@@ -5,23 +5,14 @@
 # It also builds the Easy / Moderate / Hard tests of every chapter (pyq-chapters/easy, /moderate, /hard)
 # from the questions whose difficulty is marked (TSSC-PYQLEVEL-V1, 27 Dec 2026).
 #
-# Runs:
-#   - every Sunday 3:40 AM IST. It first counts what is new (a few hundred reads at most) and stops if no
-#     PYQ was uploaded, chapter-tagged or difficulty-marked since the last build;
-#   - when you press "Run workflow" (always a full build), if you do not want to wait for Sunday;
-#   - after a change to the build script.
+# Runs ONLY when you press "Run workflow" (no schedule, asked 27 Dec 2026). Press it after uploading,
+# chapter-tagging or difficulty-marking PYQs.
 # A full build reads every PYQ question once (English and Hindi copies).
 
 name: Build chapter-wise PYQ tests
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/build_pyq_chapters.py'
-  schedule:
-    - cron: '10 22 * * 6'      # once a week: Sunday 3:40 AM IST, after the PYQ page builds
 
 permissions:
   contents: write
@@ -40,7 +31,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Build tests and pages
-        run: python scripts/build_pyq_chapters.py ${{ github.event_name == 'schedule' && '--if-changed' || '' }}
+        run: python scripts/build_pyq_chapters.py
       - name: Commit if anything changed
         run: |
           git config user.name  "github-actions[bot]"

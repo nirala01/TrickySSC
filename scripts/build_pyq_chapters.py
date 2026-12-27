@@ -35,7 +35,7 @@ What it does
 
 Usage
     python scripts/build_pyq_chapters.py
-    python scripts/build_pyq_chapters.py --if-changed   # weekly run: a few count reads first; full read only if something is new
+    python scripts/build_pyq_chapters.py --if-changed   # optional: a few count reads first; full read only if something is new
     python scripts/build_pyq_chapters.py --dump DIR     # build from a saved dump (tests)
 """
 import argparse, datetime as dt, html, json, os, re, sys, urllib.request
@@ -834,7 +834,7 @@ def level_bar(ch):
 def level_panes(ch):
     if not ch.get("levels"): return ""
     marked = sum(v["count"] for v in ch["levels"].values())
-    part = "" if marked >= ch["count"] else f" {marked} of this chapter's {ch['count']} questions are marked so far; more are added every week."
+    part = "" if marked >= ch["count"] else f" {marked} of this chapter's {ch['count']} questions are marked so far; more are being added."
     return "".join(f'<div class="lv-pane" data-lv="{k}" hidden><p class="lv-note">Only <b>{n.lower()}</b> questions of this chapter. Practise without a timer, or with a 15-minute clock.{part}</p>{level_tiles(ch, k, n)}</div>'
                    for k, n, _i in LEVELS if ch["levels"][k]["count"])
 

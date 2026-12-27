@@ -427,7 +427,7 @@ class _TestsScreenState extends State<_TestsScreen> {
                       icon: 'folder',
                       title: '$done of ${sets.length} done',
                       progress: sets.isEmpty ? 0 : done / sets.length,
-                      sub: widget.top ? '${ch.count} top questions · every question type covered' : (_lv.isEmpty ? '${ch.count} real exam questions · oldest papers first' : '${ch.levels[_lv]?.$1 ?? 0} $_lv questions marked so far · more added weekly'),
+                      sub: widget.top ? '${ch.count} top questions · every question type covered' : (_lv.isEmpty ? '${ch.count} real exam questions · oldest papers first' : '${ch.levels[_lv]?.$1 ?? 0} $_lv questions so far · more being added'),
                       accent: exam.c1,
                     ),
                     const SizedBox(height: 12),
