@@ -991,6 +991,7 @@ html.tssc-dark .rv-diff.easy,body.tssc-dark .rv-diff.easy{color:#4ADE80;}html.ts
 .vfrac .vf-den{display:block;padding:1px .4em 0;border-top:1.5px solid currentColor;text-align:center;}
 </style>
 <!-- TSSC-LOGINMODAL-V1: in-place login popup -->
+<script src="/tssc-practice.js"></script>   <!-- TSSC-SUBJPRAC-V1: without timer on subject-wise PYQs -->
 <script src="/tssc-resume.js"></script>   <!-- TSSC-RESUME-V1 -->
 <script src="/tssc-shorttrick.js" defer></script>   <!-- TSSC-SHORTTRICK-V1 -->
 <script src="/tssc-solve-again.js" defer></script>   <!-- TSSC-SOLVEAGAIN-V1: Read solutions / Solve again -->
@@ -1470,8 +1471,10 @@ window.__tsscResumeAdapter={
   id:()=>'',
   count:()=>questions.length,
   busy:()=>!!isSubmitting,
-  snap:()=>({a:answers,m:markedForReview,q:currentQ,ts:curTS,tr:tsRemaining,sb:tsSubmitted,qt:_qtime}),
+  snap:()=>({a:answers,m:markedForReview,q:currentQ,ts:curTS,tr:tsRemaining,sb:tsSubmitted,qt:_qtime,...(pracOn()?{pr:1,ps:window.tsscPrac.seen}:{})}),
   restore:(s)=>{
+    if(s.pr&&!(window.__tsscPracOk&&window.tsscPrac)) return false;   /* TSSC-SUBJPRAC-V1 */
+    if(window.tsscPrac){ window.tsscPrac.set(!!s.pr); window.tsscPrac.seen=s.pr?Object.assign({},s.ps||{}):{}; if(pracOn()) pracOneSection(); }
     if(!Array.isArray(s.tr)||s.tr.length!==tsRemaining.length) return false;
     const ts=parseInt(s.ts,10)||0; if(ts<0||ts>=s.tr.length) return false;
     const put=()=>{
@@ -1610,6 +1613,23 @@ const params=new URLSearchParams(window.location.search);
 })();
 // Support both ?mockId=<firestoreId>  AND  legacy ?exam=ssc-chsl&year=1
 const mockId=params.get('mockId');
+/* TSSC-SUBJPRAC-V1 (2026-12-27): "without timer" for one subject of a previous-year paper (tssc-practice.js). Mocks stay timed. */
+window.__tsscPracOk=!!SUBJ&&!mockId&&!REVIEW_ID;
+const pracKey=()=>String(params.get('paperId')||'').replace(/([_\-])(hi|en|hindi|english)$/i,'')+SUBJ_PID_SUFFIX;
+if(window.tsscPrac) window.tsscPrac.key=pracKey();
+function pracOn(){ return !!(window.__tsscPracOk&&window.tsscPrac&&window.tsscPrac.on); }
+function pracLocked(){ return pracOn()&&!!window.tsscPrac.seen[currentQ]; }
+/* no clock: the subject is one open block, even when its questions carry more than one subject name */
+function pracOneSection(){ if(sections.length>1){ sections=[{name:SUBJ.short,label:SUBJ.short,from:0,to:questions.length-1}]; tsRemaining=[SECTION_DUR]; tsSubmitted=[false]; curTS=0; buildSectionBar(); buildGrid(); } }
+/* true when this student already practised this paper without the timer: the answers were seen, so a timed attempt is not ranked */
+let _pracBefore=null;
+function pracCheckBefore(){
+  if(_pracBefore||!window.__tsscPracOk||pracOn()||!currentUser||!currentUser.uid) return;
+  const k=pracKey(); if(window.tsscPrac&&window.tsscPrac.wasSeen(k)){ _pracBefore=Promise.resolve(true); return; }
+  const b=k.slice(0,k.length-SUBJ_PID_SUFFIX.length);
+  _pracBefore=getDocs(query(collection(db,'attempts'),where('uid','==',currentUser.uid),where('basePaperId','in',[b+'_en',b+'_hi'])))
+    .then(sn=>sn.docs.some(d=>{ const x=d.data(); return x.untimed===true&&x.subjectKey===subjectKey; })).catch(()=>false);
+}
 if(/^ssc-(cgl|chsl)_aic_mock\d+/i.test(mockId||'')){ location.replace('/mock-test-tier2.html'+location.search); throw new Error('All India Challenge papers open in mock-test-tier2.html'); }   /* TSSC-AIC-V1: the challenge paper has its own gate (dates, registration, one attempt) — never open it in another player */
 
 /* TSSC:PYQ-MOCKOFFER (TSSC-PYQCARDS-V1, 2026-11-02) — once a previous-year paper is finished, show the mock
@@ -2270,6 +2290,7 @@ window.beginTest=function(){
   }
   const btn=document.getElementById('instrStartBtn');
   if(btn){btn.disabled=true;btn.textContent='Starting...';}
+  if(pracOn()) pracOneSection(); else pracCheckBefore();   /* TSSC-SUBJPRAC-V1 */
   document.getElementById('instrScreen').style.display='none';
   document.getElementById('testScreen').style.display='flex';
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
@@ -2393,8 +2414,8 @@ function renderQ(){_qtTick();
   updateProgress();
 }
 
-window.selectOpt=o=>{ if(answers[currentQ]===o) delete answers[currentQ]; else answers[currentQ]=o; renderQ(); };   /* TSSC-EXAMUI-V1: tap again to unselect */
-window.clearResponse=()=>{ if(answers[currentQ]!==undefined){ delete answers[currentQ]; } renderQ(); };
+window.selectOpt=o=>{ if(pracLocked()) return; if(answers[currentQ]===o) delete answers[currentQ]; else answers[currentQ]=o; renderQ(); };   /* TSSC-EXAMUI-V1: tap again to unselect */
+window.clearResponse=()=>{ if(pracLocked()) return; if(answers[currentQ]!==undefined){ delete answers[currentQ]; } renderQ(); };
 window.nextQ=()=>{const ts=sections[curTS];const lim=ts?ts.to:questions.length-1;if(currentQ<lim){currentQ++;renderQ();}};
 window.prevQ=()=>{const ts=sections[curTS];const lo=ts?ts.from:0;if(currentQ>lo){currentQ--;renderQ();}};
 window.goQ=i=>{if(!inActiveTS(i))return;currentQ=i;renderQ();};
@@ -2777,10 +2798,12 @@ function updateProgress(){
   document.getElementById('progressText').textContent=`${answered} / ${total}`;
   document.getElementById('progressFill').style.width=`${Math.round((answered/total)*100)}%`;
   try{ if(window.__tsscEdqAfter) window.__tsscEdqAfter(); }catch(_){}   /* TSSC-EDQ-V1 */
+  try{ if(pracOn()) window.tsscPrac.paint(); }catch(e){ console.warn('[practice]',e); }   /* TSSC-SUBJPRAC-V1 */
 }
 
 function startTimer(){
   if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
+  if(pracOn()) return;   /* TSSC-SUBJPRAC-V1: no clock */
   function tick(){
     const t=tsRemaining[curTS]||0;
     const m=Math.floor(t/60),s=t%60;
@@ -2822,7 +2845,7 @@ window.confirmSubmitSection=()=>{
   if(typeof isSubmitting!=='undefined' && isSubmitting) return;
   const last=(curTS>=sections.length-1);
   if(last){
-    if(confirm('Submit the test? This ends the exam and you cannot change any answers.')) submitTest();
+    if(confirm(pracOn()?'Finish this practice? Your score will be saved.':'Submit the test? This ends the exam and you cannot change any answers.')) submitTest();
   } else {
     const nm=sections[curTS]?sections[curTS].label:'this section';
     if(confirm('Submit '+nm+'? You will NOT be able to return to it, and its remaining time will be lost.')) advanceSection();
@@ -2831,7 +2854,7 @@ window.confirmSubmitSection=()=>{
 
 function updateSubmitBtn(){
   const last=(curTS>=sections.length-1);
-  const label=last?'Submit Test ✓':'Submit Section →';
+  const label=pracOn()?'Finish practice ✓':last?'Submit Test ✓':'Submit Section →';
   const b1=document.getElementById('submitSectionBtn');
   const b2=document.getElementById('sidebarSubmitBtn');
   if(b1) b1.textContent=label;
@@ -2977,9 +3000,54 @@ async function rgApply(){
     card.appendChild(o);
   }
 }
+/* TSSC-SUBJPRAC-V1: moved out of submitTest unchanged, View Solution uses it during the test */
+  // Build the HTML for a single review item (returns {status, html})
+  function buildReviewItem(q,i){
+    const a=answers[i];
+    const status=!a?'skip':a===q.correct?'correct':'wrong';
+    const opts=['A','B','C','D'];
+    const vIcon=status==='correct'?'✓':status==='wrong'?'✕':'⏭';
+    const pillText=status==='correct'?'Correct':status==='wrong'?'Incorrect':'Skipped';
+    const vText=status==='correct'?'Correct! Well done.':status==='wrong'?`Incorrect — you chose <b>${a}</b>, the correct answer is <b>${q.correct}</b>`:'Skipped — you did not answer this question';
+    const _dfR=(String(q.difficulty||'').trim().toLowerCase()==='medium'&&!q.difficultySrc)?'':String(q.difficulty||'').trim().toLowerCase(), _dfK=/^eas/.test(_dfR)?'easy':/^(mod|med)/.test(_dfR)?'mod':/^(hard|diff|tough)/.test(_dfR)?'hard':'';   /* TSSC-DIFFTAG-V1 */
+    const _dfHtml=_dfK?`<span class="rv-diff ${_dfK}">${_dfK==='easy'?'Easy':_dfK==='mod'?'Moderate':'Hard'}</span>`:'';
+    const headHtml=`<div class="rv-head">${_dfHtml}<span class="rv-pill ${status}">${vIcon} ${pillText}</span></div>`;
+    const optsHtml=`<div class="rv-opts">${opts.map(o=>{
+      const txt=q.options?.[o]||q['option'+o]||'';const optImg=q.optionImages?.[o]||'';
+      const isCorrect=o===q.correct;const isWrong=o===a&&a!==q.correct;
+      const cls=isCorrect?'rv-opt c':isWrong?'rv-opt w':'rv-opt';
+      const marker=isCorrect?'<span class="rv-mk">✓</span>':isWrong?'<span class="rv-mk">✕</span>':'';
+      return `<div class="${cls}"><span class="rv-key">${o}</span><span>${txt}${marker}${optImg?`<span style="display:block;margin-top:6px;"><img src="${optImg}" style="max-width:100%;max-height:100px;border-radius:5px;object-fit:contain;" onerror="this.style.display='none'"></span>`:''}</span></div>`;
+    }).join('')}</div>`;
+    const solImg=q.solutionImage||'';
+    // Per-solution EN/HI toggle: offered when an English counterpart solution
+    // exists in enQMap. Never on English-section questions — those are already
+    // in English, so a "View in English" button there is meaningless.
+    const _qn=parseInt(q.qNum)||(i+1);
+    const _enDoc=isEnglishSubject(q,i)?null:(enQMap&&enQMap[_qn]);
+    const _hasEnSol=!!(_enDoc&&(_enDoc.explanation||'').trim());
+    const _enExp=_hasEnSol?_enDoc.explanation:'';
+    const _enTrk=(_enDoc&&_enDoc.trick)||'';
+    // stash both languages on the element via encoded data-attrs (safe for HTML attr)
+    const _enc=s=>encodeURIComponent(s||'');
+    const solToggleBtn=_hasEnSol
+      ?`<button class="sol-lang-btn" onclick="toggleSolLang(this)">${TSSC_EN2HI()?'हिंदी में देखें':'View in English'}</button>`:'';
+    const solHtml=(q.explanation||solImg)?`<div class="sol-panel sol-sol"><div class="sol-head"><span class="sol-ic">💡</span>Step-by-Step Solution${solToggleBtn}</div><div class="sol-body" data-hi="${_enc(q.explanation||'')}" data-en="${_enc(_enExp)}" data-lang="hi">${renderContent(q.explanation||'')}${solImg?`<img src="${solImg}" onerror="this.style.display='none'" alt="Solution">`:''}</div></div>`:'';
+    const trickToggleBtn=(_hasEnSol&&_enTrk)
+      ?`<button class="sol-lang-btn" onclick="toggleSolLang(this)">${TSSC_EN2HI()?'हिंदी में देखें':'View in English'}</button>`:'';
+    const trickHtml=q.trick?`<div class="sol-panel sol-trick"><div class="sol-head"><span class="sol-ic">⚡</span>Quick Trick${trickToggleBtn}</div><div class="sol-body" data-hi="${_enc(q.trick)}" data-en="${_enc(_enTrk)}" data-lang="hi">${renderContent(q.trick)}</div></div>`:'';
+    const conceptHtml=q.concept?`<div class="sol-panel sol-concept"><div class="sol-head"><span class="sol-ic">🧠</span>Concept</div><div class="sol-body">${renderContent(q.concept)}</div></div>`:'';
+    const verdictHtml=`<div class="verdict ${status}"><span class="v-ic">${vIcon}</span><span>${vText}</span></div>`;
+    const rawRT=(q.text||q.question||'').replace(/^\[FIGURE-BASED\]\s*/i,'');
+    const reviewQHtml=formatQTextReview(rawRT,i+1);
+    const html=`<div class="review-item ${status}" id="rvq${i}" data-t="${Math.round(((typeof _qtime!=='undefined'&&_qtime[i])||0)/1000)}" data-qn="${parseInt(q.qNum,10)||(i+1)}" data-d="${String(q.difficulty||'').trim().toLowerCase().replace(/[^a-z]/g,'')}" data-s="${String(q.subject||q.section||q.chapter||'').replace(/[^A-Za-z .]/g,'').slice(0,40)}">${headHtml}${reviewQHtml}${q.imageUrl?`<div style="text-align:center;margin:8px 0;"><img src="${q.imageUrl}" style="max-width:100%;max-height:220px;border-radius:8px;border:1px solid #E2E8F0;object-fit:contain;background:#F9FAFB;" onerror="this.style.display='none'"></div>`:''}${optsHtml}${verdictHtml}${solHtml}${trickHtml}${conceptHtml}<div style="text-align:right;margin-top:6px;"><button class="rv-report-link" data-i="${i}" type="button">⚠ Report a problem with this question</button></div></div>`;
+    return {status,html};
+  }
+window.__tsscItem=buildReviewItem; window.__tsscMath=mathDress;
 window.submitTest=async()=>{
   if(isSubmitting)return;
   isSubmitting=true;clearInterval(timerInterval);setSaveUi('saving','⏳ Saving your result...');
+  const _prac=pracOn(); if(_prac) window.tsscPrac.done();   /* TSSC-SUBJPRAC-V1 */
   let correct=0,wrong=0,skip=0;
   const subjectStats={};
   _qtTick();const _ansLog=[];  // TSSC-ANSWERS-V1
@@ -3029,49 +3097,6 @@ window.submitTest=async()=>{
   // result screen on it.
   try{ if(typeof ensureEnglishMap==='function' && !enMapLoaded) await ensureEnglishMap(); }catch(e){}
 
-  // Build the HTML for a single review item (returns {status, html})
-  function buildReviewItem(q,i){
-    const a=answers[i];
-    const status=!a?'skip':a===q.correct?'correct':'wrong';
-    const opts=['A','B','C','D'];
-    const vIcon=status==='correct'?'✓':status==='wrong'?'✕':'⏭';
-    const pillText=status==='correct'?'Correct':status==='wrong'?'Incorrect':'Skipped';
-    const vText=status==='correct'?'Correct! Well done.':status==='wrong'?`Incorrect — you chose <b>${a}</b>, the correct answer is <b>${q.correct}</b>`:'Skipped — you did not answer this question';
-    const _dfR=(String(q.difficulty||'').trim().toLowerCase()==='medium'&&!q.difficultySrc)?'':String(q.difficulty||'').trim().toLowerCase(), _dfK=/^eas/.test(_dfR)?'easy':/^(mod|med)/.test(_dfR)?'mod':/^(hard|diff|tough)/.test(_dfR)?'hard':'';   /* TSSC-DIFFTAG-V1 */
-    const _dfHtml=_dfK?`<span class="rv-diff ${_dfK}">${_dfK==='easy'?'Easy':_dfK==='mod'?'Moderate':'Hard'}</span>`:'';
-    const headHtml=`<div class="rv-head">${_dfHtml}<span class="rv-pill ${status}">${vIcon} ${pillText}</span></div>`;
-    const optsHtml=`<div class="rv-opts">${opts.map(o=>{
-      const txt=q.options?.[o]||q['option'+o]||'';const optImg=q.optionImages?.[o]||'';
-      const isCorrect=o===q.correct;const isWrong=o===a&&a!==q.correct;
-      const cls=isCorrect?'rv-opt c':isWrong?'rv-opt w':'rv-opt';
-      const marker=isCorrect?'<span class="rv-mk">✓</span>':isWrong?'<span class="rv-mk">✕</span>':'';
-      return `<div class="${cls}"><span class="rv-key">${o}</span><span>${txt}${marker}${optImg?`<span style="display:block;margin-top:6px;"><img src="${optImg}" style="max-width:100%;max-height:100px;border-radius:5px;object-fit:contain;" onerror="this.style.display='none'"></span>`:''}</span></div>`;
-    }).join('')}</div>`;
-    const solImg=q.solutionImage||'';
-    // Per-solution EN/HI toggle: offered when an English counterpart solution
-    // exists in enQMap. Never on English-section questions — those are already
-    // in English, so a "View in English" button there is meaningless.
-    const _qn=parseInt(q.qNum)||(i+1);
-    const _enDoc=isEnglishSubject(q,i)?null:(enQMap&&enQMap[_qn]);
-    const _hasEnSol=!!(_enDoc&&(_enDoc.explanation||'').trim());
-    const _enExp=_hasEnSol?_enDoc.explanation:'';
-    const _enTrk=(_enDoc&&_enDoc.trick)||'';
-    // stash both languages on the element via encoded data-attrs (safe for HTML attr)
-    const _enc=s=>encodeURIComponent(s||'');
-    const solToggleBtn=_hasEnSol
-      ?`<button class="sol-lang-btn" onclick="toggleSolLang(this)">${TSSC_EN2HI()?'हिंदी में देखें':'View in English'}</button>`:'';
-    const solHtml=(q.explanation||solImg)?`<div class="sol-panel sol-sol"><div class="sol-head"><span class="sol-ic">💡</span>Step-by-Step Solution${solToggleBtn}</div><div class="sol-body" data-hi="${_enc(q.explanation||'')}" data-en="${_enc(_enExp)}" data-lang="hi">${renderContent(q.explanation||'')}${solImg?`<img src="${solImg}" onerror="this.style.display='none'" alt="Solution">`:''}</div></div>`:'';
-    const trickToggleBtn=(_hasEnSol&&_enTrk)
-      ?`<button class="sol-lang-btn" onclick="toggleSolLang(this)">${TSSC_EN2HI()?'हिंदी में देखें':'View in English'}</button>`:'';
-    const trickHtml=q.trick?`<div class="sol-panel sol-trick"><div class="sol-head"><span class="sol-ic">⚡</span>Quick Trick${trickToggleBtn}</div><div class="sol-body" data-hi="${_enc(q.trick)}" data-en="${_enc(_enTrk)}" data-lang="hi">${renderContent(q.trick)}</div></div>`:'';
-    const conceptHtml=q.concept?`<div class="sol-panel sol-concept"><div class="sol-head"><span class="sol-ic">🧠</span>Concept</div><div class="sol-body">${renderContent(q.concept)}</div></div>`:'';
-    const verdictHtml=`<div class="verdict ${status}"><span class="v-ic">${vIcon}</span><span>${vText}</span></div>`;
-    const rawRT=(q.text||q.question||'').replace(/^\[FIGURE-BASED\]\s*/i,'');
-    const reviewQHtml=formatQTextReview(rawRT,i+1);
-    const html=`<div class="review-item ${status}" id="rvq${i}" data-t="${Math.round(((typeof _qtime!=='undefined'&&_qtime[i])||0)/1000)}" data-qn="${parseInt(q.qNum,10)||(i+1)}" data-d="${String(q.difficulty||'').trim().toLowerCase().replace(/[^a-z]/g,'')}" data-s="${String(q.subject||q.section||q.chapter||'').replace(/[^A-Za-z .]/g,'').slice(0,40)}">${headHtml}${reviewQHtml}${q.imageUrl?`<div style="text-align:center;margin:8px 0;"><img src="${q.imageUrl}" style="max-width:100%;max-height:220px;border-radius:8px;border:1px solid #E2E8F0;object-fit:contain;background:#F9FAFB;" onerror="this.style.display='none'"></div>`:''}${optsHtml}${verdictHtml}${solHtml}${trickHtml}${conceptHtml}<div style="text-align:right;margin-top:6px;"><button class="rv-report-link" data-i="${i}" type="button">⚠ Report a problem with this question</button></div></div>`;
-    return {status,html};
-  }
-
   // Group review section-wise into tabs, each with a color-coded circle palette
   try{ const _sp=new URLSearchParams(location.search); const _qk=String(_sp.get('paperId')||_sp.get('mockId')||'').replace(/([_\-])(hi|en|hindi|english)$/i,'')+SUBJ_PID_SUFFIX; if(_qk) window.__tsscQs={key:_qk,fresh:!REVIEW_ID,lbTop:()=>getDocs(query(collection(db,'leaderboards',_qk,'scores'),orderBy('marks','desc'),limit(1))).then(sn=>sn.empty?null:sn.docs[0].data()),get:()=>getDoc(doc(db,'qstats',_qk)).then(sn=>sn.exists()?sn.data():null)}; }catch(e){}   /* TSSC-RVPAGER-V2 */
   (function buildSectionedReview(){
@@ -3120,18 +3145,24 @@ window.submitTest=async()=>{
   // the FULL paper as attempted on ssc-chsl-pyq.html (and vice-versa).
   const _pid=_basePid?(_basePid+SUBJ_PID_SUFFIX):'';
   const _mid=new URLSearchParams(window.location.search).get('mockId')||'';
-  const payload={uid:currentUser.uid,exam,year:year||'',examName:_examLabel,paperId:_pid,basePaperId:_basePid,subjectKey:subjectKey||'',testKind:SUBJ?'pyq-subject':'pyq',mockId:_mid,total:questions.length,correct,wrong,skip,marks:parseFloat(marks),maxMarks:maxMarks,percentage:pct,subjectStats,subjectMarks:_subjMarks,answers:_ansLog,timeUsed:_timeUsed,analyticsV:1,timestamp:serverTimestamp(),clientSubmittedAt:new Date().toISOString()};
+  const payload={uid:currentUser.uid,exam,year:year||'',examName:_examLabel,paperId:_pid,basePaperId:_basePid,subjectKey:subjectKey||'',testKind:SUBJ?'pyq-subject':'pyq',mockId:_mid,total:questions.length,correct,wrong,skip,marks:parseFloat(marks),maxMarks:maxMarks,percentage:pct,subjectStats,subjectMarks:_subjMarks,answers:_ansLog,timeUsed:_timeUsed,analyticsV:1,...(_prac?{untimed:true}:{}),timestamp:serverTimestamp(),clientSubmittedAt:new Date().toISOString()};
   // Leaderboard: record best score for this paper (non-blocking) + reveal Rank button
   const _lbId=_pid||_mid;
   // Language-agnostic leaderboard key so Hindi & English candidates for the
   // same paper/mock share ONE ranking (drop a trailing hi/en/hindi/english).
   const _lbBase=String(_basePid||_mid||'').replace(/([_\-])(hi|en|hindi|english)$/i,'')+SUBJ_PID_SUFFIX;
-  if(_lbId){
-    recordScore({uid:currentUser.uid,displayName:currentUser?.displayName,paperId:_lbBase,paperName:_examLabel,marks:parseFloat(marks),maxMarks:maxMarks,accuracy:pct,subjectMarks:_subjMarks,timeUsed:_timeUsed}).catch(()=>{});
+  /* TSSC-SUBJPRAC-V1: practice without the timer, and a timed attempt after it, stay out of the leaderboard and qstats */
+  let _noRank=_prac;
+  if(!_prac&&_pracBefore) _noRank=await Promise.race([_pracBefore,new Promise(r=>setTimeout(()=>r(false),2500))]);
+  const _rankNote=_prac?' Practice without the timer is not counted in the rank.':_noRank?' You practised this paper without the timer before, so this attempt is not counted in the rank.':'';
+  if(_noRank){ window.__tsscLbFirst=Promise.resolve(false); if(!_prac) payload.noRank=true; }   /* noRank: the app must not restore a board row from it */
+  if(_prac){ if(window.tsscPrac) window.tsscPrac.markSeen(); const _rb=document.getElementById('viewRankBtn'); if(_rb){ delete _rb.dataset.rgHref; _rb.style.display='none'; } }
+  else if(_lbId){
+    if(!_noRank) recordScore({uid:currentUser.uid,displayName:currentUser?.displayName,paperId:_lbBase,paperName:_examLabel,marks:parseFloat(marks),maxMarks:maxMarks,accuracy:pct,subjectMarks:_subjMarks,timeUsed:_timeUsed}).catch(()=>{});
     const _rb=document.getElementById('viewRankBtn');
     if(_rb){_rb.dataset.rgHref='rank.html?paper='+encodeURIComponent(_lbBase)+'&from=test';}   /* TSSC-RANKGATE-V1: shown by rgApply() */
   }
-  rgApply();   /* TSSC-RANKGATE-V1 */
+  if(!_prac) rgApply();   /* TSSC-RANKGATE-V1 */
   // Mark this paper/mock as attempted on-device so listing pages can show status instantly
   try{
     const _aKey='tssc_attempted';
@@ -3155,7 +3186,7 @@ window.submitTest=async()=>{
       return setDoc(doc(db,'qstats',_lbBase),{top:{m:_tm,tu:_tu,q:tq,at:serverTimestamp()}},{mergeFields:['top']});
     }).catch(()=>{}); } }catch(e){}
   try{ localStorage.setItem('pending_attempt_'+attemptId,JSON.stringify(lastResultPayload)); }catch(_){}   /* TSSC-SAVESAFE-V1: backup kept until the save is confirmed; the dashboard re-sends it */
-  try{await persistWithRetry(payload,attemptId,3);localStorage.removeItem('pending_attempt_'+attemptId);setSaveUi('saved','✅ Result saved successfully.');}
+  try{await persistWithRetry(payload,attemptId,3);localStorage.removeItem('pending_attempt_'+attemptId);setSaveUi('saved','✅ Result saved successfully.'+_rankNote);}
   catch(e){console.warn('Save failed:',e);localStorage.setItem('pending_attempt_'+attemptId,JSON.stringify(lastResultPayload));setSaveUi('error','⚠️ Could not save. Check internet and tap Retry Save.');}
   // Snapshot the finished result screen so returning via Back restores it (no restart)
   try{
@@ -4197,10 +4228,12 @@ window.doLogout=()=>{
     var s=t?t.textContent.replace(/\s+/g,' ').trim():''; return (/^Loading/i.test(s))?'':s;
   }
   function hide(){ box.classList.remove('on'); }
+  function PR(){ return !!(window.__tsscPracOk&&window.tsscPrac); }   // TSSC-SUBJPRAC-V1: one subject of a previous-year paper
   /* press the page's own Start button once it is enabled (it may still say "Checking…" / be loading) */
   function go(btn,timed){
     btn.disabled=true; var old=btn.innerHTML; btn.innerHTML='⏳ Starting…';
     if(IS_CW && typeof window.cwSetTimed==='function'){ try{ window.cwSetTimed(!!timed); }catch(e){} }
+    else if(PR()){ try{ window.tsscPrac.set(!timed); }catch(e){} }
     var tries=0;
     (function tick(){
       var b=startBtn();
@@ -4214,7 +4247,7 @@ window.doLogout=()=>{
     if(shown) return; shown=true;
     sub.textContent=title();
     btns.innerHTML='';
-    if(IS_CW){
+    if(IS_CW||PR()){
       btns.appendChild(mk('tqs-go','⏱ Go to test · with timer',function(b){ go(b,true); }));
       btns.appendChild(mk('tqs-free','🧘 Go to test · without timer',function(b){ go(b,false); }));
     } else {

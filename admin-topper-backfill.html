@@ -154,7 +154,7 @@ $('scan').onclick=async()=>{
   const best={}, agg={}; let total=0, usable=0, noKey=0;
   snap.forEach(d=>{
     total++;
-    const a=d.data()||{};
+    const a=d.data()||{}; if(a.untimed||a.noRank) return;   /* TSSC-SUBJPRAC-V1: practice without the timer is not ranked */
     const ans=Array.isArray(a.answers)?a.answers:[];
     if(!ans.length||!ans.some(x=>x&&x.r&&x.r!=='k')) return;      // no per-question log, or nothing answered
     const k=keyOf(a); if(!k){ noKey++; return; }

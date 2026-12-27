@@ -112,7 +112,8 @@
     var answered = 0; for (var k in (s.a || {})) { if (s.a[k]) answered++; }
     var qNo = Math.min(total, (parseInt(s.q, 10) || 0) + 1);
     var timeLine = '';
-    if (Array.isArray(s.tr)) timeLine = mmss(s.tr[s.ts || 0]) + ' left' + (s.tr.length > 1 ? ' in this section' : '');
+    if (s.pr) timeLine = 'Without timer';   /* TSSC-SUBJPRAC-V1 */
+    else if (Array.isArray(s.tr)) timeLine = mmss(s.tr[s.ts || 0]) + ' left' + (s.tr.length > 1 ? ' in this section' : '');
     else if (s.tm) timeLine = mmss(s.tl) + ' left';
 
     var bg = document.createElement('div');

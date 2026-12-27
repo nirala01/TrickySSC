@@ -11,7 +11,8 @@
   function setPref(v){ try{ localStorage.setItem(KEY,v); }catch(_){} apply(); }
   function B(){ return window.__tsscEdq; }
   function reviewing(){ try{ return !!(B()&&B().review()); }catch(_){ return false; } }
-  function on(){ return pref()==='edq' && !reviewing(); }
+  function practising(){ return !!(window.__tsscPracOk&&window.tsscPrac&&window.tsscPrac.on); }   /* TSSC-SUBJPRAC-V1: without timer always uses the Classic screen */
+  function on(){ return pref()==='edq' && !reviewing() && !practising(); }
 
   /* ───────── styles (all scoped to body.edq) ───────── */
   var css=''

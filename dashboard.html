@@ -1448,7 +1448,7 @@ async function loadDashboard(user) {
               await setDoc(ref, Object.assign({}, p, { timestamp: serverTimestamp() }), { merge: true });
               // its leaderboard row too, if that also never got through
               const _lb = String(p.paperId || p.mockId || '').replace(/^(.*?[^_\-])[_\-](hi|en|hindi|english)$/i,'$1');
-              if (_lb && p.type !== 'chapterwise' && p.type !== 'pyq-chapter') {
+              if (_lb && p.type !== 'chapterwise' && p.type !== 'pyq-chapter' && !p.untimed && !p.noRank) {
                 try {
                   if (!(await getDoc(doc(db, 'leaderboards', _lb, 'scores', user.uid))).exists()) {
                     const _t = Number(p.total) || 0;
