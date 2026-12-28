@@ -1,4 +1,4 @@
-# UP Police Constable mock series — blueprint (50 full mocks + 200 sectional mocks)
+# UP Police Constable mock series — blueprint (100 full mocks + 200 sectional mocks)
 
 Source: the six June 2026 shifts in `pyq-kits/upp2026/` (900 questions, counted from `meta.py`).
 Rule: a student attempting any mock must feel he is attempting a June 2026 paper — same subjects, same topic counts, same question styles, same section layout. Only the difficulty mix changes across the three bands.
@@ -132,6 +132,14 @@ Real papers: easy 88–111, moderate 35–57, hard 4–10 per paper (average 98 
 | A — same as PYQ | 1–25 | 98 | 46 | 6 | Mocks 1–8 like the easier shifts (8 Jun S2, 9 Jun S2), 9–17 like the middle shifts, 18–25 like the hardest real shifts (8 Jun S1, 10 Jun S2) |
 | B — a bit harder | 26–35 | 80 | 58 | 12 | just above the hardest real shift |
 | C — hardest | 36–50 | 70 | 64 | 16 | for students already at 250+; kept mild because the audience is a mild one |
+| A again | 51–60 | 98 | 46 | 6 | like the middle June 2026 shifts |
+| A again | 61–70 | 91 | 51 | 8 | like the hardest real shifts |
+| B again | 71–80 | 80 | 58 | 12 | as Mocks 26–35 |
+| C again | 81–100 | 70 | 64 | 16 | as Mocks 36–50 |
+
+Mocks 51–100 were added on 27 Dec 2026 (Ashish: 100 full mocks; the sectional mocks stay at 200). Their levels repeat the three bands, one band for each release batch. This split is Claude's proposal; if Ashish wants another one, change it here, in `kit/README.md` and in `LEVEL` of `kit/checks.py`. The templates go on rotating (Mock 51 = T3).
+
+Release dates shown to students (Ashish, 27 Dec 2026): Mock 51–70 by 30 Jan 2027, 71–80 by 15 Feb 2027, 81–100 by 27 Feb 2027.
 
 Inside each band the level rises gradually from the first mock to the last.
 
@@ -168,4 +176,4 @@ Separate tests with their own questions — never a full mock cut into sections.
   - Sectional 26–35: a bit harder (about 53% / 39% / 8%)
   - Sectional 36–50: hardest (about 47% / 42% / 11%)
 - Strict dedup: no question repeated across any sectional, any full mock, the PYQs or other exams.
-- Volume: about 7,500 sectional questions on top of 7,500 in the full mocks.
+- Volume: about 7,500 sectional questions on top of 15,000 in the full mocks.

@@ -1,6 +1,6 @@
 # UP Police SI (Daroga) mock series — blueprint
 
-50 full mocks + 200 sectional mocks + chapter-wise mocks. Decided with Ashish on 19 Dec 2026.
+100 full mocks + 200 sectional mocks + chapter-wise mocks. Decided with Ashish on 19 Dec 2026 (full mocks raised from 50 to 100 on 27 Dec 2026).
 
 Source: the four March 2026 shifts in `pyq-kits/upsi/2026/` (640 questions, counted from the `META:` lines). The 23 shifts of 2021 in `pyq-kits/upsi/2021/` are used only to set the level of the harder bands and for dedup.
 Rule: a student attempting any mock must feel he is attempting a March 2026 paper — same four sections, same topic counts, same question styles. Only the difficulty mix changes across the three bands.
@@ -174,8 +174,16 @@ Real 2021 papers: easy 66–98, moderate 51–84, hard 8–22 (average 77 / 69 /
 | A | 18–25 | 99 | 51 | 10 | the hardest March 2026 shift (15 Mar S2) |
 | B — a bit harder | 26–35 | 90 | 57 | 13 | between March 2026 and 2021 |
 | C — hardest | 36–50 | 80 | 64 | 16 | the 2021 papers |
+| A again | 51–60 | 104 | 47 | 9 | the middle of March 2026 |
+| A again | 61–70 | 99 | 51 | 10 | the hardest March 2026 shift |
+| B again | 71–80 | 90 | 57 | 13 | as Mocks 26–35 |
+| C again | 81–100 | 80 | 64 | 16 | as Mocks 36–50 |
 
-Band A averages 104 / 47 / 9. Inside each band the level rises gradually.
+Mocks 51–100 repeat the three bands, one band for each release batch. This split is Claude's proposal; if Ashish wants another one, change it here, in `kit/README.md` and in `LEVEL` of `kit/checks.py`. The templates go on rotating (Mock 51 = T3).
+
+Release dates shown to students (Ashish, 27 Dec 2026): Mock 51–70 by 30 Jan 2027, 71–80 by 15 Feb 2027, 81–100 by 27 Feb 2027.
+
+Band A averages 104 / 47 / 9 over Mocks 1–25. Inside each band the level rises gradually.
 
 Where the hard questions sit (as in the real papers): Law/GK 4–6, Hindi 2–3, Reasoning 1–2, Numerical 0–1. In bands B and C the extra difficulty goes mostly into Law/GK and Hindi, then Reasoning.
 
@@ -192,7 +200,7 @@ How bands B and C get harder (topics and counts never change):
 - Solutions: maths and reasoning at least 4 steps; law and GK 5 points + exam facts; Hindi one note per option + याद रखें.
 - Every question tagged with chapter and easy / moderate / hard, plus a short trick; solution figure for every mensuration, direction, Venn and arrangement question (the Constable kit's rule).
 - Mock questions, answers, solutions, figures and CSVs never go into this public repo. They live in a private page owned by Ashish (see `kit/README.md` once the kit is set up).
-- Build order: all 50 full mocks, then the sectionals, then the chapter-wise mocks. One mock per new chat, from a ready-to-paste prompt.
+- Build order: the first 50 full mocks, then the sectionals, then the chapter-wise mocks. One mock per new chat, from a ready-to-paste prompt.
 
 ## 6. Sectional mocks (50 per section, 200 in all)
 
@@ -209,7 +217,7 @@ Separate tests with their own questions — never a full mock cut into sections.
 - Topics: the section's counts from section 3.
 - Difficulty inside each section, scaled from the full-mock bands: 1–25 March 2026 level, 26–35 a bit harder, 36–50 the 2021 level.
 - Strict dedup against everything.
-- Volume: 8,000 sectional questions on top of 8,000 in the full mocks.
+- Volume: 8,000 sectional questions on top of 16,000 in the full mocks.
 
 ## 7. Chapter-wise mocks
 

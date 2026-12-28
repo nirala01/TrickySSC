@@ -1186,3 +1186,7 @@ Ashish asked to remove chapter-wise mocks from SI and Constable, then cancelled 
 - Mock 1: Q107 (same fraction as a chapter-test question) and Q153 (same number series as a chapter-test question) replaced, same chapter, level and answer letter; `verify.py` updated. 0 repeats, 25 looked at and kept.
 - Mock 2: 0 repeats, 19 looked at and kept; no question changed.
 - Both rebuilt, `checks: none failed`. Private store updated (`m01.json`, `m02.json`, `mocks.jsonl`). Files made before this must not be uploaded.
+
+## 2026-12-27 – full mocks raised to 100 (Ashish)
+- Full mocks 51 to 100 added to the plan; the sectional sets stay at 50 (200 tests). Dates: 51–70 by 30 Jan 2027, 71–80 by 15 Feb 2027, 81–100 by 27 Feb 2027.
+- Levels of 51–100 (Claude's proposal): 51–70 exam level, 71–80 a bit harder, 81–100 hardest; see BLUEPRINT section 4. `kit/checks.py` and `kit/build_mock.py` accept Mocks 51 to 100. None of them is built yet; next template: Mock 51 = T3.

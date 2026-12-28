@@ -81,7 +81,8 @@ if not SEC and (core != 1 or not 19 <= max((b[1] for b in blocks if b[0] == 'C')
 if not SEC and (sum(b[1] for b in blocks if b[0] == 'G') != 38 or sum(b[1] for b in blocks if b[0] == 'H') != 37): bad('GK or Hindi is split', blocks)
 
 # ---- 4. difficulty ---- Band A averages exactly 98/46/6 over mocks 1-25 and rises in three steps, as BLUEPRINT section 4 asks
-LEVEL = [(1, 8, 105, 41, 4), (9, 17, 98, 46, 6), (18, 25, 91, 51, 8), (26, 35, 80, 58, 12), (36, 50, 70, 64, 16)]
+LEVEL = [(1, 8, 105, 41, 4), (9, 17, 98, 46, 6), (18, 25, 91, 51, 8), (26, 35, 80, 58, 12), (36, 50, 70, 64, 16),
+         (51, 60, 98, 46, 6), (61, 70, 91, 51, 8), (71, 80, 80, 58, 12), (81, 100, 70, 64, 16)]      # full mocks 51-100: BLUEPRINT section 4
 d = Counter(v[2] for v in M.values()); want = next(x[2:] for x in LEVEL if x[0] <= num <= x[1])
 if (d['easy'], d['moderate'], d['hard']) != want: bad('difficulty', dict(d), 'expected easy/moderate/hard', want)
 

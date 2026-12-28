@@ -53,7 +53,7 @@
 | 49 | T1 | 70/64/16 | 2026-12-24 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
 | 50 | T2 | 70/64/16 | 2026-12-24 | 0 repeats, 2 looked at and kept, added to the index | passed | not yet |
 
-**All 50 full mocks of the plan are built.** Still open for them: the upload (batch-uploader-upp-mock.html).
+**Mocks 1–50 are built; Mocks 51–100 were added to the plan on 27 Dec 2026 (add their rows to the table above).** Still open for them: the upload (batch-uploader-upp-mock.html).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -2005,3 +2005,7 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - These ids number questions on through the tests, so the list finds a test by its 8th question; a last test of under 8 questions is not listed.
 - App: full list needs the build after this push; older builds show Test 1 of each topic only.
 - NOT DEDUPED against the UP mocks, sets and chapters (same as the V4 links).
+
+## 2026-12-27 – full mocks raised to 100 (Ashish)
+- Full mocks 51 to 100 added to the plan; the sectional sets stay at 50 (200 tests). Dates: 51–70 by 30 Jan 2027, 71–80 by 15 Feb 2027, 81–100 by 27 Feb 2027.
+- Levels of 51–100 (Claude's proposal): 51–70 exam level, 71–80 a bit harder, 81–100 hardest; see BLUEPRINT section 4. `kit/checks.py` and `kit/build_mock.py` accept Mocks 51 to 100. None of them is built yet; next template: Mock 51 = T3.

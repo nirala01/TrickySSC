@@ -30,6 +30,7 @@ Read them with the artifact file tool (`read_file` with `paths`), add new ones w
 6. **Build.** `python3 kit/build_mock.py mNN` → `mocks/mNN/out/`: 4 CSVs + figures docx.
 7. **Check.** `python3 kit/checks.py mNN` must say `checks: none failed`. If a question changes after this, repeat 4–7 (`add` replaces the old rows).
 8. **Store.** `python3 kit/store.py pack mNN`, then add `store/mNN.json` (as `mNN.json`) and `kit/index/mocks.jsonl` (as `mocks.jsonl`) to the private page.
+   - **Size.** The store reads one text file only up to 11,534,336 bytes. If `mocks.jsonl` would pass 11.5 MB, move its oldest rows unchanged to `kit/index/ext/upsi-old.jsonl` and add both files to the private page; then save `upsi-old.jsonl` to `kit/index/ext/` before every step 2, and to `../upp-mocks/kit/index/ext/` when the Constable kit is run. `dedup.py` reads every file in `kit/index/ext/`.
 9. Update `../LOG.md` (numbers only, no question text), commit inside `pyq-kits/upsi-mocks/` only, check `git status` shows no mock file, send the 4 CSVs and the docx.
 
 ## Level of each mock (easy / moderate / hard)
@@ -41,6 +42,14 @@ Read them with the artifact file tool (`read_file` with `paths`), add new ones w
 | 18–25 | A | 99 | 51 | 10 |
 | 26–35 | B | 90 | 57 | 13 |
 | 36–50 | C | 80 | 64 | 16 |
+| 51–60 | A | 104 | 47 | 9 |
+| 61–70 | A | 99 | 51 | 10 |
+| 71–80 | B | 90 | 57 | 13 |
+| 81–100 | C | 80 | 64 | 16 |
+
+The full mocks go on to 100; the sectional sets stop at 50.
+
+Release dates shown to students (Ashish, 27 Dec 2026): Mock 51–70 by 30 Jan 2027, 71–80 by 15 Feb 2027, 81–100 by 27 Feb 2027.
 
 Hard questions in band A: Hindi 2–3, Law/GK 4–6, Numerical 0–1, Reasoning 1–2.
 
@@ -67,6 +76,8 @@ A set is built like a full mock: same steps, source format, checks, dedup and pr
 
 ## Names
 
+- `NN` in the file names is two digits up to 99 and `100` for the last mock (`m100`, `m100.json`).
+- **100 full mocks** (Ashish, 27 Dec 2026); the sectional sets stay at 50.
 - Files: `up-police-si-2026-mock-NN-questions-EN.csv` (and questions-HI, solutions-EN, solutions-HI, figures.docx)
 - mockId: `up-police-si_tier1_mockN_en` / `_hi` (same pattern as the Constable mocks)
 - Subjects: the four names of the SI PYQ kit. Marking +2.5 / 0, 120 minutes, 400 marks.

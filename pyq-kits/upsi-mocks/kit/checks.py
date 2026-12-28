@@ -76,7 +76,8 @@ for s, k in enumerate(same):      # a sectional set follows no template
     if k < 30 and not SET: bad(f'section {s + 1}: only {k} of 40 questions have the topic of the same place in T{tpl} (2026/s{tpl}); 30 wanted')
 
 # ---- difficulty (BLUEPRINT section 4) ----
-LEVEL = [(1, 9, 108, 44, 8), (10, 17, 104, 47, 9), (18, 25, 99, 51, 10), (26, 35, 90, 57, 13), (36, 50, 80, 64, 16)]
+LEVEL = [(1, 9, 108, 44, 8), (10, 17, 104, 47, 9), (18, 25, 99, 51, 10), (26, 35, 90, 57, 13), (36, 50, 80, 64, 16),
+         (51, 60, 104, 47, 9), (61, 70, 99, 51, 10), (71, 80, 90, 57, 13), (81, 100, 80, 64, 16)]      # full mocks 51-100: BLUEPRINT section 4
 d = Counter(v[2] for v in M.values()); want = next(x[2:] for x in LEVEL if x[0] <= num <= x[1])
 # a sectional set: each section is a test of its own, so each has its own level (README, "Sectional sets")   (Hindi, Law/GK, Numerical, Reasoning)
 SETLEVEL = [(1, 8, (27, 11, 2), (25, 11, 4), (28, 12, 0), (28, 10, 2)), (9, 17, (26, 12, 2), (24, 11, 5), (27, 13, 0), (27, 11, 2)), (18, 25, (25, 13, 2), (23, 12, 5), (26, 13, 1), (25, 13, 2)),
@@ -87,7 +88,7 @@ if SET:
         if c != w: bad('section', s + 1, 'difficulty', c, 'expected easy/moderate/hard', w)
 elif (d['easy'], d['moderate'], d['hard']) != want: bad('difficulty', dict(d), 'expected easy/moderate/hard', want)
 hard = [sum(M[n][2] == 'hard' for n in range(s * 40 + 1, s * 40 + 41)) for s in range(4)]
-if num <= 25 and not SET and not (4 <= hard[1] <= 6 and 2 <= hard[0] <= 3 and hard[2] <= 1 and 1 <= hard[3] <= 2): bad('hard questions by section', hard, '(Hindi 2-3, Law/GK 4-6, Numerical 0-1, Reasoning 1-2)')
+if (num <= 25 or 51 <= num <= 70) and not SET and not (4 <= hard[1] <= 6 and 2 <= hard[0] <= 3 and hard[2] <= 1 and 1 <= hard[3] <= 2): bad('hard questions by section', hard, '(Hindi 2-3, Law/GK 4-6, Numerical 0-1, Reasoning 1-2)')
 
 # ---- answers ----
 ks = ''.join(r['correct'] for r in qe); key = Counter(ks)

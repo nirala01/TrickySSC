@@ -6,7 +6,7 @@ Same source format, columns and solution HTML as the PYQ kit: it runs pyq-kits/u
 import sys; sys.dont_write_bytecode = True
 import os, re, runpy, subprocess
 KIT = os.path.dirname(os.path.abspath(__file__)); PYQ = os.path.abspath(f'{KIT}/../../upp2026/kit')
-mid = sys.argv[1]; SEC = mid[0] == 's'; num = int(re.fullmatch(r'[ms](\d{2})', mid).group(1))
+mid = sys.argv[1]; SEC = mid[0] == 's'; num = int(re.fullmatch(r'(?:m\d{2,3}|s\d{2})', mid).group()[1:])
 D = os.path.abspath(f'{KIT}/../mocks/{mid}'); PREFIX = f'up-police-constable-2026-{"sec-set" if SEC else "mock"}-{num:02d}'
 def run(script, *a):
     r = subprocess.run([sys.executable, '-B', f'{PYQ}/{script}', *a]); r.returncode and sys.exit(r.returncode)

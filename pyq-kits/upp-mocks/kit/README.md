@@ -32,7 +32,7 @@ Read them with the artifact file tool (`read_file` with `paths`, which saves rea
 7. **Check.** `python3 kit/checks.py mNN` must say `checks: none failed`. If a question changes after this, repeat 5–7 (`add` replaces the old rows).
 8. **Store.** `python3 kit/store.py pack mNN`, then add `store/mNN.json` and the new `kit/index/mocks.jsonl` (as `mocks.jsonl`) to the private page.
    - **Size.** The store reads one text file only up to 11,534,336 bytes. If `mocks.jsonl` would pass 11.5 MB, split it before saving: move the oldest rows (about the first 5,000 lines) unchanged to `kit/index/ext/upp-old.jsonl`, keep the rest in `mocks.jsonl`, and add both to the private page (`upp-old.jsonl` and `mocks.jsonl`). `dedup.py` and `revcheck.py` read every file in `kit/index/ext/`.
-   - If the private page has `upp-old.jsonl`, save it to `kit/index/ext/upp-old.jsonl` before step 2, together with `mocks.jsonl`. Without it the oldest mocks are not compared.
+   - If the private page has `upp-old.jsonl`, save it to `kit/index/ext/upp-old.jsonl` before step 2, together with `mocks.jsonl`. Without it the oldest mocks are not compared. When `upp-old.jsonl` itself would pass 11.5 MB, start `upp-old2.jsonl` the same way (Mocks 51–100 will need a new split).
 9. Update `../LOG.md` (numbers only, no question text), commit inside `pyq-kits/upp-mocks/` only, check `git status` shows no mock file, send the CSVs and the docx.
 
 ## Level of each mock (easy / moderate / hard)
@@ -46,6 +46,14 @@ Band A must average 98 / 46 / 6 and rise from its first mock to its last, so it 
 | 18–25 | 91 | 51 | 8 |
 | 26–35 | 80 | 58 | 12 |
 | 36–50 | 70 | 64 | 16 |
+| 51–60 | 98 | 46 | 6 |
+| 61–70 | 91 | 51 | 8 |
+| 71–80 | 80 | 58 | 12 |
+| 81–100 | 70 | 64 | 16 |
+
+The full mocks go on to 100; the sectional sets stop at 50.
+
+Release dates shown to students (Ashish, 27 Dec 2026): Mock 51–70 by 30 Jan 2027, 71–80 by 15 Feb 2027, 81–100 by 27 Feb 2027.
 
 ## Sectional sets (sNN)
 
@@ -71,6 +79,8 @@ A set is built exactly like a full mock: same steps, format, checks, dedup and p
 
 ## Names
 
+- `NN` in the file names is two digits up to 99 and `100` for the last mock (`m100`, `m100.json`).
+- **100 full mocks** (Ashish, 27 Dec 2026); the sectional sets stay at 50.
 - Files: `up-police-constable-2026-mock-NN-questions-EN.csv` (and questions-HI, solutions-EN, solutions-HI, figures.docx)
 - mockId: `up-police-constable_tier1_mockN_en` / `_hi`. This is the id the app builds for this exam (`mockBase` in `flutter_app/lib/data.dart`: no `tierTag` in the catalog → `tier1`).
 - Subjects: the four names of the PYQ kit. Marking +2 / 0, 120 minutes, Mock 1–2 free (catalog).

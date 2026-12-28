@@ -7,7 +7,7 @@ Exam up-police-si, 160 questions, +2.5 / 0, 120 minutes (the marks and the time 
 import sys; sys.dont_write_bytecode = True
 import os, re, subprocess
 KIT = os.path.dirname(os.path.abspath(__file__)); PYQ = os.path.abspath(f'{KIT}/../../upsi/kit')
-mid = sys.argv[1]; SEC = mid[0] == 's'; num = int(re.fullmatch(r'[ms](\d{2})', mid).group(1))
+mid = sys.argv[1]; SEC = mid[0] == 's'; num = int(re.fullmatch(r'(?:m\d{2,3}|s\d{2})', mid).group()[1:])
 D = os.path.abspath(f'{KIT}/../mocks/{mid}'); PREFIX = f'up-police-si-2026-{"sec-set" if SEC else "mock"}-{num:02d}'
 def run(path, *a):
     r = subprocess.run([sys.executable, '-B', path, *a]); r.returncode and sys.exit(r.returncode)
