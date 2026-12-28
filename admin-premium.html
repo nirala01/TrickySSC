@@ -23,6 +23,19 @@ button{font-family:'Rajdhani',sans-serif;font-weight:700;cursor:pointer;border:n
 .stat .v{font-family:'Rajdhani',sans-serif;font-size:1.6rem;font-weight:800;line-height:1.15;margin-top:.15rem;}
 .stat.green .v{color:#059669;} .stat.orange .v{color:#EA580C;} .stat.red .v{color:#B91C1C;}
 .card{background:#fff;border:1px solid #E8ECF2;border-radius:14px;padding:1rem 1.15rem;margin-bottom:1rem;}
+/* TSSC-MONTHBARS-V1 */
+.mb{background:#fff;border:1px solid #E8ECF2;border-radius:10px;margin-bottom:1rem;overflow:hidden;}
+.mb-top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.55rem .9rem;background:#F8FAFC;font-size:.76rem;color:#64748B;}
+.mb-top select{border:1px solid #E2E8F0;border-radius:8px;padding:.35rem .5rem;font:700 .85rem 'Plus Jakarta Sans',sans-serif;color:#1E293B;background:#fff;}
+.mb-bar{display:flex;width:100%;align-items:center;gap:.7rem;padding:.7rem .9rem;background:#fff;border-top:1px solid #EEF2F7;border-radius:0;text-align:left;font:600 .88rem 'Plus Jakarta Sans',sans-serif;color:#1E293B;}
+.mb-bar:hover{background:#FAFBFC;} .mb-bar:focus-visible{outline:2px solid #FF6B00;outline-offset:-2px;}
+.mb-bar span{flex:1;min-width:0;} .mb-bar b{font-size:1rem;white-space:nowrap;color:#059669;} .mb-bar b.neg{color:#B91C1C;}
+.mb-bar i{font-style:normal;color:#94A3B8;transition:transform .15s;} .mb-bar[aria-expanded=true] i{transform:rotate(90deg);}
+.mb-det{padding:.3rem .9rem .9rem;background:#FCFDFE;font-size:.82rem;color:#475569;}
+.mb-ln{display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:1px solid #EEF2F7;}
+.mb-ln b{white-space:nowrap;color:#1E293B;} .mb-ln.t{font-weight:800;color:#1E293B;}
+.mb-list{max-height:320px;overflow:auto;margin-top:.6rem;border:1px solid #EEF2F7;border-radius:8px;padding:0 .6rem;background:#fff;}
+.mb-note{font-size:.74rem;color:#64748B;margin-top:.5rem;line-height:1.5;}
 .tools{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:.85rem;}
 .tools input,.tools select{border:1px solid #E2E8F0;border-radius:9px;padding:.5rem .7rem;font-size:.85rem;
 font-family:'Plus Jakarta Sans',sans-serif;outline:none;}
@@ -149,6 +162,7 @@ letter-spacing:.04em;color:#94A3B8;}}
 
   <div class="msg" id="msg"></div>
   <div class="msg" id="autoMsg"></div>   <!-- TSSC-AUTOMAIL-V1 -->
+  <div class="mb" id="monthBars"></div>   <!-- TSSC-MONTHBARS-V1 -->
   <div class="cards" id="stats"></div>
 
   <!-- TSSC-PAYTRACK-V1 — every step of every payment made in the Android app -->
@@ -777,7 +791,77 @@ document.addEventListener('keydown', ev => {
   if ((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.id === 'earnCard') { ev.preventDefault(); earnOpen(); }
 });
 
+/* TSSC-MONTHBARS-V1 (2026-12-27) — four monthly bars; click one for its details.
+   Month = Google Play's billing month: 1st to last day on UTC, i.e. it turns over at 5:30 AM India time
+   on the 1st. Google pays that month's Play sales around the 15th of the next month.
+   Rates come from EARN_RATES (GOOGLE_UCB = Google's part of the app-Razorpay rate). */
+const GOOGLE_UCB = 11;
+let MB_MONTH = '', MB_OPEN = '';
+const mbKey = t => new Date(t).toISOString().slice(0, 7);
+const mbName = (k, add) => { const [y, m] = k.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1 + (add || 0), 1)).toLocaleDateString('en-IN', { month: 'long', year: 'numeric', timeZone: 'UTC' }); };
+function monthBars() {
+  const all = ROWS.filter(r => r.status === 'paid' && r.mode === 'live' && (r.paidAt || r.createdAt));
+  const when = r => r.paidAt || r.createdAt;
+  const cur = mbKey(Date.now());
+  const months = [...new Set([cur, ...all.map(r => mbKey(when(r)))])].sort().reverse();
+  if (!months.includes(MB_MONTH)) MB_MONTH = cur;
+  const mine = all.filter(r => mbKey(when(r)) === MB_MONTH).sort((a, b) => when(b) - when(a));
+  const refunded = mine.filter(r => r.refunded), ok = mine.filter(r => !r.refunded);
+  const play = ok.filter(r => r.gateway === 'google-play');
+  const rzp = ok.filter(r => r.gateway !== 'google-play' && r.appRzp);
+  const web = ok.filter(r => r.gateway !== 'google-play' && !r.appRzp);
+  const sum = l => l.reduce((x, r) => x + r.amount, 0);
+  const P = sum(play), R = sum(rzp), W = sum(web);
+  const webPc = EARN_RATES[0].rate, rzpPc = EARN_RATES[1].rate - GOOGLE_UCB, playPc = EARN_RATES[2].rate;
+  const playFee = P * playPc / 100, ucb = R * GOOGLE_UCB / 100, rzpFee = R * rzpPc / 100, webFee = W * webPc / 100;
+  const net = P + R - playFee - ucb - rzpFee;
+  const ln = (a, b, t) => `<div class="mb-ln${t ? ' t' : ''}"><span>${a}</span><b>${b}</b></div>`;
+  const less = n => (n ? '−' : '') + earnRs(n);
+  const signed = n => (n < 0 ? '−' : '') + earnRs(Math.abs(n));
+  const cnt = l => l.length + ' payment' + (l.length === 1 ? '' : 's');
+  const list = (l, val) => l.length ? `<div class="mb-list">${l.map(r => ln(
+      `${esc(r.name || r.email || r.mobile || '—')}<div class="em">${esc(r.productLabel || '')} · ${
+        new Date(when(r)).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' })}</div>`,
+      val ? val(r) : earnRs(r.amount))).join('')}</div>` : '<div class="mb-note">No payments in this month.</div>';
+  const refNote = l => l.length ? `<div class="mb-note" style="color:#B91C1C">${cnt(l)} refunded (${earnRs(sum(l))}) left out.</div>` : '';
+  const isPlay = r => r.gateway === 'google-play', inApp = r => isPlay(r) || r.appRzp;
+  const bars = [
+    ['play', 'Google Play revenue', earnRs(P), '',
+      ln('Paid by students through Google Play · ' + cnt(play), earnRs(P)) + ln(`Google's fee (${playPc}%)`, less(playFee)) +
+      ln('Left after the fee', earnRs(P - playFee), 1) + refNote(refunded.filter(isPlay)) + list(play)],
+    ['ucb', `Google charges on app Razorpay (${GOOGLE_UCB}%)`, less(ucb), 'neg',
+      ln('Paid through Razorpay in the app · ' + cnt(rzp), earnRs(R)) + ln(`Google's charge (${GOOGLE_UCB}%)`, less(ucb), 1) +
+      '<div class="mb-note">Google bills this by invoice. Each line below shows the payment and its 11%.</div>'.replace('11%', GOOGLE_UCB + '%') +
+      refNote(refunded.filter(r => !isPlay(r) && r.appRzp)) +
+      list(rzp, r => `${earnRs(r.amount)} <span style="color:#B91C1C">${less(r.amount * GOOGLE_UCB / 100)}</span>`)],
+    ['app', 'Net earning from App', signed(net), net < 0 ? 'neg' : '',
+      ln('Google Play payments · ' + cnt(play), earnRs(P)) + ln('Razorpay payments in the app · ' + cnt(rzp), earnRs(R)) +
+      ln(`Google Play fee (${playPc}%)`, less(playFee)) + ln(`Google charge on app Razorpay (${GOOGLE_UCB}%)`, less(ucb)) +
+      ln(`Razorpay fee (${rzpPc}%)`, less(rzpFee)) + ln('Net earning from App', signed(net), 1) + refNote(refunded.filter(inApp))],
+    ['web', 'Net earning from Web', earnRs(W - webFee), '',
+      ln('Paid on the website · ' + cnt(web), earnRs(W)) + ln(`Razorpay fee (${webPc}%)`, less(webFee)) +
+      ln('Net earning from Web', earnRs(W - webFee), 1) + refNote(refunded.filter(r => !inApp(r))) + list(web)],
+  ];
+  const box = $('monthBars'), oldList = box.querySelector('.mb-list'), top = oldList ? oldList.scrollTop : 0;
+  const focus = document.activeElement && document.activeElement.getAttribute('data-mb');
+  box.innerHTML = `<div class="mb-top"><select id="mbMonth" aria-label="Month">${months.map(k =>
+      `<option value="${k}"${k === MB_MONTH ? ' selected' : ''}>${mbName(k)}</option>`).join('')}</select>
+      <span>Google billing month · Google pays Play sales around 15 ${mbName(MB_MONTH, 1)}</span></div>` +
+    bars.map(([id, name, val, cls, det]) => `<button type="button" class="mb-bar" data-mb="${id}" aria-expanded="${MB_OPEN === id}">
+      <i>▸</i><span>${name}</span><b class="${cls}">${val}</b></button>${MB_OPEN === id ? `<div class="mb-det">${det}
+      <div class="mb-note">Month starts at 5:30 AM India time on the 1st (Google counts on UTC). GST on fees and TDS are not included.</div></div>` : ''}`).join('');
+  const nl = box.querySelector('.mb-list'); if (nl) nl.scrollTop = top;
+  if (focus) { const f = box.querySelector(`[data-mb="${focus}"]`); if (f) f.focus({ preventScroll: true }); }
+}
+$('monthBars').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-mb]'); if (!b) return;
+  const id = b.getAttribute('data-mb'); MB_OPEN = MB_OPEN === id ? '' : id; monthBars();
+});
+$('monthBars').addEventListener('change', ev => { if (ev.target.id === 'mbMonth') { MB_MONTH = ev.target.value; monthBars(); } });
+
 function render() {
+  monthBars();                                     /* TSSC-MONTHBARS-V1 */
   const allRows = filtered();
   const T0 = todayStartIST();                      /* TSSC-TODAYONLY-V1 */
   const rows = SHOW_ALL ? allRows : allRows.filter(r => rowDay(r) >= T0);
