@@ -58,6 +58,7 @@ Numbers only; never question text.
 | 3 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-09, 2026-12 | clean | q03.json, r303 | no |
 | 4 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-08, 2026-12 | clean | q04.json, r304 | no |
 | 5 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | q05.json, r305 | no |
+| 6 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | q06.json, r306 | no |
 
 ### Notes for the next set
 
@@ -90,3 +91,9 @@ Numbers only; never question text.
 - Coding: **every** six-letter word of the question is compared, also the sample words, and only the first repeat is named. Search all three words with `dedup.py word` in one go.
 - In coding solutions a line such as `T → S` or `S → R` is read as a mark: begin it with a word.
 - A table at the end of a stem: write the last row as `| 160 | 72 | ||In which ...` (space, two bars, no third bar before the text).
+- **Set 6: all 160 questions are new.** Copy the same files from `q06.json`; `draw.py` has a box drawn the right way round (`boxf`), a block with a hemispherical hollow, two rolled cylinders, a flag before a mirror and a fold along a diagonal.
+- Passage subjects used in Set 6: sunset clauses in laws, goose bumps, battery rickshaws in a district town, the last telegram of 2013, a radio repairer in a flood (comprehension); the first erasers (cloze).
+- In Set 6 the repeat checks stopped 16 questions over three runs (series, analogy, coordinate, two triangle sums, a divisibility sum, an antonym answer twice, voice and narration sentences, error spotting, two grammar points). Reading the nearest old question of all 160 after `DEDUP CLEAN` found 15 more: 2 General Awareness facts (a fossil turtle, a book), 1 profit sum with the same numbers swapped, and 12 English sentences whose story was new but whose pattern and key words were the same. All were rewritten.
+- For an antonym or synonym the check compares the **answer word** too: an answer such as "cheerful" or "stiff" that was ever an answer elsewhere is a REPEAT. Search the answer word with `dedup.py word` as well.
+- News of 22 to 25 December 2026 is used up in the Group D, police and NTPC mocks (UN caretaker head, archery, telecom zone, Jataka stamps, Shakti systems of the Navy, Lutetium-177, the Khelo India mascot). `dedup.py word` on a two-word name can miss a question that has the words apart: search each word alone. A rare Article with a twist (the exception to Article 361A) was still free.
+- Easy grammar sentences with the usual nouns (coach, captain, doctor, tourist, cook, kites, umbrella, junior and senior) are nearly all taken: take an odd subject and verb, and run `dedup.py find` on the sentence before writing.
