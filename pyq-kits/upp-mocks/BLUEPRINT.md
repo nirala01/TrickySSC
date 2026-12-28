@@ -137,7 +137,7 @@ Real papers: easy 88–111, moderate 35–57, hard 4–10 per paper (average 98 
 | B again | 71–80 | 80 | 58 | 12 | as Mocks 26–35 |
 | C again | 81–100 | 70 | 64 | 16 | as Mocks 36–50 |
 
-Mocks 51–100 were added on 27 Dec 2026 (Ashish: 100 full mocks; the sectional mocks stay at 200). Their levels repeat the three bands, one band for each release batch. This split is Claude's proposal; if Ashish wants another one, change it here, in `kit/README.md` and in `LEVEL` of `kit/checks.py`. The templates go on rotating (Mock 51 = T3).
+Mocks 51–100 were added on 27 Dec 2026 (Ashish: 100 full mocks; the sectional mocks stay at 200). Their levels repeat the three bands, one band for each release batch. Ashish approved this split on 28 Dec 2026. To change it later, change it here, in `kit/README.md` and in `LEVEL` of `kit/checks.py`. The templates go on rotating (Mock 51 = T3).
 
 Release dates shown to students (Ashish, 27 Dec 2026): Mock 51–70 by 30 Jan 2027, 71–80 by 15 Feb 2027, 81–100 by 27 Feb 2027.
 
