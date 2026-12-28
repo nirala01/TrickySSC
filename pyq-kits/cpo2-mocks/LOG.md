@@ -55,6 +55,7 @@ Numbers only; never question text.
 |---|---|---|---|---|---|---|---|---|
 | 1 | 27 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-10, 2026-12 | clean | q01.json, r301 | no |
 | 2 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | q02.json, r302 | no |
+| 3 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-09, 2026-12 | clean | q03.json, r303 | no |
 
 ### Notes for the next set
 
@@ -69,3 +70,9 @@ Numbers only; never question text.
 - One antonym passed `dedup.py check` and was then stopped by the second gate inside `dedup.py add` (cause not found; perhaps the order of a set). Read the whole output of `add`: it can say `added` and `BLOCKED` in one run. Then put the old `p2-mocks.jsonl` back, rewrite and add again. Running the check with a few values of `PYTHONHASHSEED` is a cheap extra test.
 - Most news of 14 to 24 December 2026 has already been asked in the Group D, police and NTPC mocks. Search the word first, then write.
 - `checks.py` counts General Awareness forms by words: "match" (a sports match) and a chance "not" in a plain question count as pairs / NOT questions. Write "game" and turn the sentence.
+- **Set 3: all 160 questions are new.** Copy the same files from `q03.json`; `cnt.py` counts the triangles of any figure from its lines (draw and verify both use it).
+- Passage subjects used in Set 3: community service as a punishment, the smell of the first rain, toffees given as change, a retired railway announcer (comprehension); stepwells, the safety match (cloze).
+- In Set 3 the first repeat checks stopped 5 questions (letter-number series, a coding sample word three times, a decimal division); 8 pairs shown as LOOK were read and 4 of them rewritten, and one counting figure was the same drawing as in an older set. A word search then found two more twins (one idiom, one grammar point).
+- Many polity Articles, parliamentary terms and well-known cases have been asked in the police and NTPC mocks: search the Article, the case and the term before writing; small rules of procedure and Articles on the Union territories were still free.
+- For a coding question take a sample word that `dedup.py word` does not find in any other coding question; the same source word is always a REPEAT.
+- A table in a stem is written `text.||| 8 | 6 | 34 | || | 9 | 5 | 31 |` with a space on both sides of the middle `||`; `||||` in one piece breaks the rows, and `checks.py` does not see it.
