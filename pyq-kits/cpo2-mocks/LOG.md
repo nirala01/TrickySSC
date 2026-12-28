@@ -59,6 +59,7 @@ Numbers only; never question text.
 | 4 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-08, 2026-12 | clean | q04.json, r304 | no |
 | 5 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | q05.json, r305 | no |
 | 6 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | q06.json, r306 | no |
+| 7 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-10, 2026-12 | clean | q07.json, r307 | no |
 
 ### Notes for the next set
 
@@ -97,3 +98,7 @@ Numbers only; never question text.
 - For an antonym or synonym the check compares the **answer word** too: an answer such as "cheerful" or "stiff" that was ever an answer elsewhere is a REPEAT. Search the answer word with `dedup.py word` as well.
 - News of 22 to 25 December 2026 is used up in the Group D, police and NTPC mocks (UN caretaker head, archery, telecom zone, Jataka stamps, Shakti systems of the Navy, Lutetium-177, the Khelo India mascot). `dedup.py word` on a two-word name can miss a question that has the words apart: search each word alone. A rare Article with a twist (the exception to Article 361A) was still free.
 - Easy grammar sentences with the usual nouns (coach, captain, doctor, tourist, cook, kites, umbrella, junior and senior) are nearly all taken: take an odd subject and verb, and run `dedup.py find` on the sentence before writing.
+- **Set 7: all 160 questions are new.** Copy the same files from `q07.json`; `draw.py` has a triangle-count figure with labelled points, its 18 triangles listed in the solution, a die with two views, a quarter-turn figure completion and a bar chart with its average line.
+- Passage subjects used in Set 7: Lok Adalats, why onions bring tears, a street ironing man, the Scinde Dawk stamps of 1852 (comprehension); the safety pin of Walter Hunt, pins and needles (cloze). Already taken elsewhere: the weekly haat, lighthouse keepers, community radio, the first traffic light.
+- In Set 7 the repeat checks stopped 17 questions over four runs (coding words three times, as the model word counts too: WALNUT, HAMLET, PLANET, MUSKET were all taken; two trigonometry and two coordinate sums with the same numbers, time and work, a fraction stem, two geometry figures, a court-fee question, a BNS answer of "14 days" that matched another BNS question). Reading the nearest old question of all GA questions after `DEDUP CLEAN` found 6 more twins (Part IXB directors, snatching under BNS 304, Ottan Thullal, table tennis 11 points, a floating needle, a farmer's opportunity cost); the easy physics facts tried next (cyclist leaning, tightrope pole, bus jerk, sound statements, argon bulb, lactometer, rainbow) were all taken too; the warm bicycle pump was free.
+- UP SI and UP Police chapter tests cover nearly every BNS and BNSS section with a number in it: search the section with `dedup.py find` and ask about a part the old questions leave out (Set 7 used the ex parte order of Section 107(3)).
