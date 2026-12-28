@@ -56,6 +56,7 @@ Numbers only; never question text.
 | 1 | 27 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-10, 2026-12 | clean | q01.json, r301 | no |
 | 2 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | q02.json, r302 | no |
 | 3 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-09, 2026-12 | clean | q03.json, r303 | no |
+| 4 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-08, 2026-12 | clean | q04.json, r304 | no |
 
 ### Notes for the next set
 
@@ -76,3 +77,9 @@ Numbers only; never question text.
 - Many polity Articles, parliamentary terms and well-known cases have been asked in the police and NTPC mocks: search the Article, the case and the term before writing; small rules of procedure and Articles on the Union territories were still free.
 - For a coding question take a sample word that `dedup.py word` does not find in any other coding question; the same source word is always a REPEAT.
 - A table in a stem is written `text.||| 8 | 6 | 34 | || | 9 | 5 | 31 |` with a space on both sides of the middle `||`; `||||` in one piece breaks the rows, and `checks.py` does not see it.
+- **Set 4: all 160 questions are new.** Copy the same files from `q04.json`.
+- Passage subjects used in Set 4: the right to walk on a footpath, nets that catch fog, a second-hand book market, a village cricket umpire (comprehension); the wheeled suitcase (cloze).
+- In Set 4 the first repeat check stopped 9 questions (code words, word formation, a border, a right triangle, a flagpole, simple interest, one voice and one narration sentence). `DEDUP CLEAN` still left two polity questions whose fact had been asked with another story in the UP Police SI mocks. After `DEDUP CLEAN`, print the nearest old question of **every** General Awareness question and read it: a similarity of 0.5 with another name in the story is the same question.
+- The small general exceptions and the small public-nuisance sections of the BNS are used up in the police mocks; the sections on coins and notes were still free.
+- A solution line must not begin with a single letter S, T or F and a space (such as the place value of the letter T): the builder reads it as a mark. Put the word before it.
+- Do not use the word "underlined" in a passage: `checks.py` then looks for an underlined part in each of its questions.
