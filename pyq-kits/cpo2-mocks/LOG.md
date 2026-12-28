@@ -57,6 +57,7 @@ Numbers only; never question text.
 | 2 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | q02.json, r302 | no |
 | 3 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-09, 2026-12 | clean | q03.json, r303 | no |
 | 4 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-08, 2026-12 | clean | q04.json, r304 | no |
+| 5 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | q05.json, r305 | no |
 
 ### Notes for the next set
 
@@ -83,3 +84,9 @@ Numbers only; never question text.
 - The small general exceptions and the small public-nuisance sections of the BNS are used up in the police mocks; the sections on coins and notes were still free.
 - A solution line must not begin with a single letter S, T or F and a space (such as the place value of the letter T): the builder reads it as a mark. Put the word before it.
 - Do not use the word "underlined" in a passage: `checks.py` then looks for an underlined part in each of its questions.
+- **Set 5: all 160 questions are new.** Copy the same files from `q05.json`; `cnt.py` counts triangles, and the cut-off cube, the clock face and the flower in `draw.py` are new.
+- Passage subjects used in Set 5: the right to be forgotten, sleepwalking, painted curtains of a photo studio, chess by postcard (comprehension); the map of the tongue, candy floss (cloze).
+- In Set 5 the repeat checks stopped 5 questions (four times a coding word, one sum on medians). Reading the nearest old question of all 160 then found more twins that the check had let through: 2 General Awareness facts, 3 Quant sums (belt round pipes, pipes and outlet, medians), 1 assumption, 1 set diagram and 1 uncountable noun. All were rewritten.
+- Coding: **every** six-letter word of the question is compared, also the sample words, and only the first repeat is named. Search all three words with `dedup.py word` in one go.
+- In coding solutions a line such as `T → S` or `S → R` is read as a mark: begin it with a word.
+- A table at the end of a stem: write the last row as `| 160 | 72 | ||In which ...` (space, two bars, no third bar before the text).
