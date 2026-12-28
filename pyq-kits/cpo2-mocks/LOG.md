@@ -12,6 +12,7 @@ Numbers only; never question text.
 | 1 | 27 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-11, 2026-12 | clean | p01.json, r201 | no |
 | 2 | 27 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-11, 2026-12 | clean | p02.json, r202 | no |
 | 3 | 27 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 7 / 0 | 2026-11, 2026-12 | clean | p03.json, r203 | no |
+| 4 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | p04.json, r204 | no |
 
 ### Notes for the next mock
 
@@ -38,6 +39,10 @@ Numbers only; never question text.
 - Before writing, send every draft through `find` in one go: in Mock 3 many drafts (chords, tangents, polygons, reported questions, passive sentences) had a twin in another exam although each looked new. Classic circle and triangle sums are nearly all used; turning a known sum round (side and inscribed circle given, diagonal asked) still finds a free one.
 - Another chat can add a paper while a mock is being built: Sectional Set 1 came into the store during Mock 3. Reading its question lines before the last check showed one spelling word, one reported question and one sentence pattern that were the same, so these three were rewritten and the six runs were done again.
 - A sign `$` may stand only once in a field: do not use it in coded relations.
+- **Mock 4: all 160 questions are new.** For Mock 5 copy from `p04.json`: `mk.py` (order, letters, source files), `mk_r.py`, `mk_g.py`, `mk_m.py`, `mk_e.py` (questions, one file for each section), `draw.py` (drawings) and `verify.py` (solves Reasoning and Quant again in code; the figure and word questions must be looked at by hand).
+- Passage subjects used in Mock 4: plain language in court orders, Roman concrete, a grocer's credit notebooks, calls to a wrong number (comprehension); the zip (cloze).
+- In Mock 4 the first repeat check stopped 9 questions (7 Quant, 2 passive sentences). Trigonometry, height and distance, and geometry sums were the hardest to find free: search 3 or 4 drafts of each before writing the solutions.
+- Figure questions with the usual wording ("made by the same rule", "hidden in figure (X)") always come up as LOOK. Compare the drawings, then name the number with the reason in `dedup_ok.json`.
 
 ## Sectional sets
 
