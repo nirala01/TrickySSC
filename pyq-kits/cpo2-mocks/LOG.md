@@ -13,6 +13,7 @@ Numbers only; never question text.
 | 2 | 27 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-11, 2026-12 | clean | p02.json, r202 | no |
 | 3 | 27 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 7 / 0 | 2026-11, 2026-12 | clean | p03.json, r203 | no |
 | 4 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | p04.json, r204 | no |
+| 5 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | p05.json, r205 | no |
 
 ### Notes for the next mock
 
@@ -43,6 +44,10 @@ Numbers only; never question text.
 - Passage subjects used in Mock 4: plain language in court orders, Roman concrete, a grocer's credit notebooks, calls to a wrong number (comprehension); the zip (cloze).
 - In Mock 4 the first repeat check stopped 9 questions (7 Quant, 2 passive sentences). Trigonometry, height and distance, and geometry sums were the hardest to find free: search 3 or 4 drafts of each before writing the solutions.
 - Figure questions with the usual wording ("made by the same rule", "hidden in figure (X)") always come up as LOOK. Compare the drawings, then name the number with the reason in `dedup_ok.json`.
+- **Mock 5: all 160 questions are new.** For Mock 6 copy the same files from `p05.json`.
+- Passage subjects used in Mock 5: a ramp that leads nowhere, rats that smell tuberculosis, a tailor who alters ready-made clothes, a station clock winder (comprehension); the pencil, the nest of the baya (cloze).
+- In Mock 5 the first repeat check stopped 5 Quant questions (tangent, chords, roller, simple interest, tan A). Sectional Set 2 came into the store meanwhile. Reading its question lines and a word search in `live_bank_added.txt` then found three more twins that the check had let through: one Supreme Court case, one pair of homonyms, one grammar point. Search the name of **every case, person and place** again after saving the fresh bank.
+- In a solution, a line that starts with a single letter and a space (`T → S …`, `S …`, `F …`) is read as a mark. Begin coding lines with a word.
 
 ## Sectional sets
 
