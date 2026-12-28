@@ -53,8 +53,9 @@ Numbers only. Never write question text here: this repo is public.
 | 47 | T3 | 80/64/16 | 2026-12-27 | 0 repeats, 22 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 48 | T4 | 80/64/16 | 2026-12-27 | 0 repeats, 16 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 49 | T1 | 80/64/16 | 2026-12-27 | 0 repeats, 26 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 50 | T2 | 80/64/16 | 2026-12-28 | 0 repeats, 9 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next: Mock 50** – template T2 (`../upsi/2026/s2`), last of the 50, level 80/64/16 (band C, Mocks 36-50 in BLUEPRINT.md and checks.py; Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4).
+**The first 50 full mocks are built.** Build order: the sectional sets that are left, then the chapter-wise mocks (BLUEPRINT.md section 5). Next full mock: Mock 51 – template T3 (`../upsi/2026/s3`), level 104/47/9 (BLUEPRINT.md section 4).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -107,6 +108,19 @@ Numbers only. Never write question text here: this repo is public.
 | 45 | 45 / 95 / 145 / 195 | 80/64/16 | 2026-12-28 | 0 repeats, 14 looked at and kept, added to the index | passed; uploader tested | not yet |
 
 **Next sectional set: Set 46 (s46)** – ids 46 / 96 / 146 / 196, the eleventh set of the level band of Sets 36-50 (Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4; 80/64/16 in all).
+
+## 2026-12-28 – Mock 50
+- 160 questions, template T2 (same topic at the same place 40/40/40/40), 80/64/16; hard by section 4/6/2/4; answers 40 each. 22 question images on 10 questions, 22 solution figures, all looked at (labels or shapes moved in five). `verify.py`: 78 of the 80 maths and reasoning questions agree with the key (family and some figure questions checked against an answer worked out by hand), the 2 picture-option questions by eye. `checks: none failed`.
+- Dedup: the script against 124,230 records, and a wider bank of 132,424 records (all five stores, CPO papers 2023 to 2026, the current-affairs bank): 0 repeats, 9 kept with a written reason. The nearest old questions read by eye. About 45 drafts and finished questions were replaced or given new numbers or a new story; the script had marked few of them.
+- SI Sectional Set 45 (160 rows) came in just before saving; all 160 run against it and its question list read by eye. 2 questions changed because of it (the same right triangle, a number rule with the same multiplier); the script had marked neither. All five stores looked at again just before the final save.
+- Uploader test with a stub database (storage answers "not found" for new files): 160 EN + 160 HI, right ids, 44 images, 0 errors.
+- Checked by web search: 2 current-affairs facts (July 2026), five judgments, Wild Life Act 38, land Act 46, Revenue Code 34, Income-tax Act 2025 sections 36 and 302, one novel, one savaiya. NOT confirmed on the web, general knowledge only: one autobiography, one travel book and one book of poems (searched, not found), RTI 4, IT Act 26, Environment Act 10, Hindu Marriage Act 23, BSA 28, geography, science, computer and other Hindi facts.
+- Lesson: write a plain < with a space on both sides in options and solutions, not its HTML code; the build changes it by itself, and the code would be shown to the student as text. Mock 46 has the code in its solution of Q148 (not corrected yet).
+- Lesson: before writing, print the answers of all earlier mocks of the same template at the same place in one list; two finished questions had been asked at the very same place.
+- Lesson: a compound-interest sum with the same rate and years as an old one is the same question even when the money is a multiple.
+- Lesson: search a right triangle also by its longest side with "m"; when two persons walk, the two short sides are not written in the question.
+- Used now: right triangle 451-780-901; walk orders of 7 South-L-L-L-R-L-R, East-L-R-L-R-R-R, South-R-R-L-R-L-L, East-R-R-R-L-L-R; turns +160 -55 +30 and +585 -90; signs H V E J; letters +9 -2 +6, -2 +10, -3 +7 +2 repeated, reversed -4 +3; +5 / 7n + 2 / -6; clusters -6 +8 +3 with 5n - 1; codes 4 x place + 3, 6 x place + 5, square places in capital; number rules n^2 + n + 6, 27n - 4, n^3 + 5, 2ab + 5, a x b^2 + c on digits; series gaps +13, x3 -17, two rows +16 / -21, triples +4 -8 +9, letters +8 with gaps 6 13 20 27; odd cluster +7 +9 among +7 +10; image strings with digits 4-1-7 and 6-1-3; seven boxes in the letter Y; odd places first, then even places; relations daughter's daughter's husband's mother (signs), husband's father's brother's son's wife, wife's father's mother's mother; words STONEMASONS, BLACKSMITHS, KIRAOLI, BHOGAON, MARIHAN, KASGANJ, PHULPUR, KULPI, PATTI, DUDHI, CUFF, SAIFAI, MANT, PIPRAICH, GANGOH, LALGANJ.
+- Still free when last tested (test again before use): right triangles 205-828-853, 369-800-881, 372-925-997; walk turn orders L-L-L-L-L-L, R-R-R-R-R-L, R-R-R-R-R-R; turn sets 170-50-60, 145-25-60, 200-65-45, 185-95-90; relation husband's sister's son's sister; town words UTRAULA, MANIKPUR, SAIDPUR, PADRAUNA, SORON, KAIRANA; letter groups DUNG, PUFF. Triangles used lately: 195-748-773, 533-756-925, 616-663-905, 420-851-949, 240-551-601, 119-408-425, 138-520-538.
 
 ## 2026-12-28 – Sectional Set 45
 - 160 questions, 80/64/16; hard by section 4/6/2/4; answers 40 each, 10 each inside every section. 22 question images on 10 questions, 25 solution figures, all looked at (labels or shapes moved in six). `verify.py` solved 77 of the 80 maths and reasoning answers again (4 family questions and 1 odd-word question against an answer worked out by hand); the 3 picture-option questions by eye (right letters D, B, C). `checks: none failed`. The 5 passage questions have the full passage in the CSV.
