@@ -282,6 +282,7 @@ function tsscHideDrop(li){ var m=li.querySelector('.nav-drop-menu'); if(m)m.styl
     return '<article class="pp-card' + (kind === 'full' ? ' pp-star' : '') + '">' + tag +
       '<h3>' + esc(title) + '</h3><p class="pp-sub">' + esc(sub) + '</p>' +
       (p.blurb && kind !== 'full' ? '<p class="pp-blurb">' + esc(p.blurb) + '</p>' : '') +
+      (kind !== 'full' && g.indexOf('up-police-constable-mocks') !== -1 ? '<p class="pp-blurb"><b>UP Police Constable: <span data-live-count="up-police-constable">Mock 1 to 50 are live</span>.</b></p>' : '') +
       (kind !== 'full' && g.indexOf('up-police-si-mocks') !== -1 ? '<p class="pp-blurb"><b>UP Police SI: <span data-live-count="up-police-si">new mocks are added regularly</span>.</b></p>' : '') +   /* TSSC-LIVECOUNT-V1 */
       '<div class="pp-price">' + (p.mrp && p.mrp > p.price ? '<s>₹' + p.mrp + '</s>' : '') + '<b>₹' + p.price + '</b><span class="pp-per">' + dur(p.durationDays) + '</span>' + save + '</div>' +
       '<a class="pp-btn" href="' + link(p) + '">' + (kind === 'full' ? 'Get Full Access for ₹' + p.price : 'Buy for ₹' + p.price) + '</a></article>';

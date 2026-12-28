@@ -166,7 +166,7 @@
         combo('ssc-chsl-mocks ssc-gd-mocks', 'ssc-gd-mock-test.html?combo=1', 'SSC CHSL + SSC GD', '180 mocks \u00B7 120 CHSL + 60 GD') +
         combo('ssc-cgl-mocks ssc-cpo-mocks', 'ssc-cpo-mock-test.html?combo=1', 'SSC CPO + SSC CGL', 'All CPO + CGL mocks \u00B7 CGL 2027 included') +
         combo('ssc-mts-mocks ssc-gd-mocks', 'ssc-mts-mock-test.html?combo=1', 'SSC MTS + SSC GD', '120 mocks \u00B7 60 MTS + 60 GD') +
-        combo('up-police-constable-mocks up-police-si-mocks', 'up-police-constable-mock-test.html?combo=1', 'UP Police Constable + SI', '100 full + 400 sectional \u00B7 all SI mocks by 31 Jan 2027') +
+        combo('up-police-constable-mocks up-police-si-mocks', 'up-police-constable-mock-test.html?combo=1', 'UP Police Constable + SI', '200 full + 400 sectional \u00B7 all by 27 Feb 2027') +
       '</div>' +
       '<div class="rp-lbl" data-rp-lbl="single">SINGLE EXAM PASS \u00B7 1 YEAR</div>' +
       '<div class="rp-sgs" data-rp-group="single">' +
@@ -175,8 +175,8 @@
         single('gd', 'ssc-gd-mocks', 'ssc-chsl-mocks', 'ssc-gd-mock-test.html', 'SSC GD', '60 mocks') +
         single('mts', 'ssc-mts-mocks', '', 'ssc-mts-mock-test.html', 'SSC MTS', '60 mocks') +
         single('upc', 'ssc-cpo-mocks', '', 'ssc-cpo-mock-test.html?buy=1', 'SSC CPO', 'Paper 1 2026: 25 full + 100 sectional, all live \u00B7 Paper 2 2027: by 15 Mar') +
-        single('upc', 'up-police-constable-mocks', '', 'up-police-constable-mock-test.html', 'UP Police Constable', '50 full + 200 sectional mocks') +
-        single('upc', 'up-police-si-mocks', '', 'up-police-si-mock-test.html?buy=1', 'UP Police SI', '50 full + 200 sectional \u00B7 all by 31 Jan 2027') +
+        single('upc', 'up-police-constable-mocks', '', 'up-police-constable-mock-test.html', 'UP Police Constable', '100 full + 200 sectional \u00B7 all by 27 Feb 2027') +
+        single('upc', 'up-police-si-mocks', '', 'up-police-si-mock-test.html?buy=1', 'UP Police SI', '100 full + 200 sectional \u00B7 all by 27 Feb 2027') +
       '</div>' +
       '<p class="rp-band">Hindi and English \u00B7 Sectional timing</p>' +
     '</div>' +

@@ -11,7 +11,8 @@
 (function () {
   if (window.tsscLiveCount) return;
   var TOTAL = {                                                   /* mocks planned in each series; t = its tiers */
-    'up-police-si':  { full: 50,  sec: 200, exam: 'up-police-si', t: ['tier1', 'sec'] },
+    'up-police-constable': { full: 100, sec: 200, exam: 'up-police-constable', t: ['tier1', 'sec'] },
+    'up-police-si':  { full: 100, sec: 200, exam: 'up-police-si', t: ['tier1', 'sec'] },
     'rrb-group-d':   { full: 100, sec: 100, exam: 'rrb-group-d',  t: ['cbt1', 'sec'] },
     'rrb-ntpc-cbt2': { full: 50,  sec: 0,   exam: 'rrb-ntpc',     t: ['cbt2'] },
     'ssc-chsl-tier1':{ full: 80,  sec: 0,   exam: 'ssc-chsl',     t: ['tier1'] },
