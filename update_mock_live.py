@@ -35,7 +35,7 @@ import argparse, json, os, re, sys, urllib.request
 PROJECT = "trickyssc-17bb3"
 API_KEY = "AIzaSyC4kjEYEZ6Zit9su9V5xpUhMd7vLhE90zA"   # public web key, same as the pages use
 COLLECTION = "mock_tests"
-NAME_RE = re.compile(r"(ssc-[a-z]+|rrb-ntpc-ug|rrb-ntpc|rrb-sm|rrb-group-d|up-police-constable|up-police-si)_(tier[12]|cbt1|paper[23]|sec)_mock(\d+)", re.I)   # TSSC-T2PAPER-V1: CGL Paper II / III ids are ssc-cgl_paper2_mockN / ssc-cgl_paper3_mockN   # TSSC-NTPC-MOCKLIVE-V1: NTPC ids are rrb-ntpc_cbt1_mockN
+NAME_RE = re.compile(r"(ssc-[a-z]+|rrb-ntpc-ug|rrb-ntpc|rrb-sm|rrb-group-d|up-police-constable|up-police-si)_(tier[12]|cbt1|paper[23]|p2sec|p2|sec)_mock(\d+)", re.I)   # TSSC-T2PAPER-V1: CGL Paper II / III ids are ssc-cgl_paper2_mockN / ssc-cgl_paper3_mockN   # TSSC-NTPC-MOCKLIVE-V1: NTPC ids are rrb-ntpc_cbt1_mockN
 
 # (exam, tier) -> pages that carry that series' cards
 SERIES = {
@@ -79,6 +79,10 @@ SERIES = {
     ("ssc-cpo", "tier1"): ["ssc-cpo-mock-test.html"],
     ("ssc-cpo", "sec"):   ["ssc-cpo-reasoning-mock-test.html", "ssc-cpo-gk-mock-test.html",
                            "ssc-cpo-maths-mock-test.html", "ssc-cpo-english-mock-test.html"],
+    # TSSC-CPO-P2-V2: SSC CPO Paper II. Full mocks are tier "p2", sectional mocks tier "p2sec" (Reasoning 1-30, General Awareness 31-60,
+    # Maths 61-90, English 91-120); each list has its own page and its own count (barP2 / barP2sec)
+    ("ssc-cpo", "p2"):    ["ssc-cpo-paper-2-mock-test.html"],
+    ("ssc-cpo", "p2sec"): ["ssc-cpo-paper-2-sectional-mock-test.html"],
     # TSSC-UPP-SEC-V1: UP Police Constable sectional mocks, 50 a subject, same one-running-number rule (cards data-mock="up-police-constable_sec_mockN")
     ("up-police-constable", "sec"): ["up-police-constable-gk-mock-test.html", "up-police-constable-hindi-mock-test.html",
                                      "up-police-constable-numerical-ability-mock-test.html", "up-police-constable-reasoning-mock-test.html"],
@@ -115,7 +119,7 @@ BAR_PAGES = {
     "up-police-constable": ["up-police-constable-mock-test.html"],
     "up-police-si": ["up-police-si-mock-test.html"],
     "rrb-group-d": ["rrb-group-d-mock-test.html"],   # the sectional pages carry their own bar (see run)
-    "ssc-cpo": ["ssc-cpo-mock-test.html"],
+    "ssc-cpo": ["ssc-cpo-mock-test.html", "ssc-cpo-paper-2-mock-test.html", "ssc-cpo-paper-2-sectional-mock-test.html"],
 }
 ALL_PAGES = sorted({p for v in SERIES.values() for p in v})
 
@@ -174,7 +178,7 @@ def fetch_published():
                 n = int(float(n))
             except (TypeError, ValueError):
                 continue
-            tier = tier if tier in ("tier2", "paper2", "paper3", "sec") else "tier1"   # TSSC-T2PAPER-V1   # TSSC-RRBGD-V1: sectional mocks keep their own tier
+            tier = tier if tier in ("tier2", "paper2", "paper3", "sec", "p2", "p2sec") else "tier1"   # TSSC-T2PAPER-V1   # TSSC-RRBGD-V1: sectional mocks keep their own tier
             out.setdefault((exam.lower(), tier), set()).add(n)
         token = data.get("nextPageToken")
         pages += 1
@@ -218,7 +222,7 @@ def flip_cards(s, exam, tier, nums):
 
 def set_bar(s, tier, count):
     """Static status bar -> '● N Live' (only ever upwards from 'soon')."""
-    bar_id = {"tier1": "barTier1", "tier2": "barTier2", "paper2": "barPaper2", "paper3": "barPaper3"}.get(tier, "barTier1")
+    bar_id = {"tier1": "barTier1", "tier2": "barTier2", "paper2": "barPaper2", "paper3": "barPaper3", "p2": "barP2", "p2sec": "barP2sec"}.get(tier, "barTier1")
     pat = re.compile(r'<span class="tb-status [a-z]+" id="%s">(?:<span class="tb-live-dot"></span>)?'
                      r'(?P<txt>[^<]*)</span>' % bar_id)
     m = pat.search(s)

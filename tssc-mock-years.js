@@ -209,7 +209,7 @@
       el.querySelectorAll('.mock-card').forEach(function (c) {
         var k = parse(c); if (!k || !byId[k.exam]) return;
         if (!first) first = k;
-        var y = yearOf(byId[k.exam], k.tier, k.n);
+        var y = el.getAttribute('data-series-year') || yearOf(byId[k.exam], k.tier, k.n);   /* TSSC-CPO-P2-V2: a list can name its own year (SSC CPO Paper II = 2027) */
         if (!groups[y]) { groups[y] = { y: y, cards: [], first: k.n }; order.push(groups[y]); }
         groups[y].cards.push(c);
         if (k.n < groups[y].first) groups[y].first = k.n;

@@ -56,6 +56,6 @@ Same uploader as Paper I: https://trickyssc.com/batch-uploader-cpo-mock.html (it
 | Full mock N | `ssc-cpo_p2_mockN_en` / `_hi` | 20, 20, 20, 60 | 1 and 2 |
 | Test N of a section | `ssc-cpo_p2sec_mockM_en` / `_hi`, M = N for Reasoning, N + 30 General Awareness, N + 60 Quant, N + 90 English | 20 (English 60) | Test 1 of each |
 
-After the upload the card on https://trickyssc.com/ssc-cpo-paper-2-mock-test.html opens by itself; the test runs in `test-cpo.html`.
+After the upload the card opens by itself (full mocks: https://trickyssc.com/ssc-cpo-paper-2-mock-test.html, sectional mocks: https://trickyssc.com/ssc-cpo-paper-2-sectional-mock-test.html); the test runs in `test-cpo.html`.
 
 **App:** `flutter_app/catalog.json` already has both lists (cards `p2` and `p2sec` of `ssc-cpo`). When the first test of a list is uploaded, change that card's tag from COMING SOON to NEW and raise `v`: ask Ashish for his yes to push that file.
