@@ -49,6 +49,7 @@ Numbers only; never question text.
 | Set | Date | Level | Easy / moderate / hard | Drawings R / M | CA months | Dedup | Files in store | Uploaded |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 27 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-10, 2026-12 | clean | q01.json, r301 | no |
+| 2 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | q02.json, r302 | no |
 
 ### Notes for the next set
 
@@ -56,3 +57,10 @@ Numbers only; never question text.
 - Passage subjects used: heat at work, lost fishing nets, a library without fines, a gatekeeper on a night of storm (comprehension); a woman botanist, yeast in bread (cloze).
 - Run `dedup.py word` on every spelling, homonym and place name before writing: most easy spellings and well-known rivers have been used.
 - Copy from `q01.json`: `mk.py` (order, letters, source files), `mk_r.py`, `mk_g.py`, `mk_m.py`, `mk_e.py` (questions, one file for each section), `draw.py` (drawings) and `verify.py` (solves Reasoning and Quant again in code). A Reasoning question of the chapter `reason.other` needs its unit.
+- **Set 2: all 160 questions are new.** Copy the same files from `q02.json`; its `draw.py` also has a tent row, a bar graph, a house wall, a cylinder with two cones and an embedded figure.
+- Passage subjects used in Set 2: locked houses and tenancy law, birds that sleep with half the brain, American ice for Calcutta, a typist under a tree, a woman doctor of the 1880s (comprehension); the leap second (cloze).
+- Mock 4 came into the store during Set 2. Reading its question lines showed one current-affairs fact, one term of economics, one one-word, two tested words and one kind of reported question that were the same; the repeat check had not stopped them. All were rewritten.
+- The repeat check does not see the same word in a different sentence below its limit, and it does not see a fact when the old question gives it in another way. Run a word search on **every new or rewritten** question too, also on those written late: two late rewrites had a twin.
+- One antonym passed `dedup.py check` and was then stopped by the second gate inside `dedup.py add` (cause not found; perhaps the order of a set). Read the whole output of `add`: it can say `added` and `BLOCKED` in one run. Then put the old `p2-mocks.jsonl` back, rewrite and add again. Running the check with a few values of `PYTHONHASHSEED` is a cheap extra test.
+- Most news of 14 to 24 December 2026 has already been asked in the Group D, police and NTPC mocks. Search the word first, then write.
+- `checks.py` counts General Awareness forms by words: "match" (a sports match) and a chance "not" in a plain question count as pairs / NOT questions. Write "game" and turn the sentence.
