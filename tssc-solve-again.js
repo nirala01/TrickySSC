@@ -1,4 +1,4 @@
-/* TSSC-SOLVEAGAIN-V1 (2026-12-22) — "Read solutions | Solve again" on the solutions screen.
+/* TSSC-SOLVEAGAIN-V2 (2026-12-22) — "Read solutions | Solve again" on the solutions screen.
 
    A student asked for it (TestWill has something like it): reading a solution straight away does not make you
    think, so "Solve again" shows the same question clean, as in the test, and opens the answer and the solution
@@ -6,8 +6,11 @@
 
    · Read solutions is always the default and is exactly the screen it was before. The choice is not remembered.
    · Solve again starts with the wrong and skipped questions of this attempt; "All" takes the whole paper.
+   · Every time Solve again is opened all questions are clean (V2, 2026-12-28, a student's report: it worked only
+     once, because the answers of the last round came back). "Try this question again" cleans one question.
    · Nothing is written to Firebase: marks, rank, analysis and My Revision do not change. The progress is kept in
-     this browser only (localStorage tsscSolveAgain, last 12 attempts), so a half-done round can be continued.
+     this browser only (localStorage tsscSolveAgain, last 12 attempts). A half-done round comes back only when the
+     student taps "Continue your last round", which goes away with the first answer of the new round.
 
    Loaded on mock-test, mock-test-tier2, pyq-chapter-test and chapterwise-test. The engines are not edited: this
    works on the cards they draw (.review-item) and reads the right answer (.rv-opt.c) and the first answer
@@ -106,7 +109,7 @@
       order.push(n);
     });
     var todo = order.filter(function (n) { return q[n].st !== 'correct'; });
-    return { w: w, q: q, order: order, todo: todo, set: todo.length ? 'todo' : 'all', cur: null, sum: false, on: false, r: {}, pick: {}, t: {}, id: '' };
+    return { w: w, q: q, order: order, todo: todo, set: todo.length ? 'todo' : 'all', cur: null, sum: false, on: false, r: {}, pick: {}, t: {}, id: '', last: null };
   }
   function list() { return S.set === 'all' ? S.order : S.todo; }
 
@@ -118,13 +121,20 @@
     return k + '|' + h.toString(36);
   }
   function store() { try { var o = JSON.parse(localStorage.getItem(STORE) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
-  function load() {
-    S.id = sign(); var o = store()[S.id], r = o && o.r; if (!r) return;
-    Object.keys(r).forEach(function (n) { var x = r[n]; if (S.q[n] && x && /^(ok|no|seen)$/.test(x.r)) S.r[n] = { p: String(x.p || ''), r: x.r, s: Number(x.s) || 0 }; });
+  /* a clean start, every time. S.last = the round left half-done, if there is one: { r, set, left, of } */
+  function fresh() {
+    if (!S.id) S.id = sign();
+    S.r = {}; S.pick = {}; S.t = {}; S.cur = null; S.last = null; S.set = S.todo.length ? 'todo' : 'all';
+    items().forEach(function (it) { it.classList.remove('tsa-done', 'tsa-ok', 'tsa-no'); });
+    var o = store()[S.id], r = o && o.r, keep = {}; if (!r) return;
+    Object.keys(r).forEach(function (n) { var x = r[n]; if (S.q[n] && x && /^(ok|no|seen)$/.test(x.r)) keep[n] = { p: String(x.p || ''), r: x.r, s: Number(x.s) || 0 }; });
+    var set = o.set === 'all' || !S.todo.length ? 'all' : 'todo', L = set === 'all' ? S.order : S.todo;
+    var left = L.filter(function (n) { return !keep[n]; }).length;
+    if (left && left < L.length) S.last = { r: keep, set: set, left: left, of: L.length };
   }
   function save() {
     try {
-      var o = store(); if (Object.keys(S.r).length) o[S.id] = { at: Date.now(), r: S.r }; else delete o[S.id];
+      var o = store(); if (Object.keys(S.r).length) o[S.id] = { at: Date.now(), r: S.r, set: S.set }; else delete o[S.id];
       Object.keys(o).sort(function (a, b) { return (o[b].at || 0) - (o[a].at || 0); }).slice(12).forEach(function (k) { delete o[k]; });
       localStorage.setItem(STORE, JSON.stringify(o));
     } catch (e) {}
@@ -174,7 +184,8 @@
     var msg = r.r === 'ok' ? (q.st === 'correct' ? 'Correct again!' : 'Correct this time!')
       : r.r === 'no' ? 'Not yet. The correct answer is ' + q.right + '. Go through the solution below.'
       : 'The correct answer is ' + q.right + '.';
-    act.innerHTML = '<div class="tsa-v ' + r.r + '" role="status">' + msg + (sub.length ? '<small>' + sub.join(' · ') + '</small>' : '') + '</div>';
+    act.innerHTML = '<div class="tsa-v ' + r.r + '" role="status">' + msg + (sub.length ? '<small>' + sub.join(' · ') + '</small>' : '') + '</div>' +
+      '<button type="button" class="tsa-link" data-tsa-do="retry">↻ Try this question again</button>';
   }
 
   function paintTop() {
@@ -182,7 +193,8 @@
     top.innerHTML = '<div class="tsa-ch"><button type="button" data-tsa-set="todo" class="' + (S.set === 'todo' ? 'tsa-sel' : '') + '"' + (S.todo.length ? '' : ' disabled') + '>Wrong + Skipped ' + S.todo.length + '</button>' +
       '<button type="button" data-tsa-set="all" class="' + (S.set === 'all' ? 'tsa-sel' : '') + '">All ' + S.order.length + '</button></div>' +
       '<div class="tsa-pr"><span>' + (k < 0 ? '' : 'Question ' + (k + 1) + ' of ' + L.length + (sec ? ' · ' + sec : '')) + '</span><b>✓ ' + c.ok + (S.set === 'all' ? ' correct' : ' fixed') + '</b></div>' +
-      '<div class="tsa-bar"><i style="width:' + (L.length ? (L.length - c.left) * 100 / L.length : 0) + '%"></i></div>';
+      '<div class="tsa-bar"><i style="width:' + (L.length ? (L.length - c.left) * 100 / L.length : 0) + '%"></i></div>' +
+      (S.last ? '<button type="button" class="tsa-link tsa-last" data-tsa-do="last">Continue your last round (' + (S.last.of - S.last.left) + ' of ' + S.last.of + ' done)</button>' : '');
     nav.innerHTML = '<button type="button" data-tsa-do="prev" class="' + (k > 0 ? '' : 'x') + '">‹ Prev</button>' +
       '<button type="button" data-tsa-do="sum" class="mid" aria-label="Progress of all questions"><b>' + (k < 0 ? '–' : k + 1) + ' / ' + L.length + '</b>See progress</button>' +
       '<button type="button" data-tsa-do="next" class="pri">' + (k >= 0 && k === L.length - 1 ? 'Finish' : 'Next ›') + '</button>';
@@ -191,7 +203,7 @@
   function paintSum() {
     var L = list(), c = count(L), all = S.set === 'all', by = {}, h, back = window.__tsscAfter;
     function row(cls, name, v) { return '<div class="tsa-row"><i class="' + cls + '"></i>' + name + '<b>' + v + '</b></div>'; }
-    h = '<div class="tsa-card"><div class="tsa-big"><b>' + c.ok + ' / ' + L.length + '</b><span>' + (all ? 'questions right on your second try' : 'questions fixed on your second try') + '</span></div>' +
+    h = '<div class="tsa-card"><div class="tsa-big"><b>' + c.ok + ' / ' + L.length + '</b><span>' + (all ? 'questions right this time' : 'questions fixed this time') + '</span></div>' +
       row('ok', all ? 'Correct now' : 'Fixed now', c.ok) + row('no', all ? 'Wrong' : 'Still wrong', c.no) + row('seen', 'Viewed solution', c.seen) + (c.left ? row('', 'Not tried yet', c.left) : '') + '</div>';
     if (c.left) h += '<button type="button" class="tsa-btn" data-tsa-do="resume">' + (c.left === L.length ? 'Start' : 'Continue: ' + c.left + ' left') + '</button>';
     else if (c.no + c.seen) h += '<button type="button" class="tsa-btn" data-tsa-do="again">Solve the remaining ' + (c.no + c.seen) + ' again</button>';
@@ -250,7 +262,7 @@
     }
     w.setAttribute('data-tsa-prev', w.getAttribute('data-rvpm') || 'scroll');
     w.setAttribute('data-rvpm', 'solve'); w.setAttribute('data-tsa', 'q'); w.classList.remove('rvp-open');
-    S.on = true; if (!S.id) load();
+    S.on = true; fresh();
     paintSwitch();
     var f = firstLeft(list()); if (f != null) show(f, true); else showSum();
   }
@@ -269,7 +281,7 @@
     var n = S.cur, q = S.q[n]; if (!q || S.r[n]) return;
     if (kind === 'check') { var p = S.pick[n]; if (!p) return; S.r[n] = { p: p, r: p === q.right ? 'ok' : 'no', s: S.t[n] || 0 }; }
     else S.r[n] = { p: '', r: 'seen', s: S.t[n] || 0 };
-    save(); paintItem(q); paintTop();
+    S.last = null; save(); paintItem(q); paintTop();
   }
   function forget(L) { L.forEach(function (n) { delete S.r[n]; delete S.pick[n]; delete S.t[n]; }); save(); var f = firstLeft(list()); if (f != null) show(f, true); }
 
@@ -295,6 +307,8 @@
       else if (d === 'read') leave();
       else if (d === 'resume') { var g = firstLeft(L); if (g != null) show(g, true); }
       else if (d === 'again') forget(L.filter(function (n) { return S.r[n] && S.r[n].r !== 'ok'; }));
+      else if (d === 'retry') { var m = S.cur; delete S.r[m]; delete S.pick[m]; delete S.t[m]; save(); show(m); }
+      else if (d === 'last') { if (S.last) { S.r = S.last.r; S.set = S.last.set; S.last = null; S.pick = {}; S.t = {}; show(firstLeft(list()), true); } }
       else if (d === 'over') forget(L.slice());
       return;
     }

@@ -4,7 +4,10 @@
 // clean, as in the test, and opens the answer and the solution only after the student has tried it (or taps View
 // solution). It starts with the wrong and skipped questions of the attempt; "All" takes the whole paper.
 // Read solutions stays the default. Nothing is written to Firebase: marks, rank, analysis and My Revision do not
-// change. The progress is kept on this phone only (last 12 attempts), so a half-done round can be continued.
+// change. The progress is kept on this phone only (last 12 attempts).
+// V2 (2026-12-28, a student's report: it worked only once, the answers of the last round came back): every time
+// Solve again is opened all questions are clean. A half-done round comes back only with "Continue your last round",
+// which goes away with the first answer of the new round. "Try this question again" cleans one question.
 import 'dart:async';
 import 'dart:convert';
 
@@ -24,8 +27,8 @@ class SolveMark {
   const SolveMark(this.pick, this.r, this.secs);
 }
 
-/// One solve-again round of one attempt. Kept by the Solutions screen, so switching to Read solutions and back
-/// keeps the place.
+/// The solve-again round of one attempt. Kept by the Solutions screen; [load] starts it clean every time the
+/// student opens Solve again.
 class SolveRound {
   static const _store = 'tsscSolveAgain';
   final Paper paper;
@@ -39,6 +42,8 @@ class SolveRound {
   bool summary = false;
   int current = -1;
   bool ready = false;
+  Map<int, SolveMark>? last; // the round left half-done, offered as "Continue your last round"
+  bool lastWhole = false;
 
   SolveRound(this.paper, this.progress) {
     final qs = paper.questions;
@@ -74,21 +79,50 @@ class SolveRound {
     }
   }
 
+  /// A clean start, every time Solve again is opened.
   Future<void> load() async {
-    if (ready) return;
+    ready = false;
+    marks.clear();
+    picks.clear();
+    secs.clear();
+    last = null;
+    summary = false;
+    current = -1;
+    wholePaper = todo.isEmpty;
     try {
       final o = _read(await SharedPreferences.getInstance())[_id];
       final r = o is Map ? o['r'] : null;
       if (r is Map) {
+        final keep = <int, SolveMark>{};
         r.forEach((k, v) {
           final i = int.tryParse('$k');
           if (i != null && v is Map && all.contains(i) && const ['ok', 'no', 'seen'].contains(v['r'])) {
-            marks[i] = SolveMark('${v['p'] ?? ''}', '${v['r']}', v['s'] is num ? (v['s'] as num).toInt() : 0);
+            keep[i] = SolveMark('${v['p'] ?? ''}', '${v['r']}', v['s'] is num ? (v['s'] as num).toInt() : 0);
           }
         });
+        lastWhole = todo.isEmpty || (o is Map && o['set'] == 'all');
+        final l = lastWhole ? all : todo;
+        final done = l.where(keep.containsKey).length;
+        if (done > 0 && done < l.length) last = keep;
       }
     } catch (_) {}
     ready = true;
+  }
+
+  int get lastTotal => (lastWhole ? all : todo).length;
+  int get lastDone => (lastWhole ? all : todo).where((i) => last?.containsKey(i) ?? false).length;
+
+  void continueLast() {
+    final k = last;
+    if (k == null) return;
+    marks
+      ..clear()
+      ..addAll(k);
+    picks.clear();
+    secs.clear();
+    wholePaper = lastWhole;
+    last = null;
+    openNext();
   }
 
   Future<void> save() async {
@@ -100,6 +134,7 @@ class SolveRound {
       } else {
         o[_id] = {
           'at': DateTime.now().millisecondsSinceEpoch,
+          'set': wholePaper ? 'all' : 'todo',
           'r': {
             for (final e in marks.entries) '${e.key}': {'p': e.value.pick, 'r': e.value.r, 's': e.value.secs},
           },
@@ -214,15 +249,11 @@ class _SolveAgainViewState extends State<SolveAgainView> {
   void initState() {
     super.initState();
     WakelockPlus.enable().catchError((_) {}); // TSSC-AWAKE-V1: screen stays on while solving again
-    if (r.ready) {
+    r.load().then((_) {
+      if (!mounted) return;
+      setState(r.openNext);
       _start();
-    } else {
-      r.load().then((_) {
-        if (!mounted) return;
-        setState(r.openNext);
-        _start();
-      });
-    }
+    });
     _tick = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted || !r.ready || r.summary || _emptySec >= 0 || r.current < 0 || r.marks.containsKey(r.current)) return;
       final life = WidgetsBinding.instance.lifecycleState;
@@ -313,9 +344,18 @@ class _SolveAgainViewState extends State<SolveAgainView> {
     if (r.marks.containsKey(i) || (check && pick.isEmpty)) return;
     final s = r.secs[i] ?? 0;
     setState(() {
+      r.last = null;
       r.marks[i] = check ? SolveMark(pick, pick == p.questions[i].correct ? 'ok' : 'no', s) : SolveMark('', 'seen', s);
     });
     r.save();
+  }
+
+  void _tryAgain(int i) {
+    r.marks.remove(i);
+    r.picks.remove(i);
+    r.secs.remove(i);
+    r.save();
+    _show(i);
   }
 
   int _secOf(int i) {
@@ -525,6 +565,11 @@ class _SolveAgainViewState extends State<SolveAgainView> {
           ),
         ] else ...[
           _verdict(i, q, m, old),
+          TextButton(
+            onPressed: () => _tryAgain(i),
+            style: TextButton.styleFrom(minimumSize: const Size.fromHeight(46), foregroundColor: fgc(_blue)),
+            child: const Text('↻ Try this question again', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+          ),
           ...widget.solution(i),
         ],
       ]),
@@ -561,6 +606,18 @@ class _SolveAgainViewState extends State<SolveAgainView> {
         borderRadius: BorderRadius.circular(99),
         child: LinearProgressIndicator(value: l.isEmpty ? 0 : done / l.length, minHeight: 7, backgroundColor: bgc(const Color(0xFFDDE4ED)), color: const Color(0xFF22C55E)),
       ),
+      if (r.last != null)
+        TextButton(
+          onPressed: () {
+            setState(() {
+              r.continueLast();
+              _emptySec = -1;
+            });
+            _start();
+          },
+          style: TextButton.styleFrom(minimumSize: const Size.fromHeight(44), foregroundColor: fgc(_blue)),
+          child: Text('Continue your last round (${r.lastDone} of ${r.lastTotal} done)', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+        ),
       const SizedBox(height: 10),
     ]);
   }
@@ -622,7 +679,7 @@ class _SolveAgainViewState extends State<SolveAgainView> {
           Text('$ok / ${l.length}', style: TextStyle(fontSize: 46, fontWeight: FontWeight.w900, height: 1.1, color: fgc(const Color(0xFF16A34A)))),
           const SizedBox(height: 4),
           Text(
-            all ? 'questions right on your second try' : 'questions fixed on your second try',
+            all ? 'questions right this time' : 'questions fixed this time',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: fgc(const Color(0xFF334155))),
           ),
