@@ -15,6 +15,7 @@ Numbers only; never question text.
 | 4 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | p04.json, r204 | no |
 | 5 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | p05.json, r205 | no |
 | 6 | 29 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | p06.json, r206 | no |
+| 7 | 29 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | p07.json, r207 | no |
 
 ### Notes for the next mock
 
@@ -54,6 +55,11 @@ Numbers only; never question text.
 - In Mock 6 the repeat checks stopped 8 questions over four runs (number series, sphere in a cone, one idiom, two antonyms by their answer word, centroid with the same numbers). Reading the two nearest old questions of all 160 found about 20 more twins that the check had let through: 5 General Awareness facts, 6 Quant sums, 1 mirror object, 8 English items. All were rewritten. Several of them stood in Paper II Mocks 4 and 5 and Sets 1 to 5, below the limit of the check, so read these pairs with care.
 - `dedup.py word` misses other spellings of a name (Ghode Modni / Ghodemodni, Tangalia / Tangaliya): search two spellings and also the fact in other words.
 - News of 28 December 2026 was still free (three Bills on designs, trade marks and GI; the Tuna Tekra terminal); most of 25 to 27 December is used.
+- **Mock 7: all 160 questions are new.** For Mock 8 copy the same files from `p07.json`; `draw.py` has a plant series, shapes that change size and colour, a pattern with a half-turn symmetry, a die with prime numbers, three sets with a pentagon (`shapely`), a hexagon with its true angles and a two-bar chart; `cnt.py` counts triangles.
+- Passage subjects used in Mock 7: the right to sit in shops, why wet fingers wrinkle, a neighbourhood flour mill, a mango branch over a wall (comprehension); the cat's eye road stud, why honey keeps (cloze).
+- In Mock 7 the repeat check stopped 1 question outright. Reading the two nearest old questions of all 160 then found about 20 more twins: 8 Quant or number sums, 1 sport fact, 10 English items (two of them jumbles with the same story, two spelling sentences). All were rewritten. Every draft of a GA fact, a sum and a tested word had been searched before writing; round data and well-known figures (triangle 17-25-28, trapezium 11-21-13) are often taken.
+- Quick way: two small scripts in the chat, one that searches a file of drafts or words in one go, one that prints the two nearest old questions of every question of the mock (`E.Index(...).near`). The loading takes only a few seconds, so search 30 to 80 lines at once.
+- "Which group has only ..." questions (games with a net, bowed instruments, Buddhist works, State List subjects, States with one neighbour) still pass without a twin. News of 26 to 28 December 2026 was free in part: the railway Bill, the B28 decision, the G1 tests and Vayo Anand are used now; the 7th National Water Awards and the best police stations have been asked elsewhere.
 
 ## Sectional sets
 
