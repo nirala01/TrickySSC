@@ -1,20 +1,20 @@
 {
- "built": "2026-12-28",
+ "built": "2026-12-29",
  "counts": {
-  "chapters": 119,
-  "questions": 5625,
-  "tests": 310,
-  "statsDocs": 6315,
-  "openReports": 207,
-  "chaptersWithData": 109,
-  "chaptersTyped": 94
+  "chapters": 121,
+  "questions": 5762,
+  "tests": 318,
+  "statsDocs": 6606,
+  "openReports": 203,
+  "chaptersWithData": 110,
+  "chaptersTyped": 92
  },
  "chapters": [
   {
    "id": "computer.cyber-security",
    "name": "Cyber Security (Virus, Hacking, Threats)",
    "subject": "computer",
-   "pool": 25,
+   "pool": 27,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -22,7 +22,7 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.96,
+   "typedShare": 0.889,
    "withData": 24,
    "target": 24,
    "types": [
@@ -65,61 +65,66 @@
    "id": "computer.fundamentals",
    "name": "Computer Fundamentals & Organization (CPU, I/O, Ports, Generations)",
    "subject": "computer",
-   "pool": 25,
+   "pool": 37,
    "excluded": {
-    "reported": 0,
+    "reported": 1,
     "figure": 0,
     "duplicate": 0,
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 1.0,
+   "typedShare": 0.865,
    "withData": 25,
    "target": 25,
    "types": [
     {
      "id": "hardware-io",
      "name": "Hardware & input / output devices",
-     "pool": 23,
-     "withData": 23,
+     "pool": 27,
+     "withData": 22,
      "hot": 10,
      "picked": 9
     },
     {
      "id": "generations-history",
      "name": "Generations & history",
-     "pool": 1,
-     "withData": 1,
-     "hot": 0,
-     "picked": 1
+     "pool": 2,
+     "withData": 2,
+     "hot": 1,
+     "picked": 2
     },
     {
      "id": "number-system",
      "name": "Number systems",
-     "pool": 1,
+     "pool": 2,
      "withData": 1,
      "hot": 1,
+     "picked": 2
+    },
+    {
+     "id": "other",
+     "name": "Other",
+     "pool": 1,
+     "withData": 0,
+     "hot": 0,
      "picked": 1
     }
    ],
-   "gaps": [
-    "generations-history",
-    "number-system"
-   ],
+   "gaps": [],
    "missingTypes": [],
-   "selected": 11,
+   "selected": 14,
    "groups": {
-    "mist": 0,
+    "mist": 14,
     "tough": 0,
     "time": 0,
-    "cover": 11
+    "cover": 0
    }
   },
   {
    "id": "computer.internet-email",
    "name": "Internet, Web Browsing & E-mail (incl. e-Banking)",
    "subject": "computer",
-   "pool": 25,
+   "pool": 35,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -127,10 +132,18 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 1.0,
+   "typedShare": 0.857,
    "withData": 25,
    "target": 25,
    "types": [
+    {
+     "id": "email",
+     "name": "E-mail",
+     "pool": 12,
+     "withData": 8,
+     "hot": 3,
+     "picked": 4
+    },
     {
      "id": "browsers",
      "name": "Browsers & websites",
@@ -140,17 +153,9 @@
      "picked": 2
     },
     {
-     "id": "email",
-     "name": "E-mail",
-     "pool": 8,
-     "withData": 8,
-     "hot": 3,
-     "picked": 4
-    },
-    {
      "id": "internet-terms",
      "name": "Internet terms",
-     "pool": 7,
+     "pool": 8,
      "withData": 7,
      "hot": 2,
      "picked": 3
@@ -178,7 +183,7 @@
    "id": "computer.memory-storage",
    "name": "Memory & Storage Devices",
    "subject": "computer",
-   "pool": 25,
+   "pool": 29,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -186,7 +191,7 @@
     "keycheck": 1
    },
    "typed": true,
-   "typedShare": 0.88,
+   "typedShare": 0.759,
    "withData": 22,
    "target": 22,
    "types": [
@@ -237,7 +242,7 @@
    "id": "computer.ms-office",
    "name": "MS Office (Word, Excel, PowerPoint)",
    "subject": "computer",
-   "pool": 50,
+   "pool": 53,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -245,7 +250,7 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.88,
+   "typedShare": 0.83,
    "withData": 26,
    "target": 25,
    "types": [
@@ -307,11 +312,41 @@
    "typedShare": 0.7,
    "withData": 14,
    "target": 14,
-   "selected": 0,
-   "groups": {},
-   "types": [],
+   "types": [
+    {
+     "id": "protocols",
+     "name": "Protocols & topology",
+     "pool": 6,
+     "withData": 6,
+     "hot": 2,
+     "picked": 3
+    },
+    {
+     "id": "devices",
+     "name": "Network devices",
+     "pool": 5,
+     "withData": 5,
+     "hot": 3,
+     "picked": 4
+    },
+    {
+     "id": "other",
+     "name": "Other",
+     "pool": 3,
+     "withData": 3,
+     "hot": 1,
+     "picked": 3
+    }
+   ],
    "gaps": [],
-   "note": "only 14 usable PYQs (needs 15)"
+   "missingTypes": [],
+   "selected": 10,
+   "groups": {
+    "mist": 0,
+    "tough": 0,
+    "time": 0,
+    "cover": 10
+   }
   },
   {
    "id": "computer.os-windows",
@@ -360,7 +395,7 @@
    "id": "eng.active-passive",
    "name": "Active & Passive Voice",
    "subject": "english",
-   "pool": 825,
+   "pool": 846,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -368,15 +403,15 @@
     "keycheck": 6
    },
    "typed": true,
-   "typedShare": 0.781,
-   "withData": 485,
+   "typedShare": 0.761,
+   "withData": 492,
    "target": 97,
    "types": [
     {
      "id": "present-past",
      "name": "Present & past tenses",
      "pool": 367,
-     "withData": 293,
+     "withData": 298,
      "hot": 34,
      "picked": 34
     },
@@ -385,16 +420,16 @@
      "name": "Future & modals",
      "pool": 129,
      "withData": 101,
-     "hot": 7,
-     "picked": 7
+     "hot": 8,
+     "picked": 8
     },
     {
      "id": "interrogative",
      "name": "Questions",
      "pool": 102,
-     "withData": 55,
-     "hot": 12,
-     "picked": 12
+     "withData": 57,
+     "hot": 13,
+     "picked": 13
     },
     {
      "id": "infinitive-gerund",
@@ -423,11 +458,11 @@
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 69,
+   "selected": 71,
    "groups": {
-    "mist": 48,
+    "mist": 49,
     "tough": 0,
-    "time": 21,
+    "time": 22,
     "cover": 0
    }
   },
@@ -435,7 +470,7 @@
    "id": "eng.antonyms",
    "name": "Antonyms",
    "subject": "english",
-   "pool": 975,
+   "pool": 995,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -443,7 +478,7 @@
     "keycheck": 1
    },
    "typed": true,
-   "typedShare": 0.848,
+   "typedShare": 0.831,
    "withData": 430,
    "target": 124,
    "types": [
@@ -452,7 +487,7 @@
      "name": "Single word",
      "pool": 511,
      "withData": 268,
-     "hot": 64,
+     "hot": 65,
      "picked": 44
     },
     {
@@ -476,8 +511,8 @@
    "missingTypes": [],
    "selected": 85,
    "groups": {
-    "mist": 55,
-    "tough": 13,
+    "mist": 56,
+    "tough": 12,
     "time": 17,
     "cover": 0
    }
@@ -486,7 +521,7 @@
    "id": "eng.cloze-test",
    "name": "Cloze Test",
    "subject": "english",
-   "pool": 1700,
+   "pool": 1721,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -494,7 +529,7 @@
     "keycheck": 3
    },
    "typed": true,
-   "typedShare": 0.774,
+   "typedShare": 0.764,
    "withData": 552,
    "target": 150,
    "types": [
@@ -504,14 +539,14 @@
      "pool": 956,
      "withData": 411,
      "hot": 133,
-     "picked": 48
+     "picked": 47
     },
     {
      "id": "grammar",
      "name": "Grammar (prepositions, articles, tenses)",
      "pool": 305,
      "withData": 115,
-     "hot": 33,
+     "hot": 32,
      "picked": 18
     },
     {
@@ -519,8 +554,8 @@
      "name": "Connectors & conjunctions",
      "pool": 52,
      "withData": 24,
-     "hot": 9,
-     "picked": 3
+     "hot": 10,
+     "picked": 4
     },
     {
      "id": "other",
@@ -545,112 +580,32 @@
    "id": "eng.error-spotting",
    "name": "Spot the Error",
    "subject": "english",
-   "pool": 975,
+   "pool": 999,
    "excluded": {
     "reported": 0,
     "figure": 0,
-    "duplicate": 1,
+    "duplicate": 2,
     "keycheck": 7
    },
-   "typed": true,
-   "typedShare": 0.608,
-   "withData": 347,
-   "target": 89,
+   "typed": false,
+   "typedShare": 0.594,
+   "withData": 462,
+   "target": 149,
    "types": [
     {
-     "id": "preposition",
-     "name": "Preposition",
-     "pool": 120,
-     "withData": 68,
-     "hot": 22,
-     "picked": 14
-    },
-    {
-     "id": "adjective-adverb",
-     "name": "Adjective & adverb (degree)",
-     "pool": 107,
-     "withData": 38,
-     "hot": 5,
-     "picked": 5
-    },
-    {
-     "id": "tense",
-     "name": "Tense",
-     "pool": 68,
-     "withData": 34,
-     "hot": 8,
-     "picked": 6
-    },
-    {
-     "id": "subject-verb",
-     "name": "Subject–verb agreement",
-     "pool": 66,
-     "withData": 50,
-     "hot": 10,
-     "picked": 9
-    },
-    {
-     "id": "article",
-     "name": "Article",
-     "pool": 62,
-     "withData": 34,
-     "hot": 8,
-     "picked": 7
-    },
-    {
-     "id": "verb-form",
-     "name": "Verb form, gerund & infinitive",
-     "pool": 60,
-     "withData": 36,
-     "hot": 11,
-     "picked": 9
-    },
-    {
-     "id": "other",
-     "name": "Other",
-     "pool": 34,
-     "withData": 29,
-     "hot": 12,
-     "picked": 12
-    },
-    {
-     "id": "noun",
-     "name": "Noun & number",
-     "pool": 27,
-     "withData": 20,
-     "hot": 11,
-     "picked": 9
-    },
-    {
-     "id": "conjunction",
-     "name": "Conjunction",
-     "pool": 17,
-     "withData": 13,
-     "hot": 6,
-     "picked": 5
-    },
-    {
-     "id": "pronoun",
-     "name": "Pronoun",
-     "pool": 16,
-     "withData": 14,
-     "hot": 7,
-     "picked": 5
-    },
-    {
-     "id": "no-error",
-     "name": "No error",
-     "pool": 16,
-     "withData": 11,
-     "hot": 9,
-     "picked": 8
+     "id": "",
+     "name": "All questions",
+     "pool": 992,
+     "withData": 462,
+     "hot": 159,
+     "picked": 149
     }
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 89,
+   "selected": 149,
    "groups": {
-    "mist": 89,
+    "mist": 149,
     "tough": 0,
     "time": 0,
     "cover": 0
@@ -660,7 +615,7 @@
    "id": "eng.fill-blanks",
    "name": "Fill in the Blanks",
    "subject": "english",
-   "pool": 775,
+   "pool": 784,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -668,7 +623,7 @@
     "keycheck": 5
    },
    "typed": true,
-   "typedShare": 0.888,
+   "typedShare": 0.878,
    "withData": 368,
    "target": 103,
    "types": [
@@ -678,15 +633,15 @@
      "pool": 248,
      "withData": 140,
      "hot": 39,
-     "picked": 30
+     "picked": 31
     },
     {
      "id": "preposition",
      "name": "Preposition",
      "pool": 171,
      "withData": 55,
-     "hot": 25,
-     "picked": 21
+     "hot": 24,
+     "picked": 20
     },
     {
      "id": "tense-verb",
@@ -743,7 +698,7 @@
    "id": "eng.homonyms",
    "name": "Homonyms",
    "subject": "english",
-   "pool": 250,
+   "pool": 267,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -751,7 +706,7 @@
     "keycheck": 3
    },
    "typed": true,
-   "typedShare": 0.904,
+   "typedShare": 0.846,
    "withData": 171,
    "target": 34,
    "types": [
@@ -768,7 +723,7 @@
      "name": "Homophone choice",
      "pool": 103,
      "withData": 65,
-     "hot": 20,
+     "hot": 19,
      "picked": 12
     },
     {
@@ -794,7 +749,7 @@
    "id": "eng.idioms-phrases",
    "name": "Idioms & Phrases",
    "subject": "english",
-   "pool": 1050,
+   "pool": 1051,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -802,16 +757,16 @@
     "keycheck": 1
    },
    "typed": true,
-   "typedShare": 0.728,
-   "withData": 475,
+   "typedShare": 0.727,
+   "withData": 477,
    "target": 115,
    "types": [
     {
      "id": "meaning",
      "name": "Meaning of the idiom",
      "pool": 569,
-     "withData": 374,
-     "hot": 71,
+     "withData": 376,
+     "hot": 70,
      "picked": 41
     },
     {
@@ -827,8 +782,8 @@
      "name": "Idiom in a sentence",
      "pool": 93,
      "withData": 50,
-     "hot": 16,
-     "picked": 15
+     "hot": 15,
+     "picked": 14
     },
     {
      "id": "other",
@@ -841,9 +796,9 @@
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 79,
+   "selected": 78,
    "groups": {
-    "mist": 68,
+    "mist": 67,
     "tough": 0,
     "time": 11,
     "cover": 0
@@ -853,7 +808,7 @@
    "id": "eng.narration",
    "name": "Direct & Indirect Narration",
    "subject": "english",
-   "pool": 550,
+   "pool": 563,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -861,24 +816,24 @@
     "keycheck": 3
    },
    "typed": false,
-   "typedShare": 0.565,
+   "typedShare": 0.552,
    "withData": 311,
-   "target": 82,
+   "target": 84,
    "types": [
     {
      "id": "",
      "name": "All questions",
-     "pool": 547,
+     "pool": 560,
      "withData": 311,
-     "hot": 70,
-     "picked": 70
+     "hot": 69,
+     "picked": 69
     }
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 70,
+   "selected": 69,
    "groups": {
-    "mist": 70,
+    "mist": 69,
     "tough": 0,
     "time": 0,
     "cover": 0
@@ -888,7 +843,7 @@
    "id": "eng.one-word",
    "name": "One Word Substitution",
    "subject": "english",
-   "pool": 800,
+   "pool": 810,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -896,7 +851,7 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.729,
+   "typedShare": 0.72,
    "withData": 439,
    "target": 87,
    "types": [
@@ -905,8 +860,8 @@
      "name": "Person / doer",
      "pool": 211,
      "withData": 161,
-     "hot": 31,
-     "picked": 27
+     "hot": 30,
+     "picked": 26
     },
     {
      "id": "act-state",
@@ -930,7 +885,7 @@
      "pool": 50,
      "withData": 38,
      "hot": 9,
-     "picked": 7
+     "picked": 8
     },
     {
      "id": "study-science",
@@ -955,23 +910,23 @@
    "id": "eng.para-jumbles",
    "name": "Sentence Rearrangement / Para Jumbles",
    "subject": "english",
-   "pool": 850,
+   "pool": 860,
    "excluded": {
     "reported": 0,
     "figure": 0,
-    "duplicate": 2,
+    "duplicate": 1,
     "keycheck": 8
    },
    "typed": true,
-   "typedShare": 0.756,
-   "withData": 420,
+   "typedShare": 0.748,
+   "withData": 431,
    "target": 96,
    "types": [
     {
      "id": "paragraph",
      "name": "Sentences of a paragraph",
      "pool": 305,
-     "withData": 234,
+     "withData": 239,
      "hot": 53,
      "picked": 34
     },
@@ -979,9 +934,9 @@
      "id": "sentence-parts",
      "name": "Parts of a sentence (P, Q, R, S)",
      "pool": 206,
-     "withData": 149,
-     "hot": 31,
-     "picked": 31
+     "withData": 155,
+     "hot": 33,
+     "picked": 33
     },
     {
      "id": "fixed-first-last",
@@ -1002,9 +957,9 @@
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 76,
+   "selected": 78,
    "groups": {
-    "mist": 76,
+    "mist": 78,
     "tough": 0,
     "time": 0,
     "cover": 0
@@ -1014,7 +969,7 @@
    "id": "eng.reading-comprehension",
    "name": "Reading Comprehension",
    "subject": "english",
-   "pool": 1250,
+   "pool": 1251,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -1022,41 +977,41 @@
     "keycheck": 8
    },
    "typed": true,
-   "typedShare": 0.648,
-   "withData": 498,
+   "typedShare": 0.647,
+   "withData": 523,
    "target": 122,
    "types": [
     {
      "id": "fact-detail",
      "name": "Fact / detail question",
      "pool": 311,
-     "withData": 190,
-     "hot": 45,
-     "picked": 22
+     "withData": 198,
+     "hot": 48,
+     "picked": 25
     },
     {
      "id": "inference",
      "name": "Inference",
      "pool": 183,
-     "withData": 119,
-     "hot": 27,
-     "picked": 17
+     "withData": 122,
+     "hot": 25,
+     "picked": 15
     },
     {
      "id": "vocabulary",
      "name": "Word meaning in the passage",
      "pool": 111,
-     "withData": 72,
-     "hot": 23,
-     "picked": 14
+     "withData": 77,
+     "hot": 24,
+     "picked": 16
     },
     {
      "id": "main-idea-title",
      "name": "Main idea & title",
      "pool": 89,
-     "withData": 47,
+     "withData": 53,
      "hot": 17,
-     "picked": 12
+     "picked": 11
     },
     {
      "id": "other",
@@ -1070,18 +1025,18 @@
      "id": "tone",
      "name": "Tone & author's view",
      "pool": 41,
-     "withData": 28,
+     "withData": 31,
      "hot": 7,
      "picked": 4
     }
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 82,
+   "selected": 84,
    "groups": {
-    "mist": 39,
+    "mist": 40,
     "tough": 0,
-    "time": 43,
+    "time": 44,
     "cover": 0
    }
   },
@@ -1089,7 +1044,7 @@
    "id": "eng.sentence-improvement",
    "name": "Sentence Improvement",
    "subject": "english",
-   "pool": 1050,
+   "pool": 1052,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -1097,31 +1052,31 @@
     "keycheck": 5
    },
    "typed": true,
-   "typedShare": 0.719,
-   "withData": 442,
+   "typedShare": 0.718,
+   "withData": 461,
    "target": 113,
    "types": [
     {
      "id": "preposition",
      "name": "Preposition",
      "pool": 143,
-     "withData": 99,
-     "hot": 20,
+     "withData": 101,
+     "hot": 19,
      "picked": 17
     },
     {
      "id": "phrase-idiom",
      "name": "Phrase / idiom usage",
      "pool": 133,
-     "withData": 82,
-     "hot": 29,
-     "picked": 28
+     "withData": 86,
+     "hot": 31,
+     "picked": 29
     },
     {
      "id": "verb-form",
      "name": "Verb form & modals",
      "pool": 108,
-     "withData": 60,
+     "withData": 63,
      "hot": 16,
      "picked": 16
     },
@@ -1129,33 +1084,33 @@
      "id": "other",
      "name": "Other",
      "pool": 91,
-     "withData": 52,
-     "hot": 14,
-     "picked": 13
+     "withData": 56,
+     "hot": 12,
+     "picked": 11
     },
     {
      "id": "comparison",
      "name": "Comparison & degree",
      "pool": 89,
-     "withData": 33,
-     "hot": 10,
-     "picked": 9
+     "withData": 36,
+     "hot": 11,
+     "picked": 10
     },
     {
      "id": "tense",
      "name": "Tense",
      "pool": 80,
      "withData": 50,
-     "hot": 17,
-     "picked": 16
+     "hot": 16,
+     "picked": 15
     },
     {
      "id": "subject-verb",
      "name": "Agreement",
      "pool": 75,
-     "withData": 47,
+     "withData": 50,
      "hot": 11,
-     "picked": 8
+     "picked": 9
     },
     {
      "id": "conjunction",
@@ -1188,40 +1143,40 @@
    "id": "eng.spelling",
    "name": "Spelling Correction",
    "subject": "english",
-   "pool": 1050,
+   "pool": 1071,
    "excluded": {
     "reported": 0,
     "figure": 0,
-    "duplicate": 47,
+    "duplicate": 49,
     "keycheck": 3
    },
    "typed": true,
-   "typedShare": 0.84,
-   "withData": 522,
+   "typedShare": 0.824,
+   "withData": 531,
    "target": 132,
    "types": [
     {
      "id": "misspelt",
      "name": "Pick the misspelt word",
      "pool": 337,
-     "withData": 179,
-     "hot": 50,
+     "withData": 183,
+     "hot": 53,
      "picked": 12
     },
     {
      "id": "in-sentence",
      "name": "Spelling in a sentence",
      "pool": 294,
-     "withData": 163,
-     "hot": 28,
-     "picked": 26
+     "withData": 168,
+     "hot": 32,
+     "picked": 30
     },
     {
      "id": "correct-spelt",
      "name": "Pick the correctly spelt word",
      "pool": 249,
      "withData": 180,
-     "hot": 29,
+     "hot": 28,
      "picked": 22
     },
     {
@@ -1235,11 +1190,11 @@
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 62,
+   "selected": 66,
    "groups": {
-    "mist": 45,
+    "mist": 46,
     "tough": 0,
-    "time": 17,
+    "time": 20,
     "cover": 0
    }
   },
@@ -1247,15 +1202,15 @@
    "id": "eng.synonyms",
    "name": "Synonyms",
    "subject": "english",
-   "pool": 825,
+   "pool": 843,
    "excluded": {
     "reported": 0,
     "figure": 0,
-    "duplicate": 9,
+    "duplicate": 8,
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.817,
+   "typedShare": 0.8,
    "withData": 420,
    "target": 101,
    "types": [
@@ -1264,7 +1219,7 @@
      "name": "Single word",
      "pool": 411,
      "withData": 261,
-     "hot": 64,
+     "hot": 66,
      "picked": 36
     },
     {
@@ -1272,8 +1227,8 @@
      "name": "Word in a sentence",
      "pool": 257,
      "withData": 153,
-     "hot": 37,
-     "picked": 36
+     "hot": 35,
+     "picked": 35
     },
     {
      "id": "other",
@@ -1286,11 +1241,11 @@
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 75,
+   "selected": 74,
    "groups": {
-    "mist": 42,
+    "mist": 39,
     "tough": 16,
-    "time": 17,
+    "time": 19,
     "cover": 0
    }
   },
@@ -1298,7 +1253,7 @@
    "id": "ga.art-culture",
    "name": "Art & Culture",
    "subject": "ga",
-   "pool": 1375,
+   "pool": 1384,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -1306,15 +1261,15 @@
     "keycheck": 2
    },
    "typed": true,
-   "typedShare": 0.783,
-   "withData": 468,
+   "typedShare": 0.778,
+   "withData": 477,
    "target": 150,
    "types": [
     {
      "id": "dances",
      "name": "Classical & folk dances",
      "pool": 349,
-     "withData": 118,
+     "withData": 119,
      "hot": 45,
      "picked": 40
     },
@@ -1322,25 +1277,25 @@
      "id": "music-instruments",
      "name": "Music, instruments & musicians",
      "pool": 311,
-     "withData": 144,
-     "hot": 57,
-     "picked": 44
+     "withData": 149,
+     "hot": 59,
+     "picked": 45
     },
     {
      "id": "festivals",
      "name": "Festivals & fairs",
      "pool": 179,
-     "withData": 74,
-     "hot": 34,
+     "withData": 75,
+     "hot": 33,
      "picked": 25
     },
     {
      "id": "architecture",
      "name": "Temples, monuments & architecture",
      "pool": 141,
-     "withData": 83,
+     "withData": 85,
      "hot": 39,
-     "picked": 28
+     "picked": 27
     },
     {
      "id": "paintings",
@@ -1355,7 +1310,7 @@
      "name": "Other",
      "pool": 35,
      "withData": 14,
-     "hot": 5,
+     "hot": 6,
      "picked": 4
     },
     {
@@ -1371,8 +1326,8 @@
    "missingTypes": [],
    "selected": 150,
    "groups": {
-    "mist": 123,
-    "tough": 27,
+    "mist": 121,
+    "tough": 29,
     "time": 0,
     "cover": 0
    }
@@ -1381,7 +1336,7 @@
    "id": "ga.biology",
    "name": "Science: Biology",
    "subject": "ga",
-   "pool": 1275,
+   "pool": 1294,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -1389,26 +1344,26 @@
     "keycheck": 0
    },
    "typed": false,
-   "typedShare": 0.416,
-   "withData": 275,
+   "typedShare": 0.41,
+   "withData": 281,
    "target": 150,
    "types": [
     {
      "id": "",
      "name": "All questions",
-     "pool": 1275,
-     "withData": 275,
-     "hot": 99,
-     "picked": 99
+     "pool": 1294,
+     "withData": 281,
+     "hot": 104,
+     "picked": 104
     }
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 99,
+   "selected": 104,
    "groups": {
-    "mist": 67,
+    "mist": 70,
     "tough": 16,
-    "time": 16,
+    "time": 18,
     "cover": 0
    }
   },
@@ -1416,7 +1371,7 @@
    "id": "ga.chemistry",
    "name": "Science: Chemistry",
    "subject": "ga",
-   "pool": 1100,
+   "pool": 1121,
    "excluded": {
     "reported": 0,
     "figure": 1,
@@ -1424,24 +1379,24 @@
     "keycheck": 0
    },
    "typed": false,
-   "typedShare": 0.328,
-   "withData": 151,
+   "typedShare": 0.322,
+   "withData": 153,
    "target": 150,
    "types": [
     {
      "id": "",
      "name": "All questions",
-     "pool": 1099,
-     "withData": 151,
-     "hot": 44,
-     "picked": 44
+     "pool": 1120,
+     "withData": 153,
+     "hot": 45,
+     "picked": 45
     }
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 44,
+   "selected": 45,
    "groups": {
-    "mist": 44,
+    "mist": 45,
     "tough": 0,
     "time": 0,
     "cover": 0
@@ -1451,7 +1406,7 @@
    "id": "ga.computer",
    "name": "Computer & Technology",
    "subject": "ga",
-   "pool": 450,
+   "pool": 459,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -1459,25 +1414,25 @@
     "keycheck": 2
    },
    "typed": true,
-   "typedShare": 0.662,
-   "withData": 64,
+   "typedShare": 0.649,
+   "withData": 68,
    "target": 45,
    "types": [
     {
      "id": "software",
      "name": "Software & operating systems",
      "pool": 187,
-     "withData": 38,
-     "hot": 19,
+     "withData": 40,
+     "hot": 17,
      "picked": 16
     },
     {
      "id": "basics",
      "name": "Computer basics & hardware",
      "pool": 63,
-     "withData": 10,
-     "hot": 5,
-     "picked": 5
+     "withData": 12,
+     "hot": 6,
+     "picked": 6
     },
     {
      "id": "other",
@@ -1506,9 +1461,9 @@
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 31,
+   "selected": 32,
    "groups": {
-    "mist": 31,
+    "mist": 32,
     "tough": 0,
     "time": 0,
     "cover": 0
@@ -1518,7 +1473,7 @@
    "id": "ga.current-affairs",
    "name": "Current Affairs",
    "subject": "ga",
-   "pool": 2475,
+   "pool": 2481,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -1526,16 +1481,16 @@
     "keycheck": 12
    },
    "typed": false,
-   "typedShare": 0.522,
-   "withData": 550,
+   "typedShare": 0.521,
+   "withData": 571,
    "target": 150,
    "types": [
     {
      "id": "",
      "name": "All questions",
-     "pool": 2463,
-     "withData": 550,
-     "hot": 350,
+     "pool": 2469,
+     "withData": 571,
+     "hot": 367,
      "picked": 150
     }
    ],
@@ -1543,8 +1498,8 @@
    "missingTypes": [],
    "selected": 150,
    "groups": {
-    "mist": 41,
-    "tough": 109,
+    "mist": 31,
+    "tough": 119,
     "time": 0,
     "cover": 0
    }
@@ -1553,7 +1508,7 @@
    "id": "ga.economics",
    "name": "Economics",
    "subject": "ga",
-   "pool": 1750,
+   "pool": 1770,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -1561,23 +1516,23 @@
     "keycheck": 3
    },
    "typed": true,
-   "typedShare": 0.726,
-   "withData": 635,
+   "typedShare": 0.718,
+   "withData": 643,
    "target": 150,
    "types": [
     {
      "id": "other",
      "name": "Other",
      "pool": 422,
-     "withData": 204,
-     "hot": 73,
+     "withData": 207,
+     "hot": 71,
      "picked": 43
     },
     {
      "id": "schemes-organisations",
      "name": "Economic schemes & organisations",
      "pool": 176,
-     "withData": 88,
+     "withData": 89,
      "hot": 40,
      "picked": 31
     },
@@ -1585,23 +1540,23 @@
      "id": "five-year-plans",
      "name": "Five-year plans & NITI Aayog",
      "pool": 174,
-     "withData": 95,
-     "hot": 29,
+     "withData": 97,
+     "hot": 28,
      "picked": 18
     },
     {
      "id": "fiscal-budget",
      "name": "Budget, taxes & fiscal policy",
      "pool": 165,
-     "withData": 75,
-     "hot": 33,
+     "withData": 76,
+     "hot": 34,
      "picked": 21
     },
     {
      "id": "banking-rbi",
      "name": "Banking, RBI & monetary policy",
      "pool": 128,
-     "withData": 58,
+     "withData": 59,
      "hot": 23,
      "picked": 16
     },
@@ -1610,7 +1565,7 @@
      "name": "National income & GDP",
      "pool": 120,
      "withData": 58,
-     "hot": 18,
+     "hot": 19,
      "picked": 8
     },
     {
@@ -1634,8 +1589,8 @@
    "missingTypes": [],
    "selected": 150,
    "groups": {
-    "mist": 100,
-    "tough": 50,
+    "mist": 99,
+    "tough": 51,
     "time": 0,
     "cover": 0
    }
@@ -1644,7 +1599,7 @@
    "id": "ga.geography-india",
    "name": "Geography: India",
    "subject": "ga",
-   "pool": 1375,
+   "pool": 1377,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -1652,25 +1607,25 @@
     "keycheck": 1
    },
    "typed": true,
-   "typedShare": 0.717,
-   "withData": 524,
+   "typedShare": 0.716,
+   "withData": 535,
    "target": 148,
    "types": [
     {
      "id": "states-borders",
      "name": "States, borders & census",
      "pool": 215,
-     "withData": 91,
-     "hot": 37,
-     "picked": 29
+     "withData": 93,
+     "hot": 43,
+     "picked": 31
     },
     {
      "id": "rivers",
      "name": "Rivers & dams",
      "pool": 137,
-     "withData": 74,
-     "hot": 26,
-     "picked": 20
+     "withData": 76,
+     "hot": 27,
+     "picked": 19
     },
     {
      "id": "minerals-industry",
@@ -1678,22 +1633,22 @@
      "pool": 132,
      "withData": 87,
      "hot": 50,
-     "picked": 36
+     "picked": 34
     },
     {
      "id": "mountains-passes",
      "name": "Mountains, passes & plateaus",
      "pool": 114,
-     "withData": 54,
-     "hot": 23,
+     "withData": 56,
+     "hot": 25,
      "picked": 15
     },
     {
      "id": "soils-agriculture",
      "name": "Soils, crops & agriculture",
      "pool": 107,
-     "withData": 51,
-     "hot": 20,
+     "withData": 52,
+     "hot": 21,
      "picked": 9
     },
     {
@@ -1708,24 +1663,24 @@
      "id": "climate-monsoon",
      "name": "Climate & monsoon",
      "pool": 83,
-     "withData": 50,
-     "hot": 18,
-     "picked": 8
+     "withData": 51,
+     "hot": 17,
+     "picked": 7
     },
     {
      "id": "transport",
      "name": "Transport & ports",
      "pool": 65,
-     "withData": 40,
-     "hot": 18,
-     "picked": 10
+     "withData": 43,
+     "hot": 22,
+     "picked": 12
     },
     {
      "id": "national-parks",
      "name": "National parks & sanctuaries",
      "pool": 45,
      "withData": 32,
-     "hot": 14,
+     "hot": 13,
      "picked": 9
     }
    ],
@@ -1733,8 +1688,8 @@
    "missingTypes": [],
    "selected": 148,
    "groups": {
-    "mist": 110,
-    "tough": 38,
+    "mist": 103,
+    "tough": 45,
     "time": 0,
     "cover": 0
    }
@@ -1743,7 +1698,7 @@
    "id": "ga.geography-world",
    "name": "Geography: World & Physical",
    "subject": "ga",
-   "pool": 500,
+   "pool": 507,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -1751,8 +1706,8 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.744,
-   "withData": 191,
+   "typedShare": 0.734,
+   "withData": 192,
    "target": 56,
    "types": [
     {
@@ -1760,8 +1715,8 @@
      "name": "Landforms & rocks",
      "pool": 84,
      "withData": 53,
-     "hot": 26,
-     "picked": 19
+     "hot": 25,
+     "picked": 20
     },
     {
      "id": "atmosphere",
@@ -1776,8 +1731,8 @@
      "name": "Countries, rivers & places",
      "pool": 77,
      "withData": 36,
-     "hot": 14,
-     "picked": 9
+     "hot": 15,
+     "picked": 8
     },
     {
      "id": "universe-earth",
@@ -1792,14 +1747,14 @@
      "name": "Other",
      "pool": 50,
      "withData": 17,
-     "hot": 9,
+     "hot": 10,
      "picked": 6
     },
     {
      "id": "oceans",
      "name": "Oceans & currents",
      "pool": 33,
-     "withData": 17,
+     "withData": 18,
      "hot": 7,
      "picked": 3
     }
@@ -1818,7 +1773,7 @@
    "id": "ga.history-ancient",
    "name": "History: Ancient India",
    "subject": "ga",
-   "pool": 600,
+   "pool": 618,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -1826,16 +1781,16 @@
     "keycheck": 3
    },
    "typed": true,
-   "typedShare": 0.812,
-   "withData": 289,
+   "typedShare": 0.788,
+   "withData": 296,
    "target": 73,
    "types": [
     {
      "id": "other",
      "name": "Other",
      "pool": 98,
-     "withData": 62,
-     "hot": 26,
+     "withData": 64,
+     "hot": 28,
      "picked": 17
     },
     {
@@ -1844,29 +1799,29 @@
      "pool": 83,
      "withData": 53,
      "hot": 19,
-     "picked": 12
+     "picked": 14
     },
     {
      "id": "maurya",
      "name": "Mauryan empire",
      "pool": 77,
-     "withData": 39,
-     "hot": 12,
+     "withData": 40,
+     "hot": 14,
      "picked": 6
     },
     {
      "id": "indus",
      "name": "Indus Valley Civilisation",
      "pool": 69,
-     "withData": 31,
+     "withData": 33,
      "hot": 14,
-     "picked": 11
+     "picked": 10
     },
     {
      "id": "vedic",
      "name": "Vedic period",
      "pool": 68,
-     "withData": 47,
+     "withData": 49,
      "hot": 15,
      "picked": 12
     },
@@ -1875,16 +1830,16 @@
      "name": "South Indian dynasties",
      "pool": 47,
      "withData": 30,
-     "hot": 10,
-     "picked": 7
+     "hot": 11,
+     "picked": 8
     },
     {
      "id": "buddhism-jainism",
      "name": "Buddhism & Jainism",
      "pool": 45,
      "withData": 27,
-     "hot": 9,
-     "picked": 8
+     "hot": 8,
+     "picked": 6
     }
    ],
    "gaps": [],
@@ -1901,7 +1856,7 @@
    "id": "ga.history-medieval",
    "name": "History: Medieval India",
    "subject": "ga",
-   "pool": 450,
+   "pool": 451,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -1909,8 +1864,8 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.773,
-   "withData": 244,
+   "typedShare": 0.772,
+   "withData": 246,
    "target": 52,
    "types": [
     {
@@ -1918,23 +1873,23 @@
      "name": "Delhi Sultanate",
      "pool": 110,
      "withData": 82,
-     "hot": 33,
-     "picked": 11
+     "hot": 34,
+     "picked": 10
     },
     {
      "id": "mughal",
      "name": "Mughal empire",
      "pool": 101,
-     "withData": 63,
-     "hot": 24,
-     "picked": 14
+     "withData": 65,
+     "hot": 27,
+     "picked": 13
     },
     {
      "id": "other",
      "name": "Other",
      "pool": 47,
      "withData": 35,
-     "hot": 18,
+     "hot": 17,
      "picked": 10
     },
     {
@@ -1942,15 +1897,15 @@
      "name": "Marathas & regional kingdoms",
      "pool": 42,
      "withData": 31,
-     "hot": 19,
-     "picked": 8
+     "hot": 20,
+     "picked": 10
     },
     {
      "id": "vijayanagara-bahmani",
      "name": "Vijayanagara & Bahmani",
      "pool": 32,
      "withData": 24,
-     "hot": 10,
+     "hot": 11,
      "picked": 5
     },
     {
@@ -1958,7 +1913,7 @@
      "name": "Bhakti & Sufi movements",
      "pool": 16,
      "withData": 9,
-     "hot": 4,
+     "hot": 5,
      "picked": 4
     }
    ],
@@ -1966,8 +1921,8 @@
    "missingTypes": [],
    "selected": 52,
    "groups": {
-    "mist": 35,
-    "tough": 17,
+    "mist": 33,
+    "tough": 19,
     "time": 0,
     "cover": 0
    }
@@ -1976,17 +1931,17 @@
    "id": "ga.history-modern",
    "name": "History: Modern India & Freedom Struggle",
    "subject": "ga",
-   "pool": 975,
+   "pool": 994,
    "excluded": {
-    "reported": 0,
+    "reported": 1,
     "figure": 0,
     "duplicate": 0,
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.743,
-   "withData": 390,
-   "target": 109,
+   "typedShare": 0.727,
+   "withData": 392,
+   "target": 108,
    "types": [
     {
      "id": "acts-committees",
@@ -1994,13 +1949,13 @@
      "pool": 126,
      "withData": 74,
      "hot": 31,
-     "picked": 16
+     "picked": 15
     },
     {
      "id": "social-reform",
      "name": "Social & religious reforms",
      "pool": 108,
-     "withData": 60,
+     "withData": 61,
      "hot": 22,
      "picked": 18
     },
@@ -2009,24 +1964,24 @@
      "name": "Revolutionaries & leaders",
      "pool": 107,
      "withData": 60,
-     "hot": 24,
-     "picked": 20
+     "hot": 25,
+     "picked": 19
     },
     {
      "id": "other",
      "name": "Other",
      "pool": 105,
-     "withData": 54,
-     "hot": 25,
+     "withData": 55,
+     "hot": 27,
      "picked": 19
     },
     {
      "id": "british-expansion",
      "name": "British expansion & battles",
      "pool": 75,
-     "withData": 41,
-     "hot": 22,
-     "picked": 17
+     "withData": 42,
+     "hot": 23,
+     "picked": 18
     },
     {
      "id": "newspapers-books",
@@ -2037,18 +1992,18 @@
      "picked": 10
     },
     {
-     "id": "gandhian-movements",
-     "name": "Gandhian movements",
-     "pool": 52,
-     "withData": 28,
-     "hot": 5,
-     "picked": 3
-    },
-    {
      "id": "inc-sessions",
      "name": "INC sessions & moderates / extremists",
      "pool": 51,
      "withData": 24,
+     "hot": 4,
+     "picked": 3
+    },
+    {
+     "id": "gandhian-movements",
+     "name": "Gandhian movements",
+     "pool": 51,
+     "withData": 27,
      "hot": 4,
      "picked": 3
     },
@@ -2063,10 +2018,10 @@
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 109,
+   "selected": 108,
    "groups": {
     "mist": 93,
-    "tough": 16,
+    "tough": 15,
     "time": 0,
     "cover": 0
    }
@@ -2075,7 +2030,7 @@
    "id": "ga.physics",
    "name": "Science: Physics",
    "subject": "ga",
-   "pool": 1225,
+   "pool": 1243,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -2083,25 +2038,25 @@
     "keycheck": 0
    },
    "typed": false,
-   "typedShare": 0.327,
-   "withData": 210,
+   "typedShare": 0.323,
+   "withData": 212,
    "target": 150,
    "types": [
     {
      "id": "",
      "name": "All questions",
-     "pool": 1225,
-     "withData": 210,
-     "hot": 85,
-     "picked": 85
+     "pool": 1243,
+     "withData": 212,
+     "hot": 86,
+     "picked": 86
     }
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 85,
+   "selected": 86,
    "groups": {
     "mist": 56,
-    "tough": 17,
+    "tough": 18,
     "time": 12,
     "cover": 0
    }
@@ -2110,7 +2065,7 @@
    "id": "ga.polity",
    "name": "Polity & Constitution",
    "subject": "ga",
-   "pool": 1800,
+   "pool": 1824,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -2118,16 +2073,16 @@
     "keycheck": 2
    },
    "typed": true,
-   "typedShare": 0.699,
-   "withData": 722,
+   "typedShare": 0.69,
+   "withData": 738,
    "target": 150,
    "types": [
     {
      "id": "fundamental-rights-duties",
      "name": "Fundamental rights, duties & DPSP",
      "pool": 238,
-     "withData": 137,
-     "hot": 35,
+     "withData": 140,
+     "hot": 34,
      "picked": 19
     },
     {
@@ -2136,23 +2091,23 @@
      "pool": 155,
      "withData": 70,
      "hot": 25,
-     "picked": 15
+     "picked": 14
     },
     {
      "id": "other",
      "name": "Other",
      "pool": 139,
-     "withData": 90,
-     "hot": 33,
-     "picked": 24
+     "withData": 92,
+     "hot": 34,
+     "picked": 25
     },
     {
      "id": "judiciary",
      "name": "Judiciary",
      "pool": 121,
-     "withData": 70,
-     "hot": 37,
-     "picked": 23
+     "withData": 73,
+     "hot": 39,
+     "picked": 24
     },
     {
      "id": "schedules-sources",
@@ -2160,29 +2115,29 @@
      "pool": 111,
      "withData": 67,
      "hot": 26,
-     "picked": 18
+     "picked": 14
     },
     {
      "id": "president-pm",
      "name": "President, Vice-President & PM",
      "pool": 111,
-     "withData": 63,
-     "hot": 13,
+     "withData": 65,
+     "hot": 14,
      "picked": 5
     },
     {
      "id": "parliament",
      "name": "Parliament",
      "pool": 102,
-     "withData": 51,
-     "hot": 15,
-     "picked": 9
+     "withData": 53,
+     "hot": 18,
+     "picked": 11
     },
     {
      "id": "amendments",
      "name": "Amendments",
      "pool": 96,
-     "withData": 50,
+     "withData": 51,
      "hot": 18,
      "picked": 10
     },
@@ -2190,7 +2145,7 @@
      "id": "articles",
      "name": "Constitution articles",
      "pool": 95,
-     "withData": 69,
+     "withData": 70,
      "hot": 23,
      "picked": 13
     },
@@ -2198,17 +2153,17 @@
      "id": "bodies",
      "name": "Constitutional & statutory bodies",
      "pool": 91,
-     "withData": 55,
-     "hot": 19,
-     "picked": 14
+     "withData": 57,
+     "hot": 20,
+     "picked": 15
     }
    ],
    "gaps": [],
    "missingTypes": [],
    "selected": 150,
    "groups": {
-    "mist": 107,
-    "tough": 43,
+    "mist": 105,
+    "tough": 45,
     "time": 0,
     "cover": 0
    }
@@ -2217,7 +2172,7 @@
    "id": "ga.static-awards",
    "name": "Static: Awards & Honours",
    "subject": "ga",
-   "pool": 450,
+   "pool": 451,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -2225,7 +2180,7 @@
     "keycheck": 2
    },
    "typed": true,
-   "typedShare": 0.627,
+   "typedShare": 0.625,
    "withData": 123,
    "target": 42,
    "types": [
@@ -2284,7 +2239,7 @@
    "id": "ga.static-books-authors",
    "name": "Static: Books & Authors",
    "subject": "ga",
-   "pool": 325,
+   "pool": 345,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -2292,8 +2247,8 @@
     "keycheck": 2
    },
    "typed": true,
-   "typedShare": 0.745,
-   "withData": 131,
+   "typedShare": 0.701,
+   "withData": 132,
    "target": 36,
    "types": [
     {
@@ -2301,14 +2256,14 @@
      "name": "Indian authors",
      "pool": 180,
      "withData": 110,
-     "hot": 58,
+     "hot": 60,
      "picked": 13
     },
     {
      "id": "autobiographies",
      "name": "Autobiographies & biographies",
      "pool": 39,
-     "withData": 8,
+     "withData": 9,
      "hot": 3,
      "picked": 3
     },
@@ -2378,7 +2333,7 @@
    "id": "ga.static-misc",
    "name": "Static GK: Misc (Dances, Festivals, Symbols, Superlatives)",
    "subject": "ga",
-   "pool": 300,
+   "pool": 303,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -2386,7 +2341,7 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.777,
+   "typedShare": 0.769,
    "withData": 177,
    "target": 35,
    "types": [
@@ -2395,7 +2350,7 @@
      "name": "Places & miscellaneous",
      "pool": 152,
      "withData": 114,
-     "hot": 44,
+     "hot": 45,
      "picked": 13
     },
     {
@@ -2403,7 +2358,7 @@
      "name": "Other",
      "pool": 51,
      "withData": 46,
-     "hot": 29,
+     "hot": 28,
      "picked": 13
     },
     {
@@ -2437,7 +2392,7 @@
    "id": "ga.static-organizations",
    "name": "National & International Organizations",
    "subject": "ga",
-   "pool": 200,
+   "pool": 218,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -2445,7 +2400,7 @@
     "keycheck": 1
    },
    "typed": true,
-   "typedShare": 0.76,
+   "typedShare": 0.697,
    "withData": 107,
    "target": 25,
    "types": [
@@ -2454,7 +2409,7 @@
      "name": "Other",
      "pool": 113,
      "withData": 75,
-     "hot": 38,
+     "hot": 37,
      "picked": 9
     },
     {
@@ -2462,8 +2417,8 @@
      "name": "Founding & heads",
      "pool": 23,
      "withData": 20,
-     "hot": 13,
-     "picked": 8
+     "hot": 12,
+     "picked": 7
     },
     {
      "id": "headquarters",
@@ -2471,7 +2426,7 @@
      "pool": 16,
      "withData": 12,
      "hot": 10,
-     "picked": 8
+     "picked": 9
     }
    ],
    "gaps": [],
@@ -2488,7 +2443,7 @@
    "id": "ga.static-schemes",
    "name": "Govt Schemes",
    "subject": "ga",
-   "pool": 600,
+   "pool": 615,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -2496,7 +2451,7 @@
     "keycheck": 2
    },
    "typed": true,
-   "typedShare": 0.707,
+   "typedShare": 0.689,
    "withData": 222,
    "target": 64,
    "types": [
@@ -2505,7 +2460,7 @@
      "name": "Other",
      "pool": 183,
      "withData": 92,
-     "hot": 39,
+     "hot": 40,
      "picked": 23
     },
     {
@@ -2529,8 +2484,8 @@
    "missingTypes": [],
    "selected": 64,
    "groups": {
-    "mist": 48,
-    "tough": 16,
+    "mist": 46,
+    "tough": 18,
     "time": 0,
     "cover": 0
    }
@@ -2539,7 +2494,7 @@
    "id": "ga.static-sports",
    "name": "Static: Sports",
    "subject": "ga",
-   "pool": 1300,
+   "pool": 1320,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -2547,41 +2502,41 @@
     "keycheck": 6
    },
    "typed": true,
-   "typedShare": 0.725,
-   "withData": 459,
+   "typedShare": 0.714,
+   "withData": 472,
    "target": 141,
    "types": [
     {
      "id": "events-venues",
      "name": "Events & venues",
      "pool": 367,
-     "withData": 174,
-     "hot": 84,
+     "withData": 178,
+     "hot": 88,
      "picked": 50
     },
     {
      "id": "players",
      "name": "Players & records",
      "pool": 242,
-     "withData": 106,
-     "hot": 35,
-     "picked": 32
+     "withData": 110,
+     "hot": 37,
+     "picked": 33
     },
     {
      "id": "terms-equipment",
      "name": "Terms & equipment",
      "pool": 211,
-     "withData": 109,
-     "hot": 47,
-     "picked": 39
+     "withData": 112,
+     "hot": 48,
+     "picked": 36
     },
     {
      "id": "other",
      "name": "Other",
      "pool": 86,
-     "withData": 51,
-     "hot": 19,
-     "picked": 14
+     "withData": 53,
+     "hot": 21,
+     "picked": 16
     },
     {
      "id": "trophies",
@@ -2596,8 +2551,8 @@
    "missingTypes": [],
    "selected": 141,
    "groups": {
-    "mist": 92,
-    "tough": 49,
+    "mist": 90,
+    "tough": 51,
     "time": 0,
     "cover": 0
    }
@@ -2606,7 +2561,7 @@
    "id": "hindi.anek-shabd",
    "name": "वाक्यांश के लिए एक शब्द (One Word Substitution)",
    "subject": "hindi",
-   "pool": 250,
+   "pool": 257,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -2616,12 +2571,12 @@
    "typed": true,
    "typedShare": 1.0,
    "withData": 0,
-   "target": 38,
+   "target": 39,
    "types": [
     {
      "id": "bhav-kriya",
      "name": "भाव व क्रिया",
-     "pool": 93,
+     "pool": 96,
      "withData": 0,
      "hot": 0,
      "picked": 2
@@ -2629,7 +2584,7 @@
     {
      "id": "sthan-vastu",
      "name": "स्थान व वस्तु",
-     "pool": 79,
+     "pool": 82,
      "withData": 0,
      "hot": 0,
      "picked": 2
@@ -2637,7 +2592,7 @@
     {
      "id": "vyakti",
      "name": "व्यक्ति / कर्ता",
-     "pool": 47,
+     "pool": 48,
      "withData": 0,
      "hot": 0,
      "picked": 3
@@ -2700,22 +2655,22 @@
    "id": "hindi.gadyansh",
    "name": "अपठित गद्यांश (Reading Comprehension)",
    "subject": "hindi",
-   "pool": 425,
+   "pool": 449,
    "excluded": {
     "reported": 0,
     "figure": 0,
-    "duplicate": 16,
+    "duplicate": 12,
     "keycheck": 1
    },
    "typed": true,
    "typedShare": 0.998,
    "withData": 24,
-   "target": 64,
+   "target": 67,
    "types": [
     {
      "id": "tathya",
      "name": "तथ्य आधारित प्रश्न",
-     "pool": 190,
+     "pool": 211,
      "withData": 7,
      "hot": 2,
      "picked": 3
@@ -2739,7 +2694,7 @@
     {
      "id": "shirshak-bhav",
      "name": "शीर्षक / मुख्य भाव",
-     "pool": 46,
+     "pool": 49,
      "withData": 1,
      "hot": 0,
      "picked": 3
@@ -2802,7 +2757,7 @@
    "id": "hindi.paryayvachi",
    "name": "पर्यायवाची शब्द (Synonyms)",
    "subject": "hindi",
-   "pool": 100,
+   "pool": 108,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -2811,15 +2766,15 @@
    },
    "typed": true,
    "typedShare": 1.0,
-   "withData": 0,
+   "withData": 25,
    "target": 25,
    "types": [
     {
      "id": "shabd",
      "name": "पर्यायवाची शब्द",
-     "pool": 99,
-     "withData": 0,
-     "hot": 0,
+     "pool": 107,
+     "withData": 25,
+     "hot": 18,
      "picked": 9
     },
     {
@@ -2845,11 +2800,11 @@
    "id": "hindi.rikt-sthan",
    "name": "रिक्त स्थान की पूर्ति (Fill in the Blanks)",
    "subject": "hindi",
-   "pool": 25,
+   "pool": 48,
    "excluded": {
     "reported": 0,
     "figure": 0,
-    "duplicate": 8,
+    "duplicate": 5,
     "keycheck": 0
    },
    "typed": false,
@@ -2860,7 +2815,7 @@
     {
      "id": "",
      "name": "All questions",
-     "pool": 25,
+     "pool": 48,
      "withData": 0,
      "hot": 0,
      "picked": 10
@@ -2877,10 +2832,31 @@
    }
   },
   {
+   "id": "hindi.sandhi",
+   "name": "संधि एवं संधि-विच्छेद (Sandhi)",
+   "subject": "hindi",
+   "pool": 7,
+   "excluded": {
+    "reported": 0,
+    "figure": 0,
+    "duplicate": 0,
+    "keycheck": 0
+   },
+   "typed": false,
+   "typedShare": 0.0,
+   "withData": 0,
+   "target": 7,
+   "selected": 0,
+   "groups": {},
+   "types": [],
+   "gaps": [],
+   "note": "only 7 usable PYQs (needs 10)"
+  },
+  {
    "id": "hindi.shabd-bhed",
    "name": "तत्सम-तद्भव, देशज-विदेशज शब्द (Word Origin)",
    "subject": "hindi",
-   "pool": 50,
+   "pool": 69,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -2895,7 +2871,7 @@
     {
      "id": "tatsam-tadbhav",
      "name": "तत्सम-तद्भव",
-     "pool": 34,
+     "pool": 49,
      "withData": 0,
      "hot": 0,
      "picked": 3
@@ -2903,7 +2879,7 @@
     {
      "id": "deshaj-videshaj",
      "name": "देशज-विदेशज",
-     "pool": 12,
+     "pool": 15,
      "withData": 0,
      "hot": 0,
      "picked": 4
@@ -2911,7 +2887,7 @@
     {
      "id": "other",
      "name": "अन्य",
-     "pool": 4,
+     "pool": 5,
      "withData": 0,
      "hot": 0,
      "picked": 3
@@ -2928,14 +2904,77 @@
    }
   },
   {
-   "id": "hindi.vakya-shuddhi",
-   "name": "वाक्य शुद्धि / अशुद्ध वाक्य (Sentence Correction)",
+   "id": "hindi.upsarg-pratyay",
+   "name": "उपसर्ग एवं प्रत्यय (Upsarg & Pratyay)",
    "subject": "hindi",
-   "pool": 125,
+   "pool": 9,
    "excluded": {
     "reported": 0,
     "figure": 0,
-    "duplicate": 1,
+    "duplicate": 0,
+    "keycheck": 0
+   },
+   "typed": false,
+   "typedShare": 0.0,
+   "withData": 0,
+   "target": 9,
+   "selected": 0,
+   "groups": {},
+   "types": [],
+   "gaps": [],
+   "note": "only 9 usable PYQs (needs 10)"
+  },
+  {
+   "id": "hindi.vakya-bhed",
+   "name": "वाक्य भेद एवं रचनांतरण (Sentence Types)",
+   "subject": "hindi",
+   "pool": 6,
+   "excluded": {
+    "reported": 0,
+    "figure": 0,
+    "duplicate": 0,
+    "keycheck": 0
+   },
+   "typed": false,
+   "typedShare": 0.0,
+   "withData": 0,
+   "target": 6,
+   "selected": 0,
+   "groups": {},
+   "types": [],
+   "gaps": [],
+   "note": "only 6 usable PYQs (needs 10)"
+  },
+  {
+   "id": "hindi.vakya-kram",
+   "name": "वाक्य क्रम / वाक्य विन्यास (Sentence Rearrangement)",
+   "subject": "hindi",
+   "pool": 1,
+   "excluded": {
+    "reported": 0,
+    "figure": 0,
+    "duplicate": 0,
+    "keycheck": 0
+   },
+   "typed": false,
+   "typedShare": 0.0,
+   "withData": 0,
+   "target": 1,
+   "selected": 0,
+   "groups": {},
+   "types": [],
+   "gaps": [],
+   "note": "only 1 usable PYQs (needs 10)"
+  },
+  {
+   "id": "hindi.vakya-shuddhi",
+   "name": "वाक्य शुद्धि / अशुद्ध वाक्य (Sentence Correction)",
+   "subject": "hindi",
+   "pool": 141,
+   "excluded": {
+    "reported": 0,
+    "figure": 0,
+    "duplicate": 0,
     "keycheck": 0
    },
    "typed": true,
@@ -2946,7 +2985,7 @@
     {
      "id": "ashuddh-ansh",
      "name": "अशुद्ध अंश",
-     "pool": 48,
+     "pool": 55,
      "withData": 0,
      "hot": 0,
      "picked": 3
@@ -2954,7 +2993,7 @@
     {
      "id": "other",
      "name": "अन्य",
-     "pool": 42,
+     "pool": 44,
      "withData": 0,
      "hot": 0,
      "picked": 3
@@ -2962,7 +3001,7 @@
     {
      "id": "shuddh-vakya",
      "name": "शुद्ध वाक्य चुनें",
-     "pool": 35,
+     "pool": 42,
      "withData": 0,
      "hot": 0,
      "picked": 4
@@ -2982,7 +3021,7 @@
    "id": "hindi.vartani",
    "name": "शुद्ध वर्तनी (Spelling)",
    "subject": "hindi",
-   "pool": 175,
+   "pool": 190,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -2992,12 +3031,12 @@
    "typed": true,
    "typedShare": 0.989,
    "withData": 23,
-   "target": 26,
+   "target": 28,
    "types": [
     {
      "id": "shuddh",
      "name": "शुद्ध वर्तनी",
-     "pool": 129,
+     "pool": 142,
      "withData": 10,
      "hot": 3,
      "picked": 4
@@ -3005,7 +3044,7 @@
     {
      "id": "ashuddh",
      "name": "अशुद्ध वर्तनी",
-     "pool": 43,
+     "pool": 45,
      "withData": 13,
      "hot": 3,
      "picked": 5
@@ -3033,7 +3072,7 @@
    "id": "hindi.vilom",
    "name": "विलोम शब्द (Antonyms)",
    "subject": "hindi",
-   "pool": 100,
+   "pool": 119,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -3048,7 +3087,7 @@
     {
      "id": "shabd",
      "name": "विलोम शब्द",
-     "pool": 100,
+     "pool": 119,
      "withData": 25,
      "hot": 6,
      "picked": 10
@@ -3072,7 +3111,7 @@
    "excluded": {
     "reported": 0,
     "figure": 0,
-    "duplicate": 0,
+    "duplicate": 1,
     "keycheck": 0
    },
    "typed": true,
@@ -3127,7 +3166,7 @@
    "id": "quant.ages",
    "name": "Age",
    "subject": "quant",
-   "pool": 225,
+   "pool": 236,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -3135,26 +3174,26 @@
     "keycheck": 0
    },
    "typed": false,
-   "typedShare": 0.52,
-   "withData": 62,
-   "target": 34,
+   "typedShare": 0.517,
+   "withData": 68,
+   "target": 35,
    "types": [
     {
      "id": "",
      "name": "All questions",
-     "pool": 225,
-     "withData": 62,
-     "hot": 22,
-     "picked": 22
+     "pool": 236,
+     "withData": 68,
+     "hot": 24,
+     "picked": 24
     }
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 22,
+   "selected": 24,
    "groups": {
     "mist": 0,
     "tough": 0,
-    "time": 22,
+    "time": 24,
     "cover": 0
    }
   },
@@ -3162,7 +3201,7 @@
    "id": "quant.algebra",
    "name": "Algebraic Expression & Identities",
    "subject": "quant",
-   "pool": 625,
+   "pool": 648,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -3170,17 +3209,17 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.752,
-   "withData": 297,
+   "typedShare": 0.725,
+   "withData": 304,
    "target": 70,
    "types": [
     {
      "id": "linear-equations",
      "name": "Linear equations & simultaneous equations",
      "pool": 108,
-     "withData": 56,
-     "hot": 18,
-     "picked": 18
+     "withData": 60,
+     "hot": 22,
+     "picked": 22
     },
     {
      "id": "x-plus-1-by-x",
@@ -3202,9 +3241,9 @@
      "id": "other",
      "name": "Other",
      "pool": 50,
-     "withData": 31,
-     "hot": 4,
-     "picked": 4
+     "withData": 33,
+     "hot": 5,
+     "picked": 5
     },
     {
      "id": "cube-identities",
@@ -3218,7 +3257,7 @@
      "id": "surd-expression",
      "name": "Expressions with surds (x = √a + √b)",
      "pool": 35,
-     "withData": 30,
+     "withData": 31,
      "hot": 11,
      "picked": 11
     },
@@ -3245,11 +3284,11 @@
    "missingTypes": [
     "max-min"
    ],
-   "selected": 65,
+   "selected": 70,
    "groups": {
-    "mist": 20,
+    "mist": 19,
     "tough": 0,
-    "time": 45,
+    "time": 51,
     "cover": 0
    }
   },
@@ -3257,7 +3296,7 @@
    "id": "quant.algebraic-formula",
    "name": "Algebraic Formula",
    "subject": "quant",
-   "pool": 300,
+   "pool": 317,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -3265,7 +3304,7 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.66,
+   "typedShare": 0.625,
    "withData": 108,
    "target": 30,
    "types": [
@@ -3282,7 +3321,7 @@
      "name": "a³ ± b³ & (a ± b)³ identities",
      "pool": 57,
      "withData": 46,
-     "hot": 15,
+     "hot": 16,
      "picked": 11
     },
     {
@@ -3324,15 +3363,15 @@
    "groups": {
     "mist": 0,
     "tough": 0,
-    "time": 15,
-    "cover": 15
+    "time": 16,
+    "cover": 14
    }
   },
   {
    "id": "quant.algebraic-result",
    "name": "Algebraic Result",
    "subject": "quant",
-   "pool": 25,
+   "pool": 34,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -3340,7 +3379,7 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.88,
+   "typedShare": 0.647,
    "withData": 22,
    "target": 22,
    "types": [
@@ -3349,7 +3388,7 @@
      "name": "Value from symmetric conditions",
      "pool": 19,
      "withData": 19,
-     "hot": 8,
+     "hot": 7,
      "picked": 8
     },
     {
@@ -3381,7 +3420,7 @@
    "id": "quant.average",
    "name": "Average",
    "subject": "quant",
-   "pool": 750,
+   "pool": 774,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -3389,8 +3428,8 @@
     "keycheck": 1
    },
    "typed": true,
-   "typedShare": 0.76,
-   "withData": 261,
+   "typedShare": 0.736,
+   "withData": 262,
    "target": 86,
    "types": [
     {
@@ -3399,22 +3438,22 @@
      "pool": 136,
      "withData": 48,
      "hot": 12,
-     "picked": 12
+     "picked": 11
     },
     {
      "id": "weighted",
      "name": "Weighted average of groups",
      "pool": 135,
-     "withData": 63,
-     "hot": 26,
-     "picked": 26
+     "withData": 64,
+     "hot": 28,
+     "picked": 28
     },
     {
      "id": "replacement",
      "name": "Average after replacing / adding a person",
      "pool": 122,
      "withData": 63,
-     "hot": 17,
+     "hot": 18,
      "picked": 15
     },
     {
@@ -3431,14 +3470,14 @@
      "pool": 58,
      "withData": 27,
      "hot": 15,
-     "picked": 15
+     "picked": 14
     },
     {
      "id": "wrongly-noted",
      "name": "Wrongly noted value corrected",
      "pool": 22,
      "withData": 15,
-     "hot": 5,
+     "hot": 6,
      "picked": 5
     },
     {
@@ -3466,9 +3505,9 @@
    ],
    "selected": 86,
    "groups": {
-    "mist": 26,
+    "mist": 27,
     "tough": 0,
-    "time": 60,
+    "time": 59,
     "cover": 0
    }
   },
@@ -3476,7 +3515,7 @@
    "id": "quant.boat-stream",
    "name": "Boat & Stream",
    "subject": "quant",
-   "pool": 100,
+   "pool": 123,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -3484,8 +3523,8 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.83,
-   "withData": 44,
+   "typedShare": 0.707,
+   "withData": 47,
    "target": 25,
    "types": [
     {
@@ -3499,16 +3538,16 @@
     {
      "id": "round-trip",
      "name": "Round trip / total time",
-     "pool": 18,
-     "withData": 6,
-     "hot": 3,
-     "picked": 3
+     "pool": 20,
+     "withData": 8,
+     "hot": 4,
+     "picked": 4
     },
     {
      "id": "time-up-down",
      "name": "Time upstream vs downstream",
-     "pool": 16,
-     "withData": 12,
+     "pool": 18,
+     "withData": 13,
      "hot": 3,
      "picked": 3
     },
@@ -3523,10 +3562,10 @@
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 16,
+   "selected": 17,
    "groups": {
     "mist": 0,
-    "tough": 16,
+    "tough": 17,
     "time": 0,
     "cover": 0
    }
@@ -3535,7 +3574,7 @@
    "id": "quant.compound-interest",
    "name": "Compound Interest",
    "subject": "quant",
-   "pool": 425,
+   "pool": 443,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -3543,16 +3582,16 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.654,
-   "withData": 139,
+   "typedShare": 0.628,
+   "withData": 142,
    "target": 42,
    "types": [
     {
      "id": "basic",
      "name": "Basic CI & amount",
      "pool": 107,
-     "withData": 67,
-     "hot": 29,
+     "withData": 69,
+     "hot": 31,
      "picked": 15
     },
     {
@@ -3560,7 +3599,7 @@
      "name": "Other",
      "pool": 58,
      "withData": 20,
-     "hot": 10,
+     "hot": 11,
      "picked": 8
     },
     {
@@ -3576,16 +3615,16 @@
      "name": "Half-yearly / quarterly compounding",
      "pool": 42,
      "withData": 15,
-     "hot": 6,
-     "picked": 4
+     "hot": 7,
+     "picked": 3
     },
     {
      "id": "times-amount",
      "name": "Sum becomes n times",
      "pool": 16,
-     "withData": 12,
-     "hot": 3,
-     "picked": 2
+     "withData": 13,
+     "hot": 4,
+     "picked": 3
     },
     {
      "id": "installments",
@@ -3609,8 +3648,8 @@
    "selected": 42,
    "groups": {
     "mist": 12,
-    "tough": 10,
-    "time": 20,
+    "tough": 11,
+    "time": 19,
     "cover": 0
    }
   },
@@ -3618,7 +3657,7 @@
    "id": "quant.coordinate-geometry",
    "name": "Co-ordinate Geometry",
    "subject": "quant",
-   "pool": 125,
+   "pool": 146,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -3626,8 +3665,8 @@
     "keycheck": 1
    },
    "typed": true,
-   "typedShare": 0.768,
-   "withData": 91,
+   "typedShare": 0.658,
+   "withData": 92,
    "target": 25,
    "types": [
     {
@@ -3642,9 +3681,9 @@
      "id": "parallel-perpendicular",
      "name": "Parallel & perpendicular lines",
      "pool": 15,
-     "withData": 14,
-     "hot": 3,
-     "picked": 2
+     "withData": 15,
+     "hot": 4,
+     "picked": 3
     },
     {
      "id": "distance-section",
@@ -3652,7 +3691,7 @@
      "pool": 14,
      "withData": 13,
      "hot": 4,
-     "picked": 4
+     "picked": 3
     },
     {
      "id": "other",
@@ -3667,7 +3706,7 @@
      "name": "Intercepts & points on axes",
      "pool": 11,
      "withData": 9,
-     "hot": 1,
+     "hot": 0,
      "picked": 2
     },
     {
@@ -3683,17 +3722,17 @@
    "missingTypes": [],
    "selected": 25,
    "groups": {
-    "mist": 25,
+    "mist": 0,
     "tough": 0,
     "time": 0,
-    "cover": 0
+    "cover": 25
    }
   },
   {
    "id": "quant.data-interpretation",
    "name": "Data Interpretation",
    "subject": "quant",
-   "pool": 925,
+   "pool": 936,
    "excluded": {
     "reported": 0,
     "figure": 3,
@@ -3701,7 +3740,7 @@
     "keycheck": 1
    },
    "typed": true,
-   "typedShare": 0.705,
+   "typedShare": 0.697,
    "withData": 400,
    "target": 98,
    "types": [
@@ -3726,8 +3765,8 @@
      "name": "Pie chart",
      "pool": 150,
      "withData": 82,
-     "hot": 22,
-     "picked": 18
+     "hot": 23,
+     "picked": 17
     },
     {
      "id": "line-graph",
@@ -3742,8 +3781,8 @@
      "name": "Other",
      "pool": 11,
      "withData": 11,
-     "hot": 6,
-     "picked": 3
+     "hot": 7,
+     "picked": 4
     },
     {
      "id": "mixed-graph",
@@ -3758,9 +3797,9 @@
    "missingTypes": [],
    "selected": 98,
    "groups": {
-    "mist": 28,
+    "mist": 30,
     "tough": 49,
-    "time": 21,
+    "time": 19,
     "cover": 0
    }
   },
@@ -3768,7 +3807,7 @@
    "id": "quant.decimal-fraction",
    "name": "Decimal & Fraction",
    "subject": "quant",
-   "pool": 250,
+   "pool": 271,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -3776,17 +3815,17 @@
     "keycheck": 1
    },
    "typed": true,
-   "typedShare": 0.844,
-   "withData": 116,
+   "typedShare": 0.779,
+   "withData": 118,
    "target": 32,
    "types": [
     {
      "id": "decimal-simplify",
      "name": "Decimal simplification",
      "pool": 80,
-     "withData": 48,
-     "hot": 6,
-     "picked": 6
+     "withData": 49,
+     "hot": 7,
+     "picked": 7
     },
     {
      "id": "other",
@@ -3808,7 +3847,7 @@
      "id": "recurring-decimal",
      "name": "Recurring decimals to fraction",
      "pool": 13,
-     "withData": 9,
+     "withData": 10,
      "hot": 5,
      "picked": 5
     },
@@ -3831,11 +3870,11 @@
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 29,
+   "selected": 30,
    "groups": {
     "mist": 0,
     "tough": 0,
-    "time": 18,
+    "time": 19,
     "cover": 11
    }
   },
@@ -3843,7 +3882,7 @@
    "id": "quant.discount",
    "name": "Discount",
    "subject": "quant",
-   "pool": 800,
+   "pool": 820,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -3851,15 +3890,15 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.708,
-   "withData": 271,
+   "typedShare": 0.69,
+   "withData": 274,
    "target": 85,
    "types": [
     {
      "id": "discount-and-profit",
      "name": "Discount with profit / loss %",
      "pool": 196,
-     "withData": 99,
+     "withData": 100,
      "hot": 35,
      "picked": 30
     },
@@ -3867,7 +3906,7 @@
      "id": "successive-discount",
      "name": "Successive discounts & equivalent discount",
      "pool": 144,
-     "withData": 70,
+     "withData": 71,
      "hot": 13,
      "picked": 13
     },
@@ -3883,9 +3922,9 @@
      "id": "compare-schemes",
      "name": "Compare discount schemes",
      "pool": 47,
-     "withData": 14,
-     "hot": 4,
-     "picked": 4
+     "withData": 15,
+     "hot": 5,
+     "picked": 5
     },
     {
      "id": "mark-up",
@@ -3914,11 +3953,11 @@
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 68,
+   "selected": 69,
    "groups": {
-    "mist": 13,
-    "tough": 16,
-    "time": 39,
+    "mist": 11,
+    "tough": 17,
+    "time": 41,
     "cover": 0
    }
   },
@@ -3926,82 +3965,42 @@
    "id": "quant.divisibility",
    "name": "Rule of Divisibility",
    "subject": "quant",
-   "pool": 300,
+   "pool": 313,
    "excluded": {
     "reported": 0,
     "figure": 0,
     "duplicate": 0,
     "keycheck": 1
    },
-   "typed": true,
-   "typedShare": 0.613,
-   "withData": 115,
-   "target": 28,
+   "typed": false,
+   "typedShare": 0.594,
+   "withData": 121,
+   "target": 47,
    "types": [
     {
-     "id": "missing-digit",
-     "name": "Find the missing digit for divisibility",
-     "pool": 77,
-     "withData": 53,
-     "hot": 18,
-     "picked": 10
-    },
-    {
-     "id": "rules",
-     "name": "Divisibility rules (by 3, 4, 7, 8, 9, 11…)",
-     "pool": 74,
-     "withData": 39,
-     "hot": 4,
-     "picked": 4
-    },
-    {
-     "id": "least-to-add",
-     "name": "Least number to add / subtract to make divisible",
-     "pool": 17,
-     "withData": 12,
-     "hot": 3,
-     "picked": 3
-    },
-    {
-     "id": "other",
-     "name": "Other",
-     "pool": 6,
-     "withData": 3,
-     "hot": 2,
-     "picked": 2
-    },
-    {
-     "id": "count-divisible",
-     "name": "How many numbers are divisible in a range",
-     "pool": 6,
-     "withData": 4,
-     "hot": 2,
-     "picked": 2
-    },
-    {
-     "id": "divisible-expression",
-     "name": "Divisibility of expressions (aⁿ ± bⁿ)",
-     "pool": 4,
-     "withData": 4,
-     "hot": 1,
-     "picked": 2
+     "id": "",
+     "name": "All questions",
+     "pool": 312,
+     "withData": 121,
+     "hot": 30,
+     "picked": 30
     }
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 23,
+   "selected": 30,
    "groups": {
     "mist": 0,
     "tough": 0,
-    "time": 0,
-    "cover": 23
+    "time": 18,
+    "cover": 12
    }
   },
   {
    "id": "quant.geometry",
    "name": "Geometry & Circle",
    "subject": "quant",
-   "pool": 1350,
+   "pool": 1364,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -4009,8 +4008,8 @@
     "keycheck": 1
    },
    "typed": true,
-   "typedShare": 0.707,
-   "withData": 810,
+   "typedShare": 0.7,
+   "withData": 812,
    "target": 143,
    "types": [
     {
@@ -4018,8 +4017,8 @@
      "name": "Tangents & secants",
      "pool": 209,
      "withData": 191,
-     "hot": 66,
-     "picked": 38
+     "hot": 65,
+     "picked": 36
     },
     {
      "id": "circle-chords",
@@ -4034,15 +4033,15 @@
      "name": "Similar triangles & proportionality",
      "pool": 116,
      "withData": 101,
-     "hot": 36,
-     "picked": 16
+     "hot": 37,
+     "picked": 17
     },
     {
      "id": "triangle-angles",
      "name": "Triangle angles & angle bisectors",
      "pool": 104,
      "withData": 77,
-     "hot": 21,
+     "hot": 22,
      "picked": 10
     },
     {
@@ -4050,8 +4049,8 @@
      "name": "Triangle centres (centroid, incentre, orthocentre, circumcentre)",
      "pool": 81,
      "withData": 74,
-     "hot": 34,
-     "picked": 16
+     "hot": 36,
+     "picked": 18
     },
     {
      "id": "cyclic-quadrilateral",
@@ -4059,7 +4058,7 @@
      "pool": 69,
      "withData": 67,
      "hot": 24,
-     "picked": 17
+     "picked": 16
     },
     {
      "id": "other",
@@ -4073,7 +4072,7 @@
      "id": "polygons",
      "name": "Polygons (interior / exterior angles, diagonals)",
      "pool": 51,
-     "withData": 41,
+     "withData": 42,
      "hot": 14,
      "picked": 4
     },
@@ -4097,8 +4096,8 @@
      "id": "quadrilaterals",
      "name": "Parallelograms, rhombus & trapezium",
      "pool": 36,
-     "withData": 19,
-     "hot": 12,
+     "withData": 20,
+     "hot": 13,
      "picked": 8
     }
    ],
@@ -4106,8 +4105,8 @@
    "missingTypes": [],
    "selected": 143,
    "groups": {
-    "mist": 72,
-    "tough": 60,
+    "mist": 74,
+    "tough": 58,
     "time": 11,
     "cover": 0
    }
@@ -4116,7 +4115,7 @@
    "id": "quant.height-distance",
    "name": "Height & Distance",
    "subject": "quant",
-   "pool": 150,
+   "pool": 169,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -4124,8 +4123,8 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.76,
-   "withData": 88,
+   "typedShare": 0.675,
+   "withData": 90,
    "target": 25,
    "types": [
     {
@@ -4140,7 +4139,7 @@
      "id": "single-angle",
      "name": "Single angle of elevation / depression",
      "pool": 35,
-     "withData": 22,
+     "withData": 24,
      "hot": 3,
      "picked": 3
     },
@@ -4149,8 +4148,8 @@
      "name": "Tower with flagstaff / building",
      "pool": 17,
      "withData": 15,
-     "hot": 9,
-     "picked": 8
+     "hot": 8,
+     "picked": 7
     },
     {
      "id": "shadow",
@@ -4171,19 +4170,19 @@
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 25,
+   "selected": 24,
    "groups": {
     "mist": 0,
-    "tough": 10,
+    "tough": 0,
     "time": 0,
-    "cover": 15
+    "cover": 24
    }
   },
   {
    "id": "quant.lcm-hcf",
    "name": "LCM & HCF",
    "subject": "quant",
-   "pool": 475,
+   "pool": 495,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -4191,8 +4190,8 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.688,
-   "withData": 93,
+   "typedShare": 0.661,
+   "withData": 96,
    "target": 49,
    "types": [
     {
@@ -4216,14 +4215,14 @@
      "name": "Word problems (bells, tiles, rows, tracks)",
      "pool": 52,
      "withData": 12,
-     "hot": 6,
-     "picked": 6
+     "hot": 7,
+     "picked": 7
     },
     {
      "id": "product-relation",
      "name": "HCF × LCM = product of two numbers",
      "pool": 50,
-     "withData": 14,
+     "withData": 15,
      "hot": 5,
      "picked": 5
     },
@@ -4231,7 +4230,7 @@
      "id": "ratio-with-hcf",
      "name": "Numbers in a ratio with given HCF / LCM",
      "pool": 50,
-     "withData": 10,
+     "withData": 12,
      "hot": 1,
      "picked": 2
     },
@@ -4240,8 +4239,8 @@
      "name": "HCF / LCM of fractions & decimals",
      "pool": 20,
      "withData": 4,
-     "hot": 3,
-     "picked": 3
+     "hot": 2,
+     "picked": 2
     },
     {
      "id": "other",
@@ -4256,9 +4255,9 @@
    "missingTypes": [],
    "selected": 33,
    "groups": {
-    "mist": 19,
+    "mist": 18,
     "tough": 0,
-    "time": 14,
+    "time": 15,
     "cover": 0
    }
   },
@@ -4266,7 +4265,7 @@
    "id": "quant.mensuration",
    "name": "Mensuration (2D & 3D)",
    "subject": "quant",
-   "pool": 1900,
+   "pool": 1918,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -4274,8 +4273,8 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.651,
-   "withData": 841,
+   "typedShare": 0.644,
+   "withData": 843,
    "target": 150,
    "types": [
     {
@@ -4283,55 +4282,55 @@
      "name": "Rectangle, square, rhombus & trapezium",
      "pool": 199,
      "withData": 91,
-     "hot": 23,
-     "picked": 7
+     "hot": 21,
+     "picked": 6
     },
     {
      "id": "sphere-hemisphere",
      "name": "Sphere & hemisphere",
      "pool": 143,
      "withData": 89,
-     "hot": 43,
-     "picked": 23
+     "hot": 40,
+     "picked": 21
     },
     {
      "id": "circle-area",
      "name": "Circle, sector & ring",
      "pool": 133,
      "withData": 123,
-     "hot": 34,
-     "picked": 18
+     "hot": 35,
+     "picked": 19
     },
     {
      "id": "cone-frustum",
      "name": "Cone & frustum",
      "pool": 124,
      "withData": 75,
-     "hot": 32,
-     "picked": 12
+     "hot": 30,
+     "picked": 11
     },
     {
      "id": "cylinder",
      "name": "Cylinder & hollow cylinder",
      "pool": 123,
-     "withData": 74,
-     "hot": 25,
-     "picked": 12
+     "withData": 75,
+     "hot": 28,
+     "picked": 13
     },
     {
      "id": "melt-recast",
      "name": "Melting & recasting",
      "pool": 113,
-     "withData": 68,
-     "hot": 27,
-     "picked": 11
+     "withData": 69,
+     "hot": 30,
+     "picked": 14
     },
     {
      "id": "cube-cuboid",
      "name": "Cube & cuboid",
      "pool": 110,
      "withData": 84,
-     "hot": 36,
+     "hot": 37,
      "picked": 20
     },
     {
@@ -4339,7 +4338,7 @@
      "name": "Prism & pyramid",
      "pool": 93,
      "withData": 93,
-     "hot": 43,
+     "hot": 44,
      "picked": 16
     },
     {
@@ -4364,14 +4363,14 @@
      "pool": 38,
      "withData": 30,
      "hot": 15,
-     "picked": 7
+     "picked": 6
     },
     {
      "id": "path-around",
      "name": "Paths, borders & cost of fencing",
      "pool": 31,
      "withData": 22,
-     "hot": 10,
+     "hot": 11,
      "picked": 8
     }
    ],
@@ -4379,9 +4378,9 @@
    "missingTypes": [],
    "selected": 150,
    "groups": {
-    "mist": 64,
+    "mist": 63,
     "tough": 62,
-    "time": 24,
+    "time": 25,
     "cover": 0
    }
   },
@@ -4389,7 +4388,7 @@
    "id": "quant.mixture-alligation",
    "name": "Mixture & Alligation",
    "subject": "quant",
-   "pool": 300,
+   "pool": 304,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -4397,8 +4396,8 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.773,
-   "withData": 171,
+   "typedShare": 0.763,
+   "withData": 172,
    "target": 35,
    "types": [
     {
@@ -4406,14 +4405,14 @@
      "name": "Mixing two solutions / ratios",
      "pool": 89,
      "withData": 67,
-     "hot": 29,
+     "hot": 30,
      "picked": 12
     },
     {
      "id": "alligation-rule",
      "name": "Rule of alligation (mean price)",
      "pool": 50,
-     "withData": 32,
+     "withData": 33,
      "hot": 10,
      "picked": 3
     },
@@ -4456,7 +4455,7 @@
    "id": "quant.number-system",
    "name": "Number System",
    "subject": "quant",
-   "pool": 225,
+   "pool": 237,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -4464,8 +4463,8 @@
     "keycheck": 2
    },
    "typed": true,
-   "typedShare": 0.68,
-   "withData": 107,
+   "typedShare": 0.646,
+   "withData": 110,
    "target": 25,
    "types": [
     {
@@ -4474,30 +4473,30 @@
      "pool": 47,
      "withData": 37,
      "hot": 10,
-     "picked": 8
+     "picked": 9
     },
     {
      "id": "consecutive",
      "name": "Consecutive numbers & sums of numbers",
      "pool": 43,
      "withData": 29,
-     "hot": 12,
+     "hot": 15,
      "picked": 3
     },
     {
      "id": "other",
      "name": "Other",
      "pool": 41,
-     "withData": 28,
-     "hot": 12,
+     "withData": 29,
+     "hot": 13,
      "picked": 5
     },
     {
      "id": "place-value",
      "name": "Place value, face value & digit problems",
      "pool": 10,
-     "withData": 5,
-     "hot": 3,
+     "withData": 7,
+     "hot": 5,
      "picked": 2
     },
     {
@@ -4506,7 +4505,7 @@
      "pool": 6,
      "withData": 4,
      "hot": 3,
-     "picked": 3
+     "picked": 2
     },
     {
      "id": "unit-digit",
@@ -4552,22 +4551,22 @@
    },
    "typed": true,
    "typedShare": 0.611,
-   "withData": 138,
+   "withData": 140,
    "target": 25,
    "types": [
     {
      "id": "simple",
      "name": "Simple partnership (same time)",
      "pool": 53,
-     "withData": 41,
+     "withData": 42,
      "hot": 5,
-     "picked": 5
+     "picked": 4
     },
     {
      "id": "compound",
      "name": "Different capital for different time",
      "pool": 50,
-     "withData": 39,
+     "withData": 40,
      "hot": 9,
      "picked": 7
     },
@@ -4576,7 +4575,7 @@
      "name": "Capital added or withdrawn",
      "pool": 42,
      "withData": 37,
-     "hot": 13,
+     "hot": 12,
      "picked": 9
     },
     {
@@ -4584,15 +4583,15 @@
      "name": "Working partner / salary + profit",
      "pool": 14,
      "withData": 13,
-     "hot": 3,
-     "picked": 2
+     "hot": 4,
+     "picked": 3
     },
     {
      "id": "other",
      "name": "Other",
      "pool": 9,
      "withData": 8,
-     "hot": 1,
+     "hot": 2,
      "picked": 2
     }
    ],
@@ -4610,23 +4609,23 @@
    "id": "quant.percentage",
    "name": "Percentage",
    "subject": "quant",
-   "pool": 950,
+   "pool": 959,
    "excluded": {
-    "reported": 1,
+    "reported": 0,
     "figure": 0,
     "duplicate": 0,
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.643,
-   "withData": 330,
+   "typedShare": 0.638,
+   "withData": 332,
    "target": 92,
    "types": [
     {
      "id": "basic",
      "name": "Basic % of a number / what % is",
-     "pool": 123,
-     "withData": 46,
+     "pool": 124,
+     "withData": 47,
      "hot": 5,
      "picked": 4
     },
@@ -4635,8 +4634,8 @@
      "name": "Income, expenditure & savings",
      "pool": 105,
      "withData": 66,
-     "hot": 34,
-     "picked": 24
+     "hot": 33,
+     "picked": 23
     },
     {
      "id": "successive-change",
@@ -4650,9 +4649,9 @@
      "id": "increase-decrease",
      "name": "% increase / decrease & back-calculation",
      "pool": 78,
-     "withData": 35,
-     "hot": 6,
-     "picked": 3
+     "withData": 36,
+     "hot": 7,
+     "picked": 4
     },
     {
      "id": "election-votes",
@@ -4660,14 +4659,14 @@
      "pool": 59,
      "withData": 49,
      "hot": 31,
-     "picked": 25
+     "picked": 24
     },
     {
      "id": "price-consumption",
      "name": "Price & consumption / expenditure",
      "pool": 47,
      "withData": 27,
-     "hot": 12,
+     "hot": 11,
      "picked": 8
     },
     {
@@ -4675,7 +4674,7 @@
      "name": "Population growth / depreciation",
      "pool": 44,
      "withData": 24,
-     "hot": 8,
+     "hot": 9,
      "picked": 4
     },
     {
@@ -4684,7 +4683,7 @@
      "pool": 39,
      "withData": 19,
      "hot": 8,
-     "picked": 7
+     "picked": 8
     },
     {
      "id": "other",
@@ -4717,7 +4716,7 @@
    "id": "quant.pipe-cistern",
    "name": "Pipe & Cistern",
    "subject": "quant",
-   "pool": 225,
+   "pool": 241,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -4725,30 +4724,30 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.644,
-   "withData": 77,
+   "typedShare": 0.61,
+   "withData": 82,
    "target": 25,
    "types": [
     {
      "id": "fill-empty",
      "name": "Filling & emptying pipes together",
      "pool": 82,
-     "withData": 43,
-     "hot": 9,
+     "withData": 46,
+     "hot": 12,
      "picked": 9
     },
     {
      "id": "alternate-opened",
      "name": "Pipes opened alternately / closed after time",
-     "pool": 38,
-     "withData": 25,
-     "hot": 9,
+     "pool": 39,
+     "withData": 27,
+     "hot": 12,
      "picked": 9
     },
     {
      "id": "other",
      "name": "Other",
-     "pool": 14,
+     "pool": 15,
      "withData": 3,
      "hot": 2,
      "picked": 2
@@ -4758,7 +4757,7 @@
      "name": "Leak in a tank",
      "pool": 11,
      "withData": 6,
-     "hot": 1,
+     "hot": 2,
      "picked": 2
     }
    ],
@@ -4776,7 +4775,7 @@
    "id": "quant.probability",
    "name": "Probability",
    "subject": "quant",
-   "pool": 25,
+   "pool": 33,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -4784,32 +4783,32 @@
     "keycheck": 1
    },
    "typed": true,
-   "typedShare": 0.96,
-   "withData": 24,
-   "target": 24,
+   "typedShare": 0.879,
+   "withData": 29,
+   "target": 25,
    "types": [
     {
      "id": "other",
      "name": "Other",
-     "pool": 11,
-     "withData": 11,
-     "hot": 3,
-     "picked": 3
+     "pool": 14,
+     "withData": 14,
+     "hot": 5,
+     "picked": 5
     },
     {
      "id": "coins-dice",
      "name": "Coins & dice",
-     "pool": 8,
-     "withData": 8,
-     "hot": 3,
-     "picked": 3
+     "pool": 9,
+     "withData": 9,
+     "hot": 4,
+     "picked": 4
     },
     {
      "id": "cards",
      "name": "Playing cards",
-     "pool": 3,
-     "withData": 3,
-     "hot": 1,
+     "pool": 4,
+     "withData": 4,
+     "hot": 2,
      "picked": 2
     },
     {
@@ -4823,12 +4822,12 @@
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 10,
+   "selected": 13,
    "groups": {
     "mist": 0,
     "tough": 0,
     "time": 0,
-    "cover": 10
+    "cover": 13
    }
   },
   {
@@ -4844,24 +4843,24 @@
    },
    "typed": true,
    "typedShare": 0.698,
-   "withData": 275,
+   "withData": 279,
    "target": 92,
    "types": [
     {
      "id": "basic-cp-sp",
      "name": "Basic CP, SP & profit / loss %",
      "pool": 198,
-     "withData": 69,
-     "hot": 7,
+     "withData": 70,
+     "hot": 8,
      "picked": 6
     },
     {
      "id": "change-in-price",
      "name": "Change in CP / SP changes profit",
      "pool": 106,
-     "withData": 54,
-     "hot": 23,
-     "picked": 21
+     "withData": 56,
+     "hot": 24,
+     "picked": 22
     },
     {
      "id": "buy-n-sell-m",
@@ -4869,13 +4868,13 @@
      "pool": 81,
      "withData": 31,
      "hot": 19,
-     "picked": 17
+     "picked": 16
     },
     {
      "id": "false-weight",
      "name": "Dishonest dealer / false weights",
      "pool": 71,
-     "withData": 37,
+     "withData": 38,
      "hot": 18,
      "picked": 16
     },
@@ -4908,7 +4907,7 @@
      "name": "Two articles sold at the same price",
      "pool": 27,
      "withData": 15,
-     "hot": 6,
+     "hot": 5,
      "picked": 4
     }
    ],
@@ -4916,9 +4915,9 @@
    "missingTypes": [],
    "selected": 92,
    "groups": {
-    "mist": 35,
-    "tough": 17,
-    "time": 40,
+    "mist": 34,
+    "tough": 20,
+    "time": 38,
     "cover": 0
    }
   },
@@ -4926,7 +4925,7 @@
    "id": "quant.quadratic-equation",
    "name": "Quadratic Equation",
    "subject": "quant",
-   "pool": 50,
+   "pool": 74,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -4934,34 +4933,34 @@
     "keycheck": 1
    },
    "typed": false,
-   "typedShare": 0.52,
-   "withData": 16,
+   "typedShare": 0.432,
+   "withData": 21,
    "target": 25,
    "types": [
     {
      "id": "",
      "name": "All questions",
-     "pool": 49,
-     "withData": 16,
-     "hot": 10,
-     "picked": 10
+     "pool": 73,
+     "withData": 21,
+     "hot": 15,
+     "picked": 15
     }
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 10,
+   "selected": 15,
    "groups": {
     "mist": 0,
     "tough": 0,
     "time": 0,
-    "cover": 10
+    "cover": 15
    }
   },
   {
    "id": "quant.race",
    "name": "Race",
    "subject": "quant",
-   "pool": 25,
+   "pool": 42,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -4969,25 +4968,25 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 1.0,
-   "withData": 16,
+   "typedShare": 0.81,
+   "withData": 22,
    "target": 25,
    "types": [
     {
      "id": "start-beat",
      "name": "Gives a start / beats by",
-     "pool": 15,
-     "withData": 8,
-     "hot": 5,
-     "picked": 6
+     "pool": 22,
+     "withData": 12,
+     "hot": 8,
+     "picked": 8
     },
     {
      "id": "circular-race",
      "name": "Circular race",
-     "pool": 9,
-     "withData": 7,
-     "hot": 1,
-     "picked": 3
+     "pool": 11,
+     "withData": 9,
+     "hot": 2,
+     "picked": 2
     },
     {
      "id": "dead-heat",
@@ -5002,19 +5001,19 @@
     "dead-heat"
    ],
    "missingTypes": [],
-   "selected": 10,
+   "selected": 11,
    "groups": {
     "mist": 0,
     "tough": 0,
     "time": 0,
-    "cover": 10
+    "cover": 11
    }
   },
   {
    "id": "quant.ratio-proportion",
    "name": "Ratio & Proportion",
    "subject": "quant",
-   "pool": 875,
+   "pool": 877,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -5022,23 +5021,23 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.671,
-   "withData": 280,
+   "typedShare": 0.669,
+   "withData": 289,
    "target": 88,
    "types": [
     {
      "id": "proportion",
      "name": "Mean / third / fourth proportional",
      "pool": 186,
-     "withData": 63,
-     "hot": 9,
-     "picked": 9
+     "withData": 67,
+     "hot": 10,
+     "picked": 10
     },
     {
      "id": "basic-ratio",
      "name": "Basic ratio & compound ratio",
      "pool": 145,
-     "withData": 76,
+     "withData": 77,
      "hot": 18,
      "picked": 18
     },
@@ -5054,7 +5053,7 @@
      "id": "variation",
      "name": "Direct & inverse variation",
      "pool": 52,
-     "withData": 24,
+     "withData": 26,
      "hot": 13,
      "picked": 13
     },
@@ -5062,7 +5061,7 @@
      "id": "add-subtract-number",
      "name": "Number added / subtracted to change a ratio",
      "pool": 42,
-     "withData": 19,
+     "withData": 20,
      "hot": 5,
      "picked": 5
     },
@@ -5078,17 +5077,17 @@
      "id": "income-expenditure",
      "name": "Income & expenditure ratios",
      "pool": 23,
-     "withData": 12,
-     "hot": 9,
-     "picked": 9
+     "withData": 13,
+     "hot": 10,
+     "picked": 10
     },
     {
      "id": "other",
      "name": "Other",
      "pool": 23,
      "withData": 16,
-     "hot": 6,
-     "picked": 6
+     "hot": 5,
+     "picked": 5
     },
     {
      "id": "coins",
@@ -5101,11 +5100,11 @@
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 86,
+   "selected": 87,
    "groups": {
-    "mist": 13,
+    "mist": 12,
     "tough": 20,
-    "time": 53,
+    "time": 55,
     "cover": 0
    }
   },
@@ -5113,7 +5112,7 @@
    "id": "quant.remainder-theorem",
    "name": "Remainder Theorem",
    "subject": "quant",
-   "pool": 25,
+   "pool": 38,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -5121,14 +5120,14 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 1.0,
-   "withData": 25,
+   "typedShare": 0.816,
+   "withData": 28,
    "target": 25,
    "types": [
     {
      "id": "power-remainder",
      "name": "Remainder of large powers",
-     "pool": 8,
+     "pool": 9,
      "withData": 8,
      "hot": 1,
      "picked": 2
@@ -5136,23 +5135,23 @@
     {
      "id": "successive-division",
      "name": "Successive division & divisor-change",
-     "pool": 7,
-     "withData": 7,
-     "hot": 3,
-     "picked": 3
+     "pool": 8,
+     "withData": 8,
+     "hot": 4,
+     "picked": 4
     },
     {
      "id": "remainder-sum-product",
      "name": "Remainder of sums / products",
-     "pool": 5,
-     "withData": 5,
-     "hot": 1,
+     "pool": 7,
+     "withData": 7,
+     "hot": 2,
      "picked": 2
     },
     {
      "id": "polynomial-remainder",
      "name": "Polynomial remainder theorem",
-     "pool": 4,
+     "pool": 5,
      "withData": 4,
      "hot": 1,
      "picked": 2
@@ -5160,27 +5159,27 @@
     {
      "id": "other",
      "name": "Other",
-     "pool": 1,
+     "pool": 2,
      "withData": 1,
      "hot": 1,
-     "picked": 1
+     "picked": 2
     }
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 10,
+   "selected": 12,
    "groups": {
     "mist": 0,
     "tough": 0,
     "time": 0,
-    "cover": 10
+    "cover": 12
    }
   },
   {
    "id": "quant.series-ap-gp",
    "name": "Series (AP & GP)",
    "subject": "quant",
-   "pool": 75,
+   "pool": 76,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -5188,7 +5187,7 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.893,
+   "typedShare": 0.882,
    "withData": 39,
    "target": 25,
    "types": [
@@ -5221,8 +5220,8 @@
      "name": "AP / GP word problems",
      "pool": 6,
      "withData": 6,
-     "hot": 4,
-     "picked": 4
+     "hot": 5,
+     "picked": 5
     },
     {
      "id": "other",
@@ -5235,19 +5234,19 @@
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 20,
+   "selected": 21,
    "groups": {
     "mist": 0,
     "tough": 0,
     "time": 0,
-    "cover": 20
+    "cover": 21
    }
   },
   {
    "id": "quant.simple-interest",
    "name": "Simple Interest",
    "subject": "quant",
-   "pool": 550,
+   "pool": 558,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -5255,25 +5254,25 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.707,
-   "withData": 227,
+   "typedShare": 0.697,
+   "withData": 233,
    "target": 58,
    "types": [
     {
      "id": "basic",
      "name": "Basic SI (P, R, T)",
      "pool": 270,
-     "withData": 134,
-     "hot": 44,
+     "withData": 136,
+     "hot": 45,
      "picked": 21
     },
     {
      "id": "different-rates",
      "name": "Different rates / parts at different rates",
      "pool": 53,
-     "withData": 39,
-     "hot": 24,
-     "picked": 19
+     "withData": 42,
+     "hot": 25,
+     "picked": 17
     },
     {
      "id": "times-amount",
@@ -5287,17 +5286,17 @@
      "id": "installments",
      "name": "Instalments",
      "pool": 16,
-     "withData": 15,
-     "hot": 12,
-     "picked": 12
+     "withData": 16,
+     "hot": 13,
+     "picked": 13
     },
     {
      "id": "other",
      "name": "Other",
      "pool": 11,
      "withData": 10,
-     "hot": 5,
-     "picked": 3
+     "hot": 6,
+     "picked": 4
     }
    ],
    "gaps": [
@@ -5309,8 +5308,8 @@
    "selected": 58,
    "groups": {
     "mist": 0,
-    "tough": 36,
-    "time": 22,
+    "tough": 38,
+    "time": 20,
     "cover": 0
    }
   },
@@ -5327,7 +5326,7 @@
    },
    "typed": true,
    "typedShare": 0.636,
-   "withData": 207,
+   "withData": 208,
    "target": 81,
    "types": [
     {
@@ -5350,9 +5349,9 @@
      "id": "indices",
      "name": "Laws of indices & exponents",
      "pool": 30,
-     "withData": 9,
-     "hot": 3,
-     "picked": 3
+     "withData": 10,
+     "hot": 4,
+     "picked": 4
     },
     {
      "id": "exponent-equation",
@@ -5389,9 +5388,9 @@
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 56,
+   "selected": 57,
    "groups": {
-    "mist": 35,
+    "mist": 36,
     "tough": 0,
     "time": 21,
     "cover": 0
@@ -5401,7 +5400,7 @@
    "id": "quant.square-cube-root",
    "name": "Square, Square Root & Cube, Cube Root",
    "subject": "quant",
-   "pool": 175,
+   "pool": 197,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -5409,29 +5408,29 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.777,
-   "withData": 68,
+   "typedShare": 0.731,
+   "withData": 74,
    "target": 25,
    "types": [
     {
      "id": "square-root-simplify",
      "name": "Square roots & simplification",
-     "pool": 81,
-     "withData": 37,
+     "pool": 88,
+     "withData": 42,
+     "hot": 6,
+     "picked": 6
+    },
+    {
+     "id": "cube-root",
+     "name": "Cube & cube roots",
+     "pool": 19,
+     "withData": 11,
      "hot": 4,
      "picked": 4
     },
     {
      "id": "nested-root",
      "name": "Nested roots & surd roots",
-     "pool": 18,
-     "withData": 10,
-     "hot": 4,
-     "picked": 4
-    },
-    {
-     "id": "cube-root",
-     "name": "Cube & cube roots",
      "pool": 18,
      "withData": 10,
      "hot": 4,
@@ -5464,11 +5463,11 @@
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 19,
+   "selected": 21,
    "groups": {
     "mist": 0,
     "tough": 0,
-    "time": 19,
+    "time": 21,
     "cover": 0
    }
   },
@@ -5476,7 +5475,7 @@
    "id": "quant.statistics",
    "name": "Statistics",
    "subject": "quant",
-   "pool": 300,
+   "pool": 303,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -5484,15 +5483,15 @@
     "keycheck": 0
    },
    "typed": false,
-   "typedShare": 0.523,
-   "withData": 82,
+   "typedShare": 0.518,
+   "withData": 88,
    "target": 45,
    "types": [
     {
      "id": "",
      "name": "All questions",
-     "pool": 300,
-     "withData": 82,
+     "pool": 303,
+     "withData": 88,
      "hot": 36,
      "picked": 36
     }
@@ -5503,15 +5502,15 @@
    "groups": {
     "mist": 0,
     "tough": 0,
-    "time": 24,
-    "cover": 12
+    "time": 23,
+    "cover": 13
    }
   },
   {
    "id": "quant.time-speed-distance",
    "name": "Time, Speed, Distance & Train",
    "subject": "quant",
-   "pool": 900,
+   "pool": 906,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -5519,8 +5518,8 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.667,
-   "withData": 263,
+   "typedShare": 0.662,
+   "withData": 269,
    "target": 90,
    "types": [
     {
@@ -5529,30 +5528,30 @@
      "pool": 138,
      "withData": 65,
      "hot": 13,
-     "picked": 13
+     "picked": 11
     },
     {
      "id": "average-speed",
      "name": "Average speed",
      "pool": 127,
-     "withData": 51,
-     "hot": 15,
-     "picked": 15
+     "withData": 52,
+     "hot": 17,
+     "picked": 16
     },
     {
      "id": "train-crossing",
      "name": "Trains crossing a pole, platform or train",
      "pool": 105,
-     "withData": 34,
-     "hot": 15,
-     "picked": 15
+     "withData": 36,
+     "hot": 19,
+     "picked": 17
     },
     {
      "id": "late-early",
      "name": "Late / early arrival with changed speed",
      "pool": 69,
-     "withData": 31,
-     "hot": 14,
+     "withData": 33,
+     "hot": 16,
      "picked": 14
     },
     {
@@ -5560,24 +5559,24 @@
      "name": "Relative speed (meeting / overtaking)",
      "pool": 66,
      "withData": 21,
-     "hot": 7,
-     "picked": 7
+     "hot": 6,
+     "picked": 5
     },
     {
      "id": "police-thief",
      "name": "Police & thief / chase",
      "pool": 49,
      "withData": 38,
-     "hot": 10,
-     "picked": 10
+     "hot": 13,
+     "picked": 12
     },
     {
      "id": "circular-track",
      "name": "Circular track",
      "pool": 33,
-     "withData": 16,
-     "hot": 8,
-     "picked": 8
+     "withData": 17,
+     "hot": 10,
+     "picked": 9
     },
     {
      "id": "other",
@@ -5598,11 +5597,11 @@
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 88,
+   "selected": 90,
    "groups": {
-    "mist": 21,
-    "tough": 23,
-    "time": 44,
+    "mist": 20,
+    "tough": 27,
+    "time": 43,
     "cover": 0
    }
   },
@@ -5610,7 +5609,7 @@
    "id": "quant.time-work",
    "name": "Time & Work",
    "subject": "quant",
-   "pool": 775,
+   "pool": 781,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -5618,8 +5617,8 @@
     "keycheck": 1
    },
    "typed": true,
-   "typedShare": 0.725,
-   "withData": 283,
+   "typedShare": 0.72,
+   "withData": 285,
    "target": 84,
    "types": [
     {
@@ -5627,39 +5626,39 @@
      "name": "A and B together",
      "pool": 143,
      "withData": 71,
-     "hot": 19,
-     "picked": 17
+     "hot": 20,
+     "picked": 18
     },
     {
      "id": "work-left",
      "name": "Work done & work left / leaving midway",
      "pool": 142,
      "withData": 66,
-     "hot": 14,
+     "hot": 13,
      "picked": 10
     },
     {
      "id": "mdh-wages",
      "name": "M·D·H formula & wages",
      "pool": 79,
-     "withData": 41,
-     "hot": 14,
-     "picked": 13
+     "withData": 42,
+     "hot": 13,
+     "picked": 12
     },
     {
      "id": "efficiency",
      "name": "Efficiency based",
      "pool": 66,
      "withData": 38,
-     "hot": 17,
-     "picked": 16
+     "hot": 16,
+     "picked": 15
     },
     {
      "id": "alternate-days",
      "name": "Working on alternate days",
      "pool": 60,
-     "withData": 31,
-     "hot": 11,
+     "withData": 32,
+     "hot": 12,
      "picked": 10
     },
     {
@@ -5668,7 +5667,7 @@
      "pool": 51,
      "withData": 24,
      "hot": 13,
-     "picked": 11
+     "picked": 12
     },
     {
      "id": "other",
@@ -5683,9 +5682,9 @@
    "missingTypes": [],
    "selected": 84,
    "groups": {
-    "mist": 17,
+    "mist": 15,
     "tough": 36,
-    "time": 31,
+    "time": 33,
     "cover": 0
    }
   },
@@ -5693,7 +5692,7 @@
    "id": "quant.trigonometry",
    "name": "Trigonometry",
    "subject": "quant",
-   "pool": 950,
+   "pool": 974,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -5701,15 +5700,15 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.695,
-   "withData": 525,
+   "typedShare": 0.678,
+   "withData": 538,
    "target": 99,
    "types": [
     {
      "id": "given-ratio",
      "name": "Given one ratio, find another",
      "pool": 232,
-     "withData": 187,
+     "withData": 193,
      "hot": 45,
      "picked": 29
     },
@@ -5717,7 +5716,7 @@
      "id": "identities",
      "name": "Identities & simplification",
      "pool": 160,
-     "withData": 125,
+     "withData": 131,
      "hot": 43,
      "picked": 32
     },
@@ -5725,9 +5724,9 @@
      "id": "complementary",
      "name": "Complementary angles (sin θ = cos (90° − θ))",
      "pool": 76,
-     "withData": 62,
-     "hot": 5,
-     "picked": 4
+     "withData": 63,
+     "hot": 6,
+     "picked": 5
     },
     {
      "id": "equation-solve",
@@ -5759,7 +5758,7 @@
      "pool": 33,
      "withData": 27,
      "hot": 12,
-     "picked": 9
+     "picked": 8
     },
     {
      "id": "max-min",
@@ -5774,8 +5773,8 @@
    "missingTypes": [],
    "selected": 99,
    "groups": {
-    "mist": 23,
-    "tough": 33,
+    "mist": 22,
+    "tough": 34,
     "time": 43,
     "cover": 0
    }
@@ -5784,7 +5783,7 @@
    "id": "reason.analogy-letter",
    "name": "Letter Analogy",
    "subject": "reasoning",
-   "pool": 900,
+   "pool": 909,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -5792,26 +5791,26 @@
     "keycheck": 0
    },
    "typed": false,
-   "typedShare": 0.228,
-   "withData": 262,
-   "target": 135,
+   "typedShare": 0.226,
+   "withData": 266,
+   "target": 136,
    "types": [
     {
      "id": "",
      "name": "All questions",
-     "pool": 900,
-     "withData": 262,
-     "hot": 37,
-     "picked": 28
+     "pool": 909,
+     "withData": 266,
+     "hot": 38,
+     "picked": 29
     }
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 28,
+   "selected": 29,
    "groups": {
     "mist": 0,
     "tough": 0,
-    "time": 28,
+    "time": 29,
     "cover": 0
    }
   },
@@ -5819,31 +5818,31 @@
    "id": "reason.analogy-mixed",
    "name": "Mixed Analogy (Letter–Number & Coded)",
    "subject": "reasoning",
-   "pool": 250,
+   "pool": 253,
    "excluded": {
-    "reported": 1,
+    "reported": 0,
     "figure": 0,
     "duplicate": 3,
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.792,
-   "withData": 45,
+   "typedShare": 0.787,
+   "withData": 48,
    "target": 30,
    "types": [
     {
      "id": "letter-number",
      "name": "Letter–number mixed",
      "pool": 179,
-     "withData": 32,
+     "withData": 34,
      "hot": 6,
      "picked": 5
     },
     {
      "id": "coded",
      "name": "Coded pairs",
-     "pool": 17,
-     "withData": 11,
+     "pool": 18,
+     "withData": 12,
      "hot": 0,
      "picked": 3
     },
@@ -5870,24 +5869,24 @@
    "id": "reason.analogy-number",
    "name": "Number Analogy",
    "subject": "reasoning",
-   "pool": 475,
+   "pool": 488,
    "excluded": {
     "reported": 0,
     "figure": 0,
-    "duplicate": 2,
+    "duplicate": 3,
     "keycheck": 0
    },
    "typed": false,
-   "typedShare": 0.234,
-   "withData": 214,
-   "target": 71,
+   "typedShare": 0.227,
+   "withData": 218,
+   "target": 73,
    "types": [
     {
      "id": "",
      "name": "All questions",
-     "pool": 475,
-     "withData": 214,
-     "hot": 48,
+     "pool": 488,
+     "withData": 218,
+     "hot": 49,
      "picked": 46
     }
    ],
@@ -5896,8 +5895,8 @@
    "selected": 46,
    "groups": {
     "mist": 0,
-    "tough": 14,
-    "time": 32,
+    "tough": 11,
+    "time": 35,
     "cover": 0
    }
   },
@@ -5909,19 +5908,19 @@
    "excluded": {
     "reported": 0,
     "figure": 0,
-    "duplicate": 22,
+    "duplicate": 21,
     "keycheck": 0
    },
    "typed": true,
    "typedShare": 0.642,
-   "withData": 131,
+   "withData": 135,
    "target": 48,
    "types": [
     {
      "id": "triad",
      "name": "Number triads",
      "pool": 212,
-     "withData": 76,
+     "withData": 80,
      "hot": 23,
      "picked": 8
     },
@@ -5938,8 +5937,8 @@
      "name": "Same operation across sets",
      "pool": 53,
      "withData": 36,
-     "hot": 13,
-     "picked": 7
+     "hot": 11,
+     "picked": 6
     },
     {
      "id": "other",
@@ -5952,10 +5951,10 @@
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 19,
+   "selected": 18,
    "groups": {
     "mist": 0,
-    "tough": 19,
+    "tough": 18,
     "time": 0,
     "cover": 0
    }
@@ -5964,7 +5963,7 @@
    "id": "reason.analogy-word",
    "name": "Word Analogy",
    "subject": "reasoning",
-   "pool": 225,
+   "pool": 241,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -5972,7 +5971,7 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.782,
+   "typedShare": 0.73,
    "withData": 151,
    "target": 26,
    "types": [
@@ -6014,16 +6013,16 @@
    "selected": 25,
    "groups": {
     "mist": 0,
-    "tough": 11,
+    "tough": 10,
     "time": 0,
-    "cover": 14
+    "cover": 15
    }
   },
   {
    "id": "reason.blood-relation",
    "name": "Family Relations",
    "subject": "reasoning",
-   "pool": 700,
+   "pool": 701,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -6031,33 +6030,33 @@
     "keycheck": 4
    },
    "typed": true,
-   "typedShare": 0.664,
-   "withData": 315,
+   "typedShare": 0.663,
+   "withData": 319,
    "target": 70,
    "types": [
     {
      "id": "coded",
      "name": "Coded relations (A + B, A × B)",
      "pool": 257,
-     "withData": 152,
-     "hot": 29,
+     "withData": 154,
+     "hot": 31,
      "picked": 25
     },
     {
      "id": "direct",
      "name": "Direct statement",
      "pool": 111,
-     "withData": 95,
-     "hot": 5,
-     "picked": 5
+     "withData": 97,
+     "hot": 6,
+     "picked": 6
     },
     {
      "id": "family-tree",
      "name": "Family tree / puzzle",
      "pool": 61,
      "withData": 40,
-     "hot": 9,
-     "picked": 9
+     "hot": 10,
+     "picked": 10
     },
     {
      "id": "pointing",
@@ -6078,9 +6077,9 @@
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 43,
+   "selected": 45,
    "groups": {
-    "mist": 12,
+    "mist": 14,
     "tough": 0,
     "time": 31,
     "cover": 0
@@ -6090,7 +6089,7 @@
    "id": "reason.calendar-clock",
    "name": "Calendar & Clock",
    "subject": "reasoning",
-   "pool": 225,
+   "pool": 229,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -6098,8 +6097,8 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.916,
-   "withData": 72,
+   "typedShare": 0.9,
+   "withData": 73,
    "target": 31,
    "types": [
     {
@@ -6107,7 +6106,7 @@
      "name": "Day of a given date",
      "pool": 94,
      "withData": 49,
-     "hot": 27,
+     "hot": 28,
      "picked": 11
     },
     {
@@ -6122,7 +6121,7 @@
      "id": "clock-angle",
      "name": "Angle between hands",
      "pool": 36,
-     "withData": 7,
+     "withData": 8,
      "hot": 4,
      "picked": 4
     },
@@ -6154,27 +6153,48 @@
    }
   },
   {
-   "id": "reason.classification-letter",
-   "name": "Letter Classification",
+   "id": "reason.classification",
+   "name": "Classification (Odd One Out)",
    "subject": "reasoning",
-   "pool": 575,
+   "pool": 4,
    "excluded": {
     "reported": 0,
     "figure": 0,
-    "duplicate": 4,
+    "duplicate": 0,
     "keycheck": 0
    },
    "typed": false,
-   "typedShare": 0.409,
-   "withData": 149,
-   "target": 86,
+   "typedShare": 0.0,
+   "withData": 0,
+   "target": 4,
+   "selected": 0,
+   "groups": {},
+   "types": [],
+   "gaps": [],
+   "note": "only 4 usable PYQs (needs 10)"
+  },
+  {
+   "id": "reason.classification-letter",
+   "name": "Letter Classification",
+   "subject": "reasoning",
+   "pool": 596,
+   "excluded": {
+    "reported": 0,
+    "figure": 0,
+    "duplicate": 5,
+    "keycheck": 0
+   },
+   "typed": false,
+   "typedShare": 0.394,
+   "withData": 154,
+   "target": 89,
    "types": [
     {
      "id": "",
      "name": "All questions",
-     "pool": 575,
-     "withData": 149,
-     "hot": 6,
+     "pool": 596,
+     "withData": 154,
+     "hot": 7,
      "picked": 10
     }
    ],
@@ -6192,33 +6212,41 @@
    "id": "reason.classification-mixed",
    "name": "Word-Pair & Mixed Classification",
    "subject": "reasoning",
-   "pool": 50,
+   "pool": 71,
    "excluded": {
     "reported": 0,
     "figure": 0,
-    "duplicate": 10,
+    "duplicate": 14,
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 1.0,
-   "withData": 48,
+   "typedShare": 0.93,
+   "withData": 64,
    "target": 25,
    "types": [
     {
      "id": "mixed",
      "name": "Mixed letter & number",
-     "pool": 29,
-     "withData": 29,
+     "pool": 34,
+     "withData": 34,
      "hot": 10,
-     "picked": 5
+     "picked": 4
     },
     {
      "id": "word-pair",
      "name": "Word pairs",
-     "pool": 21,
-     "withData": 19,
-     "hot": 5,
-     "picked": 5
+     "pool": 28,
+     "withData": 26,
+     "hot": 9,
+     "picked": 4
+    },
+    {
+     "id": "other",
+     "name": "Other",
+     "pool": 4,
+     "withData": 4,
+     "hot": 2,
+     "picked": 2
     }
    ],
    "gaps": [],
@@ -6235,24 +6263,24 @@
    "id": "reason.classification-number",
    "name": "Number Classification",
    "subject": "reasoning",
-   "pool": 25,
+   "pool": 45,
    "excluded": {
     "reported": 0,
     "figure": 0,
-    "duplicate": 1,
+    "duplicate": 0,
     "keycheck": 0
    },
    "typed": false,
    "typedShare": 0.0,
-   "withData": 25,
+   "withData": 34,
    "target": 25,
    "types": [
     {
      "id": "",
      "name": "All questions",
-     "pool": 25,
-     "withData": 25,
-     "hot": 7,
+     "pool": 45,
+     "withData": 34,
+     "hot": 9,
      "picked": 10
     }
    ],
@@ -6270,7 +6298,7 @@
    "id": "reason.classification-number-pair",
    "name": "Number-Pair & Triad Classification",
    "subject": "reasoning",
-   "pool": 175,
+   "pool": 186,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -6278,7 +6306,7 @@
     "keycheck": 1
    },
    "typed": true,
-   "typedShare": 0.971,
+   "typedShare": 0.914,
    "withData": 97,
    "target": 26,
    "types": [
@@ -6313,7 +6341,7 @@
    "id": "reason.classification-word",
    "name": "Word Classification",
    "subject": "reasoning",
-   "pool": 125,
+   "pool": 129,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -6321,15 +6349,15 @@
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.768,
-   "withData": 95,
+   "typedShare": 0.744,
+   "withData": 96,
    "target": 25,
    "types": [
     {
      "id": "category",
      "name": "Category based",
      "pool": 87,
-     "withData": 86,
+     "withData": 87,
      "hot": 25,
      "picked": 9
     },
@@ -6338,8 +6366,8 @@
      "name": "Meaning / use based",
      "pool": 7,
      "withData": 7,
-     "hot": 4,
-     "picked": 3
+     "hot": 5,
+     "picked": 4
     },
     {
      "id": "other",
@@ -6352,19 +6380,19 @@
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 13,
+   "selected": 14,
    "groups": {
     "mist": 0,
     "tough": 0,
     "time": 0,
-    "cover": 13
+    "cover": 14
    }
   },
   {
    "id": "reason.coding-decoding",
    "name": "Letter & Number Coding",
    "subject": "reasoning",
-   "pool": 1400,
+   "pool": 1401,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -6373,25 +6401,25 @@
    },
    "typed": false,
    "typedShare": 0.315,
-   "withData": 582,
+   "withData": 589,
    "target": 150,
    "types": [
     {
      "id": "",
      "name": "All questions",
-     "pool": 1398,
-     "withData": 582,
-     "hot": 120,
-     "picked": 119
+     "pool": 1399,
+     "withData": 589,
+     "hot": 124,
+     "picked": 123
     }
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 119,
+   "selected": 123,
    "groups": {
-    "mist": 12,
+    "mist": 11,
     "tough": 18,
-    "time": 89,
+    "time": 94,
     "cover": 0
    }
   },
@@ -6438,24 +6466,38 @@
    "excluded": {
     "reported": 0,
     "figure": 0,
-    "duplicate": 0,
+    "duplicate": 4,
     "keycheck": 0
    },
    "typed": false,
    "typedShare": 0.0,
    "withData": 0,
    "target": 11,
-   "selected": 0,
-   "groups": {},
-   "types": [],
+   "types": [
+    {
+     "id": "",
+     "name": "All questions",
+     "pool": 11,
+     "withData": 0,
+     "hot": 0,
+     "picked": 7
+    }
+   ],
    "gaps": [],
-   "note": "only 11 usable PYQs (needs 15)"
+   "missingTypes": [],
+   "selected": 7,
+   "groups": {
+    "mist": 0,
+    "tough": 0,
+    "time": 0,
+    "cover": 7
+   }
   },
   {
    "id": "reason.dice",
    "name": "Dice, Cube, Cuboid & Dot Situation",
    "subject": "reasoning",
-   "pool": 175,
+   "pool": 195,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -6463,7 +6505,7 @@
     "keycheck": 2
    },
    "typed": true,
-   "typedShare": 0.874,
+   "typedShare": 0.785,
    "withData": 117,
    "target": 25,
    "types": [
@@ -6504,7 +6546,7 @@
    "id": "reason.direction-distance",
    "name": "Direction Sense & Distance",
    "subject": "reasoning",
-   "pool": 325,
+   "pool": 340,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -6512,15 +6554,15 @@
     "keycheck": 0
    },
    "typed": false,
-   "typedShare": 0.317,
-   "withData": 67,
-   "target": 49,
+   "typedShare": 0.303,
+   "withData": 69,
+   "target": 51,
    "types": [
     {
      "id": "",
      "name": "All questions",
-     "pool": 325,
-     "withData": 67,
+     "pool": 340,
+     "withData": 69,
      "hot": 11,
      "picked": 11
     }
@@ -6539,59 +6581,59 @@
    "id": "reason.embedded-figure",
    "name": "Embedded / Hidden Figures",
    "subject": "reasoning",
-   "pool": 50,
+   "pool": 54,
    "excluded": {
     "reported": 0,
     "figure": 0,
-    "duplicate": 41,
+    "duplicate": 25,
     "keycheck": 0
    },
    "typed": false,
    "typedShare": 0.0,
-   "withData": 12,
+   "withData": 25,
    "target": 25,
    "types": [
     {
      "id": "",
      "name": "All questions",
-     "pool": 50,
-     "withData": 12,
-     "hot": 3,
-     "picked": 9
+     "pool": 54,
+     "withData": 25,
+     "hot": 4,
+     "picked": 10
     }
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 9,
+   "selected": 10,
    "groups": {
     "mist": 0,
     "tough": 0,
     "time": 0,
-    "cover": 9
+    "cover": 10
    }
   },
   {
    "id": "reason.figure-analogy",
    "name": "Figure Analogy",
    "subject": "reasoning",
-   "pool": 75,
+   "pool": 79,
    "excluded": {
     "reported": 0,
     "figure": 0,
-    "duplicate": 38,
+    "duplicate": 66,
     "keycheck": 0
    },
    "typed": false,
    "typedShare": 0.0,
-   "withData": 28,
+   "withData": 30,
    "target": 25,
    "types": [
     {
      "id": "",
      "name": "All questions",
-     "pool": 75,
-     "withData": 28,
-     "hot": 8,
+     "pool": 79,
+     "withData": 30,
+     "hot": 9,
      "picked": 10
     }
    ],
@@ -6679,24 +6721,24 @@
    "id": "reason.figure-series",
    "name": "Figure Series, Classification, Analogy & Counting",
    "subject": "reasoning",
-   "pool": 775,
+   "pool": 776,
    "excluded": {
-    "reported": 1,
+    "reported": 0,
     "figure": 11,
-    "duplicate": 40,
+    "duplicate": 44,
     "keycheck": 31
    },
    "typed": true,
-   "typedShare": 0.819,
-   "withData": 317,
+   "typedShare": 0.82,
+   "withData": 322,
    "target": 95,
    "types": [
     {
      "id": "series",
      "name": "Figure series",
-     "pool": 403,
-     "withData": 149,
-     "hot": 15,
+     "pool": 404,
+     "withData": 154,
+     "hot": 16,
      "picked": 8
     },
     {
@@ -6704,7 +6746,7 @@
      "name": "Counting figures (triangles, squares…)",
      "pool": 111,
      "withData": 90,
-     "hot": 35,
+     "hot": 38,
      "picked": 9
     },
     {
@@ -6746,33 +6788,33 @@
    "id": "reason.mathematical-operations",
    "name": "Mathematical Operations (BODMAS / Symbols)",
    "subject": "reasoning",
-   "pool": 1375,
+   "pool": 1392,
    "excluded": {
-    "reported": 3,
+    "reported": 0,
     "figure": 0,
-    "duplicate": 3,
+    "duplicate": 4,
     "keycheck": 0
    },
    "typed": true,
-   "typedShare": 0.625,
-   "withData": 502,
+   "typedShare": 0.619,
+   "withData": 505,
    "target": 129,
    "types": [
     {
      "id": "symbol-interchange",
      "name": "Interchange signs / numbers",
-     "pool": 360,
-     "withData": 182,
+     "pool": 362,
+     "withData": 184,
      "hot": 24,
      "picked": 24
     },
     {
      "id": "symbol-substitution",
      "name": "Symbols stand for operations",
-     "pool": 320,
-     "withData": 233,
-     "hot": 44,
-     "picked": 41
+     "pool": 321,
+     "withData": 234,
+     "hot": 46,
+     "picked": 42
     },
     {
      "id": "balance-equation",
@@ -6801,11 +6843,11 @@
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 90,
+   "selected": 91,
    "groups": {
     "mist": 12,
     "tough": 13,
-    "time": 65,
+    "time": 66,
     "cover": 0
    }
   },
@@ -6813,7 +6855,7 @@
    "id": "reason.mirror-image",
    "name": "Mirror & Water Image",
    "subject": "reasoning",
-   "pool": 350,
+   "pool": 359,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -6821,7 +6863,7 @@
     "keycheck": 8
    },
    "typed": true,
-   "typedShare": 0.843,
+   "typedShare": 0.822,
    "withData": 202,
    "target": 44,
    "types": [
@@ -6868,7 +6910,7 @@
    "id": "reason.missing-number",
    "name": "Missing Number (Matrix)",
    "subject": "reasoning",
-   "pool": 125,
+   "pool": 141,
    "excluded": {
     "reported": 0,
     "figure": 1,
@@ -6876,7 +6918,7 @@
     "keycheck": 2
    },
    "typed": true,
-   "typedShare": 0.688,
+   "typedShare": 0.61,
    "withData": 76,
    "target": 25,
    "types": [
@@ -6885,7 +6927,7 @@
      "name": "Matrix / grid",
      "pool": 80,
      "withData": 70,
-     "hot": 48,
+     "hot": 47,
      "picked": 9
     },
     {
@@ -6919,15 +6961,15 @@
    "id": "reason.paper-folding",
    "name": "Paper Folding, Embedded & Figure Completion",
    "subject": "reasoning",
-   "pool": 425,
+   "pool": 429,
    "excluded": {
     "reported": 0,
     "figure": 0,
-    "duplicate": 10,
+    "duplicate": 9,
     "keycheck": 29
    },
    "typed": true,
-   "typedShare": 0.838,
+   "typedShare": 0.83,
    "withData": 210,
    "target": 53,
    "types": [
@@ -6936,7 +6978,7 @@
      "name": "Embedded / hidden figure",
      "pool": 160,
      "withData": 95,
-     "hot": 5,
+     "hot": 4,
      "picked": 3
     },
     {
@@ -6970,7 +7012,7 @@
    "id": "reason.puzzle",
    "name": "Puzzle / Data Arrangement",
    "subject": "reasoning",
-   "pool": 400,
+   "pool": 412,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -6978,26 +7020,26 @@
     "keycheck": 0
    },
    "typed": false,
-   "typedShare": 0.443,
-   "withData": 112,
-   "target": 60,
+   "typedShare": 0.43,
+   "withData": 117,
+   "target": 62,
    "types": [
     {
      "id": "",
      "name": "All questions",
-     "pool": 400,
-     "withData": 112,
-     "hot": 30,
-     "picked": 29
+     "pool": 412,
+     "withData": 117,
+     "hot": 33,
+     "picked": 32
     }
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 29,
+   "selected": 32,
    "groups": {
     "mist": 0,
     "tough": 0,
-    "time": 19,
+    "time": 22,
     "cover": 10
    }
   },
@@ -7005,7 +7047,7 @@
    "id": "reason.ranking-arrangement",
    "name": "Ranking, Order & Day Sequence",
    "subject": "reasoning",
-   "pool": 400,
+   "pool": 402,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -7013,26 +7055,26 @@
     "keycheck": 0
    },
    "typed": false,
-   "typedShare": 0.468,
-   "withData": 132,
+   "typedShare": 0.465,
+   "withData": 134,
    "target": 60,
    "types": [
     {
      "id": "",
      "name": "All questions",
-     "pool": 400,
-     "withData": 132,
-     "hot": 23,
-     "picked": 23
+     "pool": 402,
+     "withData": 134,
+     "hot": 22,
+     "picked": 22
     }
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 23,
+   "selected": 22,
    "groups": {
     "mist": 12,
     "tough": 0,
-    "time": 11,
+    "time": 10,
     "cover": 0
    }
   },
@@ -7040,7 +7082,7 @@
    "id": "reason.seating-arrangement",
    "name": "Seating Arrangement",
    "subject": "reasoning",
-   "pool": 725,
+   "pool": 729,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -7048,15 +7090,15 @@
     "keycheck": 0
    },
    "typed": false,
-   "typedShare": 0.56,
-   "withData": 112,
+   "typedShare": 0.557,
+   "withData": 114,
    "target": 109,
    "types": [
     {
      "id": "",
      "name": "All questions",
-     "pool": 725,
-     "withData": 112,
+     "pool": 729,
+     "withData": 114,
      "hot": 40,
      "picked": 40
     }
@@ -7075,31 +7117,31 @@
    "id": "reason.series",
    "name": "Number & Letter Series",
    "subject": "reasoning",
-   "pool": 2950,
+   "pool": 2956,
    "excluded": {
-    "reported": 2,
+    "reported": 0,
     "figure": 0,
     "duplicate": 9,
     "keycheck": 1
    },
    "typed": true,
    "typedShare": 0.66,
-   "withData": 1045,
+   "withData": 1067,
    "target": 150,
    "types": [
     {
      "id": "number-series",
      "name": "Number series (missing / next)",
      "pool": 756,
-     "withData": 412,
-     "hot": 114,
+     "withData": 421,
+     "hot": 118,
      "picked": 53
     },
     {
      "id": "alpha-numeric",
      "name": "Alpha-numeric & cluster series",
-     "pool": 613,
-     "withData": 339,
+     "pool": 614,
+     "withData": 345,
      "hot": 22,
      "picked": 22
     },
@@ -7107,23 +7149,23 @@
      "id": "letter-series",
      "name": "Letter series",
      "pool": 241,
-     "withData": 86,
-     "hot": 8,
-     "picked": 8
+     "withData": 88,
+     "hot": 10,
+     "picked": 10
     },
     {
      "id": "letter-repeat",
      "name": "Blank-filling letter repetition series",
-     "pool": 191,
-     "withData": 142,
-     "hot": 39,
-     "picked": 30
+     "pool": 192,
+     "withData": 146,
+     "hot": 40,
+     "picked": 31
     },
     {
      "id": "other",
      "name": "Other",
      "pool": 98,
-     "withData": 32,
+     "withData": 33,
      "hot": 4,
      "picked": 4
     },
@@ -7138,10 +7180,10 @@
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 129,
+   "selected": 132,
    "groups": {
-    "mist": 28,
-    "tough": 32,
+    "mist": 30,
+    "tough": 33,
     "time": 69,
     "cover": 0
    }
@@ -7150,7 +7192,7 @@
    "id": "reason.statement-conclusion",
    "name": "Statement & Conclusion / Inference",
    "subject": "reasoning",
-   "pool": 550,
+   "pool": 555,
    "excluded": {
     "reported": 0,
     "figure": 0,
@@ -7158,7 +7200,7 @@
     "keycheck": 2
    },
    "typed": true,
-   "typedShare": 0.773,
+   "typedShare": 0.766,
    "withData": 425,
    "target": 64,
    "types": [
@@ -7176,14 +7218,14 @@
      "pool": 111,
      "withData": 111,
      "hot": 24,
-     "picked": 9
+     "picked": 8
     },
     {
      "id": "other",
      "name": "Other",
      "pool": 71,
      "withData": 71,
-     "hot": 17,
+     "hot": 16,
      "picked": 3
     },
     {
@@ -7191,8 +7233,8 @@
      "name": "Statement & assumptions",
      "pool": 66,
      "withData": 66,
-     "hot": 23,
-     "picked": 21
+     "hot": 24,
+     "picked": 22
     },
     {
      "id": "cause-effect",
@@ -7207,8 +7249,8 @@
    "missingTypes": [],
    "selected": 64,
    "groups": {
-    "mist": 53,
-    "tough": 11,
+    "mist": 52,
+    "tough": 12,
     "time": 0,
     "cover": 0
    }
@@ -7226,7 +7268,7 @@
    },
    "typed": true,
    "typedShare": 0.619,
-   "withData": 282,
+   "withData": 284,
    "target": 70,
    "types": [
     {
@@ -7234,24 +7276,24 @@
      "name": "Three or more statements",
      "pool": 262,
      "withData": 183,
-     "hot": 47,
+     "hot": 48,
      "picked": 25
     },
     {
      "id": "two-statements",
      "name": "Two statements",
      "pool": 176,
-     "withData": 76,
-     "hot": 17,
-     "picked": 17
+     "withData": 78,
+     "hot": 16,
+     "picked": 16
     },
     {
      "id": "possibility",
      "name": "Possibility conclusions",
      "pool": 19,
      "withData": 16,
-     "hot": 13,
-     "picked": 13
+     "hot": 12,
+     "picked": 12
     },
     {
      "id": "other",
@@ -7268,9 +7310,9 @@
    "missingTypes": [
     "either-or"
    ],
-   "selected": 58,
+   "selected": 56,
    "groups": {
-    "mist": 58,
+    "mist": 56,
     "tough": 0,
     "time": 0,
     "cover": 0
@@ -7280,7 +7322,7 @@
    "id": "reason.venn-diagram",
    "name": "Venn Diagram",
    "subject": "reasoning",
-   "pool": 175,
+   "pool": 191,
    "excluded": {
     "reported": 0,
     "figure": 65,
@@ -7288,43 +7330,43 @@
     "keycheck": 1
    },
    "typed": false,
-   "typedShare": 0.371,
+   "typedShare": 0.34,
    "withData": 59,
    "target": 25,
    "types": [
     {
      "id": "",
      "name": "All questions",
-     "pool": 109,
+     "pool": 125,
      "withData": 59,
-     "hot": 15,
-     "picked": 15
+     "hot": 12,
+     "picked": 12
     }
    ],
    "gaps": [],
    "missingTypes": [],
-   "selected": 15,
+   "selected": 12,
    "groups": {
     "mist": 0,
     "tough": 0,
     "time": 0,
-    "cover": 15
+    "cover": 12
    }
   },
   {
    "id": "reason.word-formation",
    "name": "Alphabet & Dictionary Order",
    "subject": "reasoning",
-   "pool": 625,
+   "pool": 636,
    "excluded": {
-    "reported": 1,
+    "reported": 0,
     "figure": 0,
     "duplicate": 1,
     "keycheck": 3
    },
    "typed": true,
-   "typedShare": 0.637,
-   "withData": 246,
+   "typedShare": 0.626,
+   "withData": 249,
    "target": 60,
    "types": [
     {
@@ -7339,7 +7381,7 @@
      "id": "dictionary-order",
      "name": "Dictionary order",
      "pool": 128,
-     "withData": 62,
+     "withData": 65,
      "hot": 7,
      "picked": 7
     },
