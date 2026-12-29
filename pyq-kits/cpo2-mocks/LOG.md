@@ -18,6 +18,7 @@ Numbers only; never question text.
 | 7 | 29 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | p07.json, r207 | no |
 | 8 | 29 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-02, 2026-12 | clean | p08.json, r208 | no |
 | 9 | 29 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | p09.json, r209 | no |
+| 10 | 30 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | p10.json, r210 | no |
 
 ### Notes for the next mock
 
@@ -71,6 +72,11 @@ Numbers only; never question text.
 - Passage subjects used in Mock 9: the treasure trove law, why we yawn, a key-maker under the stairs, the last show of a cinema (comprehension); the tin opener, why flamingos are pink (cloze).
 - In Mock 9 the repeat checks stopped 6 questions over four runs (three Quant sums with the same numbers, a spelling word, a trigonometry question only because of the numbers 36 and 54, an idiom). Reading the nearest old questions of all 160 found about 11 more twins: a number table with the same rule, ratio, parallelogram, complementary angles, interest of the second and third year, a loan with two part payments, prices of three things from two bills, two idioms of Mocks 6 and 8, one idiom with nearly the same sentence.
 - `dedup.py word` finds only the exact form: "cut both ways" gave 0 hits although "cuts both ways" had been asked, and "rest on his oars" hides "rested on his oars". Search an idiom by its rare noun alone (oars, thumbs, tenterhooks).
+- **Mock 10: all 160 questions are new.** For Mock 11 copy the same files from `p10.json`; `mk.py` there is set for 70 single English questions and 6 passages: change the two numbers to the plan. `draw.py` has a pattern completed over a diagonal, a cup before a mirror, a fold with a slanting slot, an embedded figure, a robot's 15-sided path, an hourglass, a histogram and a tower seen from two points at a right angle.
+- Passage subjects used in Mock 10: loudspeakers at night, cracking knuckles, a village utensil bank, the loops and zigzags of the Darjeeling railway, two brothers and a ladder (comprehension); the crossword (cloze).
+- In Mock 10 the first repeat check stopped 4 questions (a coding source word, two sums with the same numbers, prefer ... to). Reading the two nearest old questions of all 160 found about 15 more twins, 11 of them in English (would rather you, looks after, made to, famous for, must be fed, believed to be, no sooner with an auctioneer) and 4 others (interest per day, two tangents towards a tower, line through a point, one statement on the pleasure of the President). All were rewritten.
+- A question with drawn options but no drawing in the stem must not carry `[FIGURE-BASED]`: `checks.py` wants that mark and `fig/Qn_stem.png` together.
+- Tested words still free in the search of 30 December: spelling doily, knapsack, gnarled, psoriasis, mackerel, dungarees, daffodil, rhubarb, aubergine; synonyms and antonyms dog-eared, ramshackle, cantankerous, wizened, scrawny, soggy, dowdy, dapper, gruff, garish; one-word aqueduct, gangway, ossuary, turnstile, gargoyle, crow's nest; pairs profit / prophet, burrow / borough, frieze / freeze; idioms pipped at the post, stick-in-the-mud, up the creek, eager beaver, long chalk, the penny dropped.
 - Still free in the search of 29 December: queueing, tweed, wainscot, bargee, postilion, quarterdeck; the pairs profit / prophet, wail / whale, taper / tapir, lair / layer, burrow / borough, frieze / freeze. News of 26 December 2026 that is used now: the Lokayukta of Uttar Pradesh, the badminton federation, the tap laboratory in Chennai, Operation LUNGS. The new Controller Personnel Services of the Navy was still free.
 
 ## Sectional sets
