@@ -14,6 +14,7 @@ Numbers only; never question text.
 | 3 | 27 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 7 / 0 | 2026-11, 2026-12 | clean | p03.json, r203 | no |
 | 4 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | p04.json, r204 | no |
 | 5 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | p05.json, r205 | no |
+| 6 | 29 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | p06.json, r206 | no |
 
 ### Notes for the next mock
 
@@ -48,6 +49,11 @@ Numbers only; never question text.
 - Passage subjects used in Mock 5: a ramp that leads nowhere, rats that smell tuberculosis, a tailor who alters ready-made clothes, a station clock winder (comprehension); the pencil, the nest of the baya (cloze).
 - In Mock 5 the first repeat check stopped 5 Quant questions (tangent, chords, roller, simple interest, tan A). Sectional Set 2 came into the store meanwhile. Reading its question lines and a word search in `live_bank_added.txt` then found three more twins that the check had let through: one Supreme Court case, one pair of homonyms, one grammar point. Search the name of **every case, person and place** again after saving the fresh bank.
 - In a solution, a line that starts with a single letter and a space (`T → S …`, `S …`, `F …`) is read as a mark. Begin coding lines with a word.
+- **Mock 6: all 160 questions are new.** For Mock 7 copy the same files from `p06.json`; `draw.py` has three folds with an edge notch, a kite series, a table lamp before a mirror, three sets placed in code (`shapely`), a hut hidden in a grid (checked in code) and a line graph.
+- Passage subjects used in Mock 6: garden time and one Indian time, a rare blood group found in Bombay, a waste-paper dealer with a handcart, the Ganga canal at Roorkee, a night watchman's stick (comprehension); the sticky note (cloze).
+- In Mock 6 the repeat checks stopped 8 questions over four runs (number series, sphere in a cone, one idiom, two antonyms by their answer word, centroid with the same numbers). Reading the two nearest old questions of all 160 found about 20 more twins that the check had let through: 5 General Awareness facts, 6 Quant sums, 1 mirror object, 8 English items. All were rewritten. Several of them stood in Paper II Mocks 4 and 5 and Sets 1 to 5, below the limit of the check, so read these pairs with care.
+- `dedup.py word` misses other spellings of a name (Ghode Modni / Ghodemodni, Tangalia / Tangaliya): search two spellings and also the fact in other words.
+- News of 28 December 2026 was still free (three Bills on designs, trade marks and GI; the Tuna Tekra terminal); most of 25 to 27 December is used.
 
 ## Sectional sets
 
