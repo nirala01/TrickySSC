@@ -3724,6 +3724,7 @@ window.doLogout=()=>{
   background:#F8FAFC;border-bottom:1px solid #EDF1F6;border-radius:0 15px 0 0;}
 .rvp-qn{font-size:13px;font-weight:700;color:#64748B;white-space:nowrap;}
 .rvp-qn b{font-size:18px;color:#0F172A;font-weight:800;}
+.rvp-qn .rv-diff{display:inline-block;margin-left:9px;vertical-align:2px;}
 .rvp-meta{display:flex;gap:14px;align-items:center;}
 .rvp-meta span{display:flex;flex-direction:column;align-items:flex-end;font-size:11px;font-weight:700;color:#94A3B8;line-height:1.25;text-transform:uppercase;letter-spacing:.03em;}
 .rvp-meta b{font-size:13.5px;color:#0F172A;text-transform:none;letter-spacing:0;}
@@ -3976,8 +3977,9 @@ window.doLogout=()=>{
   function dress(it){
     if(it.querySelector('.rvp-qhead'))return;
     var st=stOf(it), total=allItems().length, n=idxOf(it)+1, t=it.getAttribute('data-t');
+    var df=it.querySelector('.rv-head .rv-diff');   /* TSSC-DIFFTAG-V2: one-by-one hides .rv-head, so the level tag is repeated here */
     var h=document.createElement('div'); h.className='rvp-qhead';
-    h.innerHTML='<span class="rvp-qn"><b>'+n+'</b> / '+total+'</span>'
+    h.innerHTML='<span class="rvp-qn"><b>'+n+'</b> / '+total+(df?df.outerHTML:'')+'</span>'
       +'<span class="rvp-meta">'+(t!=null?'<span>Time<b>'+fmtT(t)+'</b></span>':'')+'<span>Status<b class="'+st+'">'+NAME[st]+'</b></span></span>';
     it.insertBefore(h,it.firstChild);
     var cmp=document.createElement('div'); cmp.className='rvp-cmp'; cmp.hidden=true;
