@@ -17,6 +17,7 @@ Numbers only; never question text.
 | 6 | 29 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | p06.json, r206 | no |
 | 7 | 29 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | p07.json, r207 | no |
 | 8 | 29 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-02, 2026-12 | clean | p08.json, r208 | no |
+| 9 | 29 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | p09.json, r209 | no |
 
 ### Notes for the next mock
 
@@ -66,6 +67,11 @@ Numbers only; never question text.
 - In Mock 8 the repeat checks stopped 7 questions over four runs (word formation from a long word, two pipes by turns, a circle in a triangle with the numbers 11, 13, 16, three spelling words, one antonym by its answer word). Reading the two nearest old questions of all 160 found 11 more twins: a rule about a retired police dog, a report on tested wells, a village pie chart, two circle sums and 6 English items (senior to, neither ... nor twice, forbade, used to getting up, smells sweet). All were rewritten.
 - Economics and physics ideas that come to mind first are mostly taken by sister mocks (decoy effect, satisficing, cost disease, principal and agent, water drops on a hot pan). Leapfrogging, narrow banking and hot sparks were free and are used now. BNS 278, 283 and 284 are taken; 207 is used now, 205 was still free in the search.
 - Tested words still free in the search of 29 December: skilled trades and things such as gleaner, pergola, ewer, bosun, moult, scriptorium; tousled, sallow; idioms with half cock, eager beaver, long chalk, the penny dropped.
+- **Mock 9: all 160 questions are new.** For Mock 10 copy the same files from `p09.json`; `mk.py` there is set for 70 single English questions and 6 passages: change the two numbers to the plan. `draw.py` has a 3 × 3 grid with two marks that walk in opposite directions, a flag with strokes on its pole, a house front whose 17 triangles `cnt.py` counts, two dice with signs, two shapes that change places, a pictograph with half symbols, a trough and a cheese slice.
+- Passage subjects used in Mock 9: the treasure trove law, why we yawn, a key-maker under the stairs, the last show of a cinema (comprehension); the tin opener, why flamingos are pink (cloze).
+- In Mock 9 the repeat checks stopped 6 questions over four runs (three Quant sums with the same numbers, a spelling word, a trigonometry question only because of the numbers 36 and 54, an idiom). Reading the nearest old questions of all 160 found about 11 more twins: a number table with the same rule, ratio, parallelogram, complementary angles, interest of the second and third year, a loan with two part payments, prices of three things from two bills, two idioms of Mocks 6 and 8, one idiom with nearly the same sentence.
+- `dedup.py word` finds only the exact form: "cut both ways" gave 0 hits although "cuts both ways" had been asked, and "rest on his oars" hides "rested on his oars". Search an idiom by its rare noun alone (oars, thumbs, tenterhooks).
+- Still free in the search of 29 December: queueing, tweed, wainscot, bargee, postilion, quarterdeck; the pairs profit / prophet, wail / whale, taper / tapir, lair / layer, burrow / borough, frieze / freeze. News of 26 December 2026 that is used now: the Lokayukta of Uttar Pradesh, the badminton federation, the tap laboratory in Chennai, Operation LUNGS. The new Controller Personnel Services of the Navy was still free.
 
 ## Sectional sets
 
