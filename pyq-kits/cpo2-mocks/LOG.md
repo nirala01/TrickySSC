@@ -16,6 +16,7 @@ Numbers only; never question text.
 | 5 | 28 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | p05.json, r205 | no |
 | 6 | 29 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | p06.json, r206 | no |
 | 7 | 29 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-12 | clean | p07.json, r207 | no |
+| 8 | 29 Dec 2026 | Selection | 65 / 68 / 27 (R 8/9/3, G 7/9/4, M 8/8/4, E 42/42/16) | 6 / 1 | 2026-02, 2026-12 | clean | p08.json, r208 | no |
 
 ### Notes for the next mock
 
@@ -60,6 +61,11 @@ Numbers only; never question text.
 - In Mock 7 the repeat check stopped 1 question outright. Reading the two nearest old questions of all 160 then found about 20 more twins: 8 Quant or number sums, 1 sport fact, 10 English items (two of them jumbles with the same story, two spelling sentences). All were rewritten. Every draft of a GA fact, a sum and a tested word had been searched before writing; round data and well-known figures (triangle 17-25-28, trapezium 11-21-13) are often taken.
 - Quick way: two small scripts in the chat, one that searches a file of drafts or words in one go, one that prints the two nearest old questions of every question of the mock (`E.Index(...).near`). The loading takes only a few seconds, so search 30 to 80 lines at once.
 - "Which group has only ..." questions (games with a net, bowed instruments, Buddhist works, State List subjects, States with one neighbour) still pass without a twin. News of 26 to 28 December 2026 was free in part: the railway Bill, the B28 decision, the G1 tests and Vayo Anand are used now; the 7th National Water Awards and the best police stations have been asked elsewhere.
+- **Mock 8: all 160 questions are new.** For Mock 9 copy the same files from `p08.json`; `mk.py` there is set for 75 single English questions and 5 passages (Mock 7 had 70 and 6): change the two numbers to the plan. `draw.py` has dots in polygons, a bent line with two end marks, three folds with the last along a diagonal (unfolded in code), a sign before a mirror, an embedded figure tested in code in all turns, a pie chart in degrees, an incircle with its true touching points and two isosceles triangles side by side.
+- Passage subjects used in Mock 8: helpers at road accidents, why ice is slippery, a washerman's marks, a grandmother on a bicycle (comprehension); hook-and-loop tape (cloze).
+- In Mock 8 the repeat checks stopped 7 questions over four runs (word formation from a long word, two pipes by turns, a circle in a triangle with the numbers 11, 13, 16, three spelling words, one antonym by its answer word). Reading the two nearest old questions of all 160 found 11 more twins: a rule about a retired police dog, a report on tested wells, a village pie chart, two circle sums and 6 English items (senior to, neither ... nor twice, forbade, used to getting up, smells sweet). All were rewritten.
+- Economics and physics ideas that come to mind first are mostly taken by sister mocks (decoy effect, satisficing, cost disease, principal and agent, water drops on a hot pan). Leapfrogging, narrow banking and hot sparks were free and are used now. BNS 278, 283 and 284 are taken; 207 is used now, 205 was still free in the search.
+- Tested words still free in the search of 29 December: skilled trades and things such as gleaner, pergola, ewer, bosun, moult, scriptorium; tousled, sallow; idioms with half cock, eager beaver, long chalk, the penny dropped.
 
 ## Sectional sets
 
