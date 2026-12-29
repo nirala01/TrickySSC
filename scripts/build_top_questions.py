@@ -44,7 +44,7 @@ TODAY = dt.date.today().isoformat()
 HUB = "top-questions.html"
 TIER = "top"                                        # pyq-chapter-test.html?tier=top, attempt / leaderboard keys cwp_ssc_top_…
 SET_SIZE = 25
-MIN_POOL = 15                                       # a chapter needs this many PYQs to get Top Questions
+MIN_POOL = 10                                       # a chapter needs this many PYQs to get Top Questions
 SHARE, T_MIN, T_MAX = 0.15, 25, 150                 # how many to pick: 15% of the chapter, 25 … 150
 MIN_SEEN, MIN_ATT = 20, 8                           # students who saw it / answered it before it counts
 EXCESS_SKIP = 0.12                                  # skipped this much more than the questions around it
@@ -117,7 +117,7 @@ def load_pool():
         items = []
         for s in data.get("sets") or []:
             for k, x in enumerate(s.get("qs") or []):
-                items.append({"en": x.get("en"), "hi": x.get("hi"), "p": x.get("p", ""), "q": x.get("q") or 0, "x": x.get("x", ""), "cw": (int(s.get("n") or 0), k + 1)})
+                items.append({"en": x.get("en"), "hi": x.get("hi"), "p": x.get("p", ""), "q": x.get("q") or 0, "x": x.get("x", ""), "cw": (int(s.get("n") or 0), k + 1), "grew": bool(s.get("grew"))})
         if items: pool[cid] = items
     return pool
 
@@ -170,12 +170,16 @@ def item_stats(it, cid, docs, by_base, by_cw):
     tnum, pos = it["cw"]
     cwd = by_cw.get(clean_id(cid), {}).get(tnum)
     if cwd: sources.append((f"cwp_ssc_all_{clean_id(cid)}_T{tnum}", cwd, pos))
+    grew = f"cwp_ssc_all_{clean_id(cid)}_T{tnum}" if it.get("grew") else ""
     for key, doc, qn in sources:
         e = (doc.get("q") or {}).get(f"q{qn}")
         if not qn or not isinstance(e, dict): continue
         n = float(doc.get("n") or 0)
         if n <= 0: continue
         a = min(float(e.get("a") or 0), n); c = min(float(e.get("c") or 0), a)
+        if key == grew:                                     # TSSC-PYQALL-V1: a test that opened short and grew — an attempt made before
+            seen += a; att += a; cor += c                    # this question joined is not a skip, so only its answers count
+            ts += float(e.get("ts") or 0); tn += float(e.get("tn") or 0); continue
         rates, base_rate = neighbour_baseline(key, doc)
         seen += n; att += a; cor += c; ts += float(e.get("ts") or 0); tn += float(e.get("tn") or 0)
         exw += (rates.get(qn, 1 - a / n) - base_rate.get(qn, 1 - a / n)) * n
@@ -529,7 +533,7 @@ def tiles(ch):
             h = test_href(cid, n); nq = ch["sizes"].get(str(n), SET_SIZE)
             en = f'<a class="tt-go" data-lang="en" href="{h}&lang=en">English &rarr;</a>' if ch["en"] else ""
             hi = f'<a class="tt-go tt-hi" data-lang="hi" href="{h}&lang=hi">हिंदी &rarr;</a>' if ch["hi"] else ""
-            out.append(f'<div class="tt" data-ch="{cid}" data-n="{n}" data-href="{h}"><span class="tt-n">Test {n}</span><span class="tt-q">{nq} questions</span>{en}{hi}</div>')
+            out.append(f'<div class="tt" data-ch="{cid}" data-n="{n}" data-href="{h}"><span class="tt-n">Test {n}</span><span class="tt-q">{nq} question{"s" if nq != 1 else ""}</span>{en}{hi}</div>')
         out.append("</div>")
     return "".join(out)
 
