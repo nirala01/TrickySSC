@@ -55,7 +55,7 @@ Numbers only. Never write question text here: this repo is public.
 | 49 | T1 | 80/64/16 | 2026-12-27 | 0 repeats, 26 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 50 | T2 | 80/64/16 | 2026-12-28 | 0 repeats, 9 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**The first 50 full mocks are built.** Build order: the sectional sets that are left, then the chapter-wise mocks (BLUEPRINT.md section 5). Next full mock: Mock 51 – template T3 (`../upsi/2026/s3`), level 104/47/9 (BLUEPRINT.md section 4).
+**The first 50 full mocks are built.** The 50 sectional sets are built too (29 Dec 2026). Left: full Mocks 51-100 and the chapter-wise mocks (BLUEPRINT.md section 5). Next full mock: Mock 51 – template T3 (`../upsi/2026/s3`), level 104/47/9 (BLUEPRINT.md section 4).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -110,8 +110,22 @@ Numbers only. Never write question text here: this repo is public.
 | 47 | 47 / 97 / 147 / 197 | 80/64/16 | 2026-12-28 | 0 repeats, 19 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 48 | 48 / 98 / 148 / 198 | 80/64/16 | 2026-12-28 | 0 repeats, 18 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 49 | 49 / 99 / 149 / 199 | 80/64/16 | 2026-12-29 | 0 repeats, 15 looked at and kept, added to the index | passed; uploader tested | not yet |
+| 50 | 50 / 100 / 150 / 200 | 80/64/16 | 2026-12-29 | 0 repeats, 15 looked at and kept, added to the index | passed; uploader tested | not yet |
 
-**Next sectional set: Set 50 (s50)** – ids 50 / 100 / 150 / 200, the last set of the level band of Sets 36-50 (Hindi 20/16/4, Law-GK 19/15/6, Numerical 20/18/2, Reasoning 21/15/4; 80/64/16 in all). Set 50 is the last one.
+**All 50 sectional sets are built (test ids 1-200).** There is no next set. Left in the SI plan: full Mocks 51-100 (next: Mock 51, see BLUEPRINT.md), then the chapter-wise mocks.
+
+## 2026-12-29 – Sectional Set 50
+- 160 questions, 80/64/16; hard by section 4/6/2/4; answers 40 each, 10 each inside every section. 22 question images on 10 questions, 25 solution figures, all looked at (labels moved in four). `verify.py`: 76 of the 80 maths and reasoning questions agree with the key (4 family questions against an answer worked out by hand); the best-diagram, the 2 picture-option and the odd-thing question by eye. `checks: none failed`. The 5 passage questions have the full passage in the CSV.
+- Dedup: the script against 127,370 records, and a wider bank of 317,399 records (all stores, CPO kits 2023 to 2026, chapter tests, live bank, current-affairs pages): 0 repeats, 15 kept with a written reason. The nearest old questions listed for all 160 on the drafts and read by eye. About 25 drafts were replaced or given new numbers, words or a new story: 11 Hindi, 6 Law/GK, the rest maths and reasoning; a few of them two or three times.
+- Both repos pulled again before saving: Group D Mock 51 had come in; refilled, dedup run again (0 repeats) and its 100 questions compared by nearest wording.
+- Uploader test with a stub database (no network): 4 tests of 40 in EN and HI, ids 50 / 100 / 150 / 200, 47 images, 0 failures.
+- Checked by web search: 2 current-affairs facts (December 2026), seven judgments (1952-1983), BNS 225, BNSS 315, Railways Act 139, the Prayagraj mela Act of 2017, the Hindi institution Act of 1962, the Nawab of 1857. NOT confirmed on the web, general knowledge only: the English case of 1809, UN principles of 1990 (seen in part), State and Government history facts, the 1951, 1996, 2016 and 2023 Acts, medieval history, geography, science, computer and the Hindi facts.
+- Lesson: search a saying by two of its words apart, not by the phrase; "sana / sanata" style endings hide a repeat. Three sayings in a row were already used.
+- Lesson: in a code question both shown words and the asked word must be new; keep a list of words with 0 hits before writing. Free when tested: GAMBOL, GROVEL, GUZZLE, SUNDRY, TOPPLE, WOBBLE, FOLIAGE, MUSTANG, NOMADIC, HOBBLE.
+- Lesson: in a sign question the digits of the asked line are compared as a set with old ones; use a two-step line with 9 and 1 or two-digit numbers.
+- Lesson: a letter-and-number series is a repeat when the number part alone was an old series.
+- Used now: right triangles 595-924-1099, 540-897-1047, 525-864-1011, 700-855-1105; walk orders of 7 East-L-R-R-R-L-R, North-L-L-R-L-L-L, West-R-R-R-R-L-R (start asked through the wind); turn NW -115 +70 -90; signs times and divide exchanged; signs 8a - 3b and (a + b)^2 - 5a; signs K T W H; number rules 17n - 8, 2n^2 + 9, 6n^2 - 11, a^2 + 6b; twice the sum of places - the last place; sum of places + first + last place; letter triple +5 -7 +3; odd cluster +3 +11 among +3 +10; letters -7; groups -4 +3 +7; letter +10 with 4n - 4; series x7/3, x2 -11, +61, gaps from 9 up by 15; codes +5 -4 +2, reversed +6 -2, halves exchanged +2 and reversed -1; multiples of 53; image strings with digits 2-7-5 and 5-7-4; seven people on the letter Z; relations father's father's brother's son, father's sister's daughter's husband, wife's brother's son's son, wife's sister's son's son (signs); syllogism No A-B, All C-B, Some D-C; dictionary words in Bru-; shares 3:5 and 7:8; LCM sets 24-54-64, 48-72-108; loan at 10% cleared in the third year.
+- Still free when last tested (test again before use): LCM sets 36-63-98, 27-63-81; seating shape P; series with x4 - 9, x3 + 4, x4 - 2.
 
 ## 2026-12-29 – Sectional Set 49
 - 160 questions, 80/64/16; hard by section 4/6/2/4; answers 40 each, 10 each inside every section. 22 question images on 10 questions, 25 solution figures, all looked at (labels moved in six, one turn arrow reversed). `verify.py`: 76 of the 80 maths and reasoning questions agree with the key (3 family questions against an answer worked out by hand); the best-diagram, the 2 picture-option and the odd-thing question by eye. `checks: none failed`. The 5 passage questions have the full passage in the CSV.
