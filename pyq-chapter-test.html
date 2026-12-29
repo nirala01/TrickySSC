@@ -1176,7 +1176,7 @@ html.tssc-dark .rv-diff.easy,body.tssc-dark .rv-diff.easy{color:#4ADE80;}html.ts
       <h1 id="chTitle">Loading…</h1>
       <p id="chSub"></p>
       <div class="pill-row">
-        <span class="pill">📝 <b>25</b> questions / test</span>
+        <span class="pill" id="pillQ">📝 Up to <b>25</b> questions / test</span>
         <span class="pill">🌐 English + हिंदी</span>
         <span class="pill">⏱️ Timed or untimed</span>
         <span class="pill">💡 Solutions &amp; tricks</span>
@@ -1823,6 +1823,7 @@ async function fetchTest(lv, tn){
   PYQ_SET=await r.json();
   const set=(PYQ_SET.sets||[]).find(x=>Number(x.n)===Number(tn));
   if(!set) return {en:[],hi:[],read:0,wrongMeta:0};
+  const pq=document.getElementById('pillQ'); if(pq) pq.innerHTML='📝 <b>'+set.qs.length+'</b> question'+(set.qs.length===1?'':'s');   /* TSSC-PYQALL-V1: the last test can be shorter */
   const ids=[]; set.qs.forEach(x=>{ if(x.en) ids.push(x.en); if(x.hi) ids.push(x.hi); });
   const docs=await batchGetDocs(ids);
   const pack={en:[],hi:[],read:Object.keys(docs).length,wrongMeta:0};
