@@ -55,8 +55,9 @@ Numbers only. Never write question text here: this repo is public.
 | 49 | T1 | 80/64/16 | 2026-12-27 | 0 repeats, 26 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 50 | T2 | 80/64/16 | 2026-12-28 | 0 repeats, 9 looked at and kept, added to the index | passed; uploader tested | not yet |
 | 51 | T3 | 104/47/9 | 2026-12-30 | 0 repeats, 34 looked at and kept, added to the index | passed; uploader test NOT run | not yet |
+| 52 | T4 | 104/47/9 | 2026-12-30 | 0 repeats, 29 looked at and kept, added to the index | passed; uploader test NOT run | not yet |
 
-**Full mocks 1-51 are built.** The 50 sectional sets are built too (29 Dec 2026). Left: full Mocks 52-100 and the chapter-wise mocks (BLUEPRINT.md section 5). Next full mock: Mock 52 – template T4 (`../upsi/2026/s4`), level 104/47/9 (BLUEPRINT.md section 4).
+**Full mocks 1-52 are built.** The 50 sectional sets are built too (29 Dec 2026). Left: full Mocks 53-100 and the chapter-wise mocks (BLUEPRINT.md section 5). Next full mock: Mock 53 – template T1 (`../upsi/2026/s1`), level 104/47/9 (BLUEPRINT.md section 4).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -1285,6 +1286,16 @@ Ashish asked to remove chapter-wise mocks from SI and Constable, then cancelled 
 ## 2026-12-27 – full mocks raised to 100 (Ashish)
 - Full mocks 51 to 100 added to the plan; the sectional sets stay at 50 (200 tests). Dates: 51–70 by 30 Jan 2027, 71–80 by 15 Feb 2027, 81–100 by 27 Feb 2027.
 - Levels of 51–100 (approved by Ashish, 28 Dec 2026): 51–70 exam level, 71–80 a bit harder, 81–100 hardest; see BLUEPRINT section 4. `kit/checks.py` and `kit/build_mock.py` accept Mocks 51 to 100. None of them is built yet; next template: Mock 51 = T3.
+
+## 2026-12-30 – Mock 52
+- T4, 160 questions, level 104/47/9 (hard by section 2/5/0/2), answers 40/40/40/40, 40/40/40/40 same chapter as T4 at the same place, 23 question images on 11 questions, 14 solution figures, all looked at (3 moved or widened).
+- `verify.py`: 77 of 77 maths and reasoning questions solved in code and agree with the key; the 3 picture-option questions and the figure Venn values by asserts in `draw.py` and by eye.
+- Dedup: the script against 128,740 records, and a wider bank of 217,478 records (all stores, CPO kits 2023 to 2026, all PYQ kits, chapter tests, live bank): 0 repeats, 29 kept with a written reason. About 30 drafts replaced or given new numbers or words, 4 of them after reading the nearest old questions by eye.
+- Both repos pulled again before saving: UP Constable Mock 51 (150 questions) had come in; refilled, dedup run again (0 repeats) and compared by nearest wording.
+- `checks: none failed`. Uploader test not run. Private store updated (`m52.json`, `mocks.jsonl`, `out/upsi-m52/`).
+- Checked by web search: 2 current-affairs facts (December 2026), the 2025 Hindi Sahitya Akademi award, the 2024 tiger reserve and one coalfield. General knowledge only: the law sections, judgments, history, science and the other Hindi facts.
+- Lesson: a code question's words are checked as capital words in the bank; 3 of 4 first picks were used. Free when tested: HOOKAH, THRESHER, COLANDER, DOORMAT, RATCHET, PAGODA, SHIPWRIGHT, STOREHOUSE.
+- Lesson: two questions of the same mock on one fact give each other away; read the 40 of a section together once.
 
 ## 2026-12-30 – Mock 51
 - T3, 160 questions, level 104/47/9 (hard by section 2/5/0/2), answers 40/40/40/40, 23 question images on 11 questions, 19 solution figures.
