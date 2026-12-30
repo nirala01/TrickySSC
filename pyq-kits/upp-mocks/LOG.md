@@ -53,8 +53,9 @@
 | 49 | T1 | 70/64/16 | 2026-12-24 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
 | 50 | T2 | 70/64/16 | 2026-12-24 | 0 repeats, 2 looked at and kept, added to the index | passed | not yet |
 | 51 | T3 | 98/46/6 | 2026-12-30 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
+| 52 | T4 | 98/46/6 | 2026-12-30 | 0 repeats, 18 looked at and kept, added to the index | passed | not yet |
 
-**Mocks 1–51 are built; Mocks 51–100 were added to the plan on 27 Dec 2026 (add their rows to the table above). Next: Mock 52 = T4, 98/46/6.** Still open for them: the upload (batch-uploader-upp-mock.html).
+**Mocks 1–52 are built; Mocks 51–100 were added to the plan on 27 Dec 2026 (add their rows to the table above). Next: Mock 53 = T5, 98/46/6.** Still open for them: the upload (batch-uploader-upp-mock.html).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -2021,3 +2022,15 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 - Turned/mirrored objects now used: pineapple with a knife (90° anticlockwise), toy flamingo (mirror on the left). Matrix: flags (colour, mark, rings on the pole). Turn question: South, three turns. Clock 8:48. Calendar 5 March to 18 April 2027.
 - Number sets used: LCM 15, 26, 39; HCF 19 with LCM 1,710; lengths 391, 506, 644; 37% and 61%; +16% −25%; 46% of 750; averages 14 × 36, 31 × 12; work 22 and 99 days; 26 × 6 × 15 with 18 × 10; CI 12% on 22,500; SI 7.5% on 9,800 for 6 years; loss 22% to gain 15%; 2,350 + 250; train 245 m, bridge 565 m; ratio 4 : 6 : 11; partnership 4 : 3; ages 5 : 8; two equations 545 and 605; cylinder 1.05 by 4; tiles 30 by 26; 7,400 by 53; walks 60 and 91; bar 46, 64, 38, 72, 60; line 45, 55, 50, 70, 80 / 35, 45, 60, 50, 50; two groups 110, 64, 39, 21; series gaps +34/−15, +17.
 - Sources and the new index are in the private repo trickyssc-stores (`upp/m51.json`, `upp/mocks.jsonl` 13,400 rows, 10.09 MB; `upp-old.jsonl` unchanged).
+
+## 2026-12-30 – Mock 52 done (band A)
+- T4, 150 questions: blocks mixed 56, Hindi 37, GK 38, numerical core 19; level 98/46/6; answers A38 B37 C38 D37; 22 question figures, 75 solution figures (one for every maths and reasoning question), all looked at. 71 answers re-solved, 67 by code and 4 reasoned by hand (Q26, 45, 49, 50), the 4 figure questions checked by eye. UP GK 1, GST 1, no cyber-safety question, science news 1, defence news 1.
+- Dedup: last kit check 0 repeats against 108,100 records; 18 looked at and kept with a written reason. All 150 also compared with a wider list of 212,737 records (bank, all UPP mocks, UP Police SI with Mocks 51 and 52, Group D, Station Master and CPO mocks, the Group D 2022, 2024, 2025 and CPO 2023–2026 PYQ kits, 77,403 live-bank rows); the nearest old questions were read by eye. SI Mock 52 came in during the work: it was read in full and the dedup was run again, no clash.
+- The nearest list found about 45 clashes in first drafts that the word and number searches had called free, the kit about 10 more (source words, changed signs, joined ratios, letter-number series). All were replaced or given new numbers.
+- Lesson: in the first GK draft the right option was the longest in 18 of 38 questions; after longer wrong options it is 3 of 38, and 5 of 37 in Hindi.
+- Lesson: `revcheck.py` (copy that reads `mocks/m52`) found one folk-dance fact that stood only in the options of an old paper; no nearest list showed it.
+- Lesson: search source and code words in small letters; the wide list is folded, so capital letters find nothing and look free.
+- Checked on the web: the 6 current-affairs items (Q95, 105, 110, 113, 123, 130), the GST question (Q125), the winter-festival question (Q100) and one literature question (Q60). NOT checked on the web, general knowledge only: the other 30 GK questions and the literature questions Q62, 65, 71, 81, 88, 90 (one search for Q62 gave no confirmation). Look at these once before upload.
+- Turned/mirrored objects now used: letter box with an envelope (90° clockwise), toy octopus with a balloon (mirror on the right). Matrix: hand fans (colour, mark, tassels). Turn question: West, three turns. Clock 6:14. Calendar 11 May to 1 July 2027.
+- Number sets used: LCM 16, 28, 35; ratio 7 : 13 with LCM 2,184; remainders 5 and 9 of 266 and 415; 28% = 196; +30% −20% to 31,200; 45% of 780; parts 5/7 and 3/8 with 57; averages 45 × 62 and 5 × 32; work 24 and 42 days; 40 workers 27 days, 12 leave after 6; CI 13% on 40,000; SI 2,268 on 8,400 for 3 years; 1,750 and 2,170; 29 for 25; joined ratios 11 : 12 and 18 : 7; partnership 36,000 and 60,000 with 4 months; ages 31 apart; mixture 7 : 2 to 7 : 3; speeds 12 and 15 with 4½ hours; 54 km in 2½ hours; triangle 38 by 23; room 8.6, 5.4, 3.5; multiples of 17 from 100 to 400; four digits by 43; walks 24 and 143; bar 40, 55, 60, 45, 50; line 65, 50, 40, 60, 65 / 45, 40, 55, 45, 55; two groups 95, 58, 46; Venn 19, 26, 13, 9, 12, 15, 4; series steps −19; +37/−14; +10, +8, +6; letter −5 with number +9; triples +4; sign 2ab − a − b.
+- Sources and the new index are in the private repo trickyssc-stores (`upp/m52.json`, `upp/mocks.jsonl` 13,550 rows, 10.18 MB; `upp-old.jsonl` unchanged).
