@@ -22,11 +22,13 @@ const board=(f,o={})=>`<div class="kbd">${ROWS.map(r=>`<div>${[...r].map(k=>{con
 let R=null;
 function rec(box){
   if(!box._tp){box._tp=1;box.addEventListener('input',e=>{
-    if(!R)return;const v=box.value,d=v.length-R.len,t=e.timeStamp||performance.now();R.len=v.length;
+    if(!R)return;const v=box.value,d=v.length-R.len,t=(e.timeStamp||performance.now())-R.off;R.len=v.length;
     if(d>0){const i=box.selectionStart;R.ev.push([t,d===1?v.slice(i-1,i):'',d])}else R.ev.push(d<0?[t,'\b',d]:[t,'',1]);
   })}
-  R={ev:[],len:0};
+  R={ev:[],len:0,off:0};
 }
+/* TSSC-TYPING-PAUSE-V1: time spent on Pause is left out of the speed graph and rhythm */
+const skip=ms=>{if(R)R.off+=ms};
 const PAUSE=2000;
 function sum(used){
   const ev=R&&R.ev;R=null;if(!ev||ev.length<10||used<5)return null;
@@ -164,5 +166,5 @@ const LES=[['F and J',[pat('f','j')]],['D and K',[pat('d','k'),'fd jk df kj dk f
  ['Capital letters',['India Delhi Ram Asha Kerala Monday June','The Taj Mahal is in Agra. She went to Pune.']],['Punctuation',["He said, \"It's done.\" Is it? Yes; it is.",'Rice, dal, oil: buy all three. Don\'t wait!']],['Numbers',['10 25 38 47 56 69 120 2026 1947 1950','Room 14, floor 3. Call at 10:45 on 26 June.']],
  ['Common words',['the and of to in is that for it was with as','which their there would about people between','government because important public should']],['Full sentences',['A good typist looks at the passage and not at the keys.','Keep both wrists straight, and type at a steady pace.']]
 ].map((x,i)=>({id:'l'+(i+1),n:i+1,name:x[0],lines:x[1]}));
-return{KIND,ORDER,COL,rec,sum,why,passage,table,top,grade,gradeCard,speed,keys,wire,draw,drill,wrap,LES};
+return{KIND,ORDER,COL,rec,skip,sum,why,passage,table,top,grade,gradeCard,speed,keys,wire,draw,drill,wrap,LES};
 })();

@@ -118,7 +118,7 @@ html.tt-on .tnv,html.tt-on #tsscGetAppBar,html.tt-on .tgf,html.tt-on .ytf{displa
 #vTest{height:100vh;height:100dvh;display:flex;flex-direction:column;background:#EDF0F4;overflow:hidden}
 .bar{background:#1F3A5F;color:#fff;display:flex;align-items:center;gap:8px;padding:6px 12px;flex-wrap:wrap}
 .bar button:hover{color:var(--ink)}.bar button{min-height:36px;padding:0 12px;font-size:14px;border:0}
-.bar b{flex:1;text-align:center;font-size:16px}
+.bar button:disabled{opacity:.5;cursor:default;color:var(--ink)}.bar b{flex:1;text-align:center;font-size:16px}
 #time{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
 #time.low{background:#C81E1E;padding:2px 10px;border-radius:6px}
 .exam{flex:1;display:flex;flex-direction:column;gap:10px;padding:10px 12px;min-height:0}
@@ -126,21 +126,23 @@ html.tt-on .tnv,html.tt-on #tsscGetAppBar,html.tt-on .tgf,html.tt-on .ytf{displa
 #pass{flex:0 1 auto;user-select:none;-webkit-user-select:none}
 #box{flex:1 0 110px;resize:none;width:100%;border-width:2px;background:#FFFCF2}
 .foot button{flex:none}.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14.5px;color:#475569}
+#pz{position:fixed;inset:0;background:#EDF0F4;display:grid;place-items:center;padding:16px;z-index:6}#pz>div{background:#fff;border:1px solid #CBD5E1;border-radius:16px;padding:26px 30px;max-width:460px;width:100%}#pz h2{font-size:28px;font-weight:800}#pz p{color:#475569;margin:6px 0 20px}#pz section{display:flex;gap:10px;justify-content:flex-end}
 #go{position:fixed;inset:0;background:#EDF0F4;display:grid;place-items:center;padding:16px;overflow:auto;z-index:5}#go>div{background:#fff;border:1px solid #CBD5E1;border-radius:16px;padding:26px 30px;max-width:620px;width:100%}#go h2{font-size:28px;font-weight:800}#go p{color:#475569;margin:4px 0 12px}#go ol{margin:0 0 20px;padding-left:22px;font-size:16.5px;line-height:1.75}#go section{display:flex;gap:10px;justify-content:flex-end}
 .out{display:none}html.tssc-auth-out .out{display:block}
 #ldg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:16px;z-index:9000}#ldg>div{background:#fff;border-radius:12px;padding:22px;max-width:400px;width:100%}#ldg p{margin:6px 0 0}#ldg h2{font-size:24px}#ldg section{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
-#ask{position:fixed;inset:0;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:16px}
+#ask{z-index:7;position:fixed;inset:0;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:16px}
 #ask div{background:#fff;border-radius:12px;padding:22px;max-width:400px}#ask p{margin:6px 0 18px}#ask h2{font-size:24px}#ask section{display:flex;gap:8px;justify-content:flex-end}
-@media(max-width:600px){#box{flex-basis:32%}.bar b{order:9;flex-basis:100%;font-size:14px}#time{margin-left:auto}}
+@media(max-width:600px){#box{flex-basis:32%}.bar{gap:5px;padding-inline:8px}.bar button{padding:0 7px;font-size:13px}#time{font-size:18px}.bar b{order:9;flex-basis:100%;font-size:14px}#time{margin-left:auto}}
 </style>
 <main id="vTest" hidden>
-  <div class="bar"><button id="bExit">Exit</button><button id="bUp" aria-label="Bigger text">A+</button><button id="bDn" aria-label="Smaller text">A−</button><button id="bFull">Full screen</button><b id="tName"></b><span id="time">15:00</span></div>
+  <div class="bar"><button id="bExit">Exit</button><button id="bUp" aria-label="Bigger text">A+</button><button id="bDn" aria-label="Smaller text">A−</button><button id="bFull">Full screen</button><button id="bPz" title="Pause (Esc)" disabled>Pause</button><b id="tName"></b><span id="time">15:00</span></div>
   <div class="exam">
     <div id="pass"></div>
     <textarea id="box" aria-label="Type the passage here" placeholder="Start typing here. The timer starts with your first key." spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" data-gramm="false"></textarea>
     <div class="foot"><span id="hint"></span><button class="p" id="bSub">Submit</button></div>
   </div>
   <div id="ask" hidden><div role="dialog" aria-modal="true" aria-labelledby="askH"><h2 id="askH"></h2><p id="askP"></p><section><button id="askNo">Keep typing</button><button class="p" id="askYes"></button></section></div></div>
+  <div id="pz" hidden><div role="dialog" aria-modal="true" aria-labelledby="pzH" aria-describedby="pzP"><h2 id="pzH">Test paused</h2><p id="pzP"></p><section><button id="pzN">Leave test</button><button class="p" id="pzY">Resume</button></section></div></div>
   <div id="go" hidden><div role="dialog" aria-modal="true" aria-labelledby="goH"><h2 id="goH"></h2><p id="goP"></p><ol id="goL"></ol><section><button id="goN">Back</button><button class="p" id="goY">Start test</button></section></div></div>
 </main>
 
@@ -256,7 +258,7 @@ html.tt-res body{background:#F1F5F9}
 <main id="vRes" hidden><div id="res"></div></main>
 
 <script src="/tssc-course-ad.js?v=2"></script>
-<script src="/tssc-typing-plus.js?v=1"></script>
+<script src="/tssc-typing-plus.js?v=2"></script>
 <script>
 {
 /* ---------- exams and posts. mode 'err': SSC, passes on error %. mode 'net': RRB, passes on net speed ---------- */
@@ -792,20 +794,35 @@ async function signed(t){
 }
 async function start(id){const p=by(id);if(!p.mine)grab(p.set).catch(()=>{});if(await signed('Login to start this typing test 🔒')){if(!exam||(!exam.sets.includes(p.set)&&!p.mine))exam=EXAMS.find(e=>e.sets.includes(p.set));if(!p.mine){tab=p.set;part[tab]=ofSet(tab).indexOf(p)/PER|0}need(p.mine?[]:[p.set],()=>rules(id),()=>{})}}
 function rules(id){
-  cur=by(id);S=SETS[cur.set];lock=S.mode==='net'&&!back;left=total=(S.mins+(scribe&&S.mode==='err'?5:0))*60;clearInterval(tick);tick=0;
+  cur=by(id);S=SETS[cur.set];lock=S.mode==='net'&&!back;left=total=(S.mins+(scribe&&S.mode==='err'?5:0))*60;clearInterval(tick);tick=0;pzOff();$('bPz').disabled=true;
   $('tName').textContent=(exam?exam.name:'')+' · '+cur.name;$('pass').textContent=cur.text;$('pass').scrollTop=0;
   $('hint').textContent=lock?'Backspace is off, as in the RRB test. If you finish, start the passage again.':S.mode==='net'?'Backspace is on for practice. If you finish, start the passage again.':'You can use Backspace and click anywhere to correct. Copy and paste is off.';
   box.value='';$('time').textContent=mmss(left);$('time').className='';
   $('goH').textContent=$('tName').textContent;$('goP').textContent=cur.topic+'. '+words(cur.text).length+' words, '+total/60+' minutes.';
-  $('goL').innerHTML=['The timer starts with your first key and the test submits itself at 00:00.','Type exactly what you see: capitals, commas and single spaces all count.',S.mode==='net'?'If you finish early, start the passage again from the beginning.':'Type the passage once only. Anything typed after the end counts as extra words.',S.mode==='net'?'Words you do not reach are not mistakes, but type at least '+S.min+' words.':'Every word you do not reach is a full mistake, so try to finish.',lock?'Backspace is off, as RRB does not allow editing tools.':'You can use Backspace and click anywhere to correct.','Keep both hands on the keys and your eyes on the passage.'].map(x=>'<li>'+x+'</li>').join('');
+  $('goL').innerHTML=['The timer starts with your first key and the test submits itself at 00:00.','Type exactly what you see: capitals, commas and single spaces all count.',S.mode==='net'?'If you finish early, start the passage again from the beginning.':'Type the passage once only. Anything typed after the end counts as extra words.',S.mode==='net'?'Words you do not reach are not mistakes, but type at least '+S.min+' words.':'Every word you do not reach is a full mistake, so try to finish.',lock?'Backspace is off, as RRB does not allow editing tools.':'You can use Backspace and click anywhere to correct.','If you are interrupted, press Esc or Pause to stop the clock. The real exam has no pause.','Keep both hands on the keys and your eyes on the passage.'].map(x=>'<li>'+x+'</li>').join('');
   $('pass').textContent='';box.disabled=true;$('go').hidden=false;show('vTest');$('goY').focus();
 }
 const begin=()=>{$('go').hidden=true;$('pass').textContent=cur.text;box.disabled=false;TP.rec(box);box.focus()};
-function run(){if(tick)return;endAt=Date.now()+left*1000;
-  tick=setInterval(()=>{left=Math.max(0,Math.ceil((endAt-Date.now())/1000));$('time').textContent=mmss(left);$('time').classList.toggle('low',left<=60);if(!left)finish()},250)}
+function run(){if(tick)return;endAt=Date.now()+left*1000;$('bPz').disabled=false;
+  tick=setInterval(()=>{if(pz)return;left=Math.max(0,Math.ceil((endAt-Date.now())/1000));$('time').textContent=mmss(left);$('time').classList.toggle('low',left<=60);if(!left)finish()},250)}
+/* TSSC-TYPING-PAUSE-V1 (2026-12-30): Pause button or Esc. The clock stops and the passage is hidden, so a pause gives no reading time.
+   tick stays set while paused, so the leave-page warnings still work. The paused time is also taken out of the key recorder. */
+let pz=null;
+const pzOff=()=>{pz=null;$('pz').hidden=true;for(const x of document.querySelectorAll('#vTest>.bar,#vTest>.exam'))x.inert=false};
+function pause(){
+  if(!tick||pz||!$('ask').hidden||Date.now()>=endAt)return;
+  pz={at:Date.now(),p:performance.now(),a:box.selectionStart,b:box.selectionEnd,y:box.scrollTop,py:$('pass').scrollTop};
+  left=Math.max(1,Math.ceil((endAt-pz.at)/1000));$('time').textContent=mmss(left);$('pzP').textContent=mmss(left)+' is left. Your typing is kept as it is, and the clock starts again when you press Resume.';
+  for(const x of document.querySelectorAll('#vTest>.bar,#vTest>.exam'))x.inert=true;
+  $('pz').hidden=false;$('pzY').focus();
+}
+function resume(){
+  if(!pz)return;const o=pz;endAt+=Date.now()-o.at;TP.skip(performance.now()-o.p);pzOff();
+  box.focus();box.setSelectionRange(o.a,o.b);box.scrollTop=o.y;$('pass').scrollTop=o.py;
+}
 const unfull=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
 function finish(){
-  const used=tick?Math.max(1,total-left):0;clearInterval(tick);tick=0;$('ask').hidden=true;unfull();
+  const used=tick?Math.max(1,total-left):0;clearInterval(tick);tick=0;$('ask').hidden=true;pzOff();unfull();
   const o=load(),was=o[cur.id],isNet=S.mode==='net',m=isNet?net(cur.text,box.value,S):markIt(cur.text,box.value);
   const h=(was?was.hist||[isNet?parseFloat(was.show)||0:Math.max(0,100-was.err)]:[]).concat(isNet?m.net:Math.max(0,Math.round((100-m.err)*100)/100)).slice(-8);
   o[cur.id]={text:box.value,used,err:m.err,show:isNet?m.net+' wpm net':m.err+'% errors',at:Date.now(),hist:h,an:TP.sum(used),ww:wrongOf(m.S)};save(o);
@@ -912,13 +929,17 @@ $('pass').addEventListener('contextmenu',e=>e.preventDefault());
 box.addEventListener('keydown',e=>{if(e.key==='Tab')e.preventDefault()});
 const size=d=>{fs=Math.min(30,Math.max(14,fs+d));$('vTest').style.setProperty('--fs',fs+'px');box.focus()};
 $('bUp').onclick=()=>size(1);$('bDn').onclick=()=>size(-1);
-$('bFull').onclick=()=>{const f=document.fullscreenElement;(f?document.exitFullscreen():document.documentElement.requestFullscreen?.())?.catch?.(()=>{});box.focus()};
+let fsBtn=false;$('bFull').onclick=()=>{const f=document.fullscreenElement;fsBtn=!!f;(f?document.exitFullscreen():document.documentElement.requestFullscreen?.())?.catch?.(()=>{});box.focus()};
 let yes;const ask=(h,p,y,f)=>{$('askH').textContent=h;$('askP').textContent=p;$('askYes').textContent=y;yes=f;$('ask').hidden=false;$('askNo').focus()};
-const shut=()=>{$('ask').hidden=true;box.focus()};
+const shut=()=>{$('ask').hidden=true;(pz?$('pzY'):box).focus()};
 $('askNo').onclick=shut;$('askYes').onclick=()=>yes();
-$('ask').onkeydown=e=>{if(e.key==='Escape')shut()};
+$('ask').onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();shut()}};
+$('bPz').onclick=pause;$('pzY').onclick=resume;$('pzN').onclick=()=>quit();
+$('vTest').addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.repeat&&!e.isComposing&&!pz&&tick){e.preventDefault();pause()}});
+/* in full screen the browser keeps Esc for itself, so leaving full screen with it pauses too */
+document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement)return;const b=fsBtn;fsBtn=false;if(!b)pause()});
 $('bSub').onclick=()=>box.value.trim()?ask('Submit the test?',mmss(left)+' is left. You cannot type after submitting.','Submit',finish):box.focus();
-const quit=()=>{const out=()=>{clearInterval(tick);tick=0;box.value='';$('ask').hidden=true;unfull();route()};tick?ask('Leave the test?','This attempt will not be saved.','Leave',out):out()};
+const quit=()=>{const out=()=>{clearInterval(tick);tick=0;box.value='';$('ask').hidden=true;pzOff();unfull();route()};tick?ask('Leave the test?','This attempt will not be saved.','Leave',out):out()};
 $('bExit').onclick=quit;$('goN').onclick=()=>{$('go').hidden=true;route()};$('goY').onclick=begin;
 addEventListener('beforeunload',e=>{if(tick)e.preventDefault()});
 addEventListener('hashchange',()=>{turn++;$('ldg').hidden=true;if(!tick)return route();if(exam&&location.hash!=='#'+exam.id){location.hash=exam.id;quit()}});
