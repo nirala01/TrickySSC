@@ -16,7 +16,7 @@
     'rrb-group-d':   { full: 100, sec: 100, exam: 'rrb-group-d',  t: ['cbt1', 'sec'] },
     'rrb-ntpc-cbt2': { full: 50,  sec: 0,   exam: 'rrb-ntpc',     t: ['cbt2'] },
     'ssc-chsl-tier1':{ full: 80,  sec: 0,   exam: 'ssc-chsl',     t: ['tier1'] },
-    'ssc-chsl-tier2':{ full: 40,  sec: 0,   exam: 'ssc-chsl',     t: ['tier2'] }
+    'ssc-chsl-tier2':{ full: 70,  sec: 0,   exam: 'ssc-chsl',     t: ['tier2'] }
   };
   var KEY = 'AIzaSyC4kjEYEZ6Zit9su9V5xpUhMd7vLhE90zA';             /* public web key, same as the pages use */
   var URL_ = 'https://firestore.googleapis.com/v1/projects/trickyssc-17bb3/databases/(default)/documents:runAggregationQuery?key=' + KEY;

@@ -1685,7 +1685,7 @@ let AIC_CTX=null;    /* { mode:'live'|'practice', round, r, mod } once the chall
 const TG_FREE_UP_TO  = TG_IS_AIC ? 999 : (TG_IS_CHSL ? (TG_CHSL_FREE_ALL ? 999 : 2) : (TG_IS_PAPER ? 1 : 4));
 /* TSSC-LEVELS-V1 (2026-12-11) — Topper Level mocks are stored after the Selection Level ones (SSC CGL Tier 2: stored Mock 61 = Topper Level Mock 1);
    the first two of them are free, like flutter_app/catalog.json "mockLevels" says for the app. */
-const TG_TOPPER_FROM = TG_IS_CGLT2 ? 61 : 0;
+const TG_TOPPER_FROM = TG_IS_CGLT2 ? 61 : (TG_IS_CHSLT2 ? 41 : 0);   /* 2026-12-29: SSC CHSL Tier 2 stored Mock 41 = Topper Level Mock 1 */
 function tgIsFreeN(n){ return (TG_TOPPER_FROM && n>=TG_TOPPER_FROM) ? n<TG_TOPPER_FROM+2 : n<=TG_FREE_UP_TO; }
 const TG_ENFORCE_FROM= TG_IS_CHSL ? null : '2026-08-25T00:00:00+05:30';   // null = enforce now
 const TG_BUY_URL     = TG_IS_CHSL ? 'ssc-chsl-tier-2-mock-test.html' : 'ssc-cgl-mock-test.html';
