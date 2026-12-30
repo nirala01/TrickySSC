@@ -414,6 +414,10 @@ const realName   = n => { n = String(n==null?'':n).trim(); return /^student$/i.t
 const rawName    = r => r.name || r.userName || r.displayName || '';
 const isNameless = r => !!r.uid && !realName(rawName(r));
 const contactOf  = r => (r.uid && CONTACT[r.uid] && !CONTACT[r.uid].loading) ? CONTACT[r.uid] : null;
+/* TSSC-WAMOBILE-V1 — phone or tablet: send through the WhatsApp app, not WhatsApp Web
+   (also when the phone browser is set to "Desktop site") */
+const WA_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') ||
+                  (navigator.maxTouchPoints > 1 && /Macintosh|X11; Linux/.test(navigator.userAgent || ''));
 const waNumber   = p => { let d = String(p||'').replace(/\D/g,''); if(d.length===11 && d[0]==='0') d = d.slice(1); if(d.length===10) d = '91'+d; return d; };
 
 async function lookupContact(uid){
@@ -2661,7 +2665,9 @@ function fcOpen(ch, rk, rec, draft){
   FC = { ch, rk, rec, draft: draft || null };
   const wa = ch === 'wa', c = contactOf(rec) || {};
   $('fcTitle').textContent = (rk === 't' ? 'Rating — ' : 'Report — ') + (wa ? 'WhatsApp' : 'Email');
-  $('fcSub').innerHTML = (wa ? 'Send opens WhatsApp Web on this student\'s chat with the message typed. Press <b>Enter</b> there to send.'
+  $('fcSub').innerHTML = (wa ? (WA_MOBILE
+                               ? 'Send opens the WhatsApp app on this student\'s chat with the message typed. Tap the <b>send arrow</b> there.'
+                               : 'Send opens WhatsApp Web on this student\'s chat with the message typed. Press <b>Enter</b> there to send.')
                              : 'Sent from <b>' + MSG_FROM + '</b> as soon as you press Send.') + ' Edit anything first if you like.';
   $('fcToLbl').textContent = wa ? 'WhatsApp number' : 'To';
   $('fcTo').value = wa ? '+' + waNumber(c.phone) : String(c.email || '').trim();
@@ -2704,10 +2710,12 @@ $('fcSend').onclick = async () => {
   if(ch === 'wa'){
     const num = waNumber($('fcTo').value);
     if(num.length !== 12){ fcSay('That does not look like a 10-digit Indian mobile number.', 'err'); return; }
-    /* one named tab, reused — WhatsApp Web only works in one tab at a time */
-    window.open('https://web.whatsapp.com/send?phone=' + num + '&text=' + encodeURIComponent(text), 'tssc_wa');
     msgMark(rk, rec, 'wa');
     fcClose();
+    /* phone: the WhatsApp app itself. Computer: one named tab, reused —
+       WhatsApp Web only works in one tab at a time */
+    if(WA_MOBILE) location.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(text);
+    else window.open('https://web.whatsapp.com/send?phone=' + num + '&text=' + encodeURIComponent(text), 'tssc_wa');
     return;
   }
 

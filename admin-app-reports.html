@@ -355,6 +355,10 @@ function firstName(r){
   if(!w || /^student$/i.test(w)) return 'Student';
   return (w === w.toUpperCase() || w === w.toLowerCase()) ? w[0].toUpperCase() + w.slice(1).toLowerCase() : w;
 }
+/* TSSC-WAMOBILE-V1 — phone or tablet: send through the WhatsApp app, not WhatsApp Web
+   (also when the phone browser is set to "Desktop site") */
+const WA_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') ||
+                  (navigator.maxTouchPoints > 1 && /Macintosh|X11; Linux/.test(navigator.userAgent || ''));
 /* 10-digit Indian mobile -> 91XXXXXXXXXX; anything else gets no WhatsApp button */
 function waNumber(m){
   let d = String(m||'').replace(/\D/g,'');
@@ -395,7 +399,9 @@ function openMsg(r, ch, key){
   const wa = ch === 'wa';
   $('mTitle').textContent = wa ? '💬 WhatsApp the student' : '✉️ Email the student';
   $('mNote').innerHTML = wa
-    ? 'Send opens WhatsApp Web on this student\'s chat with the message typed. Press <b>Enter</b> there to send. Edit anything first.'
+    ? (WA_MOBILE
+        ? 'Send opens the WhatsApp app on this student\'s chat with the message typed. Tap the <b>send arrow</b> there. Edit anything first.'
+        : 'Send opens WhatsApp Web on this student\'s chat with the message typed. Press <b>Enter</b> there to send. Edit anything first.')
     : 'Sent from <b>contact@trickyssc.com</b> as soon as you press Send. Edit anything first.';
   $('mToLbl').textContent = wa ? 'WhatsApp number' : 'To';
   $('mSubFld').style.display = wa ? 'none' : '';
@@ -418,12 +424,15 @@ $('mSend').onclick = async () => {
     const num = waNumber($('mTo').value);
     if(!num){ say('That does not look like a 10-digit Indian mobile number.', 'err'); return; }
     if(!text){ say('Message is empty.', 'err'); return; }
-    /* one named tab, reused — WhatsApp Web works in one tab at a time */
-    window.open('https://web.whatsapp.com/send?phone=' + num + '&text=' + encodeURIComponent(text), 'tssc_wa');
-    try{ await updateDoc(doc(db, COLL, r.id), { waAt: serverTimestamp() }); }catch(_){}
+    /* computer: one named tab, reused — WhatsApp Web works in one tab at a time */
+    if(!WA_MOBILE) window.open('https://web.whatsapp.com/send?phone=' + num + '&text=' + encodeURIComponent(text), 'tssc_wa');
+    const saved = updateDoc(doc(db, COLL, r.id), { waAt: serverTimestamp() }).catch(() => {});
     STATE[r.id] = Object.assign({}, STATE[r.id], { waAt: Date.now() }); saveState();
     r.waAt = Date.now();
-    closeMail(); paint(); return;
+    closeMail(); paint();
+    /* phone: straight into the WhatsApp app, right on the tap (no waiting) */
+    if(WA_MOBILE) location.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(text);
+    await saved; return;
   }
   const to = $('mTo').value.trim(), subject = $('mSub').value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)){ say('Check the email address.', 'err'); return; }
