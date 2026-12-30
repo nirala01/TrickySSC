@@ -52,8 +52,9 @@
 | 48 | T6 | 70/64/16 | 2026-12-24 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 | 49 | T1 | 70/64/16 | 2026-12-24 | 0 repeats, 7 looked at and kept, added to the index | passed | not yet |
 | 50 | T2 | 70/64/16 | 2026-12-24 | 0 repeats, 2 looked at and kept, added to the index | passed | not yet |
+| 51 | T3 | 98/46/6 | 2026-12-30 | 0 repeats, 9 looked at and kept, added to the index | passed | not yet |
 
-**Mocks 1–50 are built; Mocks 51–100 were added to the plan on 27 Dec 2026 (add their rows to the table above).** Still open for them: the upload (batch-uploader-upp-mock.html).
+**Mocks 1–51 are built; Mocks 51–100 were added to the plan on 27 Dec 2026 (add their rows to the table above). Next: Mock 52 = T4, 98/46/6.** Still open for them: the upload (batch-uploader-upp-mock.html).
 
 ## Sectional sets (one set = 4 sectional tests)
 
@@ -2009,3 +2010,14 @@ From Mock 2 on every mensuration, geometry, direction and seating solution carri
 ## 2026-12-27 – full mocks raised to 100 (Ashish)
 - Full mocks 51 to 100 added to the plan; the sectional sets stay at 50 (200 tests). Dates: 51–70 by 30 Jan 2027, 71–80 by 15 Feb 2027, 81–100 by 27 Feb 2027.
 - Levels of 51–100 (approved by Ashish, 28 Dec 2026): 51–70 exam level, 71–80 a bit harder, 81–100 hardest; see BLUEPRINT section 4. `kit/checks.py` and `kit/build_mock.py` accept Mocks 51 to 100. None of them is built yet; next template: Mock 51 = T3.
+
+## 2026-12-30 – Mock 51 done (first mock of the second fifty, band A)
+- T3, 150 questions: blocks GK 38, mixed 56, Hindi 37, numerical core 19; level 98/46/6; answers A38 B37 C38 D37; 22 question figures, 75 solution figures (one for every maths and reasoning question), all looked at. 71 answers re-solved by code, the 4 figure questions checked by eye. UP GK 1, GST 1, no cyber-safety question, science news 1, defence news 1.
+- Dedup: last kit check 0 repeats against 107,790 records; 9 looked at and kept with a written reason. All 150 also compared with a wider list of 200,593 records (bank, all UPP mocks, UP Police SI with Mock 51, Group D, Station Master and CPO mocks, the Group D 2022, 2024, 2025 and CPO 2023–2026 PYQ kits, 77,403 live-bank rows of other exams); the nearest old questions were read by eye. The first draft had 6 repeats and 15 to look at; those and many more were replaced.
+- Lesson: "the least number which leaves a remainder r" is r itself, so write "greater than 100". `resolve.py` found this because it searches from 1 upwards; let it search, do not only repeat the formula.
+- Lesson: the kit check passed an LCM question that shared two divisors and the remainder with a live question. Read the nearest list again after every late change.
+- Checked on the web: the 6 current-affairs items (Q1, 10, 13, 16, 23, 29). NOT checked on the web, general knowledge only: the other 32 GK questions and the literature questions (Q99, 103, 108, 115, 117, 128, 131). Look at these once before upload.
+- Lesson: `kit/revcheck.py KEY` reads only `chapters/KEY`, so with a mock key it always says 0 flags. For Mock 51 a copy that reads `mocks/m51` was run: 14 GK and Hindi questions had pairs, all read by eye, none was the same fact. (The "0 flags" of Mock 50 and maybe other mocks may be empty for the same reason.)
+- Turned/mirrored objects now used: pineapple with a knife (90° anticlockwise), toy flamingo (mirror on the left). Matrix: flags (colour, mark, rings on the pole). Turn question: South, three turns. Clock 8:48. Calendar 5 March to 18 April 2027.
+- Number sets used: LCM 15, 26, 39; HCF 19 with LCM 1,710; lengths 391, 506, 644; 37% and 61%; +16% −25%; 46% of 750; averages 14 × 36, 31 × 12; work 22 and 99 days; 26 × 6 × 15 with 18 × 10; CI 12% on 22,500; SI 7.5% on 9,800 for 6 years; loss 22% to gain 15%; 2,350 + 250; train 245 m, bridge 565 m; ratio 4 : 6 : 11; partnership 4 : 3; ages 5 : 8; two equations 545 and 605; cylinder 1.05 by 4; tiles 30 by 26; 7,400 by 53; walks 60 and 91; bar 46, 64, 38, 72, 60; line 45, 55, 50, 70, 80 / 35, 45, 60, 50, 50; two groups 110, 64, 39, 21; series gaps +34/−15, +17.
+- Sources and the new index are in the private repo trickyssc-stores (`upp/m51.json`, `upp/mocks.jsonl` 13,400 rows, 10.09 MB; `upp-old.jsonl` unchanged).
