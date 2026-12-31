@@ -29,6 +29,12 @@ String _method(User u) {
   return u.email != null && u.email!.isNotEmpty ? 'google' : 'phone';
 }
 
+/// 'google' or 'phone': how this account signs in.
+String loginMethodOf(User u) => _method(u);
+
+/// TSSC-EDITPROFILE-V1: the name just saved on the Edit profile screen, so Home and the Me tab change at once.
+final profileName = ValueNotifier<String?>(null);
+
 /// TSSC-STAYIN-V1: last signed-in account on this phone, and a note when a login was lost.
 const lastUidKey = 'tssc_last_uid', authLostKey = 'tssc_auth_lost';
 /// TSSC-STAYIN-V3: the saved login from our own server ('uid|saved at, ms|token'), used when the phone loses Firebase's.
@@ -42,6 +48,7 @@ Future<void> forgetLogin() async {
     await sp.remove(authLostKey);
     await sp.remove(keepKey);
   } catch (_) {}
+  profileName.value = null;
 }
 
 

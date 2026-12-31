@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import '../../ui/dark.dart';
 
 import '../../data.dart';
+import '../../profile.dart' show profileName;
 import '../../test/engine.dart' show subjectMockMinutes;
 import '../../test/compare.dart' show CmpItem, Compare;
 import '../../test/leaderboard.dart';
@@ -705,7 +706,7 @@ class _TestAnalysisPageState extends State<TestAnalysisPage> {
         ),
       const SizedBox(height: 8),
       OutlinedButton.icon(
-        onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ReportCardPage(x: DashCtx(x.user, exam, [a], scopeOf(a), x.cat), name: x.user.displayName ?? 'Student'))),
+        onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ReportCardPage(x: DashCtx(x.user, exam, [a], scopeOf(a), x.cat), name: profileName.value ?? x.user.displayName ?? 'Student'))),
         style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
         icon: const Icon(Icons.image_outlined),
         label: const Text('Report card', style: TextStyle(fontWeight: FontWeight.w800)),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../ui/dark.dart';
 
 import '../data.dart';
+import '../profile.dart' show profileName;
 import '../ui/soft.dart';
 import '../ui/soft_list.dart';
 import 'chapters.dart';
@@ -177,7 +178,7 @@ class _DashboardTabState extends State<DashboardTab> {
     }
     final all = _all;
     if (all == null) return const Center(child: CircularProgressIndicator());
-    final first = (widget.user.displayName ?? 'Student').split(' ').first;
+    final first = (profileName.value ?? widget.user.displayName ?? 'Student').split(' ').first;
 
     final picker = Material(
       color: Colors.transparent,

@@ -15,6 +15,7 @@ import '../../test/result_screen.dart';
 import '../../ui/soft.dart';
 import '../../ui/soft_list.dart';
 import '../aic_screens.dart';
+import '../edit_profile.dart';
 import 'analysis.dart';
 import 'logic.dart';
 import 'ui.dart';
@@ -1120,7 +1121,17 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   void initState() {
     super.initState();
+    _load();
+  }
+
+  void _load() {
     FirebaseFirestore.instance.collection('users').doc(widget.x.user.uid).get().then<void>((d) { if (mounted) setState(() => _doc = d.data() ?? {}); }).catchError((_) { if (mounted) setState(() => _doc = {}); });
+  }
+
+  /// TSSC-EDITPROFILE-V1
+  Future<void> _edit() async {
+    final saved = await Navigator.of(context).push<bool>(MaterialPageRoute(builder: (_) => EditProfilePage(user: widget.x.user, exam: widget.x.exam)));
+    if (saved == true && mounted) _load();
   }
 
   @override
@@ -1131,7 +1142,7 @@ class _ProfilePageState extends State<ProfilePage> {
     final method = prov == 'google.com' ? '🔵 Google' : (prov == 'phone' ? '📱 Phone OTP' : (prov.isEmpty ? '—' : prov));
     final joined = u.metadata.creationTime;
     const mo = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    final phone = s(_doc?['phone']).isNotEmpty ? s(_doc!['phone']) : (u.phoneNumber ?? '—');
+    final phone = profilePhone(_doc, u), email = profileEmail(_doc, u);
     return DashPage(exam: exam, title: 'My profile', children: [
       PCard(children: [
         Row(children: [
@@ -1150,10 +1161,17 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
         ]),
         const SizedBox(height: 12),
-        KV('Email', u.email ?? '—'),
-        KV('Phone', _doc == null ? '…' : phone),
+        KV('Email', _doc == null ? '…' : (email.isEmpty ? '—' : email)),
+        KV('Phone', _doc == null ? '…' : (phone.isEmpty ? '—' : phone)),
         KV('Member since', joined == null ? '—' : '${joined.day} ${mo[joined.month - 1]} ${joined.year}'),
         KV('Login method', method),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          onPressed: _edit,
+          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+          icon: const Icon(Icons.edit_rounded, size: 20),
+          label: const Text('Edit profile', style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800)),
+        ),
       ]),
     ]);
   }

@@ -27,11 +27,12 @@ import 'cards.dart';
 import 'study_notes.dart';
 import 'current_affairs.dart';
 import 'report_issue.dart';
+import 'edit_profile.dart';
 import 'about.dart';
 import 'aic_screens.dart';
 import '../aic.dart';
 import '../app_update.dart';
-import '../profile.dart' show appVersion, forgetLogin;
+import '../profile.dart' show appVersion, forgetLogin, profileName;
 import '../ui/icons3d.dart';
 import '../ui/soft.dart';
 import '../ui/web_open.dart';
@@ -133,6 +134,14 @@ class _AppShellState extends State<AppShell> {
     );
   }
 
+  /// TSSC-EDITPROFILE-V1: the name was changed on the Edit profile screen.
+  void _onRenamed() {
+    final n = profileName.value;
+    if (n == null) return;
+    _cName = n;
+    if (mounted) setState(() => _name = n);
+  }
+
   void _toHome() {
     if (mounted && _tab != 0) setState(() => _tab = 0);
   }
@@ -140,6 +149,7 @@ class _AppShellState extends State<AppShell> {
   @override
   void dispose() {
     homeRequest.removeListener(_toHome);
+    profileName.removeListener(_onRenamed);
     Billing.I.unlocked.removeListener(_onUnlocked);
     AppUpdater.available.removeListener(_onUpdate);
     _life?.dispose();
@@ -155,6 +165,7 @@ class _AppShellState extends State<AppShell> {
   void initState() {
     super.initState();
     homeRequest.addListener(_toHome);
+    profileName.addListener(_onRenamed); // TSSC-EDITPROFILE-V1
     Billing.I.unlocked.addListener(_onUnlocked);
     Billing.I
       ..onMessage = _say
@@ -171,6 +182,7 @@ class _AppShellState extends State<AppShell> {
       if (_cOwned != null) { _setOwned(_cOwned!); _ownedReady = true; }
     } else {
       _cUid = widget.user.uid;
+      profileName.value = null; // another account
       _cName = null;
       _cOwned = null;
     }
@@ -1888,6 +1900,12 @@ class _MeTab extends StatelessWidget {
                   Text(u?.email ?? u?.phoneNumber ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: fgc(softMuted), fontWeight: FontWeight.w600)),
                 ]),
               ),
+              if (u != null) // TSSC-EDITPROFILE-V1
+                IconButton(
+                  tooltip: 'Edit profile',
+                  onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => EditProfilePage(user: u, exam: exam))),
+                  icon: Icon(Icons.edit_rounded, color: fgc(exam.c1)),
+                ),
             ]),
             const SizedBox(height: 12),
             Wrap(spacing: 8, runSpacing: 6, children: [
@@ -1908,7 +1926,7 @@ class _MeTab extends StatelessWidget {
           row(const Text('🧾', style: TextStyle(fontSize: 22)), 'My orders', 'Your plan, purchases and payment IDs',
               () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => OrdersPage(x: DashCtx(u, exam, const [], '', 'GEN'))))),
         if (u != null)
-          row(const Text('👤', style: TextStyle(fontSize: 22)), 'My profile', 'Name, phone and login method',
+          row(const Text('👤', style: TextStyle(fontSize: 22)), 'My profile', 'View or edit your name and contact details',
               () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ProfilePage(x: DashCtx(u, exam, const [], '', 'GEN'))))),
         if (u != null)
           row(const Text('🐞', style: TextStyle(fontSize: 22)), 'Report an issue', 'Something not working in the app? Tell us',
