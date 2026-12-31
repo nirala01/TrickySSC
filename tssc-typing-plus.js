@@ -87,17 +87,17 @@ function table(S){
   return card('Every mistake','',`<div class="tw"><table class="mlog">${H}${l.slice(0,15).map(row).join('')}</table></div>${l.length>15?`<details class="more"><summary>Show the other ${l.length-15}</summary><div class="tw"><table class="mlog">${H}${l.slice(15).map(row).join('')}</table></div></details>`:''}`,'pLog');
 }
 function top(S){const a=issues(S).filter(x=>x[1]>1).slice(0,6);return a.length?`${qh('Slips you repeated')}<div class="iss">${a.map(([w,n])=>`<span>${esc(w)}<b>${n} times</b></span>`).join('')}</div>`:''}
-/* grade out of 100 */
+/* grade out of 100. TSSC-TYPING-GRADE-V2 (2026-12-31): the real score is always shown; it was held at 49 for every attempt that did not qualify, so it looked stuck */
 function grade({net,target,acc,an,ok}){
   if(!an||an.u<60||an.st==null)return null;
   const p=[['Speed',Math.min(100,net/target*100),35],['Accuracy',Math.max(0,acc),35],['Steadiness',an.st,15],['Stamina',an.q[0]?Math.min(100,an.q[3]/an.q[0]*100):0,15]].map(x=>[x[0],Math.round(x[1]),x[2]]);
-  let g=Math.round(p.reduce((s,x)=>s+x[1]*x[2]/100,0));const cap=!ok&&g>49;if(cap)g=49;
-  return{g,cap,p,l:g>=90?'Excellent':g>=75?'Very good':g>=60?'Good':g>=50?'Fair':'Needs work'};
+  const g=Math.round(p.reduce((s,x)=>s+x[1]*x[2]/100,0));
+  return{g,nq:!ok,p,l:!ok?'Not qualified yet':g>=90?'Excellent':g>=75?'Very good':g>=60?'Good':g>=50?'Fair':'Needs work'};
 }
 const bar=(l,w,v,c='#FF6B00')=>`<div class="prow"><span class="lbl">${l}</span><span class="bar"><u style="width:${w}%;--c:${c}"></u></span><span class="val">${v}</span></div>`;
 function gradeCard(x){
   if(!x)return card('Test grade','','<p>Type for at least one minute to get a grade out of 100. Attempts given before 24 December 2026 have no grade.</p>');
-  return card('Test grade','',`<div class="grd"><div class="ring" style="--p:${x.g}"><b>${x.g}</b><span>out of 100</span></div><div><p class="gl">${x.l}</p>${x.p.map((p,i)=>bar(p[0],p[1],p[1],['#FF6B00','#00A86B','#0EA5E9','#7C3AED'][i])).join('')}</div></div>${note(`Speed counts for 35%, accuracy 35%, steadiness 15% and stamina 15%.${x.cap?' Held at 49 because this attempt does not qualify.':''}`)}`);
+  return card('Test grade','',`<div class="grd"><div class="ring" style="--p:${x.g}"><b>${x.g}</b><span>out of 100</span></div><div><p class="gl">${x.l}</p>${x.p.map((p,i)=>bar(p[0],p[1],p[1],['#FF6B00','#00A86B','#0EA5E9','#7C3AED'][i])).join('')}</div></div>${note(`Speed counts for 35%, accuracy 35%, steadiness 15% and stamina 15%.${x.nq?' This grade shows your typing progress only. The attempt is still outside the qualifying limit, see Qualification status in Overview.':''}`)}`);
 }
 const NOREC=card('Not recorded for this attempt','','<p>The speed graph, keyboard and finger speeds are recorded while you type. This attempt was given before 24 December 2026, or was too short.</p>');
 const cell=(v,w,c,u='')=>`<td><div class="bcell" style="--w:${Math.max(0,Math.min(100,w)).toFixed(1)}%;--c:${c}"><i${w>0?'':' class="z"'}></i><b>${v}</b>${u?`<small>${u}</small>`:''}</div></td>`;
