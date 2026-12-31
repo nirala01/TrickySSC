@@ -299,7 +299,27 @@ window.aicHeldNotice=function(held){
   .profile-detail{font-size:0.85rem;color:var(--gray);}
   .profile-fields{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;}
   .pf-label{font-family:'Rajdhani',sans-serif;font-size:0.75rem;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:0.2rem;}
-  .pf-val{font-size:0.9rem;color:var(--dark);font-weight:500;}
+  .pf-val{font-size:0.9rem;color:var(--dark);font-weight:500;overflow-wrap:anywhere;}
+  /* TSSC-EDITPROFILE-V1 */
+  .pf-edit{margin-left:auto;flex-shrink:0;background:#FFF7ED;color:#C2410C;border:1px solid #FED7AA;border-radius:10px;padding:0.5rem 0.9rem;font-family:'Rajdhani',sans-serif;font-size:0.92rem;font-weight:700;cursor:pointer;}
+  .pf-edit:hover{border-color:var(--orange);}
+  .pf-edit[hidden],.pf-form[hidden],.profile-fields[hidden]{display:none;}
+  .pf-form{display:grid;grid-template-columns:1fr 1fr;gap:1rem;border-top:1px solid var(--border);padding-top:1.1rem;}
+  .pf-form label{display:block;font-size:0.88rem;font-weight:700;color:var(--dark);margin-bottom:0.3rem;}
+  .pf-form input{width:100%;box-sizing:border-box;border:1px solid var(--border);border-radius:10px;padding:0.7rem 0.8rem;font-family:'Hind',sans-serif;font-size:1rem;color:var(--dark);background:#fff;}
+  .pf-form input:focus{outline:2px solid var(--orange2);outline-offset:0;border-color:var(--orange);}
+  .pf-form input:disabled{background:#F1F5F9;color:var(--gray);cursor:not-allowed;}
+  .pf-form small{display:block;margin-top:0.3rem;font-size:0.78rem;color:var(--gray);line-height:1.35;}
+  .pf-form .full{grid-column:1/-1;}
+  .pf-msg{font-size:0.88rem;font-weight:700;color:#DC2626;}
+  .pf-msg:empty{display:none;}
+  .pf-msg.ok{color:#15803D;margin-top:0.9rem;}
+  .pf-btns{display:flex;gap:0.6rem;flex-wrap:wrap;}
+  .pf-btns button{border-radius:10px;padding:0.7rem 1.4rem;font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;border:1px solid var(--border);background:#fff;color:var(--gray);}
+  .pf-btns .save{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;border-color:transparent;}
+  .pf-btns button:disabled{opacity:0.6;cursor:default;}
+  .profile-row>div:nth-child(2){min-width:0;overflow-wrap:anywhere;}
+  @media(max-width:640px){.pf-form{grid-template-columns:1fr;}.pf-edit{padding:0.45rem 0.7rem;}.pf-edit .nav-label{display:none;}}
 
   /* ── My Orders card ── */
   .orders-card{
@@ -1045,8 +1065,32 @@ window.aicHeldNotice=function(held){
         <div class="profile-name" id="profileName">Student</div>
         <div class="profile-detail" id="profileDetail">—</div>
       </div>
+      <button type="button" class="pf-edit" id="pfEditBtn" hidden>✏️ Edit<span class="nav-label"> profile</span></button>
     </div>
-    <div class="profile-fields">
+    <!-- TSSC-EDITPROFILE-V1: same fields and rules as the app's Edit profile screen -->
+    <form class="pf-form" id="pfForm" hidden novalidate>
+      <div class="full">
+        <label for="pfeName">Full name</label>
+        <input id="pfeName" type="text" maxlength="40" autocomplete="name">
+        <small>Shown on leaderboards and your dashboard.</small>
+      </div>
+      <div>
+        <label for="pfePhone" id="pfePhoneL">Mobile number</label>
+        <input id="pfePhone" type="tel" maxlength="16" autocomplete="tel-national" placeholder="10-digit number">
+        <small id="pfePhoneN"></small>
+      </div>
+      <div>
+        <label for="pfeEmail" id="pfeEmailL">Email</label>
+        <input id="pfeEmail" type="email" maxlength="100" autocomplete="email" placeholder="you@gmail.com">
+        <small id="pfeEmailN"></small>
+      </div>
+      <div class="full pf-msg" id="pfeErr" role="alert"></div>
+      <div class="full pf-btns">
+        <button type="submit" class="save" id="pfeSave">Save changes</button>
+        <button type="button" id="pfeCancel">Cancel</button>
+      </div>
+    </form>
+    <div class="profile-fields" id="pfFields">
       <div>
         <div class="pf-label">Email</div>
         <div class="pf-val" id="pfEmail">—</div>
@@ -1064,6 +1108,7 @@ window.aicHeldNotice=function(held){
         <div class="pf-val" id="pfMethod">—</div>
       </div>
     </div>
+    <div class="pf-msg ok" id="pfOk" role="status"></div>
   </div>
 
       <div class="section-head"><div class="section-title">🧾 My Orders</div></div>
@@ -1168,7 +1213,7 @@ window.tsscMeritRow=function(r,key){
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getFirestore, collection, query, where, orderBy, limit, getDocs, doc, getDoc, setDoc, serverTimestamp, getCountFromServer, increment }
   from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-import { getAuth, signOut, onAuthStateChanged }
+import { getAuth, signOut, onAuthStateChanged, updateProfile }
   from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
 const app = initializeApp({
@@ -1333,11 +1378,7 @@ async function loadDashboard(user) {
     const profileFirst = profileName.split(' ')[0];
     document.getElementById('topName').textContent = profileFirst;
     document.getElementById('wName').textContent = profileFirst;
-    document.getElementById('profileName').textContent = profileName;
-    document.getElementById('profileDetail').textContent = userProfile.email || user.email || userProfile.phone || '';
-    document.getElementById('pfEmail').textContent = userProfile.email || user.email || '—';
-    document.getElementById('pfPhone').textContent = userProfile.phone || user.phoneNumber || '—';
-    document.getElementById('pfMethod').textContent = '🔵 Google';
+    tsscProfileSetup(user, userRef, userProfile);   /* TSSC-EDITPROFILE-V1 */
 
     /* ── My Orders: show current access status. Wrapped so a missing or
        unreadable entitlement can never break the rest of the dashboard. ── */
@@ -1541,6 +1582,83 @@ async function loadDashboard(user) {
   document.getElementById('pageLoader').style.display = 'none';
   document.getElementById('mainUI').style.display = 'flex';
   document.getElementById('mainContent').style.display = 'block';
+}
+
+/* TSSC-EDITPROFILE-V1 (2026-12-31) — the profile card and its Edit form (the app has the same screen).
+   - Name is always editable. The sign-in itself is not: an OTP account's number and a Google account's email are locked.
+   - The other one is a contact detail, saved on its own as contactPhone / contactEmail. It must NOT go into `phone` or
+     `email`: the OTP Worker refuses a new account for a number found in users.phone, and the admin pages find an
+     account by users.email, so an unchecked value there could block or mix up another student. */
+function tsscTen(v){
+  let d = String(v == null ? '' : v).replace(/\D/g, '');
+  if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+  if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+  return /^[6-9]\d{9}$/.test(d) ? d : '';
+}
+function tsscProfileSetup(user, ref, prof){
+  const $ = id => document.getElementById(id);
+  const google = (user.providerData || []).some(p => p && p.providerId === 'google.com') || !!user.email;
+  const phoneOf = () => google && typeof prof.contactPhone === 'string' ? prof.contactPhone : (prof.phone || user.phoneNumber || '');
+  const emailOf = () => user.email || prof.contactEmail || prof.email || '';
+  const paint = () => {
+    const name = prof.name || user.displayName || 'Student', first = name.split(' ')[0];
+    $('topName').textContent = first;
+    $('wName').textContent = first;
+    $('profileName').textContent = name;
+    $('profileDetail').textContent = emailOf() || phoneOf();
+    $('pfEmail').textContent = emailOf() || '—';
+    $('pfPhone').textContent = phoneOf() || '—';
+    $('pfMethod').textContent = google ? '🔵 Google' : '📱 Phone OTP';
+    if (!user.photoURL) $('topAvatar').textContent = $('profileAvatar').textContent = first[0].toUpperCase();
+  };
+  const show = on => {
+    $('pfForm').hidden = !on; $('pfFields').hidden = on; $('pfEditBtn').hidden = on || user.isAnonymous === true;
+    $('pfeErr').textContent = '';
+  };
+  paint(); show(false);
+
+  $('pfeName').value = '';
+  $('pfePhone').disabled = !google; $('pfeEmail').disabled = google;
+  $('pfePhoneL').textContent = google ? 'Mobile number (optional)' : 'Mobile number 🔒';
+  $('pfePhoneN').textContent = google ? 'Only for contacting you. You still sign in with Google.' : 'You sign in with this number, so it cannot be changed here.';
+  $('pfeEmailL').textContent = google ? 'Email 🔒' : 'Email (optional)';
+  $('pfeEmailN').textContent = google ? 'You sign in with this Google account, so it cannot be changed here.' : 'Only for contacting you. You still sign in with your mobile number.';
+
+  $('pfEditBtn').onclick = () => {
+    const n = prof.name || user.displayName || '';
+    $('pfeName').value = n === 'Student' ? '' : n;
+    $('pfePhone').value = google ? (tsscTen(phoneOf()) || phoneOf()) : phoneOf();
+    $('pfeEmail').value = emailOf();
+    $('pfOk').textContent = '';
+    show(true); $('pfeName').focus();
+  };
+  $('pfeCancel').onclick = () => show(false);
+  $('pfForm').onsubmit = async e => {
+    e.preventDefault();
+    const err = t => { $('pfeErr').textContent = t; };
+    const name = $('pfeName').value.replace(/[<>"`\\]/g, '').replace(/\s+/g, ' ').trim();
+    const phone = $('pfePhone').value.trim(), email = $('pfeEmail').value.trim();
+    if ((name.match(/\p{L}/gu) || []).length < 2 || name.toLowerCase() === 'student') { err('Please enter your full name.'); $('pfeName').focus(); return; }
+    if (google && phone && !tsscTen(phone)) { err('Enter a valid 10-digit mobile number, or leave it empty.'); $('pfePhone').focus(); return; }
+    if (!google && email && !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email)) { err('Check your email address, or leave it empty.'); $('pfeEmail').focus(); return; }
+    const up = google ? { name, contactPhone: phone ? '+91' + tsscTen(phone) : '' } : { name, contactEmail: email };
+    const b = $('pfeSave'); err(''); b.disabled = $('pfeCancel').disabled = true; b.textContent = 'Saving…';
+    try {
+      if (navigator.onLine === false) throw new Error('offline');
+      await Promise.race([setDoc(ref, up, { merge: true }), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 15000))]);
+      Object.assign(prof, up);
+      try { await updateProfile(user, { displayName: name }); } catch (x) {}   /* only a fallback copy of the name */
+      try {   /* the name shown in the menu of every other page */
+        const u = JSON.parse(localStorage.getItem('tssc_user') || '{}') || {};
+        localStorage.setItem('tssc_user', JSON.stringify({ ...u, uid: user.uid, name }));
+      } catch (x) {}
+      paint(); show(false); $('pfOk').textContent = '✅ Profile updated';
+    } catch (x) {
+      console.warn('[Dashboard] profile save failed:', x.message);
+      err('Could not save. Please check your internet and try again.');
+    }
+    b.disabled = $('pfeCancel').disabled = false; b.textContent = 'Save changes';
+  };
 }
 
 // ── Mobile user dashboard (sessionStorage based) ──
