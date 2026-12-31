@@ -57,6 +57,7 @@ Numbers only. Never write question text here: this repo is public.
 | 51 | T3 | 104/47/9 | 2026-12-30 | 0 repeats, 34 looked at and kept, added to the index | passed; uploader test NOT run | not yet |
 | 52 | T4 | 104/47/9 | 2026-12-30 | 0 repeats, 29 looked at and kept, added to the index | passed; uploader test NOT run | not yet |
 | 53 | T1 | 104/47/9 | 2026-12-30 | 0 repeats, 28 looked at and kept, added to the index | passed; uploader test NOT run | not yet |
+| 54 | T2 | 104/47/9 | 2026-12-31 | 0 repeats, 21 looked at and kept, added to the index | passed; uploader test NOT run | not yet |
 
 **Full mocks 1-53 are built.** The 50 sectional sets are built too (29 Dec 2026). Left: full Mocks 54-100 and the chapter-wise mocks (BLUEPRINT.md section 5). Next full mock: Mock 54 – template T2 (`../upsi/2026/s2`), level 104/47/9 (BLUEPRINT.md section 4).
 
@@ -1287,6 +1288,17 @@ Ashish asked to remove chapter-wise mocks from SI and Constable, then cancelled 
 ## 2026-12-27 – full mocks raised to 100 (Ashish)
 - Full mocks 51 to 100 added to the plan; the sectional sets stay at 50 (200 tests). Dates: 51–70 by 30 Jan 2027, 71–80 by 15 Feb 2027, 81–100 by 27 Feb 2027.
 - Levels of 51–100 (approved by Ashish, 28 Dec 2026): 51–70 exam level, 71–80 a bit harder, 81–100 hardest; see BLUEPRINT section 4. `kit/checks.py` and `kit/build_mock.py` accept Mocks 51 to 100. None of them is built yet; next template: Mock 51 = T3.
+
+## 2026-12-31 – Mock 54
+- T2, 160 questions, level 104/47/9 (hard by section 2/5/0/2), answers 40/40/40/40, 40/40/40/40 same chapter as T2 at the same place, 23 question images on 11 questions, 20 solution figures, all looked at (5 widened or moved).
+- `verify.py`: 77 of 77 maths and reasoning questions solved in code and agree with the key; the 3 picture-option questions and the figure Venn values by asserts in `draw.py` and by eye.
+- Dedup: the script against 130,260 records, and a wider bank of 230,225 records (all stores, CPO kits 2023 to 2026, all PYQ kits, chapter tests, live bank): 0 repeats, 21 kept with a written reason. About 70 drafts replaced or given new numbers, words or angles (19 Law/GK, 20 maths, 30 reasoning).
+- Both repos pulled again before saving: UP Constable Mocks 58 and 59 (300 questions) had come in; refilled, dedup run again (0 repeats) and compared by nearest wording.
+- `checks: none failed`. Uploader test not run. Private store updated (`m54.json`, `mocks.jsonl`, `out/upsi-m54/`).
+- Checked by web search: 3 current-affairs facts (December 2026) and 5 law sections. Next: Mock 55 = T3, level 104/47/9.
+- Lesson: with the Chromium from `@sparticuz/chromium`, do not set FONTCONFIG_PATH to its own folder: its fonts.conf points to empty folders and every figure comes out with no text. Use the system fonts.
+- Lesson: free code words when tested: RAKE, ORCA, VIAL, AGATE, ALOE, ARCH, ATLAS, CHART, FLEA, GAUGE, GULL, HOOP, NECTAR, PECAN, SPINE, TACK, WEAVE (ARCH, ATLAS, CHART, GAUGE, HOOP, NECTAR, SPINE used now).
+- Lesson: in turn questions the script compares the angles other than 45, 90, 135, 180 and 360; two equal turns of 225° or 270° are used. Turns made only of 45, 90, 135 and 180 pass.
 
 ## 2026-12-30 – Mock 53
 - T1, 160 questions, level 104/47/9 (hard by section 2/5/0/2), answers 40/40/40/40, 40/40/40/40 same chapter as T1 at the same place, 20 question images on 12 questions, 21 solution figures, all looked at (5 moved or redrawn).
