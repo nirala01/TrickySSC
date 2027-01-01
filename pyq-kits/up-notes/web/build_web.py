@@ -169,6 +169,10 @@ CTA={'si':[('SI March 2026 papers','SI मार्च 2026 के पेपर'
 'con':[('Constable papers, 2018 to 2026','कांस्टेबल पेपर, 2018 से 2026','up-police-constable-pyq.html','Free, with solutions','मुफ़्त, हल सहित'),('GK questions asked','पूछे गए GK प्रश्न','up-police-constable-gk-previous-year-questions.html','Only this subject','केवल यही विषय'),('All Constable notes','कांस्टेबल के सभी नोट्स','up-police-constable-notes.html','Every chapter, free','हर अध्याय, मुफ़्त')]}
 CTA['both']=[('SI Hindi questions asked','SI में पूछे गए हिंदी प्रश्न','up-police-si-hindi-previous-year-questions.html','',''),CTA['si'][2],CTA['con'][2]]
 CTA['gk']=[CTA['con'][1],CTA['si'][2],CTA['con'][2]]
+# TSSC-MOCKCTA-V1 (1 Jan 2027): mock test buttons come first in every chapter and list
+MOCK={'si':('Free UP Police SI mock test', 'UP पुलिस SI फ्री मॉक टेस्ट', 'up-police-si-mock-test.html', 'Mock 1 and 2 are free', 'मॉक 1 और 2 मुफ़्त'),
+'con':('Free UP Police Constable mock test', 'UP पुलिस कांस्टेबल फ्री मॉक टेस्ट', 'up-police-constable-mock-test.html', 'Mock 1 and 2 are free', 'मॉक 1 और 2 मुफ़्त')}
+for _k,_m in (('si',('si',)),('con',('con',)),('both',('con','si')),('gk',('con','si'))): CTA[_k]=[MOCK[x] for x in _m]+CTA[_k]
 def pat(ex,l,c=0):
     if ex=='si' and c: return '27 SI पेपर और जून 2026 के कांस्टेबल पेपर' if l=='hi' else '27 SI papers and the June 2026 Constable papers'
     if ex=='con': return 'UP पुलिस के पेपरों में पूछे गए तथ्य' if l=='hi' else 'Facts asked in UP Police papers'
@@ -270,7 +274,7 @@ for f,(en,hi,slug) in TRK.items():
         sw=f'<a class="lang" href="{S}{f}{"" if l=="hi" else "-hi"}.html" hreflang="{"en" if l=="hi" else "hi"}">{"Read in English" if l=="hi" else "हिंदी में पढ़ें"}</a>'
         cr=f'<a href="{S}up-police-si-notes.html">{"SI नोट्स" if l=="hi" else "SI Notes"}</a> &middot; <a href="{S}up-police-constable-notes.html">{"कांस्टेबल नोट्स" if l=="hi" else "Constable Notes"}</a>'
         tl=''.join(f'<li><a href="#p{i+1}">{re.sub(r"^\d+[.] ?","",x)}</a></li>' for i,x in enumerate(toc))
-        cta=''.join(f'<a href="{S}{u}"><b>{hh if l=="hi" else ee}</b><span>{dh if l=="hi" else de}</span></a>' for ee,hh,u,de,dh in (('All SI notes','SI के सभी नोट्स','up-police-si-notes.html#s4' if grp=='Reasoning' else 'up-police-si-notes.html#s3','Every chapter, free','हर अध्याय, मुफ़्त'),('All Constable notes','कांस्टेबल के सभी नोट्स','up-police-constable-notes.html#s4' if grp=='Reasoning' else 'up-police-constable-notes.html#s3','Every chapter, free','हर अध्याय, मुफ़्त'),('Constable papers, 2018 to 2026','कांस्टेबल पेपर, 2018 से 2026','up-police-constable-pyq.html','Free, with solutions','मुफ़्त, हल सहित')))
+        cta=''.join(f'<a href="{S}{u}"><b>{hh if l=="hi" else ee}</b><span>{dh if l=="hi" else de}</span></a>' for ee,hh,u,de,dh in (MOCK['con'],MOCK['si'],('All SI notes','SI के सभी नोट्स','up-police-si-notes.html#s4' if grp=='Reasoning' else 'up-police-si-notes.html#s3','Every chapter, free','हर अध्याय, मुफ़्त'),('All Constable notes','कांस्टेबल के सभी नोट्स','up-police-constable-notes.html#s4' if grp=='Reasoning' else 'up-police-constable-notes.html#s3','Every chapter, free','हर अध्याय, मुफ़्त'),('Constable papers, 2018 to 2026','कांस्टेबल पेपर, 2018 से 2026','up-police-constable-pyq.html','Free, with solutions','मुफ़्त, हल सहित')))
         main=f'''<div class="np-wrap un tk" lang="{l}">
   {tgtop(l)}
   <div class="crumb"><a href="{S}index.html">{w["home"]}</a> &rsaquo; {cr} &rsaquo; {gn} &rsaquo; {name}</div>
@@ -363,7 +367,7 @@ for p in ('si','con'):
   <p class="nof hid" id="nof">No chapter found. <span lang="hi">कोई अध्याय नहीं मिला।</span></p>
   {secs}
   <p class="lg"><span>Tags inside the notes:</span> {'<span><i class="tg a">14 Mar 26 S1</i> asked in SI 2026</span> <span><i class="tg b">13 Nov 21 S2</i> SI 2021</span>' if p=='si' else '<span><i class="tg a">Asked</i> in a UP Police paper</span>'} <span><i class="tg c">8 Jun 26 S1</i> Constable 2026</span> <span><i class="tg l">Likely</i> good chance next</span></p>
-  <section class="cta"><h2>Now practise it</h2><div>{"".join(f'<a href="{S}{u}"><b>{ee}</b><span>{de}</span></a>' for ee,hh,u,de,dh in CTA[p][:2])}<a href="{S}{eu}"><b>{e} page</b><span>Papers, mocks and notes</span></a></div></section>
+  <section class="cta"><h2>Now practise it</h2><div>{"".join(f'<a href="{S}{u}"><b>{ee}</b><span>{de}</span></a>' for ee,hh,u,de,dh in CTA[p][:3])}<a href="{S}{eu}"><b>{e} page</b><span>Papers, mocks and notes</span></a></div></section>
   {keepold(p)}
   <div id="np-seo-content"><h2>Frequently asked questions</h2>{faq}</div>
 </div>'''
