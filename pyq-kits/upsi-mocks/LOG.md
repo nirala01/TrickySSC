@@ -59,8 +59,9 @@ Numbers only. Never write question text here: this repo is public.
 | 53 | T1 | 104/47/9 | 2026-12-30 | 0 repeats, 28 looked at and kept, added to the index | passed; uploader test NOT run | not yet |
 | 54 | T2 | 104/47/9 | 2026-12-31 | 0 repeats, 21 looked at and kept, added to the index | passed; uploader test NOT run | not yet |
 | 55 | T3 | 104/47/9 | 2026-12-31 | 0 repeats, 20 looked at and kept, added to the index | passed; uploader test NOT run | not yet |
+| 56 | T4 | 104/47/9 | 2027-01-01 | 0 repeats, 36 looked at and kept, added to the index | passed; uploader test NOT run | not yet |
 
-**Full mocks 1-55 are built.** The 50 sectional sets are built too (29 Dec 2026). Left: full Mocks 56-100 and the chapter-wise mocks (BLUEPRINT.md section 5). Next full mock: Mock 56 – template T4 (`../upsi/2026/s4`), level 104/47/9 (BLUEPRINT.md section 4).
+**Full mocks 1-56 are built.** The 50 sectional sets are built too (29 Dec 2026). Left: full Mocks 57-100 and the chapter-wise mocks (BLUEPRINT.md section 5). Next full mock: Mock 57 – template T1 (`../upsi/2026/s1`), level 104/47/9 (BLUEPRINT.md section 4).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -1289,6 +1290,14 @@ Ashish asked to remove chapter-wise mocks from SI and Constable, then cancelled 
 ## 2026-12-27 – full mocks raised to 100 (Ashish)
 - Full mocks 51 to 100 added to the plan; the sectional sets stay at 50 (200 tests). Dates: 51–70 by 30 Jan 2027, 71–80 by 15 Feb 2027, 81–100 by 27 Feb 2027.
 - Levels of 51–100 (approved by Ashish, 28 Dec 2026): 51–70 exam level, 71–80 a bit harder, 81–100 hardest; see BLUEPRINT section 4. `kit/checks.py` and `kit/build_mock.py` accept Mocks 51 to 100. None of them is built yet; next template: Mock 51 = T3.
+
+## 2027-01-01 – Mock 56
+- T4, 160 questions, level 104/47/9 (hard by section 2/5/0/2), answers 40/40/40/40, 40/40/40/40 same chapter as T4 at the same place, 23 question images on 11 questions, 14 solution figures, all 37 looked at (2 moved).
+- `verify.py`: 77 of 77 maths and reasoning questions solved in code and agree with the key; the 3 picture-option questions by asserts in `draw.py` and by eye.
+- Dedup: the script against 189,009 records, and a wider bank of 211,871 records: 0 repeats, 36 kept with a written reason. About 70 drafts replaced or given new numbers or words (about 20 Law/GK, 30 maths, 20 reasoning).
+- Both repos pulled again before saving: 2 new store commits and 31 TrickySSC commits; `fill.sh` (58,029 SSC + NTPC rows) and the dedup run again, 1 question replaced.
+- `checks: none failed`. Uploader test not run. Private store updated (`m56.json`, `mocks.jsonl`, `out/upsi-m56/`).
+- Checked by web search: 3 current-affairs facts, 4 Hindi book facts and 1 Act. Next: Mock 57 = T1, level 104/47/9.
 
 ## 2026-12-31 – Mock 55
 - T3, 160 questions, level 104/47/9 (hard by section 2/5/0/2), answers 40/40/40/40, 40/40/40/39 same chapter as T3 at the same place, 19 question images on 11 questions, 20 solution figures, all looked at (7 widened or moved, 1 option set changed).
