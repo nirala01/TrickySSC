@@ -44,6 +44,12 @@ form = Counter(kind(Q[n]['EN']) for n in range(21, 41)); st = 20 - form['direct'
 if not lo <= st <= hi: bad('General Awareness has', st, f'statement / pairs / NOT questions ({lo} to {hi} wanted at {row["level"]} level)', dict(form))
 di = [n for n in range(41, 61) if M[n][1] == 'quant.data-interpretation']
 if di and not any(isfig(n) or '| ' in Q[n]['EN'] for n in di): warn.append('data interpretation without a chart or a table')
+# from Full Mock 28 and Sectional Set 19 on: 2 drawings in Quant, at least one of them a drawn geometry / mensuration question
+GEO = ('quant.geometry', 'quant.mensuration', 'quant.coordinate-geometry', 'quant.height-distance')
+if int(mid[1:]) >= (28 if mid[0] == 'p' else 19):
+    mf = [n for n in range(41, 61) if isfig(n)]; gf = [n for n in mf if M[n][1] in GEO]
+    if not 2 <= len(mf) <= 3: bad('Quant has', len(mf), 'questions with a drawing (2 or 3 wanted)')
+    if not 1 <= len(gf) <= 2: bad('Quant has', len(gf), 'drawn geometry / mensuration questions (1 or 2 wanted)')
 
 # ---- 5. passages: 5 questions in a row each, one kind, the right length ----
 pc = {n for n in range(61, 161) if M[n][1] in PASS}

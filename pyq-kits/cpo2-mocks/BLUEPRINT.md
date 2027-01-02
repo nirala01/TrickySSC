@@ -151,6 +151,7 @@ Passages by turns: 20 comprehension + 10 cloze, 25 + 5, 20 + 10, 20 + 5.
 - 6 drawings in Reasoning (5 to 7 allowed), at least 2 judgement or emotional-intelligence questions. The right choice is lawful, calm, safe and polite; only one choice may be defensible.
 - One BNS or BNSS question in two mocks of every three. Check the section on the official text (indiacode.nic.in, mha.gov.in), never from memory.
 - Mensuration, geometry, trigonometry and coordinate geometry stay half of Quant.
+- From Full Mock 28 and Sectional Set 19 on: 2 drawings in Quant (3 at most). One is a chart, histogram or frequency polygon; one is a geometry or mensuration question with its figure in the stem ("In the given figure ..."). The 12 papers of CPO 2026 Paper I had 25 drawings in 300 Quant questions (1.7 in 20): 18 charts, 2 of statistics, 5 of geometry (parallel lines, triangle with a point on a side, tangents, concentric circles). The stem must need the drawing: at least one fact (a point, a parallel line, an equal angle) is shown in the figure and not written. The drawing is true to scale, letters clear on a phone, and never gives the answer away.
 - Comprehension passages 150–330 words, cloze passages 90–220. Written by us, never copied. In one paper the passages differ in subject: one on current policy or law, one on science or health, one on society or economy, the rest a story, history or biography.
 - Answers: 3 to 7 of each letter in Reasoning, GA and Quant, 20 to 30 in English; never the same letter four times running.
 
