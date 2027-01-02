@@ -1291,6 +1291,17 @@ Ashish asked to remove chapter-wise mocks from SI and Constable, then cancelled 
 - Full mocks 51 to 100 added to the plan; the sectional sets stay at 50 (200 tests). Dates: 51–70 by 30 Jan 2027, 71–80 by 15 Feb 2027, 81–100 by 27 Feb 2027.
 - Levels of 51–100 (approved by Ashish, 28 Dec 2026): 51–70 exam level, 71–80 a bit harder, 81–100 hardest; see BLUEPRINT section 4. `kit/checks.py` and `kit/build_mock.py` accept Mocks 51 to 100. None of them is built yet; next template: Mock 51 = T3.
 
+## 2027-01-02 – Mock 57
+- T1, 160 questions, level 104/47/9 (hard by section 2/5/0/2), answers 40/40/40/40, 40/40/40/40 same chapter as T1 at the same place, 20 question images on 12 questions, 21 solution figures, all 41 looked at (6 widened or moved).
+- `verify.py`: 78 of 78 maths and reasoning questions solved in code and agree with the key; the 2 picture-option questions by asserts in `draw.py` and by eye.
+- Dedup: the script against 189,169 records, and a wider bank of 212,034 records (all stores, CPO kits 2023 to 2026, all PYQ kits, chapter tests, live bank): 0 repeats, 24 kept with a written reason. About 45 drafts replaced or given new numbers, words or names, 25 of them after reading the nearest old questions and the same place in Mock 53 by eye.
+- Both repos pulled again before saving: 2 TrickySSC commits (CPO Paper II logs), no store commits; `fill.sh` and the dedup run again, 0 repeats.
+- `checks: none failed`. Uploader test not run. Private store updated (`m57.json`, `mocks.jsonl`, `out/upsi-m57/`).
+- Checked by web search: 1 current-affairs fact (30 Dec 2026), 1 BNSS section, 2 judgments, 1 NDPS section, police rank badges. Next: Mock 58 = T2, level 104/47/9.
+- Lesson: compare each question with the same place in the last mock of the same template; two of Mock 53's places (inequality line, letter-pair series) were nearly copied.
+- Lesson: a sign question must not use the $ sign; `checks.py` reads two $ as a formula.
+- Used now: turn SW -45 +180 -90 +45; walk order West-R-R-L-L-R; signs a^2 - 3b and 2a + b^2; number rules n^3 + 3n, n^2(n + 3), a, a^2 + 1, 2a^2 + 1, digit-sum times; codes +2 -1 by turns, first and last exchanged with the middle +1, sum of places x letters (MOP, RAKE, KETTLE); letter pairs +3 +4 +5 with -4 -5 -6; series 9D 12G 18K 27P; Venn Grains-Wheat-Rice, Teaspoons-Spoons-Cutlery; Hindi synonym मेंढक - भेक.
+
 ## 2027-01-01 – Mock 56
 - T4, 160 questions, level 104/47/9 (hard by section 2/5/0/2), answers 40/40/40/40, 40/40/40/40 same chapter as T4 at the same place, 23 question images on 11 questions, 14 solution figures, all 37 looked at (2 moved).
 - `verify.py`: 77 of 77 maths and reasoning questions solved in code and agree with the key; the 3 picture-option questions by asserts in `draw.py` and by eye.
