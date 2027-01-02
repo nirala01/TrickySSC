@@ -499,9 +499,10 @@ window.aicHeldNotice=function(held){
   .good{color:var(--green);}.bad{color:#DC2626;}.warn{color:#D97706;}
   /* TSSC-QTIME-V1 — per-question time columns: avg coloured against the student's own time */
   .tq{white-space:nowrap;font-variant-numeric:tabular-nums;}
-  .tq-r{display:inline-block;padding:1px 7px;border-radius:100px;background:#FEE2E2;color:#B91C1C;font-weight:700;}
+  .tq-r{display:inline-block;padding:1px 7px;border-radius:100px;background:#FECDD3;color:#BE123C;font-weight:700;}
   .tq-g{display:inline-block;padding:1px 7px;border-radius:100px;background:#DCFCE7;color:#15803D;font-weight:700;}
-  .tq-y{display:inline-block;padding:1px 7px;border-radius:100px;background:#FEF3C7;color:#B45309;font-weight:700;}
+  .tq-o{display:inline-block;padding:1px 7px;border-radius:100px;background:#FED7AA;color:#9A3412;font-weight:700;}
+  .tq-k{display:inline-block;padding:1px 7px;border-radius:100px;background:#E2E8F0;color:#475569;font-weight:700;}
   .tq-leg{display:inline-flex;flex-wrap:wrap;gap:.5rem .9rem;margin-top:.3rem;}
   .gauge{position:relative;height:14px;border-radius:100px;background:linear-gradient(90deg,#FCA5A5,#FDE68A,#86EFAC);margin:.8rem 0 .3rem;}
   .gauge .me{position:absolute;top:-6px;width:4px;height:26px;background:var(--dark);border-radius:2px;margin-left:-2px;}
@@ -668,9 +669,9 @@ window.aicHeldNotice=function(held){
   .qchip u{display:block;text-decoration:none;font-size:.8rem;line-height:1.2;}
   .qchip.c{border-color:#BBF7D0;background:#F0FDF4;}.qchip.c u{color:#16A34A;}
   .qchip.w{border-color:#FECACA;background:#FEF2F2;}.qchip.w u{color:#DC2626;}
-  .qchip.k{border-color:#FDE68A;background:#FEF9C3;}.qchip.k u{color:#B45309;}   /* TSSC-SKIPCOL-V1 (2026-12-15): skipped questions in yellow */
-  .skp{color:#B45309;}.skp b{background:#FEF3C7;border-radius:6px;padding:.05rem .4rem;}
-  html.tssc-dark .qchip.k,body.tssc-dark .qchip.k{background:#3B2F0B;border-color:#92400E;color:#FDE68A;}html.tssc-dark .qchip.k u,body.tssc-dark .qchip.k u{color:#FBBF24;}html.tssc-dark .skp,body.tssc-dark .skp{color:#FBBF24;}html.tssc-dark .skp b,body.tssc-dark .skp b{background:#3B2F0B;}
+  .qchip.k{border-color:#CBD5E1;background:#E2E8F0;}.qchip.k u{color:#475569;}   /* TSSC-RESCOL-V1 (2027-01-02): skipped questions in grey */
+  .skp{color:#475569;}.skp b{background:#E2E8F0;border-radius:6px;padding:.05rem .4rem;}
+  html.tssc-dark .qchip.k,body.tssc-dark .qchip.k{background:#333C55;border-color:#475569;color:#CBD5E1;}html.tssc-dark .qchip.k u,body.tssc-dark .qchip.k u{color:#CBD5E1;}html.tssc-dark .skp,body.tssc-dark .skp{color:#CBD5E1;}html.tssc-dark .skp b,body.tssc-dark .skp b,html.tssc-dark .tq-k,body.tssc-dark .tq-k{background:#333C55;color:#CBD5E1;}html.tssc-dark .tq-g,body.tssc-dark .tq-g{background:#14532D;color:#86EFAC;}html.tssc-dark .tq-o,body.tssc-dark .tq-o{background:#9A4B00;color:#FFE0B2;}html.tssc-dark .tq-r,body.tssc-dark .tq-r{background:#9F1239;color:#FECDD3;}
   /* TSSC-DASHNAV-V2 — desktop: everything is sized in rem and the root size follows the
      window width, so the page fills the screen and looks the same on a 1366px laptop,
      a 1920px monitor or a zoomed-out browser. */
@@ -2787,19 +2788,19 @@ function withLevels(el,a,cb){
   loadQstats(k).then(qs=>{ if(el.dataset.lv===id) cb(levelTool(a,qs)); });
 }
 /* TSSC-QTIME-V1 — time helpers. qstats/{paper}.q.qNN carries ts (total seconds) + tn (candidates who
-   spent time on it), written by the engines from this update on; avg = ts/tn. The avg cell is coloured
-   AGAINST THE STUDENT'S OWN TIME: avg lower than yours = red (others were faster), higher = green
-   (you were faster), within ±10% = yellow. No colour when the student never really opened the question. */
+   spent time on it), written by the engines from this update on; avg = ts/tn. TSSC-RESCOL-V1 (2027-01-02, a student's request):
+   the avg cell is coloured by RESULT first, then time: correct within the average time (up to +10%) = green,
+   correct but slower = orange, wrong = red and skipped = grey whatever the time. */
 const fmtSec=v=>{ v=Math.round(Number(v)||0); if(v<=0) return '0s'; if(v<60) return v+'s'; const m=Math.floor(v/60), r=v%60; return m+'m'+(r?' '+r+'s':''); };
+const tookLonger=(mine,avg)=>mine>Math.round(avg)*1.1;
 function avgTimeCell(mine,avg,tn,r,est){
   if(avg==null||!(tn>0)) return '<span class="muted">—</span>';
   const a=Math.round(avg); const pre=est?'~':'';
-  /* TSSC-SKIPAVG-V1 (2026-12-15): a skipped question's average time is yellow like the word Skipped, never green or red */
-  if(r==='k') return '<span class="tq tq-y" title="You skipped this question">'+pre+fmtSec(a)+'</span>';
-  if(!(mine>0)) return '<span class="tq muted">'+pre+fmtSec(a)+'</span>';
-  const cls=a<mine*0.9?'tq-r':a>mine*1.1?'tq-g':'tq-y';
-  const tip=cls==='tq-r'?'Others solved this faster than you':cls==='tq-g'?'You were faster than average':'About the same as others';
-  return '<span class="tq '+cls+'" title="'+tip+'">'+pre+fmtSec(a)+'</span>';
+  const cell=(cls,tip)=>'<span class="tq '+cls+'" title="'+tip+'">'+pre+fmtSec(a)+'</span>';
+  if(r==='k') return cell('tq-k','You skipped this question');
+  if(r==='w') return cell('tq-r','Your answer was wrong');
+  if(!(mine>0)) return cell('muted','Your time was not recorded');
+  return tookLonger(mine,avg)?cell('tq-o','Correct, but you took longer than average'):cell('tq-g','Correct, within the average time');
 }
 function renderPerf(full){
   const el=$('cErrors'); const tests=full.filter(a=>answersOf(a).length).slice(0,12);
@@ -2828,7 +2829,7 @@ function renderPerf(full){
     let tFast=0,tSlow=0,tHasAvg=0;
     ans.forEach(x=>{ const st=(qs.q||{})['q'+x.q];
       const tnT=sample?30:(st?(Number(st.tn)||0):0); const avgT=sample?Math.max(8,Math.round((Number(x.t)||40)*(x.q%3?1.25:0.7))):(tnT>0?(Number(st.ts)||0)/tnT:null); const estT=!sample&&tnT<MIN_N;
-      if(avgT!=null&&tnT>0&&x.t>0&&x.r!=='k'){ tHasAvg++; if(Math.round(avgT)<x.t*0.9) tSlow++; else if(Math.round(avgT)>x.t*1.1) tFast++; }
+      if(avgT!=null&&tnT>0&&x.t>0&&x.r==='c'){ tHasAvg++; if(tookLonger(Number(x.t),avgT)) tSlow++; else tFast++; }
       const pc=lv.pcOf(x);
       const tag=lv.tagOf(x);
       if(tag){ if(tag[0]==='Easy'){ e++; if(x.r!=='c') wrongEasy++; } else if(tag[0]==='Hard')hd++; else m++; }
@@ -2839,9 +2840,9 @@ function renderPerf(full){
     t+='<div class="pnote">'+(noStats?'Candidate-wide statistics are not collected for this test type. ':est?'"% got it right" is an estimate (~) until more candidates have taken this test. ':'Based on '+n+' candidates who took this test. ')+(e+m+hd?'Easy '+e+' · Moderate '+m+' · Hard '+hd+'. ':'')+(wrongEasy?'<b>'+wrongEasy+' easy question'+(wrongEasy>1?'s':'')+'</b> you missed — the cheapest marks to recover.':'')+'</div>';
     /* TSSC-QTIME-V1 — time legend / note */
     const anyTs=ans.some(x=>{ const st=(qs.q||{})['q'+x.q]; return st&&Number(st.tn)>0; });
-    t+='<div class="pnote"><b>Avg time</b> = average time other candidates spent on that question, coloured against yours: '
-      +'<span class="tq-leg"><span class="tq tq-r">red</span> others were faster than you <span class="tq tq-g">green</span> you were faster <span class="tq tq-y">yellow</span> about the same (±10%), or a question you skipped</span>'
-      +(sample?'':(noStats?'<br>Average time is not collected for this test type yet.':!anyTs?'<br>Average time starts appearing for tests taken from today onwards, once other candidates have attempted them.':(tHasAvg?'<br>You were faster than average on <b>'+tFast+'</b> and slower on <b>'+tSlow+'</b> of '+tHasAvg+' timed questions.'+(anyTs&&ans.some(x=>{const st=(qs.q||{})['q'+x.q];return st&&Number(st.tn)>0&&Number(st.tn)<MIN_N;})?' Values marked ~ rest on fewer than '+MIN_N+' candidates.':''):'')))+'</div>';
+    t+='<div class="pnote"><b>Avg time</b> = average time other candidates spent on that question. The colour shows how you did: '
+      +'<span class="tq-leg"><span class="tq tq-g">green</span> correct, within average time (up to +10%) <span class="tq tq-o">orange</span> correct, but slower than average <span class="tq tq-r">red</span> wrong <span class="tq tq-k">grey</span> skipped</span>'
+      +(sample?'':(noStats?'<br>Average time is not collected for this test type yet.':!anyTs?'<br>Average time starts appearing for tests taken from today onwards, once other candidates have attempted them.':(tHasAvg?'<br>Of your '+tHasAvg+' correct answers with a time, <b>'+tFast+'</b> were within the average time and <b>'+tSlow+'</b> took longer.'+(anyTs&&ans.some(x=>{const st=(qs.q||{})['q'+x.q];return st&&Number(st.tn)>0&&Number(st.tn)<MIN_N;})?' Values marked ~ rest on fewer than '+MIN_N+' candidates.':''):'')))+'</div>';
     const body=$('perfBody'); if(body) body.innerHTML=t; if(body) body.className='';
   })();
 }
