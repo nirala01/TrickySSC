@@ -60,8 +60,10 @@ Numbers only. Never write question text here: this repo is public.
 | 54 | T2 | 104/47/9 | 2026-12-31 | 0 repeats, 21 looked at and kept, added to the index | passed; uploader test NOT run | not yet |
 | 55 | T3 | 104/47/9 | 2026-12-31 | 0 repeats, 20 looked at and kept, added to the index | passed; uploader test NOT run | not yet |
 | 56 | T4 | 104/47/9 | 2027-01-01 | 0 repeats, 36 looked at and kept, added to the index | passed; uploader test NOT run | not yet |
+| 57 | T1 | 104/47/9 | 2027-01-02 | 0 repeats, 24 looked at and kept, added to the index | passed; uploader test NOT run | not yet |
+| 58 | T2 | 104/47/9 | 2027-01-02 | 0 repeats, 30 looked at and kept, added to the index | passed; uploader test NOT run | not yet |
 
-**Full mocks 1-56 are built.** The 50 sectional sets are built too (29 Dec 2026). Left: full Mocks 57-100 and the chapter-wise mocks (BLUEPRINT.md section 5). Next full mock: Mock 57 – template T1 (`../upsi/2026/s1`), level 104/47/9 (BLUEPRINT.md section 4).
+**Full mocks 1-58 are built.** The 50 sectional sets are built too (29 Dec 2026). Left: full Mocks 59-100 and the chapter-wise mocks (BLUEPRINT.md section 5). Next full mock: Mock 59 – template T3 (`../upsi/2026/s3`), level 104/47/9 (BLUEPRINT.md section 4).
 
 ### Sectional sets (one set = 4 tests of 40)
 
@@ -1290,6 +1292,17 @@ Ashish asked to remove chapter-wise mocks from SI and Constable, then cancelled 
 ## 2026-12-27 – full mocks raised to 100 (Ashish)
 - Full mocks 51 to 100 added to the plan; the sectional sets stay at 50 (200 tests). Dates: 51–70 by 30 Jan 2027, 71–80 by 15 Feb 2027, 81–100 by 27 Feb 2027.
 - Levels of 51–100 (approved by Ashish, 28 Dec 2026): 51–70 exam level, 71–80 a bit harder, 81–100 hardest; see BLUEPRINT section 4. `kit/checks.py` and `kit/build_mock.py` accept Mocks 51 to 100. None of them is built yet; next template: Mock 51 = T3.
+
+## 2027-01-02 – Mock 58
+- T2, 160 questions, level 104/47/9 (hard by section 2/5/0/2), answers 40/40/40/40, 40/40/40/40 same chapter as T2 at the same place, 23 question images on 11 questions, 20 solution figures, all 43 looked at (3 moved or split into two lines).
+- `verify.py`: 77 of 77 maths and reasoning questions solved in code and agree with the key; the 3 picture-option questions and the figure Venn values by asserts in `draw.py` and by eye.
+- Dedup: the script against 189,329 records, and a wider bank of 212,671 records (all stores, CPO kits 2023 to 2026, all PYQ kits, chapter tests, live bank): 0 repeats, 30 kept with a written reason. About 70 drafts replaced or given new numbers, words or angles (12 Hindi, 27 Law/GK, 31 maths and reasoning).
+- Both repos pulled again before saving: no new commits in either; no refill needed.
+- `checks: none failed`. Uploader test not run. Private store updated (`m58.json`, `mocks.jsonl`).
+- Checked by web search: 2 current-affairs facts (30 Dec 2026), 3 Acts (Cinematograph 2023 piracy, PMLA Section 4, Drugs and Magic Remedies Section 7) and 1 scheme. Next: Mock 59 = T3, level 104/47/9.
+- Lesson: Constitution facts by Article number are nearly all used; Supreme Court judgments of 2008-2024 were the free ground (6 of 8 new ones).
+- Lesson: free code words when tested: ATTIC, STAPLE, RATTLE, TONGUE, WAFFLE, SUNDIAL, HOLLOW, STENCIL, EMU, IGUANA, HALVA, BAEL, LADOO, BOULDER, LAUREL, LETTUCE, SWALLOW, OATMEAL, SCALLOP, SHERBET, SWIVEL, TRUFFLE, TUXEDO, MINNOW, PAPRIKA, RHUBARB, UKULELE, VANILLA, YARROW (ATTIC, STAPLE, RATTLE, TONGUE, WAFFLE, SUNDIAL, HOLLOW, STENCIL used now).
+- Lesson: simple interest, time-work and power sums are matched on their numbers; common pairs (20 and 36, 24 and 40, 8,400 at 7.5%) were all used.
 
 ## 2027-01-02 – Mock 57
 - T1, 160 questions, level 104/47/9 (hard by section 2/5/0/2), answers 40/40/40/40, 40/40/40/40 same chapter as T1 at the same place, 20 question images on 12 questions, 21 solution figures, all 41 looked at (6 widened or moved).
