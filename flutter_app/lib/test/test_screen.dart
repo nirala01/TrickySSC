@@ -300,7 +300,7 @@ class _TestFlowState extends State<TestFlow> {
             fact('${p.rules.def == null ? (p.questions.length * p.rules.pos).round() : [for (var i = 0; i < p.questions.length; i++) p.rules.posOf(p.questions[i], i)].fold<double>(0, (x, y) => x + y).round()}', 'Marks'),
           ]),
           if (p.canMix) ...[const SizedBox(height: 12), _orderPick(p)], // TSSC-QORDER-V1
-          if (p.chapter == null && !_free(p)) ...[const SizedBox(height: 12), _screenPick()], // TSSC-EDQ-V1
+          if (p.chapter == null && !_free(p)) ...[const SizedBox(height: 12), _screenPick(p.aic?.live == true)], // TSSC-EDQ-V1
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(14),
@@ -449,7 +449,7 @@ class _TestFlowState extends State<TestFlow> {
   }
 
   // TSSC-EDQ-V1: choose the exam screen (remembered for every test)
-  Widget _screenPick() {
+  Widget _screenPick(bool live) {
     const blue = Color(0xFF2563EB);
     Widget opt(bool v, String t, String d) {
       final on = _edq == v;
@@ -490,8 +490,8 @@ class _TestFlowState extends State<TestFlow> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         const Text('🖥️ Choose your exam screen', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
         opt(true, 'New SSC exam screen (Eduquity)',
-            'Same as the real SSC exam: Save & Next and Mark for Review above the options, question palette from the left, Zoom, answered count at the top, select by tapping the circle, no Pause.'),
-        opt(false, 'Classic TrickySSC screen', 'The usual TrickySSC layout with Pause and tap-anywhere options.'),
+            'Same as the real SSC exam: Save & Next and Mark for Review above the options, question palette from the left, Zoom, answered count at the top, select by tapping the circle.${live ? '' : ' Pause is available.'}'),
+        opt(false, 'Classic TrickySSC screen', live ? 'The usual TrickySSC layout with tap-anywhere options.' : 'The usual TrickySSC layout with Pause and tap-anywhere options.'),
       ]),
     );
   }
@@ -1313,23 +1313,28 @@ class _TestScreenState extends State<TestScreen> with WidgetsBindingObserver {
               ),
               const SizedBox(width: 6),
               if (_edq) ...[
-                // TSSC-EDQ-V1: answered count at the top, no Pause (as in the SSC exam)
+                // TSSC-EDQ-V1: answered count at the top
                 Tooltip(message: 'Answered', child: _pill('✓ ${pr.answers.length}/${p.questions.length}', const Color(0xFF166534), const Color(0xFFDCFCE7))),
                 const SizedBox(width: 6),
-              ] else if (!_live) ...[
+              ],
+              // TSSC-EDQ-PAUSE-V1 (2027-01-02): Pause on the SSC screen too, as on the website (never in a live challenge)
+              if (!_live) ...[
                 _sbtn(_paused ? Icons.play_arrow_rounded : Icons.pause_rounded, _togglePause, _paused ? 'Resume' : 'Pause'),
                 const SizedBox(width: 6),
               ],
               _sbtn(AppTheme.dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded, () => AppTheme.toggle(), AppTheme.dark ? 'Dark mode off' : 'Dark mode on'), // TSSC-DARK-V3
-              const SizedBox(width: 6),
               // TSSC-COMPACT-V1: the Classic screen has a text size button here (Back still leaves the test);
-              // the SSC screen keeps Home, its Zoom buttons are in the bar above the options
-              if (_edq)
+              // the SSC screen has its Zoom buttons in the bar above the options; its Home button shows only where
+              // there is room beside Pause (on phones the Leave arrow does the same job)
+              if (_edq && (_live || MediaQuery.sizeOf(context).width >= 600)) ...[
+                const SizedBox(width: 6),
                 _sbtn(Icons.home_rounded, () async {
                   if (await _confirmLeave() && context.mounted) goHome(context);
-                }, 'Home')
-              else
+                }, 'Home'),
+              ] else if (!_edq) ...[
+                const SizedBox(width: 6),
                 _sbtn(Icons.text_fields_rounded, _textSizeSheet, 'Text size'),
+              ],
               const SizedBox(width: 12),
             ],
           ),
