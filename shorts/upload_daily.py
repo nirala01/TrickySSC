@@ -121,7 +121,7 @@ def trick_items(state):
     chap = {c["id"]: c for s in syl["subjects"] for c in s["chapters"]}
     picks = {}
     for vid, v in sorted(state["posted"].items(), key=lambda kv: kv[1]["publish"]):
-        if vid.endswith("-trick"):
+        if vid.endswith("-trick") or any(vid.startswith(k) for k in SERIES):
             continue
         chid, n = vid.rsplit("-", 1)
         subject = subj_of.get(chid)
@@ -139,6 +139,36 @@ def trick_items(state):
             continue
         picks[subject] = (subject, chap[chid], int(n), vid + "-trick")
     return [picks[s] for s in ("Quant", "Reasoning", "English") if s in picks]
+
+
+# TSSC-SERIES: two series that TAKE THE PLACE of a daily Short, so the count stays at 4 a day.
+#   Mon, Wed, Fri: SSC GD shabdavali in the Reasoning slot (12:05 PM), next number of series/shabdavali/
+#   Sunday:        weekly current affairs in the GK slot (8:05 PM), if series/weekly/<date>.json of the last 3 days is there
+# The replaced lesson simply waits for the next free day. No file, or a file that does not render: the normal Short goes out.
+SERIES = {
+    "gd-shabd": {"slot": "Reasoning", "name": "SSC GD Hindi शब्दावली", "practice": "ssc-gd-pyq.html",
+                 "desc": "SSC GD Hindi: police, court and office terms asked in the GD 2026 papers, 8 in each video."},
+    "weekly-ca": {"slot": "GK", "name": "Weekly Current Affairs", "practice": "current-affairs-topic-wise.html",
+                  "desc": "Top 10 current affairs of the week in English and Hindi, for SSC, Railway and UP Police exams."}}
+
+
+def series_item(state, today):
+    """(series key, json path, id) for today, or None."""
+    import glob
+    key = "weekly-ca" if today.weekday() == 6 else "gd-shabd" if today.weekday() in (0, 2, 4) else None
+    if not key:
+        return None
+    folder = os.path.join(HERE, "series", "weekly" if key == "weekly-ca" else "shabdavali")
+    for f in sorted(glob.glob(os.path.join(folder, "*.json"))):
+        vid = load(f, {}).get("id", "")
+        if not vid.startswith(key) or vid in state["posted"]:
+            continue
+        if key == "weekly-ca":
+            age = (today - dt.datetime.strptime(vid[-8:], "%Y%m%d").date()).days
+            if not 0 <= age <= 3:
+                continue
+        return key, f, vid
+    return None
 
 
 class QuotaStop(Exception):
@@ -196,8 +226,8 @@ def playlist_for(tok, state, ch, title):
         state["playlists"][ch["id"]] = SNAP_PLAYLISTS[title[:150]]
         return state["playlists"][ch["id"]]
     res, _ = api(tok, "POST", f"{API}/playlists?part=snippet,status", body={
-        "snippet": {"title": title[:150], "description":
-                    f"Every {ch['name']} concept for SSC CGL, CHSL, MTS, GD and RRB NTPC, one Short each, in order. "
+        "snippet": {"title": title[:150], "description": ch["desc"] + f" Free: https://trickyssc.com/{ch['practice']}?utm_source=youtube"
+                    if ch.get("desc") else f"Every {ch['name']} concept for SSC CGL, CHSL, MTS, GD and RRB NTPC, one Short each, in order. "
                     f"Practise free: https://trickyssc.com/{ch['practice']}?utm_source=youtube"},
         "status": {"privacyStatus": "public"}})
     state["playlists"][ch["id"]] = res["id"]
@@ -229,8 +259,13 @@ def telegram():
         e = html.escape
         head = (f"💡 <b>{e(subject)} Short Tricks · {e(ch['name'])} {n}/{of}</b>\n" if is_trick
                 else f"🎬 <b>{e(subject)} Concept · {e(ch['name'])} {n}/{of}</b>\n")
+        sk = next((k for k in SERIES if vid.startswith(k)), None)
+        if sk:
+            ch, concept = SERIES[sk], v["title"].split(" | ")[0].replace(" #shorts", "")
+            head = ("🗞 <b>Weekly Current Affairs · साप्ताहिक करेंट अफेयर्स</b>\n" if sk == "weekly-ca"
+                    else f"📘 <b>SSC GD हिंदी शब्दावली · {n}</b>\n")
         text = (head + f"{e(concept)}\n\n"
-                f"▶️ Watch (40 sec): https://youtube.com/shorts/{v['video']}\n"
+                f"▶️ Watch{'' if sk else ' (40 sec)'}: https://youtube.com/shorts/{v['video']}\n"
                 + (f"📝 Practise {e(ch['name'])} free: https://trickyssc.com/{ch['practice']}?utm_source=telegram\n"
                    if ch.get("practice") else "")
                 + (f"📚 Full chapter playlist: https://www.youtube.com/playlist?list={v['playlist']}\n"
@@ -272,6 +307,15 @@ def main():
                  for (s_, c_, n_, v_, _) in items]
         have = {x[0] for x in items}
         items += [(*t, True) for s_, t in due.items() if s_ not in have]
+        ser = series_item(state, dt.datetime.now(IST).date())
+        if ser:
+            key, src, vid = ser
+            done = subprocess.run([sys.executable, os.path.join(HERE, "make_series.py"), src])
+            if done.returncode == 0 and os.path.exists(os.path.join(OUT, vid + ".mp4")):
+                slot = SERIES[key]["slot"]
+                items = [x for x in items if x[0] != slot] + [(slot, {"id": key, **SERIES[key]}, 0, vid, False)]
+            else:
+                print(f"{vid} did not render: the normal Short goes out instead.")
     if not items:
         print("Nothing to post today (no written concepts waiting).")
         return
@@ -280,8 +324,9 @@ def main():
     SNAP_PLAYLISTS, existing = channel_snapshot(tok) if not a.test else ({}, {})
     today = dt.datetime.now(IST).date()
     for subject, ch, n, vid, is_trick in items:
-        subprocess.run([sys.executable, os.path.join(HERE, "make_shorts.py"), "--chapter", ch["id"],
-                        "--ids", f"{n:02d}", "--out", OUT] + (["--tricks"] if is_trick else []), check=True)
+        if ch["id"] not in SERIES:                          # the two series are rendered above
+            subprocess.run([sys.executable, os.path.join(HERE, "make_shorts.py"), "--chapter", ch["id"],
+                            "--ids", f"{n:02d}", "--out", OUT] + (["--tricks"] if is_trick else []), check=True)
         meta = parse_meta(os.path.join(OUT, vid + ".txt"))
         hh, mm = (TRICK_SLOTS if is_trick else SLOTS)[subject]
         when = dt.datetime(today.year, today.month, today.day, hh, mm, tzinfo=IST).astimezone(dt.timezone.utc)

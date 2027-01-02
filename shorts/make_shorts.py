@@ -393,10 +393,11 @@ def music(path, dur, beeps, ding):
         s = int(bt * sr)
         l = np.arange(min(int(0.08 * sr), n - s)) / sr
         out[s:s + len(l)] += 0.12 * np.sin(2 * np.pi * 1400 * l) * np.exp(-l * 40)
-    s = int(ding * sr)  # answer chime
-    l = np.arange(min(int(1.2 * sr), n - s)) / sr
-    for f, a in ((880, 0.14), (1320, 0.09), (1760, 0.05)):
-        out[s:s + len(l)] += a * np.sin(2 * np.pi * f * l) * np.exp(-l * 3)
+    for dg in (ding if isinstance(ding, (list, tuple)) else [ding]):  # answer chime(s)
+        s = int(dg * sr)
+        l = np.arange(min(int(1.2 * sr), n - s)) / sr
+        for f, a in ((880, 0.14), (1320, 0.09), (1760, 0.05)):
+            out[s:s + len(l)] += a * np.sin(2 * np.pi * f * l) * np.exp(-l * 3)
     fade = np.minimum(1, np.minimum(t / 0.5, (dur - t) / 1.0))
     out = np.clip(out * fade * 0.9, -1, 1)
     with wave.open(path, "wb") as w:

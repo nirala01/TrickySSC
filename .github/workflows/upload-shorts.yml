@@ -4,6 +4,8 @@ name: Upload YouTube Shorts
 # Every morning (6:30 AM IST) renders the day's 4 concept Shorts (Quant, Reasoning, English, GK) at
 # 8:05 AM, 12:05 PM, 4:05 PM, 8:05 PM IST. Quant, Reasoning and English alternate: a concept one day,
 # its trick Short the next day in the same slot (no concept that day). GK posts a concept every day. Each one is shared on Telegram about 10 minutes after it goes live.
+# Two series take the place of a Short, so it is always 4 a day: SSC GD shabdavali on Mon, Wed, Fri at 12:05 PM
+# (shorts/series/shabdavali) and weekly current affairs on Sunday at 8:05 PM (shorts/series/weekly).
 # Progress is saved in shorts/state.json.
 #
 # Run workflow → mode "test" uploads ONE Short as private, to check the Google setup.
@@ -52,7 +54,7 @@ jobs:
         if: github.event.schedule == '' || github.event.schedule == '0 1 * * *'
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
+          sudo apt-get install -y -qq ffmpeg libfribidi0   # fribidi: Hindi letters in make_series.py
           pip install --quiet pillow numpy
 
       - name: Render and upload
